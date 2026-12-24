@@ -1,0 +1,30 @@
+/* The tool's own colours. look.js swaps in the site's when you come from raiwet.ca. The drawings' colours are in learn-parts.css. */
+@layer tool {  /* after the shared layers, before states (see tool.css) */
+
+:where(html) { --brand: #8c2f4f; }
+@media (prefers-color-scheme: dark) { :where(html) { --brand: #f2a5bd; } }
+main.tool { --second: #1f6a8a; }  /* blue, since the brand colour is already close to orange */
+@media (prefers-color-scheme: dark) { main.tool { --second: #7fc4e4; } }
+
+/* The periodic table, and atoms */
+.nucleus { fill: color-mix(in srgb, var(--text) 45%, var(--bg)); }
+.kind-metal { fill: color-mix(in srgb, var(--brand) 26%, var(--bg)); }
+.kind-metalloid { fill: color-mix(in srgb, var(--third) 42%, var(--bg)); }
+.kind-nonmetal { fill: color-mix(in srgb, var(--second) 42%, var(--bg)); }
+.kind-noble { fill: color-mix(in srgb, var(--second) 18%, var(--bg)); }
+.kind-unknown { fill: color-mix(in srgb, var(--text) 10%, var(--bg)); }
+.level-0 { fill: color-mix(in srgb, var(--brand) 14%, var(--bg)); }
+.level-1 { fill: color-mix(in srgb, var(--brand) 32%, var(--bg)); }
+.level-2 { fill: color-mix(in srgb, var(--brand) 62%, var(--bg)); }
+.level-3 { fill: color-mix(in srgb, var(--brand) 82%, var(--bg)); }
+.level-4 { fill: var(--brand); }
+.picked-cell { stroke: var(--text); stroke-width: 2.4; }
+.figure .cell-name { fill: var(--text); font-size: 8.5px; font-weight: 600; }
+.figure .cell-dark { fill: var(--brand-ink); }
+.figure .big { font-size: 17px; }
+.fill-text { fill: var(--text); }
+.figure .key-second { fill: var(--second); font-weight: 600; }
+.figure .key-third { fill: var(--third); font-weight: 600; }
+.figure .key-neutron { font-weight: 600; }
+
+}

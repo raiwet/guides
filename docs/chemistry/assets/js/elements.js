@@ -1,0 +1,146 @@
+// The elements, in order. Nothing here touches the page. The README says where the numbers come from.
+//   symbol, name, mass (g/mol), electronegativity (null if it has none), column, row, kind
+// Rows 8 and 9 are the two strips drawn under the table, which really belong in rows 6 and 7.
+const Elements = (function () {
+	const LIST = [
+		['H', 'Hydrogen', 1.008, 2.2, 1, 1, 'nonmetal'],
+		['He', 'Helium', 4.003, null, 18, 1, 'noble'],
+		['Li', 'Lithium', 6.94, 0.98, 1, 2, 'metal'],
+		['Be', 'Beryllium', 9.012, 1.57, 2, 2, 'metal'],
+		['B', 'Boron', 10.81, 2.04, 13, 2, 'metalloid'],
+		['C', 'Carbon', 12.011, 2.55, 14, 2, 'nonmetal'],
+		['N', 'Nitrogen', 14.007, 3.04, 15, 2, 'nonmetal'],
+		['O', 'Oxygen', 15.999, 3.44, 16, 2, 'nonmetal'],
+		['F', 'Fluorine', 18.998, 3.98, 17, 2, 'nonmetal'],
+		['Ne', 'Neon', 20.18, null, 18, 2, 'noble'],
+		['Na', 'Sodium', 22.99, 0.93, 1, 3, 'metal'],
+		['Mg', 'Magnesium', 24.305, 1.31, 2, 3, 'metal'],
+		['Al', 'Aluminum', 26.982, 1.61, 13, 3, 'metal'],
+		['Si', 'Silicon', 28.085, 1.9, 14, 3, 'metalloid'],
+		['P', 'Phosphorus', 30.974, 2.19, 15, 3, 'nonmetal'],
+		['S', 'Sulphur', 32.06, 2.58, 16, 3, 'nonmetal'],
+		['Cl', 'Chlorine', 35.45, 3.16, 17, 3, 'nonmetal'],
+		['Ar', 'Argon', 39.948, null, 18, 3, 'noble'],
+		['K', 'Potassium', 39.098, 0.82, 1, 4, 'metal'],
+		['Ca', 'Calcium', 40.078, 1.0, 2, 4, 'metal'],
+		['Sc', 'Scandium', 44.956, 1.36, 3, 4, 'metal'],
+		['Ti', 'Titanium', 47.867, 1.54, 4, 4, 'metal'],
+		['V', 'Vanadium', 50.941, 1.63, 5, 4, 'metal'],
+		['Cr', 'Chromium', 51.996, 1.66, 6, 4, 'metal'],
+		['Mn', 'Manganese', 54.938, 1.55, 7, 4, 'metal'],
+		['Fe', 'Iron', 55.845, 1.83, 8, 4, 'metal'],
+		['Co', 'Cobalt', 58.933, 1.88, 9, 4, 'metal'],
+		['Ni', 'Nickel', 58.693, 1.91, 10, 4, 'metal'],
+		['Cu', 'Copper', 63.546, 1.9, 11, 4, 'metal'],
+		['Zn', 'Zinc', 65.38, 1.65, 12, 4, 'metal'],
+		['Ga', 'Gallium', 69.723, 1.81, 13, 4, 'metal'],
+		['Ge', 'Germanium', 72.63, 2.01, 14, 4, 'metalloid'],
+		['As', 'Arsenic', 74.922, 2.18, 15, 4, 'metalloid'],
+		['Se', 'Selenium', 78.971, 2.55, 16, 4, 'nonmetal'],
+		['Br', 'Bromine', 79.904, 2.96, 17, 4, 'nonmetal'],
+		['Kr', 'Krypton', 83.798, null, 18, 4, 'noble'],
+		['Rb', 'Rubidium', 85.468, 0.82, 1, 5, 'metal'],
+		['Sr', 'Strontium', 87.62, 0.95, 2, 5, 'metal'],
+		['Y', 'Yttrium', 88.906, 1.22, 3, 5, 'metal'],
+		['Zr', 'Zirconium', 91.224, 1.33, 4, 5, 'metal'],
+		['Nb', 'Niobium', 92.906, 1.6, 5, 5, 'metal'],
+		['Mo', 'Molybdenum', 95.95, 2.16, 6, 5, 'metal'],
+		['Tc', 'Technetium', 98, 2.1, 7, 5, 'metal'],
+		['Ru', 'Ruthenium', 101.07, 2.2, 8, 5, 'metal'],
+		['Rh', 'Rhodium', 102.906, 2.28, 9, 5, 'metal'],
+		['Pd', 'Palladium', 106.42, 2.2, 10, 5, 'metal'],
+		['Ag', 'Silver', 107.868, 1.93, 11, 5, 'metal'],
+		['Cd', 'Cadmium', 112.414, 1.69, 12, 5, 'metal'],
+		['In', 'Indium', 114.818, 1.78, 13, 5, 'metal'],
+		['Sn', 'Tin', 118.71, 1.96, 14, 5, 'metal'],
+		['Sb', 'Antimony', 121.76, 2.05, 15, 5, 'metalloid'],
+		['Te', 'Tellurium', 127.6, 2.1, 16, 5, 'metalloid'],
+		['I', 'Iodine', 126.904, 2.66, 17, 5, 'nonmetal'],
+		['Xe', 'Xenon', 131.293, 2.6, 18, 5, 'noble'],
+		['Cs', 'Cesium', 132.905, 0.79, 1, 6, 'metal'],
+		['Ba', 'Barium', 137.327, 0.89, 2, 6, 'metal'],
+		['La', 'Lanthanum', 138.905, 1.1, 3, 8, 'metal'],
+		['Ce', 'Cerium', 140.116, 1.12, 4, 8, 'metal'],
+		['Pr', 'Praseodymium', 140.908, 1.13, 5, 8, 'metal'],
+		['Nd', 'Neodymium', 144.242, 1.14, 6, 8, 'metal'],
+		['Pm', 'Promethium', 145, null, 7, 8, 'metal'],
+		['Sm', 'Samarium', 150.36, 1.17, 8, 8, 'metal'],
+		['Eu', 'Europium', 151.964, null, 9, 8, 'metal'],
+		['Gd', 'Gadolinium', 157.25, 1.2, 10, 8, 'metal'],
+		['Tb', 'Terbium', 158.925, null, 11, 8, 'metal'],
+		['Dy', 'Dysprosium', 162.5, 1.22, 12, 8, 'metal'],
+		['Ho', 'Holmium', 164.93, 1.23, 13, 8, 'metal'],
+		['Er', 'Erbium', 167.259, 1.24, 14, 8, 'metal'],
+		['Tm', 'Thulium', 168.934, 1.25, 15, 8, 'metal'],
+		['Yb', 'Ytterbium', 173.045, null, 16, 8, 'metal'],
+		['Lu', 'Lutetium', 174.967, 1, 17, 8, 'metal'],
+		['Hf', 'Hafnium', 178.49, 1.3, 4, 6, 'metal'],
+		['Ta', 'Tantalum', 180.948, 1.5, 5, 6, 'metal'],
+		['W', 'Tungsten', 183.84, 1.7, 6, 6, 'metal'],
+		['Re', 'Rhenium', 186.207, 1.9, 7, 6, 'metal'],
+		['Os', 'Osmium', 190.23, 2.2, 8, 6, 'metal'],
+		['Ir', 'Iridium', 192.217, 2.2, 9, 6, 'metal'],
+		['Pt', 'Platinum', 195.084, 2.2, 10, 6, 'metal'],
+		['Au', 'Gold', 196.967, 2.4, 11, 6, 'metal'],
+		['Hg', 'Mercury', 200.592, 1.9, 12, 6, 'metal'],
+		['Tl', 'Thallium', 204.38, 1.8, 13, 6, 'metal'],
+		['Pb', 'Lead', 207.2, 1.8, 14, 6, 'metal'],
+		['Bi', 'Bismuth', 208.98, 1.9, 15, 6, 'metal'],
+		['Po', 'Polonium', 209, 2.0, 16, 6, 'metalloid'],
+		['At', 'Astatine', 210, 2.2, 17, 6, 'nonmetal'],
+		['Rn', 'Radon', 222, null, 18, 6, 'noble'],
+		['Fr', 'Francium', 223, 0.7, 1, 7, 'metal'],
+		['Ra', 'Radium', 226, 0.9, 2, 7, 'metal'],
+		['Ac', 'Actinium', 227, 1.1, 3, 9, 'metal'],
+		['Th', 'Thorium', 232.038, 1.3, 4, 9, 'metal'],
+		['Pa', 'Protactinium', 231.036, 1.5, 5, 9, 'metal'],
+		['U', 'Uranium', 238.029, 1.7, 6, 9, 'metal'],
+		['Np', 'Neptunium', 237, 1.3, 7, 9, 'metal'],
+		['Pu', 'Plutonium', 244, 1.3, 8, 9, 'metal'],
+		['Am', 'Americium', 243, null, 9, 9, 'metal'],
+		['Cm', 'Curium', 247, null, 10, 9, 'metal'],
+		['Bk', 'Berkelium', 247, null, 11, 9, 'metal'],
+		['Cf', 'Californium', 251, null, 12, 9, 'metal'],
+		['Es', 'Einsteinium', 252, null, 13, 9, 'metal'],
+		['Fm', 'Fermium', 257, null, 14, 9, 'metal'],
+		['Md', 'Mendelevium', 258, null, 15, 9, 'metal'],
+		['No', 'Nobelium', 259, null, 16, 9, 'metal'],
+		['Lr', 'Lawrencium', 262, null, 17, 9, 'metal'],
+		['Rf', 'Rutherfordium', 267, null, 4, 7, 'metal'],
+		['Db', 'Dubnium', 268, null, 5, 7, 'metal'],
+		['Sg', 'Seaborgium', 271, null, 6, 7, 'metal'],
+		['Bh', 'Bohrium', 274, null, 7, 7, 'metal'],
+		['Hs', 'Hassium', 269, null, 8, 7, 'metal'],
+		['Mt', 'Meitnerium', 276, null, 9, 7, 'unknown'],
+		['Ds', 'Darmstadtium', 281, null, 10, 7, 'unknown'],
+		['Rg', 'Roentgenium', 281, null, 11, 7, 'unknown'],
+		['Cn', 'Copernicium', 285, null, 12, 7, 'unknown'],
+		['Nh', 'Nihonium', 286, null, 13, 7, 'unknown'],
+		['Fl', 'Flerovium', 289, null, 14, 7, 'unknown'],
+		['Mc', 'Moscovium', 288, null, 15, 7, 'unknown'],
+		['Lv', 'Livermorium', 293, null, 16, 7, 'unknown'],
+		['Ts', 'Tennessine', 294, null, 17, 7, 'unknown'],
+		['Og', 'Oganesson', 294, null, 18, 7, 'unknown'],
+	].map(([symbol, name, mass, pull, column, row, kind], i) => ({ number: i + 1, symbol, name, mass, pull, column, row, kind }));
+	const BY = Object.fromEntries(LIST.map(one => [one.symbol, one]));
+
+	// Which ones don't fall apart, by how many protons, up to 10: how many neutrons they have
+	const STEADY = [[], [0, 1], [1, 2], [3, 4], [5], [5, 6], [6, 7], [7, 8], [8, 9, 10], [10], [10, 11, 12]];
+
+	// How badly each metal wants to give up electrons, in volts (standard reduction potentials at 25 °C): the lower, the keener
+	const METALS = { Mg: -2.37, Al: -1.66, Zn: -0.76, Fe: -0.44, Ni: -0.26, Pb: -0.13, Cu: 0.34, Ag: 0.8, Au: 1.5 };
+
+	// Grams that dissolve in 100 g of water, at 0, 20, 40, 60, 80 and 100 °C
+	const DISSOLVES = { halite: ['Halite (NaCl)', [35.7, 36, 36.6, 37.3, 38.4, 39.8]], sylvite: ['Sylvite (KCl)', [28, 34.2, 40.1, 45.8, 51.3, 56.3]], nitre: ['Nitre (KNO₃)', [13.3, 31.6, 63.9, 110, 169, 246]] };
+
+	// Acids and bases: name, K at 25 °C, if it's a base, if it's strong
+	const ACIDS = { hydrochloric: ['Hydrochloric acid', null, false], acetic: ['Vinegar (acetic acid)', 1.75e-5, false], carbonic: ['Carbonic acid (fizzy water, rain)', 4.45e-7, false], hydrofluoric: ['Hydrofluoric acid', 6.8e-4, false], lye: ['Lye (sodium hydroxide)', null, true], ammonia: ['Ammonia', 1.77e-5, true] };
+
+	// Common ions: symbol, charge, name
+	const PLUS = [['Na', 1, 'sodium'], ['K', 1, 'potassium'], ['Ag', 1, 'silver'], ['Mg', 2, 'magnesium'], ['Ca', 2, 'calcium'], ['Ba', 2, 'barium'], ['Zn', 2, 'zinc'], ['Al', 3, 'aluminum'], ['Fe', 2, 'iron(II)'], ['Fe', 3, 'iron(III)'], ['Cu', 2, 'copper(II)']], MINUS = [['Cl', 1, 'chloride'], ['F', 1, 'fluoride'], ['O', 2, 'oxide'], ['S', 2, 'sulphide'], ['OH', 1, 'hydroxide'], ['NO3', 1, 'nitrate'], ['CO3', 2, 'carbonate'], ['SO4', 2, 'sulphate'], ['PO4', 3, 'phosphate']];
+
+	// Straight chains of carbon: name, boiling point in °C
+	const CHAINS = [['Methane', -161.5], ['Ethane', -88.6], ['Propane', -42.1], ['Butane', -0.5], ['Pentane', 36.1], ['Hexane', 68.7], ['Heptane', 98.4], ['Octane', 125.7], ['Nonane', 150.8], ['Decane', 174.1]];
+
+	return { LIST, BY, STEADY, METALS, DISSOLVES, ACIDS, PLUS, MINUS, CHAINS };
+})();
