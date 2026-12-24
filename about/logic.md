@@ -27,6 +27,8 @@ The lessons, practice and tabs work the same way in every guide. That part is sh
 
 ## Where it comes from
 
+The tests check the logic itself. The stories and studies were written from general knowledge, and not looked up.
+
 - **Statements and tables:** ordinary two-valued logic. Every row is worked out, so nothing is looked up.
 - **Groups:** it tries every way of filling the eight parts of three circles. “All” and “no” don't promise there are any, as in modern logic.
 - **Evidence:** Bayes' rule.
