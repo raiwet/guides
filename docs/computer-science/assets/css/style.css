@@ -1,0 +1,18 @@
+/* The tool's own colours. look.js swaps in the site's when you come from raiwet.ca. The drawings' colours are in learn-parts.css. */
+@layer tool {  /* after the shared layers, before states (see tool.css) */
+
+:where(html) { --brand: #0f6673; }
+@media (prefers-color-scheme: dark) { :where(html) { --brand: #83d3e0; } }
+
+/* Lights, code and roads */
+.bulb { stroke: color-mix(in srgb, var(--text) 40%, var(--bg)); stroke-width: 1.4; }
+.bulb-on { fill: #ffc93c; }
+.figure .mono, .letters { font-family: ui-monospace, Menlo, Consolas, monospace; }
+.figure .code { fill: var(--text); font-size: 12.5px; }
+.figure .code-small { font-size: 11px; }
+.figure .big { font-size: 20px; }
+.wide-road { stroke-width: 6; }
+.letters { font-size: 0.95rem; overflow-wrap: anywhere; }
+.mono-table td:nth-child(2) { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.9rem; white-space: nowrap; }
+
+}
