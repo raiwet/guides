@@ -1,0 +1,15 @@
+/* The tool's own colours. look.js swaps in the site's when you come from raiwet.ca. The drawings' colours are in learn-parts.css. */
+@layer tool {  /* after the shared layers, before states (see tool.css) */
+
+:where(html) { --brand: #8f2d2d; }
+@media (prefers-color-scheme: dark) { :where(html) { --brand: #f0a79e; } }
+
+/* Ground and what's in it. Pale, with dark marks, by day and by night */
+.ground { fill: #d4c6ae; } .waste { fill: #bcae98; } .clay { fill: #b3a79b; } .sandy { fill: #ecdcab; } .gravel { fill: #dcc08e; } .salt { fill: #f3c8d8; }
+.ore { fill: #e0963c; } .ore-block { fill: #dcb57e; } .rich { fill: #d9822b; } .sky { fill: var(--bg); } .hole { fill: #4b453d; }
+.brine { fill: #9fd2ef; } .brine-1 { fill: #b5dcf0; } .brine-2 { fill: #86c5de; } .brine-3 { fill: #6fc3b4; }
+.pipe { fill: #6e6a66; } .truck { fill: #f0b429; stroke: var(--ink); stroke-width: 1; }
+.frame { fill: none; stroke: #6e6a66; stroke-width: 5; stroke-linejoin: round; }
+.ink-dark { stroke: var(--ink); }
+.figure .bar-value-end { fill: var(--text); font-size: 13px; font-weight: 700; text-anchor: end; }
+}

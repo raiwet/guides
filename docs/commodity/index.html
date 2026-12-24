@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<!--
+	Commodity Guide: raiwet.ca/commodity-guide/
+	Learn what gets mined and why: how each thing is dug up, refined, priced and sold, who makes it,
+	and what a mine really gets paid. Practise it, look things up, and do the sums.
+
+	There are no live prices: you type your own. Everything happens on your device. Nothing is sent,
+	and the Content-Security-Policy below stops the page from making data requests. Lessons done,
+	scores and what's typed in are kept on this device.
+
+	What's known about each one is in commodities.js, and the sums in money.js. The drawings are in
+	figures.js, the lessons in lessons.js (and what you play with in them in explorers.js), the
+	problems in practice.js, and the tools in app.js. The lessons, practice and tabs work the same
+	way in every guide: that's the shared learn.js and learn-parts.js.
+-->
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; worker-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+		<title>Commodity Guide</title>
+		<meta name="description" content="Learn what gets mined and why, from scratch: how each thing is dug up, refined, priced and sold, who makes it, and what a mine really gets paid.">
+		<!-- How the link looks when shared (Teams, Outlook, Messages, LinkedIn…) -->
+		<meta property="og:type" content="website">
+		<meta property="og:site_name" content="Michael Raiwet">
+		<meta property="og:locale" content="en_CA">
+		<meta property="og:url" content="https://raiwet.ca/commodity-guide/">
+		<meta property="og:title" content="Commodity Guide">
+		<meta property="og:description" content="Learn what gets mined and why, from scratch: how each thing is dug up, refined, priced and sold, who makes it, and what a mine really gets paid.">
+		<meta property="og:image" content="https://raiwet.ca/commodity-guide/assets/png/share.png">
+		<meta property="og:image:width" content="1200">
+		<meta property="og:image:height" content="630">
+		<meta property="og:image:alt" content="Commodity Guide icon">
+		<meta name="twitter:card" content="summary_large_image">
+
+		<link rel="icon" type="image/png" sizes="192x192" href="assets/png/icon.png">  <!-- home screens need a PNG -->
+		<link rel="icon" type="image/svg+xml" href="assets/svg/icon.svg">
+		<link rel="apple-touch-icon" href="assets/png/icon.png">
+		<link rel="manifest" href="manifest.webmanifest">  <!-- installable as an app -->
+		<meta name="theme-color" content="#8f2d2d">
+		<link rel="stylesheet" href="/projects/assets/css/2026-12-23/scroll.css">
+		<link rel="stylesheet" href="/projects/assets/css/2026-12-23/tool.css">
+		<link rel="stylesheet" href="/projects/assets/css/2026-12-23/popup.css">
+		<link rel="stylesheet" href="/projects/assets/css/2026-12-23/learn.css">  <!-- lessons, practice and tools -->
+		<link rel="stylesheet" href="/projects/assets/css/2026-12-23/learn-parts.css">  <!-- their drawings -->
+		<script defer src="/projects/assets/js/2026-12-23/popup.js"></script>  <!-- the Guide pop-up -->
+		<link rel="stylesheet" href="assets/css/style.css">
+		<script src="/projects/assets/js/2026-12-23/store.js"></script>  <!-- a second copy of what's saved on this device -->
+		<script src="/projects/assets/js/2026-12-23/look.js"></script>  <!-- the site's look, when opened from raiwet.ca -->
+		<script src="/projects/assets/js/2026-12-23/remember.js" data-remember="view"></script>  <!-- after a refresh: the same tab, and the same place on the page -->
+		<script src="/projects/assets/js/2026-12-23/pin.js" defer></script>  <!-- the tabs stay at the top while scrolling -->
+		<script src="/projects/assets/js/2026-12-23/guide.js" defer></script>  <!-- the Guide: contents on the left, topics on the right -->
+		<script src="/projects/assets/js/2026-12-23/install.js" defer></script>  <!-- works offline, and can be installed -->
+	</head>
+	<body>
+		<nav class="nav" id="site-nav" data-logo></nav>
+
+		<main class="tool">
+			<img class="logo" src="assets/svg/icon.svg" alt="">
+			<h1>Commodity Guide</h1>
+
+			<div class="pin">
+				<div class="choices views" id="tabs" role="radiogroup" aria-label="View">
+					<label><input type="radio" name="view" value="learn" checked><span>Learn</span></label>
+					<label><input type="radio" name="view" value="practice"><span>Practice</span></label>
+					<label><input type="radio" name="view" value="tools"><span>Tools</span></label>
+				</div>
+			</div>
+
+			<div id="view-learn">
+				<div id="lesson-list"></div>
+				<div id="lesson" hidden></div>
+			</div>
+
+			<div id="view-practice" hidden>
+				<label for="practice-kind">What to practise</label>
+				<select id="practice-kind"></select>
+				<div id="problem"></div>
+			</div>
+
+			<div id="view-tools" hidden>
+				<div class="choices" id="tool-names" role="radiogroup" aria-label="Tool"></div>
+				<p id="tool-about"></p>
+				<div id="tool-body">
+					<div id="tool-fields"></div>
+					<div id="tool-answer" aria-live="polite"></div>
+				</div>
+			</div>
+
+			<div class="foot">
+				<button type="button" id="open-guide"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg><span>Guide</span></button>
+			</div>
+			<dialog id="guide" aria-labelledby="guide-title">
+				<div class="dialog-head"><h2 id="guide-title">Guide</h2><button type="button" data-close>Done</button></div>
+				<div class="dialog-body">
+					<section class="part">
+						<h3>How to use this</h3>
+						<p><b>Learn</b> starts from nothing and builds up. <b>Practice</b> makes a new problem every time, and tells you what a wrong answer likely mixed up. <b>Tools</b> looks up any of 37 commodities, compares two, and does the sums.</p>
+						<p>For how these end up in the ground, and what the deposits look like, see the Deposit Guide.</p>
+					</section>
+					<section class="part">
+						<h3>Prices</h3>
+						<p>There aren’t any here, because they change every day. Where a sum needs one, you type it. Prices in the lessons and problems are <b>made-up round numbers</b>.</p>
+						<p>To look up a real one: LME or COMEX for most metals, Kitco for precious ones, and Cameco’s site for uranium.</p>
+					</section>
+					<section class="part">
+						<h3>Words you’ll see everywhere</h3>
+						<ul>
+						<li><b>Ore:</b> rock that pays to dig up</li>
+						<li><b>Concentrate:</b> ore with most of the waste rock taken out</li>
+						<li><b>Tailings:</b> what’s left after, as wet, fine sand</li>
+						<li><b>Spot:</b> the price for delivery now</li>
+						<li><b>By-product:</b> something that comes along with what you’re really after</li>
+						<li><b>NSR, or net smelter return:</b> what the mine gets, after the smelter’s cut and the trucking</li>
+						</ul>
+					</section>
+					<section class="part">
+						<h3>Not advice</h3>
+						<p>This is for learning how mining and its markets work. It isn’t advice on what to buy or sell, and it leaves out taxes, currency and plenty else.</p>
+					</section>
+					<section class="part">
+						<h3>Where it comes from</h3>
+						<ul>
+						<li><b>Who mines what:</b> the U.S. Geological Survey’s Mineral Commodity Summaries 2026, with 2025 estimates</li>
+						<li><b>Uranium:</b> the World Nuclear Association, for 2025</li>
+						<li><b>Oil, gas and coal:</b> the Energy Institute’s Statistical Review, rounded</li>
+						<li><b>Who refines what:</b> the International Energy Agency and the USGS</li>
+						<li><b>Recycling:</b> the United Nations’ Recycling Rates of Metals. It’s from 2011, and still the main one</li>
+						<li><b>Critical lists:</b> Canada’s from 2024, and the United States’ from 2025</li>
+						<li><b>Usual smelter terms:</b> Queensland’s royalty guide</li>
+						<li><b>Atomic weights:</b> the standard ones</li>
+						</ul>
+					</section>
+					<section class="part">
+						<h3>Privacy</h3>
+						<p>Everything happens on your device. The lessons you’ve done, your scores and what you type are kept on this device, and never sent anywhere.</p>
+					</section>
+				</div>
+			</dialog>
+		</main>
+		<script src="/projects/assets/js/2026-12-23/learn-parts.js"></script>  <!-- what the drawings, problems and tools share with other guides -->
+		<script src="assets/js/commodities.js"></script>
+		<script src="assets/js/money.js"></script>
+		<script src="assets/js/figures.js"></script>
+		<script src="assets/js/practice.js"></script>
+		<script src="assets/js/explorers.js"></script>
+		<script src="assets/js/lessons.js"></script>
+		<script src="/projects/assets/js/2026-12-23/learn.js"></script>  <!-- the lessons, practice and tabs, shared with the other guides -->
+		<script src="assets/js/app.js"></script>
+	</body>
+</html>
