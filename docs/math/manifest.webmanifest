@@ -1,0 +1,29 @@
+{
+	"id": "/math-guide/",
+	"name": "Math Guide",
+	"short_name": "Math",
+	"description": "Learn math from scratch, practise it, and use it: percents, equations, triangles, growth, statistics, calculus and linear algebra.",
+	"start_url": "/math-guide/",
+	"scope": "/math-guide/",
+	"display": "standalone",
+	"background_color": "#ffffff",
+	"theme_color": "#6a3f8f",
+	"icons": [
+		{
+			"src": "assets/png/icon.png",
+			"sizes": "192x192",
+			"type": "image/png"
+		},
+		{
+			"src": "assets/png/icon-512.png",
+			"sizes": "512x512",
+			"type": "image/png"
+		},
+		{
+			"src": "assets/png/icon-maskable.png",
+			"sizes": "512x512",
+			"type": "image/png",
+			"purpose": "maskable"
+		}
+	]
+}
