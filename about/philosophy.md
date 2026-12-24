@@ -26,7 +26,7 @@ The lessons, practice and tabs work the same way in every guide. That part is sh
 
 ## Where it comes from
 
-- **Ideas, dates and books:** checked against ordinary reference works, mainly the *Stanford Encyclopedia of Philosophy*. Ideas are paraphrased, and only a few well-known phrases are quoted.
+- **Ideas, dates and books:** as they're usually taught. Most of this was written from general knowledge, and not looked up one by one, so check anything you mean to rely on. The *Stanford Encyclopedia of Philosophy* (free online) is the place to do it. Ideas are paraphrased, and only a few well-known phrases are quoted.
 - **Old dates:** rounded. The Buddha's follow the later dating that most scholars now use.
 - **The trolley:** Philippa Foot (1967) and Judith Jarvis Thomson (1976 and 1985).
 - **Most philosophers lean to compatibilism:** the PhilPapers survey of 2020.
