@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<!--
+	Till Guide: raiwet.ca/till-guide/
+	For learning to read diamictons (unsorted mixes of mud, sand and stones). It goes through what
+	to look at, weighs the clues for till, debris flow and dropstone mud, and writes it up.
+
+	Everything happens on your device. Nothing is sent, and the Content-Security-Policy below
+	stops the page from making data requests. What's picked is kept until the tab is closed.
+
+	The clues and what they mean are in clues.js, the drawings are in drawings.js, and the page
+	is in app.js.
+-->
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; worker-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+		<title>Till Guide</title>
+		<meta name="description" content="Learn to read a diamicton: what to look at, what each clue means, and how to write it up.">
+		<!-- How the link looks when shared (Teams, Outlook, Messages, LinkedIn…) -->
+		<meta property="og:type" content="website">
+		<meta property="og:site_name" content="Michael Raiwet">
+		<meta property="og:locale" content="en_CA">
+		<meta property="og:url" content="https://raiwet.ca/till-guide/">
+		<meta property="og:title" content="Till Guide">
+		<meta property="og:description" content="Learn to read a diamicton: what to look at, what each clue means, and how to write it up.">
+		<meta property="og:image" content="https://raiwet.ca/till-guide/assets/png/share.png">
+		<meta property="og:image:width" content="1200">
+		<meta property="og:image:height" content="630">
+		<meta property="og:image:alt" content="Till Guide icon">
+		<meta name="twitter:card" content="summary_large_image">
+
+		<link rel="icon" type="image/png" sizes="192x192" href="assets/png/icon.png">  <!-- home screens need a PNG -->
+		<link rel="icon" type="image/svg+xml" href="assets/svg/icon.svg">
+		<link rel="apple-touch-icon" href="assets/png/icon.png">
+		<link rel="manifest" href="manifest.webmanifest">  <!-- installable as an app -->
+		<meta name="theme-color" content="#3f5b77">
+		<link rel="stylesheet" href="/projects/assets/css/2026-12-23/scroll.css">
+		<link rel="stylesheet" href="/projects/assets/css/2026-12-23/tool.css">
+		<link rel="stylesheet" href="/projects/assets/css/2026-12-23/popup.css">
+		<script defer src="/projects/assets/js/2026-12-23/popup.js"></script>  <!-- the Guide pop-up -->
+		<link rel="stylesheet" href="assets/css/style.css">
+		<script src="/projects/assets/js/2026-12-23/store.js"></script>  <!-- a second copy of what's saved on this device -->
+		<script src="/projects/assets/js/2026-12-23/look.js"></script>  <!-- the site's look, when opened from raiwet.ca -->
+		<script src="/projects/assets/js/2026-12-23/remember.js" data-remember="view"></script>  <!-- after a refresh: the same tab, and the same place on the page -->
+		<script src="/projects/assets/js/2026-12-23/choices.js"></script>  <!-- tap a picked answer again to unpick it -->
+		<script src="/projects/assets/js/2026-12-23/pin.js" defer></script>  <!-- the tabs stay at the top while scrolling -->
+		<script src="/projects/assets/js/2026-12-23/guide.js" defer></script>  <!-- the Guide: contents on the left, topics on the right -->
+		<script src="/projects/assets/js/2026-12-23/install.js" defer></script>  <!-- works offline, and can be installed -->
+	</head>
+	<body>
+		<nav class="nav" id="site-nav" data-logo></nav>
+
+		<main class="tool">
+			<img class="logo" src="assets/svg/icon.svg" alt="">
+			<h1>Till Guide</h1>
+
+			<div class="pin">
+				<div class="choices views" id="tabs" role="radiogroup" aria-label="Step">
+					<label><input type="radio" name="view" value="look" checked><span>Look</span></label>
+					<label><input type="radio" name="view" value="weigh"><span>Weigh</span></label>
+					<label><input type="radio" name="view" value="describe"><span>Describe</span></label>
+				</div>
+			</div>
+
+			<div id="view-look">
+				<label for="feature-jump">What to look at</label>
+				<select id="feature-jump"></select>
+				<div aria-live="polite">
+					<h2 id="feature-name"></h2>
+					<p id="feature-ask"></p>
+					<p id="feature-why"></p>
+				</div>
+				<div id="feature-choices"></div>
+				<div id="feature-meaning" aria-live="polite"></div>
+				<div class="row" id="feature-buttons">
+					<button type="button" id="feature-back">Back</button>
+					<button type="button" id="feature-next">Next</button>
+					<button type="button" id="undo" hidden>Undo starting over</button>
+				</div>
+			</div>
+
+			<div id="view-weigh" hidden>
+				<div class="panel" aria-live="polite">
+					<h2 id="verdict"></h2>
+					<p id="verdict-note"></p>
+					<ul id="verdict-notes"></ul>
+				</div>
+				<section id="check-next">
+					<h2>What to check next</h2>
+					<p id="check-next-why"></p>
+					<button type="button" id="check-next-go">Look at that</button>
+				</section>
+				<div id="origins"></div>
+			</div>
+
+			<div id="view-describe" hidden>
+				<section class="panel">
+					<h2>Facies code</h2>
+					<p id="code"></p>
+					<dl id="code-parts"></dl>
+					<p id="code-note" class="muted"></p>
+				</section>
+				<section>
+					<h2>Two more things to note</h2>
+					<div class="fields">
+						<div><label for="colour">Colour, damp</label><input type="text" id="colour" autocomplete="off" placeholder="olive grey, 5Y 4/2"></div>
+						<div><label for="rocks">Kinds of rock in it</label><input type="text" id="rocks" autocomplete="off" placeholder="granite, dolostone, shale"></div>
+					</div>
+				</section>
+				<section>
+					<h2>Written up</h2>
+					<p id="written"></p>
+					<button type="button" class="main" id="copy">Copy</button>
+				</section>
+			</div>
+
+			<div class="foot">
+				<button type="button" id="open-guide"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg><span>Guide</span></button>
+				<button type="button" id="start-over">Start over</button>
+			</div>
+			<dialog id="guide" aria-labelledby="guide-title">
+				<div class="dialog-head"><h2 id="guide-title">Guide</h2><button type="button" data-close>Done</button></div>
+				<div class="dialog-body">
+					<section class="part">
+						<h3>What a diamicton is</h3>
+						<p>A <b>diamicton</b> is any unsorted mix of mud, sand and stones. The word only says what it looks like. <b>Till</b> is a diamicton put down by a glacier, so calling something till is already an interpretation.</p>
+						<p>That’s why it’s worth describing first and deciding second. If you write “till” and turn out to be wrong, nobody can tell what you really saw.</p>
+					</section>
+					<section class="part">
+						<h3>How to use this</h3>
+						<b>Look</b> takes you through one feature at a time. Pick what you see, read what it means, and skip what you can’t see. <b>Weigh</b> sorts your clues for and against each origin, and suggests what to check next. <b>Describe</b> turns them into a code and a description you can copy into a log.
+						<p>No exposure handy? Pick features from a photo or a core box, or make some up and see how the answer shifts.</p>
+					</section>
+					<section class="part">
+						<h3>The three origins</h3>
+						<b>Till</b> here means till laid down under moving ice, now often called traction till. Older books split it into lodgement and deformation till, but the two usually happen together and are hard to tell apart.
+						<b>Melt-out till</b> is let down gently as buried ice melts. It can keep faint layers, and it’s hard to prove. <b>Flow till</b> slid off the ice as a debris flow, so many people don’t count it as till at all.
+						<b>Debris flows</b> also happen on mountainsides, volcanoes and riverbanks that never saw a glacier.
+						<b>Dropstone mud</b> settles in lakes and seas. The stones come from icebergs or floating ice.
+						<b>Glacitectonite</b> is older sediment or rock that a glacier sheared, but that still shows some of its first layers.
+					</section>
+					<section class="part">
+						<h3>How clues are weighed</h3>
+						<p>Each clue counts as strong, fair or weak, for or against. Those weights are this tool’s own judgement, based on published descriptions. There’s no official scale, and geologists disagree about some of them.</p>
+						<p>It says “leans towards” or “points to”, and never “is”. When two origins are close, it says so. That’s often the honest answer.</p>
+					</section>
+					<section class="part">
+						<h3>Clues that fool people</h3>
+						<ul>
+							<li><b>Aligned stones</b> are famous as a sign of till. But when people have measured both, tills and debris flows overlap.</li>
+							<li><b>Hardness</b> can come from drying out, and glaciers can squeeze lake mud too.</li>
+							<li><b>Scratched stones</b> show where the stones have been, not how they got here. A debris flow off a glacier is full of them.</li>
+							<li><b>A smeared face</b> looks massive. Scrape it clean, and let it dry a little so layers show up.</li>
+							<li><b>One spot isn’t enough.</b> Follow the layer sideways as far as you can.</li>
+						</ul>
+					</section>
+					<section class="part">
+						<h3>Facies codes</h3>
+						<p>A short code for logs, from Eyles, Eyles and Miall (1983). <b>D</b> is diamicton. The next letter is what holds it up: <b>m</b> for matrix, <b>c</b> for clasts. The third is its layering: <b>m</b> massive, <b>s</b> stratified, <b>g</b> graded, <b>l</b> laminated.</p>
+						<p>An ending in brackets adds what you found: <b>(s)</b> sheared, <b>(r)</b> resedimented by flow, <b>(c)</b> worked by currents, <b>(p)</b> with a clast pavement. So <b>Dmm(s)</b> is a massive, matrix-supported, sheared diamicton. The laminated and pavement letters were added by later workers, so say which list you used.</p>
+					</section>
+					<section class="part">
+						<h3>Staying safe</h3>
+						<p>Fresh banks and trenches can fall without warning, and diamicton often stands steep right up until it does. Don’t stand under one or go into an unsupported trench. Wear eye protection when you use acid or a hammer.</p>
+					</section>
+					<section class="part">
+						<h3>Privacy</h3>
+						<p>Everything happens on your device. What you pick stays until you close the tab, and is never sent anywhere.</p>
+					</section>
+				</div>
+			</dialog>
+		</main>
+		<script src="assets/js/clues.js"></script>
+		<script src="assets/js/drawings.js"></script>
+		<script src="assets/js/app.js"></script>
+	</body>
+</html>
