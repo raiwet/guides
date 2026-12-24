@@ -32,7 +32,7 @@ The lessons, practice and tabs work the same way in every guide. That part is sh
 - **How uneven:** Gallagher's least squares index. **Parties that count:** Laakso and Taagepera's effective number.
 - **Coalitions:** the Banzhaf power index.
 - **Polls:** 1.96 standard errors, for a simple random sample. That real misses are about twice as big is from Shirani-Mehr and others, 2018.
-- **Ideas:** Weber, Hobbes, Locke, Rousseau, Duverger, Downs, Olson, Ostrom, Arrow and Linz, as they're usually taught.
+- **Ideas:** written from general knowledge, and not looked up one by one: Weber, Hobbes, Locke, Rousseau, Duverger, Downs, Olson, Ostrom, Arrow and Linz, as they're usually taught.
 - **Canada's votes:** Elections Canada, 2025.
 
 The four-party example, the campus vote, the 25 voters, and the comparison of revolutions are made up, to show the ideas. It's meant to be fair to every side. If something isn't, that's a mistake to fix.
