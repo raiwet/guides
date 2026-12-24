@@ -1,0 +1,29 @@
+{
+	"id": "/commodity-guide/",
+	"name": "Commodity Guide",
+	"short_name": "Commodity",
+	"description": "Learn what gets mined and why, from scratch: how each thing is dug up, refined, priced and sold, who makes it, and what a mine really gets paid.",
+	"start_url": "/commodity-guide/",
+	"scope": "/commodity-guide/",
+	"display": "standalone",
+	"background_color": "#ffffff",
+	"theme_color": "#8f2d2d",
+	"icons": [
+		{
+			"src": "assets/png/icon.png",
+			"sizes": "192x192",
+			"type": "image/png"
+		},
+		{
+			"src": "assets/png/icon-512.png",
+			"sizes": "512x512",
+			"type": "image/png"
+		},
+		{
+			"src": "assets/png/icon-maskable.png",
+			"sizes": "512x512",
+			"type": "image/png",
+			"purpose": "maskable"
+		}
+	]
+}
