@@ -26,8 +26,10 @@ The lessons, practice and tabs work the same way in every guide. That part is sh
 
 ## Where it comes from
 
-- **Dates:** standard reference dates. Old ones are rounded, and several are argued over (Stonehenge, Hammurabi, the Buddha).
-- **World population:** rounded from the History Database of the Global Environment (HYDE) and United Nations estimates.
+Most of this was written from general knowledge, and not looked up one by one, so check anything you mean to rely on. The sources named here are where to check.
+
+- **Dates:** the usual ones. Old ones are rounded, and several are argued over (Stonehenge, Hammurabi, the Buddha).
+- **World population:** rounded, and close to the History Database of the Global Environment (HYDE) and United Nations estimates.
 - **The slave trade:** the SlaveVoyages database: about 12.5 million taken, and 10.7 million who lived through the crossing.
 - **The Holocaust and the world wars:** the United States Holocaust Memorial Museum, and figures most historians use.
 - **Calendars:** the usual day-number sums for the Julian and Gregorian calendars. The tests check them against known dates and against JavaScript's own.
