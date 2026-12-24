@@ -19,7 +19,9 @@ Live at **[raiwet.ca/structure-guide](https://raiwet.ca/structure-guide/)**, ser
 | `docs/assets/js/lessons.js` | The lessons, in order. To add or change one, start here |
 | `docs/assets/js/explorers.js` | What you play with in the lessons |
 | `docs/assets/js/practice.js` | The kinds of practice problem |
-| `docs/assets/js/app.js` | The page itself |
+| `docs/assets/js/app.js` | The tools, and turning the block |
+
+The lessons, practice and tabs work the same way in every guide. That part is shared: `learn.js` and `learn.css`, on the main site.
 
 ## How it's checked
 
@@ -51,8 +53,8 @@ npx playwright test
 It also loads files shared by all the tools from the main site (raiwet.github.io), by
 dated release. This one uses **2026-12-23**:
 
-- `/projects/assets/css/2026-12-23/`: `tool.css` (the base look), `popup.css` (the Guide pop-up) and `scroll.css` (scroll bars)
-- `/projects/assets/js/2026-12-23/`: `look.js`, `remember.js`, `pin.js`, `guide.js`, `popup.js`, `install.js` and `store.js`
+- `/projects/assets/css/2026-12-23/`: `tool.css` (the base look), `popup.css` (the Guide pop-up), `learn.css` (lessons, practice and tools) and `scroll.css` (scroll bars)
+- `/projects/assets/js/2026-12-23/`: `look.js`, `remember.js`, `pin.js`, `guide.js`, `popup.js`, `learn.js`, `install.js` and `store.js`
 
 To move it to a newer release, change `2026-12-23` in `docs/index.html` and `docs/sw.js`, and check
 the tool still looks and works right. Details are in the main site's `docs/projects/assets/README.md`.

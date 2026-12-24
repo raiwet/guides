@@ -1,17 +1,13 @@
 (function () {
-	const $ = id => document.getElementById(id);
-	const el = (tag, set, ...inside) => { const made = Object.assign(document.createElement(tag), set); made.append(...inside); return made; };
-	const html = (tag, className, words) => el(tag, { className, innerHTML: words });  // only ever this tool's own words
 	const { three } = Practice, whole = Math.round;
 
-	// ── What's kept on this device: lessons done, problems tried, and what's typed into the tools ──
-	const STORAGE_KEY = 'structure-guide', START = { v: 1, lesson: '', done: {}, tried: {}, kind: '', typed: {}, net: [] };
-	let data = { ...START };
-	try { data = { ...START, ...JSON.parse(localStorage.getItem(STORAGE_KEY)) }; } catch (e) {}
-	const keep = () => { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); } catch (e) {} };
+	const figures = (specs, turned) => specs.flatMap(spec => spec.block ? [figure(spec, turned), hint()] : [figure(spec)]);
+	// The lessons, the problems and the tabs are the shared part of every guide: learn.js
+	const { $, el, data, keep, start, number, isIn, box, pills, result, problem, showTool, showAnswer } = Learn({ key: 'structure-guide', more: { net: [] }, drawings: figures });
 
 	// ── A drawing. A block can be turned, by dragging it or with the arrow keys ──
-	function figure(spec, turned = { by: 335 }) {
+	function figure(spec, turned = {}) {
+		turned.by ??= 335;  // the compass direction you're looking
 		const [kind] = Object.keys(spec), made = el('figure', { className: 'figure' });
 		const draw = () => { made.innerHTML = Figures[kind](kind === 'block' ? { ...spec.block, turn: turned.by } : spec[kind]); };
 		draw();
@@ -29,81 +25,9 @@
 		return made;
 	}
 	const hint = () => el('p', { className: 'figure-hint muted', textContent: 'Drag the block to turn it.' });
-	const figures = specs => specs.flatMap(spec => spec.block ? [figure(spec), hint()] : [figure(spec)]);
 
-	// ── Something to play with, in a lesson ──────
-	let explorers = 0;
-	function explorer({ explore, start }) {
-		const { controls, show } = Explorers[explore], values = Object.fromEntries(controls.map(({ id, options, from }) => [id, start[id] ?? (options ? options[0][0] : from)])), number = ++explorers;
-		const pictures = el('div', { className: 'explorer-figures' }), words = el('p', { className: 'explorer-words' }), turned = { by: 335 };
-		words.setAttribute('role', 'status');
-		const draw = () => { const made = show(values); pictures.replaceChildren(...made.figures.flatMap(spec => spec.block ? [figure(spec, turned), hint()] : [figure(spec)])); words.innerHTML = made.words; };
-		const boxes = controls.map(({ id, name, from, to, step, options, show = value => `${value}\u00b0` }) => {
-			if (options) return el('div', { className: 'explorer-pick' }, el('b', { textContent: name }), el('div', { className: 'choices' }, ...options.map(([value, label]) => el('label', {}, el('input', { type: 'radio', name: `explorer-${number}-${id}`, value, checked: values[id] === value, onchange: () => { values[id] = value; draw(); } }), el('span', { textContent: label })))));
-			const said = el('output', { textContent: show(values[id]) }), slider = el('input', { type: 'range', min: from, max: to, step, value: values[id] });
-			slider.addEventListener('input', () => { values[id] = Number(slider.value); said.textContent = show(values[id]); draw(); });
-			return el('label', { className: 'slider' }, el('span', {}, name, said), slider);
-		});
-		draw();
-		return el('div', { className: 'explorer' }, pictures, words, el('div', { className: 'sliders' }, ...boxes));
-	}
-
-	// ── A question with answers to pick from. done(right) is called once, for the first pick ──
-	function question(choices, done, after = () => []) {
-		const answer = el('div', { className: 'answer' });
-		answer.setAttribute('aria-live', 'polite');
-		const buttons = choices.map(({ text, right, why }) => el('button', { type: 'button', className: 'answer-choice', textContent: text, onclick() {
-			buttons.forEach((button, i) => { button.disabled = true; if (choices[i].right) button.classList.add('answer-right'); });
-			if (!right) this.classList.add('answer-wrong');
-			answer.replaceChildren(el('p', {}, el('b', { textContent: right ? 'Yes. ' : 'Not quite. ' }), why), ...after(right));
-			done(right);
-		} }));
-		return [el('div', { className: 'answer-choices' }, ...buttons), answer];
-	}
-
-	// ── Learn ────────────────────────────────────
-	function showLessons() {
-		const lesson = Lessons.find(data.lesson);
-		$('lesson-list').hidden = Boolean(lesson);
-		$('lesson').hidden = !lesson;
-		if (lesson) return showLesson(lesson);
-		const count = Lessons.LIST.filter(({ id }) => data.done[id]).length, next = Lessons.LIST.find(({ id }) => !data.done[id]);
-		$('lesson-list').replaceChildren(el('p', { textContent: count === 0 ? 'Start at the top and assume you know nothing. Each lesson takes a few minutes and has something to play with.' : count === Lessons.LIST.length ? 'That\u2019s all of them. Keep them fresh with Practice.' : `${count} of ${Lessons.LIST.length} done.` }),
-			...(next && count ? [el('button', { type: 'button', className: 'main', textContent: `Next: ${next.title}`, onclick: () => openLesson(next.id) })] : []),
-			...Lessons.PARTS.map(({ title, lessons }) => el('section', {}, el('h2', { textContent: title }), el('ol', { className: 'lessons' }, ...lessons.map(({ id, title, about }) => el('li', {}, el('button', { type: 'button', className: `lesson-row${data.done[id] ? ' lesson-done' : ''}`, onclick: () => openLesson(id) }, el('b', { textContent: `${title}${data.done[id] ? ' \u2713' : ''}` }), el('span', { className: 'muted', textContent: about }))))))));
-	}
-	function openLesson(id) { data.lesson = id; keep(); showView('learn'); showLessons(); scrollTo(0, 0); }
-	function showLesson(lesson) {
-		const { title, parts, check, practice = [], tool } = lesson, at = Lessons.LIST.indexOf(lesson), next = Lessons.LIST[at + 1];
-		const piece = part => part.explore ? explorer(part) : part.heading ? el('h3', { textContent: part.heading }) : part.list ? el('ul', {}, ...part.list.map(words => html('li', '', words))) : html('p', '', part.text);
-		const more = [...practice.map(id => el('button', { type: 'button', textContent: `Practise: ${Practice.KINDS.find(kind => kind.id === id).name}`, onclick: () => { data.kind = id; keep(); newProblem(); showView('practice'); scrollTo(0, 0); } })), ...(tool ? [el('button', { type: 'button', textContent: 'Open the tool', onclick: () => { showTool(tool); showView('tools'); scrollTo(0, 0); } })] : [])];
-		$('lesson').replaceChildren(el('button', { type: 'button', className: 'link', textContent: '\u2190 All lessons', onclick: () => openLesson('') }), el('h2', { className: 'lesson-title', textContent: title }), ...parts.map(piece),
-			el('section', { className: 'panel' }, el('h3', { textContent: 'Check yourself' }), el('p', { textContent: check.ask }), ...question(check.choices.map(([text, right, why]) => ({ text, right, why })), right => { if (right) { data.done[lesson.id] = true; keep(); } }, right => right ? [] : [el('button', { type: 'button', textContent: 'Try again', onclick: () => { const top = scrollY; showLesson(lesson); scrollTo(0, top); } })])),
-			el('div', { className: 'row lesson-more' }, ...more), ...(next ? [el('button', { type: 'button', className: 'main', id: 'lesson-next', textContent: `Next: ${next.title}`, onclick: () => openLesson(next.id) })] : []));
-	}
-
-	// ── Practice ─────────────────────────────────
-	const { KINDS } = Practice, triedOf = id => data.tried[id] || (data.tried[id] = { right: 0, tried: 0 });
-	function showKinds() {
-		$('practice-kind').replaceChildren(el('option', { value: '', textContent: 'A mix of everything' }), ...KINDS.map(({ id, name }) => { const { right, tried } = triedOf(id); return el('option', { value: id, textContent: tried ? `${name} (${right} of ${tried})` : name }); }));
-		$('practice-kind').value = data.kind;
-	}
-	function newProblem() {
-		// In a mix, what you've tried least or got wrong most comes up more often
-		const weight = ({ id }) => { const { right, tried } = triedOf(id); return 1 + 3 * (tried ? (tried - right) / tried : 0.6); };
-		let at = Math.random() * KINDS.reduce((sum, kind) => sum + weight(kind), 0);
-		const kind = KINDS.find(({ id }) => id === data.kind) || KINDS.find(kind => (at -= weight(kind)) <= 0) || KINDS[0];
-		const made = kind.make(Math.random), again = () => el('button', { type: 'button', className: 'main', id: 'practice-next', textContent: 'Next problem', onclick: () => { newProblem(); scrollTo(0, 0); } });
-		$('problem').replaceChildren(el('p', { className: 'problem-ask', textContent: made.ask }), ...(made.figure ? figures([made.figure]) : []),
-			...question(made.choices, right => { const count = triedOf(kind.id); count.tried++; if (right) count.right++; keep(); showKinds(); }, () => [el('p', { textContent: made.worked }), ...(made.after ? figures([made.after]) : []), el('div', { className: 'row' }, again(), el('button', { type: 'button', textContent: 'Read the lesson', onclick: () => openLesson(kind.lesson) }))]));
-		showKinds();
-	}
-	$('practice-kind').addEventListener('change', () => { data.kind = $('practice-kind').value; keep(); newProblem(); });
-
-	// ── Tools: typing planes, lines and numbers ──
+	// ── Tools: typing planes and lines ──
 	const byDirection = () => data.typed.format === 'direction';  // dip and dip direction, not strike and dip
-	const number = id => { const text = String(data.typed[id] ?? '').trim().replace(',', '.').replace('\u2212', '-'); return text === '' ? null : Number(text); };
-	const isIn = (value, from, to) => value !== null && value >= from && value <= to;
 	const readPlane = id => { const direction = number(`${id}-direction`), dip = number(`${id}-dip`); return isIn(direction, 0, 360) && isIn(dip, 0, 90) ? { strike: Geometry.around(byDirection() ? direction - 90 : direction), dip } : null; };
 	const readLine = id => { const trend = number(`${id}-trend`), plunge = number(`${id}-plunge`); return isIn(trend, 0, 360) && isIn(plunge, -90, 90) ? { trend: Geometry.around(trend), plunge: Math.abs(plunge) } : null; };
 	const rounded = plane => { const strike = whole(plane.strike) % 360; return { strike, dip: whole(plane.dip) }; };
@@ -113,12 +37,8 @@
 	const isBadPlane = id => [`${id}-direction`, `${id}-dip`].every(part => number(part) !== null) && !readPlane(id);
 	const PLANE_RANGE = 'The direction goes from 0 to 360, and the dip from 0 to 90.', LINE_RANGE = 'The direction goes from 0 to 360, and the dip or plunge up to 90.';
 
-	const box = (id, name, place = '') => el('div', {}, el('label', { htmlFor: `box-${id}`, textContent: name }), Object.assign(el('input', { type: 'text', id: `box-${id}`, inputMode: /elevation/.test(id) ? 'text' : 'decimal', autocomplete: 'off', placeholder: place, value: data.typed[id] ?? '' }), { oninput() { data.typed[id] = this.value; keep(); showAnswer(); } }));
 	const planeBoxes = (id, name) => [el('h3', { textContent: name }), el('div', { className: 'pair' }, box(`${id}-direction`, byDirection() ? 'Dip direction' : 'Strike', byDirection() ? '135' : '045'), box(`${id}-dip`, 'Dip', '60'))];
 	const lineBoxes = (id, name, [trend, plunge] = ['Trend', 'Plunge']) => [el('h3', { textContent: name }), el('div', { className: 'pair' }, box(`${id}-trend`, trend, '320'), box(`${id}-plunge`, plunge, '60'))];
-	const pills = (id, name, options, changed = showAnswer) => el('div', { className: 'pill-row' }, el('b', { textContent: name }), el('div', { className: 'choices' }, ...options.map(([value, label], i) => el('label', {}, el('input', { type: 'radio', name: `pick-${id}`, value, checked: (data.typed[id] ?? options[0][0]) === value, onchange() { data.typed[id] = value; keep(); changed(); } }), el('span', { textContent: label })))));
-	const result = (big, ...small) => el('div', { className: 'panel' }, ...(big ? [el('p', { className: 'result', textContent: big })] : []), ...small.filter(Boolean).map(textContent => el('p', { textContent })));
-	const problem = text => [result('', text)];
 	const formatPills = () => pills('format', 'Write planes as', [['strike', 'Strike / dip'], ['direction', 'Dip / dip direction']], () => { data.typed.format === undefined || swapFormat(); showTool(data.typed.tool); });
 	// Changing how planes are written changes the numbers already typed, so they're still the same planes
 	function swapFormat() {
@@ -199,7 +119,7 @@
 				const steep = rake > 90 ? 180 - rake : rake, moved = steep <= 20 ? 'If these are fault scratches, it moved mostly sideways.' : steep >= 70 ? 'If these are fault scratches, it moved mostly up and down.' : 'If these are fault scratches, it moved both sideways and up and down.';
 				return [typed ? result(`Rake ${whole(rake)}\u00b0`, `Measured from the ${three(whole(plane.strike))} end.`, off > 3 ? `But that line isn\u2019t in the plane: it\u2019s ${whole(off)}\u00b0 off. Check the measurements.` : '', moved) : result(sayLine(line), `Plunging ${whole(line.plunge)}\u00b0 towards ${three(whole(line.trend))}. The rake is from the ${three(whole(plane.strike))} end.`, moved), ...figures([{ block: { planes: [plane], line: typed || line, rake } }])];
 			} },
-		points: { name: 'Three points', about: 'The strike and dip of a surface from three places that hit it, such as three drill holes or three outcrops.', fields: () => [...['A', 'B', 'C'].flatMap(name => [el('h3', { textContent: `Point ${name}` }), el('div', { className: 'pair pair-3' }, ...['East', 'North', 'Elevation'].map(part => box(`${name}-${part.toLowerCase()}`, part)))]), el('p', { className: 'muted', textContent: 'Use the same unit for all of them. For a depth, put a minus in front.' })],
+		points: { name: 'Three points', about: 'The strike and dip of a surface from three places that hit it, such as three drill holes or three outcrops.', fields: () => [...['A', 'B', 'C'].flatMap(name => [el('h3', { textContent: `Point ${name}` }), el('div', { className: 'pair pair-3' }, ...['East', 'North', 'Elevation'].map(part => box(`${name}-${part.toLowerCase()}`, part, '', part === 'Elevation' ? 'text' : 'decimal')))]), el('p', { className: 'muted', textContent: 'Use the same unit for all of them. For a depth, put a minus in front.' })],
 			answer() {
 				const points = ['A', 'B', 'C'].map(name => ({ east: number(`${name}-east`), north: number(`${name}-north`), up: number(`${name}-elevation`) }));
 				if (points.some(point => Object.values(point).some(Number.isNaN))) return problem('Type numbers only.');
@@ -240,30 +160,5 @@
 		$('core-list').replaceChildren(...(rows.length ? [el('div', { className: 'table-wrap' }, el('table', {}, el('thead', {}, el('tr', {}, ...heads.map(textContent => el('th', { textContent })))), el('tbody', {}, ...rows.map(({ name, alpha, beta, plane, row }) => plane ? el('tr', {}, ...[name, alpha, beta, ...both(plane)].map(value => el('td', { textContent: String(value) }))) : el('tr', {}, el('td', { colSpan: 5, textContent: `Can\u2019t read \u201c${row.trim()}\u201d` })))))),
 			...(good.length ? [el('div', { className: 'row' }, el('button', { type: 'button', textContent: 'Copy the table', async onclick() { let said = 'Copied'; try { await navigator.clipboard.writeText([heads, ...good.map(({ name, alpha, beta, plane }) => [name, alpha, beta, ...both(plane)])].map(cells => cells.join('\t')).join('\n')); } catch (e) { said = 'Couldn\u2019t copy'; } this.textContent = said; } }), el('button', { type: 'button', textContent: `Add ${good.length === 1 ? 'it' : `all ${good.length}`} to the stereonet`, onclick() { data.net.push(...good.map(({ plane }) => plane)); keep(); this.textContent = 'Added'; this.disabled = true; } }))] : [])] : []));
 	}
-	for (const [id, { name }] of Object.entries(TOOLS)) $('tool-names').append(el('label', {}, el('input', { type: 'radio', name: 'tool', value: id }), el('span', { textContent: name })));
-	$('tool-names').addEventListener('change', e => showTool(e.target.value));
-	function showTool(id) {
-		data.typed.tool = TOOLS[id] ? id : 'stereonet';
-		keep();
-		document.querySelector(`[name="tool"][value="${data.typed.tool}"]`).checked = true;
-		const { about, fields } = TOOLS[data.typed.tool];
-		$('tool-about').textContent = about;
-		$('tool-fields').replaceChildren(...fields());
-		showAnswer();
-	}
-	function showAnswer() {
-		const { answer, after } = TOOLS[data.typed.tool];
-		$('tool-answer').replaceChildren(...answer());
-		if (after) after();
-	}
-
-	// ── Tabs ─────────────────────────────────────
-	function showView(name) { const tab = document.querySelector(`[name="view"][value="${name}"]`); if (!tab.checked) { tab.checked = true; showTab(); tab.dispatchEvent(new Event('change', { bubbles: true })); } }
-	function showTab() { const picked = document.querySelector('[name="view"]:checked').value; for (const name of ['learn', 'practice', 'tools']) $(`view-${name}`).hidden = name !== picked; }
-	$('tabs').addEventListener('change', showTab);
-
-	showLessons();
-	newProblem();
-	showTool(data.typed.tool);
-	showTab();
+	start(TOOLS);
 })();
