@@ -2,7 +2,7 @@
 	"id": "/math-guide/",
 	"name": "Math Guide",
 	"short_name": "Math",
-	"description": "Learn math from scratch, practise it, and use it: percents, equations, triangles, growth, calculus, chance and data.",
+	"description": "Learn math from scratch, practise it, and use it: percents, equations, triangles, growth, statistics, calculus and linear algebra.",
 	"start_url": "/math-guide/",
 	"scope": "/math-guide/",
 	"display": "standalone",

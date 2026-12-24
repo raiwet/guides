@@ -101,8 +101,17 @@ const Maths = (function () {
 	}
 
 	// ── Reading a formula ──
-	// Turns text like 2x^2 - 3x + sin(x) into something that can be worked out. Gives { rule } or { problem }
-	const NAMES = { sin: Math.sin, cos: Math.cos, tan: Math.tan, sqrt: Math.sqrt, abs: Math.abs, exp: Math.exp, ln: Math.log, log: Math.log10 }, FIXED = { pi: Math.PI, e: Math.E };
+	// Turns text like 2x^2 - 3x + sin(x) into { rule, form }, or { problem }. rule works it out for any x. form is the same
+	// thing for symbols.js, which finds its derivative
+	const NAMES = { sin: Math.sin, cos: Math.cos, tan: Math.tan, sqrt: Math.sqrt, abs: Math.abs, exp: Math.exp, ln: Math.log, log: Math.log10 }, FIXED = { pi: [Math.PI, Symbols.PI], e: [Math.E, Symbols.E] };
+	const DOES = {
+		plus: (a, b) => ({ rule: x => a.rule(x) + b.rule(x), form: Symbols.add(a.form, b.form) }),
+		less: (a, b) => ({ rule: x => a.rule(x) - b.rule(x), form: Symbols.add(a.form, Symbols.scale(b.form, -1)) }),
+		times: (a, b) => ({ rule: x => a.rule(x) * b.rule(x), form: Symbols.multiply(a.form, b.form) }),
+		over: (a, b) => ({ rule: x => a.rule(x) / b.rule(x), form: Symbols.multiply(a.form, Symbols.raise(b.form, Symbols.number(-1))) }),
+		raised: (a, b) => ({ rule: x => a.rule(x) ** b.rule(x), form: Symbols.raise(a.form, b.form) }),
+		minus: a => ({ rule: x => -a.rule(x), form: Symbols.scale(a.form, -1) }),
+	};
 	function read(words) {
 		const clean = String(words).toLowerCase().replace(/^\s*(y|f\(x\))\s*=/, '').replace(/\u2212/g, '-').replace(/\u00d7/g, '*').replace(/\u00f7/g, '/').replace(/\u00b2/g, '^2').replace(/\u00b3/g, '^3').replace(/\u03c0/g, 'pi').replace(/\*\*/g, '^'), bits = [];
 		for (let rest = clean.trim(); rest; rest = rest.trim()) {
@@ -114,30 +123,30 @@ const Maths = (function () {
 		if (!bits.length) return { problem: 'Type a formula with x in it.' };
 		let at = 0;
 		const next = () => bits[at], take = () => bits[at++], stop = words => { throw new Error(words); };
-		function adding() { let left = timesing(); while (next() === '+' || next() === '-') { const sign = take(), one = left, two = timesing(); left = sign === '+' ? x => one(x) + two(x) : x => one(x) - two(x); } return left; }
+		function adding() { let left = timesing(); while (next() === '+' || next() === '-') left = take() === '+' ? DOES.plus(left, timesing()) : DOES.less(left, timesing()); return left; }
 		function timesing() {
 			let left = signed();
 			for (;;) {
-				const one = left;
-				if (next() === '*') { take(); const two = signed(); left = x => one(x) * two(x); }
-				else if (next() === '/') { take(); const two = signed(); left = x => one(x) / two(x); }
-				else if (next() !== undefined && /^[\d.a-z(]/.test(next())) { const two = raising(); left = x => one(x) * two(x); }  // 2x means 2 times x
+				if (next() === '*') { take(); left = DOES.times(left, signed()); }
+				else if (next() === '/') { take(); left = DOES.over(left, signed()); }
+				else if (next() !== undefined && /^[\d.a-z(]/.test(next())) left = DOES.times(left, raising());  // 2x means 2 times x
 				else return left;
 			}
 		}
-		function signed() { if (next() === '-') { take(); const one = signed(); return x => -one(x); } if (next() === '+') { take(); return signed(); } return raising(); }
-		function raising() { const one = piece(); if (next() !== '^') return one; take(); const two = signed(); return x => one(x) ** two(x); }
+		function signed() { if (next() === '-') { take(); return DOES.minus(signed()); } if (next() === '+') { take(); return signed(); } return raising(); }
+		function raising() { const one = piece(); if (next() !== '^') return one; take(); return DOES.raised(one, signed()); }
+		function closed() { const inside = adding(); if (take() !== ')') stop('A bracket isn’t closed.'); return inside; }
 		function piece() {
 			const bit = take();
 			if (bit === undefined) stop('It stops too soon.');
-			if (/^[\d.]/.test(bit)) { const value = Number(bit); return () => value; }
-			if (bit === 'x') return x => x;
-			if (bit in FIXED) return () => FIXED[bit];
-			if (bit === '(') { const inside = adding(); if (take() !== ')') stop('A bracket isn’t closed.'); return inside; }
-			if (bit in NAMES) { if (next() !== '(') stop(`Put brackets after ${bit}, like ${bit}(x).`); take(); const inside = adding(); if (take() !== ')') stop('A bracket isn’t closed.'); return x => NAMES[bit](inside(x)); }
+			if (/^[\d.]/.test(bit)) { const value = Number(bit); return { rule: () => value, form: Symbols.number(value) }; }
+			if (bit === 'x') return { rule: x => x, form: Symbols.x };
+			if (bit in FIXED) { const [value, form] = FIXED[bit]; return { rule: () => value, form }; }
+			if (bit === '(') return closed();
+			if (bit in NAMES) { if (next() !== '(') stop(`Put brackets after ${bit}, like ${bit}(x).`); take(); const { rule, form } = closed(); return { rule: x => NAMES[bit](rule(x)), form: Symbols.call(bit, form) }; }
 			return stop(bit === ')' ? 'There’s a bracket too many.' : `Something’s missing before “${bit}”.`);
 		}
-		try { const rule = adding(); return at < bits.length ? { problem: next() === ')' ? 'There’s a bracket too many.' : `I can’t follow it from “${next()}”.` } : { rule }; } catch (problem) { return { problem: problem.message }; }
+		try { const made = adding(); return at < bits.length ? { problem: next() === ')' ? 'There’s a bracket too many.' : `I can’t follow it from “${next()}”.` } : made; } catch (problem) { return { problem: problem.message }; }
 	}
 
 	return { radians, degrees, sin, cos, tan, change, before, quadratic, pair, grow, doubling, timesTo, triangle, sum, mean, median, part, spread, bestLine, atLeastOnce, ways, exactly, bell, below, slopeAt, area, crossings, read };

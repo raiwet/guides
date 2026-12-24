@@ -4,7 +4,7 @@ For learning math from the start, practising it, and doing the same sums for rea
 
 - **Learn:** short lessons, each with a question at the end, and most with something to play with
 - **Practice:** a new problem every time, with wrong answers that come from real mistakes
-- **Tools:** percents, equations, triangles, growth, a list of numbers, and graphs
+- **Tools:** percents, equations, triangles, growth, a list of numbers, graphs, derivatives, and matrices
 
 Live at **[raiwet.ca/math-guide](https://raiwet.ca/math-guide/)**, served by GitHub Pages from `docs/`.
 
@@ -14,7 +14,9 @@ Live at **[raiwet.ca/math-guide](https://raiwet.ca/math-guide/)**, served by Git
 | --- | --- |
 | `docs/index.html` | The page, and the Guide |
 | `docs/assets/css/style.css` | This tool's own colours |
+| `docs/assets/js/symbols.js` | Finds derivatives with algebra, and writes them out |
 | `docs/assets/js/maths.js` | The maths, and what reads a typed formula |
+| `docs/assets/js/matrices.js` | Matrices: solving, inverses, rank and eigenvalues |
 | `docs/assets/js/figures.js` | The drawings |
 | `docs/assets/js/practice.js` | The kinds of practice problem |
 | `docs/assets/js/explorers.js` | What you play with in the lessons |
@@ -26,7 +28,7 @@ The lessons, practice and tabs work the same way in every guide. That part is sh
 
 ## Where the sums come from
 
-Everything is standard school and first-year math. The bell curve uses Abramowitz and Stegun's formula 26.2.17, good to seven places. Quartiles match Excel's `PERCENTILE.INC`, and the standard deviation matches `STDEV.S`. The tests check them against answers worked out by hand and from published tables.
+Everything is standard school and first-year math. Derivatives are found with algebra (`symbols.js`), and checked in the tests against slopes measured with small steps. Matrices use elimination with row swaps, and Jacobi's method for eigenvalues. The bell curve uses Abramowitz and Stegun's formula 26.2.17, good to seven places. Quartiles match Excel's `PERCENTILE.INC`, and the standard deviation matches `STDEV.S`. The tests check them against answers worked out by hand and from published tables.
 
 ## Tests
 

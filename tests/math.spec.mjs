@@ -2,8 +2,9 @@
 import { test, expect } from './.site/tests/kit/common.mjs';
 import { load, guideTests, tool, type, pick } from './.site/tests/kit/guide.mjs';
 
-const made = await load(['maths', 'figures', 'practice', 'explorers', 'lessons'], 'Maths, Figures, Practice, Explorers, Lessons'), { Maths, Draw } = made;
-guideTests({ name: 'Math Guide', made, tools: ['percents', 'equation', 'triangle', 'growth', 'numbers', 'graph'], examples: ['percents', 'equation', 'triangle', 'growth', 'numbers', 'graph'] });
+const made = await load(['symbols', 'maths', 'matrices', 'figures', 'practice', 'explorers', 'lessons'], 'Symbols, Maths, Matrices, Figures, Practice, Explorers, Lessons'), { Symbols, Maths, Matrices, Draw } = made;
+const TOOLS = ['percents', 'equation', 'triangle', 'growth', 'numbers', 'graph', 'derivative', 'matrix'];
+guideTests({ name: 'Math Guide', made, tools: TOOLS, examples: TOOLS });
 
 test('numbers are written the way people write them', () => {
 	const { say, scientific } = Draw;
@@ -41,6 +42,47 @@ test('it reads formulas the way they’re written', () => {
 	for (const words of ['', 'sin x', '(x+1', 'x)', 'x+', '2 y', '*3', 'alert(1)', 'x..2']) expect(Maths.read(words).problem, words).toBeTruthy();
 });
 
+// Answers from a table of derivatives
+test('derivatives: the way you’d write them', () => {
+	for (const [words, slope] of [['x^2', '2x'], ['2x^3 - 3x + 1', '6x² − 3'], ['sin(2x)', '2·cos(2x)'], ['e^(5x)', '5e^(5x)'], ['x ln(x)', 'ln(x) + 1'], ['1/x', '−1 / x²'], ['sqrt(x)', '1 / (2√x)'], ['tan(x)', '1 / cos²(x)'], ['(3x+1)^5', '15(3x + 1)⁴'], ['2^x', '2^x·ln(2)'], ['ln(x^2+1)', '2x / (x² + 1)'], ['7', '0'], ['pi x^2', '2πx'], ['(x+1)(x-2)', '2x − 1'], ['sin(x)^2 + cos(x)^2', '0']]) expect(Symbols.write(Symbols.derive(Maths.read(words).form)), words).toBe(slope);
+});
+
+test('derivatives: the algebra agrees with small steps', () => {
+	for (const words of ['x^2 e^x', 'x sin(x)', 'sqrt(x^2+1)', 'x/(x^2+1)', '(x+1)/(x-4)', 'x^x', 'e^(-x^2/2)', 'cos(x)^3', 'log(x)', 'abs(x-1)', 'x^(1/3)', '5/(2x)', 'sqrt(2)x', 'x sqrt(x)', 'sqrt(4x)', 'sqrt(x^2)', '-x^-2', 'sin(cos(x))', 'x^e', '1/(5-x)^3', 'ln(3x)/x', 'e^x/(1+e^x)', 'tan(x/3)', '3^(2x)', 'x^2/(4x)', 'exp(sin(x))', 'sqrt(x)sqrt(x)']) {
+		const { rule, form } = Maths.read(words), slope = Symbols.derive(form), bend = Symbols.derive(slope);
+		for (const x of [0.3, 0.7, 1.4, 2.6]) {
+			expect(Symbols.at(form, x), `${words} at ${x}`).toBeCloseTo(rule(x), 8);
+			const near = Maths.slopeAt(rule, x), next = Maths.slopeAt(at => Symbols.at(slope, at), x);
+			expect(Math.abs(Symbols.at(slope, x) - near), `slope of ${words} at ${x}`).toBeLessThan(1e-5 * Math.max(1, Math.abs(near)));
+			expect(Math.abs(Symbols.at(bend, x) - next), `bend of ${words} at ${x}`).toBeLessThan(1e-4 * Math.max(1, Math.abs(next)));
+		}
+		expect(Symbols.write(slope) + Symbols.write(bend), words).not.toMatch(/NaN|undefined|Infinity/);
+	}
+});
+
+test('by hand: matrices', () => {
+	const near = (a, b) => a.flat().forEach((value, i) => expect(value).toBeCloseTo(b.flat()[i], 8));
+	near(Matrices.multiply([[1, 2], [3, 4]], [[5, 6], [7, 8]]), [[19, 22], [43, 50]]);
+	expect(Matrices.determinant([[1, 2], [3, 4]])).toBeCloseTo(-2, 10); expect(Matrices.determinant([[2, 0, 1], [1, 3, 2], [1, 1, 1]])).toBeCloseTo(0, 10); expect(Matrices.determinant([[0, 1], [1, 0]])).toBe(-1); expect(Matrices.determinant([[6, 1, 1], [4, -2, 5], [2, 8, 7]])).toBeCloseTo(-306, 8);
+	near(Matrices.inverse([[4, 7], [2, 6]]), [[0.6, -0.7], [-0.2, 0.4]]); expect(Matrices.inverse([[4, 2], [6, 3]])).toBe(null);
+	expect(Matrices.rank([[1, 2, 3], [4, 5, 6], [7, 8, 9]])).toBe(2); expect(Matrices.rank([[0, 0], [0, 0]])).toBe(0); expect(Matrices.rank([[1e-6, 0], [0, 1e-6]])).toBe(2);
+	expect(Matrices.solve([[1, 1, 1], [0, 2, 5], [2, 5, -1]], [6, -4, 27])).toMatchObject({ kind: 'one', x: [5, 3, -2] }); expect(Matrices.solve([[1, 2], [2, 4]], [3, 7]).kind).toBe('none'); expect(Matrices.solve([[1, 2], [2, 4]], [3, 6])).toMatchObject({ kind: 'many', free: [[-2, 1]] });
+	near(Matrices.closest([[1, 1], [2, 1], [3, 1], [4, 1], [5, 1]], [2, 4, 5, 4, 5]).x, [0.6, 2.2]);  // the same line as bestLine
+	expect([...Matrices.cross([1, 0, 0], [0, 1, 0])]).toEqual([0, 0, 1]); expect(Matrices.angle([1, 0], [1, 1])).toBeCloseTo(45, 9);
+});
+
+test('eigenvectors really do keep their direction', () => {
+	const values = rows => Matrices.eigen(rows).map(({ value }) => value);
+	expect(values([[2, 1], [1, 2]])).toEqual([3, 1]); expect(values([[4, 1], [2, 3]])).toEqual([5, 2]); expect(values([[2, 0, 0], [0, 3, 4], [0, 4, 9]])).toEqual([11, 2, 1]);
+	expect(Matrices.eigen([[0, -1], [1, 0]]).turns).toBe(true); expect(Matrices.eigen([[1, 2, 3], [0, 1, 1], [1, 0, 1]])).toBe(null);
+	for (const rows of [[[4, 1], [2, 3]], [[2, 1], [0, 2]], [[1, 0], [5, 3]], [[4, 1, 2], [1, 3, 0], [2, 0, 5]], [[1, 2, 3, 4], [2, 5, 6, 7], [3, 6, 8, 9], [4, 7, 9, 1]], [[0, 0], [0, 0]]]) for (const { value, way } of Matrices.eigen(rows)) { Matrices.apply(rows, way).forEach((moved, i) => expect(moved, JSON.stringify(rows)).toBeCloseTo(value * way[i], 7)); expect(Matrices.long(way)).toBeCloseTo(1, 7); }
+});
+
+test('it reads matrices, and says what’s wrong with bad ones', () => {
+	expect(JSON.stringify(Matrices.read('[1 2; 3 1/2]').rows)).toBe('[[1,2],[3,0.5]]'); expect(JSON.stringify(Matrices.read('1\t2\n−3, 4\n').rows)).toBe('[[1,2],[-3,4]]');
+	for (const words of ['', '1 2\n3', 'a b', '1 /2', '1/0', Array(9).fill('1').join('\n')]) expect(Matrices.read(words).problem, words).toBeTruthy();
+});
+
 test('the tools give the right answers, and say what’s wrong', async ({ page }) => {
 	await page.goto('./');
 	const result = page.locator('#tool-answer .result').first(), answer = page.locator('#tool-answer');
@@ -69,4 +111,15 @@ test('the tools give the right answers, and say what’s wrong', async ({ page }
 	await type(page, { formula: '1/x' }); await expect(answer).toContainText('Nowhere');
 	await type(page, { formula: '2 +' }); await expect(answer).toContainText('stops too soon');
 	await type(page, { formula: '<img src=x>' }); await expect(answer).toContainText('can’t read');
+	await tool(page, 'derivative');
+	await type(page, { 'slope-formula': 'x^3 - 3x', 'slope-at': 2 }); await expect(result).toHaveText('y′ = 3x² − 3'); await expect(answer).toContainText('−1 (a top), 1 (a bottom)'); await expect(answer).toContainText('y = 9x − 16'); await expect(answer).toContainText('y ≈ 2 + 9(x − 2) + 6(x − 2)² + (x − 2)³');
+	await type(page, { 'slope-formula': 'x^3' }); await expect(answer).toContainText('0 (a pause)'); await type(page, { 'slope-formula': '5' }); await expect(answer).toContainText('Everywhere'); await type(page, { 'slope-formula': 'ln(x)', 'slope-at': -1 }); await expect(answer).toContainText('no slope there');
+	await tool(page, 'matrix');
+	await type(page, { 'matrix-a': '2 1\n1 2' }); await expect(result).toHaveText('Determinant 3'); await expect(answer).toContainText('3(0.7071, 0.7071)'); await expect(answer.locator('.matrix-number').first()).toHaveText('2/3');
+	await type(page, { 'matrix-a': '4 2\n6 3' }); await expect(result).toHaveText('Determinant 0'); await type(page, { 'matrix-a': '1 2\n3' }); await expect(answer).toContainText('row 2 has 1 number');
+	await pick(page, 'matrix-kind', 'solve'); await type(page, { 'matrix-a': '1 2\n3 1', 'matrix-b': '8\n9' }); await expect(result).toHaveText('x = 2, y = 3');
+	await type(page, { 'matrix-a': '1 1\n2 1\n3 1\n4 1\n5 1', 'matrix-b': '2 4 5 4 5' }); await expect(result).toHaveText('No exact answer'); await expect(answer).toContainText('x = 0.6, y = 2.2');
+	await type(page, { 'matrix-a': '1 2\n2 4', 'matrix-b': '3 6' }); await expect(result).toHaveText('No end of answers');
+	await pick(page, 'matrix-kind', 'times'); await type(page, { 'matrix-times': '1 2 3' }); await expect(answer).toContainText('have to match');
+	await pick(page, 'matrix-kind', 'vectors'); await type(page, { 'vector-one': '1 0 0', 'vector-two': '0 2 0' }); await expect(result).toHaveText('90° apart'); await expect(answer).toContainText('(0, 0, 2)');
 });

@@ -2,13 +2,13 @@
 <!--
 	Math Guide: raiwet.ca/math-guide/
 	Learn math from the start, practise it, and do the same sums for real: percents, equations,
-	triangles, growth, graphs, and lists of numbers.
+	triangles, growth, lists of numbers, graphs, derivatives and matrices.
 
 	Everything happens on your device. Nothing is sent, and the Content-Security-Policy below
 	stops the page from making data requests. Lessons done, scores and what's typed in are kept
 	on this device.
 
-	The maths is in maths.js. The drawings are in figures.js, the lessons in lessons.js (and what you
+	The maths is in maths.js, with derivatives in symbols.js and matrices in matrices.js. The drawings are in figures.js, the lessons in lessons.js (and what you
 	play with in them in explorers.js), the problems in practice.js, and the tools in app.js. The
 	lessons, practice and tabs work the same way in every guide: that's the shared learn.js and
 	learn-parts.js.
@@ -19,14 +19,14 @@
 		<meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; worker-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
 		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 		<title>Math Guide</title>
-		<meta name="description" content="Learn math from scratch, practise it, and use it: percents, equations, triangles, growth, calculus, chance and data.">
+		<meta name="description" content="Learn math from scratch, practise it, and use it: percents, equations, triangles, growth, statistics, calculus and linear algebra.">
 		<!-- How the link looks when shared (Teams, Outlook, Messages, LinkedIn…) -->
 		<meta property="og:type" content="website">
 		<meta property="og:site_name" content="Michael Raiwet">
 		<meta property="og:locale" content="en_CA">
 		<meta property="og:url" content="https://raiwet.ca/math-guide/">
 		<meta property="og:title" content="Math Guide">
-		<meta property="og:description" content="Learn math from scratch, practise it, and use it: percents, equations, triangles, growth, calculus, chance and data.">
+		<meta property="og:description" content="Learn math from scratch, practise it, and use it: percents, equations, triangles, growth, statistics, calculus and linear algebra.">
 		<meta property="og:image" content="https://raiwet.ca/math-guide/assets/png/share.png">
 		<meta property="og:image:width" content="1200">
 		<meta property="og:image:height" content="630">
@@ -121,8 +121,13 @@
 						</ul>
 					</section>
 					<section class="part">
+						<h3>Typing a matrix</h3>
+						<p>Put each row on its own line, with spaces between the numbers, or paste it from a spreadsheet. In the lessons, [2 1; 0 3] means a first row of 2 and 1, and a second of 0 and 3.</p>
+					</section>
+					<section class="part">
 						<h3>What it can’t do</h3>
-						<p>Slopes, areas and crossings on a graph are worked out with small steps, not algebra. They’re good to several digits, but a crossing that only touches zero can be missed.</p>
+						<p><b>Derivative</b> uses real algebra, but it can’t go backward: for an area, use <b>Graph</b>. Eigenvalues are only for a 2 by 2, or for a bigger one that’s the same across its diagonal.</p>
+						<p>On a graph, areas and crossings are worked out with small steps, not algebra. They’re good to several digits, but a crossing that only touches zero can be missed.</p>
 					</section>
 					<section class="part">
 						<h3>Privacy</h3>
@@ -132,7 +137,9 @@
 			</dialog>
 		</main>
 		<script src="/projects/assets/js/2026-12-23/learn-parts.js"></script>  <!-- what the drawings, problems and tools share with other guides -->
+		<script src="assets/js/symbols.js"></script>
 		<script src="assets/js/maths.js"></script>
+		<script src="assets/js/matrices.js"></script>
 		<script src="assets/js/figures.js"></script>
 		<script src="assets/js/practice.js"></script>
 		<script src="assets/js/explorers.js"></script>

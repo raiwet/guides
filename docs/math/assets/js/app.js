@@ -5,6 +5,7 @@
 	const learn = Learn({ key: 'math-guide' }), { el, data, start, number, box, pasteBox, pills, result, problem, showTool } = learn;
 	const { typed, figure, pair, trio, note, table, example, unread, UNREAD } = ToolParts(learn);
 
+	const { derive, write, amount, at: workOut } = Symbols;
 	const curve = (rule, from, to) => Array.from({ length: 301 }, (_, i) => { const x = from + (to - from) * i / 300; return [x, rule(x)]; });
 	const plus = value => `${value < 0 ? '−' : '+'} ${say(Math.abs(value), 5)}`;
 	const signedBox = (id, name, place) => box(id, name, place, 'text');  // an iPhone's number pad has no minus sign
@@ -124,6 +125,81 @@
 				const room = (high - low) * 0.06, zeros = Maths.crossings(rule, from, to), isWhole = heights.length === points.length && !isWild, slope = at === null ? null : Maths.slopeAt(rule, at), isSlope = slope !== null && Number.isFinite(slope), inView = at !== null && at >= from && at <= to, near = (to - from) * 0.12;
 				const flat = heights[0] === heights.at(-1), rows = [['Zero at', flat && heights[0] === 0 ? 'Everywhere' : zeros.length ? zeros.length > 8 ? `${zeros.length} places` : zeros.map(x => say(x, 5)).join(', ') : 'Nowhere in this range'], ...(isWhole ? [['Highest', say(heights.at(-1), 5)], ['Lowest', say(heights[0], 5)], ['Area, from end to end', say(Maths.area(rule, from, to), 5)]] : [])];
 				return [...(at === null ? [] : [isSlope ? result(`At ${say(at)}, the slope is ${say(Math.abs(slope) < 1e-7 ? 0 : slope, 4)}`, `y is ${say(rule(at), 5)} there.`) : result('', `It has no slope at ${say(at)}.`)]), figure({ graph: { label: `y = ${typed('formula')}`, x: { from, to, name: 'x' }, y: { from: low - room, to: high + room, name: 'y' }, lines: [{ points }, ...(isSlope && inView ? [{ points: curve(x => rule(at) + slope * (x - at), Math.max(from, at - near), Math.min(to, at + near)), look: 'look-second' }] : [])], dots: isSlope && inView && rule(at) >= low && rule(at) <= high ? [{ x: at, y: rule(at) }] : [] } }), table(['', ''], rows), note(isWhole ? 'Area below the zero line counts as minus.' : 'It shoots off or stops somewhere in here, so there’s no area to give.')];
+			} },
+
+		derivative: { name: 'Derivative', about: 'Finds the formula for a slope, where it’s flat, and a simple curve that hugs it.', fields: () => [box('slope-formula', 'y =', 'x^3 - 3x', 'text'), note('Use ^ for powers. It knows sqrt, sin, cos, tan, ln, log, exp, abs, pi and e, and angles are in radians.'), signedBox('slope-at', 'At x', '2'), pair(signedBox('slope-from', 'Graph from x', '-3'), signedBox('slope-to', 'To x', '3')), example('derivative', { 'slope-formula': 'x^3 - 3x', 'slope-at': '2', 'slope-from': '-3', 'slope-to': '3' })],
+			answer() {
+				if (!String(typed('slope-formula')).trim()) return problem('Type a formula with x in it, like x^3 - 3x.');
+				const { rule, form, problem: wrong } = Maths.read(typed('slope-formula')), ids = ['slope-at', 'slope-from', 'slope-to'];
+				if (wrong) return problem(wrong);
+				if (unread(ids)) return problem(UNREAD);
+				const at = number('slope-at'), from = number('slope-from') ?? -3, to = number('slope-to') ?? 3;
+				if (!(to > from)) return problem('“To” has to be more than “from”.');
+				const first = derive(form), second = derive(first), third = derive(second), slope = x => Number.isFinite(rule(x)) ? workOut(first, x) : NaN, clean = value => Math.abs(value) < 1e-9 ? 0 : value;
+				const lines = [curve(rule, from, to), curve(slope, from, to)], heights = lines.flat().map(([, y]) => y).filter(Number.isFinite).sort((a, b) => a - b), rows = [['Slope', `y′ = ${write(first)}`], ['Slope of the slope', `y″ = ${write(second)}`]];
+				if (!heights.length) return problem('It has no value anywhere between those. A root or a log of a number below zero, maybe.');
+				if (at !== null) {
+					const values = [rule(at), ...[first, second, third].map(one => workOut(one, at))].map(clean);
+					if (values.slice(0, 2).every(Number.isFinite)) {
+						rows.push([`At ${say(at)}`, `y is ${say(values[0], 5)}, slope ${say(values[1], 5)}${Number.isFinite(values[2]) ? `, bend ${say(values[2], 5)}` : ''}`], ['Line that touches there', `y = ${write([{ times: values[1], parts: Symbols.x[0].parts }, { times: clean(values[0] - values[1] * at), parts: [] }].filter(({ times }) => times))}`]);
+						if (values.every(Number.isFinite)) { const step = at === 0 ? 'x' : `(x ${plus(-at)})`, parts = [[values[0], ''], [values[1], step], [values[2] / 2, `${step}²`], [values[3] / 6, `${step}³`]].filter(([value]) => value); rows.push(['Curve that hugs it there', `y ≈ ${parts.map(([value, name], i) => `${i ? value < 0 ? ' − ' : ' + ' : value < 0 ? '−' : ''}${Math.abs(value) === 1 && name ? '' : say(Math.abs(value), 4)}${name}`).join('') || '0'}`]); }
+					} else rows.push([`At ${say(at)}`, 'It has no slope there']);
+				}
+				// Where it's flat: tops, bottoms and pauses
+				const isLevel = !first.length, near = (to - from) * 1e-4, flat = isLevel ? [] : Maths.crossings(slope, from, to), kindOf = x => { const [before, after] = [slope(x - near), slope(x + near)]; return before > 0 && after < 0 ? 'top' : before < 0 && after > 0 ? 'bottom' : 'pause'; };
+				rows.push(['Flat at', isLevel ? 'Everywhere' : flat.length ? flat.length > 8 ? `${flat.length} places in this range` : flat.map(x => `${say(x, 5)} (a ${kindOf(x)})`).join(', ') : 'Nowhere in this range']);
+				let low = heights[0], high = heights.at(-1);
+				const inner = [heights[Math.floor(heights.length * 0.06)], heights[Math.floor(heights.length * 0.94)]];
+				if (high - low > 12 * (inner[1] - inner[0]) && inner[1] > inner[0]) [low, high] = [inner[0] - (inner[1] - inner[0]) * 0.5, inner[1] + (inner[1] - inner[0]) * 0.5];
+				if (high === low) { low -= 1; high += 1; }
+				const room = (high - low) * 0.06, isIn = y => y >= low - room && y <= high + room;
+				return [result(`y′ = ${write(first)}`, `From y = ${write(form)}.`), figure({ graph: { label: 'The curve and its slope', x: { from, to, name: 'x' }, y: { from: low - room, to: high + room, name: 'y' }, lines: [{ points: lines[0] }, { points: lines[1], look: 'look-second' }], dots: flat.length <= 8 ? flat.filter(x => isIn(rule(x))).map(x => ({ x, y: rule(x), look: 'fill-main' })) : [] } }), note('Your curve is the main colour, and its slope is the other one. Dots mark where it’s flat.'), table(['', ''], rows.slice(1)), note('It tidies up a little, but not as far as you might by hand. Two answers that look different can still be equal.')];
+			} },
+
+		matrix: { name: 'Matrices', about: 'Solves equations, multiplies, and works out determinants, inverses and eigenvalues. Up to 8 by 8.', fields: () => { const kind = typed('matrix-kind'); return [pills('matrix-kind', 'Do', [['', 'Describe it'], ['solve', 'Solve Ax = b'], ['times', 'Multiply A × B'], ['vectors', 'Two vectors']], () => showTool('matrix')), ...(kind === 'vectors' ? [box('vector-one', 'First', '1 2 3', 'text'), box('vector-two', 'Second', '4 0 2', 'text')] : [pasteBox('matrix-a', 'A', '2 1\n1 2', 5), ...(kind === 'solve' ? [pasteBox('matrix-b', 'b, one number for each row of A', '5\n4', 5)] : kind === 'times' ? [pasteBox('matrix-times', 'B', '1 4\n2 5', 5)] : []), note('A row on each line, with spaces between the numbers. You can paste from a spreadsheet, and fractions like 1/3 work.')]), example('matrix', { '': { 'matrix-a': '2 1\n1 2' }, solve: { 'matrix-a': '1 1 1\n0 2 5\n2 5 -1', 'matrix-b': '6\n-4\n27' }, times: { 'matrix-a': '2 1\n0 3', 'matrix-times': '1 4\n2 5' }, vectors: { 'vector-one': '1 2 3', 'vector-two': '4 0 2' } }[kind])]; },
+			answer() {
+				const kind = typed('matrix-kind'), list = (values, digits = 4) => `(${values.map(value => say(Math.abs(value) < 1e-10 ? 0 : value, digits)).join(', ')})`, title = textContent => el('h3', { textContent }), tidy = rows => rows.map(row => row.map(value => Math.abs(value) < 1e-10 ? 0 : value));
+				// Small whole numbers fit the drawing. Anything longer goes in a table
+				const show = rows => { const written = tidy(rows).map(row => row.map(amount)); return rows[0].length <= 5 && written.flat().every(({ length }) => length <= 5) ? figure({ grids: { parts: [{ rows: written }] } }) : table(null, written); };
+				if (kind === 'vectors') {
+					const [one, two] = [['vector-one', 'The first'], ['vector-two', 'The second']].map(([id, name]) => Matrices.read(typed(id), name)), wrong = one.problem ?? two.problem;
+					if (wrong) return problem(wrong.replace('Type a row on each line, with', 'Type its numbers, with'));
+					const [a, b] = [one, two].map(({ rows }) => rows.flat());
+					if (a.length !== b.length) return problem(`They have to be the same length. The first has ${a.length} and the second has ${b.length}.`);
+					const dot = Matrices.dot(a, b), [longA, longB] = [a, b].map(Matrices.long), both = longA && longB, turn = both ? Matrices.angle(a, b) : null, cross = a.length === 3 ? Matrices.cross(a, b) : null;
+					return [result(both ? `${say(turn, 4)}° apart` : `Dot product ${say(dot, 6)}`, both ? Math.abs(dot) < 1e-10 * longA * longB ? 'They’re at right angles.' : Math.abs(Math.sin(turn * Math.PI / 180)) < 1e-7 ? dot > 0 ? 'They point the same way.' : 'They point in opposite ways.' : '' : 'One of them has no length, so there’s no angle.'), table(['', ''], [['Dot product', say(dot, 6)], ['Length of the first', say(longA, 5)], ['Length of the second', say(longB, 5)], ...(longB ? [['Shadow of the first on the second', say(dot / longB, 5)]] : []), ...(cross ? [['Cross product', list(cross, 5)], ['Area of the slanted box they make', say(Matrices.long(cross), 5)]] : [])])];
+				}
+				const { rows, problem: wrong } = Matrices.read(typed('matrix-a'), 'A');
+				if (wrong) return problem(wrong);
+				const [down, across] = Matrices.size(rows);
+				if (kind === 'times') {
+					const other = Matrices.read(typed('matrix-times'), 'B');
+					if (other.problem) return problem(other.problem);
+					const [downB, acrossB] = Matrices.size(other.rows);
+					if (across !== downB) return problem(`A is ${down} by ${across} and B is ${downB} by ${acrossB}. The middle sizes, ${across} and ${downB}, have to match.${acrossB === down ? ' B × A would work.' : ''}`);
+					const made = Matrices.multiply(rows, other.rows), back = acrossB === down ? Matrices.multiply(other.rows, rows) : null, same = back && back.length === made.length && made.every((row, i) => row.every((value, j) => Math.abs(value - back[i][j]) < 1e-9 * Math.max(1, Math.abs(value))));
+					return [result(`A × B is ${down} by ${acrossB}`), show(made), ...(back ? same ? [note('B × A gives the same, which is unusual.')] : [title('B × A, for comparison'), show(back)] : [note(`B × A can’t be done: the middle sizes would be ${acrossB} and ${down}.`)])];
+				}
+				if (kind === 'solve') {
+					const other = Matrices.read(typed('matrix-b'), 'b');
+					if (other.problem) return problem(other.problem);
+					const b = other.rows.flat();
+					if (b.length !== down || (other.rows.length > 1 && other.rows[0].length > 1)) return problem(`b needs one number for each row of A. That’s ${down}, and it has ${b.length}.`);
+					const made = Matrices.solve(rows, b), letters = across <= 3 ? ['x', 'y', 'z'] : Array.from({ length: across }, (_, i) => `x${Draw.lowered(i + 1)}`), says = values => values.map((value, i) => `${letters[i]} = ${say(Math.abs(value) < 1e-10 ? 0 : value, 5)}`).join(', ');
+					if (made.kind === 'none') { const near = Matrices.closest(rows, b); return [result('No exact answer', 'The equations contradict each other.'), ...(near ? [result(says(near.x), 'That’s the closest there is: the squared misses are as small as they can be.', `It misses by ${say(near.off)} in all.`)] : [])]; }
+					if (made.kind === 'many') return [result('No end of answers', `There are ${across} unknowns, but only ${across - made.free.length} equation${across - made.free.length === 1 ? '' : 's'} that say${across - made.free.length === 1 ? 's' : ''} something new.`), el('p', { textContent: `One of them is ${says(made.x)}. You can add any amount of ${made.free.map(way => list(way)).join(', or of ')}.` })];
+					const cond = across === down ? Matrices.inverse(rows) : null, size = list => Math.max(...list.map(row => row.reduce((sum, value) => sum + Math.abs(value), 0))), shaky = cond && size(cond) * size(rows) > 1e4;
+					return [result(says(made.x), `Check the first row: ${rows[0].map((value, i) => `${i ? value < 0 ? '− ' : '+ ' : value < 0 ? '−' : ''}${say(Math.abs(value))} × ${say(made.x[i], 4)}`).join(' ')} = ${say(Matrices.dot(rows[0], made.x), 5)}.`), ...(shaky ? [note('Be careful with this one. The equations nearly repeat each other, so a small error in b makes a big one here.')] : [])];
+				}
+				const { rank, rows: cleared } = Matrices.reduce(rows), isSquare = down === across, facts = [['Size', `${down} by ${across}`], ['Rank', `${rank}${rank === Math.min(down, across) ? ', as high as it can be' : ''}`]], out = [];
+				if (!isSquare) return [result(`Rank ${rank}`, `${rank === 1 ? 'One row says' : `${rank} rows say`} something new, out of ${down}.`), table(['', ''], facts), title('Cleared'), show(cleared), note('Only a square matrix has a determinant, an inverse or eigenvalues.')];
+				const volume = Matrices.determinant(rows), back = Matrices.inverse(rows), found = Matrices.eigen(rows);
+				out.push(result(`Determinant ${say(volume, 6)}`, back ? `It makes ${across === 2 ? 'areas' : across === 3 ? 'volumes' : 'everything'} ${say(Math.abs(volume))} times as big${volume < 0 ? ', and flips them over' : ''}.` : 'Zero, so it squashes things flat, and can’t be undone.'));
+				if (down === 2 && rows.flat().every(value => Math.abs(value) <= 4)) out.push(figure({ moved: { rows } }), note('The dashed flag is where it started, and the solid one is where it goes.'));
+				out.push(table(['', ''], [...facts, ['Sum of the diagonal (trace)', say(rows.reduce((sum, row, i) => sum + row[i], 0), 5)]]));
+				if (back) out.push(title('Inverse'), show(back));
+				out.push(title('Eigenvalues'), found === null ? note('It works these out for a 2 by 2, or for a bigger one that’s the same across its diagonal, like stress, strain or a table of correlations.') : found.turns ? note('None. It turns everything, so no direction stays put.') : table(['Eigenvalue', 'Direction'], found.map(({ value, way }) => [say(value, 5), list(way)])));
+				return out;
 			} },
 	};
 

@@ -6,4 +6,10 @@
 main.tool { --third: #1f6f5c; }  /* green, since the brand colour is already purple */
 @media (prefers-color-scheme: dark) { main.tool { --third: #7fd1ba; } }
 
+/* Matrices, and lines that sit behind others */
+.thin { stroke-width: 1.2; }
+.wide { stroke-width: 7; opacity: 0.45; }
+.figure .matrix-number { font-size: 15px; }
+.figure .matrix-sign { font-size: 17px; }
+
 }
