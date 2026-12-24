@@ -1,0 +1,33 @@
+/* The tool's own colours. look.js swaps in the site's when you come from raiwet.ca. The drawings' colours are in learn-parts.css. */
+@layer tool {  /* after the shared layers, before states (see tool.css) */
+
+:where(html) { --brand: #3d6b2a; }
+@media (prefers-color-scheme: dark) { :where(html) { --brand: #aedb95; } }
+main.tool { --leaf: #7fae4e; --water: #b9dced; --third: #7b52a6; }  /* the same day and night, so a leaf stays green and water blue */
+@media (prefers-color-scheme: dark) { main.tool { --leaf: #6f9c43; --water: #2c4d60; --third: #c3a2ea; } }
+
+/* Cells */
+.fill-leaf { fill: var(--leaf); }
+.fill-water { fill: var(--water); }
+.fill-text { fill: color-mix(in srgb, var(--text) 75%, var(--bg)); }
+.edge { stroke: color-mix(in srgb, var(--text) 55%, var(--bg)); stroke-width: 2; }
+.edge-thick { stroke: var(--leaf); stroke-width: 7; }
+.edge-picked { stroke: var(--second); stroke-width: 7; }
+.broken { stroke-dasharray: 12 9; }
+.part { stroke: var(--bg); stroke-width: 1.2; }
+.fold { stroke: var(--bg); stroke-width: 1.5; }
+.thread { stroke: var(--brand); stroke-width: 3.4; }
+.thread-picked { stroke: var(--second); stroke-width: 5.5; }
+.tail { stroke: color-mix(in srgb, var(--text) 55%, var(--bg)); stroke-width: 3; }
+.chromosome { stroke-width: 5.5; }
+
+/* The four letters keep their colours */
+.base-A { fill: #a9d8a0; }
+.base-C { fill: #a8c8ee; }
+.base-G { fill: #f3d98a; }
+.base-T { fill: #f0b3ae; }
+.base-N { fill: #d6d6d6; }
+.figure .tiny { font-size: 9px; }
+.letters { max-height: 11rem; overflow-y: auto; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.95rem; overflow-wrap: anywhere; }
+
+}
