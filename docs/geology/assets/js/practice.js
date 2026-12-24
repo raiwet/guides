@@ -23,7 +23,7 @@ const Practice = (function () {
 		} },
 		{ id: 'edge', name: 'Which plate edge?', lesson: 'plates', make(random) {
 			const edge = anyOf(random, Earth.EDGES), wrong = others(random, Earth.EDGES, edge).map(({ name, signs }) => [name, `There you’d expect: ${small(signs)}`]);
-			return random() < 0.5 ? { ask: 'What’s going on here?', figure: { edge: { kind: edge.id } }, choices: words(random, edge.name, wrong), worked: edge.makes } : { ask: `What makes this? ${edge.signs}`, choices: words(random, edge.name, wrong), worked: `${edge.makes} For example: ${small(edge.where).replace(/^the /, 'the ')}.`, after: { edge: { kind: edge.id } } };
+			return random() < 0.5 ? { ask: 'What’s going on here?', figure: { edge: { kind: edge.id } }, choices: words(random, edge.name, wrong), worked: edge.makes } : { ask: `What makes this? ${edge.signs}`, choices: words(random, edge.name, wrong), worked: `${edge.makes} For example: ${edge.where.replace(/^(The|Down) /, first => first.toLowerCase())}.`, after: { edge: { kind: edge.id } } };
 		} },
 		{ id: 'drift', name: 'How fast is the plate?', lesson: 'plates', make(random) {
 			const speed = between(random, 2, 12), years = anyOf(random, [1, 2, 5, 10, 20]), km = Earth.drift(years * 1e6, speed), extinct = random() < 0.5;
