@@ -1,0 +1,25 @@
+/* The tool's own colours. look.js swaps in the site's when you come from raiwet.ca. The drawings' colours are in learn-parts.css. */
+@layer tool {  /* after the shared layers, before states (see tool.css) */
+
+:where(html) { --brand: #7a5600; }
+@media (prefers-color-scheme: dark) { :where(html) { --brand: #e8c368; } }
+:where(html) { --stream: #1f78b4; }
+
+/* Land, water and ice. Pale, with dark marks, by day and by night */
+.land { fill: #cfdba6; } .soil { fill: #cda878; } .rock { fill: #b9b2a8; } .soft { fill: #e6cfa0; } .till { fill: #d3bd9c; } .clay { fill: #b9ada2; }
+.sand { fill: #f3dfa0; } .gravel { fill: #e2bd84; } .water { fill: #9fd2ef; } .ice { fill: #dcedf7; } .lime { fill: #b9d3e2; } .cave { fill: #4a4640; }
+.dune { fill: #e3b85c; } .sky { fill: var(--bg); } .stone { fill: #a39b90; stroke: var(--ink); stroke-width: 1; }
+.crest { fill: none; stroke: var(--ink); stroke-width: 1.8; }
+.stream { fill: none; stroke: var(--stream); stroke-linecap: round; stroke-linejoin: round; } .stream-big { stroke-width: 4; } .stream-small { stroke-width: 2.4; }
+.river-wide { fill: none; stroke: #9fd2ef; stroke-width: 20; stroke-linecap: round; } .river-old { fill: none; stroke: #9fd2ef; stroke-width: 9; stroke-linecap: round; }
+.ridge { fill: none; stroke: #e2bd84; stroke-width: 20; stroke-linecap: round; }
+.bedline { fill: none; stroke: var(--ink); stroke-width: 0.9; opacity: 0.45; }
+.cave-stream { fill: none; stroke: #9fd2ef; stroke-width: 4; }
+.crack { fill: none; stroke: var(--ink); stroke-width: 1.4; }
+.trunk { fill: none; stroke: #6b4a2a; stroke-width: 5; stroke-linecap: round; }
+.break { fill: none; stroke: #b3261e; stroke-width: 2.6; }
+.ink-dark { stroke: var(--ink); }
+.contour { fill: none; stroke: #7a4a1e; stroke-width: 1; opacity: 0.8; } .contour-main { stroke-width: 2; }
+.figure .contour-name { fill: #5a3412; font-size: 11px; font-weight: 700; stroke: #cfdba6; stroke-width: 4; paint-order: stroke; }
+.figure .grass { fill: #4d6b1e; font-size: 18px; } .figure .big { font-size: 22px; }
+}
