@@ -1,0 +1,86 @@
+/* The tool's own colours. look.js swaps in the site's when you come from raiwet.ca. */
+@layer tool {  /* after the shared layers, before states (see tool.css) */
+
+:where(html) { --brand: #1d5f8a; }
+@media (prefers-color-scheme: dark) { :where(html) { --brand: #8cc6ec; } }
+
+/* Rocks and log curves keep their colours whatever the day's scheme is, so they always read the same way */
+main.tool { --ink: #1f1a14; --gamma: #2e8b3d; --density: #c03028; --neutron: #2563c9; --resist: #7a4fb0; }
+@media (prefers-color-scheme: dark) { main.tool { --gamma: #6cc97a; --density: #ff8a7d; --neutron: #7fb0ff; --resist: #c39df0; } }
+
+/* The drawings */
+.figure path { fill: none; stroke-linejoin: round; stroke-linecap: round; }
+.figure text { fill: var(--text-muted); font-size: 12px; text-anchor: middle; }
+.figure .axis-left { text-anchor: end; }
+.figure .bar-name { fill: var(--text); font-size: 13px; }
+.figure .small { font-size: 11px; }
+.figure .bar-value { fill: var(--text); font-size: 13px; font-weight: 700; text-anchor: start; }
+.figure .at-start { text-anchor: start; }
+.figure .at-end { text-anchor: end; }
+.figure .figure-note-over { fill: var(--text); stroke: var(--bg); stroke-width: 3.5; paint-order: stroke; font-size: 11px; }
+.figure .picked { font-size: 12px; font-weight: 700; }
+.figure .measure-name { fill: var(--second); stroke: var(--bg); stroke-width: 3.5; paint-order: stroke; font-weight: 700; }
+.series { stroke-width: 2.6; }
+.series.thin { stroke-width: 1.6; }
+.look-main { stroke: var(--brand); }
+.look-second { stroke: var(--second); }
+.look-faint { stroke: color-mix(in srgb, var(--text) 38%, var(--bg)); }
+.grid { stroke: color-mix(in srgb, var(--text) 14%, var(--bg)); stroke-width: 1; }
+.ground { stroke: var(--text); stroke-width: 2; }
+.marker { stroke: var(--second); stroke-width: 2; stroke-dasharray: 5 4; }
+.measure { stroke: var(--second); stroke-width: 1.8; }
+.earth { fill: color-mix(in srgb, #b79c78 45%, var(--bg)); }
+.body { fill: var(--brand); stroke: var(--ink); stroke-width: 1; }
+.body.magnet { fill: #c03028; }
+.spot { fill: var(--second); stroke: var(--bg); stroke-width: 2.5; }
+.known { fill: color-mix(in srgb, var(--brand) 50%, var(--bg)); }
+.bar { fill: var(--brand); }
+.bar.bar-second { fill: var(--second); }
+.bar-faint { fill: color-mix(in srgb, var(--brand) 28%, var(--bg)); }
+.figure .wiggle-fill { fill: color-mix(in srgb, var(--brand) 45%, transparent); }
+
+/* Rocks */
+.rock { stroke: rgb(0 0 0 / 22%); stroke-width: 0.8; }
+.sand { fill: #f3d98a; }
+.lime { fill: #a9cfe0; }
+.dolomite { fill: #c9b6dc; }
+.shale { fill: #a7a9a2; }
+.anhydrite { fill: #e3b6cf; }
+.halite { fill: #f2f4f6; }
+.sylvite { fill: #e88a72; }
+.carnallite { fill: #f2c7a0; }
+.coal { fill: #3a3a3e; }
+.unknown { fill: var(--pill-bg); }
+.figure .rock-name { fill: var(--ink); stroke: rgb(255 255 255 / 78%); stroke-width: 3; paint-order: stroke; font-weight: 600; }
+
+/* Logs */
+.track { fill: none; stroke: color-mix(in srgb, var(--text) 40%, var(--bg)); stroke-width: 1; }
+.bed-at { fill: none; stroke: var(--second); stroke-width: 2.4; }
+.log-gamma { stroke: var(--gamma); stroke-width: 1.8; }
+.figure .gamma-fill { fill: color-mix(in srgb, var(--gamma) 16%, transparent); }
+.log-spill { fill: var(--gamma); }
+.log-density { stroke: var(--density); stroke-width: 2; }
+.log-neutron { stroke: var(--neutron); stroke-width: 2; stroke-dasharray: 5 3; }
+.log-resist { stroke: var(--resist); stroke-width: 1.8; }
+.figure .log-title { font-size: 12.5px; font-weight: 700; }
+.figure .log-gamma-name { fill: var(--gamma); }
+.figure .log-density-name { fill: var(--density); }
+.figure .log-neutron-name { fill: var(--neutron); }
+.figure .log-resist-name { fill: var(--resist); }
+
+/* A hole */
+.mud { fill: #a58a63; }
+.pipe-steel { fill: #8d959d; stroke: var(--ink); stroke-width: 0.8; }
+.figure .bit { fill: #5d646b; }
+.flow { stroke: #fff; stroke-width: 2.2; }
+.cutting { fill: #f3d98a; }
+.cutting-first { fill: var(--second); stroke: #fff; stroke-width: 1.5; }
+
+/* Tools */
+.survey { padding: 0.9rem 0; border-top: 1px solid var(--pill-bg); }
+.survey h3 { display: flex; flex-wrap: wrap; align-items: center; gap: 0.2rem 0.7rem; margin: 0; }
+.survey p { margin: 0.3rem 0 0; }
+.survey-score { padding: 0 0.6rem; border-radius: 12px; background: var(--pill-bg); font-size: 0.8rem; font-weight: 600; line-height: 24px; }
+.survey-weak h3 { color: var(--text-muted); }
+
+}
