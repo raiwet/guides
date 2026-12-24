@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<!--
+	Geochemistry Guide: raiwet.ca/geochemistry-guide/
+	Learn geochemistry from the start, practise it, and do the same sums for real work: units,
+	intercepts, spider plots, alteration, gains and losses, lab checks and background.
+
+	Everything happens on your device. Nothing is sent, and the Content-Security-Policy below
+	stops the page from making data requests. Lessons done, scores and what's typed in are kept
+	on this device.
+
+	The reference numbers are in elements.js, the maths in chemistry.js, the drawings in
+	figures.js, the lessons in lessons.js (and what you play with in them in explorers.js), the
+	problems in practice.js, and the tools in app.js. The lessons, practice and tabs work the
+	same way in every guide: that's the shared learn.js.
+-->
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; worker-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+		<title>Geochemistry Guide</title>
+		<meta name="description" content="Learn geochemistry from scratch, practise it, and use the same tools for real: intercepts, spider plots, alteration and lab checks.">
+		<!-- How the link looks when shared (Teams, Outlook, Messages, LinkedIn…) -->
+		<meta property="og:type" content="website">
+		<meta property="og:site_name" content="Michael Raiwet">
+		<meta property="og:locale" content="en_CA">
+		<meta property="og:url" content="https://raiwet.ca/geochemistry-guide/">
+		<meta property="og:title" content="Geochemistry Guide">
+		<meta property="og:description" content="Learn geochemistry from scratch, practise it, and use the same tools for real: intercepts, spider plots, alteration and lab checks.">
+		<meta property="og:image" content="https://raiwet.ca/geochemistry-guide/assets/png/share.png">
+		<meta property="og:image:width" content="1200">
+		<meta property="og:image:height" content="630">
+		<meta property="og:image:alt" content="Geochemistry Guide icon">
+		<meta name="twitter:card" content="summary_large_image">
+
+		<link rel="icon" type="image/png" sizes="192x192" href="assets/png/icon.png">  <!-- home screens need a PNG -->
+		<link rel="icon" type="image/svg+xml" href="assets/svg/icon.svg">
+		<link rel="apple-touch-icon" href="assets/png/icon.png">
+		<link rel="manifest" href="manifest.webmanifest">  <!-- installable as an app -->
+		<meta name="theme-color" content="#5b3f8f">
+		<link rel="stylesheet" href="/projects/assets/css/2026-12-23/scroll.css">
+		<link rel="stylesheet" href="/projects/assets/css/2026-12-23/tool.css">
+		<link rel="stylesheet" href="/projects/assets/css/2026-12-23/popup.css">
+		<link rel="stylesheet" href="/projects/assets/css/2026-12-23/learn.css">  <!-- lessons, practice and tools -->
+		<script defer src="/projects/assets/js/2026-12-23/popup.js"></script>  <!-- the Guide pop-up -->
+		<link rel="stylesheet" href="assets/css/style.css">
+		<script src="/projects/assets/js/2026-12-23/store.js"></script>  <!-- a second copy of what's saved on this device -->
+		<script src="/projects/assets/js/2026-12-23/look.js"></script>  <!-- the site's look, when opened from raiwet.ca -->
+		<script src="/projects/assets/js/2026-12-23/remember.js" data-remember="view"></script>  <!-- after a refresh: the same tab, and the same place on the page -->
+		<script src="/projects/assets/js/2026-12-23/pin.js" defer></script>  <!-- the tabs stay at the top while scrolling -->
+		<script src="/projects/assets/js/2026-12-23/guide.js" defer></script>  <!-- the Guide: contents on the left, topics on the right -->
+		<script src="/projects/assets/js/2026-12-23/install.js" defer></script>  <!-- works offline, and can be installed -->
+	</head>
+	<body>
+		<nav class="nav" id="site-nav" data-logo></nav>
+
+		<main class="tool">
+			<img class="logo" src="assets/svg/icon.svg" alt="">
+			<h1>Geochemistry Guide</h1>
+
+			<div class="pin">
+				<div class="choices views" id="tabs" role="radiogroup" aria-label="View">
+					<label><input type="radio" name="view" value="learn" checked><span>Learn</span></label>
+					<label><input type="radio" name="view" value="practice"><span>Practice</span></label>
+					<label><input type="radio" name="view" value="tools"><span>Tools</span></label>
+				</div>
+			</div>
+
+			<div id="view-learn">
+				<div id="lesson-list"></div>
+				<div id="lesson" hidden></div>
+			</div>
+
+			<div id="view-practice" hidden>
+				<label for="practice-kind">What to practise</label>
+				<select id="practice-kind"></select>
+				<div id="problem"></div>
+			</div>
+
+			<div id="view-tools" hidden>
+				<div class="choices" id="tool-names" role="radiogroup" aria-label="Tool"></div>
+				<p id="tool-about"></p>
+				<div id="tool-body">
+					<div id="tool-fields"></div>
+					<div id="tool-answer" aria-live="polite"></div>
+				</div>
+			</div>
+
+			<div class="foot">
+				<button type="button" id="open-guide"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg><span>Guide</span></button>
+			</div>
+			<dialog id="guide" aria-labelledby="guide-title">
+				<div class="dialog-head"><h2 id="guide-title">Guide</h2><button type="button" data-close>Done</button></div>
+				<div class="dialog-body">
+					<section class="part">
+						<h3>How to use this</h3>
+						<p><b>Learn</b> starts from nothing and builds up. <b>Practice</b> makes a new problem every time, and tells you what a wrong answer likely mixed up. <b>Tools</b> does the same sums with your own numbers.</p>
+						<p>A mix of problems gives you more of what you get wrong. Little and often works better than a long session.</p>
+					</section>
+					<section class="part">
+						<h3>Pasting numbers</h3>
+						<p>Copy cells straight from Excel or Google Sheets, or type them with spaces between. <b>Fill in an example</b> shows what each tool expects, and replaces what’s there.</p>
+						<ul>
+							<li><b>&lt;5</b> means under the detection limit. It’s counted as half: 2.5.</li>
+							<li><b>&gt;10000</b> means over the limit. It’s counted as 10,000, which is too low.</li>
+							<li><b>Units:</b> Spider plots reads ppm, ppb or % from the top of a column, like La_ppm. Everywhere else, keep one unit throughout.</li>
+						</ul>
+					</section>
+					<section class="part">
+						<h3>Intercepts</h3>
+						<p>It joins samples at or above your cut-off. It also joins across barren rock, if that’s no longer than you allow and the whole thing still averages above the cut-off. Each sample is weighted by its length. Ground with no assay counts as zero.</p>
+						<p>Lengths are along the hole. For the true thickness, use Core angles in the <a href="/structure-guide/">Structure Guide</a>.</p>
+					</section>
+					<section class="part">
+						<h3>Where the numbers come from</h3>
+						<ul>
+							<li><b>Chondrite, primitive mantle, N-MORB</b> and ocean-island basalt: Sun and McDonough (1989).</li>
+							<li><b>Upper continental crust:</b> Rudnick and Gao (2003).</li>
+							<li><b>Alteration plot:</b> Large and others (2001), with Ishikawa’s index.</li>
+							<li><b>Gains and losses:</b> Gresens (1967), the way Grant (1986) does it.</li>
+							<li><b>Streams:</b> Hawkes (1976).</li>
+							<li><b>Which elements go with which deposit:</b> mostly the U.S. Geological Survey’s deposit models (Cox and Singer, 1986).</li>
+						</ul>
+					</section>
+					<section class="part">
+						<h3>What it can’t do</h3>
+						<p>It only knows what you paste. It can’t tell if two rocks were ever the same, if a sample was swapped, or if the core was looked at. The rules of thumb, like where fresh rock plots, have plenty of exceptions.</p>
+						<p>It’s for learning and for quick checks. Numbers that go into a public report need a qualified person to stand behind them.</p>
+					</section>
+					<section class="part">
+						<h3>Privacy</h3>
+						<p>Everything happens on your device. The lessons you’ve done, your scores and what you paste are kept on this device, and never sent anywhere.</p>
+					</section>
+				</div>
+			</dialog>
+		</main>
+		<script src="assets/js/elements.js"></script>
+		<script src="assets/js/chemistry.js"></script>
+		<script src="assets/js/figures.js"></script>
+		<script src="assets/js/practice.js"></script>
+		<script src="assets/js/explorers.js"></script>
+		<script src="assets/js/lessons.js"></script>
+		<script src="/projects/assets/js/2026-12-23/learn.js"></script>  <!-- the lessons, practice and tabs, shared with the other guides -->
+		<script src="assets/js/app.js"></script>
+	</body>
+</html>
