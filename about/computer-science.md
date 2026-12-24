@@ -27,6 +27,8 @@ The lessons, practice and tabs work the same way in every guide. That part is sh
 
 ## Where the numbers come from
 
+The tests check the sums. The history, waiting times and distances were written from general knowledge, and not looked up.
+
 - **Letters:** worked out by the rules of UTF-8 (RFC 3629). The tests check it against Node's own.
 - **Decimals:** worked out from the bits of a 64-bit number (IEEE 754), in full.
 - **Waiting times:** about 0.3 ns for a step, 100 ns for memory, 0.1 ms for a fast drive, 10 ms for a spinning one and 150 ms across an ocean. Rounded, and it varies.
