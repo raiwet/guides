@@ -1,0 +1,29 @@
+{
+	"id": "/physics-guide/",
+	"name": "Physics Guide",
+	"short_name": "Physics",
+	"description": "Learn physics from scratch, practise it, and use it: motion, forces, energy, pressure, waves, light, electricity and radioactivity.",
+	"start_url": "/physics-guide/",
+	"scope": "/physics-guide/",
+	"display": "standalone",
+	"background_color": "#ffffff",
+	"theme_color": "#34499c",
+	"icons": [
+		{
+			"src": "assets/png/icon.png",
+			"sizes": "192x192",
+			"type": "image/png"
+		},
+		{
+			"src": "assets/png/icon-512.png",
+			"sizes": "512x512",
+			"type": "image/png"
+		},
+		{
+			"src": "assets/png/icon-maskable.png",
+			"sizes": "512x512",
+			"type": "image/png",
+			"purpose": "maskable"
+		}
+	]
+}
