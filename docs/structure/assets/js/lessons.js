@@ -1,0 +1,197 @@
+// The lessons, in order. Nothing here touches the page.
+//   id, title, about     about is the line under its name in the list
+//   parts                what's in it, top to bottom: { text }, { heading }, { list } or
+//                        { explore, start }: something to play with, from explorers.js
+//   check                a question at the end: ask, and choices as [text, isRight, why]
+//   practice, tool       the kinds of problem, and the tool, that go with it
+const Lessons = (function () {
+	const PARTS = [
+		{ title: 'Planes and lines', lessons: [
+			{ id: 'strike', title: 'Strike and dip', about: 'How to say which way a surface lies', parts: [
+				{ text: 'Beds, veins, faults and joints are all treated as flat surfaces, or planes. Two numbers pin one down.' },
+				{ text: 'Picture a tilted board half under water. The waterline is level, and its compass direction is the <b>strike</b>. A ball let go on the board rolls straight down, square to the waterline. That\u2019s the dip direction, and how steeply it goes down from flat is the <b>dip</b>.' },
+				{ explore: 'plane', start: { strike: 45, dip: 60 } },
+				{ text: 'Try it: set the dip to 0, then to 90. Then keep the dip still and swing the strike around. Turn the block until you\u2019re looking along the strike line. From there, you see the true dip.' },
+				{ heading: 'The right-hand rule' },
+				{ text: 'A level line points two ways, so 045 and 225 are the same line. The right-hand rule picks one: <b>face along the strike so that the surface goes down to your right</b>. Then 045/60 can only mean one thing: strike 045, dipping 60\u00b0 towards 135.' },
+				{ text: 'So the dip direction is always the strike plus 90. Some people write dip and dip direction instead: 60/135 is the same plane. Always write down which way you\u2019re doing it.' },
+				{ text: 'Strike always gets three digits and dip two, so nobody mixes them up.' },
+			], check: { ask: 'A vein strikes 200 by the right-hand rule. Which way does it dip?', choices: [['Towards 290 (west-northwest)', true, 'Strike plus 90.'], ['Towards 110 (east-southeast)', false, 'That\u2019s to your left. Add 90, don\u2019t take it away.'], ['Towards 200', false, 'That\u2019s the strike, which is level.'], ['You can\u2019t tell', false, 'Without the right-hand rule, you couldn\u2019t. With it, you can.']] }, practice: ['block', 'direction'] },
+			{ id: 'lines', title: 'Trend and plunge', about: 'Lines: drill holes, fold axes, ore shoots', parts: [
+				{ text: 'Some things in rock are lines, not surfaces: a drill hole, the axis of a fold, the scratches on a fault, the long direction of an ore shoot.' },
+				{ text: 'A line also takes two numbers. The <b>trend</b> is the compass direction it heads as it goes down. The <b>plunge</b> is how steeply it goes down, from 0 (level) to 90 (straight down).' },
+				{ explore: 'line', start: { trend: 120, plunge: 35 } },
+				{ text: 'The dashed lines show how to find it. Look at the shadow the line would cast on the surface: that\u2019s the trend. The angle between the shadow and the line is the plunge.' },
+				{ text: 'Here a line is written plunge first: 35 \u2192 120. A drill hole is the same thing by other names: its azimuth is a trend, and its dip is a plunge. Drill logs usually write holes going down with a minus, like \u221260.' },
+				{ text: 'The mix-up to avoid: <b>planes dip, and lines plunge.</b> Someone who says a shoot \u201cdips\u201d 40\u00b0 north could mean either.' },
+			], check: { ask: 'Which of these is a line?', choices: [['The hinge of a fold', true, 'It has a direction and a plunge.'], ['A fault', false, 'That\u2019s a surface. The scratches on it are lines.'], ['Bedding', false, 'That\u2019s a surface, with a strike and dip.'], ['Cleavage', false, 'That\u2019s a set of parallel surfaces.']] }, practice: ['point'] },
+			{ id: 'rake', title: 'Rake', about: 'A line lying in a plane, like scratches on a fault', parts: [
+				{ text: 'When a line lies in a surface, there\u2019s a quicker way to measure it. Lay a protractor flat on the surface. The <b>rake</b> (or pitch) is the angle from the strike line down to the line.' },
+				{ explore: 'rake', start: { strike: 45, dip: 60, rake: 40 } },
+				{ list: ['<b>Rake 0 or 180:</b> the line is level, along the strike. Scratches like that mean the fault moved sideways.', '<b>Rake 90:</b> the line goes straight down the dip. The fault moved up and down.', '<b>In between:</b> it did some of each.'] },
+				{ text: 'You can measure from either end of the strike line, so <b>say which end</b>. Here, it\u2019s from the end you face by the right-hand rule. \u201cRake 40 from the 045 end\u201d can\u2019t be misread.' },
+				{ text: 'Watch the plunge as you move the rake. It\u2019s always gentler than the rake, except when the plane is vertical.' },
+			], check: { ask: 'A fault\u2019s scratches rake 85\u00b0. How did it mostly move, last time?', choices: [['Up and down, along the dip', true, 'Nearly straight down the dip. Which side went up needs other evidence.'], ['Sideways, along the strike', false, 'That would be a rake near 0 or 180.'], ['Straight apart', false, 'Scratches show sliding.']] }, practice: ['rake'], tool: 'rake' },
+			{ id: 'apparent', title: 'Apparent dip', about: 'Why sections and road cuts mislead', parts: [
+				{ text: 'You only see a bed\u2019s true dip on a face cut straight along the dip direction. On any other vertical face, it looks gentler. That\u2019s the <b>apparent dip</b>.' },
+				{ explore: 'apparent', start: { strike: 45, dip: 50, section: 100 } },
+				{ text: 'Swing the section. When it runs along the dip direction, the slope matches the dip. When it runs along the strike, the bed looks flat, whatever its real dip.' },
+				{ text: 'This matters any time you draw a cross-section that isn\u2019t square to the strike: you have to draw the apparent dip, not the one you measured. The exact version is tan(apparent) = tan(dip) \u00d7 cos(angle between the section and the dip direction).' },
+				{ text: 'On a vertical face, a bed can never look <b>steeper</b> than its true dip. If yours does, something else is going on, like a face that slopes.' },
+			], check: { ask: 'Beds look flat in a road cut. What can you say?', choices: [['They\u2019re flat, or the cut runs along their strike', true, 'Find a face at another angle before you decide.'], ['They\u2019re flat', false, 'Maybe. But a cut along the strike makes any bed look flat.'], ['They dip steeply', false, 'They might, but nothing here shows it.']] }, practice: ['apparent'], tool: 'apparent' },
+		] },
+		{ title: 'Stereonets', lessons: [
+			{ id: 'net', title: 'What a stereonet is', about: 'A bowl, seen from above', parts: [
+				{ text: 'A stereonet looks like a chart from another planet, but the idea is simple. Take a round bowl, set in the ground. Put your plane or line through the middle of its rim. Wherever it touches the inside of the bowl, mark it. Then look straight down.' },
+				{ list: ['<b>A line</b> touches the bowl at one spot, so it\u2019s a point.', '<b>A plane</b> cuts the bowl along a curve, so it\u2019s a curve, called a great circle.', '<b>The rim</b> is level, and <b>the middle</b> is straight down.', '<b>North</b> is at the top, like a map.'] },
+				{ explore: 'both', start: { strike: 45, dip: 60 } },
+				{ text: 'Change the dip and watch the curve. At 90\u00b0 it\u2019s a straight line through the middle. As the dip gets gentler, it slides out towards the rim. At 0\u00b0 it is the rim. <b>It always bulges the way the plane dips.</b>' },
+				{ text: 'To read a plane: the curve\u2019s ends give the strike, the bulge gives the dip direction, and how far it is from the rim gives the dip.' },
+				{ text: 'It doesn\u2019t show <b>where</b> anything is, only which way it lies. Two parallel veins a kilometre apart plot as the same curve.' },
+			], check: { ask: 'A curve hugs the rim on the east side of the net. What is it?', choices: [['A plane dipping gently east', true, 'Near the rim is gentle, and it bulges the way it dips.'], ['A plane dipping steeply east', false, 'Steep planes run close to the middle.'], ['A plane dipping gently west', false, 'It bulges the way it dips.']] }, practice: ['circle', 'point'], tool: 'stereonet' },
+			{ id: 'poles', title: 'Poles', about: 'Turning a plane into a dot', parts: [
+				{ text: 'Plot fifty planes as curves and you get a ball of string. So we use a trick: for each plane, plot the one line that sticks straight out of it, like a nail through a board. That\u2019s its <b>pole</b>, and it\u2019s just a dot.' },
+				{ explore: 'pole', start: { strike: 45, dip: 60 } },
+				{ text: 'The pole is always on the <b>opposite side</b> from the dip, and 90\u00b0 from the curve.' },
+				{ list: ['A flat plane\u2019s pole is in the middle.', 'A vertical plane\u2019s pole is on the rim.', 'The pole\u2019s plunge is 90 minus the dip.'] },
+				{ text: 'So dots near the middle are gentle planes, and dots near the rim are steep ones. That\u2019s the reverse of how you\u2019d read a line, so always check whether a net shows poles or lines.' },
+			], check: { ask: 'A tight clump of poles sits near the rim, in the west. What are those planes doing?', choices: [['Dipping steeply east', true, 'Poles sit opposite the dip, and near the rim means steep.'], ['Dipping steeply west', false, 'Poles sit on the opposite side from the dip.'], ['Dipping gently east', false, 'Gentle planes have poles near the middle.']] }, practice: ['pole'], tool: 'stereonet' },
+			{ id: 'meet', title: 'Where planes meet', about: 'Finding the direction of an ore shoot', parts: [
+				{ text: 'Two planes that aren\u2019t parallel meet along a line. It\u2019s one of the most useful lines in ore geology, because fluid often gets through best where two structures cross. Ore shoots often follow it.' },
+				{ text: 'On a stereonet, you don\u2019t work it out. You look: it\u2019s where the two curves cross.' },
+				{ explore: 'meet', start: { strike: 20, dip: 65, strike2: 300, dip2: 50 } },
+				{ text: 'Read the crossing like any other line. Draw from the middle, through it, to the rim for the trend, and count in from the rim for the plunge.' },
+				{ text: 'The same trick gives the hinge of a fold from its two limbs, and which way a wedge of rock could slide out of a pit wall.' },
+				{ text: 'Be careful with planes that are nearly parallel. A few degrees of error in either one swings the crossing a long way.' },
+			], check: { ask: 'Where would you aim a hole to test a shoot at the crossing of a vein and a fault?', choices: [['Along the line where they meet, farther down', true, 'Work out its trend and plunge, and step down it.'], ['Straight down the vein\u2019s dip', false, 'That leaves the crossing, unless the two happen to match.'], ['Along the fault\u2019s strike', false, 'That\u2019s level, and the shoot plunges.']] }, practice: ['meet'], tool: 'planes' },
+			{ id: 'groups', title: 'Clusters and girdles', about: 'What many measurements say together', parts: [
+				{ text: 'One measurement is a guess. Fifty make a pattern, and the pattern is what stereonets are for. Plot poles, then look at the shape.' },
+				{ list: ['<b>A cluster:</b> the planes are all about the same. Use the middle of it.', '<b>Two or three clusters:</b> sets, such as joints or vein directions.', '<b>A band along a curve (a girdle):</b> the planes are bent around something. That\u2019s a fold.', '<b>Scattered everywhere:</b> messy rock, or messy measuring.'] },
+				{ explore: 'fold', start: { trend: 60, plunge: 25, between: 80 } },
+				{ text: 'Every bed in a simple fold contains the direction of the fold\u2019s axis. So every pole is 90\u00b0 from it, and the poles all fall along one curve. The line square to that curve is the <b>fold axis</b> (the triangle), even if you never see the hinge.' },
+				{ text: 'Open the fold up and the band shrinks to a cluster. Tighten it and the poles gather at the two ends, one end for each limb.' },
+			], check: { ask: 'Poles to bedding fall along a curve from one side of the net to the other. What does that suggest?', choices: [['The beds are folded, about an axis square to the curve', true, 'It works even when the hinge isn\u2019t exposed.'], ['The beds are all parallel', false, 'That would be one cluster.'], ['There are two sets of joints', false, 'That would be two clusters.']] }, practice: ['fold'], tool: 'stereonet' },
+		] },
+		{ title: 'Drill core', lessons: [
+			{ id: 'alpha', title: 'Alpha', about: 'What you can tell from any core, oriented or not', parts: [
+				{ text: 'When core cuts a plane, the plane makes an ellipse on it. The angle between the core\u2019s axis and the plane is <b>alpha</b>. You can measure it on any core.' },
+				{ explore: 'alpha', start: { alpha: 40 } },
+				{ list: ['<b>Alpha 90:</b> a circle. The hole went straight through.', '<b>Low alpha:</b> a long, thin ellipse. The hole ran along the plane.'] },
+				{ text: 'Watch for the trap: some people log the angle to a line square across the core instead, which is 90 minus alpha. Find out which one a log uses before you trust it.' },
+				{ heading: 'What it doesn\u2019t tell you' },
+				{ text: 'Spin a piece of core in your hand, and alpha doesn\u2019t change. So alpha can\u2019t tell you which way a plane dips. On a stereonet, every pole that fits makes a ring around the hole.' },
+				{ explore: 'ring', start: { trend: 60, plunge: 60, alpha: 45 } },
+				{ text: 'In a vertical hole, every plane on the ring has the same dip: 90 minus alpha. In an angled hole, they don\u2019t. Two holes in different directions narrow it down, because the answer has to be on both rings. Two rings cross in as many as four places, so it often takes a third hole to be sure.' },
+			], check: { ask: 'An angled hole, core not oriented, cuts a vein at alpha 30. What\u2019s the vein\u2019s dip?', choices: [['It could be a range of dips', true, 'The ring covers many. Only a vertical hole gives one dip.'], ['60\u00b0', false, 'That only works in a vertical hole.'], ['30\u00b0', false, 'Alpha is measured from the core, not from flat.']] }, practice: ['vertical'], tool: 'core' },
+			{ id: 'beta', title: 'Beta', about: 'Oriented core, and what to measure', parts: [
+				{ text: 'Oriented core has a line drawn along what was the bottom of the hole. That one line stops the core from spinning, so now you can get the real strike and dip.' },
+				{ text: 'You need one more angle. <b>Beta</b> is how far around the core the ellipse\u2019s far end is from that line. Look down the hole, start at the bottom line, and turn clockwise until you reach the <b>down-hole</b> tip of the ellipse.' },
+				{ explore: 'beta', start: { trend: 0, plunge: 60, alpha: 40, beta: 60 } },
+				{ text: 'The little circle is the end of the core, looking down the hole, with the bottom line at 6 o\u2019clock. The tip is a hollow dot when it\u2019s round the back.' },
+				{ heading: 'Two you can do in your head' },
+				{ list: ['<b>Beta 180:</b> the plane dips the same way as the hole, at the hole\u2019s dip minus alpha.', '<b>Beta 0:</b> the hole\u2019s dip plus alpha. If that\u2019s over 90, take it from 180, and it dips back the other way.'] },
+				{ text: 'Drilling at \u221260 to the north, with alpha 80 and beta 0: 60 + 80 = 140, and 180 \u2212 140 = 40. The vein dips 40\u00b0 south. Use these to check whatever the software says.' },
+				{ heading: 'Conventions' },
+				{ text: 'Some sites draw the line on the top of the core, or measure to the up-hole tip. Either one is fine, as long as everyone does the same and it\u2019s written down. Each one moves beta by 180\u00b0. Turning anticlockwise flips it.' },
+			], check: { ask: 'A hole dips 60\u00b0 towards 000. A vein has alpha 40, beta 180. What is it?', choices: [['Dipping 20\u00b0 north', true, '60 \u2212 40 = 20, the same way as the hole.'], ['Dipping 80\u00b0 south', false, 'That\u2019s beta 0: 60 + 40 = 100, which is 80 the other way.'], ['Dipping 40\u00b0 north', false, 'That\u2019s alpha. The hole\u2019s dip comes into it.']] }, practice: ['oriented'], tool: 'core' },
+			{ id: 'thickness', title: 'True thickness', about: 'And why the direction of the hole matters', parts: [
+				{ text: 'A hole that cuts a bed at a slant spends longer in it. So the length in the core is nearly always more than the real thickness.' },
+				{ explore: 'thickness', start: { hole: 60, dip: 50 } },
+				{ text: '<b>True thickness = length in the core \u00d7 sin(alpha).</b> At alpha 90, they\u2019re the same. At alpha 30, the real thickness is half. At alpha 10, it\u2019s about a sixth.' },
+				{ text: 'Now set the bed to dip the same way as the hole, and match the two angles. The hole runs down the inside of the bed. Drill down a one-metre vein like that, and you can report a hundred metres of ore.' },
+				{ text: 'So aim holes <b>against the dip</b>, as square to the target as you can. When you read a news release, look for \u201ctrue width\u201d. If it isn\u2019t there, ask what angle the hole cut the vein at.' },
+			], check: { ask: 'You drill 20 m of ore at an alpha of 30. How thick is it?', choices: [['About 10 m', true, '20 \u00d7 sin(30) = 10.'], ['About 17 m', false, 'That\u2019s using cosine.'], ['20 m', false, 'Only if alpha were 90.'], ['About 40 m', false, 'It can\u2019t be thicker than what you drilled.']] }, practice: ['thickness', 'aim'], tool: 'core' },
+			{ id: 'trust', title: 'When not to trust it', about: 'How oriented core goes wrong', parts: [
+				{ text: 'The maths is exact. The core isn\u2019t. One well-known manual puts the usual error at about 12\u00b0 in HQ core and 16\u00b0 in NQ, with everyone doing their best.' },
+				{ heading: 'Where the errors come from' },
+				{ list: ['<b>At the drill:</b> the orientation tool slipped, or its mark was made carelessly.', '<b>At the core shed:</b> pieces put together wrongly, core upside down in the box, arrows pointing the wrong way, or the line drawn crooked.', '<b>While measuring:</b> the wrong tip of the ellipse, turning the wrong way, or rounding to the nearest 10.'] },
+				{ heading: 'How to catch them' },
+				{ list: ['<b>Join the runs.</b> Fit one run to the next and see if the lines meet. If two or three agree, trust them. A line from one run by itself is only a hint.', '<b>Measure something steady,</b> like a constant cleavage, in every run. If it suddenly changes, blame the line first.', '<b>Plot the poles.</b> If they smear into a ring around the hole, that\u2019s the core spinning, not a fold. Compare it with the ring in the Alpha lesson.'] },
+				{ explore: 'spin', start: { error: 40 } },
+				{ list: ['<b>High alpha makes beta poor.</b> Near 90, the ellipse is almost a circle, and its tip is hard to find. The good news is that by then, the plane is square to the hole, and beta hardly matters.', '<b>Low alpha gets missed.</b> A hole rarely crosses planes that run beside it, so your data will be short of them. Drill in more than one direction.'] },
+				{ text: 'Write down how sure you are of each line. A few good measurements beat a hundred doubtful ones.' },
+			], check: { ask: 'Poles to a cleavage you know is constant make a ring around the hole\u2019s direction. What happened?', choices: [['The core lines are unreliable', true, 'Right alpha with the wrong beta makes exactly this ring.'], ['The cleavage is folded', false, 'A fold makes a band along a great circle. A ring centred on the hole points at the core.'], ['The hole wandered', false, 'That would shift things a little, not spin them right round.']] }, practice: ['oriented'], tool: 'core' },
+		] },
+		{ title: 'Faults and shear zones', lessons: [
+			{ id: 'faults', title: 'Faults', about: 'What to call them, and how they fool you on a map', parts: [
+				{ text: 'A fault is a break where one side slid past the other. If it isn\u2019t vertical, the side above it is the <b>hanging wall</b> and the side below is the <b>footwall</b>. Miners named them: you walk on the footwall, and hang your lamp on the other.' },
+				{ explore: 'fault', start: { kind: 'normal', dip: 60 } },
+				{ list: ['<b>Normal:</b> the hanging wall went down. The crust was stretched.', '<b>Reverse:</b> the hanging wall went up. The crust was squeezed. A gentle one is a <b>thrust</b>.', '<b>Strike-slip:</b> they slid sideways, left or right.', '<b>Oblique:</b> some of both, which is common.'] },
+				{ heading: 'The trap on maps' },
+				{ text: 'What you see is how far a bed looks shifted, called <b>separation</b>. How far the rock really moved is <b>slip</b>. They can be nothing alike.' },
+				{ explore: 'traces', start: { up: 40, dip: 45 } },
+				{ text: 'This fault only moved up and down, and then the ground wore flat again. Because the bed is tilted, its line on the map moved sideways. Try a gentle dip: a small lift makes a huge shift.' },
+				{ text: 'So one shifted bed never tells you how a fault moved. You need the direction of slip, such as scratches on the fault, or something like a pipe or a fold hinge that cuts across it as a line. Then look back at the Rake lesson.' },
+			], check: { ask: 'On a map, a dipping vein is shifted 50 m to the right across a fault. What do you know?', choices: [['The vein looks shifted 50 m, but the fault could have moved several ways', true, 'Find the direction of slip before you go looking for the other half.'], ['The fault is right-lateral, with 50 m of slip', false, 'Only if it slid level. Up-and-down movement can make the same map.'], ['The fault is normal', false, 'Nothing here shows that.']] }, practice: ['faults'], tool: 'rake' },
+			{ id: 'stress', title: 'Which way it was pushed', about: 'Reading the push from the faults', parts: [
+				{ text: 'Rock deep down is pushed from every side, but not equally. Call the hardest push <b>\u03c31</b> (sigma one), the weakest <b>\u03c33</b>, and the one between <b>\u03c32</b>. They\u2019re square to each other. Rock breaks and moves out in the direction of the weakest.' },
+				{ explore: 'squeezed', start: { push: 'up' } },
+				{ text: 'Fresh faults form about 30\u00b0 from the hardest push, and often in pairs that cross. The ground surface can\u2019t be pushed sideways by the air, so near it, one of the three is close to vertical. That gives the three classic kinds: normal faults at about 60\u00b0, thrusts at about 30\u00b0, and upright strike-slip faults.' },
+				{ heading: 'Working backwards' },
+				{ list: ['If two sets of faults moved together, <b>\u03c31 is in the middle of the narrow angle</b> between them.', '<b>\u03c32</b> is the line where they cross.', '<b>\u03c33</b> is in the middle of the wide angle.'] },
+				{ text: 'Be careful: old faults get used again. A fault made by stretching can be shoved back up by squeezing later. A steep reverse fault is often one of those, and plenty of gold deposits are on them. So the angle alone doesn\u2019t prove what the push was.' },
+			], check: { ask: 'Two sets of faults moved together: one dips 60\u00b0 east, the other 60\u00b0 west. What was the hardest push?', choices: [['Straight down', true, 'They\u2019re 60\u00b0 apart, with vertical in the middle. These are normal faults.'], ['East\u2013west', false, 'That\u2019s the middle of the wide angle: the way the rock gave.'], ['North\u2013south', false, 'That\u2019s where they cross: the in-between push.']] }, practice: ['push'], tool: 'planes' },
+			{ id: 'shear', title: 'Shear zones', about: 'Faults that flowed, and which way they went', parts: [
+				{ text: 'Deeper and hotter, rock doesn\u2019t snap. It flows like stiff taffy, and the movement is spread over a band: a <b>shear zone</b>. Many gold deposits sit in or beside one.' },
+				{ explore: 'shear', start: { way: 'right', show: 'circles', strain: 1 } },
+				{ text: 'Start with the circles. As the top slides, they stretch into ovals that lean the way it\u2019s going. The more it shears, the longer they get and the flatter they lie. Mica and other minerals line up along the stretch, and that\u2019s the <b>foliation</b>.' },
+				{ list: ['<b>Foliation leans the way the top went,</b> like grass in the wind. It starts at 45\u00b0 to the zone and flattens as the shear goes on.', '<b>Shear planes</b> run along the zone and drag the foliation into curves. Geologists call the pair <b>S-C fabric</b>: S for the foliation, C for the shear planes.', '<b>Gashes lean the other way.</b> They\u2019re cracks that opened along the stretch, so they lie across it. As they\u2019re turned, they become S or Z shapes.', '<b>Hard grains</b> with tails: the tail on the right is higher if the top went right.'] },
+				{ heading: 'Look in the right place' },
+				{ text: 'You have to look at the face that shows the movement: <b>along the stretching lineation, and square to the foliation</b>. On any other face, you can get no answer, or the wrong one.' },
+				{ text: 'Then say it so nobody can misread it. \u201cTop to the right\u201d means nothing once you walk round the outcrop. Write \u201ctop to the northwest\u201d, or \u201cwest side up\u201d. In core, that takes oriented core.' },
+				{ text: 'Get several clues that agree. One lone grain can mislead.' },
+			], check: { ask: 'Looking north at a flat-lying shear zone, the foliation leans to the right (east). Which way did the top go?', choices: [['East', true, 'Foliation leans the way the top went.'], ['West', false, 'That\u2019s how gashes work. Foliation leans with the movement.'], ['North', false, 'Movement towards or away from you wouldn\u2019t show on this face.']] }, practice: ['sense'] },
+		] },
+		{ title: 'Folds', lessons: [
+			{ id: 'folds', title: 'Folds', about: 'Their parts, and what they do to a map', parts: [
+				{ list: ['<b>Hinge:</b> where the bed bends the most. Its direction is the fold axis.', '<b>Limbs:</b> the sides.', '<b>Axial plane:</b> the surface through the hinges of every bed. If it\u2019s vertical, the fold is upright.', '<b>Antiform</b> bends up, and <b>synform</b> bends down.', '<b>Anticline</b> has the oldest beds in the middle, and <b>syncline</b> the youngest. Usually an anticline is an antiform, but not where everything has been turned over.'] },
+				{ text: 'Folds are rarely level. When the axis plunges, worn-down folds make noses and zigzags on a map.' },
+				{ explore: 'nose', start: { syncline: '', plunge: 25, trend: 0 } },
+				{ list: ['<b>An anticline\u2019s nose points the way it plunges.</b>', '<b>A syncline\u2019s nose points the opposite way.</b>'] },
+				{ text: 'Flatten the plunge and the noses stretch out until the beds look like stripes. That\u2019s why a level fold is easy to miss on a map: you only see beds repeat, in reverse order.' },
+				{ text: 'Little folds copy big ones. Folds the size of your hand, made at the same time, usually have the same axis and axial plane as the ones the size of a mountain. So measure the small ones.' },
+			], check: { ask: 'On a map, beds make a V pointing south, with the oldest in the middle. What is it?', choices: [['An anticline plunging south', true, 'Oldest in the middle, and an anticline\u2019s nose points the way it plunges.'], ['A syncline plunging north', false, 'That would have the youngest in the middle.'], ['An anticline plunging north', false, 'An anticline\u2019s nose points down its plunge.']] }, practice: ['nose', 'fold'], tool: 'stereonet' },
+			{ id: 'cleavage', title: 'Cleavage and bedding', about: 'Where you are on a fold you can\u2019t see', parts: [
+				{ text: 'When muddy rock is squeezed, it starts to split along fine, parallel surfaces: <b>cleavage</b>. It forms square to the squeeze, so it runs roughly along the fold\u2019s axial plane. The beds bend, but the cleavage stays nearly the same right across the fold.' },
+				{ text: 'That makes it a compass. Anywhere you can see both bedding and cleavage, even in one piece of core, you can tell where you are on the fold.' },
+				{ explore: 'cleaved', start: { at: 50 } },
+				{ list: ['<b>Cleavage steeper than bedding, dipping the same way:</b> the right way up.', '<b>Bedding steeper than cleavage, dipping the same way:</b> overturned.', '<b>Dipping opposite ways:</b> the right way up.', '<b>Square to each other:</b> you\u2019re at the hinge.', '<b>Parallel, or nearly:</b> a limb of a tight fold.'] },
+				{ text: 'Better still, <b>the line where bedding and cleavage meet is parallel to the fold axis</b>. Measure both, find where they cross on a stereonet, and you have the plunge of a fold you\u2019ve never seen.' },
+				{ text: 'It only works for the cleavage that formed with that fold. In rock that\u2019s been folded twice, a later cleavage cuts across everything. And it assumes the beds were the right way up to begin with, so check with the next lesson.' },
+			], check: { ask: 'Bedding dips 75\u00b0 west, and cleavage dips 55\u00b0 west. Where are you?', choices: [['On an overturned limb', true, 'Same way, and the bedding is steeper.'], ['On a limb that\u2019s the right way up', false, 'For that, the cleavage would be the steeper one.'], ['At the hinge', false, 'There, they\u2019d be about square to each other.']] }, practice: ['cleavage', 'meet'], tool: 'planes' },
+			{ id: 'younging', title: 'Which way was up', about: 'Clues that the beds are upside down', parts: [
+				{ text: 'In folded rock, about half the beds can be steep or upside down. Before you work anything out, find which way they get younger: the <b>way up</b>, or younging direction. The rock often records it.' },
+				{ explore: 'younging', start: { clue: 'graded', flipped: '' } },
+				{ text: 'Others to look for: mud cracks and burrows narrow downwards, ripple crests point up, and gas bubbles in lava gather near the top of a flow.' },
+				{ heading: 'In core' },
+				{ text: 'You can do this in any core, oriented or not. Log whether the beds get younger <b>up the hole or down the hole</b>. When it flips, you\u2019ve crossed a fold hinge or a fault, even if the dips look the same. That can halve the number of \u201cseparate\u201d zones in a section.' },
+				{ text: 'Use more than one clue. Some beds are graded the wrong way round, and shearing can fake most of these.' },
+			], check: { ask: 'Going down the hole, beds get younger for 80 m, then older. What\u2019s the simplest reason?', choices: [['The hole crossed a fold', true, 'Expect to see the same beds again, in reverse order. A fault can do it too.'], ['The rock got older with depth, as usual', false, 'That\u2019s what happens in flat beds. Here it changed direction.'], ['The core boxes were mixed up', false, 'Worth checking, but beds in reverse order point to a fold.']] }, practice: ['younging'] },
+		] },
+		{ title: 'Veins and ore', lessons: [
+			{ id: 'veins', title: 'How veins open', about: 'What a vein says about the push', parts: [
+				{ text: 'A vein is a crack that fluid filled. A crack opens most easily against the weakest push, so a plain vein forms <b>square to \u03c33</b>, lined up with the hardest push.' },
+				{ explore: 'opening', start: { push: 'across' } },
+				{ text: 'Look at the middle one. When rock is squeezed from the sides, veins open flat, even though that means lifting everything above. In many gold camps, flat veins branch off steep ones that sit in reverse faults, and both formed together.' },
+				{ list: ['<b>Extension veins</b> opened straight apart. Crystals grow across them, and the walls match like torn paper.', '<b>Shear veins</b> (fault-fill veins) sit in a fault that slid. They\u2019re often striped with slivers of wall rock.', '<b>Stripes</b> mean it opened and sealed again and again: <b>crack-seal</b>. Each slip let in more fluid, so stripes are often a good sign.', '<b>Breccia:</b> broken wall rock with vein between. It opened with a bang.'] },
+				{ text: 'So measure veins as sets, not as one big average. Plot the poles. Two clusters, one flat and one steep, are telling you how the whole system works, and which way to drill each kind.' },
+				{ text: 'One hole can\u2019t test both. A hole that\u2019s square to the steep veins often runs nearly along the flat ones, and will hardly hit any.' },
+			], check: { ask: 'You find flat veins beside a steep reverse fault, with crystals growing straight across them. Which way was the weakest push?', choices: [['Up and down', true, 'Flat veins opened upward. That fits a reverse fault: squeezed from the sides, giving upward.'], ['Sideways', false, 'Then the veins would be steep.'], ['You can\u2019t tell', false, 'A vein that opened straight apart is square to the weakest push.']] }, practice: ['push', 'aim'], tool: 'stereonet' },
+			{ id: 'shoots', title: 'Where ore shoots form', about: 'Putting it together to pick a target', parts: [
+				{ text: 'Veins are rarely good from end to end. The rich part is usually a long, thin <b>shoot</b> that plunges through the vein. It sits where the most fluid got through, and that has a shape you can work out.' },
+				{ heading: 'Bends' },
+				{ text: 'No fault is perfectly straight. When it slides, some bends pull open and others are squeezed.' },
+				{ explore: 'jog', start: { flipped: '', slip: -24 } },
+				{ list: ['<b>Left-lateral opens where it steps left. Right-lateral opens where it steps right.</b>', '<b>Normal faults</b> open where they get steeper.', '<b>Reverse faults</b> open where they get gentler.'] },
+				{ text: 'The open part runs along the bend, square to the way the fault slid. So shoots on a strike-slip fault are steep, and shoots at bends in a normal or reverse fault are close to level.' },
+				{ heading: 'Crossings and folds' },
+				{ list: ['<b>Where two structures cross,</b> the shoot follows the line where they meet.', '<b>Where a fault cuts one good rock,</b> such as iron-rich basalt, the shoot follows that line too.', '<b>In folded rock,</b> shoots often run along the fold axis.'] },
+				{ heading: 'What to do with it' },
+				{ text: 'Draw a <b>long section</b>: look straight at the vein, mark where each hole hit it, and colour each one by grade times true thickness. Look for a band that slants across. Then compare its direction with the lines you can work out: bends, crossings and fold axes. If one matches, you know why it\u2019s there and <b>where to drill next: down the plunge</b>, not just below the best hole.' },
+				{ text: 'Some shoots don\u2019t match any of them. Two directions that happen to agree aren\u2019t proof, so say what would show you were wrong, and drill that.' },
+			], check: { ask: 'A right-lateral fault has two bends: one steps right, one steps left. Which do you drill first?', choices: [['The one that steps right', true, 'Right-lateral, right step: it pulls open.'], ['The one that steps left', false, 'That one is squeezed.'], ['Either: bends are all the same', false, 'One opens and the other shuts, depending on the way it slid.']] }, practice: ['jog', 'meet'], tool: 'planes' },
+		] },
+	];
+	const LIST = PARTS.flatMap(({ lessons }) => lessons);
+	return { PARTS, LIST, find: id => LIST.find(lesson => lesson.id === id) };
+})();
