@@ -91,7 +91,7 @@ const Clues = (function () {
 			{ id: 'silt', name: 'Smooth, like flour', drawing: 'textureSilt', tells: 'Silty. Glaciers grind rock into silt, so it\u2019s common in till.', words: 'silty matrix' },
 			{ id: 'sand', name: 'Gritty: won\u2019t roll', drawing: 'textureSand', tells: 'Sandy. Typical where ice crossed granite, gneiss or sandstone.', words: 'sandy matrix' },
 		] },
-		{ id: 'fizz', name: 'Acid test', ask: 'Does it fizz in dilute acid?', why: 'It shows how much ground-up limestone and dolostone is in it. That doesn\u2019t say how it formed, but it\u2019s one of the best ways to tell one Prairie till from another. Wear eye protection.', describes: true, choices: [
+		{ id: 'fizz', name: 'Acid test', ask: 'Does it fizz in dilute acid?', why: 'It shows how much ground-up limestone and dolostone is in it. That doesn\u2019t say how it formed, but it helps to tell one Prairie till from another (see Saskatchewan, at the bottom of the page). Wear eye protection.', describes: true, choices: [
 			{ id: 'strong', name: 'Strongly', drawing: 'fizzStrong', tells: 'Plenty of carbonate, carried in from limestone and dolostone.', words: 'strong reaction to HCl' },
 			{ id: 'weak', name: 'A little', drawing: 'fizzWeak', tells: 'Some carbonate, or mostly dolomite, which barely fizzes unless it\u2019s powdered.', words: 'weak reaction to HCl' },
 			{ id: 'none', name: 'No', drawing: 'fizzNone', tells: 'None, or it\u2019s been leached. Rain dissolves carbonate from the top down, so test deeper as well.', words: 'no reaction to HCl' },

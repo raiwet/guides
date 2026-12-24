@@ -8,7 +8,8 @@
 	stops the page from making data requests. What's picked is kept until the tab is closed.
 
 	The clues and what they mean are in clues.js (mixes) and sorted.js, the drawings are in
-	drawings.js, and the page is in app.js.
+	drawings.js, the practice cases in cases.js, the layers under Saskatchewan in saskatchewan.js,
+	and the page is in app.js.
 -->
 <html lang="en">
 	<head>
@@ -60,6 +61,7 @@
 					<label><input type="radio" name="view" value="look" checked><span>Look</span></label>
 					<label><input type="radio" name="view" value="weigh"><span>Weigh</span></label>
 					<label><input type="radio" name="view" value="describe"><span>Describe</span></label>
+					<label><input type="radio" name="view" value="practice"><span>Practice</span></label>
 				</div>
 			</div>
 
@@ -116,8 +118,50 @@
 				</section>
 			</div>
 
+			<div id="view-practice" hidden>
+				<label for="case-jump">Case</label>
+				<select id="case-jump"></select>
+				<h2 id="case-title"></h2>
+				<p id="case-story"></p>
+				<div id="case-drawings" aria-hidden="true"></div>
+				<div id="case-questions">
+					<h3 id="case-origin-title">What made it?</h3>
+					<div class="choices" role="radiogroup" aria-labelledby="case-origin-title">
+						<label><input type="radio" name="case-origin" value="till"><span>Till</span></label>
+						<label><input type="radio" name="case-origin" value="flow"><span>Debris flow</span></label>
+						<label><input type="radio" name="case-origin" value="dropstone"><span>Dropstone mud</span></label>
+						<label><input type="radio" name="case-origin" value="river"><span>River</span></label>
+						<label><input type="radio" name="case-origin" value="lake"><span>Lake bed</span></label>
+						<label><input type="radio" name="case-origin" value="shore"><span>Delta or beach</span></label>
+						<label><input type="radio" name="case-origin" value="unsure"><span>Can’t tell</span></label>
+					</div>
+					<div id="case-ice" hidden>
+						<h3 id="case-ice-title">Was there ice nearby?</h3>
+						<div class="choices" role="radiogroup" aria-labelledby="case-ice-title">
+							<label><input type="radio" name="case-ice" value="yes"><span>Yes</span></label>
+							<label><input type="radio" name="case-ice" value="no"><span>No</span></label>
+							<label><input type="radio" name="case-ice" value="unsure"><span>Can’t tell</span></label>
+						</div>
+					</div>
+				</div>
+				<div class="row" id="case-buttons">
+					<button type="button" class="main" id="case-check">Check</button>
+					<button type="button" id="case-next">Next case</button>
+					<button type="button" id="case-again" hidden>Try again</button>
+				</div>
+				<div id="case-answer" hidden>
+					<div class="panel">
+						<h2 id="case-verdict" tabindex="-1"></h2>
+						<p id="case-truth"></p>
+						<p id="case-why"></p>
+					</div>
+					<div id="case-clues"></div>
+				</div>
+			</div>
+
 			<div class="foot">
 				<button type="button" id="open-guide"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg><span>Guide</span></button>
+				<button type="button" id="open-saskatchewan"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 3h16v18H4zM4 9c4-2 6 2 10 0 3-1 4 0 6 0M4 15c3 1 6-1 9 0s5 1 7 0"/></svg><span>Saskatchewan</span></button>
 				<button type="button" id="start-over">Start over</button>
 			</div>
 			<dialog id="guide" aria-labelledby="guide-title">
@@ -132,16 +176,17 @@
 					</section>
 					<section class="part">
 						<h3>How to use this</h3>
-						<b>Look</b> takes you through one feature at a time. The first question decides which set you get. Pick what you see, read what it means, and skip what you can’t see. <b>Weigh</b> sorts your clues for and against each origin, and suggests what to check next. <b>Describe</b> turns them into a code and a description you can copy into a log.
+						<p><b>Look</b> takes you through one feature at a time. The first question decides which set you get. Pick what you see, read what it means, and skip what you can’t see. <b>Weigh</b> sorts your clues for and against each origin, and suggests what to check next. <b>Describe</b> turns them into a code and a description you can copy into a log.</p>
+						<p><b>Practice</b> gives you a made-up exposure. Make your call, then see how the clues add up. For some, the right answer is that you can’t tell.</p>
 						<p>No exposure handy? Pick features from a photo or a core box, or make some up and see how the answer shifts.</p>
 					</section>
 					<section class="part">
 						<h3>Till, debris flows and dropstone mud</h3>
-						<b>Till</b> here means till laid down under moving ice, now often called traction till. Older books split it into lodgement and deformation till, but the two usually happen together and are hard to tell apart.
-						<b>Melt-out till</b> is let down gently as buried ice melts. It can keep faint layers, and it’s hard to prove. <b>Flow till</b> slid off the ice as a debris flow, so many people don’t count it as till at all.
-						<b>Debris flows</b> also happen on mountainsides, volcanoes and riverbanks that never saw a glacier.
-						<b>Dropstone mud</b> settles in lakes and seas. The stones come from icebergs or floating ice.
-						<b>Glacitectonite</b> is older sediment or rock that a glacier sheared, but that still shows some of its first layers.
+						<p><b>Till</b> here means till laid down under moving ice, now often called traction till. Older books split it into lodgement and deformation till, but the two usually happen together and are hard to tell apart.</p>
+						<p><b>Melt-out till</b> is let down gently as buried ice melts. It can keep faint layers, and it’s hard to prove. <b>Flow till</b> slid off the ice as a debris flow, so many people don’t count it as till at all.</p>
+						<p><b>Debris flows</b> also happen on mountainsides, volcanoes and riverbanks that never saw a glacier.</p>
+						<p><b>Dropstone mud</b> settles in lakes and seas. The stones come from icebergs or floating ice.</p>
+						<p><b>Glacitectonite</b> is older sediment or rock that a glacier sheared, but that still shows some of its first layers.</p>
 					</section>
 					<section class="part">
 						<h3>Rivers, lakes and shores</h3>
@@ -154,12 +199,6 @@
 						<h3>Was there ice nearby?</h3>
 						<p>A river doesn’t look different because a glacier fed it. To write <b>glacio</b>fluvial or <b>glacio</b>lacustrine, you need a reason: dropstones, collapsed beds, kettles, eskers, or till mixed in.</p>
 						<p>Even experts can’t always split them. A published map of the Regina area says river and glacial river deposits can’t be separated at its scale.</p>
-					</section>
-					<section class="part">
-						<h3>Under Regina</h3>
-						<p>Regina sits on the floor of Glacial Lake Regina. When the last ice sheet melted back, it blocked the drainage, and water pooled against it.</p>
-						<p>The lake left mostly silt and clay, in three layers, with plant remains and gypsum between them. So it drained and filled again more than once. The clay is thickest in front of the Condie Moraine, about 10 m, and lies over till.</p>
-						<p>That clay swells when it’s wet and shrinks as it dries, which is why so many Regina basements crack.</p>
 					</section>
 					<section class="part">
 						<h3>How clues are weighed</h3>
@@ -195,10 +234,46 @@
 					</section>
 				</div>
 			</dialog>
+			<dialog id="saskatchewan" aria-labelledby="saskatchewan-title">
+				<div class="dialog-head"><h2 id="saskatchewan-title">Saskatchewan</h2><button type="button" data-close>Done</button></div>
+				<div class="dialog-body">
+					<section class="part">
+						<h3>Many ice sheets, stacked up</h3>
+						<p>Ice covered southern Saskatchewan again and again, and each time left more on the pile. The names here were worked out around Saskatoon and are used across the south and centre of the province.</p>
+						<p>The upper tills make up the <b>Saskatoon Group</b> (Battleford and Floral). The older ones below are the <b>Sutherland Group</b> (Warman, Dundurn and Mennon). It’s rare to find them all in one hole.</p>
+					</section>
+					<section class="part">
+						<h3>From the top down</h3>
+						<ol id="column"></ol>
+						<p class="muted">Carbonate is in mL of CO₂ per gram, on a scale from 0 to 60. The line is the average, and about two thirds of samples fall inside the bar. Pure limestone would give about 224.</p>
+					</section>
+					<section class="part">
+						<h3>Telling them apart</h3>
+						<p><b>Battleford or Floral?</b> Go by how hard it is, the joints and the staining. Their carbonate overlaps too much to split them.</p>
+						<p><b>Saskatoon or Sutherland Group?</b> Carbonate helps most here: about 36 on average for the Saskatoon Group, and about 19 for the Sutherland. The older tills are also more clayey, harder to drill, and more likely to have bits of shale in them. On an electric log, they show lower resistivity.</p>
+						<p><b>Which Sutherland till?</b> Without carbonate numbers, or sorted layers between them, it’s often impossible.</p>
+						<p><b>Look for the breaks.</b> A stained, weathered zone partway down, or a buried soil, means the ground was open to the air for a long time. That’s a boundary between glaciations, and it’s worth more than any one number.</p>
+					</section>
+					<section class="part">
+						<h3>Before you put a name on it</h3>
+						<p>One carbonate number proves little, because the ranges overlap. Use the average of many samples, and take them below the weathered top, where rain has dissolved some of it.</p>
+						<p>Ice can shove a slab of old till or bedrock on top of younger till, and ground above dissolved salt can collapse. So the order isn’t always the order it was laid down in.</p>
+						<p>If you’re not sure, log what you see and write “till”. A wrong formation name is harder to undo than a missing one.</p>
+					</section>
+					<section class="part">
+						<h3>Under Regina</h3>
+						<p>Regina sits on the floor of Glacial Lake Regina. When the last ice sheet melted back, it blocked the drainage, and water pooled against it.</p>
+						<p>The lake left mostly silt and clay, in three layers, with plant remains and gypsum between them. So it drained and filled again more than once. The clay is thickest in front of the Condie Moraine, about 10 m, and lies over till.</p>
+						<p>That clay swells when it’s wet and shrinks as it dries, which is why so many Regina basements crack.</p>
+					</section>
+				</div>
+			</dialog>
 		</main>
 		<script src="assets/js/sorted.js"></script>
 		<script src="assets/js/clues.js"></script>
 		<script src="assets/js/drawings.js"></script>
+		<script src="assets/js/cases.js"></script>
+		<script src="assets/js/saskatchewan.js"></script>
 		<script src="assets/js/app.js"></script>
 	</body>
 </html>

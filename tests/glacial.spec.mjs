@@ -6,7 +6,7 @@ import { test, expect, toolTests } from './.site/tests/kit/common.mjs';
 toolTests({ name: 'Glacial Guide' });
 
 const script = name => fs.readFile(`../docs/assets/js/${name}.js`, 'utf8');
-const { Clues, Drawings } = vm.runInNewContext(`${await script('sorted')}; ${await script('clues')}; ${await script('drawings')}; ({ Clues, Drawings })`);
+const { Clues, Drawings, Cases, Saskatchewan } = vm.runInNewContext(`${await script('sorted')}; ${await script('clues')}; ${await script('drawings')}; ${await script('cases')}; ${await script('saskatchewan')}; ({ Clues, Drawings, Cases, Saskatchewan })`);
 const mix = picks => ({ sorting: 'mix', ...picks }), sorted = picks => ({ sorting: 'sorted', ...picks });
 const leader = picks => { const { origins, verdict } = Clues.weigh(picks); return [verdict, origins[0].id]; };
 
@@ -129,6 +129,76 @@ test('writes codes and descriptions for sorted deposits', () => {
 });
 
 const look = (page, name) => page.locator('.look', { hasText: name }).click();
+test('every practice case comes out the way it says', () => {
+	const ICE = { points: 'yes', leans: 'yes', open: 'unsure', against: 'no' }, seen = new Set();
+	for (const { id, picks, show, answer, title, story, why } of Cases) {
+		for (const text of [title, story, why]) expect(text.length, id).toBeGreaterThan(5);
+		const { origins: [first], verdict, ice } = Clues.weigh(picks), features = Clues.featuresFor(picks);
+		if (answer.origin === 'unsure') expect(verdict, id).toBe('open');
+		else expect([verdict, first.id], id).toEqual(['points', answer.origin]);
+		expect(answer.ice, id).toBe(answer.origin === 'unsure' || !ice ? undefined : ICE[ice.verdict]);
+		// Everything in it is a real choice, and every drawing is of something picked
+		for (const [name, value] of Object.entries(picks)) { const feature = features.find(feature => feature.id === name); expect(Clues.pickedIn(feature, picks).length, `${id} ${name}`).toBe([].concat(value).length); }
+		for (const name of show) expect(name in picks, `${id} ${name}`).toBe(true);
+		seen.add(answer.origin);
+	}
+	expect([...seen].sort()).toEqual(['dropstone', 'flow', 'lake', 'river', 'shore', 'till', 'unsure']);
+	expect(new Set(Cases.map(({ id }) => id)).size).toBe(Cases.length);
+});
+
+test('the layers under Saskatchewan are in order', () => {
+	expect(Saskatchewan.LAYERS.map(({ name }) => name.split(' ')[0])).toEqual(['Surface', 'Battleford', 'Floral', 'Riddell', 'Floral', 'Warman', 'Dundurn', 'Mennon', 'Empress', 'Bedrock']);
+	for (const { carbonate } of Saskatchewan.LAYERS.filter(layer => layer.carbonate)) { expect(carbonate[0] - carbonate[1]).toBeGreaterThan(0); expect(carbonate[0] + carbonate[1]).toBeLessThan(60); }
+});
+
+test('practising: a call, an answer, and trying again', async ({ page }) => {
+	await page.goto('./');
+	await page.click('label:has([value="practice"])');
+	await expect(page.locator('#case-title')).toHaveText('The road cut');
+	await expect(page.locator('#case-check')).toBeDisabled();
+	await page.click('label:has([name="case-origin"][value="river"])');
+	await expect(page.locator('#case-check')).toBeDisabled();  // a river needs the ice question too
+	await page.click('label:has([name="case-ice"][value="yes"])');
+	await page.click('label:has([name="case-origin"][value="flow"])');
+	await expect(page.locator('#case-ice')).toBeHidden();
+	await page.click('#case-check');
+	await expect(page.locator('#case-verdict')).toHaveText('Not quite');
+	await expect(page.locator('#case-truth')).toHaveText('The clues point to till laid down under a glacier.');
+	await expect(page.locator('#case-clues h2')).toHaveText(['Till', 'Debris flow']);
+	await page.click('#case-again');
+	await expect(page.locator('#case-answer')).toBeHidden();
+	await page.click('label:has([name="case-origin"][value="till"])');
+	await page.click('#case-check');
+	await expect(page.locator('#case-verdict')).toHaveText('Yes, that\u2019s it');
+	await page.click('#case-next');
+	await page.click('label:has([name="case-origin"][value="river"])');
+	await page.click('label:has([name="case-ice"][value="no"])');
+	await page.click('#case-check');
+	await expect(page.locator('#case-verdict')).toHaveText('Half right');
+	// Still there after a refresh, and what's picked under Look is its own
+	await page.reload();
+	await expect(page.locator('#case-title')).toHaveText('The gravel pit');
+	await expect(page.locator('#case-verdict')).toHaveText('Half right');
+	await expect(page.locator('#case-jump option').first()).toHaveText('1. The road cut \u2713');
+	await page.click('label:has([value="look"])');
+	await look(page, 'A mix');
+	await page.click('#start-over');
+	await page.click('label:has([value="practice"])');
+	await expect(page.locator('#case-verdict')).toHaveText('Half right');
+	await expect(page.locator('#start-over')).toBeHidden();
+});
+
+test('Saskatchewan opens, and closes', async ({ page }) => {
+	await page.setViewportSize({ width: 360, height: 740 });
+	await page.goto('./');
+	await page.click('#open-saskatchewan');
+	await expect(page.locator('#column li')).toHaveCount(10);
+	await expect(page.locator('#column')).toContainText('Carbonate 38 \u00b1 14');
+	expect(await page.locator('#saskatchewan .dialog-body').evaluate(e => e.scrollWidth - e.clientWidth)).toBeLessThanOrEqual(0);
+	await page.click('#saskatchewan [data-close]');
+	await expect(page.locator('#saskatchewan')).toBeHidden();
+});
+
 test('looking, weighing and describing', async ({ page, context }) => {
 	await context.grantPermissions(['clipboard-read', 'clipboard-write']);
 	await page.goto('./');
@@ -211,6 +281,13 @@ test('on a phone, nothing is wider than the screen', async ({ page }) => {
 			await page.selectOption('#feature-jump', String(i));
 			expect(await page.evaluate(() => document.documentElement.scrollWidth), `${kind} ${i}`).toBeLessThanOrEqual(360);
 		}
+	}
+	const tops = await page.locator('#tabs label').evaluateAll(tabs => new Set(tabs.map(tab => Math.round(tab.getBoundingClientRect().top))).size);
+	expect(tops, 'the tabs are on one line').toBe(1);
+	await page.click('label:has([value="practice"])');
+	for (let i = 0; i < Cases.length; i++) {
+		await page.selectOption('#case-jump', String(i));
+		expect(await page.evaluate(() => document.documentElement.scrollWidth), `case ${i}`).toBeLessThanOrEqual(360);
 	}
 	for (const view of ['weigh', 'describe']) {
 		await page.click(`label:has([value="${view}"])`);
