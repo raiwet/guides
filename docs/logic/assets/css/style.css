@@ -1,0 +1,14 @@
+/* The tool's own colours. look.js swaps in the site's when you come from raiwet.ca. The drawings' colours are in learn-parts.css. */
+@layer tool {  /* after the shared layers, before states (see tool.css) */
+
+:where(html) { --brand: #8a3b7c; }
+@media (prefers-color-scheme: dark) { :where(html) { --brand: #eba6de; } }
+
+/* Circles for groups, and cards */
+.ring { stroke: color-mix(in srgb, var(--text) 65%, var(--bg)); stroke-width: 2; }
+.specks { stroke: var(--third); stroke-width: 1.6; }
+.card { stroke: color-mix(in srgb, var(--text) 45%, var(--bg)); stroke-width: 1.5; }
+.card-picked { stroke: var(--second); stroke-width: 3; }
+.figure .card-big { fill: var(--text); font-size: 30px; font-weight: 700; }
+
+}
