@@ -47,9 +47,19 @@
 .drawing .grain { fill: color-mix(in srgb, var(--text) 55%, var(--bg)); }
 .drawing .bubble { fill: var(--bg); stroke: var(--text); stroke-width: 1.3; }
 
+.drawing .silt { fill: color-mix(in srgb, var(--brand) 10%, var(--bg)); }
+.drawing .clay { fill: color-mix(in srgb, var(--brand) 62%, var(--bg)); }
+.drawing .till-lump { fill: color-mix(in srgb, var(--brand) 30%, var(--bg)); stroke: var(--text); stroke-width: 1; }
+.drawing .foreign { fill: color-mix(in srgb, #c8553d 60%, var(--bg)); }
+.drawing .root { fill: none; stroke: color-mix(in srgb, #7a4526 85%, var(--text)); stroke-width: 2; }
+.drawing .water { fill: color-mix(in srgb, #2f86c9 55%, var(--bg)); stroke: var(--text); stroke-width: 1; }
+.drawing .ridge { fill: none; stroke: color-mix(in srgb, #d9a441 75%, var(--bg)); stroke-width: 11; stroke-linecap: round; }
+.drawing .level { fill: none; stroke: color-mix(in srgb, #2f86c9 75%, var(--bg)); stroke-width: 2; stroke-dasharray: 6 5; }
+
 /* Weigh it up */
 .panel { padding: 1.1rem 1.2rem; border-radius: 16px; background: var(--pill-bg); }
 #verdict { margin: 0; font-size: 1.5rem; line-height: 1.25; }
+#ice { margin-top: 1.5rem; }
 #verdict-notes { margin: 0.7rem 0 0; padding-left: 1.2rem; }
 #verdict-notes:empty { display: none; }
 #check-next { margin-top: 1.5rem; }

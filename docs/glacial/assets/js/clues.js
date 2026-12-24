@@ -1,24 +1,31 @@
-// What to look at in a diamicton, what each thing you might see tells you, and how it's
-// written up. Nothing here touches the page. Where it comes from is in the README.
+// What to look at in a glacial deposit, what each thing you might see tells you, and how it's
+// written up. The first question, SORTING, picks between two sets: MIX for diamictons, and
+// SORTED (in sorted.js) for what water has sorted. Nothing here touches the page. Where it comes from is in the README.
 //
-// FEATURES, in the order they're asked:
+// The features, in the order they're asked:
 //   id, name, ask     the question
 //   why               why it's worth looking at
 //   many              true if you can pick more than one
 //   choices           id, name, drawing (in drawings.js), tells (what it means),
 //                     words (how it's written up), and points: how far it leans towards
-//                     (or away from) each origin
+//                     (or away from) each origin. For sorted deposits, `ice` is how far it
+//                     says a glacier was close by
 //   describes         true if it says nothing about origin, only what the deposit is like
 // Points: 3 strong, 2 fair, 1 weak, and the same below zero for against. They're this tool's
 // own judgement, set from the sources in the README. They aren't from a published scale.
 const Clues = (function () {
-	const ORIGINS = [
+	const SORTING = { id: 'sorting', name: 'Sorted or a mix', ask: 'Is it sorted, or a mix of everything?', why: 'Water sorts things by size. Ice and mudflows don\u2019t. This decides which questions come next. If there\u2019s more than one layer, do one at a time.', describes: true, choices: [
+		{ id: 'mix', name: 'A mix: mud, sand and stones together', drawing: 'sortingMix', tells: 'A diamicton. It could be till, a debris flow, or mud that stones dropped into.', words: '' },
+		{ id: 'sorted', name: 'Sorted: mostly one size in each layer', drawing: 'sortingSorted', tells: 'Water did this: a river, a lake, or the shore between them. Layered mud with the odd stone in it counts as sorted too.', words: '' },
+	] };
+
+	const MIX_ORIGINS = [
 		{ id: 'till', name: 'Till', long: 'till laid down under a glacier', about: 'Spread, smeared and ground up beneath moving ice.' },
 		{ id: 'flow', name: 'Debris flow', long: 'a debris flow', about: 'A wet, muddy mass that slid or flowed downhill. It can be off a glacier (then it\u2019s often called flow till), or have nothing to do with ice.' },
 		{ id: 'dropstone', name: 'Dropstone mud', long: 'dropstone mud', about: 'Mud that settled in a lake or the sea, with stones dropped in from floating ice.' },
 	];
 
-	const FEATURES = [
+	const MIX_FEATURES = [
 		{ id: 'support', name: 'What holds it up', ask: 'Do the stones touch each other?', why: 'It\u2019s the first thing in the code, and it shows how much mud was there when it formed.', choices: [
 			{ id: 'matrix', name: 'No, they float in finer material', drawing: 'matrix', tells: 'Matrix-supported. Most tills look like this, but so do most muddy debris flows and dropstone muds. On its own it settles nothing.', words: 'matrix-supported', points: {} },
 			{ id: 'clast', name: 'Yes, they mostly touch', drawing: 'clast', tells: 'Clast-supported. Unusual for till laid down under ice. Think of a stony debris flow, or a till whose mud has been washed out.', words: 'clast-supported', points: { flow: 1, till: -1, dropstone: -2 } },
@@ -91,7 +98,11 @@ const Clues = (function () {
 		] },
 	];
 
-	const featureOf = id => FEATURES.find(feature => feature.id === id);
+	const KINDS = { mix: { origins: MIX_ORIGINS, features: MIX_FEATURES }, sorted: { origins: Sorted.ORIGINS, features: Sorted.FEATURES } };
+	const NOTHING = { origins: [], features: [] };
+	const kindOf = picks => KINDS[picks.sorting] || NOTHING;
+	const featuresFor = picks => [SORTING, ...kindOf(picks).features];
+	const featureOf = id => [...MIX_FEATURES, ...Sorted.FEATURES].find(feature => feature.id === id);
 	// The choices made for a feature, as a list
 	const pickedIn = (feature, picks) => feature.choices.filter(choice => [].concat(picks[feature.id] || []).includes(choice.id));
 	const STRENGTH = { 1: 'weak', 2: 'fair', 3: 'strong' };
@@ -99,15 +110,21 @@ const Clues = (function () {
 	// ── Weighing it up ───────────────────────────
 	// picks: { support: 'matrix', details: ['shear'] … }
 	function weigh(picks) {
-		const clues = FEATURES.flatMap(feature => feature.describes ? [] : pickedIn(feature, picks).map(choice => ({ feature, choice })));
-		const origins = ORIGINS.map(origin => {
+		if (!KINDS[picks.sorting]) return { origins: [], verdict: 'early', seen: 0, notes: [], next: SORTING };
+		const clues = kindOf(picks).features.flatMap(feature => feature.describes ? [] : pickedIn(feature, picks).map(choice => ({ feature, choice })));
+		const score = origin => {
 			const leaning = clues.map(clue => ({ ...clue, points: (clue.choice.points || {})[origin.id] || 0 })).filter(clue => clue.points).sort((a, b) => Math.abs(b.points) - Math.abs(a.points));
 			return { ...origin, score: leaning.reduce((sum, clue) => sum + clue.points, 0), fits: leaning.filter(clue => clue.points > 0), against: leaning.filter(clue => clue.points < 0) };
-		}).sort((a, b) => b.score - a.score);
+		};
+		const origins = kindOf(picks).origins.map(score).sort((a, b) => b.score - a.score);
 		const [first, second] = origins, lead = first.score - second.score, seen = new Set(clues.map(clue => clue.feature.id)).size;
 		// It never says "is"
 		const verdict = seen < 3 ? 'early' : first.score >= 6 && lead >= 4 ? 'points' : first.score >= 3 && lead >= 2 ? 'leans' : 'open';
-		return { origins, verdict, seen, notes: notesFor(picks, first, verdict), next: nextToCheck(picks, first, second) };
+		if (picks.sorting === 'mix') return { origins, verdict, seen, notes: notesFor(picks, first, verdict), next: nextToCheck(picks, first, second) };
+		// For sorted deposits, whether there was ice is a question of its own
+		const ice = score({ ...Sorted.ICE });
+		ice.verdict = ice.score >= 4 ? 'points' : ice.score >= 2 ? 'leans' : ice.score <= -2 ? 'against' : 'open';
+		return { origins, verdict, seen, ice, notes: Sorted.notesFor(origins, verdict, ice), next: nextToCheck(picks, first, second, verdict === 'points') };
 	}
 
 	// Mixed stories, which are common
@@ -123,14 +140,16 @@ const Clues = (function () {
 	}
 
 	// The unanswered question that could best split the two leading origins
-	function nextToCheck(picks, first, second) {
-		const open = FEATURES.filter(feature => !feature.describes && !pickedIn(feature, picks).length);
-		const power = feature => Math.max(...feature.choices.map(({ points = {} }) => Math.abs((points[first.id] || 0) - (points[second.id] || 0))));
+	// (or, once that's settled for a sorted deposit, that could best say whether there was ice)
+	function nextToCheck(picks, first, second, settled) {
+		const open = kindOf(picks).features.filter(feature => !feature.describes && !pickedIn(feature, picks).length);
+		const power = feature => Math.max(...feature.choices.map(({ points = {} }) => settled ? Math.abs(points.ice || 0) : Math.abs((points[first.id] || 0) - (points[second.id] || 0))));
 		return open.sort((a, b) => power(b) - power(a))[0] || null;
 	}
 
 	// ── The facies code (Eyles and others, 1983) ──
 	function codeFor(picks) {
+		if (picks.sorting === 'sorted') return Sorted.codeFor(picks, pickedIn);
 		if (!picks.support && !picks.structure) return null;
 		const support = { matrix: 'm', clast: 'c' }[picks.support], structure = { massive: 'm', stratified: 's', graded: 'g', laminated: picks.support === 'clast' ? 's' : 'l' }[picks.structure];
 		const endings = pickedIn(featureOf('details'), picks).filter(choice => choice.code);
@@ -144,6 +163,7 @@ const Clues = (function () {
 	function describe(picks, { colour = '', rocks = '' } = {}) {
 		const words = id => pickedIn(featureOf(id), picks).map(choice => choice.words), code = codeFor(picks), sentences = [];
 		const tidy = text => text.trim().replace(/[.\s]+$/, '');
+		if (picks.sorting === 'sorted') return Sorted.describe({ words, code, colour: tidy(colour).toLowerCase(), rocks: tidy(rocks) }).map(capital).join(' ');
 		const body = [tidy(colour).toLowerCase(), ...words('texture'), ...words('support'), ...words('structure'), ...words('firmness'), ...words('fizz')].filter(Boolean);
 		if (body.length || code) sentences.push(`Diamicton${code && code.complete ? ` (${code.code})` : ''}${body.length ? `: ${body.join(', ')}` : ''}.`);
 		const stones = [...words('amount'), ...words('shape'), ...words('scratches'), ...words('alignment')];
@@ -155,10 +175,12 @@ const Clues = (function () {
 		return sentences.map(capital).join(' ');
 	}
 	function interpret(picks) {
-		const { origins: [first], verdict } = weigh(picks), reasons = first.fits.slice(0, 3).map(({ choice }) => choice.words.replace(/^with /, ''));
+		const { origins: [first], verdict, ice } = weigh(picks);
 		if (verdict === 'early' || verdict === 'open') return '';
-		return `Interpretation: the evidence ${verdict === 'points' ? 'points to' : 'leans towards'} ${first.long} (${reasons.join('; ')}).`;
+		const reasons = first.fits.slice(0, 3).map(({ choice }) => choice.words.replace(/^with /, ''));
+		const term = ice ? ` ${Sorted.termFor(first, ice)}` : '';
+		return `Interpretation: the evidence ${verdict === 'points' ? 'points to' : 'leans towards'} ${first.long} (${reasons.join('; ')}).${term}`;
 	}
 
-	return { ORIGINS, FEATURES, STRENGTH, pickedIn, weigh, codeFor, describe, interpret };
+	return { KINDS, STRENGTH, featuresFor, pickedIn, weigh, codeFor, describe, interpret };
 })();
