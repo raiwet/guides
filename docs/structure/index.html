@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<!--
+	Structure Guide: raiwet.ca/structure-guide/
+	Learn structural geology from the start, practise it, and do the same sums for real work:
+	stereonets, core angles, true thickness, apparent dip, where planes meet, and three points.
+
+	Everything happens on your device. Nothing is sent, and the Content-Security-Policy below
+	stops the page from making data requests. Lessons done, scores and what's typed in are kept
+	on this device.
+
+	The maths is in geometry.js, the drawings in figures.js, the lessons in lessons.js (and what
+	you play with in them in explorers.js), the problems in practice.js, and the page in app.js.
+-->
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; worker-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+		<title>Structure Guide</title>
+		<meta name="description" content="Learn structural geology from scratch, practise it, and use the same tools for real: stereonets, core angles and true thickness.">
+		<!-- How the link looks when shared (Teams, Outlook, Messages, LinkedIn…) -->
+		<meta property="og:type" content="website">
+		<meta property="og:site_name" content="Michael Raiwet">
+		<meta property="og:locale" content="en_CA">
+		<meta property="og:url" content="https://raiwet.ca/structure-guide/">
+		<meta property="og:title" content="Structure Guide">
+		<meta property="og:description" content="Learn structural geology from scratch, practise it, and use the same tools for real: stereonets, core angles and true thickness.">
+		<meta property="og:image" content="https://raiwet.ca/structure-guide/assets/png/share.png">
+		<meta property="og:image:width" content="1200">
+		<meta property="og:image:height" content="630">
+		<meta property="og:image:alt" content="Structure Guide icon">
+		<meta name="twitter:card" content="summary_large_image">
+
+		<link rel="icon" type="image/png" sizes="192x192" href="assets/png/icon.png">  <!-- home screens need a PNG -->
+		<link rel="icon" type="image/svg+xml" href="assets/svg/icon.svg">
+		<link rel="apple-touch-icon" href="assets/png/icon.png">
+		<link rel="manifest" href="manifest.webmanifest">  <!-- installable as an app -->
+		<meta name="theme-color" content="#1f6257">
+		<link rel="stylesheet" href="/projects/assets/css/2026-12-23/scroll.css">
+		<link rel="stylesheet" href="/projects/assets/css/2026-12-23/tool.css">
+		<link rel="stylesheet" href="/projects/assets/css/2026-12-23/popup.css">
+		<script defer src="/projects/assets/js/2026-12-23/popup.js"></script>  <!-- the Guide pop-up -->
+		<link rel="stylesheet" href="assets/css/style.css">
+		<script src="/projects/assets/js/2026-12-23/store.js"></script>  <!-- a second copy of what's saved on this device -->
+		<script src="/projects/assets/js/2026-12-23/look.js"></script>  <!-- the site's look, when opened from raiwet.ca -->
+		<script src="/projects/assets/js/2026-12-23/remember.js" data-remember="view"></script>  <!-- after a refresh: the same tab, and the same place on the page -->
+		<script src="/projects/assets/js/2026-12-23/pin.js" defer></script>  <!-- the tabs stay at the top while scrolling -->
+		<script src="/projects/assets/js/2026-12-23/guide.js" defer></script>  <!-- the Guide: contents on the left, topics on the right -->
+		<script src="/projects/assets/js/2026-12-23/install.js" defer></script>  <!-- works offline, and can be installed -->
+	</head>
+	<body>
+		<nav class="nav" id="site-nav" data-logo></nav>
+
+		<main class="tool">
+			<img class="logo" src="assets/svg/icon.svg" alt="">
+			<h1>Structure Guide</h1>
+
+			<div class="pin">
+				<div class="choices views" id="tabs" role="radiogroup" aria-label="View">
+					<label><input type="radio" name="view" value="learn" checked><span>Learn</span></label>
+					<label><input type="radio" name="view" value="practice"><span>Practice</span></label>
+					<label><input type="radio" name="view" value="tools"><span>Tools</span></label>
+				</div>
+			</div>
+
+			<div id="view-learn">
+				<div id="lesson-list"></div>
+				<div id="lesson" hidden></div>
+			</div>
+
+			<div id="view-practice" hidden>
+				<label for="practice-kind">What to practise</label>
+				<select id="practice-kind"></select>
+				<div id="problem"></div>
+			</div>
+
+			<div id="view-tools" hidden>
+				<div class="choices" id="tool-names" role="radiogroup" aria-label="Tool"></div>
+				<p id="tool-about"></p>
+				<div id="tool-body">
+					<div id="tool-fields"></div>
+					<div id="tool-answer" aria-live="polite"></div>
+				</div>
+			</div>
+
+			<div class="foot">
+				<button type="button" id="open-guide"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg><span>Guide</span></button>
+			</div>
+			<dialog id="guide" aria-labelledby="guide-title">
+				<div class="dialog-head"><h2 id="guide-title">Guide</h2><button type="button" data-close>Done</button></div>
+				<div class="dialog-body">
+					<section class="part">
+						<h3>How to use this</h3>
+						<p><b>Learn</b> starts from nothing and builds up. <b>Practice</b> makes a new problem every time, and tells you what a wrong answer likely mixed up. <b>Tools</b> does the same sums with your own numbers.</p>
+						<p>A mix of problems gives you more of what you get wrong. Little and often works better than a long session.</p>
+					</section>
+					<section class="part">
+						<h3>How things are written</h3>
+						<ul>
+							<li><b>Planes:</b> 045/60 SE is a strike of 045 by the right-hand rule, dipping 60° to the southeast. Tools can also use dip and dip direction.</li>
+							<li><b>Lines:</b> 35 → 120 plunges 35° towards 120.</li>
+							<li><b>Holes:</b> a dip of 60 or −60 both mean 60° down.</li>
+							<li><b>Directions</b> are from true north. Your compass reads magnetic north, so correct for declination first.</li>
+						</ul>
+					</section>
+					<section class="part">
+						<h3>Core angles</h3>
+						<p><b>Alpha</b> is between the core’s axis and the plane. <b>Beta</b> is clockwise, looking down the hole, from the line on the bottom of the core to the down-hole end of the ellipse.</p>
+						<p>If your site does it another way, open <b>How beta was measured</b> under Core angles and pick what matches. If you don’t know, find out: a wrong guess gives answers that look fine and aren’t.</p>
+						<p>Use the hole’s azimuth and dip at that depth, from the survey, not at the collar.</p>
+					</section>
+					<section class="part">
+						<h3>Stereonets</h3>
+						<p>These are lower-hemisphere nets, the usual kind in geology. <b>Equal area</b> (Schmidt) is best for seeing clusters. <b>Equal angle</b> (Wulff) keeps angles true. The answers don’t change with the net.</p>
+						<p>With three planes or more, it works out the average pole and the best-fit fold axis from all of them. It can’t tell when two sets are mixed together, so look at the picture first.</p>
+					</section>
+					<section class="part">
+						<h3>What it can’t do</h3>
+						<p>It treats every surface as flat and every number as exact. Real surfaces curve, and real measurements are off by a few degrees, or by far more in poorly oriented core. For anything that matters, check a few by hand and look at the rock.</p>
+					</section>
+					<section class="part">
+						<h3>Privacy</h3>
+						<p>Everything happens on your device. The lessons you’ve done, your scores and what you type are kept on this device, and never sent anywhere.</p>
+					</section>
+				</div>
+			</dialog>
+		</main>
+		<script src="assets/js/geometry.js"></script>
+		<script src="assets/js/figures.js"></script>
+		<script src="assets/js/practice.js"></script>
+		<script src="assets/js/explorers.js"></script>
+		<script src="assets/js/lessons.js"></script>
+		<script src="assets/js/app.js"></script>
+	</body>
+</html>
