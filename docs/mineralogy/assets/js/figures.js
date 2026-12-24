@@ -12,7 +12,7 @@
 //   sea        a drying sea, and what it leaves
 //   change     what a mineral turns into
 const Figures = (function () {
-	const { SLIDES, slideOf, ROCKS, FRAMES, BREAKS, CRYSTALS, TOOLS, handOf, CHANGES, SALTS } = Minerals;
+	const { SLIDES, slideOf, ROCKS, BREAKS, CRYSTALS, TOOLS, handOf, CHANGES, SALTS } = Minerals;
 	const radians = degrees => degrees * Math.PI / 180, fixed = value => (Math.abs(value) < 0.05 ? 0 : value).toFixed(1);
 	const safe = words => String(words).replace(/[&<>"]/g, sign => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[sign]);
 	const shape = (points, closed) => `M${points.map(([x, y]) => `${fixed(x)} ${fixed(y)}`).join('L')}${closed ? 'Z' : ''}`;
@@ -40,9 +40,11 @@ const Figures = (function () {
 		const row = (y, from, count, name) => { for (let i = 0; i < count; i++) (i % 2 ? down : up)(from + i * side, y, name); };
 		if (which === 'single') for (let j = 0; j < 3; j++) for (let i = 0; i < 5; i++) { const x = 18 + i * 64 + (j % 2) * 20, y = 60 + j * 66; ((i + j) % 2 ? (x, y) => down(x, y - rise) : up)(x, y); parts.push(dot(x + side + 12, y - 16, 'metal', 6)); }
 		else if (which === 'chain') for (const y of [62, 158]) { row(y, 10, 8); for (let i = 0; i < 5; i++) parts.push(dot(30 + i * 70, y === 62 ? 110 : 208, 'metal', 6)); }
+		else if (which === 'pair') for (let j = 0; j < 2; j++) for (let i = 0; i < 4; i++) { const x = 22 + i * 78 + j * 26, y = 58 + j * 98; down(x, y - rise); up(x, y + rise); if (x < 270) parts.push(dot(x + side + 18, y, 'metal', 6)); }
+		else if (which === 'ring') for (const x of [88, 252]) { const y = 108, corner = i => [x + side * Math.cos(radians(i * 60)), y + side * Math.sin(radians(i * 60))]; for (let i = 0; i < 6; i++) { const [a, b] = [corner(i), corner(i + 1)], tip = [a[0] + b[0] - x, a[1] + b[1] - y]; parts.push(path([a, b, tip], 'silica', true) + dot((a[0] + b[0] + tip[0]) / 3, (a[1] + b[1] + tip[1]) / 3, 'silicon', 3)); } parts.push(dot(x, y, 'channel', 13)); if (x < 100) parts.push(dot(170, 40, 'metal', 6) + dot(170, 176, 'metal', 6)); }
 		else if (which === 'double') { row(76, 10, 8); row(76 + 2 * rise, 10 - side, 9, 'silica'); for (let i = 0; i < 5; i++) parts.push(dot(30 + i * 70, 204, 'metal', 6)); }
 		else { if (which === 'frame') for (let j = 0; j < 4; j++) row(58 + j * 2 * rise - 20, -48 - j * side + 22, 14, 'silica silica-behind'); for (let j = 0; j < 4; j++) row(42 + j * 2 * rise, -40 - j * side, 14); }
-		return svg(wide, tall, `Silica joined as: ${FRAMES[which][0]}`, `<g>${parts.join('')}</g>`);
+		return svg(wide, tall, `Silica joined as: ${Structures.FAMILIES[which][0]}`, `<g>${parts.join('')}</g>`);
 	}
 
 	// Lines across a convex shape: those at this angle, this far apart
@@ -78,13 +80,14 @@ const Figures = (function () {
 	}
 
 	// ── A crystal, seen from a little above and turned ──
-	function crystal({ which, turn = 25, tip = 18, size = 190 }) {
-		const { name } = CRYSTALS[which], faces = Crystals.solid(CRYSTALS[which]), [ct, st, cp, sp] = [Math.cos(radians(turn)), Math.sin(radians(turn)), Math.cos(radians(tip)), Math.sin(radians(tip))];
+	// form is one from structures.js, in place of a system
+	function crystal({ which, form, turn = 25, tip = 18, size = 190 }) {
+		const name = form ? Structures.FORMS[form][0] : `${CRYSTALS[which].name} crystal`, faces = form ? Crystals.formed(Structures.formOf(form)) : Crystals.solid(CRYSTALS[which]), [ct, st, cp, sp] = [Math.cos(radians(turn)), Math.sin(radians(turn)), Math.cos(radians(tip)), Math.sin(radians(tip))];
 		// Turn about the upright, then tip towards you. Gives across, up, and towards you
 		const see = ([x, y, z]) => { const across = y * ct + x * st, near = x * ct - y * st; return [across, z * cp - near * sp, near * cp + z * sp]; };
 		const most = Math.max(...faces.flatMap(({ corners }) => corners.map(point => Math.hypot(...point)))), scale = size / 2 / most, spot = point => { const [x, y] = see(point); return [size * 0.75 + x * scale, size / 2 + 5 - y * scale]; };
 		const drawn = faces.map(({ facing, corners }) => ({ near: see(facing), corners })), behind = drawn.filter(({ near }) => near[2] <= 0.001), front = drawn.filter(({ near }) => near[2] > 0.001);
-		return svg(size * 1.5, size + 10, `A ${name.toLowerCase()} crystal, turned ${turn} degrees`, front.map(({ near, corners }) => path(corners.map(spot), 'face', true, ` style="--lit:${Math.round(clamp(0.45 * near[2] + 0.45 * near[1] - 0.25 * near[0] + 0.25, 0, 1) * 100)}%"`)).join('') + behind.map(({ corners }) => path(corners.map(spot), 'face-behind', true)).join(''));
+		return svg(size * 1.5, size + 10, `A ${name.toLowerCase()}, turned ${turn} degrees`, front.map(({ near, corners }) => path(corners.map(spot), 'face', true, ` style="--lit:${Math.round(clamp(0.45 * near[2] + 0.45 * near[1] - 0.25 * near[0] + 0.25, 0, 1) * 100)}%"`)).join('') + behind.map(({ corners }) => path(corners.map(spot), 'face-behind', true)).join(''));
 	}
 
 	// ── Relief ───────────────────────────────────
@@ -183,5 +186,6 @@ const Figures = (function () {
 		return svg(wide, tall, `${fresh} turns into ${after.join(' and ')}`, card(6, 39, fresh, 'card-fresh') + after.map((name, i) => { const y = after.length === 1 ? 39 : 12 + i * 54; return line(140, 56, 196, y + 17, 'arrow') + path([[189, y + 17 - (after.length === 1 ? 5 : i ? 9 : 1)], [197, y + 17], [189, y + 17 + (after.length === 1 ? 5 : i ? 1 : 9)]], 'arrow') + card(204, y, name, 'card-after'); }).join(''));
 	}
 
-	return { bars, frames, breaks, ladder, crystal, edge, chart, view, cone, phases, sea, change, say };
+	const parts = { fixed, safe, shape, path, line, text, rect, dot, svg, clamp, say, radians, cut };
+	return { parts, bars, frames, breaks, ladder, crystal, edge, chart, view, cone, phases, sea, change, say };
 })();

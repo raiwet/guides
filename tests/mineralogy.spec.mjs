@@ -6,8 +6,8 @@ import { test, expect, toolTests } from './.site/tests/kit/common.mjs';
 toolTests({ name: 'Mineralogy Guide' });
 
 const script = name => fs.readFile(`../docs/assets/js/${name}.js`, 'utf8');
-const NAMES = ['minerals', 'optics', 'crystals', 'formulas', 'figures', 'practice', 'explorers', 'lessons'];
-const { Minerals, Optics, Crystals, Formulas, Figures, Practice, Explorers, Lessons } = vm.runInNewContext(`${(await Promise.all(NAMES.map(script))).join('\n')}; ({ Minerals, Optics, Crystals, Formulas, Figures, Practice, Explorers, Lessons })`);
+const NAMES = ['minerals', 'structures', 'optics', 'crystals', 'formulas', 'figures', 'figures-structures', 'practice', 'explorers', 'lessons'];
+const { Minerals, Structures, Optics, Crystals, Formulas, Figures, Practice, Explorers, Lessons } = vm.runInNewContext(`${(await Promise.all(NAMES.map(script))).join('\n')}; ({ Minerals, Structures, Optics, Crystals, Formulas, Figures, Practice, Explorers, Lessons })`);
 const plain = made => JSON.parse(JSON.stringify(made));
 const dice = seed => () => (seed = seed * 48271 % 2147483647) / 2147483647;
 
@@ -89,7 +89,37 @@ test('by hand: weighing in water, and a mix', () => {
 	const { volume, weight } = Formulas.mixed(3.135, 2.65, 7.5); expect(volume).toBeCloseTo(0.1, 6); expect(weight).toBeCloseTo(0.2392, 3);
 });
 
+// ── How crystals are built ───────────────────
+test('X-ray lines fall where the published patterns put them', () => {
+	const at = (name, ...index) => Crystals.spacing(Structures.POWDERS.find(one => one.name === name).cell, index);
+	for (const [name, index, wanted] of [['Quartz', [1, 0, 1], 3.342], ['Quartz', [1, 0, 0], 4.257], ['Calcite', [1, 0, 4], 3.035], ['Dolomite', [1, 0, 4], 2.886], ['Halite', [2, 0, 0], 2.821], ['Sylvite', [2, 0, 0], 3.146], ['Pyrite', [3, 1, 1], 1.633], ['Hematite', [1, 0, 4], 2.70], ['Magnetite', [3, 1, 1], 2.532], ['Barite', [2, 1, 0], 3.445], ['Plagioclase', [0, 0, 2], 3.192], ['Olivine', [1, 1, 2], 2.458], ['Kaolinite', [0, 0, 1], 7.15], ['Galena', [2, 0, 0], 2.969], ['Fluorite', [2, 2, 0], 1.931]]) expect(Math.abs(at(name, ...index) - wanted), `${name} ${index}`).toBeLessThan(0.006);
+	// By hand: halite's planes are half its edge apart, and Bragg's law turns 2.82 into 31.7 degrees
+	expect(at('Halite', 2, 0, 0)).toBeCloseTo(2.8201, 4); expect(Crystals.bragg(2.8201)).toBeCloseTo(31.70, 2); expect(Crystals.unbragg(31.70)).toBeCloseTo(2.820, 3); expect(Crystals.bragg(0.5)).toBe(null);
+	for (const { name, lines } of Structures.POWDERS) expect(Math.max(...lines.map(([, , , strong]) => strong)), name).toBe(100);
+});
+
+test('density from a cell matches the scale', () => {
+	for (const [name, formula, many, wanted] of [['Halite', 'NaCl', 4, 2.163], ['Quartz', 'SiO2', 3, 2.65], ['Calcite', 'CaCO3', 6, 2.71], ['Olivine', 'Mg2SiO4', 4, 3.22], ['Zircon', 'ZrSiO4', 4, 4.67], ['Plagioclase', 'NaAlSi3O8', 4, 2.62], ['Galena', 'PbS', 4, 7.6]]) expect(Crystals.density(Structures.POWDERS.find(one => one.name === name).cell, Formulas.contents(formula).weight, many), name).toBeCloseTo(wanted, 1);
+});
+
+test('all 32 classes have the right number of faces, and the right ones have a centre', () => {
+	const ORDER = { 1: 1, '-1': 2, 2: 2, m: 2, '2/m': 4, 222: 4, mm2: 4, mmm: 8, 4: 4, '-4': 4, '4/m': 8, 422: 8, '4mm': 8, '-42m': 8, '4/mmm': 16, 3: 3, '-3': 6, 32: 6, '3m': 6, '-3m': 12, 6: 6, '-6': 6, '6/m': 12, 622: 12, '6mm': 12, '-6m2': 12, '6/mmm': 24, 23: 12, 'm-3': 24, 432: 24, '-43m': 24, 'm-3m': 48 };
+	expect(Structures.CLASSES.length).toBe(32); expect(Structures.CLASSES.filter(({ made }) => Crystals.hasCentre(made)).map(({ symbol }) => symbol).sort()).toEqual(['-1', '2/m', 'mmm', '4/m', '4/mmm', '-3', '-3m', '6/m', '6/mmm', 'm-3', 'm-3m'].sort());
+	for (const { symbol, made } of Structures.CLASSES) expect(Crystals.moves(made).length, symbol).toBe(ORDER[symbol]);
+	for (const [id, [name, , , count]] of Object.entries(Structures.FORMS)) { const faces = Crystals.formed(Structures.formOf(id)), corners = new Set(faces.flatMap(({ corners }) => corners.map(point => point.map(value => (Math.round(value * 1000) / 1000 + 0).toFixed(3)).join()))); expect(faces.length, name).toBe(count); expect(faces.length + corners.size - faces.reduce((sum, { corners }) => sum + corners.length, 0) / 2, name).toBe(2); }
+	expect(Crystals.formed(Structures.formOf('dodecahedron')).every(({ corners }) => corners.length === 4)).toBe(true); expect(Crystals.formed(Structures.formOf('pyritohedron')).every(({ corners }) => corners.length === 5)).toBe(true);
+	expect(Object.keys(Structures.LATTICES).length).toBe(14);
+});
+
+test('2V from the indices', () => {
+	expect(plain(Optics.axes(1.5, 1.5, 1.5))).toEqual({ kind: 'iso' }); expect(plain(Optics.axes(1.544, 1.544, 1.553))).toEqual({ kind: 'u+' }); expect(plain(Optics.axes(1.486, 1.658, 1.658))).toEqual({ kind: 'u-' });
+	// Published: muscovite 28 to 47, topaz 48 to 68, barite 36 to 40, anhydrite 42 to 44, albite 77 to 84
+	for (const [name, indices, kind, from, to] of [['muscovite', [1.565, 1.596, 1.6], 'b-', 28, 47], ['barite', [1.636, 1.6373, 1.648], 'b+', 34, 42], ['anhydrite', [1.57, 1.5757, 1.614], 'b+', 40, 46], ['albite', [1.527, 1.531, 1.538], 'b+', 72, 86]]) { const made = Optics.axes(...indices); expect(made.kind, name).toBe(kind); expect(made.angle, name).toBeGreaterThan(from); expect(made.angle, name).toBeLessThan(to); }
+	expect(Optics.section(1.658, 1.486, 0)).toBeCloseTo(1.658, 9); expect(Optics.section(1.658, 1.486, 90)).toBeCloseTo(1.486, 9);
+});
+
 test('the reference data holds together', () => {
+	for (const [, , , , like] of Object.values(Structures.FAMILIES)) for (const name of like) expect(Minerals.HAND.some(one => one.name === name), name).toBe(true);
 	const names = new Set(Minerals.HAND.map(({ name }) => name)), { SLIDES, LOOKALIKES, CLASHES, GROUPS, SEEN, CHANGES } = Minerals;
 	for (const { id, link, n, split, look, usual } of SLIDES) { expect(names.has(link), id).toBe(true); expect(n[0] <= n[1] && split[0] <= split[1] && usual <= split[1] && usual >= split[0], id).toBe(true); expect(look.length, id).toBe(2); }
 	for (const [one, other] of LOOKALIKES) for (const name of [one, other]) expect(names.has(name), name).toBe(true);
@@ -136,17 +166,17 @@ const tab = (page, name) => page.click(`label:has([name="view"][value="${name}"]
 const tool = async (page, name) => { await tab(page, 'tools'); await page.click(`label:has([name="tool"][value="${name}"])`); };
 const type = async (page, values) => { for (const [id, value] of Object.entries(values)) await page.fill(`#box-${id}`, String(value)); };
 const pick = (page, id, value) => page.click(`label:has([name="pick-${id}"][value="${value}"])`);
-const TOOLS = ['slide', 'colours', 'stripes', 'analysis', 'contents', 'density', 'together'], WITH_EXAMPLES = TOOLS.filter(name => name !== 'colours');
+const TOOLS = ['slide', 'colours', 'stripes', 'analysis', 'xray', 'cell', 'classes', 'axes', 'contents', 'density', 'together'], WITH_EXAMPLES = TOOLS.filter(name => name !== 'colours' && name !== 'classes');
 
 test('a lesson: play, check yourself, and it\u2019s remembered', async ({ page }) => {
 	await page.goto('./');
-	await page.locator('.lesson-row', { hasText: 'Silica: the building block' }).click();
-	await page.locator('.explorer label', { hasText: 'Single chain' }).click();
+	await page.locator('.lesson-row', { hasText: 'Silicates: the seven families' }).click();
+	await page.locator('.explorer label', { hasText: 'Single chains' }).click();
 	await expect(page.locator('.explorer-words')).toContainText('1 : 3');
 	await page.locator('#lesson .answer-choice', { hasText: 'In single chains' }).click();
 	await expect(page.locator('#lesson .answer')).toContainText('Yes.');
 	await page.reload();
-	await expect(page.locator('.lesson-title')).toHaveText('Silica: the building block');
+	await expect(page.locator('.lesson-title')).toHaveText('Silicates: the seven families');
 	await page.click('text=All lessons');
 	await expect(page.locator('.lesson-done')).toHaveCount(1);
 });
@@ -227,6 +257,37 @@ test('analysis, formulas, density and what goes together', async ({ page }) => {
 	await expect(result).toContainText('Mudstone');
 	await page.reload();
 	await expect(result).toContainText('Mudstone');
+});
+
+test('X-ray lines, cells, classes and 2V', async ({ page }) => {
+	await page.goto('./');
+	const result = page.locator('#tool-answer .result').first(), answer = page.locator('#tool-answer');
+	await tool(page, 'xray');
+	await page.fill('#box-xray-rows', '26.64\n20.86\n50.14');
+	await expect(result).toHaveText('Quartz');
+	await page.fill('#box-xray-rows', '26.64\n20.86\n50.14\n31.70\n45.45\n28.35\n40.51');
+	for (const name of ['Sylvite', 'Halite', 'Quartz']) await expect(answer.locator('tbody').last()).toContainText(name);
+	await pick(page, 'xray-as', 'space');
+	await page.fill('#box-xray-rows', '3.035\n2.285\n2.095\n1.913');
+	await expect(result).toHaveText('Calcite');
+	await page.fill('#box-xray-rows', '<img src=x>');
+	await expect(answer).toContainText('Row 1 can\u2019t be right'); await expect(answer.locator('img')).toHaveCount(0);
+	await tool(page, 'cell');
+	await page.selectOption('#box-cell-mineral', 'Calcite');
+	await type(page, { 'cell-one': '1 0 -1 4', 'cell-other': '0 -1 1 4', 'cell-formula': 'CaCO3', 'cell-many': 6 });
+	await expect(result).toHaveText('3.036 \u00c5 apart'); await expect(answer).toContainText('105.1\u00b0 corner'); await expect(answer).toContainText('2.71 g/cm\u00b3');
+	await page.fill('#box-cell-one', '104');
+	await expect(result).toHaveText('3.036 \u00c5 apart');
+	await page.fill('#box-cell-one', 'x');
+	await expect(answer).toContainText('three whole numbers');
+	await tool(page, 'classes');
+	await page.selectOption('#box-class-symbol', '32');
+	await expect(answer).toContainText('Quartz, cinnabar'); await expect(answer).toContainText('Yes (piezoelectric)');
+	await tool(page, 'axes');
+	await type(page, { 'axes-alpha': 1.6, 'axes-beta': 1.565, 'axes-gamma': 1.596 });
+	await expect(result).toContainText('Biaxial negative'); await expect(answer).toContainText('Muscovite');
+	await type(page, { 'axes-alpha': 1.544, 'axes-beta': 1.544, 'axes-gamma': 1.553 });
+	await expect(result).toHaveText('Uniaxial positive');
 });
 
 test('every example works', async ({ page }) => {

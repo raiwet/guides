@@ -50,6 +50,16 @@ const Optics = (function () {
 		}));
 	}
 
+	// ── Three indices, two axes ──
+	// 2V about the slow direction (Z), exactly (Wright, 1951). Over 90 means negative, and the small angle is what's left of 180
+	function axes(alpha, beta, gamma) {
+		if (gamma - alpha < 1e-6) return { kind: 'iso' };
+		const part = value => 1 / value ** 2, slow = 2 * Math.atan(Math.sqrt((part(alpha) - part(beta)) / (part(beta) - part(gamma)))) * 180 / Math.PI;
+		return beta - alpha < 1e-6 ? { kind: 'u+' } : gamma - beta < 1e-6 ? { kind: 'u-' } : { kind: slow <= 90 ? 'b+' : 'b-', angle: Math.min(slow, 180 - slow) };
+	}
+	// The second index a slice shows, for a uniaxial mineral cut so you look this far off its axis
+	const section = (omega, epsilon, off) => 1 / Math.sqrt(Math.cos(radians(off)) ** 2 / omega ** 2 + Math.sin(radians(off)) ** 2 / epsilon ** 2);
+
 	// ── Relief: how much it stands out from the glue ──
 	const GLUE = 1.54;
 	const relief = n => n < 1.5 ? 'sunk' : n < 1.58 ? 'low' : n < 1.65 ? 'fair' : n < 1.74 ? 'high' : 'very';
@@ -74,5 +84,5 @@ const Optics = (function () {
 	const LINES = { cold: [[MEET[0] - MEET[1] / KYANITE_ANDALUSITE, 0], MEET], hot: [MEET, [MEET[0] + (12 - MEET[1]) / KYANITE_SILLIMANITE, 12]], low: [MEET, [MEET[0] - MEET[1] / ANDALUSITE_SILLIMANITE, 0]] };
 	const depthOf = kilobars => kilobars / 0.27;  // km, under rock of about 2.75
 
-	return { THIN, ORDER, GLUE, light, screen, css, colour, crossed, retardation, order, nameOf, nth, figure, relief, RELIEF, STRIPES, stripes, fromStripes, plagioclase, polymorph, LINES, MEET, depthOf };
+	return { THIN, ORDER, GLUE, light, screen, css, colour, crossed, retardation, order, nameOf, nth, figure, axes, section, relief, RELIEF, STRIPES, stripes, fromStripes, plagioclase, polymorph, LINES, MEET, depthOf };
 })();

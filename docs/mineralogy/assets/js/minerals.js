@@ -103,15 +103,6 @@ const Minerals = (function () {
 		iron: ['FeS\u2082', 'Pyrite', 'Marcasite', 'Nearly the same, but marcasite is less stable, and rots in the collection.'],
 	};
 
-	// How silica is built: [name, silicon to oxygen, what it does, examples]
-	const FRAMES = {
-		single: ['Alone', '1 : 4', 'Each stands by itself, held by metals between them. <b>No weak direction, so no good cleavage</b>, and dense.', 'Olivine, garnet, zircon', 0],
-		chain: ['Single chain', '1 : 3', 'Each shares two corners. Chains break beside each other: <b>two cleavages, near 90\u00b0</b>.', 'Augite, orthopyroxene', 2],
-		double: ['Double chain', '4 : 11', 'Chains joined in pairs are wider, so they break at a flatter angle: <b>56 and 124\u00b0</b>.', 'Hornblende, tremolite', 2.5],
-		sheet: ['Sheet', '2 : 5', 'Each shares three corners. Sheets are strong, but barely held together: <b>one perfect cleavage</b>.', 'Mica, chlorite, talc, clay', 3],
-		frame: ['Framework', '1 : 2', 'Every corner is shared, in every direction. <b>Hard, light, and slow to weather.</b>', 'Quartz, feldspar', 4],
-	};
-
 	// How things break: angles between cleavages, drawn end-on
 	const BREAKS = {
 		pyroxene: { name: 'Pyroxene', angles: [43.5, -43.5], words: '<b>87 and 93\u00b0:</b> close to square. Steps look like tiny stairs. Short, stubby crystals.' },
@@ -217,5 +208,5 @@ const Minerals = (function () {
 	// ── A drying sea: how much water is left when each starts, in percent ──
 	const SALTS = [['Calcite', 50, 'calcite'], ['Gypsum', 20, 'gypsum'], ['Halite', 10, 'halite'], ['Potash and magnesium salts', 5, 'potash']];
 
-	return { SLIDES, slideOf, ROCKS, HAND, handOf, TOOLS, TWINS, FRAMES, BREAKS, CRYSTALS, LOOKALIKES, CHANGES, SEEN, CLASHES, GROUPS, SHINE, SALTS };
+	return { SLIDES, slideOf, ROCKS, HAND, handOf, TOOLS, TWINS, BREAKS, CRYSTALS, LOOKALIKES, CHANGES, SEEN, CLASHES, GROUPS, SHINE, SALTS };
 })();

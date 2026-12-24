@@ -2,15 +2,15 @@
 <!--
 	Mineralogy Guide: raiwet.ca/mineralogy-guide/
 	Learn mineralogy from the start, practise it, and use it for real work: naming a grain in thin
-	section, interference colours, plagioclase, analyses to formulas, density, and which minerals
-	go together.
+	section, interference colours, plagioclase, 2V, X-ray lines, crystal cells and classes, analyses
+	to formulas, density, and which minerals go together.
 
 	Everything happens on your device. Nothing is sent, and the Content-Security-Policy below
 	stops the page from making data requests. Lessons done, scores and what's typed in are kept
 	on this device.
 
-	The reference data is in minerals.js, and the maths in optics.js, crystals.js and formulas.js.
-	The drawings are in figures.js, the lessons in lessons.js (and what you play with in them in
+	The reference data is in minerals.js and structures.js, and the maths in optics.js, crystals.js
+	and formulas.js. The drawings are in figures.js and figures-structures.js, the lessons in lessons.js (and what you play with in them in
 	explorers.js), the problems in practice.js, and the tools in app.js. The lessons, practice and
 	tabs work the same way in every guide: that's the shared learn.js.
 -->
@@ -20,14 +20,14 @@
 		<meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; worker-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
 		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 		<title>Mineralogy Guide</title>
-		<meta name="description" content="Learn mineralogy from scratch, practise it, and use it: crystals, thin sections, formulas, and which minerals go together.">
+		<meta name="description" content="Learn mineralogy, crystallography and optical mineralogy from scratch, practise them, and use them: silicates and clays, X-ray lines, thin sections and formulas.">
 		<!-- How the link looks when shared (Teams, Outlook, Messages, LinkedIn…) -->
 		<meta property="og:type" content="website">
 		<meta property="og:site_name" content="Michael Raiwet">
 		<meta property="og:locale" content="en_CA">
 		<meta property="og:url" content="https://raiwet.ca/mineralogy-guide/">
 		<meta property="og:title" content="Mineralogy Guide">
-		<meta property="og:description" content="Learn mineralogy from scratch, practise it, and use it: crystals, thin sections, formulas, and which minerals go together.">
+		<meta property="og:description" content="Learn mineralogy, crystallography and optical mineralogy from scratch, practise them, and use them: silicates and clays, X-ray lines, thin sections and formulas.">
 		<meta property="og:image" content="https://raiwet.ca/mineralogy-guide/assets/png/share.png">
 		<meta property="og:image:width" content="1200">
 		<meta property="og:image:height" content="630">
@@ -110,6 +110,11 @@
 						<p>It compares what you pick with each mineral’s range. Leave out what you aren’t sure of, since one wrong answer counts against the right mineral. Look at several grains, and use the brightest colour you find.</p>
 					</section>
 					<section class="part">
+						<h3>X-ray lines and cells</h3>
+						<p>Paste peaks from a powder pattern, as angles or spacings. A mineral is listed only if its strongest line is there. That can miss one if the grains all lie flat, as mica does, which hides some lines and exaggerates others.</p>
+						<p>For a face, type <b>1 1 0</b> or <b>1 -1 0</b>. For a hexagonal one with four numbers, like <b>1 0 -1 4</b>, the third is ignored.</p>
+					</section>
+					<section class="part">
 						<h3>Analysis to formula</h3>
 						<p>Paste oxides, one on each row, like <b>SiO2 40.8</b>. Iron can be FeO or Fe2O3. For garnet, pyroxene and spinel, it works out how much of the iron has three plus, from the charges.</p>
 						<p>If the metals don’t fit the mineral you picked, it says so, and lists what they do fit.</p>
@@ -120,6 +125,9 @@
 							<li><b>Under the microscope:</b> ATHENA OpticMin (University of Geneva), with extinction angles for plagioclase from Ankara University’s tables</li>
 							<li><b>Colours:</b> the CIE 1931 curves, as fitted by Wyman and others (2013)</li>
 							<li><b>Kyanite, andalusite and sillimanite:</b> Pattison (1992), with Holdaway (1971) for how much it’s argued about</li>
+							<li><b>X-ray lines:</b> worked out from each mineral’s published cell, with typical strengths</li>
+							<li><b>Clay spacings:</b> the U.S. Geological Survey’s clay chart (Open-File Report 01-041)</li>
+							<li><b>2V from three indices:</b> the exact formula in Wright (1951)</li>
 							<li><b>Iron with three plus:</b> Droop (1987)</li>
 							<li><b>Hardness and density:</b> the same as the Mineral Identifier</li>
 							<li><b>A drying sea:</b> the usual textbook order, after Usiglio</li>
@@ -138,10 +146,12 @@
 			</dialog>
 		</main>
 		<script src="assets/js/minerals.js"></script>  <!-- the reference data -->
+		<script src="assets/js/structures.js"></script>  <!-- how crystals are built: silicates, lattices, classes, X-ray lines -->
 		<script src="assets/js/optics.js"></script>  <!-- light through a slice, and heat and pressure -->
 		<script src="assets/js/crystals.js"></script>  <!-- crystals from their cells -->
 		<script src="assets/js/formulas.js"></script>  <!-- formulas and analyses -->
 		<script src="assets/js/figures.js"></script>
+		<script src="assets/js/figures-structures.js"></script>
 		<script src="assets/js/practice.js"></script>
 		<script src="assets/js/explorers.js"></script>
 		<script src="assets/js/lessons.js"></script>

@@ -3,7 +3,8 @@
 //   show       takes their values, and gives back { figures, words }
 // Nothing here touches the page.
 const Explorers = (function () {
-	const { slideOf, ROCKS, TWINS, FRAMES, BREAKS, CRYSTALS, TOOLS, LOOKALIKES, CHANGES, CLASHES, SHINE, handOf } = Minerals, { say } = Figures, whole = Math.round;
+	const { slideOf, ROCKS, TWINS, BREAKS, CRYSTALS, TOOLS, LOOKALIKES, CHANGES, CLASHES, SHINE, handOf } = Minerals, { say } = Figures, whole = Math.round;
+	const { FAMILIES, BUILT, OTHERS, SHEETS, LATTICES, CLASSES, FORMS, POWDERS, written } = Structures;
 	const middle = ([from, to]) => (from + to) / 2, degrees = value => `${value}\u00b0`, share = value => `${value}%`;
 	const pick = (id, name, options) => ({ id, name, options }), slide = (id, name, from, to, step, show) => ({ id, name, from, to, step, show });
 	const SCRATCH = ['Talc', 'Gypsum', 'Calcite', 'Fluorite', 'Apatite', 'Feldspar', 'Quartz', 'Topaz', 'Corundum', 'Diamond'];
@@ -15,7 +16,7 @@ const Explorers = (function () {
 			const [, one, other, words] = TWINS[which], rows = [one, other].map(handOf);
 			return { figures: [{ bars: { unit: ' g/cm\u00b3', most: 5.5, rows: rows.map(({ name, density }) => ({ name, value: middle(density) })) } }, { bars: { unit: ' hard', most: 10, rows: rows.map(({ name, hardness }) => ({ name, value: middle(hardness), look: 'bar-second' })) } }], words: `<b>${one} and ${other.toLowerCase()}.</b> ${words}` };
 		} },
-		frames: { controls: [pick('which', 'How they join', Object.entries(FRAMES).map(([id, [name]]) => [id, name]))], show({ which }) { const [, ratio, words, like] = FRAMES[which]; return { figures: [{ frames: { which } }], words: `${words}<br>Silicon to oxygen <b>${ratio}</b>. ${like}.` }; } },
+		frames: { controls: [pick('which', 'How they join', Object.entries(FAMILIES).map(([id, [name]]) => [id, name]))], show({ which }) { const [name, proper, from, ratio, like] = FAMILIES[which]; return { figures: [{ frames: { which } }], words: `<b>${proper}</b> (${from}). ${BUILT[which]}<br>Silicon to oxygen <b>${ratio}</b>. ${like.slice(0, 5).map((name, i) => i ? name.toLowerCase() : name).join(', ')}.` }; } },
 		series: { controls: [pick('which', 'Mineral', [['olivine', 'Olivine'], ['plagioclase', 'Plagioclase']]), slide('part', 'Swapped', 0, 100, 5, share)], show({ which, part }) {
 			const isOlivine = which === 'olivine', density = isOlivine ? mix(3.22, 4.39, part) : mix(2.62, 2.76, part), index = isOlivine ? mix(1.651, 1.869, part) : mix(1.531, 1.583, part);
 			return { figures: [{ bars: { unit: '%', most: 100, rows: isOlivine ? [{ name: 'Magnesium', value: 100 - part }, { name: 'Iron', value: part, look: 'bar-second' }] : [{ name: 'Sodium', value: 100 - part }, { name: 'Calcium', value: part, look: 'bar-second' }] } }], words: `${isOlivine ? `<b>Fo${100 - part}.</b> Magnesium and iron are nearly the same size and charge, so they swap freely.` : `<b>An${part}: ${Optics.plagioclase(part).toLowerCase()}.</b> Calcium has one more charge than sodium, so aluminium has to swap in for silicon at the same time.`} Density ${density.toFixed(2)}, refractive index ${index.toFixed(2)}.` };
@@ -65,6 +66,46 @@ const Explorers = (function () {
 		sea: { controls: [slide('gone', 'Dried up', 0, 98, 1, share)], show({ gone }) {
 			const left = 100 - gone;
 			return { figures: [{ sea: { left } }], words: left > 50 ? 'Just sea water so far.' : left > 20 ? '<b>A little calcite.</b> There isn\u2019t much of it dissolved in the sea.' : left > 10 ? '<b>Gypsum</b>, which turns to anhydrite once it\u2019s buried and warm.' : left > 5 ? '<b>Halite</b>, and a lot of it. Most of the salt in the sea is this.' : '<b>Potash at last: sylvite and carnallite.</b> Only a sea that nearly dries up gets this far, which is why it\u2019s rare.' };
+		} },
+
+		// ── Crystallography ──
+		classes: { controls: [pick('which', 'Class', ['-1', '2/m', 'mmm', '-42m', '4/mmm', '32', '3m', '-3m', '6/m', '6/mmm', 'm-3', '-43m', 'm-3m'].map(symbol => [symbol, written(symbol)]))], show({ which }) {
+			const { made, system, like } = CLASSES.find(one => one.symbol === which), count = Crystals.moves(made).length;
+			return { figures: [{ net: { symbol: which } }], words: `<b>${system}: ${like}.</b> One face brings ${count - 1 === 1 ? 'one other' : `${count - 1} others`} with it, so ${count} in all. ${Crystals.hasCentre(made) ? 'Each has a twin straight across, so there\u2019s <b>a centre</b>.' : 'It has <b>no centre</b>: the two ends can be different, and squeezing it can make electricity.'}` };
+		} },
+		lattice: { controls: [pick('which', 'Lattice', Object.entries(LATTICES).map(([id, [, system, , centring]]) => [id, id === 'hR' ? 'Rhombohedral' : `${system} ${centring}`]))], show({ which }) { const [name, system, , centring, like] = LATTICES[which], count = { P: 1, I: 2, C: 2, F: 4 }[centring]; return { figures: [{ lattice: { which } }], words: `<b>${name}${which === 'hR' ? '' : ` ${system.toLowerCase()}`}.</b> ${{ P: 'Points at the corners only.', I: 'One more in the middle.', C: 'One more on two opposite faces.', F: 'One more on every face.' }[centring]} Each corner is shared by 8 cells, so that\u2019s <b>${count} point${count > 1 ? 's' : ''} a cell</b>. ${like}.` }; } },
+		plane: { controls: [slide('h', 'h, along a', -1, 3, 1, String), slide('k', 'k, along b', -1, 3, 1, String), slide('l', 'l, along c', -1, 3, 1, String)], show({ h, k, l }) {
+			if (!h && !k && !l) return { figures: [], words: 'All zeros means no plane at all. Move one.' };
+			const cut = [[h, 'a'], [k, 'b'], [l, 'c']], one = value => Math.abs(value) === 1 ? 'all the way along' : `1/${Math.abs(value)} of the way along`;
+			return { figures: [{ plane: { index: [h, k, l] } }], words: `<b>(${Structures.indexed([h, k, l])})</b> cuts ${cut.filter(([value]) => value).map(([value, axis]) => `${axis} ${one(value)}${value < 0 ? ', on the minus side' : ''}`).join(', and ')}.${cut.some(([value]) => !value) ? ` It never meets ${cut.filter(([value]) => !value).map(([, axis]) => axis).join(' or ')}, so ${cut.filter(([value]) => !value).length > 1 ? 'those are' : 'that\u2019s'} 0.` : ''}` };
+		} },
+		forms: { controls: [pick('which', 'Form', Object.entries(FORMS).map(([id, [name]]) => [id, name])), slide('turn', 'Turn it', 0, 360, 5, degrees)], show({ which, turn }) { const [name, symbol, face, count, like] = FORMS[which]; return { figures: [{ crystal: { form: which, turn } }], words: `<b>${name}, {${face.join('')}}: ${count} faces.</b> ${like}.${which === 'pyritohedron' ? ' The faces are five-sided. Pyrite does this, and garnet never does.' : which === 'dodecahedron' ? ' The faces are diamonds.' : which === 'tetrahedron' ? ' No face is straight across from another.' : ''}` }; } },
+		pattern: { controls: [pick('which', 'Mineral', ['Quartz', 'Calcite', 'Dolomite', 'Halite', 'Sylvite', 'Pyrite', 'Plagioclase', 'Kaolinite', 'Chlorite', 'Smectite'].map(name => [name, name]))], show({ which }) {
+			const { cell, lines } = POWDERS.find(({ name }) => name === which), [first] = lines, space = Crystals.spacing(cell, first), angle = Crystals.bragg(space);
+			return { figures: [{ pattern: { from: which === 'Smectite' ? 3 : 5, lines: lines.map(([h, k, l, strong]) => [Crystals.bragg(Crystals.spacing(cell, [h, k, l])), strong]), marks: [[angle, `${space.toFixed(2)} \u00c5`]] } }], words: `<b>${which}\u2019s strongest line is at ${angle.toFixed(1)}\u00b0</b>, from planes ${space.toFixed(space > 9 ? 1 : 3)} \u00c5 apart: (${first.slice(0, 3).join('')}). ${{ Quartz: 'Nearly every rock shows this one, so people use it to check that the machine is lined up.', Calcite: 'Dolomite\u2019s is about 1.5\u00b0 higher. That gap is how the two are told apart.', Dolomite: 'Magnesium is smaller than calcium, so the planes are closer, and the line moves right.', Halite: 'Sylvite\u2019s is about 3.4\u00b0 lower, because potassium is bigger than sodium.', Sylvite: 'Potassium is bigger than sodium, so the planes are farther apart than in halite.', Pyrite: 'Several strong lines, and none at low angles.', Plagioclase: 'Look near 28\u00b0. K-feldspar is a little lower, near 27.5.', Kaolinite: 'Chlorite has a line here too. Heat it to 550\u00b0C, and kaolinite\u2019s disappears.', Chlorite: 'The one at 6.2\u00b0 (14 \u00c5) splits it from kaolinite.', Smectite: 'It moves to about 5.2\u00b0 when you soak it in glycol. Nothing else moves that far.' }[which]}` };
+		} },
+
+		// ── Groups ──
+		sheets: { controls: [pick('which', 'Mineral', Object.entries(SHEETS).map(([id, { name }]) => [id, name])), pick('state', 'Treated with', [['', 'Nothing'], ['glycol', 'Glycol']])], show({ which, state }) { const { type, spacing, words } = SHEETS[which], isMoved = state && spacing[1] !== spacing[0]; return { figures: [{ sheets: { which, swollen: isMoved ? 1 : 0 } }], words: `<b>${type}, ${state ? spacing[1] : spacing[0]} \u00c5.</b> ${words}${state ? isMoved ? ' <b>The glycol has pushed it open.</b>' : ' Glycol can\u2019t get in, so nothing moves.' : ''}` }; } },
+		feldspar: { controls: [slide('lime', 'Calcium', 0, 100, 5, share), slide('potash', 'Potassium', 0, 100, 5, share)], show({ lime, potash }) {
+			if (lime + potash > 100) return { figures: [{ triangle: { which: 'feldspar' } }], words: 'That\u2019s more than 100%. Turn one of them down.' };
+			const soda = 100 - lime - potash, name = Structures.feldspar(potash, soda, lime);
+			return { figures: [{ triangle: { which: 'feldspar', dots: [{ share: [potash, soda, lime] }] } }], words: `Or${potash} Ab${soda} An${lime}: <b>${name.toLowerCase().replace('k-', 'K-')}</b>. ${name === 'No single feldspar' ? 'Calcium and potassium are too different in size and charge to share a crystal. You\u2019d get two feldspars side by side.' : lime > 10 ? 'Calcium and sodium mix freely, so plagioclase runs all along the bottom.' : potash > 10 && soda > 20 ? 'Fine while it\u2019s hot. As it cools, it splits into stripes: perthite.' : 'Close to a pure end.'}` };
+		} },
+		pyroxene: { controls: [slide('lime', 'Calcium', 0, 50, 1, share), slide('iron', 'Iron, out of iron and magnesium', 0, 100, 5, share)], show({ lime, iron }) {
+			const rest = 100 - lime, name = Structures.pyroxene(lime, 100 - iron);
+			return { figures: [{ triangle: { which: 'pyroxene', dots: [{ share: [lime, rest * (100 - iron) / 100, rest * iron / 100] }] } }], words: `Wo${lime} En${whole(rest * (100 - iron) / 100)} Fs${whole(rest * iron / 100)}: <b>${name.toLowerCase()}</b>. ${name === 'Orthopyroxene' ? 'Hardly any calcium, so it\u2019s orthorhombic, and goes dark parallel to its length.' : name === 'Pigeonite' ? 'Only lasts in lava that cooled fast. Slowly, it splits into the other two.' : name === 'Augite' ? 'The everyday one, in basalt and gabbro.' : 'Full of calcium. Common in marble and skarn.'}` };
+		} },
+		others: { controls: [pick('which', 'Family', Object.entries(OTHERS).map(([id, [name]]) => [id, name]))], show({ which }) { const [name, mark, like, spot] = OTHERS[which]; return { figures: [], words: `<b>${name}: ${mark.charAt(0).toLowerCase()}${mark.slice(1)}.</b> ${like}. ${spot}` }; } },
+
+		// ── Light ──
+		oval: { controls: [pick('one', 'Mineral', [['calcite', 'Calcite'], ['zircon', 'Zircon'], ['quartz', 'Quartz']]), slide('off', 'Angle between your view and the c axis', 0, 90, 5, degrees)], show({ one, off }) {
+			const [omega, epsilon] = { calcite: [1.658, 1.486], zircon: [1.924, 1.984], quartz: [1.544, 1.553] }[one], late = Math.abs(Optics.section(omega, epsilon, off) - omega);
+			return { figures: [{ oval: { omega, epsilon, off } }], words: off === 0 ? '<b>A circle.</b> Both waves go at the same speed, so there\u2019s no colour, however you turn it. You\u2019re looking down the <b>optic axis</b>.' : off === 90 ? `<b>The full difference: ${late.toFixed(3)}.</b> That\u2019s the birefringence in the tables. Only grains cut this way show it.` : `The oval is ${one === 'quartz' ? 'very slightly ' : ''}squashed. This cut shows ${late.toFixed(3)}, out of ${Math.abs(omega - epsilon).toFixed(3)}. <b>The same mineral, but a lower colour.</b>` };
+		} },
+		plate: { controls: [pick('one', 'Mineral', [['sillimanite', 'Sillimanite'], ['andalusite', 'Andalusite'], ['tremolite', 'Tremolite'], ['tourmaline', 'Tourmaline'], ['apatite', 'Apatite']]), pick('isIn', 'Plate', [['', 'Out'], ['in', 'In']])], show({ one, isIn }) {
+			const isLongSlow = one === 'sillimanite' || one === 'tremolite', late = Optics.retardation(slideOf(one).usual), [up, down] = [551 + late, Math.abs(551 - late)], called = value => `${Optics.nth(value)}-order ${Optics.nameOf(value)}`;
+			return { figures: [{ plate: { late, isLongSlow, isIn: Boolean(isIn) } }], words: isIn ? `The grain pointing up to the right went from ${whole(late)} nm to ${whole(isLongSlow ? up : down)}: ${called(isLongSlow ? up : down)}. ${isLongSlow ? 'It <b>added</b>, so the slow wave runs along its length: <b>length slow</b>.' : 'It <b>took away</b>, so the slow wave runs across it: <b>length fast</b>.'}` : `Both show ${whole(late)} nm: ${called(late)}. You can\u2019t tell which way is slow. Slide the plate in.` };
 		} },
 	};
 })();
