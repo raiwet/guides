@@ -26,11 +26,13 @@ The lessons, practice and tabs work the same way in every guide. That part is sh
 
 ## Where the facts come from
 
+Looked up in December 2026: population, area, the 2025 election, the Governor General, the clock changes, Alberta's vote, languages in Nunavut, the Indigenous population, and trade. The rest was written from general knowledge, and the sources named here are where to check it.
+
 - **Population:** 2021 Census of Population, Statistics Canada. The total on July 1, 2026 is from The Daily, September 23, 2026.
 - **Area:** land and freshwater area, Canada Year Book, Statistics Canada.
 - **Seats:** the 2022 redistribution, used since the 2025 election. Senate seats are set by the constitution.
 - **Elections:** Elections Canada's results for 2015, 2021 and 2025.
-- **Prime ministers:** the Library of Parliament's list. Checked December 2026.
+- **Prime ministers:** the Library of Parliament keeps the official list. This one goes up to December 2026.
 - **Weather:** Canadian Climate Normals 1981–2010, Environment and Climate Change Canada, rounded to a degree.
 - **Clocks:** the 2026 changes are from the governments of B.C. and Alberta, and news reports.
 - **Governor General:** Louise Arbour, since June 8, 2026 (Senate of Canada).
