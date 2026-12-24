@@ -3,9 +3,9 @@ import fs from 'node:fs/promises';
 import vm from 'node:vm';
 import { test, expect, toolTests } from './.site/tests/kit/common.mjs';
 
-toolTests({ name: 'Glacial Guide' });
+toolTests({ name: 'Glacial Guide', docs: '../docs/glacial' });
 
-const script = name => fs.readFile(`../docs/assets/js/${name}.js`, 'utf8');
+const script = name => fs.readFile(`../docs/glacial/assets/js/${name}.js`, 'utf8');
 const { Clues, Drawings, Cases, Saskatchewan } = vm.runInNewContext(`${await script('sorted')}; ${await script('clues')}; ${await script('drawings')}; ${await script('cases')}; ${await script('saskatchewan')}; ({ Clues, Drawings, Cases, Saskatchewan })`);
 const mix = picks => ({ sorting: 'mix', ...picks }), sorted = picks => ({ sorting: 'sorted', ...picks });
 const leader = picks => { const { origins, verdict } = Clues.weigh(picks); return [verdict, origins[0].id]; };

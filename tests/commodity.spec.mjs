@@ -2,9 +2,10 @@
 import { test, expect } from './.site/tests/kit/common.mjs';
 import { load, guideTests, tool, type } from './.site/tests/kit/guide.mjs';
 
-const made = await load(['commodities', 'money', 'figures', 'practice', 'explorers', 'lessons'], 'Commodities, Money, Figures, Practice, Explorers, Lessons'), { Commodities, Money } = made;
+const DOCS = '../docs/commodity';
+const made = await load(['commodities', 'money', 'figures', 'practice', 'explorers', 'lessons'], 'Commodities, Money, Figures, Practice, Explorers, Lessons', DOCS), { Commodities, Money } = made;
 const TOOLS = ['find', 'compare', 'convert', 'oxide', 'concentrate', 'paid', 'equal', 'later'];
-guideTests({ name: 'Commodity Guide', made, tools: TOOLS, examples: TOOLS.filter(name => !['find', 'compare'].includes(name)) });
+guideTests({ name: 'Commodity Guide', docs: DOCS, made, tools: TOOLS, examples: TOOLS.filter(name => !['find', 'compare'].includes(name)) });
 
 test('every commodity is complete, and its shares add up to 100 at most', () => {
 	const { LIST, GROUPS, SCRAP } = Commodities;
@@ -47,7 +48,7 @@ test('the tools give the right answers, and say what’s wrong', async ({ page }
 	await page.goto('./');
 	const result = page.locator('#tool-answer .result').first(), answer = page.locator('#tool-answer');
 	await tool(page, 'find');
-	await expect(result).toHaveText('Copper (Cu)'); await page.selectOption('#box-find-one', 'uranium'); await expect(answer).toContainText('Kazakhstan'); await expect(answer.locator('a')).toHaveAttribute('href', '/deposit-guide/?commodity=uranium');
+	await expect(result).toHaveText('Copper (Cu)'); await page.selectOption('#box-find-one', 'uranium'); await expect(answer).toContainText('Kazakhstan'); await expect(answer.locator('a')).toHaveAttribute('href', '/guides/deposit/?commodity=uranium');
 	await tool(page, 'compare');
 	await expect(answer).toContainText('DR Congo 74%'); await page.selectOption('#box-compare-two', 'lithium'); await expect(answer).toContainText('Pick two different ones');
 	await tool(page, 'convert');

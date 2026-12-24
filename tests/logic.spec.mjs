@@ -2,9 +2,10 @@
 import { test, expect } from './.site/tests/kit/common.mjs';
 import { load, guideTests, tool, type } from './.site/tests/kit/guide.mjs';
 
-const made = await load(['reasoning', 'fallacies', 'figures', 'practice', 'explorers', 'lessons'], 'Reasoning, Fallacies, Figures, Practice, Explorers, Lessons'), { Reasoning, Fallacies } = made;
+const DOCS = '../docs/logic';
+const made = await load(['reasoning', 'fallacies', 'figures', 'practice', 'explorers', 'lessons'], 'Reasoning, Fallacies, Figures, Practice, Explorers, Lessons', DOCS), { Reasoning, Fallacies } = made;
 const { read, write, tree, kind, same, check, groups, update, rows, FORMS } = Reasoning, TOOLS = ['table', 'argument', 'same', 'groups', 'evidence'];
-guideTests({ name: 'Logic Guide', made, tools: TOOLS, examples: TOOLS });
+guideTests({ name: 'Logic Guide', docs: DOCS, made, tools: TOOLS, examples: TOOLS });
 
 test('it reads statements the usual ways', () => {
 	for (const [said, right] of [['P and Q', 'P ∧ Q'], ['p&q', 'P ∧ Q'], ['P ^ Q', 'P ∧ Q'], ['P v Q', 'P ∨ Q'], ['P || Q', 'P ∨ Q'], ['~P', '¬P'], ['!!P', '¬¬P'], ['not P and Q', '¬P ∧ Q'], ['not (P and Q)', '¬(P ∧ Q)'], ['P or Q and R', 'P ∨ Q ∧ R'], ['(P or Q) and R', '(P ∨ Q) ∧ R'], ['P -> Q -> R', 'P → Q → R'], ['(P -> Q) -> R', '(P → Q) → R'], ['P <-> Q', 'P ↔ Q'], ['P iff Q', 'P ↔ Q'], ['P implies Q', 'P → Q'], ['P <=> Q', 'P ↔ Q'], ['[P & {Q}]', 'P ∧ Q'], ['P ⊕ Q', 'P ⊕ Q']]) expect(write(read(said).tree), said).toBe(right);

@@ -1,10 +1,10 @@
 {
-	"id": "/biology-guide/",
+	"id": "/guides/biology/",
 	"name": "Biology Guide",
 	"short_name": "Biology",
 	"description": "Learn biology from scratch, practise it, and use it: cells, energy, genes, evolution, bodies and ecology.",
-	"start_url": "/biology-guide/",
-	"scope": "/biology-guide/",
+	"start_url": "/guides/biology/",
+	"scope": "/guides/biology/",
 	"display": "standalone",
 	"background_color": "#ffffff",
 	"theme_color": "#3d6b2a",

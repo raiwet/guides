@@ -2,9 +2,10 @@
 import { test, expect } from './.site/tests/kit/common.mjs';
 import { load, guideTests, tool, type, pick } from './.site/tests/kit/guide.mjs';
 
-const made = await load(['substances', 'laws', 'figures', 'practice', 'explorers', 'lessons'], 'Substances, Laws, Figures, Practice, Explorers, Lessons'), { Substances, Laws } = made;
+const DOCS = '../docs/physics';
+const made = await load(['substances', 'laws', 'figures', 'practice', 'explorers', 'lessons'], 'Substances, Laws, Figures, Practice, Explorers, Lessons', DOCS), { Substances, Laws } = made;
 const TOOLS = ['motion', 'throw', 'slope', 'fluid', 'waves', 'circuit', 'decay'];
-guideTests({ name: 'Physics Guide', made, tools: TOOLS, examples: TOOLS });
+guideTests({ name: 'Physics Guide', docs: DOCS, made, tools: TOOLS, examples: TOOLS });
 
 test('motion: any three give the same answer', () => {
 	const whole = { u: 5, v: 17, a: 3, t: 4, s: 44 }, names = Object.keys(whole);  // by hand: 5 + 3 × 4 = 17, and (5 + 17) / 2 × 4 = 44

@@ -1,10 +1,10 @@
 {
-	"id": "/geomorphology-guide/",
+	"id": "/guides/geomorphology/",
 	"name": "Geomorphology Guide",
 	"short_name": "Geomorph",
 	"description": "Learn why land looks the way it does, from scratch: slopes, rivers, wind, coasts, ice and frozen ground, and how to read it from a map or the air.",
-	"start_url": "/geomorphology-guide/",
-	"scope": "/geomorphology-guide/",
+	"start_url": "/guides/geomorphology/",
+	"scope": "/guides/geomorphology/",
 	"display": "standalone",
 	"background_color": "#ffffff",
 	"theme_color": "#7a5600",

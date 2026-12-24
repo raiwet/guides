@@ -3,9 +3,9 @@ import fs from 'node:fs/promises';
 import vm from 'node:vm';
 import { test, expect, toolTests } from './.site/tests/kit/common.mjs';
 
-toolTests({ name: 'Mineralogy Guide' });
+toolTests({ name: 'Mineralogy Guide', docs: '../docs/mineralogy' });
 
-const script = name => fs.readFile(`../docs/assets/js/${name}.js`, 'utf8');
+const script = name => fs.readFile(`../docs/mineralogy/assets/js/${name}.js`, 'utf8');
 const NAMES = ['minerals', 'structures', 'optics', 'crystals', 'formulas', 'figures', 'figures-structures', 'practice', 'explorers', 'lessons'];
 const { Minerals, Structures, Optics, Crystals, Formulas, Figures, Practice, Explorers, Lessons } = vm.runInNewContext(`${(await Promise.all(NAMES.map(script))).join('\n')}; ({ Minerals, Structures, Optics, Crystals, Formulas, Figures, Practice, Explorers, Lessons })`);
 const plain = made => JSON.parse(JSON.stringify(made));

@@ -45,7 +45,7 @@ const Lessons = (function () {
 		] },
 		{ title: 'The machine', lessons: [
 			{ id: 'gates', title: 'Gates', about: 'Switches that work other switches', parts: [
-				{ text: 'A <b>transistor</b> is a switch worked by electricity instead of a finger. Put a few together and you get a <b>gate</b>: something that takes in bits, and puts one out by a simple rule. It’s the same and, or, not as in <a href="/logic-guide/">logic</a>.' },
+				{ text: 'A <b>transistor</b> is a switch worked by electricity instead of a finger. Put a few together and you get a <b>gate</b>: something that takes in bits, and puts one out by a simple rule. It’s the same and, or, not as in <a href="/guides/logic/">logic</a>.' },
 				{ explore: 'gate', start: { kind: 'and', a: '1', b: '0' } },
 				{ heading: 'From rules to arithmetic' },
 				{ text: 'Add two bits. The answer has a sum and a carry. Look at what they do: the sum is XOR, and the carry is AND.' },
@@ -185,7 +185,7 @@ const Lessons = (function () {
 				{ list: ['<b>It memorizes</b> instead of learning. So always test it on examples it has never seen.', '<b>It learns the wrong thing.</b> If every wolf photo has snow in it, you’ve made a snow detector.', '<b>It copies what’s in the examples</b>, unfairness and all. A hiring tool taught by past hiring will hire like the past.'] },
 				{ heading: 'Chatbots' },
 				{ text: 'A model like Claude learned from a huge amount of text to predict what comes next, and was then trained further to be useful and careful. Out of that comes something that can explain, write and reason. It can also be <b>fluent and wrong</b>. It doesn’t look things up unless it has a way to. So use it like a well-read colleague: great for a start, and worth checking when it matters.' },
-				{ text: 'Whether machines like that understand anything is a real question, and nobody has settled it. That one’s in the <a href="/philosophy-guide/">Philosophy Guide</a>.' },
+				{ text: 'Whether machines like that understand anything is a real question, and nobody has settled it. That one’s in the <a href="/guides/philosophy/">Philosophy Guide</a>.' },
 			], check: { ask: 'Why test a model on examples it hasn’t seen?', choices: [['It might have just memorized the old ones', true, 'New ones are the only fair test, and the only ones that matter.'], ['To teach it more', false, 'Then they wouldn’t be a test any more.'], ['The old ones wear out', false, 'They don’t. But getting them right proves little.']] }, practice: ['learning'] },
 		] },
 	];

@@ -1,10 +1,10 @@
 {
-	"id": "/history-guide/",
+	"id": "/guides/history/",
 	"name": "History Guide",
 	"short_name": "History",
 	"description": "Learn world history from scratch, practise it, and use it: how we know, the long view, empires, revolutions and wars.",
-	"start_url": "/history-guide/",
-	"scope": "/history-guide/",
+	"start_url": "/guides/history/",
+	"scope": "/guides/history/",
 	"display": "standalone",
 	"background_color": "#ffffff",
 	"theme_color": "#74481f",

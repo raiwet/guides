@@ -2,9 +2,10 @@
 import { test, expect } from './.site/tests/kit/common.mjs';
 import { load, guideTests, tool, type } from './.site/tests/kit/guide.mjs';
 
-const made = await load(['living', 'genes', 'figures', 'practice', 'explorers', 'lessons'], 'Living, Genes, Figures, Practice, Explorers, Lessons'), { Living, Genes, Figures } = made;
+const DOCS = '../docs/biology';
+const made = await load(['living', 'genes', 'figures', 'practice', 'explorers', 'lessons'], 'Living, Genes, Figures, Practice, Explorers, Lessons', DOCS), { Living, Genes, Figures } = made;
 const TOOLS = ['cross', 'dna', 'pool', 'growth', 'variety', 'scale'];
-guideTests({ name: 'Biology Guide', made, tools: TOOLS, examples: TOOLS });
+guideTests({ name: 'Biology Guide', docs: DOCS, made, tools: TOOLS, examples: TOOLS });
 
 // Checked against NCBI's standard table (transl_table 1), by its best-known entries and how many threes each acid has
 test('the genetic code is the standard one', () => {

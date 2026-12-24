@@ -1,0 +1,55 @@
+// The Guides page (raiwet.ca/guides/): every guide, in groups.
+//
+// groups: one line per group, in the order shown.
+// guides: one line per guide, in any order: they show A to Z.
+//   folder  the guide's folder in docs/, which is also its address: raiwet.ca/guides/<folder>/
+//   group   the id of the group it's in. To move a guide, change this.
+//   Its picture is its own assets/svg/icon.svg.
+
+const groups = [
+	{ id: "earth", title: "The Earth" },
+	{ id: "science", title: "Math and science" },
+	{ id: "people", title: "People and ideas" },
+];
+
+const guides = [
+	// The Earth
+	{ name: "Commodity Guide", folder: "commodity", group: "earth", text: "What gets mined and why: how it’s dug up, refined, priced and sold, and what a mine really gets paid. Lessons, practice, and 37 commodities to look up." },
+	{ name: "Deposit Guide", folder: "deposit", group: "earth", text: "How ore deposits form, what each kind looks like, and where each metal comes from. Lessons, practice, and pages to look things up." },
+	{ name: "Geochemistry Guide", folder: "geochemistry", group: "earth", text: "Learn geochemistry from scratch, practise it, and use it: drill intercepts, spider plots, alteration, lab checks and more." },
+	{ name: "Geology Guide", folder: "geology", group: "earth", text: "Learn geology from scratch, practise it, and use it: plates, rocks, deep time, maps, and what’s under Saskatchewan. A good place to start." },
+	{ name: "Geomorphology Guide", folder: "geomorphology", group: "earth", text: "Learn why land looks the way it does, practise it, and use it: slopes, rivers, wind, coasts, ice, and reading maps and lidar." },
+	{ name: "Geophysics Guide", folder: "geophysics", group: "earth", text: "Learn geophysics from scratch, practise it, and use it: picking a survey, magnetics, gravity, seismic, well logs and lag." },
+	{ name: "Glacial Guide", folder: "glacial", group: "earth", text: "Teaches you to read glacial deposits: till, outwash, lake beds and more. What to look at, what each clue means, how to write it up, and cases to practise on." },
+	{ name: "Mineralogy Guide", folder: "mineralogy", group: "earth", text: "Learn mineralogy, crystallography and optical mineralogy from scratch, practise them, and use them: silicates and clays, X-ray lines, thin sections and formulas." },
+	{ name: "Structure Guide", folder: "structure", group: "earth", text: "Learn structural geology from scratch, practise it, and use it: stereonets, core angles, true thickness and more." },
+
+	// Math and science
+	{ name: "Biology Guide", folder: "biology", group: "science", text: "Learn biology from scratch, practise it, and use it: cells, energy, genes, evolution, bodies and ecology." },
+	{ name: "Chemistry Guide", folder: "chemistry", group: "science", text: "Learn chemistry from scratch, practise it, and use it: weighing a formula, balancing a reaction, pH, solutions and gases." },
+	{ name: "Computer Science Guide", folder: "computer-science", group: "science", text: "Learn computer science from scratch, practise it, and use it: binary, gates, code, sorting, the internet, secrets and AI." },
+	{ name: "Logic Guide", folder: "logic", group: "science", text: "Learn logic from scratch, practise it, and use it: arguments, truth tables, proofs, fallacies and weighing evidence." },
+	{ name: "Math Guide", folder: "math", group: "science", text: "Learn math from scratch, practise it, and use it: percents, equations, triangles, statistics, calculus and linear algebra." },
+	{ name: "Physics Guide", folder: "physics", group: "science", text: "Learn physics from scratch, practise it, and use it: motion, slopes, pressure, waves, light, circuits and half-lives." },
+
+	// People and ideas
+	{ name: "Canada Guide", folder: "canada", group: "people", text: "Learn about Canada from scratch, practise it, and look things up: the land, the people, the history, and how it’s run." },
+	{ name: "History Guide", folder: "history", group: "people", text: "Learn world history from scratch, practise it, and use it: how we know, the long view, empires, revolutions and wars." },
+	{ name: "Philosophy Guide", folder: "philosophy", group: "people", text: "Learn philosophy from scratch, practise it, and use it: knowing, minds, free will, right and wrong, and how to live." },
+	{ name: "Political Science Guide", folder: "political-science", group: "people", text: "Learn political science from scratch, practise it, and use it: power, ideologies, voting systems, polls, coalitions and games." },
+];
+
+
+// ── Nothing below needs editing ──────────────────────────────
+
+(function () {
+	const el = (tag, props = {}, ...inside) => { const made = Object.assign(document.createElement(tag), props); made.append(...inside); return made; };
+	const list = document.getElementById('guides');
+	for (const { id, title } of groups) {
+		const inGroup = guides.filter(({ group }) => group === id).sort((a, b) => a.name.localeCompare(b.name, 'en'));
+		if (!inGroup.length) continue;
+		list.append(el('h2', { className: 'guide-group', textContent: title }), ...inGroup.map(({ name, folder, text }) => el('section', { className: 'project' },
+			el('img', { src: `${folder}/assets/svg/icon.svg`, alt: '', width: 52, height: 52 }),
+			el('div', {}, el('h2', { className: 'guide-name' }, el('a', { href: `${folder}/`, textContent: name })), el('p', { textContent: text })))));
+	}
+})();

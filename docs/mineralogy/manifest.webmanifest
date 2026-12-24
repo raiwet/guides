@@ -1,10 +1,10 @@
 {
-	"id": "/mineralogy-guide/",
+	"id": "/guides/mineralogy/",
 	"name": "Mineralogy Guide",
 	"short_name": "Mineralogy",
 	"description": "Learn mineralogy, crystallography and optical mineralogy from scratch, practise them, and use them: silicates and clays, X-ray lines, thin sections and formulas.",
-	"start_url": "/mineralogy-guide/",
-	"scope": "/mineralogy-guide/",
+	"start_url": "/guides/mineralogy/",
+	"scope": "/guides/mineralogy/",
 	"display": "standalone",
 	"background_color": "#ffffff",
 	"theme_color": "#9c2f5c",

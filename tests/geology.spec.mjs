@@ -2,9 +2,10 @@
 import { test, expect } from './.site/tests/kit/common.mjs';
 import { load, guideTests, tool, type, pick } from './.site/tests/kit/guide.mjs';
 
-const made = await load(['time', 'earth', 'saskatchewan', 'figures', 'practice', 'explorers', 'lessons'], 'Time, Earth, Saskatchewan, Figures, Practice, Explorers, Lessons'), { Time, Earth, Saskatchewan } = made;
+const DOCS = '../docs/geology';
+const made = await load(['time', 'earth', 'saskatchewan', 'figures', 'practice', 'explorers', 'lessons'], 'Time, Earth, Saskatchewan, Figures, Practice, Explorers, Lessons', DOCS), { Time, Earth, Saskatchewan } = made;
 const TOOLS = ['time', 'date', 'layers', 'grain', 'plates', 'quake', 'flow'];
-guideTests({ name: 'Geology Guide', made, tools: TOOLS, examples: TOOLS.filter(name => name !== 'layers') });
+guideTests({ name: 'Geology Guide', docs: DOCS, made, tools: TOOLS, examples: TOOLS.filter(name => name !== 'layers') });
 
 test('time has no holes or overlaps, and every event is in order', () => {
 	for (const list of [Time.EONS, Time.ERAS, Time.PERIODS]) list.forEach(({ from, to, name }, i) => { expect(from, name).toBeGreaterThan(to); if (i) expect(from, name).toBe(list[i - 1].to); });

@@ -6,21 +6,21 @@ For learning why land looks the way it does, practising it, and looking things u
 - **Practice:** a new problem every time, with wrong answers that come from real mistakes
 - **Tools:** a landform finder, slopes, slope safety, rivers, grains in water, floods and waves
 
-Live at **[raiwet.ca/geomorphology-guide](https://raiwet.ca/geomorphology-guide/)**, served by GitHub Pages from `docs/`.
+Live at **[raiwet.ca/guides/geomorphology](https://raiwet.ca/guides/geomorphology/)**.
 
 ## Files
 
 | File | What it is |
 | --- | --- |
-| `docs/index.html` | The page, and the Guide |
-| `docs/assets/css/style.css` | This tool's own colours, and the land's |
-| `docs/assets/js/land.js` | The numbers and rules for slopes, rivers, floods and waves |
-| `docs/assets/js/landforms.js` | The landforms: what made each, how to spot it, and one nearby |
-| `docs/assets/js/figures.js` | The drawings |
-| `docs/assets/js/practice.js` | The kinds of practice problem |
-| `docs/assets/js/explorers.js` | What you play with in the lessons |
-| `docs/assets/js/lessons.js` | The lessons, in order. To add or change one, start here |
-| `docs/assets/js/app.js` | The tools |
+| `docs/geomorphology/index.html` | The page, and the Guide |
+| `docs/geomorphology/assets/css/style.css` | This tool's own colours, and the land's |
+| `docs/geomorphology/assets/js/land.js` | The numbers and rules for slopes, rivers, floods and waves |
+| `docs/geomorphology/assets/js/landforms.js` | The landforms: what made each, how to spot it, and one nearby |
+| `docs/geomorphology/assets/js/figures.js` | The drawings |
+| `docs/geomorphology/assets/js/practice.js` | The kinds of practice problem |
+| `docs/geomorphology/assets/js/explorers.js` | What you play with in the lessons |
+| `docs/geomorphology/assets/js/lessons.js` | The lessons, in order. To add or change one, start here |
+| `docs/geomorphology/assets/js/app.js` | The tools |
 
 The lessons, practice and tabs work the same way in every guide. That part is shared, on the main site:
 `learn.js` and `learn.css`, with `learn-parts.js` and `learn-parts.css` for graphs, problems and the pieces tools are built from.
@@ -37,29 +37,6 @@ The lessons, practice and tabs work the same way in every guide. That part is sh
 
 The heights, rivers and hills in the drawings are made up.
 
-## Tests
-
-The tests check that it opens without errors, can be installed, works offline, opens its Guide, and does its job. They run on GitHub after every push.
-
-To run them on your own computer (needs Node):
-
-```
-cd tests
-git clone https://github.com/raiwet/raiwet.github.io .site
-npm ci
-npx playwright install chromium
-npx playwright test
-```
-
-## Shared files
-
-It also loads files shared by all the tools from the main site (raiwet.github.io), by
-dated release. This one uses **2026-12-23**:
-
-- `/projects/assets/css/2026-12-23/`: `tool.css` (the base look), `popup.css` (the Guide pop-up), `learn.css` and `learn-parts.css` (lessons, practice, tools and drawings) and `scroll.css` (scroll bars)
-- `/projects/assets/js/2026-12-23/`: `look.js`, `remember.js`, `pin.js`, `guide.js`, `popup.js`, `learn.js`, `learn-parts.js`, `install.js` and `store.js`
-
-To move it to a newer release, change `2026-12-23` in `docs/index.html` and `docs/sw.js`, and check
-the tool still looks and works right. Details are in the main site's `docs/projects/assets/README.md`.
+## What it keeps
 
 Lessons done, scores and what you type are kept on the device (localStorage, `geomorphology-guide`), and never sent.

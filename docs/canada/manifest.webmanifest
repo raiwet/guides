@@ -1,10 +1,10 @@
 {
-	"id": "/canada-guide/",
+	"id": "/guides/canada/",
 	"name": "Canada Guide",
 	"short_name": "Canada",
 	"description": "Learn about Canada from scratch, practise it, and look things up: the land, the people, the history, and how it’s run.",
-	"start_url": "/canada-guide/",
-	"scope": "/canada-guide/",
+	"start_url": "/guides/canada/",
+	"scope": "/guides/canada/",
 	"display": "standalone",
 	"background_color": "#ffffff",
 	"theme_color": "#a3262a",

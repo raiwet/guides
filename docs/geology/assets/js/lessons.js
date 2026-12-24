@@ -20,7 +20,7 @@ const Lessons = (function () {
 				{ explore: 'edges', start: { kind: 'subduction' } },
 				{ text: '<b>Sea floor is heavy, and continents are light.</b> That one fact explains most of it. Sea floor sinks and gets recycled, so none of it is much older than 200 million years. Continents don’t sink, so parts of them are 4 billion.' },
 				{ text: '<b>1 cm a year is 10 km in a million years.</b> The Atlantic opens at about 2.5, so in 200 million years it’s gone 5,000 km.' },
-				{ text: 'Old edges matter as much as today’s. Nearly every big ore deposit formed at one. The <a href="/deposit-guide/">Deposit Guide</a> goes through which ones and why.' },
+				{ text: 'Old edges matter as much as today’s. Nearly every big ore deposit formed at one. The <a href="/guides/deposit/">Deposit Guide</a> goes through which ones and why.' },
 			], check: { ask: 'Why is there no sea floor a billion years old?', choices: [['It sank back into the mantle', true, 'It gets colder and heavier with age, until it sinks.'], ['There were no oceans then', false, 'There were. A few slivers of their floor got scraped onto land.'], ['It wore away', false, 'Not much wears away down there.']] }, practice: ['edge', 'drift'], tool: 'plates' },
 			{ id: 'quakes', title: 'Earthquakes', about: 'What magnitude really means', parts: [
 				{ text: 'Plates get stuck along faults. The rock bends like a ruler, then slips all at once. That’s an <b>earthquake</b>. Where it starts is the focus, and the spot right above it is the <b>epicentre</b>.' },
@@ -44,7 +44,7 @@ const Lessons = (function () {
 				{ text: '<b>A mineral isn’t a rock.</b> A mineral is one kind of crystal, like quartz. A rock is usually a mix of them. Granite is a rock made of quartz, feldspar and mica.' },
 				{ heading: 'Which is it?' },
 				{ list: ['<b>Crystals locked together, pointing every way:</b> likely igneous', '<b>Grains stuck together, with beds or fossils:</b> sedimentary', '<b>Lined up, stripy or sheety, or sparkly and hard:</b> metamorphic'] },
-				{ text: 'The <a href="/rock-classifier/">Rock Classifier</a> gives the full name from what’s in it, and the <a href="/mineralogy-guide/">Mineralogy Guide</a> is all about the minerals.' },
+				{ text: 'The <a href="/rock-classifier/">Rock Classifier</a> gives the full name from what’s in it, and the <a href="/guides/mineralogy/">Mineralogy Guide</a> is all about the minerals.' },
 			], check: { ask: 'Shale is heated until it’s a stripy gneiss, but it never melts. What kind of rock is it now?', choices: [['Metamorphic', true, 'It changed while solid.'], ['Igneous', false, 'Only if it melted.'], ['Sedimentary', false, 'It was. The heat and pressure changed it.']] }, practice: ['cycle'] },
 			{ id: 'igneous', title: 'From melted rock', about: 'Two questions: how much silica, and how fast it cooled', parts: [
 				{ text: 'Melted rock is <b>magma</b> underground and <b>lava</b> on top. Two things decide what it becomes.' },
@@ -71,14 +71,14 @@ const Lessons = (function () {
 				{ text: 'This drawing is the kind geologists make from a cliff or core. <b>The wider the bar, the coarser the bed.</b>' },
 				{ heading: 'Signs worth knowing' },
 				{ list: ['<b>Cross-beds:</b> slanted layers inside a bed, from moving dunes or ripples. They slope down the way the current went.', '<b>Graded beds:</b> coarse at the bottom, fine at the top. A muddy rush that settled out.', '<b>Mud cracks:</b> it dried out.', '<b>Ripples:</b> even on both sides from waves, or steeper on one side from a current.', '<b>Burrows and roots:</b> something lived there.'] },
-				{ text: 'Many of these also show <b>which way was up</b>, which matters where beds have been flipped over. The <a href="/structure-guide/">Structure Guide</a> has that.' },
+				{ text: 'Many of these also show <b>which way was up</b>, which matters where beds have been flipped over. The <a href="/guides/structure/">Structure Guide</a> has that.' },
 			], check: { ask: 'A bed goes from gravel at the bottom to mud with roots at the top. Where was it?', choices: [['A river', true, 'The channel moved away, and floods covered it with mud.'], ['The deep sea', false, 'No roots down there.'], ['A desert', false, 'You’d see huge cross-beds, and no mud.']] }, practice: ['place'] },
 			{ id: 'metamorphic', title: 'Cooked rock', about: 'What heat and pressure do', parts: [
 				{ text: 'Bury a rock deep enough and it changes without melting. It gets <b>about 25 °C hotter for each kilometre</b> down. By 8 km or so, shale starts to become slate.' },
 				{ explore: 'cook', start: { rock: 'mud', heat: 450 } },
 				{ text: 'Squeezing lines up flat minerals like mica, so the rock splits or shimmers. That’s <b>foliation</b>. Marble and quartzite have nothing flat in them, so they don’t get it.' },
 				{ heading: 'Three ways it happens' },
-				{ list: ['<b>Under mountains,</b> over a wide area: heat and squeezing together', '<b>Beside magma,</b> in a baked rim: heat, with little squeezing. This is where skarn ore forms', '<b>From hot water</b> moving through: alteration, which leads people to ore. It’s in the <a href="/geochemistry-guide/">Geochemistry Guide</a>'] },
+				{ list: ['<b>Under mountains,</b> over a wide area: heat and squeezing together', '<b>Beside magma,</b> in a baked rim: heat, with little squeezing. This is where skarn ore forms', '<b>From hot water</b> moving through: alteration, which leads people to ore. It’s in the <a href="/guides/geochemistry/">Geochemistry Guide</a>'] },
 			], check: { ask: 'What does garnet in a schist tell you?', choices: [['It was deep and hot, around 500 °C', true, 'Some minerals only grow past a certain heat.'], ['It was laid down in a river', false, 'Garnet sand exists, but in a schist it grew there.'], ['It melted', false, 'Schist never melted.']] }, practice: ['cooked'] },
 		] },
 		{ title: 'Time', lessons: [
@@ -106,7 +106,7 @@ const Lessons = (function () {
 				{ text: 'Life changes and never repeats itself. So a kind of fossil stands for a slice of time, wherever you find it. The best ones, called <b>index fossils</b>, lived all over, but not for long.' },
 				{ explore: 'overlap', start: { second: 430, third: 400 } },
 				{ text: 'Drillers use tiny ones. <b>Conodonts, foraminifera and pollen</b> are small enough to survive in cuttings. Conodonts even change colour with heat, which shows if a rock got hot enough to make oil.' },
-				{ text: 'Matching beds from place to place is called <b>correlation</b>. Fossils, ash beds and well logs all do it. The shapes of the logs are in the <a href="/geophysics-guide/">Geophysics Guide</a>.' },
+				{ text: 'Matching beds from place to place is called <b>correlation</b>. Fossils, ash beds and well logs all do it. The shapes of the logs are in the <a href="/guides/geophysics/">Geophysics Guide</a>.' },
 			], check: { ask: 'What makes a good index fossil?', choices: [['It lived everywhere, for a short time', true, 'Then it pins down the time, wherever you are.'], ['It lived for a very long time', false, 'Then it could be from any of it.'], ['It’s rare', false, 'You’d never find it.']] }, practice: ['fossils'] },
 			{ id: 'time', title: 'Four and a half billion years', about: 'The names, and what happened when', parts: [
 				{ text: 'Time is split into <b>eons</b>, then <b>eras</b>, then <b>periods</b>. Each line is drawn where life changed, usually after something terrible.' },
@@ -123,7 +123,7 @@ const Lessons = (function () {
 				{ text: 'A wide colour doesn’t mean a thick bed. It might just be <b>lying nearly flat</b>.' },
 				{ heading: 'Where beds cross valleys' },
 				{ explore: 'valley', start: { dip: '0' } },
-				{ text: '<b>Repeated colours</b> in mirror order mean a fold. If the oldest is in the middle, it’s an arch. If the youngest is, it’s a trough. For angles, thickness and drill holes, see the <a href="/structure-guide/">Structure Guide</a>.' },
+				{ text: '<b>Repeated colours</b> in mirror order mean a fold. If the oldest is in the middle, it’s an arch. If the youngest is, it’s a trough. For angles, thickness and drill holes, see the <a href="/guides/structure/">Structure Guide</a>.' },
 			], check: { ask: 'A bed makes a V pointing downstream where it crosses a creek. Which way does it dip?', choices: [['Downstream', true, 'The V points the way it dips.'], ['Upstream', false, 'Then the V would point upstream.'], ['It’s upright', false, 'Then it would cross straight.']] }, practice: ['outcrop', 'vees'] },
 			{ id: 'sea', title: 'When the sea comes and goes', about: 'Why the same rocks repeat', parts: [
 				{ text: 'Go out from a beach and you cross <b>sand, then mud, then limestone</b> where the water’s clear. Those are all forming today, side by side. Rock of a certain kind and place is called a <b>facies</b>.' },
@@ -137,7 +137,7 @@ const Lessons = (function () {
 				{ text: 'For example: <i>Sandstone, light grey, fine to medium, well sorted, rounded, calcite cement, 15% porosity, patchy brown oil stain.</i>' },
 				{ heading: 'Quick tests' },
 				{ list: ['<b>Dilute acid:</b> limestone fizzes hard. Dolomite barely does, until you powder it.', '<b>Scratch:</b> quartz marks steel. Calcite and dolomite don’t.', '<b>Teeth:</b> silt is gritty, shale is smooth.', '<b>Fingernail:</b> scratches gypsum, not anhydrite.', '<b>Gamma log:</b> shale and potash are high. Clean sand, limestone and plain salt are low.'] },
-				{ text: 'Cuttings come up late and mixed, and salt dissolves on the way. The <a href="/geophysics-guide/">Geophysics Guide</a> has lag and well logs, and the <a href="/mineral-identifier/">Mineral Identifier</a> helps with crystals.' },
+				{ text: 'Cuttings come up late and mixed, and salt dissolves on the way. The <a href="/guides/geophysics/">Geophysics Guide</a> has lag and well logs, and the <a href="/mineral-identifier/">Mineral Identifier</a> helps with crystals.' },
 			], check: { ask: 'A pale rock doesn’t fizz until you scratch it to powder. What is it?', choices: [['Dolomite', true, 'More surface lets the acid work.'], ['Limestone', false, 'It fizzes right away.'], ['Quartzite', false, 'It never fizzes, and you couldn’t scratch it.']] }, practice: ['chips'] },
 		] },
 		{ title: 'Close to home', lessons: [

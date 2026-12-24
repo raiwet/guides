@@ -1,10 +1,10 @@
 {
-	"id": "/glacial-guide/",
+	"id": "/guides/glacial/",
 	"name": "Glacial Guide",
 	"short_name": "Glacial Guide",
 	"description": "Learn to read glacial deposits: what to look at, what each clue means, and how to write it up.",
-	"start_url": "/glacial-guide/",
-	"scope": "/glacial-guide/",
+	"start_url": "/guides/glacial/",
+	"scope": "/guides/glacial/",
 	"display": "standalone",
 	"background_color": "#ffffff",
 	"theme_color": "#3f5b77",

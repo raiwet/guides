@@ -2,9 +2,10 @@
 import { test, expect } from './.site/tests/kit/common.mjs';
 import { load, guideTests, tool, type, pick } from './.site/tests/kit/guide.mjs';
 
-const made = await load(['votes', 'ideas', 'figures', 'practice', 'explorers', 'lessons'], 'Votes, Ideas, Figures, Practice, Explorers, Lessons'), { Votes, Ideas } = made;
+const DOCS = '../docs/political-science';
+const made = await load(['votes', 'ideas', 'figures', 'practice', 'explorers', 'lessons'], 'Votes, Ideas, Figures, Practice, Explorers, Lessons', DOCS), { Votes, Ideas } = made;
 const { share, uneven, parties, readBallots, winners, margin, leadMargin, groups, settle, wins, MAPS } = Votes, TOOLS = ['seats', 'ranked', 'coalition', 'poll', 'game'];
-guideTests({ name: 'Political Science Guide', made, tools: TOOLS, examples: TOOLS });
+guideTests({ name: 'Political Science Guide', docs: DOCS, made, tools: TOOLS, examples: TOOLS });
 
 test('sharing out seats, against worked examples', () => {
 	expect(share([100000, 80000, 30000, 20000], 8, 'dhondt')).toEqual([4, 3, 1, 0]);  // the usual textbook one

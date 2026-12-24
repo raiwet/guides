@@ -1,10 +1,10 @@
 {
-	"id": "/commodity-guide/",
+	"id": "/guides/commodity/",
 	"name": "Commodity Guide",
 	"short_name": "Commodity",
 	"description": "Learn what gets mined and why, from scratch: how each thing is dug up, refined, priced and sold, who makes it, and what a mine really gets paid.",
-	"start_url": "/commodity-guide/",
-	"scope": "/commodity-guide/",
+	"start_url": "/guides/commodity/",
+	"scope": "/guides/commodity/",
 	"display": "standalone",
 	"background_color": "#ffffff",
 	"theme_color": "#8f2d2d",

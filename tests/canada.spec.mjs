@@ -2,9 +2,10 @@
 import { test, expect } from './.site/tests/kit/common.mjs';
 import { load, guideTests, tool, type, pick } from './.site/tests/kit/guide.mjs';
 
-const made = await load(['facts', 'figures', 'practice', 'explorers', 'lessons'], 'Facts, Figures, Practice, Explorers, Lessons'), { Facts } = made;
+const DOCS = '../docs/canada';
+const made = await load(['facts', 'figures', 'practice', 'explorers', 'lessons'], 'Facts, Figures, Practice, Explorers, Lessons', DOCS), { Facts } = made;
 const { PLACES, PROVINCES, LEADERS, KNOWN, EVENTS, ELECTIONS, CITIES, half, apart, amend, inOffice } = Facts, TOOLS = ['places', 'rank', 'far', 'leaders', 'house', 'amend'];
-guideTests({ name: 'Canada Guide', made, tools: TOOLS, examples: TOOLS });
+guideTests({ name: 'Canada Guide', docs: DOCS, made, tools: TOOLS, examples: TOOLS });
 
 // The parts have to add up to the totals that Statistics Canada, Parliament and Elections Canada publish
 test('the facts add up', () => {

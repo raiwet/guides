@@ -108,7 +108,7 @@ const Lessons = (function () {
 				{ explore: 'left', start: { kind: 'drumlin' } },
 				{ heading: 'Which way did it go?' },
 				{ list: ['<b>Scratches</b> on bedrock show the line, but not which end.', '<b>Smooth side, broken side</b> on bedrock: it came from the smooth side.', '<b>Drumlins:</b> it came from the blunt, steep end.', '<b>Boulders</b> of a rock you know: it came from where that rock is.'] },
-				{ text: 'If you’re looking for ore, this is how you follow bits in the till back to where they came from. The <a href="/glacial-guide/">Glacial Guide</a> covers till, gravel and lake clay, and how to tell them apart.' },
+				{ text: 'If you’re looking for ore, this is how you follow bits in the till back to where they came from. The <a href="/guides/glacial/">Glacial Guide</a> covers till, gravel and lake clay, and how to tell them apart.' },
 			], check: { ask: 'A bump of bare granite is smooth on its north side and broken on its south. Where did the ice come from?', choices: [['The north', true, 'It ground the side it climbed, and plucked the far side.'], ['The south', false, 'That’s the side it broke blocks off.'], ['You can’t tell', false, 'You can: the smooth side faced the ice.']] }, practice: ['iceform', 'iceway'] },
 			{ id: 'frozen', title: 'Frozen ground', about: 'Permafrost, and what happens when it goes', parts: [
 				{ text: '<b>Permafrost</b> is ground that stays below zero for at least two years. It’s under about 40% of Canada, including a bit of Saskatchewan’s far north.' },

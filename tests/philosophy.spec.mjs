@@ -2,9 +2,10 @@
 import { test, expect } from './.site/tests/kit/common.mjs';
 import { load, guideTests, tool, type, pick } from './.site/tests/kit/guide.mjs';
 
-const made = await load(['thinkers', 'figures', 'practice', 'explorers', 'lessons'], 'Thinkers, Figures, Practice, Explorers, Lessons'), { Thinkers } = made;
+const DOCS = '../docs/philosophy';
+const made = await load(['thinkers', 'figures', 'practice', 'explorers', 'lessons'], 'Thinkers, Figures, Practice, Explorers, Lessons', DOCS), { Thinkers } = made;
 const { LIST, FIELDS, LENSES, find, shared, alive, dates } = Thinkers, TOOLS = ['look', 'alive', 'dilemma', 'argue'];
-guideTests({ name: 'Philosophy Guide', made, tools: TOOLS, examples: TOOLS });
+guideTests({ name: 'Philosophy Guide', docs: DOCS, made, tools: TOOLS, examples: TOOLS });
 
 test('the thinkers are complete, and their dates make sense', () => {
 	expect(LIST.length).toBeGreaterThan(35); expect(new Set(LIST.map(({ name }) => name)).size).toBe(LIST.length); expect(new Set(LIST.map(({ idea }) => idea)).size).toBe(LIST.length);

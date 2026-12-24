@@ -1,10 +1,10 @@
 {
-	"id": "/logic-guide/",
+	"id": "/guides/logic/",
 	"name": "Logic Guide",
 	"short_name": "Logic",
 	"description": "Learn logic from scratch, practise it, and use it: arguments, truth tables, proofs, fallacies and weighing evidence.",
-	"start_url": "/logic-guide/",
-	"scope": "/logic-guide/",
+	"start_url": "/guides/logic/",
+	"scope": "/guides/logic/",
 	"display": "standalone",
 	"background_color": "#ffffff",
 	"theme_color": "#8a3b7c",

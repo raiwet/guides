@@ -6,20 +6,20 @@ For learning about Canada from the start, practising it, and looking things up.
 - **Practice:** a new problem every time, with wrong answers that come from real mistakes
 - **Tools:** provinces and territories, rankings, distances, prime ministers, who can govern, and changing the constitution
 
-Live at **[raiwet.ca/canada-guide](https://raiwet.ca/canada-guide/)**, served by GitHub Pages from `docs/`.
+Live at **[raiwet.ca/guides/canada](https://raiwet.ca/guides/canada/)**.
 
 ## Files
 
 | File | What it is |
 | --- | --- |
-| `docs/index.html` | The page, and the Guide |
-| `docs/assets/css/style.css` | This tool's own colours |
-| `docs/assets/js/facts.js` | The facts: provinces, cities, prime ministers, events, powers and elections |
-| `docs/assets/js/figures.js` | The drawings |
-| `docs/assets/js/practice.js` | The kinds of practice problem |
-| `docs/assets/js/explorers.js` | What you play with in the lessons |
-| `docs/assets/js/lessons.js` | The lessons, in order. To add or change one, start here |
-| `docs/assets/js/app.js` | The tools |
+| `docs/canada/index.html` | The page, and the Guide |
+| `docs/canada/assets/css/style.css` | This tool's own colours |
+| `docs/canada/assets/js/facts.js` | The facts: provinces, cities, prime ministers, events, powers and elections |
+| `docs/canada/assets/js/figures.js` | The drawings |
+| `docs/canada/assets/js/practice.js` | The kinds of practice problem |
+| `docs/canada/assets/js/explorers.js` | What you play with in the lessons |
+| `docs/canada/assets/js/lessons.js` | The lessons, in order. To add or change one, start here |
+| `docs/canada/assets/js/app.js` | The tools |
 
 The lessons, practice and tabs work the same way in every guide. That part is shared, on the main site:
 `learn.js` and `learn.css`, with `learn-parts.js` and `learn-parts.css` for graphs, problems and the pieces tools are built from.
@@ -42,31 +42,8 @@ Looked up in December 2026: population, area, the 2025 election, the Governor Ge
 
 ## Keeping it current
 
-Check these about once a year, in `docs/assets/js/`: `LEADERS` and `PLACES` in `facts.js`, the Governor General and the July population in `lessons.js`, and the trade shares in `explorers.js`. The 2026 census results start coming out in 2027.
+Check these about once a year, in `docs/canada/assets/js/`: `LEADERS` and `PLACES` in `facts.js`, the Governor General and the July population in `lessons.js`, and the trade shares in `explorers.js`. The 2026 census results start coming out in 2027.
 
-## Tests
-
-The tests check that it opens without errors, can be installed, works offline, opens its Guide, and does its job. They run on GitHub after every push.
-
-To run them on your own computer (needs Node):
-
-```
-cd tests
-git clone https://github.com/raiwet/raiwet.github.io .site
-npm ci
-npx playwright install chromium
-npx playwright test
-```
-
-## Shared files
-
-It also loads files shared by all the tools from the main site (raiwet.github.io), by
-dated release. This one uses **2026-12-23**:
-
-- `/projects/assets/css/2026-12-23/`: `tool.css` (the base look), `popup.css` (the Guide pop-up), `learn.css` and `learn-parts.css` (lessons, practice, tools and drawings) and `scroll.css` (scroll bars)
-- `/projects/assets/js/2026-12-23/`: `look.js`, `remember.js`, `pin.js`, `guide.js`, `popup.js`, `learn.js`, `learn-parts.js`, `install.js` and `store.js`
-
-To move it to a newer release, change `2026-12-23` in `docs/index.html` and `docs/sw.js`, and check
-the tool still looks and works right. Details are in the main site's `docs/projects/assets/README.md`.
+## What it keeps
 
 Lessons done, scores and what you type are kept on the device (localStorage, `canada-guide`), and never sent.

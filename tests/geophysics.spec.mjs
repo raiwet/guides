@@ -3,9 +3,9 @@ import fs from 'node:fs/promises';
 import vm from 'node:vm';
 import { test, expect, toolTests } from './.site/tests/kit/common.mjs';
 
-toolTests({ name: 'Geophysics Guide' });
+toolTests({ name: 'Geophysics Guide', docs: '../docs/geophysics' });
 
-const script = name => fs.readFile(`../docs/assets/js/${name}.js`, 'utf8');
+const script = name => fs.readFile(`../docs/geophysics/assets/js/${name}.js`, 'utf8');
 const NAMES = ['properties', 'physics', 'figures', 'practice', 'explorers', 'lessons'];
 const { Properties, Physics, Figures, Practice, Explorers, Lessons } = vm.runInNewContext(`${(await Promise.all(NAMES.map(script))).join('\n')}; ({ Properties, Physics, Figures, Practice, Explorers, Lessons })`);
 const dice = seed => () => (seed = seed * 48271 % 2147483647) / 2147483647;
@@ -118,7 +118,7 @@ test('choosing a survey', async ({ page }) => {
 	await tool(page, 'choose');
 	const result = page.locator('#tool-answer .result').first(), answer = page.locator('#tool-answer');
 	await expect(result).toHaveText('Electromagnetics');
-	await expect(answer.locator('a')).toHaveAttribute('href', '/deposit-guide/?deposit=vms');
+	await expect(answer.locator('a')).toHaveAttribute('href', '/guides/deposit/?deposit=vms');
 	await page.selectOption('#box-target', 'potash'); await page.fill('#box-cover', '1000');
 	await expect(result).toHaveText('Seismic');
 	await page.fill('#box-cover', 'deep');

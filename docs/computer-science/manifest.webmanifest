@@ -1,10 +1,10 @@
 {
-	"id": "/cs-guide/",
+	"id": "/guides/computer-science/",
 	"name": "Computer Science Guide",
 	"short_name": "CS",
 	"description": "Learn computer science from scratch, practise it, and use it: binary, gates, code, sorting, the internet, secrets and AI.",
-	"start_url": "/cs-guide/",
-	"scope": "/cs-guide/",
+	"start_url": "/guides/computer-science/",
+	"scope": "/guides/computer-science/",
 	"display": "standalone",
 	"background_color": "#ffffff",
 	"theme_color": "#0f6673",

@@ -2,9 +2,10 @@
 import { test, expect } from './.site/tests/kit/common.mjs';
 import { load, guideTests, tool, type, pick } from './.site/tests/kit/guide.mjs';
 
-const made = await load(['past', 'figures', 'practice', 'explorers', 'lessons'], 'Past, Figures, Practice, Explorers, Lessons'), { Past } = made;
+const DOCS = '../docs/history';
+const made = await load(['past', 'figures', 'practice', 'explorers', 'lessons'], 'Past, Figures, Practice, Explorers, Lessons', DOCS), { Past } = made;
 const TOOLS = ['between', 'around', 'day', 'carbon', 'crowds'];
-guideTests({ name: 'History Guide', made, tools: TOOLS, examples: TOOLS });
+guideTests({ name: 'History Guide', docs: DOCS, made, tools: TOOLS, examples: TOOLS });
 
 test('years: reading, counting and centuries', () => {
 	for (const [said, right] of [['1066', 1066], ['44 BCE', -44], ['44BC', -44], ['44 b.c.', -44], ['-44', -44], ['\u221244', -44], ['AD 79', 79], ['79 CE', 79], ['10,000 BCE', -10000], ['0', null], ['', null], ['soon', null], ['1066-67', null]]) expect(Past.readYear(said), said).toBe(right);

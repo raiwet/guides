@@ -3,9 +3,9 @@ import fs from 'node:fs/promises';
 import vm from 'node:vm';
 import { test, expect, toolTests } from './.site/tests/kit/common.mjs';
 
-toolTests({ name: 'Deposit Guide' });
+toolTests({ name: 'Deposit Guide', docs: '../docs/deposit' });
 
-const script = name => fs.readFile(`../docs/assets/js/${name}.js`, 'utf8');
+const script = name => fs.readFile(`../docs/deposit/assets/js/${name}.js`, 'utf8');
 const NAMES = ['deposits', 'sections', 'figures', 'practice', 'explorers', 'lessons'];
 const { Deposits, Sections, Figures, Practice, Explorers, Lessons } = vm.runInNewContext(`${(await Promise.all(NAMES.map(script))).join('\n')}; ({ Deposits, Sections, Figures, Practice, Explorers, Lessons })`);
 const { DEPOSITS, COMMODITIES } = Deposits;
@@ -173,7 +173,7 @@ test('the metal in a deposit', async ({ page }) => {
 test('links open a page', async ({ page }) => {
 	const title = page.locator('#tool-answer h2');
 	await page.goto('./?deposit=unconformity'); await expect(title).toHaveText('Unconformity uranium'); await expect(title).toBeVisible();
-	await expect(page).toHaveURL(/deposit-guide\/$/);
+	await expect(page).toHaveURL(/guides\/deposit\/$/);
 	await page.goto('./?deposit=Massive-sulphide'); await expect(title).toHaveText('Volcanic massive sulphide');
 	await page.goto('./?commodity=Rare-Earths'); await expect(title).toHaveText('Rare earths (REE)');
 	await page.goto('./?deposit=%3Cimg%20src=x%3E'); await expect(page.locator('#tool-names')).toHaveCount(1);

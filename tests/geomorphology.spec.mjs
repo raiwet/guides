@@ -2,9 +2,10 @@
 import { test, expect } from './.site/tests/kit/common.mjs';
 import { load, guideTests, tool, type } from './.site/tests/kit/guide.mjs';
 
-const made = await load(['land', 'landforms', 'figures', 'practice', 'explorers', 'lessons'], 'Land, Landforms, Figures, Practice, Explorers, Lessons'), { Land, Landforms, Practice } = made;
+const DOCS = '../docs/geomorphology';
+const made = await load(['land', 'landforms', 'figures', 'practice', 'explorers', 'lessons'], 'Land, Landforms, Figures, Practice, Explorers, Lessons', DOCS), { Land, Landforms, Practice } = made;
 const TOOLS = ['find', 'slope', 'stable', 'river', 'grains', 'floods', 'waves'];
-guideTests({ name: 'Geomorphology Guide', made, tools: TOOLS, examples: TOOLS.filter(name => name !== 'find') });
+guideTests({ name: 'Geomorphology Guide', docs: DOCS, made, tools: TOOLS, examples: TOOLS.filter(name => name !== 'find') });
 
 test('by hand: slopes', () => {
 	expect(Land.percent(45)).toBeCloseTo(100, 9); expect(Land.degrees(100)).toBeCloseTo(45, 9);

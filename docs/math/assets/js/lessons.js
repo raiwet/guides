@@ -219,7 +219,7 @@ const Lessons = (function () {
 				{ text: '<b>The columns tell you where the two basic arrows go.</b> That’s all you need, since every other point is so much of one and so much of the other. Straight lines stay straight, and the middle stays put.' },
 				{ list: ['<b>Stretch:</b> [2 0; 0 1] makes it twice as wide.', '<b>Turn by θ:</b> [cos θ  −sin θ; sin θ  cos θ].', '<b>Shear:</b> [1 1; 0 1] leans it over, like a deck of cards.', '<b>Flip:</b> [−1 0; 0 1] is a mirror.'] },
 				{ text: '<b>Multiplying two matrices means doing one move after the other.</b> That’s why the order matters, and it’s read from right to left: AB does B first.' },
-				{ text: 'Strain in rock is exactly this. A deformed fossil has been through a matrix, and geologists work backward to find it. The <a href="/structure-guide/">Structure Guide</a> has the rock side of that.' },
+				{ text: 'Strain in rock is exactly this. A deformed fossil has been through a matrix, and geologists work backward to find it. The <a href="/guides/structure/">Structure Guide</a> has the rock side of that.' },
 			], check: { ask: 'Where does the matrix [3 1; 0 2] send the point (1, 0)?', choices: [['(3, 0)', true, 'That’s its first column.'], ['(3, 1)', false, 'That’s the first row. Look down the column.'], ['(1, 2)', false, 'That’s where (0, 1) goes.']] }, practice: ['whichmove', 'matvec'], tool: 'matrix' },
 			{ id: 'inverses', title: 'Determinants and inverses', about: 'How much bigger, and how to get back', parts: [
 				{ text: 'When a matrix moves the page, every area grows by the same amount. That one number is the <b>determinant</b>. For [a b; c d], it’s <b>ad − bc</b>.' },

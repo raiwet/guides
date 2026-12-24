@@ -3,9 +3,9 @@ import fs from 'node:fs/promises';
 import vm from 'node:vm';
 import { test, expect, toolTests } from './.site/tests/kit/common.mjs';
 
-toolTests({ name: 'Structure Guide' });
+toolTests({ name: 'Structure Guide', docs: '../docs/structure' });
 
-const script = name => fs.readFile(`../docs/assets/js/${name}.js`, 'utf8');
+const script = name => fs.readFile(`../docs/structure/assets/js/${name}.js`, 'utf8');
 const { Geometry, Figures, Practice, Explorers, Lessons } = vm.runInNewContext(`${await script('geometry')}; ${await script('figures')}; ${await script('practice')}; ${await script('explorers')}; ${await script('lessons')}; ({ Geometry, Figures, Practice, Explorers, Lessons })`);
 const line = (trend, plunge) => ({ trend, plunge }), plane = (strike, dip) => ({ strike, dip });
 const apart = (a, b) => Geometry.angleBetween(Geometry.lineVector(a), Geometry.lineVector(b));

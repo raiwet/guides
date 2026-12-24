@@ -2,9 +2,10 @@
 import { test, expect } from './.site/tests/kit/common.mjs';
 import { load, guideTests, tool, type, pick } from './.site/tests/kit/guide.mjs';
 
-const made = await load(['elements', 'reactions', 'figures', 'practice', 'explorers', 'lessons'], 'Elements, Reactions, Figures, Practice, Explorers, Lessons'), { Elements, Reactions } = made;
+const DOCS = '../docs/chemistry';
+const made = await load(['elements', 'reactions', 'figures', 'practice', 'explorers', 'lessons'], 'Elements, Reactions, Figures, Practice, Explorers, Lessons', DOCS), { Elements, Reactions } = made;
 const TOOLS = ['mass', 'balance', 'ph', 'solution', 'gas', 'elements'];
-guideTests({ name: 'Chemistry Guide', made, tools: TOOLS, examples: TOOLS.filter(name => name !== 'elements') });
+guideTests({ name: 'Chemistry Guide', docs: DOCS, made, tools: TOOLS, examples: TOOLS.filter(name => name !== 'elements') });
 
 test('the elements are all there, each in its own place', () => {
 	const { LIST, BY } = Elements;

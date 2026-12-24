@@ -145,7 +145,7 @@ const Lessons = (function () {
 				{ text: 'Proof is rare. Mostly we get clues, and each one should move us a little. How much? It depends on two things: how sure you were before, and <b>how much likelier the clue is if you’re right than if you’re wrong</b>.' },
 				{ explore: 'evidence', start: { before: 5, right: 90, wrong: 10 } },
 				{ text: 'With 5% ore and a beeper that’s right nine times in ten, two beeps in three are <b>false alarms</b>. There’s so much more plain rock that even its few mistakes swamp the real thing.' },
-				{ text: 'Leaving out where you started is called <b>base rate neglect</b>, and trained people do it too. The rule for doing it right is Bayes’ rule. It’s in the <a href="/math-guide/">Math Guide</a> as well.' },
+				{ text: 'Leaving out where you started is called <b>base rate neglect</b>, and trained people do it too. The rule for doing it right is Bayes’ rule. It’s in the <a href="/guides/math/">Math Guide</a> as well.' },
 				{ heading: 'Without the numbers' },
 				{ list: ['<b>Ask “compared to what?”</b> A clue you’d see either way tells you nothing.', '<b>Start from how common it is.</b> When you hear hooves in Saskatchewan, think horses, not zebras.', '<b>Big claims need strong clues.</b> A small one won’t move you far from “very unlikely”.', '<b>Not finding something counts</b>, if you looked where it should be.', '<b>Two clues from one source are one clue.</b>'] },
 				{ text: 'Changing your mind by the right amount is the whole skill. Not at all is stubborn. All the way, for every new clue, is gullible.' },

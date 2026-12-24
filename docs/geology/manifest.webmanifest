@@ -1,10 +1,10 @@
 {
-	"id": "/geology-guide/",
+	"id": "/guides/geology/",
 	"name": "Geology Guide",
 	"short_name": "Geology",
 	"description": "Learn geology from scratch: the Earth, its plates, rocks and time, how to read a map and a drill hole, and what’s under Saskatchewan.",
-	"start_url": "/geology-guide/",
-	"scope": "/geology-guide/",
+	"start_url": "/guides/geology/",
+	"scope": "/guides/geology/",
 	"display": "standalone",
 	"background_color": "#ffffff",
 	"theme_color": "#4f5d1e",

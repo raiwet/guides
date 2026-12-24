@@ -1,10 +1,10 @@
 {
-	"id": "/structure-guide/",
+	"id": "/guides/structure/",
 	"name": "Structure Guide",
 	"short_name": "Structure Guide",
 	"description": "Learn structural geology from scratch, practise it, and use the same tools for real: stereonets, core angles and true thickness.",
-	"start_url": "/structure-guide/",
-	"scope": "/structure-guide/",
+	"start_url": "/guides/structure/",
+	"scope": "/guides/structure/",
 	"display": "standalone",
 	"background_color": "#ffffff",
 	"theme_color": "#1f6257",

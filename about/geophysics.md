@@ -6,21 +6,21 @@ For learning geophysics from the start, practising it, and doing the same sums f
 - **Practice:** a new problem every time, with wrong answers that come from real mistakes
 - **Tools:** which survey to use, depth from an anomaly, rock properties, seismic, well logs, and lag
 
-Live at **[raiwet.ca/geophysics-guide](https://raiwet.ca/geophysics-guide/)**, served by GitHub Pages from `docs/`.
+Live at **[raiwet.ca/guides/geophysics](https://raiwet.ca/guides/geophysics/)**.
 
 ## Files
 
 | File | What it is |
 | --- | --- |
-| `docs/index.html` | The page, and the Guide |
-| `docs/assets/css/style.css` | This tool's own styles, and the colours of rocks and log curves |
-| `docs/assets/js/properties.js` | The reference numbers: rocks, log readings, surveys and targets |
-| `docs/assets/js/physics.js` | The maths |
-| `docs/assets/js/figures.js` | The drawings, with the made-up magnetic map and logs |
-| `docs/assets/js/lessons.js` | The lessons, in order. To add or change one, start here |
-| `docs/assets/js/explorers.js` | What you play with in the lessons |
-| `docs/assets/js/practice.js` | The kinds of practice problem |
-| `docs/assets/js/app.js` | The tools |
+| `docs/geophysics/index.html` | The page, and the Guide |
+| `docs/geophysics/assets/css/style.css` | This tool's own styles, and the colours of rocks and log curves |
+| `docs/geophysics/assets/js/properties.js` | The reference numbers: rocks, log readings, surveys and targets |
+| `docs/geophysics/assets/js/physics.js` | The maths |
+| `docs/geophysics/assets/js/figures.js` | The drawings, with the made-up magnetic map and logs |
+| `docs/geophysics/assets/js/lessons.js` | The lessons, in order. To add or change one, start here |
+| `docs/geophysics/assets/js/explorers.js` | What you play with in the lessons |
+| `docs/geophysics/assets/js/practice.js` | The kinds of practice problem |
+| `docs/geophysics/assets/js/app.js` | The tools |
 
 The lessons, practice and tabs work the same way in every guide. That part is shared: `learn.js` and `learn.css`, on the main site.
 
@@ -36,29 +36,6 @@ The lessons, practice and tabs work the same way in every guide. That part is sh
 
 Which survey suits which target, how deep each sees, how much the chargeability of each rock is, how the EM curves fade, and how a rock is named from its logs (`guessRock` in `app.js`) are this tool's own simplifications.
 
-## Tests
-
-The tests check that it opens without errors, can be installed, works offline, opens its Guide, and does its job. They run on GitHub after every push.
-
-To run them on your own computer (needs Node):
-
-```
-cd tests
-git clone https://github.com/raiwet/raiwet.github.io .site
-npm ci
-npx playwright install chromium
-npx playwright test
-```
-
-## Shared files
-
-It also loads files shared by all the tools from the main site (raiwet.github.io), by
-dated release. This one uses **2026-12-23**:
-
-- `/projects/assets/css/2026-12-23/`: `tool.css` (the base look), `popup.css` (the Guide pop-up), `learn.css` (lessons, practice and tools) and `scroll.css` (scroll bars)
-- `/projects/assets/js/2026-12-23/`: `look.js`, `remember.js`, `pin.js`, `guide.js`, `popup.js`, `learn.js`, `install.js` and `store.js`
-
-To move it to a newer release, change `2026-12-23` in `docs/index.html` and `docs/sw.js`, and check
-the tool still looks and works right. Details are in the main site's `docs/projects/assets/README.md`.
+## What it keeps
 
 Lessons done, scores and what you type are kept on the device (localStorage, `geophysics-guide`), and never sent.

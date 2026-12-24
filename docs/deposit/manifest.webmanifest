@@ -1,10 +1,10 @@
 {
-	"id": "/deposit-guide/",
+	"id": "/guides/deposit/",
 	"name": "Deposit Guide",
 	"short_name": "Deposits",
 	"description": "How ore deposits form, what each kind looks like, and where each metal comes from. Lessons, practice, and pages to look things up.",
-	"start_url": "/deposit-guide/",
-	"scope": "/deposit-guide/",
+	"start_url": "/guides/deposit/",
+	"scope": "/guides/deposit/",
 	"display": "standalone",
 	"background_color": "#ffffff",
 	"theme_color": "#8a4a12",

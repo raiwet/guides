@@ -1,10 +1,10 @@
 {
-	"id": "/geochemistry-guide/",
+	"id": "/guides/geochemistry/",
 	"name": "Geochemistry Guide",
 	"short_name": "Geochemistry",
 	"description": "Learn geochemistry from scratch, practise it, and use the same tools for real: intercepts, spider plots, alteration and lab checks.",
-	"start_url": "/geochemistry-guide/",
-	"scope": "/geochemistry-guide/",
+	"start_url": "/guides/geochemistry/",
+	"scope": "/guides/geochemistry/",
 	"display": "standalone",
 	"background_color": "#ffffff",
 	"theme_color": "#5b3f8f",

@@ -2,9 +2,10 @@
 import { test, expect } from './.site/tests/kit/common.mjs';
 import { load, guideTests, tool, type, pick } from './.site/tests/kit/guide.mjs';
 
-const made = await load(['symbols', 'maths', 'matrices', 'figures', 'practice', 'explorers', 'lessons'], 'Symbols, Maths, Matrices, Figures, Practice, Explorers, Lessons'), { Symbols, Maths, Matrices, Draw } = made;
+const DOCS = '../docs/math';
+const made = await load(['symbols', 'maths', 'matrices', 'figures', 'practice', 'explorers', 'lessons'], 'Symbols, Maths, Matrices, Figures, Practice, Explorers, Lessons', DOCS), { Symbols, Maths, Matrices, Draw } = made;
 const TOOLS = ['percents', 'equation', 'triangle', 'growth', 'numbers', 'graph', 'derivative', 'matrix'];
-guideTests({ name: 'Math Guide', made, tools: TOOLS, examples: TOOLS });
+guideTests({ name: 'Math Guide', docs: DOCS, made, tools: TOOLS, examples: TOOLS });
 
 test('numbers are written the way people write them', () => {
 	const { say, scientific } = Draw;

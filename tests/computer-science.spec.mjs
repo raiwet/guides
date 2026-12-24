@@ -2,9 +2,10 @@
 import { test, expect } from './.site/tests/kit/common.mjs';
 import { load, guideTests, tool, type, pick } from './.site/tests/kit/guide.mjs';
 
-const made = await load(['bits', 'steps', 'figures', 'practice', 'explorers', 'lessons'], 'Bits, Steps, Figures, Practice, Explorers, Lessons'), { Bits, Steps } = made;
+const DOCS = '../docs/computer-science';
+const made = await load(['bits', 'steps', 'figures', 'practice', 'explorers', 'lessons'], 'Bits, Steps, Figures, Practice, Explorers, Lessons', DOCS), { Bits, Steps } = made;
 const TOOLS = ['number', 'bits', 'text', 'size', 'sort', 'growth', 'guess'];
-guideTests({ name: 'Computer Science Guide', made, tools: TOOLS, examples: TOOLS });
+guideTests({ name: 'Computer Science Guide', docs: DOCS, made, tools: TOOLS, examples: TOOLS });
 
 test('numbers: reading, writing and storing', () => {
 	for (const [said, base, right] of [['255', 10, 255n], ['0xff', 10, 255n], ['#FF', 10, 255n], ['0b1010', 10, 10n], ['0o17', 10, 15n], ['1010', 2, 10n], ['1,000,000', 10, 1000000n], ['1111 0000', 2, 240n], ['-42', 10, -42n], ['\u221242', 10, -42n], ['FF', 10, null], ['102', 2, null], ['', 10, null], ['0x', 10, null]]) expect(Bits.readNumber(said, base), said).toBe(right);

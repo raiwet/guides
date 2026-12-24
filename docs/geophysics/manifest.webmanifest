@@ -1,10 +1,10 @@
 {
-	"id": "/geophysics-guide/",
+	"id": "/guides/geophysics/",
 	"name": "Geophysics Guide",
 	"short_name": "Geophysics",
 	"description": "Learn geophysics from scratch, practise it, and use it: picking a survey, magnetics, gravity, seismic, well logs and lag.",
-	"start_url": "/geophysics-guide/",
-	"scope": "/geophysics-guide/",
+	"start_url": "/guides/geophysics/",
+	"scope": "/guides/geophysics/",
 	"display": "standalone",
 	"background_color": "#ffffff",
 	"theme_color": "#1d5f8a",

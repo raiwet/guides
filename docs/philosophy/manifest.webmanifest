@@ -1,10 +1,10 @@
 {
-	"id": "/philosophy-guide/",
+	"id": "/guides/philosophy/",
 	"name": "Philosophy Guide",
 	"short_name": "Philosophy",
 	"description": "Learn philosophy from scratch, practise it, and use it: knowing, minds, free will, right and wrong, and how to live.",
-	"start_url": "/philosophy-guide/",
-	"scope": "/philosophy-guide/",
+	"start_url": "/guides/philosophy/",
+	"scope": "/guides/philosophy/",
 	"display": "standalone",
 	"background_color": "#ffffff",
 	"theme_color": "#665a14",

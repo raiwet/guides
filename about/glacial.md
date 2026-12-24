@@ -4,21 +4,21 @@ For learning to read glacial deposits. It asks whether a deposit is sorted or a 
 
 It was called Till Guide until 2026-12-24.
 
-Live at **[raiwet.ca/glacial-guide](https://raiwet.ca/glacial-guide/)**, served by GitHub Pages from `docs/`.
+Live at **[raiwet.ca/guides/glacial](https://raiwet.ca/guides/glacial/)**.
 
 ## Files
 
 | File | What it is |
 | --- | --- |
-| `docs/index.html` | The page, and the Guide |
-| `docs/assets/css/style.css` | This tool's own styles, and the drawings' colours |
-| `docs/assets/js/sorted.js` | The same as `clues.js`, for sorted deposits |
-| `docs/assets/js/clues.js` | For mixes, and what both share: the features, what each choice means and how much it counts, the code and the written description. To change a clue, start here |
-| `docs/assets/js/drawings.js` | The drawings, made from shapes |
-| `docs/assets/js/cases.js` | The practice cases. All made up |
-| `docs/assets/js/saskatchewan.js` | The layers under Saskatchewan, and their carbonate |
-| `docs/assets/js/app.js` | The page itself |
-| `docs/assets/svg/icon.svg`, `docs/assets/png/icon.png` | Its icon (the PNG is for home screens) |
+| `docs/glacial/index.html` | The page, and the Guide |
+| `docs/glacial/assets/css/style.css` | This tool's own styles, and the drawings' colours |
+| `docs/glacial/assets/js/sorted.js` | The same as `clues.js`, for sorted deposits |
+| `docs/glacial/assets/js/clues.js` | For mixes, and what both share: the features, what each choice means and how much it counts, the code and the written description. To change a clue, start here |
+| `docs/glacial/assets/js/drawings.js` | The drawings, made from shapes |
+| `docs/glacial/assets/js/cases.js` | The practice cases. All made up |
+| `docs/glacial/assets/js/saskatchewan.js` | The layers under Saskatchewan, and their carbonate |
+| `docs/glacial/assets/js/app.js` | The page itself |
+| `docs/glacial/assets/svg/icon.svg`, `docs/glacial/assets/png/icon.png` | Its icon (the PNG is for home screens) |
 
 ## Where the clues come from
 
@@ -38,29 +38,6 @@ Several of these were read as abstracts or summaries, not in full.
 
 **The weights (strong, fair, weak) are this tool's own judgement.** They aren't from any published scale.
 
-## Tests
-
-The tests check that it opens without errors, can be installed, works offline, opens its Guide, and does its job. They run on GitHub after every push.
-
-To run them on your own computer (needs Node):
-
-```
-cd tests
-git clone https://github.com/raiwet/raiwet.github.io .site
-npm ci
-npx playwright install chromium
-npx playwright test
-```
-
-## Shared files
-
-It also loads files shared by all the tools from the main site (raiwet.github.io), by
-dated release. This one uses **2026-12-23**:
-
-- `/projects/assets/css/2026-12-23/`: `tool.css` (the base look), `popup.css` (the Guide pop-up) and `scroll.css` (scroll bars)
-- `/projects/assets/js/2026-12-23/`: `look.js`, `remember.js`, `choices.js`, `pin.js`, `guide.js`, `popup.js`, `install.js` and `store.js`
-
-To move it to a newer release, change `2026-12-23` in `docs/index.html` and `docs/sw.js`, and check
-the tool still looks and works right. Details are in the main site's `docs/projects/assets/README.md`.
+## What it keeps
 
 What you pick is kept until the tab is closed, and never sent.

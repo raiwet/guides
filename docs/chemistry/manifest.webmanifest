@@ -1,10 +1,10 @@
 {
-	"id": "/chemistry-guide/",
+	"id": "/guides/chemistry/",
 	"name": "Chemistry Guide",
 	"short_name": "Chemistry",
 	"description": "Learn chemistry from scratch, practise it, and use it: atoms, bonds, moles, balancing, acids, solutions, gases and carbon.",
-	"start_url": "/chemistry-guide/",
-	"scope": "/chemistry-guide/",
+	"start_url": "/guides/chemistry/",
+	"scope": "/guides/chemistry/",
 	"display": "standalone",
 	"background_color": "#ffffff",
 	"theme_color": "#8c2f4f",

@@ -1,10 +1,10 @@
 {
-	"id": "/political-science-guide/",
+	"id": "/guides/political-science/",
 	"name": "Political Science Guide",
 	"short_name": "Politics",
 	"description": "Learn political science from scratch, practise it, and use it: power, ideologies, voting systems, polls, coalitions and games.",
-	"start_url": "/political-science-guide/",
-	"scope": "/political-science-guide/",
+	"start_url": "/guides/political-science/",
+	"scope": "/guides/political-science/",
 	"display": "standalone",
 	"background_color": "#ffffff",
 	"theme_color": "#25496f",

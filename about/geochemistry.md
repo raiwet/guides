@@ -6,21 +6,21 @@ For learning geochemistry from the start, practising it, and doing the same sums
 - **Practice:** a new problem every time, with wrong answers that come from real mistakes
 - **Tools:** intercepts, converting units and minerals, spider plots, alteration, gains and losses, lab checks, and background
 
-Live at **[raiwet.ca/geochemistry-guide](https://raiwet.ca/geochemistry-guide/)**, served by GitHub Pages from `docs/`.
+Live at **[raiwet.ca/guides/geochemistry](https://raiwet.ca/guides/geochemistry/)**.
 
 ## Files
 
 | File | What it is |
 | --- | --- |
-| `docs/index.html` | The page, and the Guide |
-| `docs/assets/css/style.css` | This tool's own styles, and the drawings' colours |
-| `docs/assets/js/elements.js` | The reference numbers: atomic weights, minerals, rocks, element families, deposits |
-| `docs/assets/js/chemistry.js` | The maths, and reading what's pasted |
-| `docs/assets/js/figures.js` | The drawings |
-| `docs/assets/js/lessons.js` | The lessons, in order. To add or change one, start here |
-| `docs/assets/js/explorers.js` | What you play with in the lessons |
-| `docs/assets/js/practice.js` | The kinds of practice problem |
-| `docs/assets/js/app.js` | The tools |
+| `docs/geochemistry/index.html` | The page, and the Guide |
+| `docs/geochemistry/assets/css/style.css` | This tool's own styles, and the drawings' colours |
+| `docs/geochemistry/assets/js/elements.js` | The reference numbers: atomic weights, minerals, rocks, element families, deposits |
+| `docs/geochemistry/assets/js/chemistry.js` | The maths, and reading what's pasted |
+| `docs/geochemistry/assets/js/figures.js` | The drawings |
+| `docs/geochemistry/assets/js/lessons.js` | The lessons, in order. To add or change one, start here |
+| `docs/geochemistry/assets/js/explorers.js` | What you play with in the lessons |
+| `docs/geochemistry/assets/js/practice.js` | The kinds of practice problem |
+| `docs/geochemistry/assets/js/app.js` | The tools |
 
 The lessons, practice and tabs work the same way in every guide. That part is shared: `learn.js` and `learn.css`, on the main site.
 
@@ -38,29 +38,6 @@ The lessons, practice and tabs work the same way in every guide. That part is sh
 
 The rules of thumb that aren't from one source are this tool's own: how steep counts as steep, and when a blank fails (five times the limit). Practice problems use made-up samples.
 
-## Tests
-
-The tests check that it opens without errors, can be installed, works offline, opens its Guide, and does its job. They run on GitHub after every push.
-
-To run them on your own computer (needs Node):
-
-```
-cd tests
-git clone https://github.com/raiwet/raiwet.github.io .site
-npm ci
-npx playwright install chromium
-npx playwright test
-```
-
-## Shared files
-
-It also loads files shared by all the tools from the main site (raiwet.github.io), by
-dated release. This one uses **2026-12-23**:
-
-- `/projects/assets/css/2026-12-23/`: `tool.css` (the base look), `popup.css` (the Guide pop-up), `learn.css` (lessons, practice and tools) and `scroll.css` (scroll bars)
-- `/projects/assets/js/2026-12-23/`: `look.js`, `remember.js`, `pin.js`, `guide.js`, `popup.js`, `learn.js`, `install.js` and `store.js`
-
-To move it to a newer release, change `2026-12-23` in `docs/index.html` and `docs/sw.js`, and check
-the tool still looks and works right. Details are in the main site's `docs/projects/assets/README.md`.
+## What it keeps
 
 Lessons done, scores and what you type are kept on the device (localStorage, `geochemistry-guide`), and never sent.
