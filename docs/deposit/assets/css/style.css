@@ -1,0 +1,120 @@
+/* The tool's own colours. look.js swaps in the site's when you come from raiwet.ca. */
+@layer tool {  /* after the shared layers, before states (see tool.css) */
+
+:where(html) { --brand: #8a4a12; }
+@media (prefers-color-scheme: dark) { :where(html) { --brand: #e6b07a; } }
+
+/* Rocks keep their colours whatever the day's scheme is, so a sketch always reads the same way */
+main.tool { --ore: #e0a526; --ink: #1f1a14; --second: #b5531c; }
+@media (prefers-color-scheme: dark) { main.tool { --second: #f0a070; } }
+.rock { stroke: rgb(0 0 0 / 22%); stroke-width: 0.8; }
+.sediment, .cover { fill: #e3d9bd; }
+.shale { fill: #9aa0a3; }
+.limestone { fill: #bcd3dc; }
+.marble { fill: #e2ecf0; }
+.dolomite { fill: #dccfe0; }
+.sandstone { fill: #efdca6; }
+.redbed { fill: #d99a78; }
+.quartzite { fill: #f1ead9; }
+.volcanic { fill: #cdb8a8; }
+.rhyolite { fill: #ecc9bd; }
+.mafic { fill: #93b097; }
+.ultramafic { fill: #7c9a78; }
+.gabbro { fill: #a9b9a4; }
+.anorthosite { fill: #dfe1dc; }
+.granite { fill: #f0b9ae; }
+.syenite { fill: #e2c0cf; }
+.gneiss { fill: #c4b6c4; }
+.carbonatite { fill: #f3e6c0; }
+.kimberlite { fill: #8fb0b4; }
+.pegmatite { fill: #f7dfe6; }
+.salt { fill: #f2f4f6; }
+.soil { fill: #b79c78; }
+.gravel { fill: #cdbb95; }
+.rotten { fill: #e0bd8a; }
+.weathered { fill: #cf8b56; }
+.collapse { fill: #a9a08e; }
+.water { fill: #a9d0e8; }
+.rock.sky { fill: var(--bg); stroke: none; }
+.air { fill: #eaf3f8; }
+.mantle { fill: #e9c7a0; }
+.magma { fill: #e2603a; }
+.graphite { fill: #4b4b52; }
+.skarn { fill: #b98a5c; }
+.clay { fill: #efe6d8; }
+.halo { fill: #e9c98f; }
+.albite { fill: #f6e3d2; }
+.magnetite { fill: #6f757c; }
+.hematite { fill: #c0685a; }
+.potassic { fill: #e59aa0; }
+.phyllic { fill: #f0dd9a; }
+.propylitic { fill: #a9c79c; }
+.chlorite { fill: #6f9a6c; }
+.bleached { fill: #fbf3d8; }
+.barite { fill: #f3f0fa; }
+.zinc { fill: #c99a5a; }
+.net { fill: #a88f4a; }
+.rock.ore { fill: var(--ore); stroke: #8a5e08; stroke-width: 1; }
+.stroke { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.ore-line { stroke: var(--ore); stroke-width: 4; paint-order: stroke; }
+.ore-thick { stroke: var(--ore); stroke-width: 8; }
+.fault { stroke: var(--ink); stroke-width: 1.8; stroke-dasharray: 7 4; }
+.dyke { stroke: #f7dfe6; stroke-width: 8; }
+.dyke-dark { stroke: #8fb0b4; stroke-width: 8; }
+.seam { stroke: var(--ink); stroke-width: 3; }
+.diabase-sheet { stroke: #5f7a62; stroke-width: 18; }
+.iron-band { stroke: #7d3b35; stroke-width: 26; }
+.chert-band { stroke: #e7c9bd; stroke-width: 5; }
+.steam { stroke: #7fa7bd; stroke-width: 2.4; }
+.flow { stroke: #2f74b5; stroke-width: 2.4; }
+.flow-head { fill: #2f74b5; }
+.well { stroke: var(--ink); stroke-width: 3; }
+.pointer { stroke: var(--ink); stroke-width: 1; }
+.pointer-end { fill: var(--ink); }
+.spot { fill: var(--second); stroke: var(--bg); stroke-width: 2.5; }
+
+.figure path { stroke-linejoin: round; }
+.figure text { fill: var(--text-muted); font-size: 12px; text-anchor: middle; }
+.figure .section-word { fill: var(--ink); stroke: rgb(255 255 255 / 78%); stroke-width: 3; paint-order: stroke; font-size: 12px; font-weight: 600; }
+.figure .at-start { text-anchor: start; }
+.figure .at-end, .figure .axis-left { text-anchor: end; }
+.figure .bar-name { fill: var(--text); font-size: 13px; }
+.figure .bar-value { fill: var(--text); font-size: 13px; font-weight: 700; text-anchor: start; }
+.figure .figure-note-over { fill: var(--text); stroke: var(--bg); stroke-width: 3.5; paint-order: stroke; font-size: 11px; }
+.figure .depth-name { fill: var(--text); font-size: 11px; font-weight: 600; }
+.figure .depth-name-in { fill: var(--brand-ink); }
+.bar { fill: var(--brand); }
+.bar-faint { fill: color-mix(in srgb, var(--brand) 28%, var(--bg)); }
+.grid { stroke: color-mix(in srgb, var(--text) 14%, var(--bg)); stroke-width: 1; }
+.ground { stroke: var(--text); stroke-width: 2; }
+.marker { stroke: var(--second); stroke-width: 2; stroke-dasharray: 5 4; }
+.known { fill: color-mix(in srgb, var(--brand) 65%, var(--bg)); stroke: var(--bg); stroke-width: 1.4; }
+.same-metal { stroke: var(--second); stroke-width: 1.6; stroke-dasharray: 5 4; }
+
+/* A deposit, or what it's mined for */
+.card h3 { margin: 1.4rem 0 0.3rem; }
+.card h2 { margin: 0; font-size: 1.6rem; line-height: 1.25; }
+.card p, .card ul { margin-top: 0.4rem; margin-bottom: 0; }
+.facts { margin: 1rem 0 0; }
+.facts div { display: grid; grid-template-columns: 6.6rem minmax(0, 1fr); gap: 0.8rem; padding: 0.55rem 0; border-top: 1px solid var(--pill-bg); }
+.facts dt { font-weight: 600; }
+.facts dd { margin: 0; }
+.family { color: var(--brand); font-weight: 600; }
+.tool .go { min-height: 40px; padding: 0 0.9rem; font-weight: 500; }
+.go-row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.5rem; }
+.key-note { font-size: 0.88rem; text-align: center; }
+.clue-group summary { padding: 0.5rem 0; font-weight: 600; cursor: pointer; }
+.clue-group .choices { margin-bottom: 0.6rem; }
+.clue-group .choices span { min-height: 40px; padding: 0 0.9rem; }
+.clue-bar { position: sticky; bottom: 0; padding: 0.7rem 0 calc(0.7rem + env(safe-area-inset-bottom)); background: var(--bg); }
+#tool-answer { scroll-margin-top: calc(var(--pin-h, 4rem) + 1rem); }
+@media (min-width: 960px) { #see-fits { display: none; } }  /* the answer is beside the list there */
+.guess { padding: 0.9rem 0; border-top: 1px solid var(--pill-bg); }
+.guess p { margin: 0.2rem 0 0; }
+.tool .guess .link { font-size: 1.12rem; font-weight: 700; text-align: left; }
+.compare-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; overflow-wrap: break-word; }
+.compare-line { padding: 0.7rem 0; border-top: 1px solid var(--pill-bg); }
+.compare-line h4 { margin: 0 0 0.2rem; color: var(--brand); font-size: 0.95rem; }
+.compare-line .compare-pair { font-size: 0.95rem; }
+
+}
