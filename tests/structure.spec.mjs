@@ -109,6 +109,46 @@ test('every lesson is complete, and what you play with never breaks', () => {
 	}
 });
 
+test('faults, folds and shear are drawn and described the right way round', () => {
+	const words = (name, values) => Explorers[name].show(values).words;
+	// Foliation: 45 degrees at first, and 31.7 at a shear strain of 1 (tan 2θ = 2/strain)
+	expect(Figures.foliationAngle(0.0001)).toBeCloseTo(45, 2);
+	expect(Figures.foliationAngle(1)).toBeCloseTo(31.717, 2);
+	// Dipping 45, a 40 m lift shifts the bed 40 m the way it dips, east. From the south, the far side went right
+	expect(words('traces', { up: 40, dip: 45 })).toMatch(/40 m.*right-lateral/);
+	expect(words('traces', { up: -40, dip: 45 })).toContain('left-lateral');
+	// Overturned only where the bed has turned past vertical, and only there is it steeper than the cleavage
+	let turned = 0;
+	for (let at = 0; at <= 100; at++) { const { dip, isUpright, sameWay } = Figures.spotOn(at); if (!isUpright) turned++; expect(!isUpright, `at ${at}`).toBe(sameWay && dip > Figures.LEAN); }
+	expect(turned).toBeGreaterThan(10);
+	// Left steps open on left-lateral faults, and right steps on right-lateral ones
+	for (const [flipped, slip, opens] of [['', -20, true], ['', 20, false], ['yes', 20, true], ['yes', -20, false]]) expect(words('jog', { flipped, slip }).includes('pulls open')).toBe(opens);
+	// A gap is drawn as a vein, and an overlap as crushed rock
+	expect(Figures.jog({ slip: -20 })).toContain('vein-fill'); expect(Figures.jog({ slip: 20 })).toContain('crush-fill');
+	expect(words('nose', { syncline: '', plunge: 20, trend: 90 })).toContain('towards 090');
+	expect(words('nose', { syncline: 'yes', plunge: 20, trend: 90 })).toContain('towards 270');
+});
+
+test('bedding and cleavage problems never sit at the hinge', () => {
+	let seed = 8;
+	const random = () => { seed = seed * 48271 % 2147483647; return seed / 2147483647; }, kind = Practice.KINDS.find(({ id }) => id === 'cleavage');
+	for (let i = 0; i < 300; i++) {
+		const [, bedding, one, cleavage, two] = kind.make(random).ask.match(/dips (\d+)\u00b0 (\w+), and cleavage dips (\d+)\u00b0 (\w+)/), apart = one === two ? Math.abs(cleavage - bedding) : 180 - cleavage - bedding;
+		expect(Math.abs(apart - 90), `${bedding} ${one}, ${cleavage} ${two}`).toBeGreaterThanOrEqual(20);
+	}
+});
+
+test('the hardest push is midway between two faults', () => {
+	let seed = 3;
+	const random = () => { seed = seed * 48271 % 2147483647; return seed / 2147483647; }, kind = Practice.KINDS.find(({ id }) => id === 'push');
+	for (let i = 0; i < 60; i++) {
+		const { figure, choices } = kind.make(random), [one, two] = figure.net.planes, push = Geometry.lineVector(choices.find(({ right }) => right).value);
+		const from = plane => 90 - Geometry.angleBetween(push, Geometry.poleVector(plane));  // between the push and each fault
+		expect(Math.abs(from(one) - 30)).toBeLessThan(2); expect(Math.abs(from(two) - 30)).toBeLessThan(2);
+		expect(90 - Geometry.angleBetween(push, Geometry.lineVector(Geometry.intersection(one, two)))).toBeLessThan(3);
+	}
+});
+
 // ── The page ─────────────────────────────────
 const tab = (page, name) => page.click(`label:has([name="view"][value="${name}"])`);
 const tool = async (page, name) => { await tab(page, 'tools'); await page.click(`label:has([name="tool"][value="${name}"])`); };

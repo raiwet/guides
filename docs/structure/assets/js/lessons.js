@@ -112,8 +112,86 @@ const Lessons = (function () {
 				{ text: 'Write down how sure you are of each line. A few good measurements beat a hundred doubtful ones.' },
 			], check: { ask: 'Poles to a cleavage you know is constant make a ring around the hole\u2019s direction. What happened?', choices: [['The core lines are unreliable', true, 'Right alpha with the wrong beta makes exactly this ring.'], ['The cleavage is folded', false, 'A fold makes a band along a great circle. A ring centred on the hole points at the core.'], ['The hole wandered', false, 'That would shift things a little, not spin them right round.']] }, practice: ['oriented'], tool: 'core' },
 		] },
+		{ title: 'Faults and shear zones', lessons: [
+			{ id: 'faults', title: 'Faults', about: 'What to call them, and how they fool you on a map', parts: [
+				{ text: 'A fault is a break where one side slid past the other. If it isn\u2019t vertical, the side above it is the <b>hanging wall</b> and the side below is the <b>footwall</b>. Miners named them: you walk on the footwall, and hang your lamp on the other.' },
+				{ explore: 'fault', start: { kind: 'normal', dip: 60 } },
+				{ list: ['<b>Normal:</b> the hanging wall went down. The crust was stretched.', '<b>Reverse:</b> the hanging wall went up. The crust was squeezed. A gentle one is a <b>thrust</b>.', '<b>Strike-slip:</b> they slid sideways, left or right.', '<b>Oblique:</b> some of both, which is common.'] },
+				{ heading: 'The trap on maps' },
+				{ text: 'What you see is how far a bed looks shifted, called <b>separation</b>. How far the rock really moved is <b>slip</b>. They can be nothing alike.' },
+				{ explore: 'traces', start: { up: 40, dip: 45 } },
+				{ text: 'This fault only moved up and down, and then the ground wore flat again. Because the bed is tilted, its line on the map moved sideways. Try a gentle dip: a small lift makes a huge shift.' },
+				{ text: 'So one shifted bed never tells you how a fault moved. You need the direction of slip, such as scratches on the fault, or something like a pipe or a fold hinge that cuts across it as a line. Then look back at the Rake lesson.' },
+			], check: { ask: 'On a map, a dipping vein is shifted 50 m to the right across a fault. What do you know?', choices: [['The vein looks shifted 50 m, but the fault could have moved several ways', true, 'Find the direction of slip before you go looking for the other half.'], ['The fault is right-lateral, with 50 m of slip', false, 'Only if it slid level. Up-and-down movement can make the same map.'], ['The fault is normal', false, 'Nothing here shows that.']] }, practice: ['faults'], tool: 'rake' },
+			{ id: 'stress', title: 'Which way it was pushed', about: 'Reading the push from the faults', parts: [
+				{ text: 'Rock deep down is pushed from every side, but not equally. Call the hardest push <b>\u03c31</b> (sigma one), the weakest <b>\u03c33</b>, and the one between <b>\u03c32</b>. They\u2019re square to each other. Rock breaks and moves out in the direction of the weakest.' },
+				{ explore: 'squeezed', start: { push: 'up' } },
+				{ text: 'Fresh faults form about 30\u00b0 from the hardest push, and often in pairs that cross. The ground surface can\u2019t be pushed sideways by the air, so near it, one of the three is close to vertical. That gives the three classic kinds: normal faults at about 60\u00b0, thrusts at about 30\u00b0, and upright strike-slip faults.' },
+				{ heading: 'Working backwards' },
+				{ list: ['If two sets of faults moved together, <b>\u03c31 is in the middle of the narrow angle</b> between them.', '<b>\u03c32</b> is the line where they cross.', '<b>\u03c33</b> is in the middle of the wide angle.'] },
+				{ text: 'Be careful: old faults get used again. A fault made by stretching can be shoved back up by squeezing later. A steep reverse fault is often one of those, and plenty of gold deposits are on them. So the angle alone doesn\u2019t prove what the push was.' },
+			], check: { ask: 'Two sets of faults moved together: one dips 60\u00b0 east, the other 60\u00b0 west. What was the hardest push?', choices: [['Straight down', true, 'They\u2019re 60\u00b0 apart, with vertical in the middle. These are normal faults.'], ['East\u2013west', false, 'That\u2019s the middle of the wide angle: the way the rock gave.'], ['North\u2013south', false, 'That\u2019s where they cross: the in-between push.']] }, practice: ['push'], tool: 'planes' },
+			{ id: 'shear', title: 'Shear zones', about: 'Faults that flowed, and which way they went', parts: [
+				{ text: 'Deeper and hotter, rock doesn\u2019t snap. It flows like stiff taffy, and the movement is spread over a band: a <b>shear zone</b>. Many gold deposits sit in or beside one.' },
+				{ explore: 'shear', start: { way: 'right', show: 'circles', strain: 1 } },
+				{ text: 'Start with the circles. As the top slides, they stretch into ovals that lean the way it\u2019s going. The more it shears, the longer they get and the flatter they lie. Mica and other minerals line up along the stretch, and that\u2019s the <b>foliation</b>.' },
+				{ list: ['<b>Foliation leans the way the top went,</b> like grass in the wind. It starts at 45\u00b0 to the zone and flattens as the shear goes on.', '<b>Shear planes</b> run along the zone and drag the foliation into curves. Geologists call the pair <b>S-C fabric</b>: S for the foliation, C for the shear planes.', '<b>Gashes lean the other way.</b> They\u2019re cracks that opened along the stretch, so they lie across it. As they\u2019re turned, they become S or Z shapes.', '<b>Hard grains</b> with tails: the tail on the right is higher if the top went right.'] },
+				{ heading: 'Look in the right place' },
+				{ text: 'You have to look at the face that shows the movement: <b>along the stretching lineation, and square to the foliation</b>. On any other face, you can get no answer, or the wrong one.' },
+				{ text: 'Then say it so nobody can misread it. \u201cTop to the right\u201d means nothing once you walk round the outcrop. Write \u201ctop to the northwest\u201d, or \u201cwest side up\u201d. In core, that takes oriented core.' },
+				{ text: 'Get several clues that agree. One lone grain can mislead.' },
+			], check: { ask: 'Looking north at a flat-lying shear zone, the foliation leans to the right (east). Which way did the top go?', choices: [['East', true, 'Foliation leans the way the top went.'], ['West', false, 'That\u2019s how gashes work. Foliation leans with the movement.'], ['North', false, 'Movement towards or away from you wouldn\u2019t show on this face.']] }, practice: ['sense'] },
+		] },
+		{ title: 'Folds', lessons: [
+			{ id: 'folds', title: 'Folds', about: 'Their parts, and what they do to a map', parts: [
+				{ list: ['<b>Hinge:</b> where the bed bends the most. Its direction is the fold axis.', '<b>Limbs:</b> the sides.', '<b>Axial plane:</b> the surface through the hinges of every bed. If it\u2019s vertical, the fold is upright.', '<b>Antiform</b> bends up, and <b>synform</b> bends down.', '<b>Anticline</b> has the oldest beds in the middle, and <b>syncline</b> the youngest. Usually an anticline is an antiform, but not where everything has been turned over.'] },
+				{ text: 'Folds are rarely level. When the axis plunges, worn-down folds make noses and zigzags on a map.' },
+				{ explore: 'nose', start: { syncline: '', plunge: 25, trend: 0 } },
+				{ list: ['<b>An anticline\u2019s nose points the way it plunges.</b>', '<b>A syncline\u2019s nose points the opposite way.</b>'] },
+				{ text: 'Flatten the plunge and the noses stretch out until the beds look like stripes. That\u2019s why a level fold is easy to miss on a map: you only see beds repeat, in reverse order.' },
+				{ text: 'Little folds copy big ones. Folds the size of your hand, made at the same time, usually have the same axis and axial plane as the ones the size of a mountain. So measure the small ones.' },
+			], check: { ask: 'On a map, beds make a V pointing south, with the oldest in the middle. What is it?', choices: [['An anticline plunging south', true, 'Oldest in the middle, and an anticline\u2019s nose points the way it plunges.'], ['A syncline plunging north', false, 'That would have the youngest in the middle.'], ['An anticline plunging north', false, 'An anticline\u2019s nose points down its plunge.']] }, practice: ['nose', 'fold'], tool: 'stereonet' },
+			{ id: 'cleavage', title: 'Cleavage and bedding', about: 'Where you are on a fold you can\u2019t see', parts: [
+				{ text: 'When muddy rock is squeezed, it starts to split along fine, parallel surfaces: <b>cleavage</b>. It forms square to the squeeze, so it runs roughly along the fold\u2019s axial plane. The beds bend, but the cleavage stays nearly the same right across the fold.' },
+				{ text: 'That makes it a compass. Anywhere you can see both bedding and cleavage, even in one piece of core, you can tell where you are on the fold.' },
+				{ explore: 'cleaved', start: { at: 50 } },
+				{ list: ['<b>Cleavage steeper than bedding, dipping the same way:</b> the right way up.', '<b>Bedding steeper than cleavage, dipping the same way:</b> overturned.', '<b>Dipping opposite ways:</b> the right way up.', '<b>Square to each other:</b> you\u2019re at the hinge.', '<b>Parallel, or nearly:</b> a limb of a tight fold.'] },
+				{ text: 'Better still, <b>the line where bedding and cleavage meet is parallel to the fold axis</b>. Measure both, find where they cross on a stereonet, and you have the plunge of a fold you\u2019ve never seen.' },
+				{ text: 'It only works for the cleavage that formed with that fold. In rock that\u2019s been folded twice, a later cleavage cuts across everything. And it assumes the beds were the right way up to begin with, so check with the next lesson.' },
+			], check: { ask: 'Bedding dips 75\u00b0 west, and cleavage dips 55\u00b0 west. Where are you?', choices: [['On an overturned limb', true, 'Same way, and the bedding is steeper.'], ['On a limb that\u2019s the right way up', false, 'For that, the cleavage would be the steeper one.'], ['At the hinge', false, 'There, they\u2019d be about square to each other.']] }, practice: ['cleavage', 'meet'], tool: 'planes' },
+			{ id: 'younging', title: 'Which way was up', about: 'Clues that the beds are upside down', parts: [
+				{ text: 'In folded rock, about half the beds can be steep or upside down. Before you work anything out, find which way they get younger: the <b>way up</b>, or younging direction. The rock often records it.' },
+				{ explore: 'younging', start: { clue: 'graded', flipped: '' } },
+				{ text: 'Others to look for: mud cracks and burrows narrow downwards, ripple crests point up, and gas bubbles in lava gather near the top of a flow.' },
+				{ heading: 'In core' },
+				{ text: 'You can do this in any core, oriented or not. Log whether the beds get younger <b>up the hole or down the hole</b>. When it flips, you\u2019ve crossed a fold hinge or a fault, even if the dips look the same. That can halve the number of \u201cseparate\u201d zones in a section.' },
+				{ text: 'Use more than one clue. Some beds are graded the wrong way round, and shearing can fake most of these.' },
+			], check: { ask: 'Going down the hole, beds get younger for 80 m, then older. What\u2019s the simplest reason?', choices: [['The hole crossed a fold', true, 'Expect to see the same beds again, in reverse order. A fault can do it too.'], ['The rock got older with depth, as usual', false, 'That\u2019s what happens in flat beds. Here it changed direction.'], ['The core boxes were mixed up', false, 'Worth checking, but beds in reverse order point to a fold.']] }, practice: ['younging'] },
+		] },
+		{ title: 'Veins and ore', lessons: [
+			{ id: 'veins', title: 'How veins open', about: 'What a vein says about the push', parts: [
+				{ text: 'A vein is a crack that fluid filled. A crack opens most easily against the weakest push, so a plain vein forms <b>square to \u03c33</b>, lined up with the hardest push.' },
+				{ explore: 'opening', start: { push: 'across' } },
+				{ text: 'Look at the middle one. When rock is squeezed from the sides, veins open flat, even though that means lifting everything above. In many gold camps, flat veins branch off steep ones that sit in reverse faults, and both formed together.' },
+				{ list: ['<b>Extension veins</b> opened straight apart. Crystals grow across them, and the walls match like torn paper.', '<b>Shear veins</b> (fault-fill veins) sit in a fault that slid. They\u2019re often striped with slivers of wall rock.', '<b>Stripes</b> mean it opened and sealed again and again: <b>crack-seal</b>. Each slip let in more fluid, so stripes are often a good sign.', '<b>Breccia:</b> broken wall rock with vein between. It opened with a bang.'] },
+				{ text: 'So measure veins as sets, not as one big average. Plot the poles. Two clusters, one flat and one steep, are telling you how the whole system works, and which way to drill each kind.' },
+				{ text: 'One hole can\u2019t test both. A hole that\u2019s square to the steep veins often runs nearly along the flat ones, and will hardly hit any.' },
+			], check: { ask: 'You find flat veins beside a steep reverse fault, with crystals growing straight across them. Which way was the weakest push?', choices: [['Up and down', true, 'Flat veins opened upward. That fits a reverse fault: squeezed from the sides, giving upward.'], ['Sideways', false, 'Then the veins would be steep.'], ['You can\u2019t tell', false, 'A vein that opened straight apart is square to the weakest push.']] }, practice: ['push', 'aim'], tool: 'stereonet' },
+			{ id: 'shoots', title: 'Where ore shoots form', about: 'Putting it together to pick a target', parts: [
+				{ text: 'Veins are rarely good from end to end. The rich part is usually a long, thin <b>shoot</b> that plunges through the vein. It sits where the most fluid got through, and that has a shape you can work out.' },
+				{ heading: 'Bends' },
+				{ text: 'No fault is perfectly straight. When it slides, some bends pull open and others are squeezed.' },
+				{ explore: 'jog', start: { flipped: '', slip: -24 } },
+				{ list: ['<b>Left-lateral opens where it steps left. Right-lateral opens where it steps right.</b>', '<b>Normal faults</b> open where they get steeper.', '<b>Reverse faults</b> open where they get gentler.'] },
+				{ text: 'The open part runs along the bend, square to the way the fault slid. So shoots on a strike-slip fault are steep, and shoots at bends in a normal or reverse fault are close to level.' },
+				{ heading: 'Crossings and folds' },
+				{ list: ['<b>Where two structures cross,</b> the shoot follows the line where they meet.', '<b>Where a fault cuts one good rock,</b> such as iron-rich basalt, the shoot follows that line too.', '<b>In folded rock,</b> shoots often run along the fold axis.'] },
+				{ heading: 'What to do with it' },
+				{ text: 'Draw a <b>long section</b>: look straight at the vein, mark where each hole hit it, and colour each one by grade times true thickness. Look for a band that slants across. Then compare its direction with the lines you can work out: bends, crossings and fold axes. If one matches, you know why it\u2019s there and <b>where to drill next: down the plunge</b>, not just below the best hole.' },
+				{ text: 'Some shoots don\u2019t match any of them. Two directions that happen to agree aren\u2019t proof, so say what would show you were wrong, and drill that.' },
+			], check: { ask: 'A right-lateral fault has two bends: one steps right, one steps left. Which do you drill first?', choices: [['The one that steps right', true, 'Right-lateral, right step: it pulls open.'], ['The one that steps left', false, 'That one is squeezed.'], ['Either: bends are all the same', false, 'One opens and the other shuts, depending on the way it slid.']] }, practice: ['jog', 'meet'], tool: 'planes' },
+		] },
 	];
-	const NEXT = ['Faults, and which way they moved', 'Shear zones and shear sense', 'Folds, cleavage, and which way is up', 'How veins open, and where ore shoots form'];
 	const LIST = PARTS.flatMap(({ lessons }) => lessons);
-	return { PARTS, NEXT, LIST, find: id => LIST.find(lesson => lesson.id === id) };
+	return { PARTS, LIST, find: id => LIST.find(lesson => lesson.id === id) };
 })();

@@ -2,7 +2,7 @@
 // real mistakes, so a wrong pick can say what likely happened. Nothing here touches the page.
 //   id, name, lesson    lesson is where it's taught (lessons.js)
 //   make(random)        { ask, figure, choices: [{ text, right, why }], worked, after }
-//                       figure and after are { block }, { net }, { core } or { drilled }: what figures.js draws
+//                       figure and after are { block }, { net } and so on: what figures.js draws
 const Practice = (function () {
 	const { around, dipDirection, pole, intersection, angleOfPlanes, angleBetween, lineVector, apparentDip, lineFromRake, planeFromCore, coreFromPlane, sin } = Geometry;
 	const whole = value => Math.round(value), three = value => String(whole(around(value)) % 360).padStart(3, '0'), two = value => String(whole(value)).padStart(2, '0');
@@ -113,6 +113,65 @@ const Practice = (function () {
 			return { ask: `You\u2019re drilling a vein that\u2019s ${planeText(vein)}. Which hole cuts it most squarely?`, figure: { block: { planes: [vein] } },
 				choices: choices(random, right, [[hole(dipDirection(vein), 60), 'It goes the same way as the dip, so it runs down the vein.'], [hole(vein.strike, 50), 'It goes along the strike, so it cuts the vein at a slant.'], [hole(vein.strike + 180, 60), 'It goes along the strike, so it cuts the vein at a slant.']], () => 90, 0, its => `Towards ${three(its.trend)}, dipping ${its.plunge}\u00b0`),
 				worked: `Drill against the dip. The vein dips towards ${three(dipDirection(vein))}, so go towards ${three(away)}. ${say(right)}. Alpha near 90\u00b0 is best.`, after: { block: { planes: [vein], line: right } } };
+		} },
+		{ id: 'faults', name: 'Name the fault', lesson: 'faults', make(random) {
+			const kind = anyOf(random, ['normal', 'reverse', 'left', 'right']), dip = between(random, 35, 65), isMap = kind === 'left' || kind === 'right';
+			const NAMES = { normal: 'Normal', reverse: 'Reverse', left: 'Left-lateral', right: 'Right-lateral' }, onMap = 'That\u2019s for sideways movement, which you see on a map. This is seen from the side.', onSide = 'That\u2019s for up-and-down movement, which you see from the side. This is a map.';
+			const why = { normal: isMap ? onSide : 'The hanging wall is the side above the fault. Here, it went up.', reverse: isMap ? onSide : 'The hanging wall is the side above the fault. Here, it went down.', left: isMap ? 'Stand on one side of the fault and look across. The other side went right.' : onMap, right: isMap ? 'Stand on one side of the fault and look across. The other side went left.' : onMap };
+			return { ask: 'What kind of fault is this? Match up the yellow layer on each side.', figure: { fault: { kind, dip, plain: true } }, choices: choices(random, kind, Object.keys(NAMES).filter(other => other !== kind).map(other => [other, why[other]]), () => 90, 0, value => NAMES[value]),
+				worked: { normal: 'The hanging wall, above the fault, went down.', reverse: 'The hanging wall, above the fault, went up.', left: 'From either side, the other side went left.', right: 'From either side, the other side went right.' }[kind], after: { fault: { kind, dip } } };
+		} },
+		{ id: 'push', name: 'Which way was it pushed?', lesson: 'stress', make(random) {
+			// Two faults 60 degrees apart, with the hardest push halfway between them
+			let push, middle, pair;
+			do {
+				middle = lineVector({ trend: between(random, 0, 355), plunge: between(random, 0, 85) });
+				const other = lineVector({ trend: between(random, 0, 355), plunge: between(random, 0, 85) }), across = Geometry.unit(Geometry.cross(middle, other));
+				push = Geometry.unit(Geometry.cross(across, middle));
+				const third = across;
+				pair = [30, -30].map(angle => Geometry.planeFromPole(Geometry.plus(Geometry.times(push, sin(angle)), Geometry.times(third, Math.cos(angle * Math.PI / 180)))));
+				pair = pair.map(({ strike, dip }) => ({ strike: whole(strike) % 360, dip: whole(dip) }));
+			} while (!middle.every(Number.isFinite) || pair.some(({ dip }) => dip < 15 || dip > 88) || Geometry.lineFrom(push).plunge > 80);
+			const least = Geometry.unit(Geometry.cross(push, middle)), tidy = vector => Geometry.lineFrom(vector);
+			return { ask: `Two sets of faults moved at the same time: ${planeText(pair[0])} and ${planeText(pair[1])}. Which way was the hardest push?`, figure: { net: { planes: pair } },
+				choices: lines(random, tidy(push), [[tidy(least), 'That\u2019s in the middle of the wide angle between them: the way the rock gave.'], [tidy(middle), 'That\u2019s where they cross. It\u2019s the in-between push.'], [pole(pair[0]), 'That\u2019s square to the first fault. The push has to work for both.'], [pole(pair[1]), 'That\u2019s square to the second fault. The push has to work for both.']]),
+				worked: `The push is in the middle of the narrow angle between them, square to the line where they cross: ${lineText(tidy(push))}.`, after: { net: { planes: pair, lines: [tidy(push)] } } };
+		} },
+		{ id: 'sense', name: 'Shear sense', lesson: 'shear', make(random) {
+			const toRight = random() < 0.5, show = anyOf(random, ['foliation', 'gashes']), strain = show === 'gashes' ? anyOf(random, [0.2, 0.6, 1]) : anyOf(random, [0.6, 1, 1.6, 2.4]);
+			const say = way => way === 'none' ? 'Neither: it was only squeezed' : `The top went ${way}`, right = toRight ? 'right' : 'left', wrong = toRight ? 'left' : 'right';
+			return { ask: show === 'gashes' ? 'These veins opened inside a shear zone. Which way did it move?' : 'This is a shear zone, with foliation between the shear planes. Which way did it move?', figure: { shear: { strain, toRight, show, plain: true } },
+				choices: choices(random, right, [[wrong, show === 'gashes' ? 'Gashes lean back against the movement, the opposite of foliation.' : 'Foliation leans the way the top went, like grass bent by the wind.'], ['none', 'If it were only squeezed, nothing would lean.']], () => 90, 0, say),
+				worked: show === 'gashes' ? `The tips lean ${wrong}, against the movement, so the top went ${right}.` : `The foliation leans ${right}, so the top went ${right}.`, after: { shear: { strain, toRight, show } } };
+		} },
+		{ id: 'nose', name: 'Folds on a map', lesson: 'folds', make(random) {
+			const syncline = random() < 0.5, trend = between(random, 0, 315, 45), plunge = between(random, 15, 45), say = ([isSyncline, way]) => `${isSyncline ? 'A syncline' : 'An anticline'}, plunging ${compass(way)}`;
+			return { ask: 'What is this fold, and which way does it plunge? Older beds are darker.', figure: { nose: { syncline, plunge, turn: trend } },
+				choices: choices(random, [syncline, trend], [[[!syncline, trend + 180], syncline ? 'The youngest beds are in the middle, so it\u2019s a syncline.' : 'The oldest beds are in the middle, so it\u2019s an anticline.'], [[syncline, trend + 180], syncline ? 'Right fold, wrong way. A syncline\u2019s nose points away from its plunge.' : 'Right fold, wrong way. An anticline\u2019s nose points the way it plunges.'], [[!syncline, trend], syncline ? 'Right way, wrong fold. The youngest beds are in the middle.' : 'Right way, wrong fold. The oldest beds are in the middle.']], () => 90, 0, say),
+				worked: syncline ? `The youngest beds are in the middle, so it\u2019s a syncline. Its nose points ${compass(trend + 180)}, and synclines plunge the other way: ${compass(trend)}.` : `The oldest beds are in the middle, so it\u2019s an anticline. Its nose points ${compass(trend)}, and that\u2019s the way it plunges.` };
+		} },
+		{ id: 'cleavage', name: 'Bedding and cleavage', lesson: 'cleavage', make(random) {
+			const way = compass(between(random, 0, 315, 45)), cleavage = between(random, 45, 70), opposite = random() < 0.25;
+			let bedding;  // never close to square with the cleavage, since that would be the hinge
+			do bedding = opposite ? between(random, 15, 65) : anyOf(random, [between(random, 15, cleavage - 15), between(random, cleavage + 10, 85)]); while (opposite && Math.abs(bedding + cleavage - 90) < 20);
+			const isUpright = opposite || bedding < cleavage;
+			const NAMES = { up: 'The right way up', over: 'Overturned', axis: 'At the hinge' };
+			return { ask: `Bedding dips ${bedding}\u00b0 ${opposite ? compass(COMPASS.indexOf(way) * 45 + 180) : way}, and cleavage dips ${cleavage}\u00b0 ${way}. The cleavage formed with the fold. What are the beds here?`,
+				choices: choices(random, isUpright ? 'up' : 'over', [[isUpright ? 'over' : 'up', isUpright ? 'They\u2019re only overturned if the bedding dips the same way as the cleavage, and more steeply.' : 'The bedding dips the same way as the cleavage, and more steeply. That means overturned.'], ['axis', 'At the hinge, they\u2019d be about square to each other.']], () => 90, 0, value => NAMES[value]),
+				worked: opposite ? 'They dip opposite ways, so the beds are the right way up.' : isUpright ? `They dip the same way, and the cleavage is steeper (${cleavage} against ${bedding}), so the beds are the right way up.` : `They dip the same way, and the bedding is steeper (${bedding} against ${cleavage}), so the beds are overturned.` };
+		} },
+		{ id: 'younging', name: 'Which way was up?', lesson: 'younging', make(random) {
+			const clue = anyOf(random, ['graded', 'crossbeds', 'pillows', 'loads']), flipped = random() < 0.5, right = flipped ? 'down' : 'up';
+			const why = { graded: 'Big grains settle first, so the coarse side is the bottom of each bed.', crossbeds: 'The layers curve in gently at the bottom, and are cut off sharply at the top.', pillows: 'The rounded side is the top, and the points hang down.', loads: 'The mud\u2019s points squeeze upward, into the sand.' }[clue];
+			return { ask: { graded: 'Grains in two beds. Which way was the top?', crossbeds: 'Cross-beds in sandstone. Which way was the top?', pillows: 'Pillow lava. Which way was the top?', loads: 'Sand (yellow) against mud. Which way was the top?' }[clue], figure: { younging: { clue, flipped } },
+				choices: choices(random, right, [[flipped ? 'up' : 'down', why], ['none', `You can tell from this one. ${why}`]], () => 90, 0, value => ({ up: 'Up the page', down: 'Down the page: it\u2019s upside down', none: 'You can\u2019t tell' })[value]), worked: why };
+		} },
+		{ id: 'jog', name: 'Bends that open', lesson: 'shoots', make(random) {
+			const flipped = random() < 0.5, opens = random() < 0.5, moved = opens ? -1 : 1, lateral = (flipped ? -moved : moved) < 0 ? 'left' : 'right';
+			const NAMES = { open: 'It pulls open', shut: 'It\u2019s squeezed', slide: 'It just slides past' };
+			return { ask: `This fault moved ${lateral}-laterally. What happened at the bend?`, figure: { jog: { slip: 0, arrows: moved, flipped } },
+				choices: choices(random, opens ? 'open' : 'shut', [[opens ? 'shut' : 'open', 'Slide the top side along its arrow in your mind. Does it move off the bend, or into it?'], ['slide', 'The straight parts do. The bend can\u2019t, because it isn\u2019t lined up with the movement.']], () => 90, 0, value => NAMES[value]),
+				worked: opens ? `A ${lateral}-lateral fault stepping ${flipped ? 'right' : 'left'} opens. Left with left, or right with right, always does.` : `A ${lateral}-lateral fault stepping ${flipped ? 'right' : 'left'} is squeezed. When the two words don\u2019t match, it shuts.`, after: { jog: { slip: moved * 28, flipped } } };
 		} },
 	];
 	return { KINDS, planeText, lineText, compass, three, two };

@@ -4,6 +4,14 @@
 //   core     a piece of core with a plane cutting it, and the view looking down the hole
 //   drilled  a hole through a bed, from the side
 //   fold     a fold, end on
+//   fault    beds cut by a fault, from the side, or a marker cut by one, from above
+//   squeezed two faults that cross, and which way the rock was pushed
+//   traces   a tilted bed cut by an up-and-down fault, on a map
+//   shear    a shear zone, with its foliation or its gashes
+//   nose     a plunging fold, on a map
+//   cleaved  a leaning fold with cleavage, and one spot on it
+//   younging beds or pillows that show which way was up
+//   jog      a fault with a bend, sliding
 const Figures = (function () {
 	const { sin, cos, tan, dot, cross, times, plus, unit, lineVector, strikeVector, dipVector, poleVector } = Geometry;
 	const fixed = value => (Math.abs(value) < 0.05 ? 0 : value).toFixed(1);
@@ -139,5 +147,116 @@ const Figures = (function () {
 		return svg(320, 145, label, rows.map((lift, i) => path(shape(lift), i === 1 ? 'fold-line fold-line-main' : 'fold-line')).join(''));
 	}
 
-	return { block, net, core, drilled, fold };
+	// ── Faults ───────────────────────────────────
+	// A drawing in a frame, so nothing spills out of it. Down the page is down, or south on a map
+	function framed(wide, tall, label, inside, outside = '') {
+		const id = `framed-${++clips}`;
+		return svg(wide, tall, label, `<clipPath id="${id}"><path d="M4 4H${wide - 4}V${tall - 4}H4Z"/></clipPath><g clip-path="url(#${id})"><path d="M4 4H${wide - 4}V${tall - 4}H4Z" class="block-face"/>${inside}</g>${outside}`);
+	}
+	const beside = ([x, y], angle, side, size = 30) => {  // an arrow beside a fault: angle is where it points, clockwise from right
+		const along = [cos(angle), sin(angle)], out = [-along[1] * side, along[0] * side], at = [x + out[0] * 13, y + out[1] * 13];
+		return arrow([at[0] - along[0] * size / 2, at[1] - along[1] * size / 2], [at[0] + along[0] * size / 2, at[1] + along[1] * size / 2], 'slip-arrow');
+	};
+	// kind: normal, reverse, left or right. The fault dips to the right, so the hanging wall is on that side
+	function fault({ kind, dip = 60, plain, label = 'Rock cut by a fault' }) {
+		const half = plain ? () => '' : beside;
+		if (kind === 'left' || kind === 'right') {
+			const slip = kind === 'right' ? 34 : -34, marker = (shift, y, tall) => `<rect x="${130 + shift}" y="${y}" width="44" height="${tall}" class="bed"/>`;
+			return framed(320, 190, label, marker(slip, 0, 95) + marker(-slip, 95, 95) + path([[0, 95], [320, 95]], 'fault-line') + half([250, 95], slip > 0 ? 0 : 180, slip > 0 ? -1 : 1) + half([60, 95], slip > 0 ? 180 : 0, slip > 0 ? -1 : 1), text([300, 24], 'N', 'north') + text([40, 24], 'Map', 'figure-note'));
+		}
+		const down = [cos(dip), sin(dip)], middle = [160, 95], sign = kind === 'normal' ? 1 : -1, slip = down.map(value => value * 46 * sign), id = `fault-${++clips}`;
+		const at = far => [middle[0] + down[0] * far, middle[1] + down[1] * far], beds = ([x, y]) => [30, 78, 126, 174].map((top, i) => `<path d="M${fixed(-300 + x)} ${fixed(top + y - 60)}H${fixed(700 + x)}v26H${fixed(-300 + x)}Z" class="${i === 1 ? 'bed' : 'bed bed-plain'}"/>`).join('');
+		const side = [[at(-400), at(400), [-400, 500], [-400, -400]], [at(-400), at(400), [900, 500], [900, -400]]];
+		return framed(320, 190, label, side.map((corners, i) => `<clipPath id="${id}-${i}"><path d="${pathOf(corners, true)}"/></clipPath><g clip-path="url(#${id}-${i})">${beds(i ? slip : [0, 0])}</g>`).join('') + path([at(-400), at(400)], 'fault-line') + half(at(-20), sign > 0 ? dip : dip + 180, sign > 0 ? -1 : 1) + half(at(-20), sign > 0 ? dip + 180 : dip, sign > 0 ? -1 : 1), text([50, 22], 'From the side', 'figure-note figure-note-over'));
+	}
+	// push: up (straight down on it) or across. The faults are 30 degrees either side of the push
+	function squeezed({ push, view = 'side', vein, label = 'Two faults that cross' }) {
+		const middle = [160, 105], at = push === 'up' ? 90 : 0, ends = angle => [[-88, 1], [88, 1]].map(([far]) => [middle[0] + cos(angle) * far, middle[1] + sin(angle) * far]);
+		const big = (angle, isIn, name) => [angle, angle + 180].map(way => { const near = [middle[0] + cos(way) * (Math.abs(cos(way)) > 0.5 ? 112 : 66), middle[1] + sin(way) * 66], far = [near[0] + cos(way) * 30, near[1] + sin(way) * 30]; return arrow(isIn ? far : near, isIn ? near : far, name); }).join('');
+		return framed(320, 210, label, (vein ? [-22, 0, 22].map(off => { const across = [-sin(at) * off, cos(at) * off]; return path([-1, 1].map(end => [middle[0] + across[0] + cos(at) * 26 * end, middle[1] + across[1] + sin(at) * 26 * end]), 'vein'); }).join('') : [at - 30, at + 30].map(angle => path(ends(angle), 'fault-line')).join('')) + big(at, true, 'push-arrow') + big(at + 90, false, 'give-arrow'), text(view === 'map' ? [28, 22] : [46, 20], view === 'map' ? 'Map' : 'From the side', 'figure-note') + (view === 'map' ? text([300, 24], 'N', 'north') : ''));
+	}
+	// The bed strikes north and dips east; the fault runs east. The north side went up by `up` and was worn flat again
+	function traces({ dip, up, label = 'A bed cut by a fault, on a map' }) {
+		const shift = Math.max(-150, Math.min(150, up / tan(dip))), bed = (x, y) => `<rect x="${fixed(x)}" y="${y}" width="30" height="95" class="bed"/>`;
+		return framed(320, 190, label, bed(145 + shift, 0) + bed(145, 95) + path([[0, 95], [320, 95]], 'fault-line') + text([50, 60], up > 0 ? 'Went up' : up < 0 ? 'Went down' : '', 'figure-note'), text([300, 24], 'N', 'north') + text([28, 22], 'Map', 'figure-note'));
+	}
+
+	// ── Shear zones ──────────────────────────────
+	// strain is how far the top slid over the bottom, for each unit of thickness. The foliation
+	// lies along the stretch, at tan(2 × angle) = 2 / strain (Ramsay). toRight: the top went right
+	const foliationAngle = strain => 0.5 * Math.atan2(2, strain) * 180 / Math.PI;
+	function shear({ strain, toRight = true, show = 'foliation', plain, label = 'A shear zone' }) {
+		const top = 52, bottom = 142, way = toRight ? 1 : -1, angle = foliationAngle(Math.max(strain, 0.01));
+		let made = `<rect x="0" y="${top}" width="320" height="${bottom - top}" class="shear-zone"/>`;
+		if (show === 'gashes') {  // they open square to the stretch, so they lean the other way
+			// The middle is oldest, so the shear has turned it the most. The tips are new, at 45 degrees
+			for (let x = 45; x <= 275; x += 46) made += path(Array.from({ length: 21 }, (_, i) => { const t = i / 10 - 1; return [x + way * 27 * (-t + strain * (t - t * t * t / 3)), 97 - 27 * t]; }), 'vein');
+		} else if (show === 'circles') {
+			const root = Math.sqrt(strain * strain + 4), long = 24 * (root + strain) / 2, thin = 24 * (root - strain) / 2;
+			for (const x of [70, 160, 250]) made += `<ellipse cx="${x}" cy="97" rx="${fixed(long)}" ry="${fixed(thin)}" transform="rotate(${fixed(-angle * way)} ${x} 97)" class="shear-mark"/>` + path([[x - long * cos(angle), 97 + way * long * sin(angle)], [x + long * cos(angle), 97 - way * long * sin(angle)]], 'shear-foliation');
+		} else {
+			for (let row = 0; row < 3; row++) for (let x = -20 + row * 9; x < 340; x += 17) {
+				const y = top + 15 + row * 30, dx = way * 12 / tan(Math.max(angle, 12)), reach = Math.min(Math.abs(dx), 34) * way;
+				made += `<path d="M${fixed(x - reach)} ${y + 13}C${fixed(x - reach * 0.3)} ${y + 12} ${fixed(x + reach * 0.3)} ${y - 12} ${fixed(x + reach)} ${y - 13}" class="shear-foliation"/>`;
+			}
+			for (const y of [top + 30, top + 60]) made += path([[0, y], [320, y]], 'shear-plane');
+		}
+		made += path([[0, top], [320, top]], 'shear-edge') + path([[0, bottom], [320, bottom]], 'shear-edge');
+		if (!plain) made += arrow([160 - 36 * way, 30], [160 + 36 * way, 30], 'slip-arrow') + arrow([160 + 36 * way, 164], [160 - 36 * way, 164], 'slip-arrow');
+		return framed(320, 194, label, made);
+	}
+
+	// ── Folds, on a map and with cleavage ────────
+	// On a map, the axis plunges north. The oldest beds are in the middle of an anticline
+	function nose({ plunge, syncline, turn = 0, plain, label = 'A plunging fold on a map' }) {
+		const steep = tan(Math.max(plunge, 1)), up = syncline ? -1 : 1, wave = x => 46 * Math.cos((x - 160) / 150 * Math.PI) * up;
+		const edge = lift => { const points = []; for (let x = -60; x <= 380; x += 5) points.push([x, 140 - Math.max(-600, Math.min(600, (wave(x) + lift) / steep))]); return points; };
+		// Lower beds are older. Each is filled up to its top edge, the youngest first
+		const lifts = [70, 35, 0, -35, -70], fill = lift => { const points = edge(lift); return `<path d="${pathOf([...points, [380, 900], [-60, 900]], true)}" class="map-bed map-bed-${lifts.indexOf(lift)}"/>`; };
+		return framed(320, 280, label, `<rect x="0" y="0" width="320" height="280" class="map-bed map-bed-young"/><g transform="rotate(${turn} 160 140)">${lifts.map(fill).join('')}</g>`, text([300, 24], 'N', 'north') + (plain ? '' : text([160, 268], 'Older beds are darker', 'figure-note figure-note-over')));
+	}
+	// A fold that leans over. `at` goes along it, 0 to 100. Its axial plane dips to the left
+	const LEAN = 50, SWING = 2.6;
+	function spotOn(at) {
+		const phase = (at / 100 * 2 - 1) * Math.PI, steep = SWING * Math.cos(phase), along = [1 + steep * cos(LEAN), steep * sin(LEAN)];  // which way the bed runs, right and up
+		const slope = Math.atan2(along[1], along[0]) * 180 / Math.PI, dip = Math.abs(slope) > 90 ? 180 - Math.abs(slope) : Math.abs(slope);
+		return { phase, along, dip, isUpright: along[0] > 0, sameWay: along[0] * along[1] > 0 };
+	}
+	function cleaved({ at, label = 'A leaning fold with cleavage' }) {
+		const size = 40, place = (phase, lift) => { const push = SWING * Math.sin(phase); return [160 + size * (phase + push * cos(LEAN)) - lift * 0, 112 - size * push * sin(LEAN) - lift]; };
+		const bed = lift => Array.from({ length: 121 }, (_, i) => place((i / 60 - 1) * Math.PI * 1.5, lift)), cleavage = [];
+		for (let x = -160; x < 420; x += 17) cleavage.push(path([[x, 230], [x + 230 / tan(LEAN), 0]], 'cleavage'));
+		const { phase, along } = spotOn(at), long = Math.hypot(...along), [x, y] = place(phase, 0), young = [-along[1] / long, along[0] / long];
+		return framed(320, 224, label, cleavage.join('') + [-26, 26].map(lift => path(bed(lift), 'fold-line')).join('') + path(bed(0), 'fold-line fold-line-main') + arrow([x, y], [x + young[0] * 40, y - young[1] * 40], 'slip-arrow') + dotAt([x, y], 'core-apex', 6));
+	}
+
+	// ── Which way was up ─────────────────────────
+	function younging({ clue, flipped, label = 'Layers that show which way was up' }) {
+		let seed = 9, made = '';
+		const random = () => { seed = seed * 48271 % 2147483647; return seed / 2147483647; };
+		for (let i = 0; i < 5; i++) random();
+		if (clue === 'graded') for (const [from, to] of [[8, 92], [92, 176]]) {
+			made += `<rect x="0" y="${from}" width="320" height="${to - from}" class="bed"/>`;
+			for (let i = 0; i < 230; i++) { const deep = Math.sqrt(random()), size = 0.7 + 4.6 * deep * deep * (0.5 + random() * 0.5); made += `<circle cx="${fixed(random() * 320)}" cy="${fixed(from + size + deep * (to - from - 2 * size))}" r="${fixed(size)}" class="grain"/>`; }
+			made += path([[0, to], [320, to]], 'shear-edge');
+		}
+		if (clue === 'crossbeds') for (const [from, to] of [[8, 64], [64, 120], [120, 176]]) {
+			made += `<rect x="0" y="${from}" width="320" height="${to - from}" class="bed"/>`;
+			for (let x = -90; x < 330; x += 19) made += `<path d="M${x} ${from}C${x + 14} ${to - 20} ${x + 40} ${to - 2} ${x + 84} ${to}" class="bed-line"/>`;
+			made += path([[0, from], [320, from]], 'shear-edge') + path([[0, to], [320, to]], 'shear-edge');
+		}
+		if (clue === 'pillows') { made += '<rect x="0" y="0" width="320" height="190" class="pillow-between"/>'; for (const [x, y] of [[30, 50], [110, 46], [192, 50], [274, 46], [-10, 112], [70, 108], [151, 110], [233, 110], [312, 108], [30, 172], [110, 170], [192, 172], [274, 170]]) made += `<path d="M${x} ${y + 34}C${x - 7} ${y + 21} ${x - 44} ${y + 24} ${x - 40} ${y - 4}C${x - 36} ${y - 32} ${x + 36} ${y - 32} ${x + 40} ${y - 4}C${x + 44} ${y + 24} ${x + 7} ${y + 21} ${x} ${y + 34}Z" class="pillow"/>`; }
+		if (clue === 'loads') made += '<rect x="0" y="0" width="320" height="190" class="mud"/><path d="M0 0H320V88C306 118 270 122 262 98Q258 74 250 98C240 128 196 126 186 98Q181 66 175 98C164 124 122 124 112 98Q107 72 101 98C92 126 50 124 40 98Q36 78 30 98C24 112 10 112 0 98Z" class="bed"/>';
+		return framed(320, 184, label, flipped ? `<g transform="translate(0 184) scale(1 -1)">${made}</g>` : made);
+	}
+
+	// ── A fault with a bend ──────────────────────
+	// The far side moves by `slip`, to the right if it's more than 0. `arrows` shows a way without moving it. The bend steps up to the right
+	function jog({ slip, arrows = slip, flipped, view = 'Map', label = 'A fault with a bend' }) {
+		const height = x => x < 125 ? 128 : x > 195 ? 72 : 128 - 56 * (x - 125) / 70, points = Array.from({ length: 81 }, (_, i) => i * 5 - 40), near = points.map(x => [x, height(x)]), far = points.map(x => [x, height(x - slip)]);
+		const isOpen = slip < 0, between = isOpen ? [...far, ...[...near].reverse()] : [...near, ...[...far].reverse()], mirror = flipped ? ' transform="translate(320 0) scale(-1 1)"' : '', way = Math.sign(arrows) * (flipped ? -1 : 1);
+		return framed(320, 194, label, `<g${mirror}>${slip ? path(between, isOpen ? 'vein-fill' : 'crush-fill', true) : ''}${path(near, 'fault-line')}${path(far, 'fault-line')}</g>` + (way ? arrow([160 - way * 34, 30], [160 + way * 34, 30], 'slip-arrow') + arrow([160 + way * 34, 170], [160 - way * 34, 170], 'slip-arrow') : ''), text([view.length > 4 ? 46 : 28, 20], view, 'figure-note'));
+	}
+
+	return { block, net, core, drilled, fold, fault, squeezed, traces, shear, nose, cleaved, younging, jog, foliationAngle, spotOn, LEAN };
 })();

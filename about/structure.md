@@ -15,7 +15,7 @@ Live at **[raiwet.ca/structure-guide](https://raiwet.ca/structure-guide/)**, ser
 | `docs/index.html` | The page, and the Guide |
 | `docs/assets/css/style.css` | This tool's own styles, and the drawings' colours |
 | `docs/assets/js/geometry.js` | The maths of planes, lines and core |
-| `docs/assets/js/figures.js` | The drawings: block, stereonet, core, drill hole and fold |
+| `docs/assets/js/figures.js` | The drawings: block, stereonet, core, drill hole, folds, faults, shear zones and more |
 | `docs/assets/js/lessons.js` | The lessons, in order. To add or change one, start here |
 | `docs/assets/js/explorers.js` | What you play with in the lessons |
 | `docs/assets/js/practice.js` | The kinds of practice problem |
@@ -28,9 +28,9 @@ Live at **[raiwet.ca/structure-guide](https://raiwet.ca/structure-guide/)**, ser
 - **Apparent dip, thickness and three points** match sums done by hand.
 - **The errors to expect in oriented core** (about 12 degrees in HQ and 16 in NQ) are Holcombe's.
 
-The lessons are standard structural geology, in this tool's own words. When a set of planes counts as a cluster or a fold is this tool's own judgement (`summary` in `geometry.js`).
+- **Foliation in a shear zone** lies where simple shear puts it: strain = 2 / tan(2 × angle). The cleavage rule, the noses of plunging folds and the bends that open are drawn from their geometry, and the tests check that the words agree.
 
-**Still to come:** faults and which way they moved, shear zones, folds and cleavage, and how veins open.
+The lessons are standard structural geology, in this tool's own words. When a set of planes counts as a cluster or a fold is this tool's own judgement (`summary` in `geometry.js`).
 
 ## Tests
 

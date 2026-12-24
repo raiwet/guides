@@ -70,8 +70,7 @@
 		const count = Lessons.LIST.filter(({ id }) => data.done[id]).length, next = Lessons.LIST.find(({ id }) => !data.done[id]);
 		$('lesson-list').replaceChildren(el('p', { textContent: count === 0 ? 'Start at the top and assume you know nothing. Each lesson takes a few minutes and has something to play with.' : count === Lessons.LIST.length ? 'That\u2019s all of them. Keep them fresh with Practice.' : `${count} of ${Lessons.LIST.length} done.` }),
 			...(next && count ? [el('button', { type: 'button', className: 'main', textContent: `Next: ${next.title}`, onclick: () => openLesson(next.id) })] : []),
-			...Lessons.PARTS.map(({ title, lessons }) => el('section', {}, el('h2', { textContent: title }), el('ol', { className: 'lessons' }, ...lessons.map(({ id, title, about }) => el('li', {}, el('button', { type: 'button', className: `lesson-row${data.done[id] ? ' lesson-done' : ''}`, onclick: () => openLesson(id) }, el('b', { textContent: `${title}${data.done[id] ? ' \u2713' : ''}` }), el('span', { className: 'muted', textContent: about }))))))),
-			el('section', {}, el('h2', { textContent: 'Still to come' }), el('ul', { className: 'lessons-next muted' }, ...Lessons.NEXT.map(textContent => el('li', { textContent })))));
+			...Lessons.PARTS.map(({ title, lessons }) => el('section', {}, el('h2', { textContent: title }), el('ol', { className: 'lessons' }, ...lessons.map(({ id, title, about }) => el('li', {}, el('button', { type: 'button', className: `lesson-row${data.done[id] ? ' lesson-done' : ''}`, onclick: () => openLesson(id) }, el('b', { textContent: `${title}${data.done[id] ? ' \u2713' : ''}` }), el('span', { className: 'muted', textContent: about }))))))));
 	}
 	function openLesson(id) { data.lesson = id; keep(); showView('learn'); showLessons(); scrollTo(0, 0); }
 	function showLesson(lesson) {
