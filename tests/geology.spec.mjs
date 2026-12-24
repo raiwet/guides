@@ -3,7 +3,7 @@ import { test, expect } from './.site/tests/kit/common.mjs';
 import { load, guideTests, tool, type, pick } from './.site/tests/kit/guide.mjs';
 
 const DOCS = '../docs/geology';
-const made = await load(['time', 'earth', 'saskatchewan', 'figures', 'practice', 'explorers', 'lessons'], 'Time, Earth, Saskatchewan, Figures, Practice, Explorers, Lessons', DOCS), { Time, Earth, Saskatchewan } = made;
+const made = await load(['../../../assets/js/rocks', 'time', 'earth', 'saskatchewan', 'figures', 'practice', 'explorers', 'lessons'], 'Rocks, Time, Earth, Saskatchewan, Figures, Practice, Explorers, Lessons', DOCS), { Rocks, Time, Earth, Saskatchewan } = made;
 const TOOLS = ['time', 'date', 'layers', 'grain', 'plates', 'quake', 'flow'];
 guideTests({ name: 'Geology Guide', docs: DOCS, made, tools: TOOLS, examples: TOOLS.filter(name => name !== 'layers') });
 
@@ -36,7 +36,7 @@ test('by hand: plates, quakes, floating, grains and water', () => {
 
 test('Saskatchewan’s layers go from young to old', () => {
 	const age = name => [...Time.EPOCHS, ...Time.PERIODS].find(one => one.name === name)?.from ?? 5000, ages = Saskatchewan.LAYERS.map(({ period }) => age(period));
-	expect(ages).toEqual([...ages].sort((a, b) => a - b)); expect(Saskatchewan.LAYERS.every(({ rock }) => Earth.ROCKS[rock])).toBe(true);
+	expect(ages).toEqual([...ages].sort((a, b) => a - b)); expect(Saskatchewan.LAYERS.every(({ rock }) => Rocks.NAMES[rock])).toBe(true);
 	const at = id => Saskatchewan.LAYERS.findIndex(one => one.id === id); expect(at('prairie')).toBe(at('dawson') + 1); expect(at('winnipegosis')).toBe(at('prairie') + 1); expect(at('shield')).toBe(Saskatchewan.LAYERS.length - 1);
 });
 

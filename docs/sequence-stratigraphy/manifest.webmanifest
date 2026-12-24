@@ -1,0 +1,29 @@
+{
+	"id": "/guides/sequence-stratigraphy/",
+	"name": "Sequence Stratigraphy Guide",
+	"short_name": "Sequence",
+	"description": "Learn sequence stratigraphy from scratch: how the sea’s rise and fall builds rock in packages, how to find their edges in core and logs, and why it finds oil.",
+	"start_url": "/guides/sequence-stratigraphy/",
+	"scope": "/guides/sequence-stratigraphy/",
+	"display": "standalone",
+	"background_color": "#ffffff",
+	"theme_color": "#1c5f7a",
+	"icons": [
+		{
+			"src": "assets/png/icon.png",
+			"sizes": "192x192",
+			"type": "image/png"
+		},
+		{
+			"src": "assets/png/icon-512.png",
+			"sizes": "512x512",
+			"type": "image/png"
+		},
+		{
+			"src": "assets/png/icon-maskable.png",
+			"sizes": "512x512",
+			"type": "image/png",
+			"purpose": "maskable"
+		}
+	]
+}

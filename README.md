@@ -18,12 +18,16 @@ Live at **[raiwet.ca/guides](https://raiwet.ca/guides/)**, served by GitHub Page
 | [Geophysics Guide](https://raiwet.ca/guides/geophysics/) | [about/geophysics.md](about/geophysics.md) |
 | [Glacial Guide](https://raiwet.ca/guides/glacial/) | [about/glacial.md](about/glacial.md) |
 | [History Guide](https://raiwet.ca/guides/history/) | [about/history.md](about/history.md) |
+| [Igneous Guide](https://raiwet.ca/guides/igneous/) | [about/igneous.md](about/igneous.md) |
 | [Logic Guide](https://raiwet.ca/guides/logic/) | [about/logic.md](about/logic.md) |
 | [Math Guide](https://raiwet.ca/guides/math/) | [about/math.md](about/math.md) |
+| [Metamorphic Guide](https://raiwet.ca/guides/metamorphic/) | [about/metamorphic.md](about/metamorphic.md) |
 | [Mineralogy Guide](https://raiwet.ca/guides/mineralogy/) | [about/mineralogy.md](about/mineralogy.md) |
 | [Philosophy Guide](https://raiwet.ca/guides/philosophy/) | [about/philosophy.md](about/philosophy.md) |
 | [Physics Guide](https://raiwet.ca/guides/physics/) | [about/physics.md](about/physics.md) |
 | [Political Science Guide](https://raiwet.ca/guides/political-science/) | [about/political-science.md](about/political-science.md) |
+| [Sedimentary Guide](https://raiwet.ca/guides/sedimentary/) | [about/sedimentary.md](about/sedimentary.md) |
+| [Sequence Stratigraphy Guide](https://raiwet.ca/guides/sequence-stratigraphy/) | [about/sequence-stratigraphy.md](about/sequence-stratigraphy.md) |
 | [Structure Guide](https://raiwet.ca/guides/structure/) | [about/structure.md](about/structure.md) |
 
 ## Files
@@ -32,6 +36,8 @@ Live at **[raiwet.ca/guides](https://raiwet.ca/guides/)**, served by GitHub Page
 | --- | --- |
 | `docs/index.html` | The list of guides |
 | `docs/assets/js/guides.js` | What's on that list. Add a new guide here |
+| `docs/assets/js/rocks.js`, `docs/assets/css/rocks.css` | Draws rock and beds the way geologists do. Shared by the Geology, Igneous, Sedimentary, Metamorphic and Sequence Stratigraphy Guides |
+| `docs/assets/js/heat.js` | How a dyke or sill cools, and heats what’s beside it. Shared by the Igneous and Metamorphic Guides |
 | `docs/<guide>/` | One guide: its page, styles, scripts and icons. The folder's name is its address |
 | `about/<guide>.md` | What each of its files is for, and where its facts and numbers come from |
 | `tests/<guide>.spec.mjs` | Its tests |
@@ -47,7 +53,7 @@ Each guide works offline and can be installed by itself.
 
 ## What's saved
 
-Lessons done, scores and what's typed in are kept on the device, and never sent. Each guide saves under its own name, like `geology-guide` or `cs-guide`. **Don't rename those**, or everyone's progress is lost. They're from when each guide had a repo of its own.
+Lessons done, scores and what's typed in are kept on the device, and never sent. Each guide saves under its own name, like `geology-guide` or `cs-guide`. **Don't rename those**, or everyone's progress is lost. The odd ones are from when each guide had a repo of its own.
 
 ## Tests
 

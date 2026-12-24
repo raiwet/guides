@@ -1,0 +1,16 @@
+/* Colours for rocks.js: rocks, as on a geological map. Pale, with dark marks, by day and by night. Loaded before a guide's own style.css */
+@layer parts {
+
+:where(html) { --rock-ink: #3a332a; }
+.rock-mud { fill: #b4c0a8; } .rock-silt { fill: #d6d0a2; } .rock-sand { fill: #f2dc94; } .rock-gravel { fill: #eab873; }
+.rock-lime { fill: #98c9e8; } .rock-dolomite { fill: #bcb0e2; } .rock-salt { fill: #f5cfe0; } .rock-gypsum { fill: #e3b7e6; }
+.rock-coal { fill: #55504a; } .rock-till { fill: #d8c6ae; } .rock-granite { fill: #f2aba4; } .rock-basalt { fill: #93ad8c; }
+.rock-gneiss { fill: #e0a0ac; } .rock-water { fill: #a4d6f2; }
+.rock-schist { fill: #cfc3dd; } .rock-tuff { fill: #e6cdb4; } .rock-mantle { fill: #f0b98a; }
+.rock-mark { fill: none; stroke: var(--rock-ink); stroke-width: 1.1; opacity: 0.55; }
+.rock-edge { stroke: var(--rock-ink); stroke-width: 1; }
+.ink { stroke: var(--rock-ink); }
+.worn { fill: none; stroke: #b3261e; stroke-width: 2.6; }  /* a worn surface: a gap in time */
+.picked { fill: none; stroke: var(--second); stroke-width: 3; }
+
+}

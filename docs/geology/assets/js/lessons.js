@@ -55,6 +55,7 @@ const Lessons = (function () {
 				{ text: 'It’s rarely just more heat. Rising mantle melts because the <b>pressure drops</b>, at ridges and hot spots. Over sinking sea floor, <b>water</b> gets in and lowers the melting point, as salt does for ice.' },
 				{ heading: 'Shapes to know' },
 				{ list: ['<b>Dyke:</b> a sheet that cuts across beds', '<b>Sill:</b> a sheet squeezed in between beds', '<b>Pluton:</b> a big blob, kilometres wide. <b>Batholith:</b> many of them together', '<b>Porphyry:</b> big crystals in a fine base. It cooled slowly, then fast'] },
+				{ text: 'The <a href="/guides/igneous/">Igneous Guide</a> goes much further.' },
 			], check: { ask: 'A dark, heavy rock with no crystals you can see. What is it likely?', choices: [['Basalt', true, 'Low in silica, and cooled fast.'], ['Gabbro', false, 'Same minerals, but you’d see the crystals.'], ['Rhyolite', false, 'It’s fine too, but pale.']] }, practice: ['igneous'] },
 			{ id: 'sediment', title: 'Gravel, sand and mud', about: 'Grain size, and what it tells you', parts: [
 				{ text: 'Rain, frost, roots and time break rock down. Quartz survives. Feldspar turns to clay. So the world’s sediment ends up mostly as <b>quartz sand and clay mud</b>.' },
@@ -71,7 +72,7 @@ const Lessons = (function () {
 				{ text: 'This drawing is the kind geologists make from a cliff or core. <b>The wider the bar, the coarser the bed.</b>' },
 				{ heading: 'Signs worth knowing' },
 				{ list: ['<b>Cross-beds:</b> slanted layers inside a bed, from moving dunes or ripples. They slope down the way the current went.', '<b>Graded beds:</b> coarse at the bottom, fine at the top. A muddy rush that settled out.', '<b>Mud cracks:</b> it dried out.', '<b>Ripples:</b> even on both sides from waves, or steeper on one side from a current.', '<b>Burrows and roots:</b> something lived there.'] },
-				{ text: 'Many of these also show <b>which way was up</b>, which matters where beds have been flipped over. The <a href="/guides/structure/">Structure Guide</a> has that.' },
+				{ text: 'Many of these also show <b>which way was up</b>, which matters where beds have been flipped over. The <a href="/guides/sedimentary/">Sedimentary Guide</a> has that, and much more.' },
 			], check: { ask: 'A bed goes from gravel at the bottom to mud with roots at the top. Where was it?', choices: [['A river', true, 'The channel moved away, and floods covered it with mud.'], ['The deep sea', false, 'No roots down there.'], ['A desert', false, 'You’d see huge cross-beds, and no mud.']] }, practice: ['place'] },
 			{ id: 'metamorphic', title: 'Cooked rock', about: 'What heat and pressure do', parts: [
 				{ text: 'Bury a rock deep enough and it changes without melting. It gets <b>about 25 °C hotter for each kilometre</b> down. By 8 km or so, shale starts to become slate.' },
@@ -79,6 +80,7 @@ const Lessons = (function () {
 				{ text: 'Squeezing lines up flat minerals like mica, so the rock splits or shimmers. That’s <b>foliation</b>. Marble and quartzite have nothing flat in them, so they don’t get it.' },
 				{ heading: 'Three ways it happens' },
 				{ list: ['<b>Under mountains,</b> over a wide area: heat and squeezing together', '<b>Beside magma,</b> in a baked rim: heat, with little squeezing. This is where skarn ore forms', '<b>From hot water</b> moving through: alteration, which leads people to ore. It’s in the <a href="/guides/geochemistry/">Geochemistry Guide</a>'] },
+				{ text: 'For reading how deep and hot a rock has been, see the <a href="/guides/metamorphic/">Metamorphic Guide</a>.' },
 			], check: { ask: 'What does garnet in a schist tell you?', choices: [['It was deep and hot, around 500 °C', true, 'Some minerals only grow past a certain heat.'], ['It was laid down in a river', false, 'Garnet sand exists, but in a schist it grew there.'], ['It melted', false, 'Schist never melted.']] }, practice: ['cooked'] },
 		] },
 		{ title: 'Time', lessons: [
@@ -129,7 +131,7 @@ const Lessons = (function () {
 				{ text: 'Go out from a beach and you cross <b>sand, then mud, then limestone</b> where the water’s clear. Those are all forming today, side by side. Rock of a certain kind and place is called a <b>facies</b>.' },
 				{ text: 'If the sea rises, that whole pattern slides inland. So at one spot, you get sand, then mud, then limestone, <b>stacked up in the same order</b>. This is Walther’s law.' },
 				{ explore: 'shore', start: { way: 'up' } },
-				{ text: 'That means one sandstone isn’t the same age everywhere. It’s a beach that moved, so it gets younger inland. Follow the <b>ash beds</b> if you want one moment in time.' },
+				{ text: 'That means one sandstone isn’t the same age everywhere. It’s a beach that moved, so it gets younger inland. Follow the <b>ash beds</b> if you want one moment in time. The <a href="/guides/sequence-stratigraphy/">Sequence Stratigraphy Guide</a> is all about this.' },
 			], check: { ask: 'In core, you go up from beach sand into sea mud. What did the sea do?', choices: [['It rose, or the land sank', true, 'Deeper water came in over the beach.'], ['It dropped', false, 'Then you’d go from mud up into sand.'], ['It dried up', false, 'Then you’d find salt or gypsum.']] }, practice: ['sea'] },
 			{ id: 'logging', title: 'Describing core and cuttings', about: 'What to write down, and quick tests', parts: [
 				{ text: 'Whether it’s core or chips, use the same order every time. Then nothing’s forgotten, and others can read it.' },

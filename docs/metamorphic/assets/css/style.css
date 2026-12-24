@@ -1,0 +1,21 @@
+/* The tool's own colours. look.js swaps in the site's when you come from raiwet.ca. The drawings' colours are in learn-parts.css, and the rocks' in the guides' rocks.css. */
+@layer tool {  /* after the shared layers, before states (see tool.css) */
+
+:where(html) { --brand: #7a2f6b; }
+@media (prefers-color-scheme: dark) { :where(html) { --brand: #e7a3d8; } }
+/* The map of heat and pressure, minerals and rock up close. Pale, with dark marks, by day and by night */
+.facies-none { fill: #d9d6d1; } .facies-burial { fill: #e9e4d8; } .facies-zeolite { fill: #f0e6bd; } .facies-prehnite { fill: #dfe6ae; } .facies-greenschist { fill: #b7d69a; } .facies-amphibolite { fill: #f0c493; } .facies-granulite { fill: #eba58d; } .facies-blueschist { fill: #a9c6ea; } .facies-eclogite { fill: #d9a9d6; } .facies-hornfels { fill: #f6dc9c; }
+.facies-edge { stroke: #5a5046; stroke-width: 0.8; } .melt-line { stroke: #b3261e; }
+.figure .over-pale { stroke: #f4efe6; stroke-width: 3; paint-order: stroke; }
+.mineral-andalusite { fill: #f3c3cb; } .mineral-kyanite { fill: #a9c9ec; } .mineral-sillimanite { fill: #f2dfae; }
+.frame { fill: none; stroke: #3a332a; stroke-width: 1.6; } .grain-edge { stroke: #3a332a; stroke-width: 0.9; } .ink-thin { stroke: var(--text-muted); stroke-width: 1.1; }
+.slate { fill: #8f98a3; } .fine-line { fill: none; stroke: #4c4a4a; stroke-width: 0.8; opacity: 0.7; } .pale-line { fill: none; stroke: #e6dccb; stroke-width: 1.4; }
+.schist-pale { fill: #ddd6cf; } .mica { fill: #5e5563; } .mica-pale { fill: #b8aebd; } .mica-line { fill: none; stroke: #5e5563; stroke-width: 2; } .mica-line-pale { fill: none; stroke: #a79dac; stroke-width: 2; }
+.gneiss-pale { fill: #eedad2; } .gneiss-dark { fill: #6d5f66; } .speck { fill: #8a7a7c; } .melt-pale { fill: #f7e6de; } .garnet { fill: #b0433f; }
+.marble-one { fill: #f6f3ec; } .marble-two { fill: #e8e6e4; } .marble-three { fill: #dcdfe3; }
+.hornfels { fill: #a39c98; } .hornfels-spot { fill: #58504e; } .mylonite { fill: #9d918c; } .powder { fill: #c9b9a4; }
+.zone-0 { fill: #cfe3b4; } .zone-1 { fill: #e3dba2; } .zone-2 { fill: #efc994; } .zone-3 { fill: #ecb08a; } .zone-4 { fill: #b9cfee; } .zone-5 { fill: #e99a9a; } .zone-picked { stroke: #3a332a; stroke-width: 3.4; }
+.baked-low { fill: #e9c77c; opacity: 0.75; } .baked-high { fill: #e39a5c; opacity: 0.8; }
+.ring-0 { fill: #7d2b2b; } .ring-1 { fill: #a63d3a; } .ring-2 { fill: #c9635c; } .ring-3 { fill: #e39a92; }
+.magma { fill: #e2571e; } .magma-line { stroke: #e2571e; }
+}

@@ -33,7 +33,6 @@ const Earth = (function () {
 	const grain = size => GRAINS.find(({ from, to }) => size >= from && size < to), phi = size => -Math.log2(size), fromPhi = value => 2 ** -value;
 
 	// Rocks as geologists draw them: name, and how its symbol looks (figures.js)
-	const ROCKS = { mud: 'shale', silt: 'siltstone', sand: 'sandstone', gravel: 'conglomerate', lime: 'limestone', dolomite: 'dolomite', salt: 'salt', gypsum: 'anhydrite', coal: 'coal', till: 'till', granite: 'granite', basalt: 'basalt', gneiss: 'gneiss' };
 
 	// Where beds are laid down. beds go from the bottom up: [rock, how thick, how coarse from 0 (clay) to 5 (gravel), sign]
 	const PLACES = [
@@ -75,5 +74,5 @@ const Earth = (function () {
 	const flow = (ease, slope, pores) => ({ through: ease * slope, speed: ease * slope / pores });  // m³ a second through each m², and m/s along
 	const thickness = (wide, dip) => wide * Math.sin(dip * Math.PI / 180), outcrop = (thick, dip) => thick / Math.sin(dip * Math.PI / 180);
 
-	return { SHELLS, inside, EDGES, drift, shaking, energy, wait, away, root, pressed, GRAINS, grain, phi, fromPhi, ROCKS, PLACES, MINERALS, mix, melt, MELTS, COOKED, cooked, depthOf, GROUND, YEAR, flow, thickness, outcrop };
+	return { SHELLS, inside, EDGES, drift, shaking, energy, wait, away, root, pressed, GRAINS, grain, phi, fromPhi, PLACES, MINERALS, mix, melt, MELTS, COOKED, cooked, depthOf, GROUND, YEAR, flow, thickness, outcrop };
 })();

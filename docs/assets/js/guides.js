@@ -21,7 +21,11 @@ const guides = [
 	{ name: "Geomorphology Guide", folder: "geomorphology", group: "earth", text: "Learn why land looks the way it does, practise it, and use it: slopes, rivers, wind, coasts, ice, and reading maps and lidar." },
 	{ name: "Geophysics Guide", folder: "geophysics", group: "earth", text: "Learn geophysics from scratch, practise it, and use it: picking a survey, magnetics, gravity, seismic, well logs and lag." },
 	{ name: "Glacial Guide", folder: "glacial", group: "earth", text: "Teaches you to read glacial deposits: till, outwash, lake beds and more. What to look at, what each clue means, how to write it up, and cases to practise on." },
+	{ name: "Igneous Guide", folder: "igneous", group: "earth", text: "Why rock melts, what grows as it cools, textures, volcanoes, and what each rock says about where it formed. Lessons, practice, and tools for the sums." },
+	{ name: "Metamorphic Guide", folder: "metamorphic", group: "earth", text: "What heat and pressure do to rock, and how to tell how deep and hot it’s been: slate to gneiss, facies, garnets and baked rims." },
 	{ name: "Mineralogy Guide", folder: "mineralogy", group: "earth", text: "Learn mineralogy, crystallography and optical mineralogy from scratch, practise them, and use them: silicates and clays, X-ray lines, thin sections and formulas." },
+	{ name: "Sedimentary Guide", folder: "sedimentary", group: "earth", text: "How sand, mud, limestone and salt are laid down, what their marks and burrows mean, and what burial does to them." },
+	{ name: "Sequence Stratigraphy Guide", folder: "sequence-stratigraphy", group: "earth", text: "How the sea’s rise and fall builds rock in packages, and how to find their edges. Build a coast of your own, then drill it." },
 	{ name: "Structure Guide", folder: "structure", group: "earth", text: "Learn structural geology from scratch, practise it, and use it: stereonets, core angles, true thickness and more." },
 
 	// Math and science

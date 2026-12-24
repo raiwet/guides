@@ -15,33 +15,7 @@
 //   trap        where oil and gas get caught
 //   cycle       the rock cycle, with one path picked out
 const Figures = (function () {
-	const { clamp, path, line, text, rect, dot, svg, arrow, say, figures } = Draw;
-
-	// ── Rock, drawn as geologists draw it: a colour, and small marks inside its edges ──
-	const isIn = ([x, y], points) => { let within = false; for (let i = 0, j = points.length - 1; i < points.length; j = i++) { const [a, b] = points[i], [c, d] = points[j]; if ((b > y) !== (d > y) && x < (c - a) * (y - b) / (d - b) + a) within = !within; } return within; };
-	const MARKS = {
-		mud: [18, 7, (x, y) => [[[x - 5, y], [x + 5, y]]]], silt: [18, 8, (x, y) => [[[x - 6, y], [x - 1, y]], [[x + 3, y], [x + 4, y]]]], sand: [11, 7, (x, y) => [[[x, y], [x + 0.9, y]]]], gravel: [17, 12, 'round'],
-		lime: [24, 9, (x, y) => [[[x - 12, y - 4.5], [x + 12, y - 4.5]], [[x, y - 4.5], [x, y + 4.5]]]], dolomite: [24, 9, (x, y) => [[[x - 12, y - 4.5], [x + 12, y - 4.5]], [[x + 2, y - 4.5], [x - 2, y + 4.5]]]], salt: [13, 11, (x, y) => [[[x - 3, y], [x + 3, y]], [[x, y - 3], [x, y + 3]]]], gypsum: [14, 10, (x, y) => [[[x - 3, y + 3], [x + 3, y - 3]]]],
-		coal: [400, 400, () => []], till: [17, 11, (x, y, i) => i % 3 ? [[[x, y], [x + 0.9, y]]] : [[[x - 3, y + 2], [x, y - 3], [x + 3, y + 2], [x - 3, y + 2]]]], granite: [15, 12, (x, y) => [[[x - 3, y], [x + 3, y]], [[x, y - 3], [x, y + 3]]]], basalt: [15, 11, (x, y) => [[[x - 3, y - 3], [x, y + 3], [x + 3, y - 3]]]], gneiss: [22, 8, (x, y) => [[[x - 8, y], [x - 4, y - 2.5], [x, y], [x + 4, y + 2.5], [x + 8, y]]]], mantle: [400, 400, () => []], water: [400, 400, () => []],
-	};
-	function rock(points, kind) {
-		const [wide, high, draw] = MARKS[kind], xs = points.map(([x]) => x), ys = points.map(([, y]) => y), out = [];
-		if (points.length < 3) return '';
-		for (let row = 0, y = Math.floor(Math.min(...ys) / high) * high + high / 2; y < Math.max(...ys); y += high, row++) for (let i = 0, x = Math.floor(Math.min(...xs) / wide) * wide + (Math.round(y / high) % 2 ? wide / 2 : 0); x < Math.max(...xs) + wide; x += wide, i++) {
-			if (draw === 'round') { if ([[x - 5, y - 4], [x + 5, y - 4], [x + 5, y + 4], [x - 5, y + 4]].every(point => isIn(point, points))) out.push(`<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="5" ry="3.4" class="rock-mark"/>`); continue; }
-			for (const mark of draw(x, y, i + row)) if (mark.every(point => isIn(point, points))) out.push(path(mark, 'rock-mark'));
-		}
-		return path(points, `rock-${kind}`, true) + out.join('');
-	}
-	const slab = (x, y, wide, tall, kind) => rock([[x, y], [x + wide, y], [x + wide, y + tall], [x, y + tall]], kind);
-	const edgeOf = (points, name = 'rock-edge', closed = true) => path(points, name, closed);
-	// The part of a shape on one side of a line, where a·x + b·y ≥ c
-	function keep(points, a, b, c) {
-		const out = [], far = ([x, y]) => a * x + b * y - c;
-		points.forEach((point, i) => { const next = points[(i + 1) % points.length], one = far(point), two = far(next); if (one >= 0) out.push(point); if ((one > 0 && two < 0) || (one < 0 && two > 0)) out.push([point[0] + (next[0] - point[0]) * one / (one - two), point[1] + (next[1] - point[1]) * one / (one - two)]); });
-		return out;
-	}
-	const shift = (points, x, y) => points.map(([a, b]) => [a + x, b + y]);
+	const { clamp, path, line, text, rect, dot, svg, arrow, say, figures } = Draw, { rock, slab, edgeOf, keep, shift, wavy, beds, column } = Rocks;  // rocks.js, shared by the guides here
 
 	function inside({ km }) {
 		const middle = [150, 190], big = 172, size = depth => big * (1 - depth / 6371), half = (depth, look) => { const r = size(depth); return `<path d="M${middle[0] - r} ${middle[1]}A${r} ${r} 0 0 1 ${middle[0] + r} ${middle[1]}Z" class="${look}"/>`; }, turn = 1.02, at = depth => [middle[0] + size(depth) * Math.cos(turn), middle[1] - size(depth) * Math.sin(turn)], [x, y] = at(km);
@@ -67,21 +41,6 @@ const Figures = (function () {
 		return svg(340, 190, `Land ${say(high)} kilometres high, with crust ${say(high + bottom)} kilometres thick`, path([[0, ground + 20], [340, ground + 20], [340, 190], [0, 190]], 'shell-mantle', true) + rock([[0, ground], [110, ground], [130, ground - high * scale * 2.2], [210, ground - high * scale * 2.2], [230, ground], [340, ground], [340, ground + 35 * scale], [234, ground + 35 * scale], [212, ground + bottom * scale], [128, ground + bottom * scale], [106, ground + 35 * scale], [0, ground + 35 * scale]], 'granite') + (high ? text(170, ground + 26, `${say(high + bottom)} km thick`, 'on-pale') : '') + text(52, ground + 26, '35 km', 'on-pale') + text(38, 180, 'Mantle', 'on-pale') + (high ? text(236, Math.max(14, ground - high * scale * 2.2 + 8), `${say(high)} km high`, 'at-start') : ''));
 	}
 
-	// beds from the bottom up: [rock, thickness, coarseness 0 to 5, sign]
-	function beds({ beds: list, names = true, label = 'A stack of beds' }) {
-		const total = list.reduce((sum, [, thick]) => sum + thick, 0), tall = 196, scale = tall / total, left = 8, wide = coarse => 46 + coarse * 20;
-		let y = tall + 4;
-		const drawn = list.map(([kind, thick, coarse, sign]) => { const high = thick * scale, top = y - high, w = wide(coarse); y = top; return slab(left, top, w, high, kind) + edgeOf([[left, top], [left + w, top], [left + w, top + high], [left, top + high]]) + (names && sign ? text(left + w + 8, top + high / 2 + 4, sign, 'at-start') : ''); }).join('');
-		return svg(340, 222, `${label}, from the bottom up: ${list.map(([kind, , , sign]) => `${Earth.ROCKS[kind]}${sign ? ` with ${sign}` : ''}`).join(', ')}`, drawn + text(wide(0) + left - 20, 218, 'mud', 'small') + text(wide(3) + left - 12, 218, 'sand', 'small') + text(wide(5) + left - 4, 218, 'gravel', 'small'));
-	}
-
-	// layers: [{ rock, name, thick }] from the top down
-	function column({ layers, picked = -1, label = 'Layers of rock' }) {
-		const total = layers.reduce((sum, { thick }) => sum + thick, 0), tall = Math.max(200, layers.length * 15), scale = tall / total, last = [];
-		let y = 2;
-		return svg(340, tall + 4, `${label}, from the top down: ${layers.map(({ name }) => name).join(', ')}`, layers.map(({ rock: kind, name, thick }, i) => { const top = y, high = thick * scale; y += high; const at = Math.max((last.at(-1) ?? -9) + 13, top + high / 2 + 4); last.push(Math.min(at, tall - (layers.length - 1 - i) * 13)); return slab(6, top, 78, high, kind) + edgeOf([[6, top], [84, top], [84, top + high], [6, top + high]]) + (i === picked ? rect(3, top - 1, 84, high + 2, 'picked', 3) : '') + line(86, top + high / 2, 96, last[i] - 4, 'grid') + text(100, last[i], name, `at-start${i === picked ? ' strong' : ' small'}`); }).join(''));
-	}
-
 	// steps, in the order they happened: beds, tilt, dyke, fault, cover, valley. names puts letters on them
 	function cutaway({ steps, names = {} }) {
 		const done = name => steps.includes(name), before = (one, two) => done(one) && (!done(two) || steps.indexOf(one) < steps.indexOf(two)), covered = done('cover'), lean = done('tilt') ? 0.32 : 0, floor = 200, ground = covered ? 34 : 60, worn = 84, top = covered ? worn : ground, slide = [16, 44], cutLine = [1, -0.36, 146];  // the fault: x - 0.36y = 146
@@ -98,8 +57,6 @@ const Figures = (function () {
 				return svg(340, 204, `Rock layers cut open. In order: ${steps.map(step => ({ beds: 'the lower beds', tilt: 'tilting', dyke: 'a dyke', fault: 'a fault', cover: 'wearing down, and flat beds on top', valley: 'a valley' })[step]).join(', ')}`, lower + upper + (dykeMoved ? dykes + faultLine : faultLine + dykes) + (covered ? wornLine(cutCover) : '') + valley + line(0, ground, 340, ground, 'outline') + tag('beds', 40, 176) + tag('cover', 40, ground + 24) + tag('dyke', ...firstDyke) + tag('fault', 146 + 0.36 * 184, 184));
 		function wornLine(cut) { return cut ? wavy(0, 146 + 0.36 * worn, worn) + wavy(146 + 0.36 * (worn + slide[1]), 340, worn + slide[1]) : wavy(0, 340, worn); }
 	}
-	const wavy = (from, to, y) => { const count = Math.max(2, Math.round((to - from) / 4)); return path(Array.from({ length: count + 1 }, (_, i) => { const x = from + (to - from) * i / count; return [x, y + Math.sin(x / 6) * 2]; }), 'worn'); };
-
 	function gap({ kind }) {
 		const flat = (y, look) => slab(0, y, 340, 24, look), over = flat(14, 'mud') + flat(38, 'lime') + flat(62, 'sand');
 		const below = {

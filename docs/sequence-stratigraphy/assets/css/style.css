@@ -1,0 +1,17 @@
+/* The tool's own colours. look.js swaps in the site's when you come from raiwet.ca. The drawings' colours are in learn-parts.css, and the rocks' in the guides' rocks.css. */
+@layer tool {  /* after the shared layers, before states (see tool.css) */
+
+:where(html) { --brand: #1c5f7a; }
+@media (prefers-color-scheme: dark) { :where(html) { --brand: #8cd0ea; } }
+:where(html) { --stream: #1f78b4; }
+
+/* Where it was laid down, and the tracts. Pale, with dark marks, by day and by night */
+.plain { fill: #b9cf8f; } .shore { fill: #f3dc8c; } .shelf { fill: #b7c4cc; } .deep { fill: #8a99a6; } .floor { fill: #c9b8a6; }
+.tract-fall { fill: #ecb488; } .tract-low { fill: #f3dd8e; } .tract-rise { fill: #9fd0b4; } .tract-high { fill: #a9c4ec; }
+.faded { opacity: 0.22; } .gap-fill { fill: #ece8e2; } .mud-side { fill: #b9c4b0; }
+.time-line { fill: none; stroke: #4a4238; stroke-width: 0.6; opacity: 0.65; } .reflector { fill: none; stroke: #4a4238; stroke-width: 2; }
+.surface { fill: none; stroke: #b3261e; stroke-width: 3; } .outline-dark { fill: none; stroke: #3a332a; stroke-width: 1.4; }
+.shore-dot { fill: #3a332a; } .nothing { display: none; }
+.frame { fill: none; stroke: #3a332a; stroke-width: 1.3; } .grain-edge { stroke: #3a332a; stroke-width: 0.8; }
+.look-water { stroke: var(--stream); }
+}

@@ -1,0 +1,17 @@
+/* The tool's own colours. look.js swaps in the site's when you come from raiwet.ca. The drawings' colours are in learn-parts.css, and the rocks' in the guides' rocks.css. */
+@layer tool {  /* after the shared layers, before states (see tool.css) */
+
+:where(html) { --brand: #8a5a00; }
+@media (prefers-color-scheme: dark) { :where(html) { --brand: #f0c060; } }
+:where(html) { --stream: #1f78b4; }
+
+/* Grains, marks and burrows. Pale, with dark marks, by day and by night */
+.layer { fill: none; stroke: #6b5a36; stroke-width: 1.3; opacity: 0.8; } .layer-dark { fill: none; stroke: #4a3c22; stroke-width: 2; }
+.frame { fill: none; stroke: #3a332a; stroke-width: 1.6; }
+.grain { fill: #a27c33; } .scoop { fill: #dcb963; }
+.tube { stroke: #6e4a1c; stroke-width: 5; } .tube-wide { stroke: #8a6a3a; stroke-width: 13; } .tube-line { fill: none; stroke: #6e4a1c; stroke-width: 5; } .tube-end { fill: #6e4a1c; } .pellet { fill: #4a3012; }
+.lime-mud { fill: #a9bccb; } .shell { fill: #f1ead9; } .ring { fill: none; stroke: #6b5a36; stroke-width: 1.2; } .clear-cement { fill: #dfeaf2; } .coral { fill: none; stroke: #e0a58f; stroke-width: 11; }
+.shell-grain { fill: #f2dc94; } .pore { fill: #5f9cc4; } .hair { stroke: #5a4a3a; stroke-width: 1.1; }
+.potash { fill: #ee9a8c; }
+.look-water { stroke: var(--stream); }
+}
