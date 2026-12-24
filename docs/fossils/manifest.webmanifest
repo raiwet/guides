@@ -1,0 +1,29 @@
+{
+	"id": "/guides/fossils/",
+	"name": "Fossils Guide",
+	"short_name": "Fossils",
+	"description": "Learn fossils from scratch: how they form, how to tell what you’ve found, what they say about time and place, the great extinctions, and Saskatchewan’s own.",
+	"start_url": "/guides/fossils/",
+	"scope": "/guides/fossils/",
+	"display": "standalone",
+	"background_color": "#ffffff",
+	"theme_color": "#6b5a2e",
+	"icons": [
+		{
+			"src": "assets/png/icon.png",
+			"sizes": "192x192",
+			"type": "image/png"
+		},
+		{
+			"src": "assets/png/icon-512.png",
+			"sizes": "512x512",
+			"type": "image/png"
+		},
+		{
+			"src": "assets/png/icon-maskable.png",
+			"sizes": "512x512",
+			"type": "image/png",
+			"purpose": "maskable"
+		}
+	]
+}

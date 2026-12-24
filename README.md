@@ -12,13 +12,17 @@ Live at **[raiwet.ca/guides](https://raiwet.ca/guides/)**, served by GitHub Page
 | [Commodity Guide](https://raiwet.ca/guides/commodity/) | [about/commodity.md](about/commodity.md) |
 | [Computer Science Guide](https://raiwet.ca/guides/computer-science/) | [about/computer-science.md](about/computer-science.md) |
 | [Deposit Guide](https://raiwet.ca/guides/deposit/) | [about/deposit.md](about/deposit.md) |
+| [Dinosaurs Guide](https://raiwet.ca/guides/dinosaurs/) | [about/dinosaurs.md](about/dinosaurs.md) |
+| [Fossils Guide](https://raiwet.ca/guides/fossils/) | [about/fossils.md](about/fossils.md) |
 | [Geochemistry Guide](https://raiwet.ca/guides/geochemistry/) | [about/geochemistry.md](about/geochemistry.md) |
+| [Geologic Time Guide](https://raiwet.ca/guides/geologic-time/) | [about/geologic-time.md](about/geologic-time.md) |
 | [Geology Guide](https://raiwet.ca/guides/geology/) | [about/geology.md](about/geology.md) |
 | [Geomorphology Guide](https://raiwet.ca/guides/geomorphology/) | [about/geomorphology.md](about/geomorphology.md) |
 | [Geophysics Guide](https://raiwet.ca/guides/geophysics/) | [about/geophysics.md](about/geophysics.md) |
 | [Glacial Guide](https://raiwet.ca/guides/glacial/) | [about/glacial.md](about/glacial.md) |
 | [History Guide](https://raiwet.ca/guides/history/) | [about/history.md](about/history.md) |
 | [Igneous Guide](https://raiwet.ca/guides/igneous/) | [about/igneous.md](about/igneous.md) |
+| [Literature Guide](https://raiwet.ca/guides/literature/) | [about/literature.md](about/literature.md) |
 | [Logic Guide](https://raiwet.ca/guides/logic/) | [about/logic.md](about/logic.md) |
 | [Math Guide](https://raiwet.ca/guides/math/) | [about/math.md](about/math.md) |
 | [Metamorphic Guide](https://raiwet.ca/guides/metamorphic/) | [about/metamorphic.md](about/metamorphic.md) |
@@ -28,6 +32,7 @@ Live at **[raiwet.ca/guides](https://raiwet.ca/guides/)**, served by GitHub Page
 | [Political Science Guide](https://raiwet.ca/guides/political-science/) | [about/political-science.md](about/political-science.md) |
 | [Sedimentary Guide](https://raiwet.ca/guides/sedimentary/) | [about/sedimentary.md](about/sedimentary.md) |
 | [Sequence Stratigraphy Guide](https://raiwet.ca/guides/sequence-stratigraphy/) | [about/sequence-stratigraphy.md](about/sequence-stratigraphy.md) |
+| [Statistics Guide](https://raiwet.ca/guides/statistics/) | [about/statistics.md](about/statistics.md) |
 | [Structure Guide](https://raiwet.ca/guides/structure/) | [about/structure.md](about/structure.md) |
 
 ## Files
@@ -38,6 +43,7 @@ Live at **[raiwet.ca/guides](https://raiwet.ca/guides/)**, served by GitHub Page
 | `docs/assets/js/guides.js` | What's on that list. Add a new guide here |
 | `docs/assets/js/rocks.js`, `docs/assets/css/rocks.css` | Draws rock and beds the way geologists do. Shared by the Geology, Igneous, Sedimentary, Metamorphic and Sequence Stratigraphy Guides |
 | `docs/assets/js/heat.js` | How a dyke or sill cools, and heats what’s beside it. Shared by the Igneous and Metamorphic Guides |
+| `docs/assets/js/time.js`, `docs/assets/css/time.css` | The time chart: every age, its colours, and its drawings. Shared by the Geology, Geologic Time, Fossils and Dinosaurs Guides. When the world’s chart changes, change it here |
 | `docs/<guide>/` | One guide: its page, styles, scripts and icons. The folder's name is its address |
 | `about/<guide>.md` | What each of its files is for, and where its facts and numbers come from |
 | `tests/<guide>.spec.mjs` | Its tests |

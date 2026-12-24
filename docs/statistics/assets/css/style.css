@@ -1,0 +1,9 @@
+/* The tool's own colours. look.js swaps in the site's when you come from raiwet.ca. The drawings' colours are in learn-parts.css. */
+@layer tool {  /* after the shared layers, before states (see tool.css) */
+
+:where(html) { --brand: #5a3d99; }
+@media (prefers-color-scheme: dark) { :where(html) { --brand: #c3b0f2; } }
+/* A mark for the true value, and an interval that missed it */
+.look-plain { stroke: var(--text); stroke-dasharray: 5 3; } .true-line { fill: none; stroke: var(--text); stroke-width: 1.6; stroke-dasharray: 5 4; }
+.spread-line { fill: none; stroke: var(--brand); stroke-width: 4; stroke-linecap: round; opacity: 0.75; } .spread-line-missed { fill: none; stroke: var(--second); stroke-width: 4; stroke-linecap: round; }
+}

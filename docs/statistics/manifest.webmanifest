@@ -1,0 +1,29 @@
+{
+	"id": "/guides/statistics/",
+	"name": "Statistics Guide",
+	"short_name": "Statistics",
+	"description": "Learn statistics from scratch: sampling, averages, chance, error bars, tests, lines through data, and what they’re worth for assays and everyday claims.",
+	"start_url": "/guides/statistics/",
+	"scope": "/guides/statistics/",
+	"display": "standalone",
+	"background_color": "#ffffff",
+	"theme_color": "#5a3d99",
+	"icons": [
+		{
+			"src": "assets/png/icon.png",
+			"sizes": "192x192",
+			"type": "image/png"
+		},
+		{
+			"src": "assets/png/icon-512.png",
+			"sizes": "512x512",
+			"type": "image/png"
+		},
+		{
+			"src": "assets/png/icon-maskable.png",
+			"sizes": "512x512",
+			"type": "image/png",
+			"purpose": "maskable"
+		}
+	]
+}

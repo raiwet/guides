@@ -15,7 +15,7 @@
 //   trap        where oil and gas get caught
 //   cycle       the rock cycle, with one path picked out
 const Figures = (function () {
-	const { clamp, path, line, text, rect, dot, svg, arrow, say, figures } = Draw, { rock, slab, edgeOf, keep, shift, wavy, beds, column } = Rocks;  // rocks.js, shared by the guides here
+	const { clamp, path, line, text, rect, dot, svg, arrow, say, figures } = Draw, { rock, slab, edgeOf, keep, shift, wavy, beds, column } = Rocks, { spans } = Time.figures;  // rocks.js, shared by the guides here
 
 	function inside({ km }) {
 		const middle = [150, 190], big = 172, size = depth => big * (1 - depth / 6371), half = (depth, look) => { const r = size(depth); return `<path d="M${middle[0] - r} ${middle[1]}A${r} ${r} 0 0 1 ${middle[0] + r} ${middle[1]}Z" class="${look}"/>`; }, turn = 1.02, at = depth => [middle[0] + size(depth) * Math.cos(turn), middle[1] - size(depth) * Math.sin(turn)], [x, y] = at(km);
@@ -88,12 +88,6 @@ const Figures = (function () {
 		const fall = Math.tan(dip * Math.PI / 180), points = Array.from({ length: 61 }, (_, i) => { const x = 20 + i * 5, up = high(x); return [x, 104 + (Math.abs(dip) >= 89 ? 0 : clamp(up / (slope - fall), -900, 900))]; });
 		const half = list => keep(keep([...list.map(([x, y]) => [x, y - 11]), ...[...list].reverse().map(([x, y]) => [x, y + 11])], 0, 1, 4), 0, -1, -204);
 		return svg(340, 208, 'A bed crossing a valley, on a map', rect(0, 0, 340, 208, 'fill-faint', 8) + [half(points.slice(0, 31)), half(points.slice(30))].map(shape => path(shape, 'rock-lime rock-edge', true)).join('') + path([[170, 0], [170, 208]], 'series stream') + arrow(170, 150, 170, 190, 'look-water') + text(182, 200, 'downstream', 'over small at-start'));
-	}
-
-	// rows: [{ name, from, to, look }] in millions of years, older at the left
-	function spans({ rows, from, to, shade }) {
-		const left = 104, wide = 226, X = at => left + (from - at) / (from - to) * wide, high = 28, tall = rows.length * high + 26, ticks = Draw.steps(to, from, 4);
-		return svg(340, tall, rows.map(({ name, from: a, to: b }) => `${name}, ${say(a)} to ${say(b)} million years ago`).join('. '), (shade ? rect(X(shade[0]), 0, X(shade[1]) - X(shade[0]), tall - 22, 'fill-soft') : '') + ticks.map(tick => line(X(tick), 0, X(tick), tall - 22, 'grid') + text(X(tick), tall - 7, say(tick), 'small')).join('') + rows.map(({ name, from: a, to: b, look = 'fill-main' }, i) => text(left - 8, i * high + 19, name, 'bar-name at-end') + rect(X(a), i * high + 8, Math.max(3, X(b) - X(a)), 13, look, 6)).join(''));
 	}
 
 	function calendar({ at }) {

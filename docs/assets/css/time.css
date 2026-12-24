@@ -1,0 +1,54 @@
+/* The time chart's own colours, for time.js: the ones geologists use on maps, from the Commission for the Geological Map of the World.
+   Each name's words are black or white, whichever is easier to read on it. Loaded before a guide's own style.css */
+@layer parts {
+
+.time-hadean { fill: #ae027e; } .figure .time-hadean-name { fill: #ffffff; font-weight: 600; }
+.time-archean { fill: #f0047f; } .figure .time-archean-name { fill: #ffffff; font-weight: 600; }
+.time-proterozoic { fill: #f73563; } .figure .time-proterozoic-name { fill: #1f1a14; font-weight: 600; }
+.time-phanerozoic { fill: #9ad9dd; } .figure .time-phanerozoic-name { fill: #1f1a14; font-weight: 600; }
+.time-eoarchean { fill: #da037f; } .figure .time-eoarchean-name { fill: #ffffff; font-weight: 600; }
+.time-paleoarchean { fill: #f4449f; } .figure .time-paleoarchean-name { fill: #1f1a14; font-weight: 600; }
+.time-mesoarchean { fill: #f768a9; } .figure .time-mesoarchean-name { fill: #1f1a14; font-weight: 600; }
+.time-neoarchean { fill: #f99bc1; } .figure .time-neoarchean-name { fill: #1f1a14; font-weight: 600; }
+.time-paleoproterozoic { fill: #f74370; } .figure .time-paleoproterozoic-name { fill: #1f1a14; font-weight: 600; }
+.time-mesoproterozoic { fill: #fdb462; } .figure .time-mesoproterozoic-name { fill: #1f1a14; font-weight: 600; }
+.time-neoproterozoic { fill: #feb342; } .figure .time-neoproterozoic-name { fill: #1f1a14; font-weight: 600; }
+.time-paleozoic { fill: #99c08d; } .figure .time-paleozoic-name { fill: #1f1a14; font-weight: 600; }
+.time-mesozoic { fill: #67c5ca; } .figure .time-mesozoic-name { fill: #1f1a14; font-weight: 600; }
+.time-cenozoic { fill: #f2f91d; } .figure .time-cenozoic-name { fill: #1f1a14; font-weight: 600; }
+.time-siderian { fill: #f74f7c; } .figure .time-siderian-name { fill: #1f1a14; font-weight: 600; }
+.time-rhyacian { fill: #f75b89; } .figure .time-rhyacian-name { fill: #1f1a14; font-weight: 600; }
+.time-orosirian { fill: #f76898; } .figure .time-orosirian-name { fill: #1f1a14; font-weight: 600; }
+.time-statherian { fill: #f875a7; } .figure .time-statherian-name { fill: #1f1a14; font-weight: 600; }
+.time-calymmian { fill: #fdc07a; } .figure .time-calymmian-name { fill: #1f1a14; font-weight: 600; }
+.time-ectasian { fill: #fdcc8a; } .figure .time-ectasian-name { fill: #1f1a14; font-weight: 600; }
+.time-stenian { fill: #fed99a; } .figure .time-stenian-name { fill: #1f1a14; font-weight: 600; }
+.time-tonian { fill: #febf4e; } .figure .time-tonian-name { fill: #1f1a14; font-weight: 600; }
+.time-cryogenian { fill: #fecc5c; } .figure .time-cryogenian-name { fill: #1f1a14; font-weight: 600; }
+.time-ediacaran { fill: #fed96a; } .figure .time-ediacaran-name { fill: #1f1a14; font-weight: 600; }
+.time-cambrian { fill: #7fa056; } .figure .time-cambrian-name { fill: #1f1a14; font-weight: 600; }
+.time-ordovician { fill: #009270; } .figure .time-ordovician-name { fill: #1f1a14; font-weight: 600; }
+.time-silurian { fill: #b3e1b6; } .figure .time-silurian-name { fill: #1f1a14; font-weight: 600; }
+.time-devonian { fill: #cb8c37; } .figure .time-devonian-name { fill: #1f1a14; font-weight: 600; }
+.time-carboniferous { fill: #67a599; } .figure .time-carboniferous-name { fill: #1f1a14; font-weight: 600; }
+.time-permian { fill: #f04028; } .figure .time-permian-name { fill: #1f1a14; font-weight: 600; }
+.time-triassic { fill: #812b92; } .figure .time-triassic-name { fill: #ffffff; font-weight: 600; }
+.time-jurassic { fill: #34b2c9; } .figure .time-jurassic-name { fill: #1f1a14; font-weight: 600; }
+.time-cretaceous { fill: #7fc64e; } .figure .time-cretaceous-name { fill: #1f1a14; font-weight: 600; }
+.time-paleogene { fill: #fd9a52; } .figure .time-paleogene-name { fill: #1f1a14; font-weight: 600; }
+.time-neogene { fill: #ffe619; } .figure .time-neogene-name { fill: #1f1a14; font-weight: 600; }
+.time-quaternary { fill: #f9f97f; } .figure .time-quaternary-name { fill: #1f1a14; font-weight: 600; }
+.time-mississippian { fill: #678f66; } .figure .time-mississippian-name { fill: #1f1a14; font-weight: 600; }
+.time-pennsylvanian { fill: #99c2b5; } .figure .time-pennsylvanian-name { fill: #1f1a14; font-weight: 600; }
+.time-paleocene { fill: #fda75f; } .figure .time-paleocene-name { fill: #1f1a14; font-weight: 600; }
+.time-eocene { fill: #fdb46c; } .figure .time-eocene-name { fill: #1f1a14; font-weight: 600; }
+.time-oligocene { fill: #fdc07a; } .figure .time-oligocene-name { fill: #1f1a14; font-weight: 600; }
+.time-miocene { fill: #ffff00; } .figure .time-miocene-name { fill: #1f1a14; font-weight: 600; }
+.time-pliocene { fill: #ffff99; } .figure .time-pliocene-name { fill: #1f1a14; font-weight: 600; }
+.time-pleistocene { fill: #fff2ae; } .figure .time-pleistocene-name { fill: #1f1a14; font-weight: 600; }
+.time-holocene { fill: #fef2e0; } .figure .time-holocene-name { fill: #1f1a14; font-weight: 600; }
+
+.time-edge { stroke: #3a332a; stroke-width: 0.8; } .time-blank { fill: #ffffff; }
+.time-picked { fill: none; stroke: var(--second); stroke-width: 3; }
+
+}

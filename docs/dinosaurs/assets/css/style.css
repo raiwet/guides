@@ -1,0 +1,12 @@
+/* The tool's own colours. look.js swaps in the site's when you come from raiwet.ca. The drawings' colours are in learn-parts.css. */
+@layer tool {  /* after the shared layers, before states (see tool.css) */
+
+:where(html) { --brand: #2f6b3f; }
+@media (prefers-color-scheme: dark) { :where(html) { --brand: #8fd3a0; } }
+/* The dinosaurs. Near side, far side, and extras like plates and frills */
+.dino { fill: var(--brand); } .dino-far { fill: var(--brand); opacity: 0.55; } .dino-2 { fill: var(--second); } .dino-2-far { fill: var(--second); opacity: 0.55; }
+.eye { fill: var(--bg); } .person { fill: var(--text); } .ground { stroke: var(--muted, #888); stroke-width: 1.4; fill: none; }
+.track { fill: var(--brand); } .bone-pale { fill: #eadfc8; stroke: #3a332a; stroke-width: 1.8; stroke-linejoin: round; } .bone-dark { fill: #cdb68d; stroke: #3a332a; stroke-width: 1.8; stroke-linejoin: round; } .bone-hole { fill: #3a332a; }
+.pubis { fill: var(--second); stroke: #3a332a; stroke-width: 1.8; stroke-linejoin: round; }
+.crease { fill: none; stroke: #3a332a; stroke-width: 1.4; stroke-linecap: round; }
+}

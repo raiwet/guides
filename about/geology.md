@@ -14,7 +14,7 @@ Live at **[raiwet.ca/guides/geology](https://raiwet.ca/guides/geology/)**.
 | --- | --- |
 | `docs/geology/index.html` | The page, and the Guide |
 | `docs/geology/assets/css/style.css` | This tool's own colours, and the rocks' |
-| `docs/geology/assets/js/time.js` | Geological time, what happened when, and how rocks are dated |
+| `docs/assets/js/time.js` | Geological time, what happened when, and how rocks are dated. Shared by the guides |
 | `docs/geology/assets/js/earth.js` | The Earth's layers, plates, earthquakes, grains, places and rocks |
 | `docs/geology/assets/js/saskatchewan.js` | The layers under southern Saskatchewan |
 | `docs/geology/assets/js/figures.js` | The drawings. Rock and beds come from `docs/assets/js/rocks.js`, shared by the guides here |

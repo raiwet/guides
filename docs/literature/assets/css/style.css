@@ -1,0 +1,10 @@
+/* The tool's own colours. look.js swaps in the site's when you come from raiwet.ca. The drawings' colours are in learn-parts.css. */
+@layer tool {  /* after the shared layers, before states (see tool.css) */
+
+:where(html) { --brand: #8a2f3a; }
+@media (prefers-color-scheme: dark) { :where(html) { --brand: #f0a7ae; } }
+/* A poem, line by line, with what was found in it */
+.verse { margin: 1rem 0; padding: 0; list-style: none; font-size: 1rem; line-height: 1.5; } .verse li { display: grid; grid-template-columns: 1.6rem minmax(0, 1fr) 2rem; gap: 0.5rem; padding: 0.15rem 0; } .verse .gap { height: 0.8rem; }
+.verse b { color: var(--brand); } .verse .count { color: var(--muted); font-variant-numeric: tabular-nums; text-align: right; }
+.stress { fill: var(--brand); font-weight: 700; } .slack { fill: var(--text); } .foot-line { stroke: var(--text); stroke-width: 1; opacity: 0.35; fill: none; }
+}

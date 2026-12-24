@@ -1,0 +1,13 @@
+/* The tool's own colours. look.js swaps in the site's when you come from raiwet.ca. The drawings' colours are in learn-parts.css. */
+@layer tool {  /* after the shared layers, before states (see tool.css) */
+
+:where(html) { --brand: #6b5a2e; }
+@media (prefers-color-scheme: dark) { :where(html) { --brand: #dcc68a; } }
+/* The fossils. Pale, with dark lines, by day and by night */
+.shell { fill: #eadfc8; stroke: #3a332a; stroke-width: 1.8; stroke-linejoin: round; } .shell-dark { fill: #c9b48c; stroke: #3a332a; stroke-width: 1.5; stroke-linejoin: round; }
+.crease { fill: none; stroke: #3a332a; stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; } .crease-bold { fill: none; stroke: #3a332a; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.hole { fill: #3a332a; } .bed { fill: #cfc6b8; } .bed-2 { fill: #b9ae9c; }
+.mirror { fill: none; stroke: var(--second); stroke-width: 2.4; stroke-dasharray: 6 5; }
+.amber { fill: #e8a33c; stroke: #3a332a; stroke-width: 1.8; } .gold .shell { fill: #e3c04a; }
+.heat-1 { fill: #f3e2a6; stroke: #8a7a62; stroke-width: 3; } .heat-2 { fill: #e0c48c; stroke: #8a7a62; stroke-width: 3; } .heat-3 { fill: #b98f58; stroke: #8a7a62; stroke-width: 3; } .heat-4 { fill: #7a5632; stroke: #8a7a62; stroke-width: 3; } .heat-5 { fill: #40301f; stroke: #8a7a62; stroke-width: 3; } .heat-6 { fill: #191613; stroke: #8a7a62; stroke-width: 3; }
+}

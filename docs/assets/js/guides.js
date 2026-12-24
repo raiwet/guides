@@ -16,7 +16,10 @@ const guides = [
 	// The Earth
 	{ name: "Commodity Guide", folder: "commodity", group: "earth", text: "What gets mined and why: how it’s dug up, refined, priced and sold, and what a mine really gets paid. Lessons, practice, and 37 commodities to look up." },
 	{ name: "Deposit Guide", folder: "deposit", group: "earth", text: "How ore deposits form, what each kind looks like, and where each metal comes from. Lessons, practice, and pages to look things up." },
+	{ name: "Dinosaurs Guide", folder: "dinosaurs", group: "earth", text: "What counts as a dinosaur, how they’re related, and how we know their size, speed and colour. Look one up, stand two side by side, and meet Scotty." },
+	{ name: "Fossils Guide", folder: "fossils", group: "earth", text: "How fossils form, how to tell what you’ve found, dating a bed by what’s in it, the great extinctions, and Saskatchewan’s own finds." },
 	{ name: "Geochemistry Guide", folder: "geochemistry", group: "earth", text: "Learn geochemistry from scratch, practise it, and use it: drill intercepts, spider plots, alteration, lab checks and more." },
+	{ name: "Geologic Time Guide", folder: "geologic-time", group: "earth", text: "The whole time chart: the names and how to remember them, how the ages were worked out, and what was happening in Saskatchewan at any time." },
 	{ name: "Geology Guide", folder: "geology", group: "earth", text: "Learn geology from scratch, practise it, and use it: plates, rocks, deep time, maps, and what’s under Saskatchewan. A good place to start." },
 	{ name: "Geomorphology Guide", folder: "geomorphology", group: "earth", text: "Learn why land looks the way it does, practise it, and use it: slopes, rivers, wind, coasts, ice, and reading maps and lidar." },
 	{ name: "Geophysics Guide", folder: "geophysics", group: "earth", text: "Learn geophysics from scratch, practise it, and use it: picking a survey, magnetics, gravity, seismic, well logs and lag." },
@@ -35,10 +38,12 @@ const guides = [
 	{ name: "Logic Guide", folder: "logic", group: "science", text: "Learn logic from scratch, practise it, and use it: arguments, truth tables, proofs, fallacies and weighing evidence." },
 	{ name: "Math Guide", folder: "math", group: "science", text: "Learn math from scratch, practise it, and use it: percents, equations, triangles, statistics, calculus and linear algebra." },
 	{ name: "Physics Guide", folder: "physics", group: "science", text: "Learn physics from scratch, practise it, and use it: motion, slopes, pressure, waves, light, circuits and half-lives." },
+	{ name: "Statistics Guide", folder: "statistics", group: "science", text: "Learn statistics from scratch: fair samples, error bars, tests, lines through data, and assay checks. Tools to run the numbers on your own data." },
 
 	// People and ideas
 	{ name: "Canada Guide", folder: "canada", group: "people", text: "Learn about Canada from scratch, practise it, and look things up: the land, the people, the history, and how it’s run." },
 	{ name: "History Guide", folder: "history", group: "people", text: "Learn world history from scratch, practise it, and use it: how we know, the long view, empires, revolutions and wars." },
+	{ name: "Literature Guide", folder: "literature", group: "people", text: "Read stories, poems and plays more closely: plot, voice, figures of speech, metre and rhyme, and Canada’s own books. Paste in a poem to see how it’s built." },
 	{ name: "Philosophy Guide", folder: "philosophy", group: "people", text: "Learn philosophy from scratch, practise it, and use it: knowing, minds, free will, right and wrong, and how to live." },
 	{ name: "Political Science Guide", folder: "political-science", group: "people", text: "Learn political science from scratch, practise it, and use it: power, ideologies, voting systems, polls, coalitions and games." },
 ];

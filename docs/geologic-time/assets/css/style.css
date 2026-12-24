@@ -1,0 +1,8 @@
+/* The tool's own colours. look.js swaps in the site's when you come from raiwet.ca. The drawings' colours are in learn-parts.css. */
+@layer tool {  /* after the shared layers, before states (see tool.css) */
+
+:where(html) { --brand: #7a4a1f; }
+@media (prefers-color-scheme: dark) { :where(html) { --brand: #eab98a; } }
+/* Which way the Earth's magnetism pointed */
+.normal { fill: #2b2620; } .flipped { fill: #ffffff; } .magnet-edge { fill: none; stroke: #3a332a; stroke-width: 1; }
+}

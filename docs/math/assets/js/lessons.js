@@ -118,6 +118,7 @@ const Lessons = (function () {
 				{ explore: 'bell', start: { spread: 5, away: 1 } },
 				{ text: 'When lots of small, separate things add up, you get this <b>bell curve</b>. The numbers to remember are <b>68, 95 and 99.7</b>: the percent within one, two and three standard deviations.' },
 				{ list: ['<b>Not everything is a bell.</b> Assays, incomes and river floods have a long tail on one side. Try taking logs first.', '<b>More samples, a better average.</b> Its error shrinks with the square root: four times the samples for half the error.', '<b>Two things that rise together</b> may have nothing to do with each other. Look for what’s behind both.'] },
+				{ text: 'There’s much more in the <a href="/guides/statistics/">Statistics Guide</a>: error bars, tests, and tools for your own numbers.' },
 			], check: { ask: 'A lab standard averages 5.0, with a standard deviation of 0.1. Today it reads 5.35. What do you think?', choices: [['Something’s wrong', true, 'That’s 3.5 standard deviations away. It should almost never happen.'], ['It’s fine', false, 'Only about 1 in 2,000 would be that far out.'], ['The average has changed to 5.35', false, 'One reading can’t tell you that. Run it again.']] }, practice: ['bell'], tool: 'numbers' },
 		] },
 		{ title: 'Calculus', lessons: [

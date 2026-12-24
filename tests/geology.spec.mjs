@@ -3,7 +3,7 @@ import { test, expect } from './.site/tests/kit/common.mjs';
 import { load, guideTests, tool, type, pick } from './.site/tests/kit/guide.mjs';
 
 const DOCS = '../docs/geology';
-const made = await load(['../../../assets/js/rocks', 'time', 'earth', 'saskatchewan', 'figures', 'practice', 'explorers', 'lessons'], 'Rocks, Time, Earth, Saskatchewan, Figures, Practice, Explorers, Lessons', DOCS), { Rocks, Time, Earth, Saskatchewan } = made;
+const made = await load(['../../../assets/js/rocks', '../../../assets/js/time', 'earth', 'saskatchewan', 'figures', 'practice', 'explorers', 'lessons'], 'Rocks, Time, Earth, Saskatchewan, Figures, Practice, Explorers, Lessons', DOCS), { Rocks, Time, Earth, Saskatchewan } = made;
 const TOOLS = ['time', 'date', 'layers', 'grain', 'plates', 'quake', 'flow'];
 guideTests({ name: 'Geology Guide', docs: DOCS, made, tools: TOOLS, examples: TOOLS.filter(name => name !== 'layers') });
 

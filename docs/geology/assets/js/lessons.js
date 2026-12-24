@@ -109,12 +109,14 @@ const Lessons = (function () {
 				{ explore: 'overlap', start: { second: 430, third: 400 } },
 				{ text: 'Drillers use tiny ones. <b>Conodonts, foraminifera and pollen</b> are small enough to survive in cuttings. Conodonts even change colour with heat, which shows if a rock got hot enough to make oil.' },
 				{ text: 'Matching beds from place to place is called <b>correlation</b>. Fossils, ash beds and well logs all do it. The shapes of the logs are in the <a href="/guides/geophysics/">Geophysics Guide</a>.' },
+				{ text: 'To tell what you’ve found, see the <a href="/guides/fossils/">Fossils Guide</a>.' },
 			], check: { ask: 'What makes a good index fossil?', choices: [['It lived everywhere, for a short time', true, 'Then it pins down the time, wherever you are.'], ['It lived for a very long time', false, 'Then it could be from any of it.'], ['It’s rare', false, 'You’d never find it.']] }, practice: ['fossils'] },
 			{ id: 'time', title: 'Four and a half billion years', about: 'The names, and what happened when', parts: [
 				{ text: 'Time is split into <b>eons</b>, then <b>eras</b>, then <b>periods</b>. Each line is drawn where life changed, usually after something terrible.' },
 				{ explore: 'history', start: { step: 11 } },
 				{ list: ['<b>Precambrian:</b> the first 88% of it. The Shield, and most of its gold, nickel and iron', '<b>Paleozoic,</b> “old life”: 539 to 252 million years ago. Sea life, fish, forests. Potash', '<b>Mesozoic,</b> “middle life”: 252 to 66. Dinosaurs. The Prairie shales', '<b>Cenozoic,</b> “new life”: 66 to now. Mammals, and the ice ages'] },
 				{ text: 'You don’t need all the names. For Saskatchewan, know <b>Precambrian, Cambrian, Ordovician, Silurian, Devonian, Mississippian, Jurassic, Cretaceous</b> and <b>Quaternary</b>, in that order.' },
+				{ text: 'The <a href="/guides/geologic-time/">Geologic Time Guide</a> goes through it period by period, with a way to remember them.' },
 			], check: { ask: 'About how much of the Earth’s history is Precambrian?', choices: [['Nearly nine-tenths', true, 'Everything with shells, bones or leaves you can easily see fits in the last eighth.'], ['About half', false, 'More. It goes from 4.6 billion to 539 million years ago.'], ['About a tenth', false, 'Other way around.']] }, practice: ['period'], tool: 'time' },
 		] },
 		{ title: 'Maps and holes', lessons: [
