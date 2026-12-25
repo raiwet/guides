@@ -59,7 +59,7 @@ const Lessons = (function () {
 				{ text: 'But strong rock can make bad ground. <b>It’s the cracks that fail.</b> So for engineers, log how many sets there are, how far apart, how rough, and what’s on them.' },
 				{ explore: 'mass', start: { rqd: 70, sets: '9', coat: '1' } },
 				{ text: 'Two scores add all this up. <b>RMR</b> goes to 100, by adding points. <b>Q</b> multiplies and divides, and each ten times is a step. From core, you leave out water and stress, and call it <b>Q′</b> (Q prime).' },
-				{ text: 'You won’t design a mine from it. But a mine can’t be designed without it, and <b>nobody can go back and measure it</b> once the core’s cut. So do it in early holes, too.' },
+				{ text: 'You won’t design a mine from it. But a mine can’t be designed without it, and <b>nobody can go back and measure it</b> once the core’s cut. So do it in early holes, too. Rusty cracks and lost water matter as well: the <a href="/guides/hydrogeology/">Hydrogeology Guide</a> says why.' },
 			], check: { ask: 'Granite you can’t break with a hammer, but three sets of cracks with soft clay on them. How’s the ground?', choices: [['Poor. It’ll slide on the clay', true, 'The rock’s strong, and the blocks still fall.'], ['Excellent. It’s granite', false, 'The rock is. The ground isn’t.'], ['It depends on the colour', false, 'Not this time.']] }, practice: ['strong', 'mass'], tool: 'mass' },
 		] },
 		{ title: 'Describing the rock', lessons: [

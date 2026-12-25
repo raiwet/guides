@@ -1,0 +1,39 @@
+/* The tool's own colours. look.js swaps in the site's when you come from raiwet.ca. The drawings' colours are in learn-parts.css, and the rocks' in the guides' rocks.css. */
+@layer tool {  /* after the shared layers, before states (see tool.css) */
+
+:where(html) { --brand: #1d6a86; }
+@media (prefers-color-scheme: dark) { :where(html) { --brand: #8fd0ea; } }
+
+.land { fill: #ddcba8; }
+/* These stay the same at night, because the ground under them does */
+.rust { stroke: #a8480f; }
+.water-line { stroke: #17587a; }
+.press-line { stroke: #a8480f; stroke-width: 1.8; stroke-dasharray: 5 4; }
+.wet { fill: #a9d3ea; }
+.wet-over { fill: #4aa3cf; fill-opacity: 0.3; }
+.creek { fill: #2f86b8; }
+.pipe { fill: #6d747a; }
+.picked-pipe { fill: var(--second); }
+.pipe-water { fill: #2f86b8; }
+.pipe-screen { fill: none; stroke: #1f1a14; stroke-width: 1.4; stroke-dasharray: 2 2; }
+.spray { stroke: #2f86b8; stroke-width: 2.4; }
+.grain { fill: #c9b48c; }
+.cement { fill: #97876a; }
+.gap-line { stroke: #2f86b8; stroke-width: 5; }
+.map-edge { stroke: color-mix(in srgb, var(--text) 30%, var(--bg)); stroke-width: 1.4; }
+.series.thin { stroke-width: 1.6; }
+.series.thick { stroke-width: 4; }
+.steel { fill: #596067; }
+.grout { fill: #8f8a80; }
+.pack { fill: #f6eeda; }
+.screen { fill: #2f86b8; }
+.inside { fill: var(--bg); }
+.slot { stroke: #1f1a14; stroke-width: 1.4; }
+.cable { stroke: #1f1a14; stroke-width: 1.6; }
+.pointer { stroke: color-mix(in srgb, var(--text) 45%, var(--bg)); stroke-width: 1.2; }
+.tank { fill: #596067; }
+.oil { fill: #3b3630; }
+.faint-plume { fill: #7a4a2b; fill-opacity: 0.38; }
+.stiff-shape { fill: color-mix(in srgb, var(--brand) 40%, var(--bg)); stroke: var(--brand); stroke-width: 2.2; }
+.figure .over-pale { stroke: #f3ead6; stroke-width: 3; paint-order: stroke; }
+}

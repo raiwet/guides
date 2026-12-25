@@ -27,6 +27,7 @@ const guides = [
 	{ name: "Geomorphology", folder: "geomorphology", group: "earth", text: "Learn why land looks the way it does, practise it, and use it: slopes, rivers, wind, coasts, ice, and reading maps and lidar." },
 	{ name: "Geophysics", folder: "geophysics", group: "earth", text: "Learn geophysics from scratch, practise it, and use it: picking a survey, magnetics, gravity, seismic, well logs and lag." },
 	{ name: "Glacial", folder: "glacial", group: "earth", text: "Teaches you to read glacial deposits: till, outwash, lake beds and more. What to look at, what each clue means, how to write it up, and cases to practise on." },
+	{ name: "Hydrogeology", folder: "hydrogeology", group: "earth", text: "How water sits in the ground and moves through it: aquifers, head, wells, pumping tests, what’s in the water, spills, mines, and Saskatchewan’s rules. With tools for the sums." },
 	{ name: "Igneous", folder: "igneous", group: "earth", text: "Why rock melts, what grows as it cools, textures, volcanoes, and what each rock says about where it formed. Lessons, practice, and tools for the sums." },
 	{ name: "Metamorphic", folder: "metamorphic", group: "earth", text: "What heat and pressure do to rock, and how to tell how deep and hot it’s been: slate to gneiss, facies, garnets and baked rims." },
 	{ name: "Mineralogy", folder: "mineralogy", group: "earth", text: "Learn mineralogy, crystallography and optical mineralogy from scratch, practise them, and use them: silicates and clays, X-ray lines, thin sections and formulas." },

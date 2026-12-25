@@ -26,6 +26,7 @@ Live at **[raiwet.ca/guides](https://raiwet.ca/guides/)**, served by GitHub Page
 | [Geophysics Guide](https://raiwet.ca/guides/geophysics/) | [about/geophysics.md](about/geophysics.md) |
 | [Glacial Guide](https://raiwet.ca/guides/glacial/) | [about/glacial.md](about/glacial.md) |
 | [History Guide](https://raiwet.ca/guides/history/) | [about/history.md](about/history.md) |
+| [Hydrogeology Guide](https://raiwet.ca/guides/hydrogeology/) | [about/hydrogeology.md](about/hydrogeology.md) |
 | [Igneous Guide](https://raiwet.ca/guides/igneous/) | [about/igneous.md](about/igneous.md) |
 | [Indigenous History Guide](https://raiwet.ca/guides/indigenous-history/) | [about/indigenous-history.md](about/indigenous-history.md) |
 | [Literature Guide](https://raiwet.ca/guides/literature/) | [about/literature.md](about/literature.md) |
@@ -52,8 +53,8 @@ Live at **[raiwet.ca/guides](https://raiwet.ca/guides/)**, served by GitHub Page
 | --- | --- |
 | `docs/index.html` | The list of guides |
 | `docs/assets/js/guides.js` | What's on that list. Add a new guide here |
-| `docs/assets/js/rocks.js`, `docs/assets/css/rocks.css` | Draws rock and beds the way geologists do. Shared by the Drilling and Core Logging, Geology, Igneous, Sedimentary, Metamorphic, Petroleum Geology, Sequence Stratigraphy and Well-Site Guides |
-| `docs/assets/js/amounts.js` | Reads big typed numbers, where a comma is for thousands. Shared by the Drill Planning, Resource Estimation, Small Business and Well-Site Guides |
+| `docs/assets/js/rocks.js`, `docs/assets/css/rocks.css` | Draws rock and beds the way geologists do. Shared by the Drilling and Core Logging, Geology, Hydrogeology, Igneous, Sedimentary, Metamorphic, Petroleum Geology, Sequence Stratigraphy and Well-Site Guides |
+| `docs/assets/js/amounts.js` | Reads big typed numbers, where a comma is for thousands. Shared by the Drill Planning, Hydrogeology, Resource Estimation, Small Business and Well-Site Guides |
 | `docs/assets/js/geometry.js` | The maths of planes, lines and core. Shared by the Structure and Drill Planning Guides |
 | `docs/assets/js/dollars.js`, `docs/assets/css/dollars.css` | Draws money: who has what share, and what’s added and taken off. Shared by the Mining Finance and Small Business Guides |
 | `docs/assets/js/heat.js` | How a dyke or sill cools, and heats what’s beside it. Shared by the Igneous and Metamorphic Guides |

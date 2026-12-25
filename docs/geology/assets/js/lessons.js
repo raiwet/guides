@@ -159,6 +159,7 @@ const Lessons = (function () {
 				{ text: 'An <b>aquifer</b> gives water, and an <b>aquitard</b> holds it back. On the Prairies, that’s usually sand and gravel between sheets of till.' },
 				{ text: 'The rule is <b>Darcy’s law</b>: flow = how easily it moves × how steep the water table is. Divide by the pores to get how fast the water itself travels, which is what matters if something spills.' },
 				{ text: 'If an aquifer dips under a seal, its water can be under pressure. Drill in, and it rises on its own. That’s an <b>artesian</b> well, and a rig has to be ready for it.' },
+				{ text: 'There’s a whole <a href="/guides/hydrogeology/">Hydrogeology Guide</a> on wells, pumping, and what’s in the water.' },
 			], check: { ask: 'Clay is half water. Why won’t a well in it work?', choices: [['The gaps are too small to let it move', true, 'High porosity, very low permeability.'], ['The water’s too salty', false, 'It might be, but that isn’t why it won’t flow.'], ['Clay has no gaps', false, 'It has plenty. They’re just tiny.']] }, practice: ['water'], tool: 'flow' },
 			{ id: 'oil', title: 'Oil and gas', about: 'Four things that all have to be there', parts: [
 				{ list: ['<b>Source:</b> black shale, full of dead sea life. It has to be cooked at roughly 60 to 120 °C to make oil, and hotter for gas.', '<b>Reservoir:</b> rock with connected gaps, like sand or dolomite', '<b>Seal:</b> shale, salt or anhydrite on top', '<b>Trap:</b> a shape that stops it from leaking up and away'] },

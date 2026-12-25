@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<!--
+	Hydrogeology Guide: raiwet.ca/guides/hydrogeology/
+	Learn how groundwater works: where it is, how it moves, wells and pumping tests, what's dissolved in it,
+	how it gets dirty and gets cleaned, water in mines and pits, and Saskatchewan's aquifers and rules.
+	Practise it, and do the sums.
+
+	Everything happens on your device. Nothing is sent, and the Content-Security-Policy below
+	stops the page from making data requests. Lessons done, scores and what's typed in are kept
+	on this device.
+
+	The facts, limits and words are in ground.js, the sums in water.js, the drawings in figures.js, the
+	lessons in lessons.js (and what you play with in them in explorers.js), the problems in practice.js, and
+	the tools in app.js. The lessons, practice and tabs are the shared learn.js and learn-parts.js.
+-->
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; worker-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+		<title>Hydrogeology Guide</title>
+		<meta name="description" content="How water sits in the ground and moves through it, from scratch: aquifers, head, Darcy’s law, wells, pumping tests, water chemistry, contamination, mine water, and Saskatchewan’s aquifers and rules.">
+		<!-- How the link looks when shared (Teams, Outlook, Messages, LinkedIn…) -->
+		<meta property="og:type" content="website">
+		<meta property="og:site_name" content="Michael Raiwet">
+		<meta property="og:locale" content="en_CA">
+		<meta property="og:url" content="https://raiwet.ca/guides/hydrogeology/">
+		<meta property="og:title" content="Hydrogeology Guide">
+		<meta property="og:description" content="How water sits in the ground and moves through it, from scratch: aquifers, head, Darcy’s law, wells, pumping tests, water chemistry, contamination, mine water, and Saskatchewan’s aquifers and rules.">
+		<meta property="og:image" content="https://raiwet.ca/guides/hydrogeology/assets/png/share.png">
+		<meta property="og:image:width" content="1200">
+		<meta property="og:image:height" content="630">
+		<meta property="og:image:alt" content="Hydrogeology Guide icon">
+		<meta name="twitter:card" content="summary_large_image">
+
+		<link rel="icon" type="image/png" sizes="192x192" href="assets/png/icon.png">  <!-- home screens need a PNG -->
+		<link rel="icon" type="image/svg+xml" href="assets/svg/icon.svg">
+		<link rel="apple-touch-icon" href="assets/png/icon.png">
+		<link rel="manifest" href="manifest.webmanifest">  <!-- installable as an app -->
+		<meta name="theme-color" content="#1d6a86">
+		<link rel="stylesheet" href="/projects/assets/css/2026-12-23/scroll.css">
+		<link rel="stylesheet" href="/projects/assets/css/2026-12-23/tool.css">
+		<link rel="stylesheet" href="/projects/assets/css/2026-12-23/popup.css">
+		<link rel="stylesheet" href="/projects/assets/css/2026-12-23/learn.css">  <!-- lessons, practice and tools -->
+		<link rel="stylesheet" href="/projects/assets/css/2026-12-23/learn-parts.css">  <!-- their drawings -->
+		<link rel="stylesheet" href="../assets/css/rocks.css">  <!-- rock colours, shared by the guides -->
+		<script defer src="/projects/assets/js/2026-12-23/popup.js"></script>  <!-- the Guide pop-up -->
+		<link rel="stylesheet" href="assets/css/style.css">
+		<script src="/projects/assets/js/2026-12-23/store.js"></script>  <!-- a second copy of what's saved on this device -->
+		<script src="/projects/assets/js/2026-12-23/look.js"></script>  <!-- the site's look, when opened from raiwet.ca -->
+		<script src="/projects/assets/js/2026-12-23/remember.js" data-remember="view"></script>  <!-- after a refresh: the same tab, and the same place on the page -->
+		<script src="/projects/assets/js/2026-12-23/pin.js" defer></script>  <!-- the tabs stay at the top while scrolling -->
+		<script src="/projects/assets/js/2026-12-23/guide.js" defer></script>  <!-- the Guide: contents on the left, topics on the right -->
+		<script src="/projects/assets/js/2026-12-23/install.js" defer></script>  <!-- works offline, and can be installed -->
+	</head>
+	<body>
+		<nav class="nav" id="site-nav" data-logo></nav>
+
+		<main class="tool">
+			<img class="logo" src="assets/svg/icon.svg" alt="">
+			<h1>Hydrogeology Guide</h1>
+
+			<div class="pin">
+				<div class="choices views" id="tabs" role="radiogroup" aria-label="View">
+					<label><input type="radio" name="view" value="learn" checked><span>Learn</span></label>
+					<label><input type="radio" name="view" value="practice"><span>Practice</span></label>
+					<label><input type="radio" name="view" value="tools"><span>Tools</span></label>
+				</div>
+			</div>
+
+			<div id="view-learn">
+				<div id="lesson-list"></div>
+				<div id="lesson" hidden></div>
+			</div>
+
+			<div id="view-practice" hidden>
+				<label for="practice-kind">What to practise</label>
+				<select id="practice-kind"></select>
+				<div id="problem"></div>
+			</div>
+
+			<div id="view-tools" hidden>
+				<div class="choices" id="tool-names" role="radiogroup" aria-label="Tool"></div>
+				<p id="tool-about"></p>
+				<div id="tool-body">
+					<div id="tool-fields"></div>
+					<div id="tool-answer" aria-live="polite"></div>
+				</div>
+			</div>
+
+			<div class="foot">
+				<button type="button" id="open-guide"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg><span>Guide</span></button>
+			</div>
+			<dialog id="guide" aria-labelledby="guide-title">
+				<div class="dialog-head"><h2 id="guide-title">Guide</h2><button type="button" data-close>Done</button></div>
+				<div class="dialog-body">
+					<section class="part">
+						<h3>How to use this</h3>
+						<p><b>Learn</b> starts from nothing and builds up. <b>Practice</b> makes a new problem every time, and tells you what a wrong answer likely mixed up. <b>Tools</b> does the sums on your own numbers.</p>
+						<p>The rock itself is in the <a href="/guides/geology/">Geology</a>, <a href="/guides/sedimentary/">Sedimentary</a> and <a href="/guides/glacial/">Glacial</a> Guides.</p>
+					</section>
+					<section class="part">
+						<h3>Words you’ll see everywhere</h3>
+						<ul>
+						<li><b>Aquifer:</b> ground that gives useful amounts of water to a well</li>
+						<li><b>Head:</b> how high water stands in a pipe. Water moves from high head to low</li>
+						<li><b>K:</b> how easily the ground lets water through</li>
+						<li><b>T:</b> K times how thick the aquifer is</li>
+						<li><b>S:</b> how much water comes out as the level drops</li>
+						<li><b>Drawdown:</b> how far the water drops when you pump</li>
+						</ul>
+					</section>
+					<section class="part">
+						<h3>Reading the tools</h3>
+						<ul>
+						<li>K is in metres a day. <b>Change units</b> turns m/s into that</li>
+						<li>A comma in a number is for thousands, such as 1,450</li>
+						<li>The well tools assume an aquifer that’s even, flat and endless. No real one is</li>
+						<li>They’re for learning and rough checks. A licence, a mine or a clean-up needs a professional’s own work</li>
+						</ul>
+					</section>
+					<section class="part">
+						<h3>Is my water safe?</h3>
+						<p>This guide can’t tell you. Only a lab test can. The Roy Romanow Provincial Laboratory and the Saskatchewan Research Council both test well water. If anyone’s sick, or there’s a baby in the house, call HealthLine at 811.</p>
+					</section>
+					<section class="part">
+						<h3>Where it comes from</h3>
+						<ul>
+						<li><b>Saskatchewan’s wells, distances and drinking water limits:</b> Water Security Agency, Guide to Private Well and Water Management, June 2025</li>
+						<li><b>Rules for using groundwater:</b> Water Security Agency</li>
+						<li><b>Federal limits:</b> Health Canada, December 2025</li>
+						<li><b>How fast ground lets water through:</b> Domenico and Schwartz, 1990. <b>Porosity:</b> Freeze and Cherry, 1979. <b>Specific yield:</b> Johnson, 1967</li>
+						<li><b>Pumping tests:</b> Theis, 1935; Cooper and Jacob, 1946; Hvorslev, 1951; Kruseman and de Ridder, 1990</li>
+						</ul>
+					</section>
+					<section class="part">
+						<h3>Privacy</h3>
+						<p>Everything happens on your device. The lessons you’ve done, your scores and what you type are kept on this device, and never sent anywhere.</p>
+					</section>
+				</div>
+			</dialog>
+		</main>
+		<script src="/projects/assets/js/2026-12-23/learn-parts.js"></script>  <!-- what the drawings, problems and tools share with other guides -->
+		<script src="../assets/js/rocks.js"></script>  <!-- drawing rock and beds, shared by the guides -->
+		<script src="../assets/js/amounts.js"></script>  <!-- shared by the guides -->
+		<script src="assets/js/water.js"></script>
+		<script src="assets/js/ground.js"></script>
+		<script src="assets/js/figures.js"></script>
+		<script src="assets/js/practice.js"></script>
+		<script src="assets/js/explorers.js"></script>
+		<script src="assets/js/lessons.js"></script>
+		<script src="/projects/assets/js/2026-12-23/learn.js"></script>  <!-- the lessons, practice and tabs, shared with the other guides -->
+		<script src="assets/js/app.js"></script>
+	</body>
+</html>
