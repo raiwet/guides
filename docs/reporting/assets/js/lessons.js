@@ -293,6 +293,7 @@ const Lessons = (function () {
 				{ text: 'Most permits have a line about spills. In Saskatchewan’s exploration guidelines (2016), a spill of hazardous material <b>over 5 litres</b>, or <b>any amount within 100 m of water</b>, means:' },
 				{ list: ['A phone call within <b>24 hours</b>', 'A written report within <b>7 days</b>', 'And it goes in the <b>closing report</b>, too'] },
 				{ text: 'Know the number before you need it, and post it by the radio. Rules and numbers change, so check with the ministry before you mobilize.' },
+				{ text: 'Cleaning it up afterward, and checking that it’s clean, is in the <a href="/guides/environmental-science/">Environmental Science Guide</a>.' },
 				{ heading: 'What to write' },
 				{ list: ['When, where, what and how much', 'What you did, in order, with times', 'Photos: before, during and after', 'What’s left to do', 'What you’ll change, so it doesn’t happen again'] },
 				{ text: 'Stick to <b>facts</b>. Leave out who’s to blame, and guesses. The same goes for injuries, fires, bears, and old bones or tools in the ground: <b>stop, make it safe, call, write it down</b>.' },

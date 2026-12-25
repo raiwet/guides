@@ -19,6 +19,7 @@ Live at **[raiwet.ca/guides](https://raiwet.ca/guides/)**, served by GitHub Page
 | [Drilling and Core Logging Guide](https://raiwet.ca/guides/core-logging/) | [about/core-logging.md](about/core-logging.md) |
 | [Economics Guide](https://raiwet.ca/guides/economics/) | [about/economics.md](about/economics.md) |
 | [Engineering Guide](https://raiwet.ca/guides/engineering/) | [about/engineering.md](about/engineering.md) |
+| [Environmental Science Guide](https://raiwet.ca/guides/environmental-science/) | [about/environmental-science.md](about/environmental-science.md) |
 | [Fossils Guide](https://raiwet.ca/guides/fossils/) | [about/fossils.md](about/fossils.md) |
 | [Geochemistry Guide](https://raiwet.ca/guides/geochemistry/) | [about/geochemistry.md](about/geochemistry.md) |
 | [Geologic Time Guide](https://raiwet.ca/guides/geologic-time/) | [about/geologic-time.md](about/geologic-time.md) |

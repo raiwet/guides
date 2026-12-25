@@ -119,6 +119,7 @@ const Lessons = (function () {
 				{ explore: 'eating', start: { share: 10 } },
 				{ list: ['<b>Energy goes one way.</b> It comes in as light and leaves as heat, so it always needs topping up.', '<b>Stuff goes in circles.</b> The same carbon and nitrogen get used over and over. Fungi and bacteria close the loop, by taking dead things apart.', '<b>Some poisons climb.</b> If a body can’t break it down, like mercury, it builds up at every step. The top hunters get the most.'] },
 				{ text: 'Real food webs are tangled. Take out one species, and the effects go further than you’d guess. When sea otters were hunted out, urchins ate the kelp forests bare.' },
+				{ text: 'What builds up along the way, like mercury, is in the <a href="/guides/environmental-science/">Environmental Science Guide</a>.' },
 			], check: { ask: 'It takes far more land to feed people on beef than on grain. Why?', choices: [['Most of the energy is lost at the extra step', true, 'The cow burns most of what it eats just by living.'], ['Cows are too big', false, 'Small ones lose energy too. It’s the extra step.'], ['Grass has no energy in it', false, 'It has plenty, though we can’t digest it.']] }, practice: ['pyramid'], tool: 'variety' },
 			{ id: 'populations', title: 'Growing and crashing', about: 'What holds numbers back', parts: [
 				{ text: 'With enough food and no enemies, anything grows by a <b>percent</b> each year, faster and faster. One bacterium dividing every 20 minutes would outweigh the Earth in two days. It never happens, because something always runs out.' },

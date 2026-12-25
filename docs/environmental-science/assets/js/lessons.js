@@ -1,0 +1,331 @@
+// The lessons, in order. Nothing here touches the page.
+//   id, title, about     about is the line under its name in the list
+//   parts                what's in it, top to bottom: { text }, { heading }, { list } or
+//                        { explore, start }: something to play with, from explorers.js
+//   check                a question at the end: ask, and choices as [text, isRight, why]
+//   practice, tool       the kinds of problem, and the tool, that go with it
+const Lessons = (function () {
+	const PARTS = [
+		{ title: 'How it all fits together', lessons: [
+			{ id: 'system', title: 'Stocks and flows', about: 'One idea that explains most of it', parts: [
+				{ text: 'Environmental science is about how the living and non-living parts of a place work together, and what we do to them. It borrows from biology, chemistry, geology and physics. What holds it together is one idea: the <b>system</b>.' },
+				{ text: 'Picture a bathtub. How much water’s in it is the <b>stock</b>. The tap and the drain are <b>flows</b>. Lakes, soil, fish, and the carbon in the air all work this way.' },
+				{ explore: 'tub', start: { into: 10, share: 10 } },
+				{ text: 'Two things surprise people. <b>Slowing the tap doesn’t lower the water.</b> It only slows the rise, until less comes in than goes out. And <b>big tubs are slow</b>: they take years to show a change, and years to recover.' },
+				{ text: 'So for any problem, ask: how much is there, what’s coming in, what’s going out, and how long does each bit stay?' },
+			], check: { ask: 'A town cuts its salt use in half. The lake’s still getting saltier. How?', choices: [['More’s still coming in than going out', true, 'It’s rising more slowly. It’ll settle lower than it would have.'], ['The cut didn’t work', false, 'It did. Look at how fast it’s rising.'], ['Salt makes more salt', false, 'If only it did that with money.']] }, practice: ['terms', 'tub'], tool: 'terms' },
+			{ id: 'sun', title: 'What keeps us warm', about: 'Sun in, heat out', parts: [
+				{ text: 'The Earth’s heat works like the tub, too. Sunlight comes in. Heat goes back out to space, as a glow you can’t see. When they match, the temperature holds steady.' },
+				{ text: 'Two things set where that is: how much light gets <b>sent straight back</b> by snow, cloud and sand (the <b>albedo</b>), and how much heat the air <b>catches on its way out</b>.' },
+				{ explore: 'sun', start: { white: 30, blanket: 75 } },
+				{ text: 'The catching’s done by water vapour, carbon dioxide and a few others. That’s the <b>greenhouse effect</b>. It’s natural, and we’d freeze without it: the Earth would average about −18 °C.' },
+			], check: { ask: 'The moon’s as far from the sun as we are. Why’s it so cold at night?', choices: [['It has no air to hold the heat', true, 'It drops below −100 °C.'], ['It’s made of cheese', false, 'It’s basalt and anorthosite.'], ['It gets less sun', false, 'It gets the same as we do.']] }, practice: ['sun'] },
+			{ id: 'carbon', title: 'Where carbon goes', about: 'A geologist’s cycle', parts: [
+				{ explore: 'pools', start: { pool: 'air' } },
+				{ text: 'There are two cycles. The <b>fast</b> one goes around in days to centuries: plants take carbon dioxide in, and rotting, breathing and fire let it out. The oceans take it in and give it off. It’s huge, and it nearly balances.' },
+				{ text: 'The <b>slow</b> one takes millions of years: rock weathers, shells pile up as limestone, plants get buried as coal, and volcanoes give some back.' },
+				{ text: 'What we’ve done is take carbon out of the slow one, and put it in the fast one. People put out about <b>42 billion tonnes</b> of carbon dioxide in 2025, and about 90% of it was from coal, oil, gas and cement. Volcanoes give off about a hundredth of that.' },
+				{ text: 'About half of what we let out <b>stays in the air</b>. Land plants and the oceans take the rest. In the oceans, it turns into a weak acid, which makes it harder for shellfish and corals to build shells.' },
+			], check: { ask: 'Breathing out makes carbon dioxide. Does it add to the problem?', choices: [['No. It came from plants, a short time ago', true, 'It’s the fast cycle, going around.'], ['Yes, a lot', false, 'You only breathe out what plants took in.'], ['We don’t breathe it out', false, 'We do, about a kilogram a day each.']] }, practice: ['carbon'] },
+			{ id: 'nitrogen', title: 'Plant food', about: 'Nitrogen and phosphorus', parts: [
+				{ text: 'Air’s 78% nitrogen, and plants can’t use a bit of it. It has to be <b>fixed</b> first.' },
+				{ explore: 'nitrogen', start: { step: 'fix' } },
+				{ text: 'About a hundred years ago, people learned to fix it in factories. It feeds something like <b>half the people alive</b>. It also leaks: into wells as nitrate, into lakes, and into the air as nitrous oxide.' },
+				{ text: '<b>Phosphorus</b> is different. It has no gas, so there’s no topping it up from the air. It comes from rock, sticks to soil, and gets to lakes mostly when <b>soil washes in</b>.' },
+				{ text: 'That difference is useful. Nitrate’s a problem <b>under</b> a field, and phosphorus is a problem <b>downhill</b> of one.' },
+			], check: { ask: 'A shallow well beside a feedlot has a problem. Which is it most likely to be?', choices: [['Nitrate', true, 'It holds onto nothing, and goes where water goes.'], ['Phosphorus', false, 'It mostly sticks to soil.'], ['Nitrogen gas', false, 'It’s harmless, and most of what you breathe.']] }, practice: ['nitrogen'] },
+			{ id: 'renew', title: 'After the fire', about: 'Places that change on purpose', parts: [
+				{ text: 'Nature isn’t still. After a fire, a flood or a glacier, plants and animals take turns. It’s called <b>succession</b>.' },
+				{ explore: 'fire', start: { age: 'now' } },
+				{ text: 'The boreal forest <b>needs</b> fire. Jack pine cones are glued shut with resin until heat opens them. Prairie grass needs fire and grazing, too, or trees and shrubs take over.' },
+				{ text: 'So “undisturbed” isn’t always the goal. What matters is whether it can still <b>recover</b>. A place that burns twice in ten years may lose its seeds, and turn from forest to shrubs for good. That’s a <b>tipping point</b>.' },
+			], check: { ask: 'Why do some forests get worse fires after decades of putting every fire out?', choices: [['Dead wood and thick young trees pile up', true, 'Small fires would have cleaned them out.'], ['The trees get angry', false, 'It would be fair.'], ['There are more lightning strikes', false, 'It’s the fuel that’s changed. A warmer, longer season helps, too.']] }, practice: ['change'] },
+			{ id: 'variety', title: 'How many kinds?', about: 'And why it matters', parts: [
+				{ text: 'A place with many kinds of living things is usually steadier. If a drought or a bug takes one, others do its job. It’s insurance.' },
+				{ explore: 'variety', start: { grass: 30, sage: 20, flower: 15, weed: 5 } },
+				{ text: 'Counting kinds isn’t enough. A field with 97 dandelions and one each of three others has four kinds, and it’s still a field of dandelions. So ecologists use a number that counts <b>how even it is</b>, too, like the <b>Shannon index</b>.' },
+				{ text: 'The biggest cause of loss is <b>losing the place to live</b>. After that come overuse, pollution, a changing climate, and species brought in from elsewhere.' },
+				{ text: 'How food moves up from plants to hunters is in the <a href="/guides/biology/">Biology Guide</a>.' },
+			], check: { ask: 'Which field is more varied?', choices: [['25 each of 4 plants', true, 'It’s as even as it can be.'], ['97 of one, and 1 each of 3 others', false, 'Four kinds on paper. One in real life.'], ['100 of one plant', false, 'It’s called a crop.']] }, practice: ['variety'], tool: 'variety' },
+			{ id: 'history', title: 'How we got here', about: 'It’s mostly a story of things going wrong', parts: [
+				{ text: 'Most environmental rules have a disaster behind them. In December 1952, five days of still air and coal smoke killed thousands of people in <b>London</b>. Clean air laws followed.' },
+				{ list: ['<b>1930s:</b> drought and bare fields make the Dust Bowl. Canada starts a farm agency to fix the soil', '<b>1956:</b> a factory’s mercury poisons people who eat fish at Minamata, in Japan', '<b>1962:</b> Rachel Carson’s <i>Silent Spring</i>, about bug killers, wakes people up', '<b>1987:</b> the world agrees to stop using the gases that eat the ozone layer', '<b>1992:</b> cod fishing off Newfoundland’s closed. The fish were nearly gone', '<b>2014:</b> a tailings dam fails at Mount Polley, in BC'] },
+				{ text: 'And lots of it’s <b>worked</b>. Lead’s out of gas. Acid rain’s far down. Bald eagles are back. The ozone layer’s healing. It’s worth knowing that, as people work harder on things that they think can be fixed.' },
+			], check: { ask: 'What do the best success stories, like ozone and leaded gas, have in common?', choices: [['A clear cause, a substitute, and a rule for everyone', true, 'All three helped. Problems without them take longer.'], ['People just stopped caring', false, 'The opposite.'], ['They fixed themselves', false, 'Nothing about them did.']] }, practice: ['first'] },
+		] },
+		{ title: 'Air', lessons: [
+			{ id: 'air', title: 'What’s in it', about: 'Six to know by name', parts: [
+				{ explore: 'air', start: { kind: 'fine' } },
+				{ text: 'Some come <b>straight out</b> of a pipe or a fire. Others, like ozone, are <b>made in the air</b> from what came out. The second kind’s harder to fix, as there’s nobody to point at.' },
+				{ text: 'Canada’s levels are targets for places, averaged over three years. They aren’t a line between safe and unsafe. For fine particles, nobody’s found a level with <b>no</b> harm.' },
+				{ text: '<b>Watch the units.</b> Particles are weighed, in μg/m³. Gases are often counted, in parts per billion. To turn one into the other, you need the gas’s weight.' },
+			], check: { ask: 'Everybody gets a headache at the cabin, and feels better outside. What do you do?', choices: [['Get everyone out, and call 911', true, 'It could be carbon monoxide.'], ['Take a pill and go to bed', false, 'People have died in their sleep doing that.'], ['Open a window and see', false, 'Get out first. You can’t judge clearly with it in your blood.']] }, practice: ['air'], tool: 'convert' },
+			{ id: 'index', title: 'The air quality number', about: 'What 7 means', parts: [
+				{ text: 'Canada’s <b>Air Quality Health Index</b> turns the air into one number, from 1 to 10+. It’s built from how many more people die on dirtier days.' },
+				{ explore: 'index', start: { ozone: 30, nitrogen: 10, smoke: 10 } },
+				{ list: ['<b>1 to 3, low:</b> go outside', '<b>4 to 6, moderate:</b> if you have a heart or lung problem, and feel it, ease off', '<b>7 to 10, high:</b> everyone should think about it. Kids, older people and anyone with a bad heart or lungs should stay in', '<b>Over 10, very high:</b> stay in, and keep the air in there clean'] },
+				{ heading: 'In smoke' },
+				{ text: 'Close the windows, and run a <b>HEPA filter</b> or a good furnace filter. A well-fitted <b>N95</b> helps outside. A cloth or a wet bandana doesn’t do much. If it’s hot, too, <b>staying cool comes first</b>.' },
+			], check: { ask: 'It’s smoky at camp, and the index is 9. The crew has a day of soil sampling. What now?', choices: [['Move the hard work to another day, and have N95s', true, 'Lots of air through your lungs means lots of smoke.'], ['Go. It’s only smoke', false, 'It’s the thing in the air that does the most harm.'], ['Go, with bandanas', false, 'The bits go right through cloth.']] }, practice: ['index'], tool: 'air' },
+			{ id: 'lid', title: 'A lid on the town', about: 'Why winter mornings stink', parts: [
+				{ text: 'Usually, air gets colder as you go up. Smoke’s warm, so it rises and thins out. But sometimes it’s the other way around.' },
+				{ explore: 'lid', start: { kind: 'mixed' } },
+				{ text: 'That’s an <b>inversion</b>. It’s worst in valleys, on clear, calm, cold nights. It’s why the same number of cars can give clean air on Tuesday and brown air on Wednesday.' },
+				{ text: 'So air quality’s about <b>how much goes in</b>, and also about <b>how much air there is to mix it with</b>. In the tub, it’s the size of the tub that’s changed.' },
+			], check: { ask: 'When’s the best time for a controlled burn?', choices: [['A breezy afternoon, with air mixing up high', true, 'The smoke goes up and away. The wind can’t be too strong, though.'], ['A calm, clear evening', false, 'The lid’s coming down, and the smoke will stay.'], ['Whenever it’s driest', false, 'That’s when it gets away on you.']] }, practice: ['lid'] },
+			{ id: 'ozone', title: 'Ozone: good up there, bad down here', about: 'One gas, two stories', parts: [
+				{ explore: 'shield', start: { place: 'high' } },
+				{ text: 'People often mix up the ozone hole and global warming. They’re <b>two different problems</b>. The hole lets in more ultraviolet light. Warming’s from gases that hold in heat.' },
+				{ text: 'They do touch: CFCs do both. So agreeing to get rid of them in 1987 turned out to be one of the biggest things anyone’s done for the climate, almost by accident.' },
+			], check: { ask: 'Does the ozone hole cause global warming?', choices: [['No. They’re separate problems', true, 'With one gas family in common.'], ['Yes, it lets heat in', false, 'It lets in ultraviolet, and that’s a tiny part of the sun’s energy.'], ['It’s the same thing', false, 'It’s the most common mix-up in the subject.']] }, practice: ['ozone'] },
+			{ id: 'acidrain', title: 'Acid rain', about: 'A problem that rock decides', parts: [
+				{ text: 'Sulphur dioxide and nitrogen oxides turn to acid in cloud water. It can fall a thousand kilometres from the chimney.' },
+				{ explore: 'acidrain', start: { ph: 4.4 } },
+				{ text: 'What it does depends on <b>geology</b>. Limestone and prairie soil soak acid up. Granite can’t. So lakes on the Shield in Ontario and Quebec lost their fish, and lakes in the prairies hardly noticed.' },
+				{ text: 'In the 1980s and 1990s, Canada and the United States made smelters and power plants cut their sulphur. It worked, though some lakes are still getting over it. In Saskatchewan, the lakes to watch are in the <b>north</b>, on the Shield and the Athabasca sandstone, where there’s little to soak it up.' },
+			], check: { ask: 'Two lakes get the same rain, at pH 4.3. One stays at 8, and one drops to 5. Why?', choices: [['The first’s in limestone', true, 'It has carbonate to spare.'], ['The first’s deeper', false, 'It would only slow it down.'], ['The second has more fish', false, 'Not for long.']] }, practice: ['ph'] },
+			{ id: 'radon', title: 'What’s in your basement', about: 'Uranium’s quiet cousin', parts: [
+				{ text: 'There’s a bit of uranium in nearly all soil and rock. As it decays, it gives off <b>radon</b>, a gas you can’t see or smell. Outside, it blows away. In a house, warm air rising pulls it in through cracks and sumps.' },
+				{ explore: 'radon', start: { level: 240 } },
+				{ text: 'It’s the <b>second biggest cause of lung cancer</b> in Canada, after smoking, and the two together are much worse than either. A 2024 survey found about <b>1 in 5</b> homes in Canada at or over the guideline, and about <b>1 in 3</b> in Saskatchewan.' },
+				{ text: 'You can’t tell from the map or the neighbour’s. <b>Test your own:</b> a small detector, in the lowest room you live in, for <b>three months or more</b>, in the heating season. It costs less than a new tire, and the fix costs about what a furnace repair does.' },
+			], check: { ask: 'Your neighbour’s house tested low. Do you need to test yours?', choices: [['Yes', true, 'Two houses side by side can be ten times apart.'], ['No, it’s the same ground', false, 'It’s also about cracks, sumps and fans.'], ['Only if it’s an old house', false, 'New ones are often worse, as they’re sealed up tighter.']] }, practice: ['radon'], tool: 'radon' },
+		] },
+		{ title: 'Climate', lessons: [
+			{ id: 'greenhouse', title: 'More blanket', about: 'What extra carbon dioxide does', parts: [
+				{ text: 'Carbon dioxide was about <b>278 parts per million</b> before factories. In 2024, it was about <b>424</b>. It’s a small part of the air, but nearly all the rest (nitrogen, oxygen and argon) catches no heat at all.' },
+				{ explore: 'blanket', start: { now: 420 } },
+				{ text: 'Notice the curve. Each bit does a little less than the last, so what counts is each <b>doubling</b>. It’s been known since 1896 that this would warm the planet. How much is the hard part.' },
+				{ text: 'The world’s now about <b>1.4 °C</b> warmer than in the late 1800s. 2024 was the warmest year measured, at about 1.55. Canada’s warmed about <b>twice as fast</b> as the world since 1970, and the North’s warmed about three times as fast.' },
+				{ text: 'Most of the extra heat, about 90%, has gone into the <b>oceans</b>. They’re the big tub. So there’s some warming still to come, whatever we do.' },
+			], check: { ask: 'Carbon dioxide’s only 0.04% of the air. How can it matter?', choices: [['The rest of the air lets heat straight through', true, 'So a little of what does catch heat goes a long way.'], ['It can’t', false, 'Try 0.04% alcohol in your blood. Small amounts of the right thing count.'], ['It’s heavy', false, 'Weight has nothing to do with it.']] }, practice: ['warming'] },
+			{ id: 'clues', title: 'How do we know it’s us?', about: 'It’s detective work', parts: [
+				{ text: 'The climate’s always changed. You know that better than most: you’ve stood on till. So it’s fair to ask why it isn’t natural this time. Each natural cause would leave its own <b>fingerprint</b>.' },
+				{ explore: 'clue', start: { kind: 'carbon' } },
+				{ text: 'Ice cores add one more. In the last 800,000 years, carbon dioxide went up and down between about 180 and 300 ppm, with the ice ages. It’s now far outside that. And coming out of the last ice age, it rose about 80 ppm over <b>thousands of years</b>. We’ve done nearly twice that in 200.' },
+				{ text: 'Scientists do still argue: over how much warming to expect, what clouds will do, and what happens to rain in one region. That it’s warming, and that it’s mostly us, <b>isn’t in doubt</b> among them. What to <b>do</b> about it is another kind of question. It’s about money, fairness and risk, and science can’t settle those by itself.' },
+			], check: { ask: 'If a brighter sun were doing it, what would we see?', choices: [['The upper air warming, too', true, 'It’s cooling. So that’s not it.'], ['More snow', false, 'It wouldn’t tell you either way.'], ['Colder nights', false, 'Nights would warm a bit. Just less than the days.']] }, practice: ['clues'] },
+			{ id: 'loops', title: 'Loops', about: 'Changes that push themselves, or push back', parts: [
+				{ text: 'When something changes, it can set off other things that make it bigger or smaller. That’s <b>feedback</b>.' },
+				{ explore: 'loop', start: { kind: 'ice' } },
+				{ text: 'Carbon dioxide by itself would give only about 1 °C for each doubling. Loops take that to about <b>3</b>. Most of it’s water vapour. Clouds are the least certain part.' },
+				{ text: 'You’ve seen this in geology. Ice ages are set off by small wobbles in the Earth’s orbit, far too weak to do it alone. Ice and carbon dioxide <b>made them big</b>.' },
+			], check: { ask: 'In a positive feedback, what happens?', choices: [['A change makes itself bigger', true, 'Up or down.'], ['Something good', false, 'It’s “positive” like a plus sign, not like a compliment.'], ['Things settle down', false, 'That’s negative feedback, like a thermostat.']] }, practice: ['loops'] },
+			{ id: 'who', title: 'Where it comes from', about: 'Canada’s, Saskatchewan’s and yours', parts: [
+				{ explore: 'sector', start: { who: 'oil' } },
+				{ text: 'Canada let out <b>685 million tonnes</b> in 2024. It’s about 10% less than in 2005, and 17 tonnes a person. Saskatchewan’s share was <b>72 million</b>, down from 83. That’s near 60 tonnes a person, as much of it’s from making oil, food and power that go elsewhere.' },
+				{ text: 'That’s the trouble with numbers per person. Do you count it <b>where it’s made</b>, or <b>who it’s for</b>? Both are fair. Just don’t switch halfway through an argument.' },
+				{ explore: 'gas', start: { kind: 'methane' } },
+				{ text: 'For your own, it’s usually three things: <b>heating, driving and flying</b>. In Saskatchewan, the power bill makes four.' },
+			], check: { ask: 'Which of these likely saves the most, for a Regina family?', choices: [['Sealing and insulating an old house', true, 'It’s cold here for half the year.'], ['Unplugging phone chargers', false, 'It’s next to nothing.'], ['Skipping plastic straws', false, 'It helps with litter. It does almost nothing for carbon.']] }, practice: ['who', 'footprint'], tool: 'footprint' },
+			{ id: 'power', title: 'Every way has a cost', about: 'Comparing power, fairly', parts: [
+				{ text: 'To compare fairly, count the <b>whole life</b>: digging up what it’s made from, building it, running it and taking it down.' },
+				{ explore: 'power', start: { kind: 'coal', by: 'carbon' } },
+				{ text: 'Look at how wide the gaps are. The low four are so close together, beside coal, that <b>which one</b> matters less than people make out. What decides it is price, how steady it is, how long it takes to build, land, and what people will live beside.' },
+				{ explore: 'grid', start: { place: 'sk', power: 700 } },
+				{ text: 'All of them need <b>mining</b>: copper, steel, uranium, lithium. Someone will find it. That’s worth knowing when somebody asks you what geologists are for.' },
+			], check: { ask: 'Where does switching from a gas car to an electric one cut the most?', choices: [['Manitoba', true, 'Its power’s nearly all hydro.'], ['Saskatchewan', false, 'It still helps, as electric cars waste far less. But by less.'], ['It’s the same everywhere', false, 'It depends on what makes the power.']] }, practice: ['power'], tool: 'footprint' },
+			{ id: 'prairies', title: 'What to expect here', about: 'And how sure anyone is', parts: [
+				{ explore: 'future', start: { what: 'heat' } },
+				{ text: 'If the world goes on with today’s policies, Canada’s expected to average about <b>5 °C</b> warmer than in the late 1800s by the end of this century, and maybe from 4 to 7. It’s already warmed 2 °C since 1948. About 1 °C more by 2040 is expected <b>whatever happens</b>. After that, it depends on what everybody does.' },
+				{ text: 'There are real gains here: a longer season, less heating, and some new crops. There are real losses: drought, smoke, heat, and northern ground and ice roads that don’t hold.' },
+				{ text: '<b>Temperature’s surer than rain, and averages are surer than one place in one year.</b> When someone gives you a forecast for 2080, ask for the range.' },
+			], check: { ask: 'It rains more each year, but the soil’s drier in August. How?', choices: [['Heat dries it faster, and more falls in winter and in downpours', true, 'When it falls matters as much as how much.'], ['That can’t happen', false, 'It’s what’s expected for the southern prairies.'], ['Rain’s getting drier', false, 'Close, but no.']] }, practice: ['prairies'] },
+			{ id: 'doing', title: 'What can be done', about: 'Less of it, and getting ready', parts: [
+				{ text: 'There are two jobs. <b>Mitigation</b> is letting out less. <b>Adaptation</b> is getting ready for what’s coming. We need both, as they fix different parts.' },
+				{ list: ['<b>Use less:</b> insulation, better motors, less waste', '<b>Clean up power,</b> then run more things on it: cars, heating, factories', '<b>Stop methane leaks.</b> It’s often the cheapest cut there is', '<b>Keep forests, grassland and wetlands</b>', '<b>Catch carbon dioxide,</b> and put it underground. Boundary Dam, near Estevan, was the first big coal plant to do it, in 2014. It works, and it isn’t cheap'] },
+				{ text: 'People argue about <b>how</b>: a price on carbon, rules, or help paying for new equipment. Prices let everyone find their own cheapest way, but people see them on every bill. Rules are clear, but can cost more. Help’s popular, and somebody pays for it. The <a href="/guides/economics/">Economics Guide</a> has more on that.' },
+				{ text: 'Warming stops when the world gets to <b>net zero</b>. Until then, every bit less still means a bit less warming. There’s no cliff where it’s too late to bother.' },
+			], check: { ask: 'A town builds a bigger culvert and a firebreak. What’s that?', choices: [['Adaptation', true, 'It’s getting ready.'], ['Mitigation', false, 'It doesn’t cut anything that’s let out.'], ['An offset', false, 'That’s paying for a cut somewhere else.']] }, practice: ['doing'] },
+		] },
+		{ title: 'Water and land', lessons: [
+			{ id: 'lakes', title: 'A lake’s year', about: 'Why fish go deep in August, and die in March', parts: [
+				{ text: 'Water’s odd. It’s heaviest at <b>4 °C</b>, not at freezing. Nearly everything about a northern lake comes from that.' },
+				{ explore: 'seasons', start: { kind: 'summer' } },
+				{ text: 'So when you sample a lake, sample <b>top and bottom</b>, and write down the month. A single jar from the dock in July tells you about the top metre in July.' },
+				{ text: 'Water that seeps through the ground is in the <a href="/guides/hydrogeology/">Hydrogeology Guide</a>. It’s often what keeps a lake going in a dry year.' },
+			], check: { ask: 'Why does a lake freeze from the top?', choices: [['Water colder than 4 °C floats', true, 'And so does ice. Otherwise lakes would freeze solid from below.'], ['The bottom’s heated by the Earth', false, 'A tiny bit. It isn’t why.'], ['Wind chills the top', false, 'It helps. But if cold water sank, it wouldn’t stay there.']] }, practice: ['seasons'] },
+			{ id: 'green', title: 'Green lakes', about: 'Too much of a good thing', parts: [
+				{ text: 'Lakes don’t go green from poison. They go green from <b>plant food</b>. In most fresh water, phosphorus is what’s short, so a bit more of it grows a lot more algae.' },
+				{ explore: 'green', start: { food: 30 } },
+				{ text: 'We know it’s phosphorus because of an experiment in northwestern Ontario in the 1970s. Scientists hung a curtain across a lake, and fertilized both halves. The half that got phosphorus went green in weeks.' },
+				{ text: 'Then the algae die, sink and rot, and <b>use up the oxygen</b>. Fish die. With no oxygen, the mud lets go of <b>old</b> phosphorus, and it feeds the next bloom. So a green lake can stay green for decades after the dirt stops coming in.' },
+				{ text: '<b>Blue-green algae</b> can be poisonous. It looks like spilled paint or pea soup. Keep children and dogs out. <b>Boiling doesn’t help.</b>' },
+			], check: { ask: 'A town stops its phosphorus going into a lake, and it’s still green ten years later. Why?', choices: [['The mud’s still giving some back', true, 'It’s the big, slow tub again.'], ['It wasn’t phosphorus', false, 'It could be other sources, too. But mud’s the usual reason.'], ['Algae live for ten years', false, 'They live for days.']] }, practice: ['green'], tool: 'lake' },
+			{ id: 'oxygen', title: 'Oxygen in a river', about: 'Why the worst spot isn’t at the pipe', parts: [
+				{ text: 'Fish breathe oxygen that’s <b>dissolved</b> in water. There isn’t much: about 9 mg in a litre at 20 °C, and up to 14.6 near freezing.' },
+				{ text: 'Sewage, manure and pulp waste don’t have to be toxic to kill fish. Bacteria eat them, and the bacteria use the oxygen. How much they’ll use is the waste’s <b>BOD</b>.' },
+				{ explore: 'sag', start: { waste: 20, warm: 20 } },
+				{ text: 'Two things are going on: bacteria take oxygen out, and air puts it back. At first the bacteria win. So the low point’s <b>a day or more downstream</b>.' },
+				{ text: 'Summer’s the bad time: warm water holds less, bacteria eat faster, and rivers are low. Under ice is the other one, as no air gets in.' },
+			], check: { ask: 'You’re checking what a sewage plant does to a river. Where do you sample?', choices: [['Upstream, and at several spots down it', true, 'You need “before”, and you need to find the low point.'], ['Only at the pipe', false, 'It’ll look better there than it does farther down.'], ['Only where fish died', false, 'They may have died somewhere else, and floated.']] }, practice: ['sag'], tool: 'oxygen' },
+			{ id: 'sewage', title: 'Where it goes when you flush', about: 'We hire bacteria', parts: [
+				{ text: 'A sewage plant is a river in a hurry. It does what nature would do over many kilometres, in about a day, inside a fence.' },
+				{ explore: 'clean', start: { step: 'screen' } },
+				{ text: 'Small towns mostly use <b>lagoons</b>: ponds where bacteria and algae do it slowly, for free. They’re let out once or twice a year. Under Canada’s rules, what leaves has to average <b>25 mg/L or less</b> of BOD, and the same for solids. Raw sewage is about 200.' },
+				{ text: 'What it doesn’t catch well: medicines, some of the PFAS, and tiny plastic. And <b>don’t flush</b> wipes, grease or pills. Pharmacies take old pills back.' },
+			], check: { ask: 'What does most of the cleaning?', choices: [['Bacteria', true, 'Keep them fed and give them air.'], ['Chlorine', false, 'It only kills germs at the end.'], ['Filters', false, 'They get what’s solid, and most of the trouble’s dissolved.']] }, practice: ['sewage'] },
+			{ id: 'soil', title: 'Keeping soil', about: 'It took ten thousand years to make', parts: [
+				{ text: 'Prairie topsoil has been building since the ice left. Rain and wind can take in one storm what took a century to make.' },
+				{ explore: 'slope', start: { steep: 5, cover: '0.35' } },
+				{ text: 'The sum behind that has five parts: how hard it <b>rains</b>, how easily the <b>soil</b> comes loose, how long and steep the <b>slope</b> is, what’s <b>growing</b> on it, and what you <b>do</b> about it. You can’t change the rain. The last two do nearly all the work.' },
+				{ text: 'After the 1930s, people planted shelterbelts, and left strips and stubble. The biggest change came later: <b>no-till</b>, where seed goes straight into last year’s stubble. Most Saskatchewan crops are grown that way now, and the soil’s been gaining carbon.' },
+				{ text: 'It counts on a drill pad, too. <b>Bare ground on a slope is a clock.</b> Put brush, straw or a silt fence on it the same week.' },
+			], check: { ask: 'A trail to your drill pad runs straight up a long, bare slope. What’s the cheapest fix?', choices: [['Bars across it to turn the water off, and brush on the bare parts', true, 'You’ve made one long slope into many short ones.'], ['Nothing until spring', false, 'Spring melt’s when it’ll go.'], ['Pave it', false, 'It would stop the erosion, and a lot of other things.']] }, practice: ['erosion'], tool: 'erosion' },
+			{ id: 'salt', title: 'White patches', about: 'Salt that comes up from below', parts: [
+				{ text: 'You see it all over the south: white rings around sloughs, and bare patches where nothing grows. It’s <b>sulphate salts</b>, from the till and shale, carried up by water.' },
+				{ explore: 'salt', start: { crop: 'fallow' } },
+				{ text: 'Native grass used every drop. When it was broken for wheat, and left bare every second summer, more water went down, and the water table came up. It’s a hundred-year-old change that’s still showing.' },
+				{ text: 'It isn’t always farming. Some’s natural. And some’s from <b>brine</b>: old oilfield pits and pipelines. You can tell them apart. Natural salt here is mostly <b>sulphate</b>, and brine’s mostly <b>chloride</b>.' },
+			], check: { ask: 'A white patch beside an old well site is full of chloride. What do you think?', choices: [['It’s likely brine', true, 'Natural salt around here’s mostly sulphate.'], ['It’s natural', false, 'It could be. But check the oil company’s records.'], ['It’s fertilizer', false, 'That would show as nitrate.']] }, practice: ['salt'] },
+			{ id: 'sloughs', title: 'What a slough’s worth', about: 'Work that nobody bills for', parts: [
+				{ explore: 'slough', start: { job: 'flood' } },
+				{ text: 'These are called <b>ecosystem services</b>. Putting a dollar figure on them’s a rough business. Leaving it blank usually means they get counted as zero, though, and that’s surely wrong.' },
+				{ text: 'It’s also a good example of a hard choice. The gain goes to <b>one farmer</b>, today. The cost’s spread over <b>everyone downstream</b>, for years. Neither side’s being unreasonable. That’s what rules, and paying people to keep them, are for.' },
+			], check: { ask: 'Why do small sloughs matter to ducks, if there’s a big lake nearby?', choices: [['Shallow ones warm up first, and are full of bugs in spring', true, 'And a pair of ducks likes one to itself.'], ['They don’t', false, 'Count the ducks on each in May.'], ['Lakes are too wet', false, 'Ducks don’t mind.']] }, practice: ['sloughs'] },
+			{ id: 'dump', title: 'Away', about: 'Garbage, and where “away” is', parts: [
+				{ text: 'A modern landfill’s an engineered thing. It’s built to keep water out, and keep what’s in there in.' },
+				{ explore: 'dump', start: { part: 'liner' } },
+				{ text: 'The best site for one is <b>thick, unbroken till or clay</b>, far from a well, with the water table well down. It’s a geologist’s job to find it.' },
+				{ text: '<b>Reduce, reuse, recycle</b> is in order. Recycling metal is well worth it: an aluminum can takes about 95% less energy to make from an old can. Plastic’s much harder, and most in Canada still isn’t recycled.' },
+				{ text: 'Food’s the quiet one. In a landfill, with no air, it makes <b>methane</b>. In a compost pile, with air, it doesn’t make much.' },
+			], check: { ask: 'Which would make the best floor for a landfill?', choices: [['20 m of tight, uncracked till', true, 'It’s nature’s own liner.'], ['An old gravel pit', false, 'It’s what towns used to do. It goes straight to the aquifer.'], ['A slough', false, 'It’s wet, it leaks, and it’s taken.']] }, practice: ['dump'] },
+			{ id: 'rare', title: 'Rare plants and animals', about: 'And what it means for your field season', parts: [
+				{ text: 'Most of Saskatchewan’s native grassland has been ploughed, so much of what lived on it is in trouble: <b>burrowing owls, sage-grouse, swift foxes</b>. In the north, it’s <b>woodland caribou</b>, which need big stretches of old forest with few roads.' },
+				{ text: 'Roads and trails do more than their size. Wolves use them to travel, and so do people. It’s a <b>cumulative effect</b>: no single trail does it.' },
+				{ heading: 'Before you go out' },
+				{ list: ['<b>Search the province’s records</b> of rare species for your area. It’s called HABISask, and it’s free', '<b>Hire someone to look,</b> at the right time of year, if it’s that kind of place', '<b>Keep your distance:</b> there are set distances from nests and dens, and dates that go with them', '<b>Don’t clear in nesting season.</b> It’s against federal law to destroy the nests of most birds. In Saskatchewan, that’s roughly mid-April to the end of August', '<b>Clean your gear.</b> Weed seeds ride in on tracks and boots'] },
+				{ text: 'Caribou rules for drilling are in the <a href="/guides/drill-planning/">Drill Planning and Targeting Guide</a>.' },
+			], check: { ask: 'The records show no rare plants on your claim. Are there none?', choices: [['Maybe nobody’s looked', true, 'No record isn’t the same as no plants.'], ['Right, there are none', false, 'It’s only what’s been reported.'], ['The records are wrong', false, 'They’re fine. They just aren’t complete.']] }, practice: ['rare'] },
+		] },
+		{ title: 'Dirt that doesn’t belong', lessons: [
+			{ id: 'dose', title: 'The dose makes the poison', about: '500 years old, and still true', parts: [
+				{ explore: 'dose', start: { much: 5 } },
+				{ text: 'Everything’s poison at some dose: water, salt, vitamin A. And nearly everything’s harmless at a small enough one. So “Is it toxic?” isn’t a good question. <b>“How much, how often, and to whom?”</b> is.' },
+				{ list: ['<b>All at once</b> (acute) and <b>a bit for years</b> (chronic) can be very different', '<b>Who:</b> children eat, drink and breathe more for their size, and they’re still growing', '<b>How it gets in:</b> eaten, breathed, or through the skin. Asbestos does nothing much in a glass of water, next to what it does in lungs'] },
+				{ text: 'Safe levels are set by finding the highest dose that did no harm in studies, then <b>dividing by 100 or more</b>. So a bit over the limit isn’t a poisoning. It’s a smaller safety margin, and a reason to act.' },
+			], check: { ask: 'A lab finds one part per trillion of something nasty in your water. What do you ask first?', choices: [['What’s the dose, and how does it compare with what does harm?', true, 'Labs can find almost anything in almost anything.'], ['How fast can we move?', false, 'You don’t know enough to be that scared yet.'], ['Can we fire the lab?', false, 'They did a good job.']] }, practice: ['dose'] },
+			{ id: 'stuff', title: 'Where will it go?', about: 'Three questions about anything', parts: [
+				{ text: 'You can guess most of what a contaminant will do from three things. Does it <b>move with water</b>, or stick to soil? How long does it <b>last</b>? Does it build up in <b>fat or flesh</b>?' },
+				{ explore: 'stuff', start: { kind: 'benzene' } },
+				{ text: 'So you look for each in a different place. For lead, scrape the top. For benzene, drill to the water. For DDT, catch a fish.' },
+				{ text: '<b>Metals never go away.</b> They’re elements. All you can do is move them, lock them up, or cover them. Fuels are different: they’re food for something.' },
+				{ heading: 'Units' },
+				{ text: 'In soil, <b>1 mg/kg is 1 part per million</b>. In water, 1 mg/L is, too. In air, it isn’t that simple, as gas is so thin. Use the tool.' },
+			], check: { ask: 'An old shooting range is being turned into a park. Where’s the lead?', choices: [['In the top few centimetres', true, 'It falls there, and it sticks.'], ['In the groundwater, mostly', false, 'Not much, unless the soil’s acid.'], ['It’s broken down by now', false, 'It’s an element. It’s still there.']] }, practice: ['stuff', 'units'], tool: 'convert' },
+			{ id: 'climb', title: 'Up the food chain', about: 'Why the big fish is the worst one', parts: [
+				{ text: 'Some things go into a body more easily than they come out. Mercury and old bug killers are like that. Each animal keeps what was in <b>everything it ever ate</b>.' },
+				{ explore: 'climb', start: { step: '4' } },
+				{ text: 'That’s <b>biomagnification</b>. DDT did it to eagles and falcons, whose eggshells got so thin that they broke under the parents. It was mostly banned in the 1970s, and they came back.' },
+				{ text: 'Saskatchewan has a guide to eating the fish you catch, lake by lake. In short: <b>smaller and younger is better</b>. Children, and people who are or might be pregnant, should be more careful. Fish is still very good for you, and for many northern families, it’s supper.' },
+			], check: { ask: 'Same lake, same day. Which has the most mercury for its weight?', choices: [['A 9 kg northern pike', true, 'It’s old, and it eats fish.'], ['A small whitefish', false, 'It eats bugs, lower on the chain.'], ['The water', false, 'It’s a million times less.']] }, practice: ['climb'] },
+			{ id: 'limits', title: 'How much is too much?', about: 'Soil limits, and what they’re not', parts: [
+				{ text: 'Canada’s guidelines for soil depend on <b>what the land’s for</b>. A yard has to be cleaner than a rail yard.' },
+				{ explore: 'limits', start: { metal: 'lead', land: 'home' } },
+				{ text: 'They protect people <b>and</b> soil life, plants, cattle and groundwater, and the lowest number wins. For zinc, it’s plants and worms that set it.' },
+				{ text: '<b>Lead’s changed in June 2025.</b> A park’s went from 140 to 61 mg/kg, or 113 if you accept a bit more risk. Plenty of old reports, and plenty of websites, still have the old one. Always check the date on a table.' },
+				{ heading: 'It can be natural' },
+				{ text: 'Rock and till near an ore body can be over the limit all by themselves. That’s <b>background</b>. Nobody has to clean up nature. But you have to <b>show</b> it’s natural, with samples from well away from anything people did.' },
+			], check: { ask: 'Soil on your gold claim has 80 mg/kg of arsenic. The guideline’s 12. Is it contaminated?', choices: [['Maybe not. It could be natural', true, 'It’s a good pathfinder. Sample far from the old workings to show it.'], ['Yes, it’s over', false, 'Over the guideline means look closer.'], ['No, arsenic’s natural', false, 'Old tailings have plenty, too. You have to show which it is.']] }, practice: ['limits'], tool: 'soil' },
+			{ id: 'steps', title: 'Looking into a site', about: 'Phase 1, 2 and 3', parts: [
+				{ text: 'Before anyone buys an old gas station, someone has to find out what’s under it. There’s a standard way.' },
+				{ explore: 'steps', start: { step: 'one' } },
+				{ text: 'It’s good work for a geologist: reading air photos, logging holes, thinking in three dimensions. The drill’s smaller, and so’s the budget.' },
+				{ heading: 'What a Phase 1 looks for' },
+				{ list: ['Old fire insurance maps, city directories and air photos: was it ever a gas station, a dry cleaner, a rail siding or a dump?', 'Stains, dead plants, fill pipes, odd bumps and patches in the pavement', 'What’s <b>uphill</b>. Trouble can come from next door', 'What people remember. The retired mechanic’s worth three boreholes'] },
+			], check: { ask: 'A Phase 1 finds nothing. What can you say?', choices: [['No sign of trouble was found in what we looked at', true, 'It’s honest, and it’s all you know.'], ['The site’s clean', false, 'You haven’t taken a sample.'], ['Nothing. It was a waste', false, 'It’s good news, and it’s cheap.']] }, practice: ['steps'] },
+			{ id: 'sample', title: 'Taking a good sample', about: 'The lab can’t fix a bad one', parts: [
+				{ text: 'You already know this from rock. Water, air and soil have the same rules, and one more: <b>it’s alive, and it’s changing in the bottle</b>.' },
+				{ list: ['<b>The right bottle,</b> with the right stuff in it. Get them from the lab', '<b>Cold and dark,</b> on ice, right away', '<b>On time.</b> Some tests have a day. Tell the lab you’re coming, and never sample for bacteria on a Friday', '<b>New gloves</b> for each one', '<b>Upstream first?</b> No: in a river, start <b>downstream</b>, so you aren’t stirring up mud into your next sample', '<b>Blanks and duplicates,</b> about one in ten', '<b>A chain of custody form,</b> signed at each hand-off. It’s what makes it stand up in court'] },
+				{ text: 'And think about <b>when</b>. One sample’s a snapshot. A creek in spring melt and the same creek in September are two different creeks.' },
+				{ text: 'The checks you put in, and how to read them, are in the <a href="/guides/qaqc/">QA/QC Guide</a>. They work the same way here.' },
+			], check: { ask: 'Metals in your unfiltered creek sample are ten times what they were last month. What’s the first thing you ask?', choices: [['Was the water muddy?', true, 'Acid in the bottle takes metals off the mud. Check the filtered one.'], ['Who’s dumping?', false, 'Maybe. Rule out mud first.'], ['Is the lab wrong?', false, 'Check your blanks. But mud’s the usual answer.']] }, practice: ['bottles', 'sampling'], tool: 'bottles' },
+			{ id: 'risk', title: 'Is it a risk?', about: 'Three links, and a sum', parts: [
+				{ explore: 'chain', start: { broken: '' } },
+				{ text: 'That’s the most useful picture in the business. A drum of solvent in a locked bunker’s a <b>hazard</b>. It’s only a <b>risk</b> when there’s a way for it to get to someone.' },
+				{ heading: 'Putting a number on it' },
+				{ explore: 'risk', start: { soil: 50, who: 'toddler' } },
+				{ text: 'Work out the <b>dose</b>, and divide by the dose that’s thought to be safe. That’s the <b>hazard quotient</b>. Health Canada looks for <b>0.2 or less</b> from soil, as people get some from food, water and air as well.' },
+				{ text: 'For cancer, there’s often no safe dose, so it’s given as a chance. In Canada, <b>1 in 100,000</b> over a lifetime is usually treated as next to nothing. About 2 in 5 Canadians get cancer from one cause or another.' },
+			], check: { ask: 'Which one breaks the pathway?', choices: [['Half a metre of clean soil on top', true, 'What’s below is still there, but nobody’s touching it.'], ['Digging it out', false, 'It takes away the source.'], ['Telling people to be careful', false, 'It’s worth doing. It isn’t a barrier.']] }, practice: ['chain', 'risk'], tool: 'risk' },
+			{ id: 'fade', title: 'Will it go away by itself?', about: 'Sometimes. Do the sum', parts: [
+				{ text: 'Lots of things fade by a steady <b>share</b> each year, not a steady amount. It’s the same maths as a radioactive half-life.' },
+				{ explore: 'fade', start: { half: '2' } },
+				{ text: 'The numbers there are only typical. <b>Cold, dry or airless ground</b> can make them ten times longer. A diesel spill in the Arctic can still smell after 40 years.' },
+				{ text: 'And <b>what it turns into</b> matters. Some dry-cleaning fluids break down into vinyl chloride, which is worse than what you started with.' },
+			], check: { ask: 'It’s 800 mg/kg, the limit’s 100, and the half-life’s 2 years. How long?', choices: [['6 years', true, '800, 400, 200, 100: three halvings.'], ['16 years', false, 'That’s a steady amount each year. It’s a steady share.'], ['4 years', false, 'That gets it to 200.']] }, practice: ['fade'], tool: 'fade' },
+			{ id: 'clean', title: 'Dealing with it', about: 'Dig, treat, cover or wait', parts: [
+				{ explore: 'fix', start: { kind: 'dig' } },
+				{ text: 'There’s no best one. It depends on what it is, what it’s in, who’s near, how fast it has to be done, and who’s paying.' },
+				{ text: 'When you dig, you <b>sample the walls and floor</b> of the hole before you fill it. That’s your proof. The most common way a clean-up goes wrong is running out of budget with one wall still dirty.' },
+				{ text: 'And <b>every clean-up does some harm</b>: trucks, noise, diesel, a landfill filling up. For a small patch of old, stuck-down metal in a quiet spot, covering it may be the kinder choice.' },
+				{ text: 'If you’re the one who spills it: <b>stop it, contain it, report it, then clean it up</b>. Who to phone and when is in the <a href="/guides/reporting/">Reporting Guide</a>.' },
+			], check: { ask: 'Diesel-soaked gravel at a remote airstrip, no wells near, and lots of flat ground. What’s likely best?', choices: [['Landfarm it there', true, 'Bacteria eat diesel, and there’s room and time.'], ['Fly it all out', false, 'You’d burn more fuel than was spilled.'], ['Pour soap on it', false, 'It helps it move, which is the last thing you want.']] }, practice: ['clean'], tool: 'fade' },
+		] },
+		{ title: 'Mines, rules and the job', lessons: [
+			{ id: 'camp', title: 'A light touch', about: 'Leaving a drill site well', parts: [
+				{ text: 'Exploration’s small beside a mine. But there’s a lot of it, and most of it never becomes a mine. So the best outcome for nearly every site is that in twenty years, <b>nobody can find it</b>.' },
+				{ explore: 'mark', start: { step: 'avoid' } },
+				{ list: ['<b>Winter’s kinder.</b> Frozen ground doesn’t rut', '<b>Stay back from water,</b> usually 100 m for fuel, camps and sumps', '<b>Keep cuttings and mud in a sump,</b> away from the lake', '<b>Drip trays and spill kits</b> under and beside everything with fuel in it', '<b>Take photos</b> before, during and after, from the same spots', '<b>Radioactive core and cuttings</b> have rules of their own: the <a href="/guides/core-logging/">Drilling and Core Logging Guide</a> has them'] },
+				{ text: 'It’s also what gets you the next permit. The first thing a community or a ministry looks at is how you left the last one.' },
+			], check: { ask: 'You can reach a target from an old trail 300 m longer, or cut a new one. What comes first?', choices: [['Use the old one', true, 'Avoiding harm beats fixing it.'], ['Cut it, and replant after', false, 'It’s third on the list. Try the first.'], ['Cut it, and pay for trees elsewhere', false, 'That’s last.']] }, practice: ['camp'] },
+			{ id: 'baseline', title: 'Before you touch it', about: 'You only get one chance', parts: [
+				{ text: 'A <b>baseline study</b> says what a place was like before. Without one, you can’t show that you did no harm, and nobody can show that you did.' },
+				{ list: ['<b>Water:</b> lakes, creeks and wells, in every season, for a year or two at least', '<b>Fish, bugs and mud</b> from the lake bottom', '<b>Plants and animals,</b> and rare ones above all', '<b>Air, dust and noise</b>', '<b>Soil and rock,</b> with metals', '<b>People:</b> who hunts, fishes, traps and gathers here, and what the old stories and place names say'] },
+				{ text: 'You’re well placed to start it early. A few water samples a year during exploration cost little, and they’re <b>priceless</b> if it turns into a mine.' },
+				{ text: 'Always sample somewhere <b>that won’t be touched</b>, too. If both places change, it wasn’t you. This is called a <b>before-after-control-impact</b> design.' },
+			], check: { ask: 'Zinc in the lake doubles after the mine opens. What would help you most?', choices: [['Numbers from before, and from a lake nearby with no mine', true, 'You need both to know if it was you.'], ['More samples of this lake now', false, 'It would only tell you, more exactly, that it’s high.'], ['A better lab', false, 'It isn’t the trouble.']] }, practice: ['baseline'] },
+			{ id: 'acid', title: 'Rock that makes acid', about: 'The one that lasts longest', parts: [
+				{ text: 'Break up rock with pyrite in it, leave it in the rain, and it makes <b>sulphuric acid</b>. The acid leaches metals. Once it starts, it can go on for centuries. Some Roman mines still do it.' },
+				{ explore: 'pile', start: { cover: 'no' } },
+				{ text: 'What saves you is <b>carbonate</b>. Calcite fizzes the acid away. So you test for both, and compare. It’s called <b>acid-base accounting</b>.' },
+				{ explore: 'acid', start: { sulphur: 2, buffer: 4 } },
+				{ list: ['<b>Ratio under 1:</b> likely to make acid', '<b>1 to 2:</b> not sure. Run longer tests, called humidity cells', '<b>Over 2:</b> not likely'] },
+				{ text: 'Your logs matter here. <b>Write down pyrite and carbonate for every interval, waste as well as ore.</b> One pile’s average can look safe while one bad part of it goes acid. And calcite gets used up, so a pile can look fine for ten years, and then turn.' },
+			], check: { ask: 'Rock has 1% sulphur as sulphide, and soaks up 100 kg of acid for each tonne. Is it safe?', choices: [['Not likely to go acid: the ratio’s about 3', true, '1 × 31.25 = 31, and 100 ÷ 31 is 3.2.'], ['Yes, acid for sure', false, 'It has three times the buffer that it needs.'], ['You can’t tell', false, 'The ratio’s over 2. It’s a fair start.']] }, practice: ['acid'], tool: 'acid' },
+			{ id: 'tailings', title: 'Mud behind a dam', about: 'What went wrong, and what’s changed', parts: [
+				{ text: 'To get 5 g of gold, you grind a tonne of rock to powder. The powder’s <b>tailings</b>. It’s usually piped as mud into a pond behind a dam, and it’s there for good.' },
+				{ text: 'When a dam like that fails, the mud can <b>turn to liquid</b> and run for kilometres. In 2014, <b>Mount Polley</b> in BC let go about 25 million m³ of water and tailings. A layer of weak glacial clay under the dam had been missed. In 2019, a dam at <b>Brumadinho</b>, in Brazil, killed 270 people.' },
+				{ text: 'After that, the industry, investors and the UN agreed on a <b>world standard</b>, in 2020. It puts one named person in charge, wants outside experts to check, and says to plan for the worst case.' },
+				{ list: ['<b>Thicken or filter them,</b> so there’s less water to run', '<b>Put them back underground,</b> mixed with cement', '<b>Put them in a mined-out pit.</b> Saskatchewan’s uranium mines do this', '<b>Don’t build upstream:</b> raising a dam on top of its own soft mud’s the riskiest way'] },
+				{ text: 'Notice what broke at Mount Polley: <b>a glacial layer that nobody logged properly</b>. That’s your field.' },
+			], check: { ask: 'What makes tailings run like water when a dam breaks?', choices: [['Water trapped between loose grains', true, 'Shake or load it, and the grains let go of each other. It’s liquefaction.'], ['They melt', false, 'It’s cold mud.'], ['They’re mostly oil', false, 'Not in a metal mine.']] }, practice: ['tailings'] },
+			{ id: 'close', title: 'Shutting the gate', about: 'A plan that starts before the mine does', parts: [
+				{ explore: 'close', start: { step: 'shape' } },
+				{ text: 'A closure plan’s written <b>before</b> a mine opens, and the company has to put up money for it. That’s because of what happened before there were rules. In northern Saskatchewan, uranium mines like <b>Gunnar</b> and <b>Lorado</b> shut in the 1960s, and were simply left. The public’s still paying to clean them up.' },
+				{ text: 'Saskatchewan also has a program that takes over closed sites, once they’re shown to be stable, along with money to look after them. Few places in the world do.' },
+				{ text: 'The cheapest way to reclaim is <b>as you go</b>. Save the topsoil. Shape each piece when you’re done with it, while the machines are there.' },
+			], check: { ask: 'Why does the government want money before a mine starts?', choices: [['The company may be gone by the time it’s needed', true, 'It’s happened over and over.'], ['To make a profit', false, 'It gives it back as the work’s done.'], ['To slow it down', false, 'It might. It isn’t why.']] }, practice: ['closing'] },
+			{ id: 'assess', title: 'Getting a yes', about: 'Environmental assessment in Saskatchewan', parts: [
+				{ text: 'Big projects have to be studied before they’re approved. In Saskatchewan, it comes down to one question: is it a <b>“development”</b>? There are six ways it can be.' },
+				{ explore: 'trigger', start: { which: '0' } },
+				{ heading: 'If it is' },
+				{ list: ['<b>Agree on what to study.</b> It’s called terms of reference', '<b>Do the work,</b> and write an environmental impact statement: what’s there now, what would change, and what you’d do about it', '<b>Experts and the public</b> read it, and comment', '<b>The Minister decides:</b> yes, yes with conditions, or no', '<b>Then come the permits,</b> which are separate'] },
+				{ text: 'Some projects need a <b>federal</b> assessment, too. In October 2026, Canada and Saskatchewan put out a draft deal to do both as one. Check whether it’s been signed.' },
+				{ text: 'And the Crown has a duty to <b>consult First Nations and Métis</b> people when their rights could be affected. It’s the government’s job, but companies do a lot of the talking. Start years early, and listen more than you present. The <a href="/guides/indigenous-history/">Indigenous History Guide</a> has why.' },
+			], check: { ask: 'You’re drilling twenty holes. Do you need an environmental assessment?', choices: [['Not usually. You need permits', true, 'If you aren’t sure, ask the ministry to screen it.'], ['Yes, always', false, 'Only if it’s a “development” under the law.'], ['No, and nothing else either', false, 'You do need permits.']] }, practice: ['assess'] },
+			{ id: 'rules', title: 'Who’s in charge of what', about: 'So you call the right office', parts: [
+				{ list: ['<b>Saskatchewan’s Ministry of Environment:</b> most of it. Air, land, waste, spills, forests, wildlife, and assessments', '<b>Water Security Agency:</b> water, wells, dams, drainage, and work in or near a lake or creek', '<b>Ministry of Energy and Resources:</b> claims, mines, and oil and gas wells', '<b>Fisheries and Oceans Canada:</b> anything that harms fish, or where they live', '<b>Environment and Climate Change Canada:</b> migratory birds, federal species at risk, and dumping harmful things in water with fish', '<b>Canadian Nuclear Safety Commission:</b> uranium mines, and radioactive things', '<b>Your town or RM:</b> zoning, dumps, noise and burning'] },
+				{ text: 'The federal <b>Fisheries Act</b> is one to remember. It bans putting anything harmful in water where fish live. It doesn’t say how much. Mud counts.' },
+				{ text: 'Laws here work mostly by <b>permit</b>: you can’t, unless you’ve been told you can, and how. <b>Read your permit.</b> Most trouble comes from conditions nobody read.' },
+				{ text: 'This is how things were in December 2026. It isn’t legal advice, and offices get renamed. Ask.' },
+			], check: { ask: 'You need to put a culvert in a creek for a drill road. Who do you call first?', choices: [['The Water Security Agency', true, 'And check with Fisheries and Oceans, if there are fish.'], ['Nobody. It’s a small creek', false, 'Small creeks are where fish spawn.'], ['The Nuclear Safety Commission', false, 'Only if the creek glows.']] }, practice: ['rules'] },
+			{ id: 'claims', title: 'What to believe', about: 'Checking a claim, whoever makes it', parts: [
+				{ text: 'People feel strongly about this subject, and strong feelings make bad arithmetic. It happens on every side.' },
+				{ explore: 'claim', start: { kind: 'one' } },
+				{ heading: 'Ask' },
+				{ list: ['<b>Compared with what?</b> Everything has a cost. So does not doing it', '<b>How much?</b> “Tonnes of emissions” means nothing without “out of how many”', '<b>Who’s checked it?</b> One study’s a start. Twenty that agree are worth something', '<b>How sure are they?</b> Trust people who give a range', '<b>Is it a fact, or a choice?</b> “It’ll take 40 hectares of forest” is a fact. “It isn’t worth it” is a choice'] },
+				{ text: 'When nobody’s sure, and the harm could be serious, some say to act anyway. That’s the <b>precautionary principle</b>. Others say that waiting, or stopping something useful, does harm, too. Most real decisions sit between the two.' },
+			], check: { ask: '“This plant will put 500 tonnes of dust in the air!” What’s the best next question?', choices: [['Over how long, and how does it compare with what’s there now?', true, 'Then you’d know if it’s a lot.'], ['How do we stop it?', false, 'Find out if it matters first.'], ['Who said so?', false, 'It’s worth knowing, but it won’t tell you if it’s true.']] }, practice: ['claims'] },
+			{ id: 'job', title: 'Doing this for a living', about: 'It’s closer than you’d think', parts: [
+				{ text: 'If you can log core, read a map, run a crew and write a report, you’re most of the way there. Lots of geologists move back and forth.' },
+				{ list: ['<b>Contaminated sites:</b> Phase 1 and 2 work, drilling, wells and clean-ups', '<b>Mine environment:</b> water, tailings, waste rock and closure', '<b>Assessment and permits:</b> pulling many experts’ work into one report', '<b>Oil and gas:</b> spills, and old well sites. There are thousands to reclaim', '<b>Government:</b> reviewing, inspecting and setting limits'] },
+				{ text: 'In Saskatchewan, geoscience work on these still has to be done or sealed by a <b>P.Geo.</b> Some sign-offs need a <b>Qualified Person</b> under the province’s Environmental Code, which isn’t the same as the one for NI 43-101. Biologists, foresters and agrologists have their own.' },
+				{ heading: 'The hard part' },
+				{ text: 'The company pays you, and the public depends on you. When a result’s bad news, you still report it, early and in plain words. A consultant who’s known for telling the truth <b>gets hired by both sides</b>.' },
+			], check: { ask: 'A client asks you to leave one high result out of the report, as “it’s an outlier”. What do you do?', choices: [['Report it, and say what you think of it', true, 'Resample it, too. If it’s wrong, you’ll be able to show it.'], ['Leave it out. They’re paying', false, 'It could cost you your licence, and someone else their health.'], ['Leave it out, and mention it by phone', false, 'If it’s not written down, it didn’t happen.']] }, practice: ['job'] },
+		] },
+	];
+	const LIST = PARTS.flatMap(({ lessons }) => lessons);
+	return { PARTS, LIST, find: id => LIST.find(lesson => lesson.id === id) };
+})();
