@@ -28,6 +28,7 @@ const guides = [
 	{ name: "Metamorphic Guide", folder: "metamorphic", group: "earth", text: "What heat and pressure do to rock, and how to tell how deep and hot it’s been: slate to gneiss, facies, garnets and baked rims." },
 	{ name: "Mineralogy Guide", folder: "mineralogy", group: "earth", text: "Learn mineralogy, crystallography and optical mineralogy from scratch, practise them, and use them: silicates and clays, X-ray lines, thin sections and formulas." },
 	{ name: "Mining Finance Guide", folder: "mining-finance", group: "earth", text: "How exploration gets paid for, for geologists: shares, dilution, warrants, flow-through, joint ventures, royalties and takeovers. With tools for the sums." },
+	{ name: "Petroleum Geology Guide", folder: "petroleum-geology", group: "earth", text: "How oil and gas form, move and get caught, and what a well-site geologist does: shows, logs, pressure and steering a horizontal. With tools for the sums." },
 	{ name: "Sedimentary Guide", folder: "sedimentary", group: "earth", text: "How sand, mud, limestone and salt are laid down, what their marks and burrows mean, and what burial does to them." },
 	{ name: "Sequence Stratigraphy Guide", folder: "sequence-stratigraphy", group: "earth", text: "How the sea’s rise and fall builds rock in packages, and how to find their edges. Build a coast of your own, then drill it." },
 	{ name: "Structure Guide", folder: "structure", group: "earth", text: "Learn structural geology from scratch, practise it, and use it: stereonets, core angles, true thickness and more." },
@@ -36,6 +37,7 @@ const guides = [
 	{ name: "Biology Guide", folder: "biology", group: "science", text: "Learn biology from scratch, practise it, and use it: cells, energy, genes, evolution, bodies and ecology." },
 	{ name: "Chemistry Guide", folder: "chemistry", group: "science", text: "Learn chemistry from scratch, practise it, and use it: weighing a formula, balancing a reaction, pH, solutions and gases." },
 	{ name: "Computer Science Guide", folder: "computer-science", group: "science", text: "Learn computer science from scratch, practise it, and use it: binary, gates, code, sorting, the internet, secrets and AI." },
+	{ name: "Engineering Guide", folder: "engineering", group: "science", text: "How engineers think: beams, materials, machines, pipes, power and soil, and why things fail. Tools for rough checks." },
 	{ name: "Logic Guide", folder: "logic", group: "science", text: "Learn logic from scratch, practise it, and use it: arguments, truth tables, proofs, fallacies and weighing evidence." },
 	{ name: "Math Guide", folder: "math", group: "science", text: "Learn math from scratch, practise it, and use it: percents, equations, triangles, statistics, calculus and linear algebra." },
 	{ name: "Physics Guide", folder: "physics", group: "science", text: "Learn physics from scratch, practise it, and use it: motion, slopes, pressure, waves, light, circuits and half-lives." },
@@ -43,7 +45,10 @@ const guides = [
 
 	// People and ideas
 	{ name: "Canada Guide", folder: "canada", group: "people", text: "Learn about Canada from scratch, practise it, and look things up: the land, the people, the history, and how it’s run." },
+	{ name: "Chess Guide", folder: "chess", group: "people", text: "From how the pieces move to forks, mates, endings and openings. Fresh puzzles every time, a simple computer to play, and a way to replay any game." },
+	{ name: "Economics Guide", folder: "economics", group: "people", text: "Prices, trade, inflation, jobs and interest, and what economists argue about, with each side’s best case. Tools for markets, loans and more." },
 	{ name: "History Guide", folder: "history", group: "people", text: "Learn world history from scratch, practise it, and use it: how we know, the long view, empires, revolutions and wars." },
+	{ name: "Indigenous History Guide", folder: "indigenous-history", group: "people", text: "First Nations, Métis and Inuit: before newcomers, treaties, hard truths, court cases, and today. Look up whose land you’re on." },
 	{ name: "Literature Guide", folder: "literature", group: "people", text: "Read stories, poems and plays more closely: plot, voice, figures of speech, metre and rhyme, and Canada’s own books. Paste in a poem to see how it’s built." },
 	{ name: "Philosophy Guide", folder: "philosophy", group: "people", text: "Learn philosophy from scratch, practise it, and use it: knowing, minds, free will, right and wrong, and how to live." },
 	{ name: "Political Science Guide", folder: "political-science", group: "people", text: "Learn political science from scratch, practise it, and use it: power, ideologies, voting systems, polls, coalitions and games." },

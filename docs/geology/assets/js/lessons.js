@@ -166,6 +166,7 @@ const Lessons = (function () {
 				{ text: '<b>The timing matters too.</b> A trap that formed after the oil had passed is empty. Miss any one, and it’s a dry hole.' },
 				{ text: 'Some rock is so tight that oil never left. In the <b>Bakken</b>, wells are drilled sideways along it, and the rock is cracked with water and sand to let it out.' },
 				{ text: 'Helium gets caught in the same kinds of traps, down in the <b>Deadwood</b>. It comes from uranium and thorium falling apart in the old rock below.' },
+				{ text: 'For the rest, from logs to steering a horizontal, see the <a href="/guides/petroleum-geology/">Petroleum Geology Guide</a>.' },
 			], check: { ask: 'There’s good porous sand in a perfect arch, but no seal over it. What’s in it?', choices: [['Water', true, 'Any oil kept on rising.'], ['Oil', false, 'It floats up and out, with nothing to stop it.'], ['Gas', false, 'It leaks even more easily.']] }, practice: ['trap'] },
 		] },
 	];

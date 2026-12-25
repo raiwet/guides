@@ -1,0 +1,176 @@
+// The lessons, in order. Nothing here touches the page.
+//   id, title, about     about is the line under its name in the list
+//   parts                what's in it, top to bottom: { text }, { heading }, { list } or
+//                        { explore, start }: something to play with, from explorers.js
+//   check                a question at the end: ask, and choices as [text, isRight, why]
+//   practice, tool       the kinds of problem, and the tool, that go with it
+const Lessons = (function () {
+	const PARTS = [
+		{ title: 'Choosing', lessons: [
+			{ id: 'choices', title: 'Everything costs something', about: 'Even when it’s free', parts: [
+				{ text: 'Economics isn’t really about money. It’s about <b>choosing</b>, when you can’t have everything. There’s only so much time, land, steel and skill.' },
+				{ text: 'So the real cost of anything is <b>what you give up to get it</b>. That’s called <b>opportunity cost</b>.' },
+				{ explore: 'cost', start: { pay: 20, hours: 6 } },
+				{ heading: 'Three habits' },
+				{ list: ['<b>Count what you give up</b>, not only what you pay.', '<b>Forget what’s gone.</b> Money you can’t get back is a <b>sunk cost</b>. It shouldn’t change what you do next.', '<b>Think about one more.</b> Not “is studying good?” but “is one more hour worth it?”'] },
+				{ text: 'And ask what people are being paid to do. <b>Incentives</b> matter. In colonial Delhi, the story goes, the British paid for dead cobras, so people started breeding them.' },
+			], check: { ask: 'A concert ticket was a gift. You could sell it for $150. What does going cost you?', choices: [['$150', true, 'You give that up by going.'], ['Nothing, it was a gift', false, 'What you paid doesn’t matter. What you could get for it does.'], ['It depends what they paid', false, 'That’s gone, and it wasn’t yours anyway.']] }, practice: ['cost'] },
+			{ id: 'trade', title: 'Why anyone trades', about: 'Even with someone worse at everything', parts: [
+				{ text: 'If you trade freely, you do it because you’d rather have what you’re getting. So does the other person. <b>Both of you come out ahead</b>, though nothing new was made.' },
+				{ text: 'Now a bigger idea. Suppose Ana is better than Ben at everything. Should she trade with him at all?' },
+				{ explore: 'trade', start: { a: 6, c: 6 } },
+				{ text: 'Yes, nearly always. What counts isn’t who’s <b>better</b>, but who <b>gives up less</b>. David Ricardo worked it out in 1817 and called it <b>comparative advantage</b>. It’s why a surgeon who types quickly still hires a typist.' },
+				{ heading: 'The catch' },
+				{ text: 'Trade makes the whole pie bigger. It doesn’t say who gets the slices. When a factory moves away, shoppers everywhere save a bit, and one town loses a lot. Whether the winners make it up to the losers is a choice, and often they don’t.' },
+			], check: { ask: 'A lawyer types twice as fast as her assistant. Why hire him?', choices: [['An hour of typing costs her far more', true, 'She gives up an hour of law. He gives up much less.'], ['She shouldn’t', false, 'She’d be giving up legal work to type.'], ['To be kind', false, 'That’s nice, but it also pays.']] }, practice: ['trade'], tool: 'trade' },
+		] },
+		{ title: 'Markets', lessons: [
+			{ id: 'market', title: 'Buyers and sellers', about: 'How a price settles without anyone in charge', parts: [
+				{ text: 'When the price goes up, people buy <b>less</b>. That’s <b>demand</b>. When it goes up, sellers offer <b>more</b>. That’s <b>supply</b>. Somewhere, they meet.' },
+				{ explore: 'market', start: { want: 18, cost: 3 } },
+				{ text: 'If the price is too high, things sit on the shelf, and sellers cut it. If it’s too low, they sell out, and sellers raise it. Nobody has to know why. A price is a <b>signal</b>: it tells millions of strangers to use less of something, or make more.' },
+				{ heading: 'Moving along, or moving the line' },
+				{ text: 'A change in <b>price</b> moves you <b>along</b> a line. Anything else moves <b>the line itself</b>: tastes, incomes, the weather, the price of something similar.' },
+				{ list: ['<b>More buyers:</b> price up, amount up', '<b>Fewer buyers:</b> price down, amount down', '<b>More sellers:</b> price down, amount up', '<b>Fewer sellers:</b> price up, amount down'] },
+				{ text: 'So you can work backward, like a detective. Price up and sales up? People want it more. Price up and sales down? It got harder to make.' },
+			], check: { ask: 'Rents rose this year, and more homes were rented than ever. What’s the likelier cause?', choices: [['More people want homes', true, 'Price and amount both rose, so it came from buyers.'], ['Fewer homes to rent', false, 'Then fewer would have been rented.'], ['Landlords got greedy', false, 'They’d have liked more last year, too. Something changed.']] }, practice: ['shift', 'meet'], tool: 'market' },
+			{ id: 'elastic', title: 'How much do people mind?', about: 'Elasticity: gas against cereal', parts: [
+				{ text: 'Everyone buys less when prices rise. But how much less? That’s <b>elasticity</b>: the change in amount, over the change in price.' },
+				{ explore: 'elastic', start: { what: 'gas' } },
+				{ text: 'Over 1 is <b>elastic</b>: people react a lot. Under 1 is <b>inelastic</b>: they grumble and pay.' },
+				{ heading: 'What makes people react' },
+				{ list: ['<b>Substitutes:</b> is there something else that would do?', '<b>Need:</b> can you go without?', '<b>Share of your budget:</b> you’ll notice rent more than salt', '<b>Time:</b> people change more the longer they have'] },
+				{ text: 'That’s why governments tax gas, tobacco and alcohol. People keep buying, so the tax brings in money. It’s also why a bumper crop can ruin farmers: people won’t eat twice as much bread.' },
+			], check: { ask: 'A bus company raises fares 10%, and riders fall 4%. Does it take in more?', choices: [['Yes', true, 'It loses 4% of riders, but earns 10% more from each of the rest.'], ['No', false, 'It would lose out only if riders fell by more than about 10%.'], ['The same', false, 'That happens when the two changes match.']] }, practice: ['elastic', 'react'], tool: 'elastic' },
+			{ id: 'rules', title: 'Setting the price', about: 'Caps, floors and taxes', parts: [
+				{ text: 'Sometimes a government doesn’t like where a price settles, and sets a limit.' },
+				{ explore: 'rules', start: { price: 6 } },
+				{ text: 'A <b>cap</b> (rent control, gas prices in a crisis) keeps things affordable for those who get one, but there may be fewer to get. A <b>floor</b> (a minimum wage, farm prices) helps those who sell, but there may be fewer buyers. A limit on the wrong side of the market price does nothing.' },
+				{ heading: 'Taxes' },
+				{ text: 'A tax on something raises its price, and fewer are sold. Who really pays? <b>Not whoever the law says.</b> Whoever minds least about the price, and can’t walk away, carries more.' },
+				{ explore: 'tax', start: { tax: 3, who: 'need' } },
+				{ text: 'The sales that no longer happen are a cost too. So the cheapest taxes to have, by this reckoning, are on things people won’t stop buying. Those can also be the least fair. <b>Efficient and fair often pull in different directions</b>, and economics alone can’t tell you which to choose.' },
+			], check: { ask: 'The law says that employers pay half of a payroll tax. Who carries it?', choices: [['Mostly workers, through lower pay', true, 'Most people need to work, so they’re the ones who can’t walk away. Studies mostly find this.'], ['Exactly half each', false, 'The law says who sends the cheque, not who carries the cost.'], ['Employers, all of it', false, 'They take it into account when they set wages.']] }, practice: ['held'], tool: 'market' },
+			{ id: 'firms', title: 'Businesses and rivals', about: 'What competition does', parts: [
+				{ text: 'A business has <b>fixed costs</b>, which it pays no matter what, like rent, and <b>variable costs</b>, which grow with each one made. It should keep making more until <b>one more costs as much as it brings in</b>.' },
+				{ explore: 'firms', start: { who: 'many' } },
+				{ list: ['<b>Many sellers, same thing:</b> wheat, eggs. Nobody can set the price.', '<b>Many sellers, each a bit different:</b> restaurants, haircuts', '<b>A few big ones:</b> phones, airlines, banks, groceries in Canada. Each watches the others.', '<b>Only one:</b> a monopoly, like most power lines'] },
+				{ text: 'A <b>natural monopoly</b> is where one is cheapest. Nobody wants four sets of water pipes under the street. So those are usually publicly owned, or have their prices controlled. Saskatchewan’s Crown corporations, like SaskPower, are one way to do it.' },
+				{ text: 'Being on top isn’t always bad. A company may have got there by being better. And patents hand out a monopoly on purpose, for 20 years, to make inventing worthwhile.' },
+			], check: { ask: 'Two airlines fly a route. One quits. What will likely happen?', choices: [['Fares go up', true, 'The one that’s left has nobody to undercut it.'], ['Fares go down', false, 'It has less reason to be cheap.'], ['Nothing', false, 'Studies of airlines find this over and over: fewer rivals, higher fares.']] }, practice: ['firms'] },
+			{ id: 'spill', title: 'When markets get it wrong', about: 'Smoke, fish and lighthouses', parts: [
+				{ text: 'Markets are good at many things. They go wrong in a few ways that you can predict.' },
+				{ heading: '1. Costs that land on someone else' },
+				{ explore: 'spill', start: { harm: 3 } },
+				{ text: 'These are <b>externalities</b>. Pollution is the best-known. Some are good, like a neighbour’s flu shot, and then the market gives you <b>too little</b>.' },
+				{ heading: '2. Things nobody can be charged for' },
+				{ explore: 'goods', start: { what: 'public' } },
+				{ text: 'Elinor Ostrom won a Nobel Prize for showing that shared things don’t always get ruined. Villages have looked after fisheries, forests and water for centuries, with rules of their own.' },
+				{ heading: '3. One side knows more' },
+				{ text: 'The seller knows the car, and you don’t. The people keenest to buy health insurance are the ones who expect to be sick. That can make a market shrink, or vanish.' },
+				{ text: 'That a market fails doesn’t mean a government will do better. Governments get things wrong too, and may answer to whoever shouts loudest. The question is always <b>which is worse, here</b>.' },
+			], check: { ask: 'Why don’t private companies build most lighthouses?', choices: [['Ships would use the light without paying', true, 'You can’t switch it off for those who don’t pay.'], ['They’re too tall', false, 'Companies build taller things.'], ['Ships don’t need them', false, 'They did, badly.']] }, practice: ['fail', 'goods'] },
+		] },
+		{ title: 'The whole economy', lessons: [
+			{ id: 'gdp', title: 'Measuring an economy', about: 'GDP, and what it leaves out', parts: [
+				{ text: '<b>GDP</b> is the value of all the new goods and services a country makes in a year. Canada’s is over $3 trillion. You can add it up by what’s made, what’s spent or what’s earned, and get the same answer.' },
+				{ explore: 'gdp', start: { prices: 3, people: 2 } },
+				{ text: 'So there are always two questions to ask. <b>Is it real</b>, with prices taken out? And <b>is it per person</b>?' },
+				{ heading: 'What it misses' },
+				{ list: ['Work nobody’s paid for, like raising children', 'Who gets it', 'Clean air, free time, health and safety', 'What’s being used up, like forests and oil'] },
+				{ text: 'And it counts some things that aren’t good news, like cleaning up after a flood. Still, richer countries do tend to live longer and be better schooled. It’s a <b>useful</b> number, not a score for how life is going.' },
+				{ explore: 'now', start: { what: 'growth' } },
+			], check: { ask: 'You marry your gardener, and stop paying him. What happens to GDP?', choices: [['It falls a bit', true, 'The same garden gets the same care, but nobody’s paid, so it isn’t counted. It’s an old joke among economists.'], ['It rises', false, 'There’s less paid work than before.'], ['Nothing', false, 'His pay used to count.']] }, practice: ['gdp'] },
+			{ id: 'inflation', title: 'Inflation', about: 'Why a dollar isn’t a dollar', parts: [
+				{ text: '<b>Inflation</b> is prices in general going up. Statistics Canada tracks the price of a big basket of what people buy: the <b>Consumer Price Index</b>, or CPI.' },
+				{ explore: 'inflation', start: { rate: 2 } },
+				{ text: 'When inflation <b>falls</b>, prices are still rising, only more slowly. For prices to come down, it has to go below zero.' },
+				{ heading: 'What causes it' },
+				{ list: ['<b>Too much spending</b> chasing too few things', '<b>Costs jump</b>, like oil in 1973 or 2022', '<b>People expect it</b>, so they ask for higher pay and set higher prices', '<b>Far too much money printed.</b> That’s behind the truly terrible ones. In Germany in 1923, prices doubled every few days.'] },
+				{ heading: 'Who gets hurt' },
+				{ text: 'People on fixed incomes, savers, and anyone whose pay lags behind. People who <b>owe</b> money gain a bit: they pay it back in smaller dollars. Falling prices sound nice, but people put off buying, businesses cut back, and debts get heavier.' },
+				{ text: 'Your own inflation isn’t the average, either. If you rent and drive, yours may be much higher than someone’s who does neither.' },
+			], check: { ask: 'Inflation went from 8% to 3%. What happened to prices?', choices: [['They kept rising, but more slowly', true, 'They’d have to be below 0% to fall.'], ['They fell 5%', false, 'It’s the speed that fell, not the prices.'], ['They went back to normal', false, 'What went up mostly stays up.']] }, practice: ['inflation', 'real'], tool: 'prices' },
+			{ id: 'jobs', title: 'Jobs', about: 'Who counts as unemployed', parts: [
+				{ text: 'You’re <b>unemployed</b> only if you don’t have a job, want one, <b>and are looking</b>. Someone who’s given up isn’t counted.' },
+				{ explore: 'jobs', start: { looking: 4, gave: 3 } },
+				{ list: ['<b>Between jobs</b> (frictional): normal, and short', '<b>Skills don’t match</b> (structural): the mill closed, or a machine took over. It lasts longest.', '<b>A slump</b> (cyclical): there isn’t enough work for anyone', '<b>Seasonal:</b> like much of drilling, farming and tourism'] },
+				{ text: 'Do machines take all the jobs? In 1900, about four in ten Canadian workers farmed. Now fewer than two in a hundred do, and they didn’t all end up idle. New work turned up. But it often wasn’t for the <b>same people</b>, or in the same place, and that part can hurt for decades.' },
+				{ explore: 'now', start: { what: 'jobless' } },
+			], check: { ask: 'The unemployment rate fell, but so did the number of people with jobs. How?', choices: [['Many stopped looking', true, 'They dropped out of the count.'], ['It’s a mistake', false, 'It happens. That’s why you check both.'], ['Everyone got raises', false, 'Pay isn’t in the count.']] }, practice: ['jobs'] },
+			{ id: 'money', title: 'Money and interest', about: 'Banks make it, and one bank steers it', parts: [
+				{ text: 'Money is whatever people will take for payment. It’s been shells, beaver pelts, gold and paper. Now it’s mostly <b>numbers in a computer</b>.' },
+				{ text: 'Banks don’t only pass along savings. When one makes a loan, it types new money into your account. <b>Most money is made that way</b>, and disappears as loans are paid off.' },
+				{ heading: 'The Bank of Canada' },
+				{ text: 'It isn’t a bank for you. It sets the <b>policy rate</b>, which every other rate follows, eight times a year. Its job is to keep inflation near <b>2%</b>.' },
+				{ explore: 'rate', start: { what: 'up' } },
+				{ text: `On ${Facts.NOW.rateDay}, it raised its rate to <b>${Facts.NOW.rate}%</b>. Its decisions are meant to be out of politicians’ hands, because it’s tempting to cut rates before an election. Some say that so much power should answer more to voters.` },
+				{ heading: 'What interest really is' },
+				{ text: 'Take inflation off, and you get the <b>real</b> rate. A 5% account in a year with 7% inflation loses you money.' },
+			], check: { ask: 'Prices are rising 6% a year. What would you expect the Bank of Canada to do?', choices: [['Raise its rate', true, 'It makes borrowing dearer, and slows spending.'], ['Cut its rate', false, 'That would add fuel.'], ['Set prices itself', false, 'It has no power to. It works through interest rates.']] }, practice: ['bank', 'interest'], tool: 'loan' },
+			{ id: 'budget', title: 'Taxes, spending and debt', about: 'What a government can do', parts: [
+				{ text: 'If a government spends more than it takes in this year, that’s a <b>deficit</b>. All the past ones, added up and still owed, are the <b>debt</b>.' },
+				{ explore: 'bands', start: { income: 60000 } },
+				{ text: 'Income tax goes up in steps, and each rate applies <b>only to the part in that step</b>. So a raise never costs you money because it “puts you in a higher bracket”.' },
+				{ heading: 'Is debt bad?' },
+				{ list: ['<b>Relaxed:</b> a country isn’t a household. It doesn’t retire or die. If it grows faster than its debt, the load gets lighter. Borrowing for bridges or to get through a slump can pay for itself.', '<b>Worried:</b> interest is money that can’t go to anything else. It can jump when rates rise. And it’s our grandchildren who’ll owe it.'] },
+				{ text: 'Both agree that it matters <b>what it’s spent on</b>, and how it compares with the size of the economy. A country that borrows in its own money has more room than one that doesn’t, and more than a province does.' },
+				{ heading: 'In a slump' },
+				{ text: 'Keynes said a government should spend more, or tax less, when everyone else is cutting back, then do the reverse in good times. The second half is the hard part.' },
+			], check: { ask: 'The deficit shrank this year. What happened to the debt?', choices: [['It still grew', true, 'Any deficit adds to it. It only shrinks with a surplus.'], ['It shrank', false, 'You’re still spending more than you take in.'], ['It stayed the same', false, 'That’s with no deficit at all.']] }, practice: ['budget'] },
+			{ id: 'cycle', title: 'Booms and busts', about: 'Four crashes, and what we learned', parts: [
+				{ text: 'Economies grow over time, but not smoothly. A <b>recession</b> is a drop that’s deep, wide and lasts. Two quarters in a row of shrinking is a common rule of thumb.' },
+				{ explore: 'cycle', start: { what: '1929' } },
+				{ text: 'They feed on themselves. I spend less, so you earn less, so you spend less. It’s the <b>paradox of thrift</b>: saving is wise for one person, but if everyone does it at once, all of us are poorer.' },
+				{ text: 'Places that lean on one thing swing harder. Saskatchewan and Alberta boom and bust with oil, potash and grain. When oil fell in 2014, so did hiring, housing and provincial budgets.' },
+				{ text: 'Can anyone see them coming? Not reliably. As the economist Paul Samuelson joked, the stock market has predicted nine of the last five recessions.' },
+			], check: { ask: 'In a slump, one family pays off its debts and stops eating out. Wise?', choices: [['For them yes, but if all do it, the slump deepens', true, 'What’s good for one can be bad when everyone does it.'], ['No, it’s selfish', false, 'It’s sensible for them.'], ['Yes, and it ends the slump', false, 'It takes someone spending to end it.']] }, practice: ['order'] },
+		] },
+		{ title: 'The world, and the arguments', lessons: [
+			{ id: 'growth', title: 'Why some countries are rich', about: 'Small numbers, long times', parts: [
+				{ text: 'Two hundred years ago, nearly everyone, everywhere, was poor by today’s standards. Then some places began to grow by 1 or 2% a year, <b>and kept it up</b>.' },
+				{ explore: 'growth', start: { rate: 2 } },
+				{ text: 'In the long run, it’s mostly about <b>productivity</b>: how much each person makes in an hour. That comes from tools, schooling, ideas, and rules that let people use them.' },
+				{ heading: 'What do the winners share?' },
+				{ list: ['<b>Institutions:</b> fair courts, property that can’t be snatched, leaders who can be replaced. The 2024 Nobel Prize went to work on this.', '<b>Openness</b> to trade and ideas', '<b>Schools and health</b>', '<b>Luck:</b> coal, a coast, no malaria, and not having been conquered'] },
+				{ text: 'Oil and diamonds don’t do it by themselves. Many countries rich in them are poor, badly run or at war: the <b>resource curse</b>. Norway and Botswana show that it isn’t fate.' },
+				{ text: 'The share of the world living in extreme poverty fell from over a third in 1990 to about a tenth. It may be the biggest good-news story that few people have heard.' },
+			], check: { ask: 'One country grows 1% a year, and another 3%. They start equal. How do they compare after 72 years?', choices: [['The second is about four times richer', true, 'The first doubles once. The second doubles three times, to eight times as much.'], ['The second is 2% richer', false, 'That’s after one year.'], ['The second is three times richer', false, 'It’s more: growth builds on itself.']] }, practice: ['double'], tool: 'loan' },
+			{ id: 'dollar', title: 'Dollars and borders', about: 'Exchange rates, deficits and tariffs', parts: [
+				{ text: 'The price of a Canadian dollar in other money is an <b>exchange rate</b>. It’s set by supply and demand, like anything else. When people want our oil, grain or bonds, they need our dollars, and it goes up.' },
+				{ list: ['<b>A low dollar</b> helps those who sell abroad, and tourist towns. It hurts shoppers and travellers.', '<b>A high dollar</b> does the reverse. In the oil boom around 2008 it rose past the US dollar, and Ontario’s factories suffered. That’s called <b>Dutch disease</b>, after what gas did to the Netherlands.'] },
+				{ heading: 'Tariffs' },
+				{ text: 'A <b>tariff</b> is a tax on imports. It’s paid by whoever brings the goods in, then passed around. Home producers gain, buyers lose, and usually buyers lose more in total. But those who gain are few and loud, and those who lose are many and barely notice.' },
+				{ text: 'About three-quarters of what Canada exports has gone to the United States for decades. So when it raises tariffs, as it’s done since 2025, Canada feels it more than almost anyone.' },
+				{ explore: 'claims', start: { what: 'tariff' } },
+			], check: { ask: 'You live in Regina and shop online in US dollars. Which do you want?', choices: [['A higher Canadian dollar', true, 'Each of yours buys more US dollars.'], ['A lower one', false, 'Then everything in US dollars costs you more.'], ['It doesn’t matter', false, 'It’s on your bill every time.']] }, practice: ['dollar'] },
+			{ id: 'shared', title: 'Who gets what', about: 'Measuring how evenly it’s shared', parts: [
+				{ text: 'Line everyone up from poorest to richest, and add up what they have as you go. The curve you get shows how evenly it’s shared.' },
+				{ explore: 'shared', start: { top: 45 } },
+				{ text: 'The <b>Gini number</b> squeezes that into one: from 0, all equal, to 1, all to one person. After taxes and benefits, Canada’s is about 0.3. Nordic countries are lower, the US is nearer 0.4, and South Africa is over 0.6.' },
+				{ text: '<b>Wealth</b> (what you own) is always less even than <b>income</b> (what you’re paid). And people move: a poor student may be a well-paid engineer in ten years.' },
+				{ heading: 'How much is too much?' },
+				{ list: ['<b>One view:</b> what matters is that people at the bottom have enough and a fair shot, not the gap. Rewards for work and risk make everyone richer in the end.', '<b>Another:</b> big gaps buy power and shut doors, so a fair shot can’t last. And an extra $100 does more good in a poor person’s pocket.'] },
+				{ text: 'Economics can say what a policy would do to the gap, and what it would cost. How much you’d pay for more equality is a question about what you value. The <a href="/guides/philosophy/">Philosophy</a> and <a href="/guides/political-science/">Political Science</a> Guides take it further.' },
+			], check: { ask: 'A country’s average income rose, but its median stayed put. What does it suggest?', choices: [['The gains went mostly to the top', true, 'The person in the middle got nothing.'], ['Everyone got richer', false, 'Then the median would have risen.'], ['The poor got richer', false, 'You can’t tell that from these, and the middle didn’t move.']] }, tool: 'share' },
+			{ id: 'schools', title: 'Why economists disagree', about: 'Six schools of thought', parts: [
+				{ text: 'Economists can’t rerun history with one thing changed. So smart people looking at the same facts can come to different views.' },
+				{ explore: 'schools', start: { what: 'keynes' } },
+				{ text: 'They argue about <b>facts</b> (how many jobs would it cost?) and about <b>values</b> (is it worth it?). It helps to notice which. The first kind can be settled, slowly. The second can’t be settled by data at all.' },
+				{ heading: 'Where most agree' },
+				{ list: ['Trade makes countries richer on the whole', 'Rent caps tend to shrink the supply of rentals over time', 'Pollution should have a price', 'Printing money without limit ends in ruin', 'Nobody can reliably pick winning stocks'] },
+				{ text: 'Surveys of economists find wide agreement on these. That doesn’t make them right for certain, or the only things that matter.' },
+			], check: { ask: '“We should tax the rich more.” Is that a fact or a value?', choices: [['A value, though facts bear on it', true, 'How much it would raise is a fact. Whether we should is about what’s fair.'], ['A fact', false, 'There’s a “should” in it.'], ['Neither', false, 'It’s a view about what ought to be done.']] }, practice: ['schools'] },
+			{ id: 'claims', title: 'Reading the news', about: 'Seven questions for any claim about the economy', parts: [
+				{ list: ['<b>Compared with what?</b> Last month, last year, or what would have happened anyway?', '<b>Real, or just dollars?</b>', '<b>Per person?</b>', '<b>Average, or median?</b>', '<b>Percent, or percentage points?</b>', '<b>And then what?</b> What will people do in response?', '<b>Who’s saying it</b>, and what do they gain?'] },
+				{ explore: 'claims', start: { what: 'wage' } },
+				{ text: 'The sixth is the economist’s favourite. A policy’s first effect is easy to see. The <b>second</b> is where the trouble usually is. A window tax in old England raised money, and people bricked up their windows. You can still see them.' },
+				{ text: 'And be careful with “the economy” as if it were one thing. In any year, some towns are booming while others close.' },
+				{ explore: 'now', start: { what: 'inflation' } },
+				{ text: `Those were the newest in ${Facts.NOW.when}. The Bank of Canada and Statistics Canada put out new ones for free.` },
+			], check: { ask: '“Interest went from 2% to 3%, a rise of 1%.” What’s wrong?', choices: [['It’s one percentage point, or 50% more', true, 'A borrower’s interest bill goes up by half.'], ['Nothing', false, '1% of 2% would be next to nothing.'], ['It should be 5%', false, 'You take one from the other: it’s one point.']] }, practice: ['claims'], tool: 'prices' },
+		] },
+	];
+	const LIST = PARTS.flatMap(({ lessons }) => lessons);
+	return { PARTS, LIST, find: id => LIST.find(lesson => lesson.id === id) };
+})();

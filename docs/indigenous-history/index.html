@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<!--
+	Indigenous History Guide: raiwet.ca/guides/indigenous-history/
+	Learn the history of First Nations, Métis and Inuit in what's now Canada, practise it, and look
+	things up: whose land a place is on, nations, treaties, court cases, dates and words.
+
+	Everything happens on your device. Nothing is sent, and the Content-Security-Policy below
+	stops the page from making data requests. Lessons done, scores and what's typed in are kept
+	on this device.
+
+	The facts are all in nations.js: nations, treaties, places, dates, court cases and words. The drawings are in figures.js, the lessons in lessons.js (and what you
+	play with in them in explorers.js), the problems in practice.js, and the tools in app.js. The
+	lessons, practice and tabs work the same way in every guide: that's the shared learn.js and
+	learn-parts.js.
+-->
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; worker-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+		<title>Indigenous History Guide</title>
+		<meta name="description" content="Learn the history of First Nations, Métis and Inuit in what’s now Canada: before newcomers, treaties, hard truths, court cases, and today.">
+		<!-- How the link looks when shared (Teams, Outlook, Messages, LinkedIn…) -->
+		<meta property="og:type" content="website">
+		<meta property="og:site_name" content="Michael Raiwet">
+		<meta property="og:locale" content="en_CA">
+		<meta property="og:url" content="https://raiwet.ca/guides/indigenous-history/">
+		<meta property="og:title" content="Indigenous History Guide">
+		<meta property="og:description" content="Learn the history of First Nations, Métis and Inuit in what’s now Canada: before newcomers, treaties, hard truths, court cases, and today.">
+		<meta property="og:image" content="https://raiwet.ca/guides/indigenous-history/assets/png/share.png">
+		<meta property="og:image:width" content="1200">
+		<meta property="og:image:height" content="630">
+		<meta property="og:image:alt" content="Indigenous History Guide icon">
+		<meta name="twitter:card" content="summary_large_image">
+
+		<link rel="icon" type="image/png" sizes="192x192" href="assets/png/icon.png">  <!-- home screens need a PNG -->
+		<link rel="icon" type="image/svg+xml" href="assets/svg/icon.svg">
+		<link rel="apple-touch-icon" href="assets/png/icon.png">
+		<link rel="manifest" href="manifest.webmanifest">  <!-- installable as an app -->
+		<meta name="theme-color" content="#5e3a63">
+		<link rel="stylesheet" href="/projects/assets/css/2026-12-23/scroll.css">
+		<link rel="stylesheet" href="/projects/assets/css/2026-12-23/tool.css">
+		<link rel="stylesheet" href="/projects/assets/css/2026-12-23/popup.css">
+		<link rel="stylesheet" href="/projects/assets/css/2026-12-23/learn.css">  <!-- lessons, practice and tools -->
+		<link rel="stylesheet" href="/projects/assets/css/2026-12-23/learn-parts.css">  <!-- their drawings -->
+		<script defer src="/projects/assets/js/2026-12-23/popup.js"></script>  <!-- the Guide pop-up -->
+		<link rel="stylesheet" href="assets/css/style.css">
+		<script src="/projects/assets/js/2026-12-23/store.js"></script>  <!-- a second copy of what's saved on this device -->
+		<script src="/projects/assets/js/2026-12-23/look.js"></script>  <!-- the site's look, when opened from raiwet.ca -->
+		<script src="/projects/assets/js/2026-12-23/remember.js" data-remember="view"></script>  <!-- after a refresh: the same tab, and the same place on the page -->
+		<script src="/projects/assets/js/2026-12-23/pin.js" defer></script>  <!-- the tabs stay at the top while scrolling -->
+		<script src="/projects/assets/js/2026-12-23/guide.js" defer></script>  <!-- the Guide: contents on the left, topics on the right -->
+		<script src="/projects/assets/js/2026-12-23/install.js" defer></script>  <!-- works offline, and can be installed -->
+	</head>
+	<body>
+		<nav class="nav" id="site-nav" data-logo></nav>
+
+		<main class="tool">
+			<img class="logo" src="assets/svg/icon.svg" alt="">
+			<h1>Indigenous History Guide</h1>
+
+			<div class="pin">
+				<div class="choices views" id="tabs" role="radiogroup" aria-label="View">
+					<label><input type="radio" name="view" value="learn" checked><span>Learn</span></label>
+					<label><input type="radio" name="view" value="practice"><span>Practice</span></label>
+					<label><input type="radio" name="view" value="tools"><span>Tools</span></label>
+				</div>
+			</div>
+
+			<div id="view-learn">
+				<div id="lesson-list"></div>
+				<div id="lesson" hidden></div>
+			</div>
+
+			<div id="view-practice" hidden>
+				<label for="practice-kind">What to practise</label>
+				<select id="practice-kind"></select>
+				<div id="problem"></div>
+			</div>
+
+			<div id="view-tools" hidden>
+				<div class="choices" id="tool-names" role="radiogroup" aria-label="Tool"></div>
+				<p id="tool-about"></p>
+				<div id="tool-body">
+					<div id="tool-fields"></div>
+					<div id="tool-answer" aria-live="polite"></div>
+				</div>
+			</div>
+
+			<div class="foot">
+				<button type="button" id="open-guide"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg><span>Guide</span></button>
+			</div>
+			<dialog id="guide" aria-labelledby="guide-title">
+				<div class="dialog-head"><h2 id="guide-title">Guide</h2><button type="button" data-close>Done</button></div>
+				<div class="dialog-body">
+					<section class="part">
+						<h3>How to use this</h3>
+						<p><b>Learn</b> starts from nothing and builds up. <b>Practice</b> asks a new question every time, and says why a wrong answer is wrong. <b>Tools</b> is for looking things up.</p>
+						<p>Some lessons are hard to read. You can stop, and come back.</p>
+					</section>
+					<section class="part">
+						<h3>If you need to talk</h3>
+						<p>The <b>National Residential School Crisis Line</b> is open day and night: <b>1-866-925-4419</b>.</p>
+						<p>The <b>Hope for Wellness Helpline</b> is for all Indigenous people in Canada, day and night: <b>1-855-242-3310</b>. It offers help in English and French, and in Cree, Ojibway and Inuktitut if you ask.</p>
+					</section>
+					<section class="part">
+						<h3>Whose words these are</h3>
+						<p><b>This wasn’t written by an Indigenous person or community.</b> It’s a starting point, put together from public sources. For the history itself, go to the people it belongs to:</p>
+						<ul>
+						<li>The <b>National Centre for Truth and Reconciliation</b> (nctr.ca), for survivors’ own statements</li>
+						<li>The <b>Office of the Treaty Commissioner</b> (otc.ca), on treaties in Saskatchewan</li>
+						<li>The <b>Gabriel Dumont Institute</b>, on Métis history, and <b>Inuit Tapiriit Kanatami</b>, for Inuit</li>
+						<li><i>21 Things You May Not Know About the Indian Act</i>, by Bob Joseph</li>
+						<li><i>Indigenous Writes</i>, by Chelsea Vowel</li>
+						<li><i>Halfbreed</i>, by Maria Campbell, and <i>The Right to Be Cold</i>, by Sheila Watt-Cloutier</li>
+						</ul>
+						<p>And your own area’s nations. Most have a website, and many have a museum or centre that welcomes visitors, like <b>Wanuskewin</b>, by Saskatoon.</p>
+					</section>
+					<section class="part">
+						<h3>Names</h3>
+						<p>Many names in old books were given by outsiders. This guide uses the ones nations use for themselves where it can, with the common English one beside it. Spellings vary, and communities within a nation may prefer different ones. <b>Ask, and use what people tell you.</b></p>
+					</section>
+					<section class="part">
+						<h3>How sure it is</h3>
+						<p>The newest facts were looked up in December 2026, and carry their dates: population, water, the memorial register, calls to action, treaties in Saskatchewan, the Haida and Cowichan cases, and BC’s declaration law. <b>The court cases are still moving.</b></p>
+						<p>The rest was written from general knowledge and not looked up one by one, so check anything you mean to rely on.</p>
+						<p>It explains the law in plain words. It isn’t legal advice.</p>
+					</section>
+					<section class="part">
+						<h3>What it can’t do</h3>
+						<p>There are more than 600 First Nations, 50 Inuit communities, and Métis all over the homeland and beyond, each with a history of its own. This is a sketch.</p>
+						<p>The land tool gives a general answer for a town. Territories overlap, and lines on maps are often argued about.</p>
+					</section>
+					<section class="part">
+						<h3>Goes with</h3>
+						<p>The <a href="/guides/canada/">Canada Guide</a> has the country’s story as a whole, and the <a href="/guides/history/">History Guide</a> the world’s.</p>
+					</section>
+					<section class="part">
+						<h3>Privacy</h3>
+						<p>Everything happens on your device. The lessons you’ve done, your scores and what you type are kept on this device, and never sent anywhere.</p>
+					</section>
+				</div>
+			</dialog>
+		</main>
+		<script src="/projects/assets/js/2026-12-23/learn-parts.js"></script>  <!-- what the drawings, problems and tools share with other guides -->
+		<script src="assets/js/nations.js"></script>
+		<script src="assets/js/figures.js"></script>
+		<script src="assets/js/practice.js"></script>
+		<script src="assets/js/explorers.js"></script>
+		<script src="assets/js/lessons.js"></script>
+		<script src="/projects/assets/js/2026-12-23/learn.js"></script>  <!-- the lessons, practice and tabs, shared with the other guides -->
+		<script src="assets/js/app.js"></script>
+	</body>
+</html>

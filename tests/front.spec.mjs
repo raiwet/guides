@@ -10,7 +10,7 @@ test('every guide is on the list, with its picture, and opens', async ({ page, r
 	expect(links.map(({ href }) => href.split('/').at(-2)).sort()).toEqual(FOLDERS);
 	for (const { href, name } of links) expect(await (await request.get(href)).text(), href).toContain(`<title>${name}</title>`);
 	expect(await page.locator('.project img').evaluateAll(all => all.every(({ complete, naturalWidth }) => complete && naturalWidth > 0))).toBe(true);
-	await page.getByRole('link', { name: 'Geology Guide' }).click(); await expect(page.locator('h1')).toHaveText('Geology Guide');
+	await page.getByRole('link', { name: 'Geology Guide', exact: true }).click(); await expect(page.locator('h1')).toHaveText('Geology Guide');
 });
 
 test('each guide has its own address, tests and notes', () => {

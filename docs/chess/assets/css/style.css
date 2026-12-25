@@ -1,0 +1,28 @@
+/* The tool's own colours. look.js swaps in the site's when you come from raiwet.ca. The drawings' colours are in learn-parts.css. */
+@layer tool {  /* after the shared layers, before states (see tool.css) */
+
+:where(html) { --brand: #3d4a5c; }
+@media (prefers-color-scheme: dark) { :where(html) { --brand: #b4c4d9; } }
+
+main.tool { --light-square: #eef1f5; --dark-square: #a7b7cc; --white-piece: #ffffff; --black-piece: #20252c; }
+.square-light { fill: var(--light-square); } .square-dark { fill: var(--dark-square); }
+.piece path, .piece circle, .piece rect { stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round; }
+.piece-white * { fill: var(--white-piece); stroke: var(--black-piece); }
+.piece-black * { fill: var(--black-piece); stroke: var(--black-piece); }
+.piece-black .detail { stroke: var(--white-piece); } .piece .detail { fill: none; }
+.square-mark { fill: var(--second); opacity: 0.42; } .square-dot { fill: var(--second); opacity: 0.85; }
+.figure .square-name { fill: #3c4654; font-size: 10px; font-weight: 600; }
+.chess-board { display: grid; grid-template: repeat(8, 1fr) / repeat(8, 1fr); width: 100%; max-width: 420px; aspect-ratio: 1; margin: 14px auto; border-radius: 6px; overflow: hidden; }
+.chess-square { position: relative; padding: 0; margin: 0; border: 0; border-radius: 0; min-width: 0; min-height: 0; background: var(--light-square); }
+.chess-square:hover { background: color-mix(in srgb, var(--second) 18%, var(--light-square)); }
+.chess-dark { background: var(--dark-square); }
+.chess-dark:hover { background: color-mix(in srgb, var(--second) 18%, var(--dark-square)); }
+.chess-square svg { display: block; width: 100%; height: 100%; }
+.chess-picked, .chess-picked:hover { background: color-mix(in srgb, var(--second) 55%, var(--light-square)); }
+.chess-last { box-shadow: inset 0 0 0 3px color-mix(in srgb, var(--second) 60%, transparent); }
+.chess-can::after { content: ""; position: absolute; inset: 36%; border-radius: 50%; background: var(--second); opacity: 0.8; }
+.chess-square:focus-visible { outline: 3px solid var(--second); outline-offset: -3px; }
+.chess-moves { font-variant-numeric: tabular-nums; }
+.chess-line { overflow-wrap: anywhere; }
+
+}

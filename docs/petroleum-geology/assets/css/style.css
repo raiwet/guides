@@ -1,0 +1,12 @@
+/* The tool's own colours. look.js swaps in the site's when you come from raiwet.ca. The drawings' colours are in learn-parts.css. */
+@layer tool {  /* after the shared layers, before states (see tool.css) */
+
+:where(html) { --brand: #4a4238; }
+@media (prefers-color-scheme: dark) { :where(html) { --brand: #d3c3ab; } }
+
+.oil { fill: #35261a; opacity: 0.82; } .gas { fill: #d8402a; opacity: 0.55; }  /* on rocks, which stay pale at night */
+.on-oil { fill: #fff; }
+.log-name { stroke: rgb(255 255 255 / 0.8); stroke-width: 3.5; paint-order: stroke; }
+.figure .zone { stroke: var(--rock-ink); stroke-width: 1.4; }
+
+}

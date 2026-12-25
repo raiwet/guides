@@ -44,6 +44,7 @@ const Lessons = (function () {
 				{ heading: 'Words' },
 				{ list: ['<b>Indigenous</b> covers all three. Where you can, name the nation: Cree, Haida, Mi’kmaq.', '<b>“Indian”</b> is only used for the law, because the Indian Act still uses it.', 'A <b>reserve</b> is land held by the Crown for a First Nation. More than half of First Nations people live somewhere else.', '<b>Traditional territory</b> is where a nation has always lived, whatever the maps say now.'] },
 				{ text: 'The word <b>Canada</b> itself comes from an Iroquoian word for village, <i>kanata</i>. Saskatchewan is from Cree, for “swift-flowing river”. Manitoba, Ontario, Quebec, Yukon and Nunavut are from Indigenous languages too.' },
+				{ text: 'There’s far more to this. The <a href="/guides/indigenous-history/">Indigenous History Guide</a> goes into it.' },
 			], check: { ask: 'Are the Métis a First Nation?', choices: [['No, they’re a people of their own', true, 'The constitution lists them separately, and so do they.'], ['Yes', false, 'They have First Nations ancestors, but a separate history and identity.'], ['Only in Manitoba', false, 'The homeland runs across the Prairies and beyond.']] }, practice: ['peoples'] },
 			{ id: 'people', title: 'Who lives here now', about: 'Two official languages, and hundreds of others', parts: [
 				{ text: 'There are about <b>42 million</b> people in Canada: 41.8 million on July 1, 2026, by Statistics Canada’s count. Nearly one in four was born in another country.' },

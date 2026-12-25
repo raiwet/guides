@@ -9,10 +9,13 @@ Live at **[raiwet.ca/guides](https://raiwet.ca/guides/)**, served by GitHub Page
 | [Biology Guide](https://raiwet.ca/guides/biology/) | [about/biology.md](about/biology.md) |
 | [Canada Guide](https://raiwet.ca/guides/canada/) | [about/canada.md](about/canada.md) |
 | [Chemistry Guide](https://raiwet.ca/guides/chemistry/) | [about/chemistry.md](about/chemistry.md) |
+| [Chess Guide](https://raiwet.ca/guides/chess/) | [about/chess.md](about/chess.md) |
 | [Commodity Guide](https://raiwet.ca/guides/commodity/) | [about/commodity.md](about/commodity.md) |
 | [Computer Science Guide](https://raiwet.ca/guides/computer-science/) | [about/computer-science.md](about/computer-science.md) |
 | [Deposit Guide](https://raiwet.ca/guides/deposit/) | [about/deposit.md](about/deposit.md) |
 | [Dinosaurs Guide](https://raiwet.ca/guides/dinosaurs/) | [about/dinosaurs.md](about/dinosaurs.md) |
+| [Economics Guide](https://raiwet.ca/guides/economics/) | [about/economics.md](about/economics.md) |
+| [Engineering Guide](https://raiwet.ca/guides/engineering/) | [about/engineering.md](about/engineering.md) |
 | [Fossils Guide](https://raiwet.ca/guides/fossils/) | [about/fossils.md](about/fossils.md) |
 | [Geochemistry Guide](https://raiwet.ca/guides/geochemistry/) | [about/geochemistry.md](about/geochemistry.md) |
 | [Geologic Time Guide](https://raiwet.ca/guides/geologic-time/) | [about/geologic-time.md](about/geologic-time.md) |
@@ -22,12 +25,14 @@ Live at **[raiwet.ca/guides](https://raiwet.ca/guides/)**, served by GitHub Page
 | [Glacial Guide](https://raiwet.ca/guides/glacial/) | [about/glacial.md](about/glacial.md) |
 | [History Guide](https://raiwet.ca/guides/history/) | [about/history.md](about/history.md) |
 | [Igneous Guide](https://raiwet.ca/guides/igneous/) | [about/igneous.md](about/igneous.md) |
+| [Indigenous History Guide](https://raiwet.ca/guides/indigenous-history/) | [about/indigenous-history.md](about/indigenous-history.md) |
 | [Literature Guide](https://raiwet.ca/guides/literature/) | [about/literature.md](about/literature.md) |
 | [Logic Guide](https://raiwet.ca/guides/logic/) | [about/logic.md](about/logic.md) |
 | [Math Guide](https://raiwet.ca/guides/math/) | [about/math.md](about/math.md) |
 | [Metamorphic Guide](https://raiwet.ca/guides/metamorphic/) | [about/metamorphic.md](about/metamorphic.md) |
 | [Mineralogy Guide](https://raiwet.ca/guides/mineralogy/) | [about/mineralogy.md](about/mineralogy.md) |
 | [Mining Finance Guide](https://raiwet.ca/guides/mining-finance/) | [about/mining-finance.md](about/mining-finance.md) |
+| [Petroleum Geology Guide](https://raiwet.ca/guides/petroleum-geology/) | [about/petroleum-geology.md](about/petroleum-geology.md) |
 | [Philosophy Guide](https://raiwet.ca/guides/philosophy/) | [about/philosophy.md](about/philosophy.md) |
 | [Physics Guide](https://raiwet.ca/guides/physics/) | [about/physics.md](about/physics.md) |
 | [Political Science Guide](https://raiwet.ca/guides/political-science/) | [about/political-science.md](about/political-science.md) |
@@ -42,7 +47,7 @@ Live at **[raiwet.ca/guides](https://raiwet.ca/guides/)**, served by GitHub Page
 | --- | --- |
 | `docs/index.html` | The list of guides |
 | `docs/assets/js/guides.js` | What's on that list. Add a new guide here |
-| `docs/assets/js/rocks.js`, `docs/assets/css/rocks.css` | Draws rock and beds the way geologists do. Shared by the Geology, Igneous, Sedimentary, Metamorphic and Sequence Stratigraphy Guides |
+| `docs/assets/js/rocks.js`, `docs/assets/css/rocks.css` | Draws rock and beds the way geologists do. Shared by the Geology, Igneous, Sedimentary, Metamorphic, Petroleum Geology and Sequence Stratigraphy Guides |
 | `docs/assets/js/heat.js` | How a dyke or sill cools, and heats what’s beside it. Shared by the Igneous and Metamorphic Guides |
 | `docs/assets/js/time.js`, `docs/assets/css/time.css` | The time chart: every age, its colours, and its drawings. Shared by the Geology, Geologic Time, Fossils and Dinosaurs Guides. When the world’s chart changes, change it here |
 | `docs/<guide>/` | One guide: its page, styles, scripts and icons. The folder's name is its address |
