@@ -27,6 +27,7 @@ Live at **[raiwet.ca/guides](https://raiwet.ca/guides/)**, served by GitHub Page
 | [Math Guide](https://raiwet.ca/guides/math/) | [about/math.md](about/math.md) |
 | [Metamorphic Guide](https://raiwet.ca/guides/metamorphic/) | [about/metamorphic.md](about/metamorphic.md) |
 | [Mineralogy Guide](https://raiwet.ca/guides/mineralogy/) | [about/mineralogy.md](about/mineralogy.md) |
+| [Mining Finance Guide](https://raiwet.ca/guides/mining-finance/) | [about/mining-finance.md](about/mining-finance.md) |
 | [Philosophy Guide](https://raiwet.ca/guides/philosophy/) | [about/philosophy.md](about/philosophy.md) |
 | [Physics Guide](https://raiwet.ca/guides/physics/) | [about/physics.md](about/physics.md) |
 | [Political Science Guide](https://raiwet.ca/guides/political-science/) | [about/political-science.md](about/political-science.md) |

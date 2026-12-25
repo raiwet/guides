@@ -90,6 +90,7 @@ const Lessons = (function () {
 				{ text: 'Prospectors often sell a claim and keep a <b>1 to 3% NSR</b>. If it turns into a mine, that can be worth more than everything they were paid.' },
 				{ text: 'The <b>Crown</b> owns most minerals in Canada, so mines pay the province too. Each has its own rules. Saskatchewan has separate ones for potash, uranium, oil and the rest.' },
 				{ text: 'Many mines also have <b>impact benefit agreements</b> with First Nations and Métis communities, covering jobs, contracts, money and care for the land. Governments have a duty to consult them before allowing work.' },
+				{ text: 'How all of this gets paid for, from the first claim to the mine, is in the <a href="/guides/mining-finance/">Mining Finance Guide</a>.' },
 			], check: { ask: 'A mine loses money this year. Which deal still gets paid?', choices: [['An NSR royalty', true, 'It comes off the top, before costs.'], ['A net profits interest', false, 'There’s no profit to share.'], ['Neither', false, 'An NSR doesn’t care about costs.']] }, practice: ['royalty'] },
 		] },
 		{ title: 'One group at a time', lessons: [
