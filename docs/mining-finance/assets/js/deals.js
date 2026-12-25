@@ -7,10 +7,8 @@
 //   value      market cap, enterprise value, and dollars for each ounce
 //   joint      a partner that doesn't pay its share
 const Deals = (function () {
-	const { say } = Draw;
+	const { say } = Draw, { cash } = Dollars;
 	const trim = (value, digits) => Number(value.toPrecision(digits)).toLocaleString('en-CA', { maximumFractionDigits: 10 });
-	// $1.25 million, $340,000, −$2 million
-	function cash(value, digits = 3) { const size = Math.abs(value), sign = value < 0 ? '−' : ''; return sign + (size >= 999.5e6 ? `$${trim(size / 1e9, digits)} billion` : size >= 999500 ? `$${trim(size / 1e6, digits)} million` : `$${Math.round(size).toLocaleString('en-CA')}`); }
 	const price = value => `$${value < 0.1 && Math.abs(value * 100 - Math.round(value * 100)) > 0.001 ? trim(value, 3) : value.toFixed(2)}`, count = (value, digits = 3) => value >= 999500 ? `${trim(value / 1e6, digits)} million` : Math.round(value).toLocaleString('en-CA'), percent = (value, digits = 3) => `${say(value * 100, digits)}%`;
 	function raise({ shares, price, amount, warrant = 0, strike = 0, fee = 0, held = 0, others = 0 }) {
 		const made = amount / price, after = shares + made, warrants = made * warrant, full = after + warrants + others;

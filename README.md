@@ -38,6 +38,7 @@ Live at **[raiwet.ca/guides](https://raiwet.ca/guides/)**, served by GitHub Page
 | [Political Science Guide](https://raiwet.ca/guides/political-science/) | [about/political-science.md](about/political-science.md) |
 | [Sedimentary Guide](https://raiwet.ca/guides/sedimentary/) | [about/sedimentary.md](about/sedimentary.md) |
 | [Sequence Stratigraphy Guide](https://raiwet.ca/guides/sequence-stratigraphy/) | [about/sequence-stratigraphy.md](about/sequence-stratigraphy.md) |
+| [Small Business Guide](https://raiwet.ca/guides/small-business/) | [about/small-business.md](about/small-business.md) |
 | [Statistics Guide](https://raiwet.ca/guides/statistics/) | [about/statistics.md](about/statistics.md) |
 | [Structure Guide](https://raiwet.ca/guides/structure/) | [about/structure.md](about/structure.md) |
 | [Well-Site Guide](https://raiwet.ca/guides/well-site/) | [about/well-site.md](about/well-site.md) |
@@ -49,6 +50,7 @@ Live at **[raiwet.ca/guides](https://raiwet.ca/guides/)**, served by GitHub Page
 | `docs/index.html` | The list of guides |
 | `docs/assets/js/guides.js` | What's on that list. Add a new guide here |
 | `docs/assets/js/rocks.js`, `docs/assets/css/rocks.css` | Draws rock and beds the way geologists do. Shared by the Geology, Igneous, Sedimentary, Metamorphic, Petroleum Geology, Sequence Stratigraphy and Well-Site Guides |
+| `docs/assets/js/dollars.js`, `docs/assets/css/dollars.css` | Draws money: who has what share, and what’s added and taken off. Shared by the Mining Finance and Small Business Guides |
 | `docs/assets/js/heat.js` | How a dyke or sill cools, and heats what’s beside it. Shared by the Igneous and Metamorphic Guides |
 | `docs/assets/js/time.js`, `docs/assets/css/time.css` | The time chart: every age, its colours, and its drawings. Shared by the Geology, Geologic Time, Fossils and Dinosaurs Guides. When the world’s chart changes, change it here |
 | `docs/<guide>/` | One guide: its page, styles, scripts and icons. The folder's name is its address |

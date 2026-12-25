@@ -264,7 +264,7 @@ const Lessons = (function () {
 				{ list: ['It runs <b>24 hours</b>. Sleep in the boring parts, and be up for the good ones', 'Leave the driller a <b>call list</b>: “at 1,415”, “if it’s under 3 minutes a metre”, “gas over 100”. Your phone number on it, in big letters', 'Eat properly, walk around, and phone home', 'Shut your door when you’re asleep, and put a sign on it'] },
 				{ heading: 'As a contractor' },
 				{ list: ['Most are, paid by the <b>day</b>. Agree on the rate, travel, standby days, and who pays for the microscope and log program', 'Many companies want you <b>incorporated</b>, with liability insurance and workers’ compensation. Ask an accountant first', 'Work’s <b>seasonal</b>: busy in winter, and quiet at spring breakup, when road bans keep rigs off soft roads', 'Get in through a well-site <b>consulting firm</b>, or by helping an experienced geologist on a well or two'] },
-				{ text: 'And check who’s paying before you go. How to do that is in the <a href="/guides/mining-finance/">Mining Finance Guide</a>.' },
+				{ text: 'And check who’s paying before you go. How to do that is in the <a href="/guides/mining-finance/">Mining Finance Guide</a>. Day rates, GST, incorporating and insurance are in the <a href="/guides/small-business/">Small Business Guide</a>.' },
 			], check: { ask: 'When’s the quietest time for rigs on the Prairies?', choices: [['Spring breakup', true, 'The ground thaws, and heavy loads would wreck the roads.'], ['The dead of winter', false, 'Frozen ground’s easy to move on. It’s often the busiest.'], ['Fall', false, 'Usually picking up.']] }, practice: ['life'], tool: 'when' },
 		] },
 	];

@@ -3,8 +3,4 @@
 
 :where(html) { --brand: #9a4a00; }
 @media (prefers-color-scheme: dark) { :where(html) { --brand: #ffb77a; } }
-/* Who owns what. The outline keeps two slices apart when they're the same colour */
-.slice { stroke: var(--bg); stroke-width: 1.5; }
-.slice-0 { fill: var(--brand); } .slice-1 { fill: var(--third); } .slice-2 { fill: #7d8240; } .slice-3 { fill: #3f7fa6; } .slice-4 { fill: var(--second); } .slice-5 { fill: #888888; }
-.figure .slice-name { fill: #ffffff; font-weight: 700; font-size: 11px; text-anchor: middle; paint-order: stroke; stroke: rgb(0 0 0 / 0.45); stroke-width: 2.5px; }
 }

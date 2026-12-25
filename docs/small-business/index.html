@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<!--
+	Small Business Guide: raiwet.ca/guides/small-business/
+	Learn to run a small business in Saskatchewan, with an eye to consultants and contractors: which kind of
+	business to be, setting a price, getting paid, GST and PST, taxes, contracts, insurance, paying yourself,
+	and winding down. Practise it, look up the words and dates, and do the sums.
+
+	Everything happens on your device. Nothing is sent, and the Content-Security-Policy below
+	stops the page from making data requests. Lessons done, scores and what's typed in are kept
+	on this device.
+
+	Every rate, limit and date is in rules.js, with the year it's for. The sums are in sums.js, the drawings
+	in figures.js, the lessons in lessons.js (and what you play with in them in explorers.js), the problems
+	in practice.js, and the tools in app.js. Drawing money (dollars.js) is shared with the Mining Finance
+	Guide. The lessons, practice and tabs are the shared learn.js and learn-parts.js.
+-->
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; worker-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+		<title>Small Business Guide</title>
+		<meta name="description" content="Running a small business in Saskatchewan: sole proprietor or corporation, prices, invoices, GST and PST, taxes, contracts, insurance, and paying yourself.">
+		<!-- How the link looks when shared (Teams, Outlook, Messages, LinkedIn…) -->
+		<meta property="og:type" content="website">
+		<meta property="og:site_name" content="Michael Raiwet">
+		<meta property="og:locale" content="en_CA">
+		<meta property="og:url" content="https://raiwet.ca/guides/small-business/">
+		<meta property="og:title" content="Small Business Guide">
+		<meta property="og:description" content="Running a small business in Saskatchewan: sole proprietor or corporation, prices, invoices, GST and PST, taxes, contracts, insurance, and paying yourself.">
+		<meta property="og:image" content="https://raiwet.ca/guides/small-business/assets/png/share.png">
+		<meta property="og:image:width" content="1200">
+		<meta property="og:image:height" content="630">
+		<meta property="og:image:alt" content="Small Business Guide icon">
+		<meta name="twitter:card" content="summary_large_image">
+
+		<link rel="icon" type="image/png" sizes="192x192" href="assets/png/icon.png">  <!-- home screens need a PNG -->
+		<link rel="icon" type="image/svg+xml" href="assets/svg/icon.svg">
+		<link rel="apple-touch-icon" href="assets/png/icon.png">
+		<link rel="manifest" href="manifest.webmanifest">  <!-- installable as an app -->
+		<meta name="theme-color" content="#45528f">
+		<link rel="stylesheet" href="/projects/assets/css/2026-12-23/scroll.css">
+		<link rel="stylesheet" href="/projects/assets/css/2026-12-23/tool.css">
+		<link rel="stylesheet" href="/projects/assets/css/2026-12-23/popup.css">
+		<link rel="stylesheet" href="/projects/assets/css/2026-12-23/learn.css">  <!-- lessons, practice and tools -->
+		<link rel="stylesheet" href="/projects/assets/css/2026-12-23/learn-parts.css">  <!-- their drawings -->
+		<link rel="stylesheet" href="../assets/css/dollars.css">  <!-- shared by the guides about money -->
+		<script defer src="/projects/assets/js/2026-12-23/popup.js"></script>  <!-- the Guide pop-up -->
+		<link rel="stylesheet" href="assets/css/style.css">
+		<script src="/projects/assets/js/2026-12-23/store.js"></script>  <!-- a second copy of what's saved on this device -->
+		<script src="/projects/assets/js/2026-12-23/look.js"></script>  <!-- the site's look, when opened from raiwet.ca -->
+		<script src="/projects/assets/js/2026-12-23/remember.js" data-remember="view"></script>  <!-- after a refresh: the same tab, and the same place on the page -->
+		<script src="/projects/assets/js/2026-12-23/pin.js" defer></script>  <!-- the tabs stay at the top while scrolling -->
+		<script src="/projects/assets/js/2026-12-23/guide.js" defer></script>  <!-- the Guide: contents on the left, topics on the right -->
+		<script src="/projects/assets/js/2026-12-23/install.js" defer></script>  <!-- works offline, and can be installed -->
+	</head>
+	<body>
+		<nav class="nav" id="site-nav" data-logo></nav>
+
+		<main class="tool">
+			<img class="logo" src="assets/svg/icon.svg" alt="">
+			<h1>Small Business Guide</h1>
+
+			<div class="pin">
+				<div class="choices views" id="tabs" role="radiogroup" aria-label="View">
+					<label><input type="radio" name="view" value="learn" checked><span>Learn</span></label>
+					<label><input type="radio" name="view" value="practice"><span>Practice</span></label>
+					<label><input type="radio" name="view" value="tools"><span>Tools</span></label>
+				</div>
+			</div>
+
+			<div id="view-learn">
+				<div id="lesson-list"></div>
+				<div id="lesson" hidden></div>
+			</div>
+
+			<div id="view-practice" hidden>
+				<label for="practice-kind">What to practise</label>
+				<select id="practice-kind"></select>
+				<div id="problem"></div>
+			</div>
+
+			<div id="view-tools" hidden>
+				<div class="choices" id="tool-names" role="radiogroup" aria-label="Tool"></div>
+				<p id="tool-about"></p>
+				<div id="tool-body">
+					<div id="tool-fields"></div>
+					<div id="tool-answer" aria-live="polite"></div>
+				</div>
+			</div>
+
+			<div class="foot">
+				<button type="button" id="open-guide"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg><span>Guide</span></button>
+			</div>
+			<dialog id="guide" aria-labelledby="guide-title">
+				<div class="dialog-head"><h2 id="guide-title">Guide</h2><button type="button" data-close>Done</button></div>
+				<div class="dialog-body">
+					<section class="part">
+						<h3>How to use this</h3>
+						<p><b>Learn</b> starts from nothing and builds up. <b>Practice</b> makes a new problem every time, and tells you what a wrong answer likely mixed up. <b>Tools</b> does the sums, and has the dates and the words.</p>
+						<p>How exploration companies raise money is in the <a href="/guides/mining-finance/">Mining Finance Guide</a>.</p>
+					</section>
+					<section class="part">
+						<h3>Words you’ll see everywhere</h3>
+						<ul>
+						<li><b>Revenue:</b> everything you charge, before any costs</li>
+						<li><b>Profit:</b> what’s left after costs. It’s what gets taxed</li>
+						<li><b>Sole proprietor:</b> you, in business. There’s no company</li>
+						<li><b>Corporation:</b> a separate legal person that you own</li>
+						<li><b>CRA:</b> the Canada Revenue Agency</li>
+						<li><b>Dividend:</b> profit that a corporation pays to its owners</li>
+						<li><b>Input tax credit:</b> the GST you paid, that you get back</li>
+						</ul>
+					</section>
+					<section class="part">
+						<h3>It’s for learning, not advice</h3>
+						<p>This explains how things work. It isn’t tax, legal or investment advice, and it can’t know your situation. An hour with an accountant before you incorporate, and with a lawyer before you sign something big, is money well spent.</p>
+					</section>
+					<section class="part">
+						<h3>How far to trust the tools</h3>
+						<ul>
+						<li><b>Tax:</b> income tax and CPP for one person in Saskatchewan, with no other income or credits, by the 2027 rates. Real returns have more in them.</li>
+						<li><b>Sole proprietor or corporation?</b> shows the size and direction of things. It leaves out what an accountant would look for.</li>
+						<li><b>Would the CRA call you an employee?</b> weighs the usual questions. Only the CRA or a court can say.</li>
+						</ul>
+					</section>
+					<section class="part">
+						<h3>Where it comes from</h3>
+						<ul>
+						<li><b>Tax brackets, CPP and GST:</b> the Canada Revenue Agency, for 2027</li>
+						<li><b>Corporate tax:</b> 2026 rates, with no change announced</li>
+						<li><b>Kilometre rates:</b> the Department of Finance, December 22, 2026</li>
+						<li><b>PST:</b> Saskatchewan’s Ministry of Finance bulletins</li>
+						<li><b>Injury coverage:</b> WCB Saskatchewan</li>
+						<li><b>Licences for geoscientists and engineers:</b> APEGS</li>
+						</ul>
+					</section>
+					<section class="part">
+						<h3>Privacy</h3>
+						<p>Everything happens on your device. The lessons you’ve done, your scores and what you type are kept on this device, and never sent anywhere.</p>
+					</section>
+				</div>
+			</dialog>
+		</main>
+		<script src="/projects/assets/js/2026-12-23/learn-parts.js"></script>  <!-- what the drawings, problems and tools share with other guides -->
+		<script src="../assets/js/dollars.js"></script>  <!-- shared by the guides -->
+		<script src="assets/js/rules.js"></script>
+		<script src="assets/js/sums.js"></script>
+		<script src="assets/js/figures.js"></script>
+		<script src="assets/js/practice.js"></script>
+		<script src="assets/js/explorers.js"></script>
+		<script src="assets/js/lessons.js"></script>
+		<script src="/projects/assets/js/2026-12-23/learn.js"></script>  <!-- the lessons, practice and tabs, shared with the other guides -->
+		<script src="assets/js/app.js"></script>
+	</body>
+</html>

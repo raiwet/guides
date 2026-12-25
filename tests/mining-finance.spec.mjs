@@ -3,7 +3,7 @@ import { test, expect } from './.site/tests/kit/common.mjs';
 import { load, guideTests, tool, type, pick } from './.site/tests/kit/guide.mjs';
 
 const DOCS = '../docs/mining-finance';
-const made = await load(['finance', 'deals', 'figures', 'practice', 'explorers', 'lessons'], 'Finance, Deals, Figures, Practice, Explorers, Lessons', DOCS), { Finance, Deals, Lessons } = made;
+const made = await load(['../../../assets/js/dollars', 'finance', 'deals', 'figures', 'practice', 'explorers', 'lessons'], 'Dollars, Finance, Deals, Figures, Practice, Explorers, Lessons', DOCS), { Finance, Deals, Lessons } = made;
 const TOOLS = ['terms', 'ways', 'raise', 'rounds', 'unit', 'flow', 'runway', 'value', 'joint'];
 guideTests({ name: 'Mining Finance Guide', docs: DOCS, made, tools: TOOLS, examples: TOOLS.slice(2) });
 

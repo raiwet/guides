@@ -53,6 +53,7 @@ const guides = [
 	{ name: "Literature Guide", folder: "literature", group: "people", text: "Read stories, poems and plays more closely: plot, voice, figures of speech, metre and rhyme, and Canada’s own books. Paste in a poem to see how it’s built." },
 	{ name: "Philosophy Guide", folder: "philosophy", group: "people", text: "Learn philosophy from scratch, practise it, and use it: knowing, minds, free will, right and wrong, and how to live." },
 	{ name: "Political Science Guide", folder: "political-science", group: "people", text: "Learn political science from scratch, practise it, and use it: power, ideologies, voting systems, polls, coalitions and games." },
+	{ name: "Small Business Guide", folder: "small-business", group: "people", text: "Running a business in Saskatchewan: sole proprietor or corporation, day rates, invoices, GST and PST, tax, contracts, insurance and paying yourself. With tools for the sums." },
 ];
 
 
