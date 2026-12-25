@@ -42,7 +42,7 @@ const Lessons = (function () {
 				{ text: 'Write your own games down. Going over a loss, slowly, will teach you more than ten new games. The <b>Replay</b> tool plays back anything you paste in.' },
 			], check: { ask: 'What’s Bxc6+?', choices: [['A bishop takes on c6, with check', true, 'B is bishop, x is takes, and + is check.'], ['A pawn on b takes on c6', false, 'That would be a small b: bxc6.'], ['A bishop moves to c6, and it’s mate', false, 'Mate is #, and the x means it takes.']] }, practice: ['reading'], tool: 'read' },
 		] },
-		{ title: 'Winning things', lessons: [
+		{ title: 'Tactics', lessons: [
 			{ id: 'values', title: 'What they’re worth', about: 'Counting before you trade', parts: [
 				{ list: ['Pawn: <b>1</b>', 'Knight: <b>3</b>', 'Bishop: <b>3</b>, or a bit more', 'Rook: <b>5</b>', 'Queen: <b>9</b>', 'King: the whole game'] },
 				{ explore: 'values', start: { trade: 'q', gets: 'rb' } },
@@ -72,7 +72,7 @@ const Lessons = (function () {
 				{ text: 'And the habit that finds them: <b>look at every check</b>. There are rarely more than four or five. You’ll be surprised how often one of them wins.' },
 			], check: { ask: 'How do you stop a back-rank mate before it happens?', choices: [['Move a pawn in front of your king', true, 'It’s called making luft, German for “air”.'], ['Move your king to the middle', false, 'There are worse things waiting there.'], ['Keep your queen on the back rank for ever', false, 'It works, but it’s a poor use of a queen.']] }, practice: ['mate'], tool: 'look' },
 		] },
-		{ title: 'Endings', lessons: [
+		{ title: 'Endgames', lessons: [
 			{ id: 'queenmates', title: 'Finishing the job', about: 'Mate with a queen, or a rook', parts: [
 				{ text: 'You’re a queen up, and he has only a king. Can you finish? Many beginners can’t, and it’s easy to learn.' },
 				{ explore: 'queenmate', start: { step: 0 } },
@@ -102,7 +102,7 @@ const Lessons = (function () {
 				{ text: 'If you’re a pawn down in a rook ending, don’t give up. “All rook endings are drawn” is a joke, but only just.' },
 			], check: { ask: 'Their pawn is running, and you have a rook. Where do you want it?', choices: [['Behind the pawn', true, 'It attacks the pawn all the way up, and has more room with each step.'], ['In front of it', false, 'It can block there, but it loses room with each step.'], ['Beside your king', false, 'It isn’t helping there.']] }, practice: ['endings'] },
 		] },
-		{ title: 'The whole game', lessons: [
+		{ title: 'Strategy', lessons: [
 			{ id: 'start', title: 'The first ten moves', about: 'Four things to do, and four not to', parts: [
 				{ heading: 'Do' },
 				{ list: ['<b>Put a pawn in the middle</b>: e4 or d4', '<b>Get your knights and bishops out</b>, toward the middle', '<b>Castle</b>, usually by move 8 or so', '<b>Join up your rooks</b>, by clearing what’s between them'] },

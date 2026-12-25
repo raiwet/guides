@@ -6,7 +6,7 @@
 //   practice, tool       the kinds of problem, and the tool, that go with it
 const Lessons = (function () {
 	const PARTS = [
-		{ title: 'The big picture', lessons: [
+		{ title: 'Overview', lessons: [
 			{ id: 'why', title: 'Why explorers always need money', about: 'A business with nothing to sell', parts: [
 				{ text: 'Most companies sell something, and live on what comes in. An explorer has <b>nothing to sell</b>. It spends for years on something that probably isn’t there. So it lives on other people’s money.' },
 				{ text: 'Banks won’t lend, as there’s no income to pay them back with. So explorers sell <b>pieces of themselves</b>: shares. That’s called <b>equity</b>. Buyers know they’ll likely lose it all. They’re hoping for the one that goes up fifty times.' },
@@ -51,7 +51,7 @@ const Lessons = (function () {
 				{ text: 'The question to ask isn’t “are we being diluted?” It’s <b>“is each share worth more after we spend this?”</b>' },
 			], check: { ask: 'You own 1 million of 50 million shares. 50 million new ones are sold. How many do you own?', choices: [['1 million, but 1% and not 2%', true, 'Nobody takes shares from you. There are just more of them.'], ['500,000', false, 'You keep all of yours.'], ['2 million', false, 'Only if you’d bought more.']] }, practice: ['dilute', 'post'], tool: 'raise' },
 		] },
-		{ title: 'Getting started', lessons: [
+		{ title: 'Seed funding and listing', lessons: [
 			{ id: 'start', title: 'The first money', about: 'Founders, seed rounds and prospectors', parts: [
 				{ text: 'It often starts with a prospector or geologist who has an idea, or some claims. There are a few ways to go:' },
 				{ list: ['<b>Sell or option the claims</b> to a company, for cash, shares and a royalty', '<b>Start a company</b>, and raise money yourself', '<b>Get a grant.</b> Several provinces and territories help prospectors with their costs'] },
@@ -72,7 +72,7 @@ const Lessons = (function () {
 				{ text: 'Audits, lawyers, listing fees, filings and meetings, forever. News has to come out when it’s material, good or bad. In March 2026 regulators began a pilot that lets many small venture companies report <b>twice a year</b>, not four times. It saves some of that.' },
 			], check: { ask: 'What does being listed give a company, most of all?', choices: [['Buyers who know they can sell again', true, 'It’s far easier to raise money when there’s a way out.'], ['Money', false, 'Listing alone raises nothing. Selling new shares does.'], ['Less paperwork', false, 'Much, much more.']] }, practice: ['public'] },
 		] },
-		{ title: 'Selling new shares', lessons: [
+		{ title: 'Equity financing', lessons: [
 			{ id: 'placement', title: 'Private placements', about: 'How most juniors raise most of their money', parts: [
 				{ text: 'To sell shares to just anyone, you need a <b>prospectus</b>: a long document, checked by regulators. It costs too much for a small raise. So the rules allow <b>exemptions</b>. Selling under one is a <b>private placement</b>.' },
 				{ heading: 'Who can buy' },
@@ -135,7 +135,7 @@ const Lessons = (function () {
 				{ list: ['<b>Short-form prospectus:</b> uses what’s already filed, so it takes weeks, not months', '<b>Shelf:</b> one prospectus, good for 25 months. Each sale off it takes days', '<b>At-the-market:</b> drip new shares into daily trading'] },
 			], check: { ask: 'What can the buyer of a LIFE share do, that a normal placement buyer can’t?', choices: [['Sell it right away', true, 'So the price can come under pressure at once.'], ['Get a tax deduction', false, 'That’s flow-through. Some LIFE deals are both, but it isn’t what makes them LIFE.'], ['Get their money back', false, 'Nobody can.']] }, practice: ['ways'], tool: 'ways' },
 		] },
-		{ title: 'Money without new shares', lessons: [
+		{ title: 'Non-equity funding', lessons: [
 			{ id: 'option', title: 'Options and joint ventures', about: 'Let someone else pay for the drilling', parts: [
 				{ text: 'If you can’t afford to test an idea, let someone else earn a piece of it. An <b>option</b>, or earn-in, might say:' },
 				{ list: ['$50,000 on signing, and $1 million of work in the first year (<b>promised</b>)', '$5 million of work over four years, to earn <b>51%</b>', 'A prefeasibility study, to earn up to <b>70%</b>', 'You keep a 2% royalty, and it can buy back half for $2 million'] },
@@ -174,7 +174,7 @@ const Lessons = (function () {
 				{ text: 'The worst day in a mine builder’s life is running out at 80% built. It has to raise the rest at any price. It’s why budgets have a <b>contingency</b>, and why honest geology now is worth so much later.' },
 			], check: { ask: 'Why does the bank’s engineer grill you on the resource?', choices: [['The grade is what pays the loan back', true, 'If the early years are poorer than modelled, the loan’s in trouble.'], ['To find a reason to raise the interest', false, 'It’s about whether to lend at all.'], ['It hopes to find more ore', false, 'More ore’s nice. It gets paid the same.']] }, practice: ['build'], tool: 'raise' },
 		] },
-		{ title: 'Reading a company', lessons: [
+		{ title: 'Evaluating a company', lessons: [
 			{ id: 'release', title: 'Reading a financing release', about: 'Line by line', parts: [
 				{ text: 'Here’s a made-up one. You’ll see hundreds like it.' },
 				{ list: ['“<b>Non-brokered private placement</b>”: the company’s selling it itself', '“of <b>up to</b> 15,000,000 units”: up to. It may sell far fewer', '“at <b>$0.20</b> per unit, for gross proceeds of up to <b>$3,000,000</b>”: gross means before fees', '“each unit has one share and <b>one-half of one</b> warrant”: two units make a whole warrant', '“each whole warrant buys a share at <b>$0.30 for 24 months</b>”', '“and up to 6,000,000 <b>flow-through</b> shares at $0.26”: 30% above the unit price', '“<b>finder’s fees</b> of 7% cash and 7% warrants may be paid”', '“subject to a <b>hold period</b> of four months and one day”', '“<b>insiders</b> are expected to take part”: how much? Look in the next release'] },

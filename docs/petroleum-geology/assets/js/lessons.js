@@ -6,7 +6,7 @@
 //   practice, tool       the kinds of problem, and the tool, that go with it
 const Lessons = (function () {
 	const PARTS = [
-		{ title: 'How it gets there', lessons: [
+		{ title: 'Source and migration', lessons: [
 			{ id: 'system', title: 'What it takes', about: 'Six things, in the right order', parts: [
 				{ text: 'Oil isn’t in underground lakes. It’s in <b>tiny holes in solid rock</b>, like water in a brick. And it’s rare, because six things all have to go right.' },
 				{ explore: 'system', start: { what: 'none' } },
@@ -41,7 +41,7 @@ const Lessons = (function () {
 				{ text: 'The best seals are salt and anhydrite, which can heal their own cracks. Then shale.' },
 			], check: { ask: 'The same seal could hold 100 m of oil. Could it hold 100 m of gas?', choices: [['Maybe not: gas pushes harder', true, 'It’s much lighter, so a column of it pushes up more. It does cling to water more tightly, which helps a bit.'], ['Yes, gas is lighter', false, 'That’s just why it pushes harder.'], ['Gas can’t be sealed', false, 'Plenty of gas is held under shale and salt.']] }, practice: ['float'], tool: 'column' },
 		] },
-		{ title: 'Where it sits', lessons: [
+		{ title: 'Reservoirs and traps', lessons: [
 			{ id: 'holes', title: 'Rock with room in it', about: 'Porosity, and what makes it good or bad', parts: [
 				{ text: '<b>Porosity</b> is how much of the rock is holes. A bucket of loose sand is about 40%. By the time it’s buried and turned to stone, a good reservoir has 15 to 25%. Under 5% is poor.' },
 				{ heading: 'Sandstone' },
@@ -144,7 +144,7 @@ const Lessons = (function () {
 				{ text: 'And write “<b>I don’t know</b>” when you don’t. A made-up top is worse than a gap.' },
 			], check: { ask: 'You overslept and missed two samples. What’s the right thing to do?', choices: [['Log the gap and say why', true, 'The rules want a written reason for each one. So does whoever uses it later.'], ['Split the next bag in three', false, 'That’s inventing data, and it could cost you your licence.'], ['Say nothing', false, 'Someone will count the vials.']] }, practice: ['filing'] },
 		] },
-		{ title: 'Getting it out', lessons: [
+		{ title: 'Production', lessons: [
 			{ id: 'volume', title: 'How much is there?', about: 'One sum, five numbers', parts: [
 				{ text: 'Oil in place is a box of rock, times the share that’s holes, times the share of those that’s oil:' },
 				{ text: '<b>Area × thickness × porosity × (1 − water) ÷ shrinkage</b>' },

@@ -25,7 +25,7 @@ const guides = [
 	{ name: "Geologic Time", folder: "geologic-time", group: "earth", text: "The whole time chart: the names and how to remember them, how the ages were worked out, and what was happening in Saskatchewan at any time." },
 	{ name: "Geology", folder: "geology", group: "earth", text: "Learn geology from scratch, practise it, and use it: plates, rocks, deep time, maps, and what’s under Saskatchewan. A good place to start." },
 	{ name: "Geomorphology", folder: "geomorphology", group: "earth", text: "Learn why land looks the way it does, practise it, and use it: slopes, rivers, wind, coasts, ice, and reading maps and lidar." },
-	{ name: "Geophysics", folder: "geophysics", group: "earth", text: "Learn geophysics from scratch, practise it, and use it: picking a survey, magnetics, gravity, seismic, well logs and lag." },
+	{ name: "Geophysics", folder: "geophysics", group: "earth", text: "Geophysics for exploration and well-site work: gravity, magnetics, electrical, EM, radiometric and seismic surveys, and well logs. Lessons, practice and working tools." },
 	{ name: "Glacial", folder: "glacial", group: "earth", text: "Teaches you to read glacial deposits: till, outwash, lake beds and more. What to look at, what each clue means, how to write it up, and cases to practise on." },
 	{ name: "Hydrogeology", folder: "hydrogeology", group: "earth", text: "How water sits in the ground and moves through it: aquifers, head, wells, pumping tests, what’s in the water, spills, mines, and Saskatchewan’s rules. With tools for the sums." },
 	{ name: "Igneous", folder: "igneous", group: "earth", text: "Why rock melts, what grows as it cools, textures, volcanoes, and what each rock says about where it formed. Lessons, practice, and tools for the sums." },

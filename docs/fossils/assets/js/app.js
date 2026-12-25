@@ -18,13 +18,13 @@
 	};
 
 	const TOOLS = {
-		clues: { name: 'Name it', about: 'Answer two questions about what you see.', fields: () => { const shape = typed('clues-shape', 'coil'), list = KINDS.filter(one => one.shape === shape); return [select('clues-shape', 'What shape is it?', SHAPES, 'coil', () => showTool('clues')), ...(list.length > 1 ? [select(`clues-${shape}`, 'Which is closest?', list.map(({ id }) => [id, TELL[id]]))] : [])]; },
+		clues: { name: 'Identify a fossil', about: 'Answer two questions about what you see.', fields: () => { const shape = typed('clues-shape', 'coil'), list = KINDS.filter(one => one.shape === shape); return [select('clues-shape', 'What shape is it?', SHAPES, 'coil', () => showTool('clues')), ...(list.length > 1 ? [select(`clues-${shape}`, 'Which is closest?', list.map(({ id }) => [id, TELL[id]]))] : [])]; },
 			answer() {
 				const shape = typed('clues-shape', 'coil'), list = KINDS.filter(one => one.shape === shape), one = list.find(({ id }) => id === typed(`clues-${shape}`)) ?? list[0], others = list.filter(other => other !== one);
 				return [result(`Likely: ${one.name}`, one.look + '.', `Watch out for: ${one.mix}.`), ...card(one), ...(others.length ? [sub('Others with that shape'), figure({ several: { ids: list.map(({ id }) => id), picked: one.id } })] : []), note('It only knows the common ones. If yours doesn’t fit, take a photo to a museum.')];
 			} },
 
-		look: { name: 'Look one up', about: 'What it was, when it lived, and what it gets mixed up with.', fields: () => [select('look', 'Fossil', [...KINDS].sort((a, b) => a.name.localeCompare(b.name)).map(({ id, name }) => [id, name]), 'trilobite')],
+		look: { name: 'Fossil groups', about: 'What it was, when it lived, and what it gets mixed up with.', fields: () => [select('look', 'Fossil', [...KINDS].sort((a, b) => a.name.localeCompare(b.name)).map(({ id, name }) => [id, name]), 'trilobite')],
 			answer() { const one = Record.find(typed('look', 'trilobite')); return [result(one.name, `${one.group}. ${range(one)}.`), ...card(one)]; } },
 
 		date: { name: 'Date a bed', about: 'Pick what’s in it, and see when they were all alive.', fields: () => [...[1, 2, 3, 4].map(i => select(`date-${i}`, i === 1 ? 'What’s in the bed?' : 'And', [['', i < 3 ? 'Pick one' : 'Nothing else'], ...INDEX.map(({ name }) => [name, name])], '')), example('date', { 'date-1': 'Baculites', 'date-2': 'Giant flat clams (inoceramids)', 'date-3': 'Belemnites', 'date-4': '' })],
@@ -50,7 +50,7 @@
 				return [result(`${one.from} to ${one.to} °C`, `${one.oil}.`, `At ${say(rise)} °C per km, about ${say(deep(one.from), 2)} to ${say(deep(one.to), 2)} km deep.`), figure({ colour: { picked: i } }), note('It shows the hottest the rock ever got, not how hot it is now. Time counts too: a long warm spell darkens them like a short hot one. Hot water or a nearby intrusion can fool you.')];
 			} },
 
-		found: { name: 'I found one', about: 'What to do, and what the rules are.', fields: () => [select('found', 'Where are you?', [['sk', 'Saskatchewan'], ['ab', 'Alberta'], ['bc', 'British Columbia'], ['park', 'A national or provincial park']], 'sk')],
+		found: { name: 'Reporting a find', about: 'What to do, and what the rules are.', fields: () => [select('found', 'Where are you?', [['sk', 'Saskatchewan'], ['ab', 'Alberta'], ['bc', 'British Columbia'], ['park', 'A national or provincial park']], 'sk')],
 			answer() {
 				const where = typed('found', 'sk'), [title, words, rows] = PLACES[where];
 				return [result(title, words), el('ol', {}, ...['Leave it as it is. Don’t dig, brush or glue it.', 'Photograph it up close, with a coin or a pen for size.', 'Photograph the spot from farther back, so it can be found again.', 'Save the place on your phone’s map.', 'Send all of that to the people below.'].map(textContent => el('li', { textContent }))), table(null, rows), ...(where === 'sk' ? [sub('Found that way, or nearly'), table(['Find', 'Where'], FINDS.map(({ name, what, where }) => [`${name}: ${what[0].toLowerCase()}${what.slice(1)}`.replace(': tyrannosaurus', ': Tyrannosaurus'), where]))] : []), note('This is a summary, not legal advice, and rules change. Check with the museum. Indigenous lands have their own rules: ask the community.')];

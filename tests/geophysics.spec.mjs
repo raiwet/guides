@@ -1,14 +1,10 @@
 // The Geophysics Guide's tests
-import fs from 'node:fs/promises';
-import vm from 'node:vm';
-import { test, expect, toolTests } from './.site/tests/kit/common.mjs';
+import { test, expect } from './.site/tests/kit/common.mjs';
+import { load, guideTests, tab, tool, type, pick } from './.site/tests/kit/guide.mjs';
 
-toolTests({ name: 'Geophysics Guide', docs: '../docs/geophysics' });
-
-const script = name => fs.readFile(`../docs/geophysics/assets/js/${name}.js`, 'utf8');
-const NAMES = ['properties', 'physics', 'figures', 'practice', 'explorers', 'lessons'];
-const { Properties, Physics, Figures, Practice, Explorers, Lessons } = vm.runInNewContext(`${(await Promise.all(NAMES.map(script))).join('\n')}; ({ Properties, Physics, Figures, Practice, Explorers, Lessons })`);
-const dice = seed => () => (seed = seed * 48271 % 2147483647) / 2147483647;
+const DOCS = '../docs/geophysics', TOOLS = ['choose', 'body', 'rocks', 'seismic', 'logs', 'lag', 'gravity', 'profile', 'lines', 'array', 'emdepth', 'conductor', 'radar', 'ratios', 'probe', 'refraction', 'stiffness', 'avo', 'water', 'imagedip', 'tools', 'province', 'checklist', 'terms'];
+const made = await load(['properties', 'physics', 'sums', 'facts', 'figures', 'practice', 'explorers', 'lessons'], 'Properties, Physics, Sums, Facts, Figures, Practice, Explorers, Lessons', DOCS), { Properties, Physics, Sums, Facts } = made;
+guideTests({ name: 'Geophysics Guide', docs: DOCS, made, tools: TOOLS, examples: TOOLS.filter(name => !['rocks', 'tools', 'province', 'checklist', 'terms'].includes(name)) });
 
 // ── Against published numbers ────────────────
 // Schlumberger's and Crain's tables, the Kansas Geological Survey, and the Saskatchewan Geological Survey
@@ -50,45 +46,35 @@ test('the best survey for a target makes sense, with cover and without', () => {
 	for (const { id } of Properties.TARGETS) for (const cover of [0, 40, 400, 5000]) for (const { score, method } of Properties.suited(id, cover, true)) { expect(score >= 0 && score <= 3, `${id} ${cover}`).toBe(true); if (method === 'radiometrics' && cover) expect(score).toBeLessThan(1); }
 });
 
-// ── The lessons and problems ─────────────────
-test('every problem has one right answer, different wrong ones, and a reason for each', () => {
-	const random = dice(5);
-	for (const kind of Practice.KINDS) {
-		expect(Lessons.find(kind.lesson)?.practice.includes(kind.id), kind.id).toBe(true);
-		for (let i = 0; i < 200; i++) {
-			const { ask, choices, worked, figure, after } = kind.make(random);
-			expect(choices.filter(({ right }) => right).length, kind.id).toBe(1);
-			expect(choices.length, kind.id).toBeGreaterThan(2);
-			expect(new Set(choices.map(({ text }) => text)).size, `${kind.id}: ${ask}`).toBe(choices.length);
-			for (const { right, why } of choices) if (!right) expect(why.length, kind.id).toBeGreaterThan(10);
-			for (const drawing of [figure, after].filter(Boolean)) { const [name] = Object.keys(drawing); expect(Figures[name](drawing[name])).not.toMatch(/NaN|undefined|Infinity/); }
-			expect(ask + worked + JSON.stringify(choices)).not.toMatch(/NaN|undefined|null/);
-		}
-	}
+test('gravity corrections and arrays match the published values', () => {
+	// GRS80: 978,032.68 mGal at the equator and 983,218.64 at the poles
+	expect(Sums.normal(0)).toBeCloseTo(978032.68, 1); expect(Sums.normal(90)).toBeCloseTo(983218.64, 1); expect(Sums.normal(45)).toBeCloseTo(980619.92, 1);
+	expect(Sums.freeAir(100)).toBeCloseTo(30.86, 2); expect(Sums.slab(100, 2.67)).toBeCloseTo(11.19, 1);
+	// Edwards (1977), as given in Loke's tutorial
+	for (const [kind, n, wanted] of [['wenner', 1, 0.519], ['polepole', 1, 0.867], ['dipole', 1, 0.416], ['dipole', 2, 0.697], ['dipole', 4, 1.220], ['dipole', 6, 1.730], ['poledipole', 1, 0.519], ['poledipole', 6, 2.478], ['schlumberger', 3, 1.318]]) expect(Math.abs(Sums.median(kind, 1, n) - wanted), `${kind} ${n}`).toBeLessThan(0.002);
+	expect(Sums.factor('wenner', 10)).toBeCloseTo(20 * Math.PI, 6); expect(Sums.factor('dipole', 10, 1)).toBeCloseTo(60 * Math.PI, 6);
 });
 
-test('every lesson is complete, and what you play with never breaks', () => {
-	for (const { id, parts, check } of Lessons.LIST) {
-		expect(check.choices.filter(([, right]) => right).length, id).toBe(1);
-		for (const { explore, start } of parts.filter(part => part.explore)) {
-			const { controls, show } = Explorers[explore], ends = controls.map(({ options, from, to, step }) => options ? options.map(([value]) => value) : [from, from + Math.floor((to - from) / step / 2) * step, to]);
-			const every = ends.reduce((all, list, i) => all.flatMap(values => list.map(value => ({ ...values, [controls[i].id]: value }))), [start]);
-			for (const values of every) {
-				const { figures, words } = show(values);
-				expect(words, `${id} ${JSON.stringify(values)}`).not.toMatch(/NaN|undefined|Infinity/);
-				for (const drawing of figures) { const [name] = Object.keys(drawing); expect(Figures[name](drawing[name]), `${id} ${JSON.stringify(values)}`).not.toMatch(/NaN|undefined|Infinity/); }
-			}
-		}
-	}
+test('by hand: EM, radar, radiometrics, refraction and Archie', () => {
+	expect(Sums.conductanceOf(Sums.timeConstant(50, 300), 300)).toBeCloseTo(50, 6); expect(Sums.timeConstant(50, 300)).toBeCloseTo(1.885, 3);
+	expect(Sums.radarDepth(100, 9)).toBeCloseTo(5, 1);  // 0.1 m/ns, there and back
+	expect(Sums.api({ K: 2.3, U: 2.7, Th: 10.5 })).toBeCloseTo(100.4, 1);
+	expect(Sums.trueCount(100000, 5)).toBeCloseTo(200000, 0);
+	for (const deep of [5, 20, 80]) expect(Sums.refractor({ intercept: Sums.interceptOf(deep, 1.5, 5), slow: 1.5, fast: 5 })).toBeCloseTo(deep, 6);
+	const { poisson } = Sums.stiffness({ p: Math.sqrt(3), s: 1, density: 2.5 }); expect(poisson).toBeCloseTo(0.25, 6);
+	expect(Sums.shuey({ p: 2.9, s: 1.35, density: 2.42 }, { p: 2.3, s: 1.45, density: 2.1 }).kind).toBe('3');
+	expect(Sums.warmer(0.1, 25, 25)).toBeCloseTo(0.1, 9);
+	// A body 100 m down on a sloping background: the half-width still gives the depth
+	const { half, at } = Sums.residual(Array.from({ length: 81 }, (_, i) => [i * 25, Physics.ball(i * 25 - 1000, 100, 50, 2) + 3 + i * 0.01]), 4);
+	expect(at).toBe(1000); expect(Math.abs(half * Physics.HALF.ball - 100)).toBeLessThan(4);
+});
+
+test('the facts are filled in, once each', () => {
+	for (const { name, group, means, note } of Facts.TERMS) { expect(Facts.GROUPS, name).toContain(group); expect(means, name).not.toMatch(/\.$/); expect(note, name).toMatch(/[.?)”]$/); }
+	expect(new Set(Facts.TERMS.map(({ name }) => name)).size).toBe(Facts.TERMS.length);
 });
 
 // ── The page ─────────────────────────────────
-const tab = (page, name) => page.click(`label:has([name="view"][value="${name}"])`);
-const tool = async (page, name) => { await tab(page, 'tools'); await page.selectOption('#tool-names', name); };
-const type = async (page, values) => { for (const [id, value] of Object.entries(values)) await page.fill(`#box-${id}`, String(value)); };
-const pick = (page, id, value) => page.click(`label:has([name="pick-${id}"][value="${value}"])`);
-const TOOLS = ['choose', 'body', 'rocks', 'seismic', 'logs', 'lag'], WITH_EXAMPLES = ['choose', 'body', 'seismic', 'logs', 'lag'];
-
 test('a lesson: play, check yourself, and it\u2019s remembered', async ({ page }) => {
 	await page.goto('./');
 	await page.locator('.lesson-row', { hasText: 'Resistivity and IP' }).click();
@@ -110,7 +96,7 @@ test('practice keeps score, and explains', async ({ page }) => {
 	await expect(page.locator('#problem .answer')).toContainText('each millisecond');
 	await expect(page.locator('#practice-kind option:checked')).toHaveText(/\([01] of 1\)/);
 	await page.click('text=Read the lesson');
-	await expect(page.locator('.lesson-title')).toHaveText('Echoes from layers');
+	await expect(page.locator('.lesson-title')).toHaveText('Seismic reflection');
 });
 
 test('choosing a survey', async ({ page }) => {
@@ -172,26 +158,27 @@ test('the log tool names every rock from its own readings, and does the sums', a
 	await expect(result).toContainText('maybe with gas');
 	await type(page, { 'log-gamma': 65, 'log-density': 2.32, 'log-neutron': 16, 'log-resist': 5, 'log-water': 0.05 });
 	await page.selectOption('#box-log-rock', 'sandstone');
-	await expect(answer).toContainText('From density20%'); await expect(answer).toContainText('Water in the holes50%'); await expect(answer).toContainText('50% at most');
+	await expect(answer).toContainText('From density20%'); await expect(answer).toContainText('Water saturation50%'); await expect(answer).toContainText('50% at most');
 	await page.fill('#box-log-density', '2320');
 	await expect(answer).toContainText('divide by 1,000');
 });
 
-test('every example works', async ({ page }) => {
+test('the newer tools answer', async ({ page }) => {
 	await page.goto('./');
-	for (const name of WITH_EXAMPLES) { await tool(page, name); await page.click('#tool-fields .example'); await expect(page.locator('#tool-answer .result').first(), name).toBeVisible(); }
-});
-
-test('on a phone, nothing is wider than the screen', async ({ page }) => {
-	await page.setViewportSize({ width: 360, height: 740 });
-	await page.goto('./');
-	const wide = () => page.evaluate(() => document.documentElement.scrollWidth);
-	for (const { title } of Lessons.LIST) {
-		await page.locator('.lesson-row', { has: page.locator(`b:text-is("${title}")`) }).click();
-		expect(await wide(), title).toBeLessThanOrEqual(360);
-		await page.click('text=All lessons');
-	}
-	await tab(page, 'practice');
-	for (const { id } of Practice.KINDS) { await page.selectOption('#practice-kind', id); await page.locator('#problem .answer-choice').first().click(); expect(await wide(), id).toBeLessThanOrEqual(360); }
-	for (const name of TOOLS) { await tool(page, name); if (WITH_EXAMPLES.includes(name)) await page.click('#tool-fields .example'); expect(await wide(), name).toBeLessThanOrEqual(360); }
+	const result = page.locator('#tool-answer .result').first(), answer = page.locator('#tool-answer');
+	await tool(page, 'gravity'); await type(page, { 'gravity-reading': '980,619.92', 'gravity-latitude': 45, 'gravity-height': 0 });
+	await expect(result).toHaveText('0.00 mGal, simple Bouguer');
+	await tool(page, 'array'); await type(page, { 'array-spacing': 50, 'array-n': 6 });
+	await expect(result).toHaveText('Median depth about 86.5 m');
+	await page.selectOption('#box-array-kind', 'wenner'); await expect(page.locator('#box-array-n')).toHaveCount(0); await expect(result).toContainText('26');
+	await tool(page, 'emdepth'); await type(page, { 'em-resistivity': 100, 'em-hertz': '1,000' }); await expect(result).toHaveText('Skin depth: 159 m');
+	await tool(page, 'conductor'); await type(page, { 'conductor-tau': 1.885, 'conductor-size': 300 }); await expect(result).toHaveText('About 50 siemens');
+	await tool(page, 'radar'); await type(page, { 'radar-time': 100, 'radar-own': 9 }); await expect(result).toHaveText('5 m deep');
+	await tool(page, 'refraction'); await type(page, { 'refract-slow': 5, 'refract-fast': 2, 'refract-time': 20 }); await expect(answer).toContainText('has to be faster');
+	await tool(page, 'water'); await type(page, { 'water-rt': 5, 'water-phi': 20, 'water-rw': 0.05 }); await expect(result).toHaveText('50% water');
+	await page.fill('#box-water-phi', '0.2'); await expect(answer).toContainText('0.14 is 14');
+	await tool(page, 'imagedip'); await type(page, { 'image-high': 96, 'image-hole': 96, 'image-low': 90 }); await expect(result).toHaveText('45° dip, toward 090');
+	await tool(page, 'probe'); await type(page, { 'probe-rows': '1 200000\n2 200000', 'probe-dead': 4, 'probe-factor': '20,000' }); await expect(answer).toContainText('nearly blind');
+	await tool(page, 'checklist'); await page.locator('#tool-answer input').first().check(); await expect(result).toContainText('1 of'); await page.reload(); await expect(result).toContainText('1 of');
+	await tool(page, 'terms'); await page.fill('#box-terms-find', 'skin depth'); await expect(answer.locator('h3').first()).toHaveText('Skin depth');
 });

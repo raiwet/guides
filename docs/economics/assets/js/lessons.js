@@ -6,7 +6,7 @@
 //   practice, tool       the kinds of problem, and the tool, that go with it
 const Lessons = (function () {
 	const PARTS = [
-		{ title: 'Choosing', lessons: [
+		{ title: 'Scarcity and trade', lessons: [
 			{ id: 'choices', title: 'Everything costs something', about: 'Even when it’s free', parts: [
 				{ text: 'Economics isn’t really about money. It’s about <b>choosing</b>, when you can’t have everything. There’s only so much time, land, steel and skill.' },
 				{ text: 'So the real cost of anything is <b>what you give up to get it</b>. That’s called <b>opportunity cost</b>.' },
@@ -126,7 +126,7 @@ const Lessons = (function () {
 				{ text: 'Can anyone see them coming? Not reliably. As the economist Paul Samuelson joked, the stock market has predicted nine of the last five recessions.' },
 			], check: { ask: 'In a slump, one family pays off its debts and stops eating out. Wise?', choices: [['For them yes, but if all do it, the slump deepens', true, 'What’s good for one can be bad when everyone does it.'], ['No, it’s selfish', false, 'It’s sensible for them.'], ['Yes, and it ends the slump', false, 'It takes someone spending to end it.']] }, practice: ['order'] },
 		] },
-		{ title: 'The world, and the arguments', lessons: [
+		{ title: 'Global economy and debate', lessons: [
 			{ id: 'growth', title: 'Why some countries are rich', about: 'Small numbers, long times', parts: [
 				{ text: 'Two hundred years ago, nearly everyone, everywhere, was poor by today’s standards. Then some places began to grow by 1 or 2% a year, <b>and kept it up</b>.' },
 				{ explore: 'growth', start: { rate: 2 } },

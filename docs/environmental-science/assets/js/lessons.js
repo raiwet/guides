@@ -6,7 +6,7 @@
 //   practice, tool       the kinds of problem, and the tool, that go with it
 const Lessons = (function () {
 	const PARTS = [
-		{ title: 'How it all fits together', lessons: [
+		{ title: 'Earth systems', lessons: [
 			{ id: 'system', title: 'Stocks and flows', about: 'One idea that explains most of it', parts: [
 				{ text: 'Environmental science is about how the living and non-living parts of a place work together, and what we do to them. It borrows from biology, chemistry, geology and physics. What holds it together is one idea: the <b>system</b>.' },
 				{ text: 'Picture a bathtub. How much water’s in it is the <b>stock</b>. The tap and the drain are <b>flows</b>. Lakes, soil, fish, and the carbon in the air all work this way.' },
@@ -199,7 +199,7 @@ const Lessons = (function () {
 				{ text: 'Caribou rules for drilling are in the <a href="/guides/drill-planning/">Drill Planning and Targeting Guide</a>.' },
 			], check: { ask: 'The records show no rare plants on your claim. Are there none?', choices: [['Maybe nobody’s looked', true, 'No record isn’t the same as no plants.'], ['Right, there are none', false, 'It’s only what’s been reported.'], ['The records are wrong', false, 'They’re fine. They just aren’t complete.']] }, practice: ['rare'] },
 		] },
-		{ title: 'Dirt that doesn’t belong', lessons: [
+		{ title: 'Contaminated sites', lessons: [
 			{ id: 'dose', title: 'The dose makes the poison', about: '500 years old, and still true', parts: [
 				{ explore: 'dose', start: { much: 5 } },
 				{ text: 'Everything’s poison at some dose: water, salt, vitamin A. And nearly everything’s harmless at a small enough one. So “Is it toxic?” isn’t a good question. <b>“How much, how often, and to whom?”</b> is.' },
@@ -263,7 +263,7 @@ const Lessons = (function () {
 				{ text: 'If you’re the one who spills it: <b>stop it, contain it, report it, then clean it up</b>. Who to phone and when is in the <a href="/guides/reporting/">Reporting Guide</a>.' },
 			], check: { ask: 'Diesel-soaked gravel at a remote airstrip, no wells near, and lots of flat ground. What’s likely best?', choices: [['Landfarm it there', true, 'Bacteria eat diesel, and there’s room and time.'], ['Fly it all out', false, 'You’d burn more fuel than was spilled.'], ['Pour soap on it', false, 'It helps it move, which is the last thing you want.']] }, practice: ['clean'], tool: 'fade' },
 		] },
-		{ title: 'Mines, rules and the job', lessons: [
+		{ title: 'Mining and regulation', lessons: [
 			{ id: 'camp', title: 'A light touch', about: 'Leaving a drill site well', parts: [
 				{ text: 'Exploration’s small beside a mine. But there’s a lot of it, and most of it never becomes a mine. So the best outcome for nearly every site is that in twenty years, <b>nobody can find it</b>.' },
 				{ explore: 'mark', start: { step: 'avoid' } },

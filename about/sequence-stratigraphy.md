@@ -30,7 +30,7 @@ The lessons, practice and tabs work the same way in every guide. That part is sh
 - **Tracts and surfaces:** the scheme in Catuneanu and others (2009), *Towards the standardization of sequence stratigraphy*, with four tracts, simplified.
 - **The coast that builds itself:** this guide's own model, explained at the top of `margin.js`. Each step's sediment fills one fixed shape, so the coast ends up where the volumes match. It leaves out waves, currents, squeezing and bending of the crust.
 - **Room and weight:** a filled basin sinks under its load. With mantle at 3.3 g/cm³ and water at 1.03, a 10 m rise can hold about 21 m of sediment at 2.2.
-- **Big sequences:** Sloss (1963). The ages are rough, and which rocks belong to each in Saskatchewan follows the usual Williston Basin charts (North Dakota Geological Survey, MS-63).
+- **Cratonic sequences:** Sloss (1963). The ages are rough, and which rocks belong to each in Saskatchewan follows the usual Williston Basin charts (North Dakota Geological Survey, MS-63).
 - **Viking Formation:** late Albian, 106.4 to 99.6 million years by the Geological Survey of Canada's lexicon. Its surfaces around Dodsland and Hoosier have been read as waves planing the sea floor as the sea came back (Ferdous, CSEG 2006).
 - **The orbit's beats:** 19, 23, 41, 100 and 405 thousand years. The short ones were shorter in the distant past, because the Moon was closer.
 - **Fischer plots:** each cycle's thickness less the average, added up. They need about 50 cycles to mean much (Sadler and others, 1993).

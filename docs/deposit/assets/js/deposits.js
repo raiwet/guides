@@ -293,8 +293,8 @@ const Deposits = (function () {
 			trap: 'Grade is half the story. If the rock won’t flow, or there’s nowhere to put the water back, it’s nothing.',
 			survey: 'Well logs, pump tests and water samples. Resistivity finds the brine.',
 			places: 'The Duperow around Estevan (Saskatchewan), the Leduc (Alberta), Atacama (Chile)', alike: 'potash pegmatite', clues: 'brine lithium salt', rest: 'potash dolomite' }),
-		deposit('intrusiongold', 'Gold in granite tops', 'magmatic', 'gold', 'tungsten silver', {
-			what: 'Thin, parallel quartz veins in the top of a small granite, with a little gold in each. Geologists call it reduced intrusion-related gold.',
+		deposit('intrusiongold', 'Intrusion-related gold', 'magmatic', 'gold', 'tungsten silver', {
+			what: 'Thin, parallel quartz veins in the top of a small granite, with a little gold in each. Its full name is reduced intrusion-related gold.',
 			how: 'A small, grey granite rose and froze. Its last fluid cracked the roof into sheets of thin veins, all facing the same way, and left gold with bismuth, tellurium and tungsten.',
 			size: 'About 10 to 300 Mt.', grade: 'Often under 1 g/t gold, and up to about 1.5.',
 			rocks: 'Small granites and granodiorites with little magnetite, and the baked shale around them.', shape: 'Sheets of thin veins across the granite’s roof. Skarn, and richer veins, farther out.', alteration: 'Thin and weak: a rim of feldspar or sericite on each vein.',
@@ -303,7 +303,7 @@ const Deposits = (function () {
 			trap: 'It looks like plain granite with a few veins. The gold is easy to miss unless you assay every metre.',
 			survey: 'Gold with bismuth, tellurium and tungsten, and no copper. Arsenic and antimony farther out. The granite is a magnetic low, with a ring around it where the shale was baked.',
 			places: 'Dublin Gulch (Yukon), Fort Knox (Alaska), and others along the belt between them', alike: 'orogenic greisen porphyry', clues: 'granite sheeted gold bismuth tungsten', rest: 'arsenic veins skarn' }),
-		deposit('peralkaline', 'Rare earths in syenite', 'melt', 'rareearths', 'niobium tantalum', {
+		deposit('peralkaline', 'Peralkaline rare earths', 'melt', 'rareearths', 'niobium tantalum', {
 			what: 'Odd, sodium-rich rock with zirconium, niobium and rare earths, often the heavy, scarce ones.',
 			how: 'A small melt from the mantle sat for a long time and kept shedding feldspar, until it was full of whatever feldspar doesn’t want. Those settled out in layers, or were moved around later by hot, fluorine-rich water.',
 			size: 'Tens to hundreds of Mt.', grade: 'About 1 to 2% rare earth oxides, with more heavy ones than carbonatite has.',
@@ -313,7 +313,7 @@ const Deposits = (function () {
 			trap: 'Finding it is the easy part. The minerals are so strange that nobody has a cheap way to get the metals out.',
 			survey: 'Round in magnetics and radiometrics. Zirconium, niobium, yttrium, thorium and beryllium together.',
 			places: 'Nechalacho at Thor Lake (Northwest Territories), Strange Lake and Kipawa (Quebec)', alike: 'carbonatite pegmatite', clues: 'syenite rareearth zirconium fluorite', rest: 'layers tantalum pipe pegmatite hematite' }),
-		deposit('ionclay', 'Rare earths in clay', 'surface', 'rareearths', '', {
+		deposit('ionclay', 'Ion-adsorption rare earths', 'surface', 'rareearths', '', {
 			what: 'Rotted granite with rare earths stuck loosely to its clay. Most of the world’s heavy rare earths come from it.',
 			how: 'Warm rain rotted a granite that had a little more rare earths than most. They washed down, and clung to the outside of clay partway down the hill.',
 			size: 'Small, and spread over many hills.', grade: 'Only 0.05 to 0.3%. It pays because weak salt water rinses them off, with no crushing.',
@@ -333,7 +333,7 @@ const Deposits = (function () {
 			trap: 'It looks like mud, because it is. Getting the lithium out takes a lot of acid.',
 			survey: 'Lithium with rubidium, molybdenum and arsenic. Drill it: the beds are flat and even.',
 			places: 'Thacker Pass (Nevada) and McDermitt (Oregon)', alike: 'brine pegmatite', clues: 'lithium clay lakebeds layers', rest: 'arcvolcanic arsenic molybdenum' }),
-		deposit('phosphorite', 'Phosphate beds', 'surface', 'phosphate', 'uranium', {
+		deposit('phosphorite', 'Sedimentary phosphate', 'surface', 'phosphate', 'uranium', {
 			what: 'Beds of dark pellets, bones and teeth on an old sea floor. It’s where most fertilizer phosphate comes from.',
 			how: 'Cold, rich water rose along a coast and fed a soup of plankton. They died and sank, and phosphate grew in the mud as they rotted. Waves then washed the mud away and piled the pellets up.',
 			size: 'Hundreds of Mt to billions.', grade: 'Around 18 to 30% P₂O₅.',

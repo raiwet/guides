@@ -7,7 +7,7 @@
 const Lessons = (function () {
 	const { YEAR, COMPANY, GST, CAR, COURT, KEEP, TAX, INSTALMENT } = Rules, dollars = value => `$${value.toLocaleString('en-CA')}`, percent = value => `${Number((value * 100).toPrecision(4))}%`, cents = value => `${Math.round(value * 100)}¢`;
 	const PARTS = [
-		{ title: 'Is it for you?', lessons: [
+		{ title: 'Is it viable?', lessons: [
 			{ id: 'money', title: 'Three numbers people mix up', about: 'Revenue, profit, and what’s really yours', parts: [
 				{ text: 'You bill $120,000. Are you rich? Not yet. A business has <b>three</b> numbers:' },
 				{ list: ['<b>Revenue:</b> all that you charge', '<b>Profit:</b> revenue less your costs. It’s what gets taxed', '<b>Yours:</b> profit less tax and pension contributions'] },
@@ -61,7 +61,7 @@ const Lessons = (function () {
 				{ text: 'A corporation also needs a <b>minute book</b>: who owns shares, who the directors are, and what was decided. Nobody asks for it until the day somebody really needs it.' },
 			], check: { ask: 'Kim Lee sets up as “Prairie Rock Consulting”, by herself, not incorporated. Does the name need registering?', choices: [['Yes. It isn’t her own name', true, 'So people can find out who’s behind it.'], ['No, only corporations do', false, 'Any made-up business name does.'], ['Only if she makes over $30,000', false, 'That’s GST.']] }, practice: ['set'], tool: 'dates' },
 		] },
-		{ title: 'Money in', lessons: [
+		{ title: 'Revenue', lessons: [
 			{ id: 'rate', title: 'What should you charge?', about: 'A day rate that you can live on', parts: [
 				{ text: 'Start from <b>what you need</b>, not from what your last job paid by the hour.' },
 				{ text: '<b>Day rate = (what you want + costs) ÷ days that clients pay for.</b>' },
@@ -186,7 +186,7 @@ const Lessons = (function () {
 				{ text: 'And if you ever sell the <b>shares</b> of a company that qualifies, a lifetime exemption can make a large gain tax-free: <b>$1.25 million</b>, as of 2026. For a one-person consultancy there’s often nothing to sell. For a shop, it can matter a great deal.' },
 			], check: { ask: 'Why’s $50,000 left in a company not really a $50,000 nest egg?', choices: [['You’ll owe tax when you take it out', true, 'Think of part of it as already spoken for.'], ['It shrinks each year', false, 'Only by what you spend.'], ['The bank owns it', false, 'The company does.']] }, practice: ['keep'], tool: 'compare' },
 		] },
-		{ title: 'Staying out of trouble', lessons: [
+		{ title: 'Risk and contracts', lessons: [
 			{ id: 'deal', title: 'Contracts', about: 'Ten things to settle before you start', parts: [
 				{ list: ['<b>Who</b>, by legal name. Is it you, or your company?', '<b>What</b> you’ll do, and what you <b>won’t</b>', '<b>When</b>', '<b>How much</b>, and what’s extra', '<b>When they pay</b>, and what happens if they don’t', '<b>Changes:</b> agreed in writing, with a price, before the work', '<b>Who owns</b> what you make. Keep your own tools and templates', '<b>Secrets</b>, on both sides', '<b>Who pays</b> if something goes wrong', '<b>How it ends</b>, and what you’re paid if it ends early'] },
 				{ heading: 'Read these three twice' },
@@ -208,7 +208,7 @@ const Lessons = (function () {
 				{ text: 'Health and dental plans often let you <b>switch to a personal one without a medical</b>, if you apply soon after you leave. Sixty days is common. Find out the date before your last day.' },
 			], check: { ask: 'You’re incorporated, on your own payroll, and never bought personal coverage. You’re hurt at work. Does WCB Saskatchewan pay?', choices: [['Likely not', true, 'Not since 2025. Directors have to choose it.'], ['Yes, you’re on a payroll', false, 'That was the old rule.'], ['Half', false, 'There’s no half.']] }, practice: ['hurt'] },
 		] },
-		{ title: 'Growing, and stopping', lessons: [
+		{ title: 'Growth and exit', lessons: [
 			{ id: 'find', title: 'Finding work', about: 'An hour a week, for as long as you’re in business', parts: [
 				{ text: 'Most of it comes from <b>people who already know you</b>. So make it easy for them.' },
 				{ list: ['Tell them, <b>plainly</b>, what you do now: “I’m a well-site geologist in southeast Saskatchewan. I’m free from March”', '<b>Do good work</b>, and finish it when you said', 'Ask at the end: “Who else should I talk to?”', 'Go where they are: association lunches, core conferences, and trade shows', 'A <b>simple site</b>: who you are, what you do, and how to reach you', '<b>Work under someone bigger</b> to start. They take a share, and find the jobs'] },
@@ -240,7 +240,7 @@ const Lessons = (function () {
 				{ list: ['<b>Three months</b> after its year-end: pay the rest of its tax (two for some)', '<b>Six months</b> after: file its T2', '<b>End of February:</b> T4 and T5 slips for what it paid you', '<b>Once a year:</b> a return to the Corporate Registry. It’s easy to forget, and they’ll strike off a company that does'] },
 				{ heading: 'With staff, add' },
 				{ list: ['<b>The 15th of each month:</b> payroll', '<b>End of February:</b> T4s, and WCB’s payroll statement'] },
-				{ text: 'If a date’s on a weekend or holiday, it usually moves to the next business day. The <b>What’s due?</b> tool makes a list for you. Put it in your calendar with a reminder two weeks ahead.' },
+				{ text: 'If a date’s on a weekend or holiday, it usually moves to the next business day. The <b>Deadlines</b> tool makes a list for you. Put it in your calendar with a reminder two weeks ahead.' },
 			], check: { ask: 'Your corporation did nothing at all this year. What does it have to file?', choices: [['A T2 and its annual return, all the same', true, 'Even a quiet company has homework.'], ['Nothing', false, 'It exists, so it files.'], ['Only GST', false, 'That too, if it’s registered.']] }, practice: ['due'], tool: 'dates' },
 			{ id: 'end', title: 'When it’s not working', about: 'Early signs, and closing down properly', parts: [
 				{ heading: 'Early signs' },

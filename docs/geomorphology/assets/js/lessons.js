@@ -6,7 +6,7 @@
 //   practice, tool       the kinds of problem, and the tool, that go with it
 const Lessons = (function () {
 	const PARTS = [
-		{ title: 'How land changes', lessons: [
+		{ title: 'Landscape processes', lessons: [
 			{ id: 'rise', title: 'Up and down', about: 'Land is a tug of war', parts: [
 				{ text: '<b>Geomorphology</b> is why land looks the way it does. It comes down to a tug of war. Forces inside the Earth push land <b>up</b>. Rain, rivers, ice and wind wear it <b>down</b>.' },
 				{ explore: 'rising', start: { rise: 4, stop: 20 } },
@@ -119,7 +119,7 @@ const Lessons = (function () {
 				{ text: 'You don’t need permafrost for frost to matter. Silty ground <b>heaves</b> each winter, which is why roads get bumpy and stones come up in fields.' },
 			], check: { ask: 'Why do people leave the moss on when they build on permafrost?', choices: [['It keeps the ground cold in summer', true, 'It’s insulation.'], ['It keeps the ground warm', false, 'You want it to stay frozen.'], ['It soaks up rain', false, 'It does, but that isn’t why.']] }, practice: ['frozen'] },
 		] },
-		{ title: 'What’s underneath', lessons: [
+		{ title: 'Bedrock control', lessons: [
 			{ id: 'sink', title: 'Rock that dissolves', about: 'Caves, sinkholes and salt', parts: [
 				{ text: 'Limestone, gypsum and salt dissolve. Water widens the cracks until rivers run underground. This kind of land is called <b>karst</b>.' },
 				{ explore: 'dissolve', start: { rock: 'lime' } },
@@ -132,7 +132,7 @@ const Lessons = (function () {
 				{ text: 'Straight valleys and notches in ridges are worth a second look too. Broken rock wears fast, so <b>a fault often shows up as a valley</b>, a line of lakes, or a straight creek.' },
 			], check: { ask: 'A long ridge slopes gently west and drops steeply on its east side. Which way do the beds dip?', choices: [['Gently west', true, 'The gentle side follows the bed.'], ['Steeply east', false, 'The steep side cuts across the beds.'], ['They’re flat', false, 'Then it would have a flat top.']] }, practice: ['bench'] },
 		] },
-		{ title: 'Reading the land', lessons: [
+		{ title: 'Interpreting landforms', lessons: [
 			{ id: 'contours', title: 'Contour lines', about: 'Seeing hills on a flat map', parts: [
 				{ text: 'Each contour line joins places at <b>one height</b>. Walk along one and you never go up or down. Close together is steep, and far apart is gentle.' },
 				{ explore: 'lines', start: { kind: 'hill' } },

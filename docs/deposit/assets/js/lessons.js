@@ -6,7 +6,7 @@
 //   practice, tool       the kinds of problem, and the tool, that go with it
 const Lessons = (function () {
 	const PARTS = [
-		{ title: 'How ore happens', lessons: [
+		{ title: 'Ore-forming basics', lessons: [
 			{ id: 'ore', title: 'What makes a deposit', about: 'Four things that all have to go right', parts: [
 				{ text: 'There’s copper in the rock under your feet. There just isn’t enough. A <b>deposit</b> is a place where nature collected something until it was worth digging up. If it pays to mine, it’s <b>ore</b>.' },
 				{ explore: 'enriched', start: { metal: 'copper' } },
@@ -39,7 +39,7 @@ const Lessons = (function () {
 				{ heading: 'Formed, or still here?' },
 				{ text: 'Shallow deposits wear away. Most porphyries are young because <b>the old ones are gone</b>, not because they never formed. Deep ones, like orogenic gold, last much longer. The <a href="/guides/mineral-systems/">Mineral Systems Guide</a> has more on what survives.' },
 			], check: { ask: 'Why are most shallow gold veins less than about 60 million years old?', choices: [['Older ones have been worn away', true, 'They sat in the top kilometre, which is the first to go.'], ['Volcanoes only started then', false, 'There have been volcanoes all along.'], ['Gold is a young metal', false, 'It’s older than the Earth.'], ['Nobody looks in old rock', false, 'They do, and find a few, where something buried them.']] }, practice: ['oldest', 'why'], tool: 'when' },
-			{ id: 'near', title: 'What comes with what', about: 'One deposit is a hint about others', parts: [
+			{ id: 'near', title: 'Associated deposits', about: 'One deposit is a hint about others', parts: [
 				{ text: 'Ore comes in families. The same magma, or the same basin, can make several kinds at once. So <b>every showing is a hint about its neighbours</b>.' },
 				{ explore: 'near', start: { deposit: 'porphyry' } },
 				{ heading: 'Two ways to be related' },
@@ -48,8 +48,8 @@ const Lessons = (function () {
 				{ text: 'They also come in groups of the same kind. Massive sulphides, kimberlites, pegmatites and uranium pods nearly always have sisters. If you’ve found one, look for the next before you leave.' },
 			], check: { ask: 'You find a small copper skarn in limestone. What’s the most useful question?', choices: [['Where’s the intrusion that made it, and is there a porphyry in it?', true, 'The skarn is the edge of something. The middle could be far bigger.'], ['Is there potash close by?', false, 'Nothing ties the two.'], ['How old is the limestone?', false, 'It was there long before. The intrusion matters more.'], ['Is there another limestone?', false, 'Useful later. First find the heat.']] }, practice: ['near'], tool: 'near' },
 		] },
-		{ title: 'Reading the rock', lessons: [
-			{ id: 'alteration', title: 'Reading alteration', about: 'What the fluid was like, from what it left', parts: [
+		{ title: 'Alteration, textures and veins', lessons: [
+			{ id: 'alteration', title: 'Hydrothermal alteration', about: 'What the fluid was like, from what it left', parts: [
 				{ text: 'Hot water changes the rock it goes through. The new minerals tell you <b>how hot it was, how acid, and what was in it</b>. And altered rock can be a hundred times bigger than the ore, so it’s most of what you’ll log.' },
 				{ explore: 'alteration', start: { kind: 'Potassic' } },
 				{ heading: 'Acid or gentle?' },
@@ -59,21 +59,21 @@ const Lessons = (function () {
 				{ list: ['<b>Which minerals</b>, not just a name. “Sericite, quartz, 5% pyrite” is worth more than “phyllic”.', '<b>How much:</b> only along the veins, or right through the rock.', '<b>What it cuts.</b> Alteration comes in stages, like veins do.'] },
 				{ text: 'Rock matters, too. The same fluid makes sericite in granite and chlorite in basalt, because it works with what’s there. To put numbers on it, use the <a href="/guides/geochemistry/">Geochemistry Guide</a>.' },
 			], check: { ask: 'Pale, silky rock with fine pyrite. The feldspars have lost their edges. What is it?', choices: [['Sericite', true, 'Mildly acid water turned the feldspar to fine white mica.'], ['Fresh rhyolite', false, 'Fresh feldspar has clean edges.'], ['Potassium feldspar', false, 'That’s pink, hard and blocky.'], ['Skarn', false, 'That’s garnet and pyroxene.']] }, practice: ['alteration', 'alterationwhere'], tool: 'alteration' },
-			{ id: 'textures', title: 'Reading ore textures', about: 'How it looks says how it got there', parts: [
+			{ id: 'textures', title: 'Ore textures', about: 'How it looks says how it got there', parts: [
 				{ text: 'Before you know what a mineral is, you can often say <b>how it arrived</b>. Did it grow into a gap, soak through, settle in mud, or sink as a liquid?' },
 				{ explore: 'texture', start: { kind: 'Massive' } },
 				{ heading: 'Three questions' },
 				{ list: ['<b>Was there open space?</b> Bands, crystals pointing inward and holes say yes.', '<b>Did it cut the rock, or come with it?</b> Fine layers that follow the bedding came early. Cracks came later.', '<b>What’s the glue?</b> In broken rock, look at what’s between the pieces. If the ore is in the glue, it came with whatever broke the rock.'] },
 				{ text: 'Take a photo with a scale, wet, in even light. And draw it. You notice more when you draw.' },
 			], check: { ask: 'Sulphide fills the spaces between rounded olivine crystals. Where do you look next?', choices: [['Just below', true, 'It was liquid, and heavy. Solid sulphide may have pooled underneath.'], ['Just above', false, 'It was soaking down, not up.'], ['In the nearest quartz vein', false, 'This never came from water.'], ['Nowhere: it’s as good as it gets', false, 'It’s often the start of the best part.']] }, practice: ['texture', 'texturemeans'], tool: 'textures' },
-			{ id: 'veins', title: 'Reading a quartz vein', about: 'Deep or shallow, from one piece', parts: [
+			{ id: 'veins', title: 'Quartz vein textures', about: 'Deep or shallow, from one piece', parts: [
 				{ text: 'Most quartz veins are barren. But every vein tells you <b>how deep it formed</b>, and that tells you what to look for, and which way.' },
 				{ explore: 'vein', start: { draw: 'crackseal' } },
 				{ heading: 'Signs of a good one' },
 				{ list: ['<b>Slivers of wall rock</b> in it. The crack opened many times, so a lot of water passed.', '<b>Changed walls:</b> sericite, iron carbonate, or pyrite in the rock beside it.', '<b>A bit of sulphide.</b> Even 1 or 2% is better than none. Gold is often in or beside it.', '<b>Grey, not white.</b> Fine sulphide and wall rock make quartz look dirty.'] },
 				{ text: 'Big, white, clean veins look wonderful and are mostly empty. Sample them anyway, across the whole width, and <b>sample the walls by themselves</b>. Sometimes that’s where the gold is.' },
 			], check: { ask: 'Which vein would you sample first?', choices: [['Grey, layered, with rusty specks and pale walls', true, 'Everything about it says a lot of fluid went through.'], ['The widest white one', false, 'Big and clean usually means barren.'], ['One in fresh, unchanged granite', false, 'If the walls didn’t change, not much went by.'], ['They’re all the same', false, 'They really aren’t.']] }, practice: ['veindepth'], tool: 'textures' },
-			{ id: 'order', title: 'What came first', about: 'Finding the stage that brought the ore', parts: [
+			{ id: 'order', title: 'Paragenesis', about: 'Finding the stage that brought the ore', parts: [
 				{ text: 'Fluid came through more than once, and usually only one time brought the metal. Work out the <b>order</b>, and you know which veins to follow. Geologists call it paragenesis.' },
 				{ explore: 'order', start: { step: 0 } },
 				{ heading: 'The rules' },
@@ -81,13 +81,13 @@ const Lessons = (function () {
 				{ text: 'Do it at a few spots, not one. Give each set of veins a letter and a short description, and log how much of each there is. Then compare that with the assays.' },
 				{ text: 'Be careful with grains that just touch. Two minerals side by side could have grown together, or one could have grown around the other. You need a clear cut to be sure.' },
 			], check: { ask: 'Quartz veins with molybdenite cut quartz veins with chalcopyrite. Which came first?', choices: [['The chalcopyrite ones', true, 'They were there to be cut.'], ['The molybdenite ones', false, 'They do the cutting, so they’re younger.'], ['Both at once', false, 'Then neither would cut the other every time.']] }, practice: ['order'], tool: 'textures' },
-			{ id: 'lookalikes', title: 'Ore, or its look-alike', about: 'Small tests that save big mistakes', parts: [
+			{ id: 'lookalikes', title: 'Minerals commonly confused', about: 'Small tests that save big mistakes', parts: [
 				{ text: 'A lot of expensive mistakes begin with “I thought it was”. These take a few seconds each.' },
 				{ list: ['<b>Gold or pyrite?</b> Poke it with a needle. Gold dents. Pyrite doesn’t.', '<b>Gold or chalcopyrite?</b> Scratch it on a streak plate. Gold is yellow, chalcopyrite is greenish black.', '<b>Pyrrhotite or pyrite?</b> Use a magnet. Pyrrhotite usually pulls.', '<b>Sphalerite or garnet?</b> Scratch it. Sphalerite is soft and has a pale streak, even when it’s black.', '<b>Scheelite or quartz?</b> Short-wave ultraviolet light, in the dark. Scheelite glows blue-white. Mind your eyes.', '<b>Spodumene or feldspar?</b> Look at how it breaks. Spodumene splits into long splinters.'] },
 				{ text: 'Some you can’t settle by eye. Gold in Carlin ore, nickel in olivine, and rare earth minerals all need a lab. <b>If you can’t tell, write that.</b> “Unknown grey sulphide” is a fine log entry.' },
 				{ text: 'Look up any mineral, or work one out from tests, in the <a href="/mineral-identifier/">Mineral Identifier</a>.' },
 			], check: { ask: 'A black, heavy, shiny mineral has a pale yellow streak, and smells of rotten eggs in acid. What is it?', choices: [['Sphalerite', true, 'Iron makes it black, but the streak stays pale.'], ['Magnetite', false, 'Its streak is black, and it’s magnetic.'], ['Galena', false, 'It’s grey, with a grey streak.'], ['Biotite', false, 'It peels in sheets.']] }, practice: ['mixed'], tool: 'which' },
-			{ id: 'rust', title: 'Rust on the surface', about: 'What’s left when sulphide weathers', parts: [
+			{ id: 'rust', title: 'Gossans and weathering', about: 'What’s left when sulphide weathers', parts: [
 				{ text: 'Air and rain turn sulphide to rust. What’s left at the top is a <b>gossan</b>. It can be the only sign of ore, or it can be over plain pyrite.' },
 				{ heading: 'What to look at' },
 				{ list: ['<b>The shape of the holes.</b> Cubes held pyrite. Fine, triangular walls can mean chalcopyrite or sphalerite. People call it boxwork.', '<b>The colour.</b> Deep brown to maroon can mean copper was there. Bright orange and yellow is usually pyrite.', '<b>The stains.</b> Green and blue is copper. Pink is cobalt. Apple green is nickel. Pale green or yellow that ticks is uranium.', '<b>Did it move?</b> A true gossan sits on its sulphide. Rust can also wash downhill and coat clean rock.'] },
@@ -95,7 +95,7 @@ const Lessons = (function () {
 				{ text: 'Copper and zinc wash out. So a low copper assay in rust says little. <b>Gold, lead, bismuth, antimony, tin and molybdenum stay</b>, or partly stay. Assay for those.' },
 				{ text: 'Acid water comes with this, too. It kills plants, and stains creeks. It’s a clue for you now, and a problem to plan for later.' },
 			], check: { ask: 'A gossan has 60 ppm copper, but 300 ppm bismuth and 1.5 g/t gold. What do you think?', choices: [['Well worth drilling below', true, 'The copper washed out. What stays behind is high.'], ['Barren: the copper’s too low', false, 'Copper is just what you’d expect to lose.'], ['It’s only pyrite', false, 'Plain pyrite doesn’t leave gold and bismuth.']] }, practice: ['gossan'], tool: 'which' },
-			{ id: 'halo', title: 'How far the signs reach', about: 'Bigger targets than the ore itself', parts: [
+			{ id: 'halo', title: 'Alteration halos', about: 'How far from ore each sign can be seen', parts: [
 				{ text: 'Ore is small. The signs around it are much bigger. Know how far each one reaches, and you know <b>how widely to space your samples</b>.' },
 				{ explore: 'halo', start: { far: 2 } },
 				{ text: 'So a sign isn’t just yes or no. It’s a distance. Green epidote says “within kilometres”. Sericite beside a gold vein says “within metres”.' },
@@ -113,14 +113,14 @@ const Lessons = (function () {
 				{ text: 'That’s the use of it. If your quartz is <b>banded and lacy</b>, you’re near the old surface, and the gold may be just below you. If it’s <b>milky, with slivers of wall rock</b>, it formed deep, and can carry on down a long way.' },
 				{ text: 'Porphyries can hold a lot of gold as well, with copper. And iron formation is a good trap for the deep kind, since iron pulls the sulphur out of the fluid, and the gold drops with it.' },
 			], check: { ask: 'Lacy, banded quartz, clay, and more silver than gold, in young volcanic rock. Which kind?', choices: [['Epithermal', true, 'Shallow, boiling, volcanic: all three fit.'], ['Orogenic', false, 'Those are deep, with carbonate and usually more gold than silver.'], ['Carlin-type', false, 'Those are in limestone, with next to no silver.'], ['Placer', false, 'That’s loose grains in gravel.']] }, practice: ['name', 'apart'], tool: 'compare' },
-			{ id: 'deepgold', title: 'Deep gold, up close', about: 'What the rock did decides the shape', parts: [
+			{ id: 'deepgold', title: 'Orogenic gold styles', about: 'What the rock did decides the shape', parts: [
 				{ text: 'Orogenic gold comes from one kind of fluid. But its shape depends on <b>what the rock did when the fluid arrived</b>: slide, snap or react.' },
 				{ explore: 'deepgold', start: { kind: 'Shear veins' } },
 				{ heading: 'Finding it in the field' },
 				{ list: ['<b>Start at the big fault, then leave it.</b> The largest breaks are mostly barren. The gold is in smaller ones nearby, often within a few kilometres.', '<b>Look for stiff rock in soft rock.</b> A small gabbro or porphyry in schist snaps, and holds veins open.', '<b>Look for iron.</b> It takes the sulphur out of the fluid, and the gold falls out.', '<b>Look for bends.</b> Where a fault curves the right way, it opens.'] },
 				{ text: 'Follow the carbonate. Ankerite weathers to a rusty brown skin, and it’s many times wider than the veins. Bright green fuchsite mica means the same fluid went through ultramafic rock.' },
 			], check: { ask: 'A soft schist belt has one small gabbro in it, right beside a shear zone. Where do you look?', choices: [['In the gabbro, and along its edges', true, 'Stiff rock cracks, and cracks hold veins. It has iron as well.'], ['In the middle of the schist', false, 'It flowed like putty, so little stayed open.'], ['As far from the gabbro as you can', false, 'You’d be leaving the best trap.']] }, practice: ['kinds-orogenic', 'name', 'apart'], tool: 'kinds' },
-			{ id: 'shoots', title: 'Where the gold goes', about: 'Following the rich part of a vein', parts: [
+			{ id: 'shoots', title: 'Ore shoots', about: 'Following the rich part of a vein', parts: [
 				{ text: 'A vein can run for a kilometre and only be worth mining over 80 m. That part is called a <b>shoot</b>. It usually plunges at an angle, and goes much deeper than it is wide.' },
 				{ explore: 'shoot', start: { plunge: 45, long: 400 } },
 				{ text: 'So a hole straight below a good showing can miss, and people walk away from real mines. <b>Work out the plunge first.</b>' },
@@ -128,7 +128,7 @@ const Lessons = (function () {
 				{ list: ['<b>Where the vein crosses something:</b> a certain rock, or another fault. The line where they cross is the shoot.', '<b>The bends in a fault,</b> and the lines and folds in the rock. Shoots often follow one or the other.', '<b>A long section.</b> Draw the vein face on, and write grade times thickness at every hole. The pattern shows itself.'] },
 				{ text: 'The <a href="/guides/structure/">Structure Guide</a> shows how to measure plunge, and the <a href="/guides/drill-planning/">Drill Planning Guide</a> how to hit it.' },
 			], check: { ask: 'Three holes, each straight under the last, get poorer with depth. What should you check before you quit?', choices: [['If the shoot plunges to one side', true, 'You may have drilled out of its edge.'], ['If the lab made a mistake', false, 'Worth a look, but it wouldn’t make a trend.'], ['If gold sinks', false, 'It doesn’t.'], ['Nothing: it’s finished', false, 'Only that line of holes is.']] }, practice: ['shoot'], tool: 'deposits' },
-			{ id: 'shallow', title: 'Shallow gold and silver', about: 'Gentle water or harsh, and what each leaves', parts: [
+			{ id: 'shallow', title: 'Epithermal gold and silver', about: 'Gentle water or harsh, and what each leaves', parts: [
 				{ text: 'Hot springs at the surface are the top of a system that can hold gold a few hundred metres down. There are three kinds, and <b>it depends on how much of a magma’s gas got in</b>.' },
 				{ explore: 'shallow', start: { kind: 'Low sulphidation' } },
 				{ heading: 'How gold drops in the gentle kind' },
@@ -137,21 +137,21 @@ const Lessons = (function () {
 				{ heading: 'In the harsh kind' },
 				{ text: 'Acid gas ate holes in the rock first. Gold and copper came later, and filled them. <b>So the spongy quartz is where to look,</b> and it stands up as ridges because nothing else about it is left to weather.' },
 			], check: { ask: 'Assays show high mercury and antimony, but no gold, in flat silica at surface. What does that say?', choices: [['You’re above the gold', true, 'Those two travel highest. Go down.'], ['You’re below it', false, 'That would be zinc and lead.'], ['There’s no gold here', false, 'It’s exactly what the top of one looks like.'], ['It’s an orogenic vein', false, 'Those don’t end in flat silica.']] }, practice: ['kinds-epithermal', 'name', 'apart'], tool: 'kinds' },
-			{ id: 'carlin', title: 'Gold you can’t see', about: 'Carlin, and why it was missed', parts: [
+			{ id: 'carlin', title: 'Carlin-type gold', about: 'Carlin, and why it was missed', parts: [
 				{ text: 'Prospectors walked over Nevada’s biggest gold deposits for a century. There was no quartz, no flakes in the pan, and nothing shiny. <b>The gold is inside rims on tiny pyrite grains</b>, far too small for a microscope to see easily.' },
 				{ explore: 'carbonate', start: { deposit: 'carlin' } },
 				{ heading: 'What it does look like' },
 				{ list: ['<b>Limestone that’s gone light and crumbly.</b> Acid dissolved the lime, and left sand and clay.', '<b>Dark, sooty rock</b> in places, and hard brown silica called jasperoid in others.', '<b>Orange realgar and yellow orpiment.</b> Both are arsenic. Wash your hands.', '<b>Close to steep faults,</b> where they meet a layer that let fluid in under one that didn’t.'] },
 				{ text: 'It’s mostly in Nevada. The Yukon’s Rackla belt has the closest thing in Canada, found in 2010. Follow it with arsenic, mercury, antimony and thallium, because panning won’t work.' },
 			], check: { ask: 'You’re checking old limestone for this kind of gold. What do you do?', choices: [['Assay it, for arsenic and mercury as well', true, 'You can’t see it, so the lab has to.'], ['Pan the creeks', false, 'The gold’s too fine to pan.'], ['Look for visible gold', false, 'There isn’t any to speak of.'], ['Look for quartz veins', false, 'Most of it isn’t in veins.']] }, practice: ['name', 'apart'], tool: 'compare' },
-			{ id: 'goldout', title: 'Will the gold come out?', about: 'Two samples, same grade, different mines', parts: [
+			{ id: 'goldout', title: 'Gold recovery', about: 'Two samples, same grade, different mines', parts: [
 				{ text: 'Grade says how much gold there is. It doesn’t say how much you’ll get. That depends on <b>where the gold sits</b>.' },
 				{ list: ['<b>Loose, coarse grains:</b> gravity catches them. The cheapest of all.', '<b>Fine grains that liquid can reach:</b> cyanide dissolves them. This is <b>free-milling</b>, and gives back 90% or more.', '<b>Sealed inside pyrite or arsenopyrite:</b> <b>refractory</b>. The sulphide has to be roasted, pressure-cooked or eaten by bacteria first.', '<b>With natural carbon in the rock:</b> it steals the gold back out of the liquid.'] },
 				{ heading: 'How to know early' },
 				{ text: 'Ask for a cyanide test on some of your fire assay samples. It’s cheap. If cyanide gets 90% of what fire assay found, good. If it gets 30%, you have a harder project, and it’s better to know before the tenth hole.' },
 				{ text: 'Arsenic is the warning. Gold with a lot of arsenopyrite is often locked up, and arsenic needs somewhere safe to go. Weathered rock near the surface is usually easier than the fresh rock below. <b>So don’t judge the whole deposit by its top.</b>' },
 			], check: { ask: 'Fire assay says 5 g/t. Cyanide finds 1.4. What have you learned?', choices: [['Most of the gold is locked up', true, 'Only 28% of it is within reach.'], ['The fire assay is wrong', false, 'It gets everything. Cyanide only gets what it can touch.'], ['The rock runs 1.4 g/t', false, 'It really has 5. Getting it is the problem.']] }, practice: ['goldout'], tool: 'deposits' },
-			{ id: 'granitegold', title: 'Gold in granite tops', about: 'Low grade, wide and easy to miss', parts: [
+			{ id: 'granitegold', title: 'Intrusion-related gold', about: 'Low grade, wide and easy to miss', parts: [
 				{ text: 'In Alaska and the Yukon, a string of small granites has gold in the roof. No big quartz vein, no big fault. Just <b>hundreds of thin, parallel veins</b>, in rock that looks almost fresh.' },
 				{ explore: 'granitegold', start: { deposit: 'intrusiongold' } },
 				{ heading: 'Telling it from deep gold' },
@@ -160,7 +160,7 @@ const Lessons = (function () {
 				{ text: 'It’s mined in big, cheap pits. That makes it sensitive to the gold price, and to how the ground behaves. Heap leaching at Eagle, in the Yukon, ended with a failure of the leach pad in 2024.' },
 			], check: { ask: 'Which map would help you most here?', choices: [['Bismuth in soil, around each small granite', true, 'It goes where the gold goes.'], ['Copper in soil', false, 'There’s hardly any.'], ['The biggest faults', false, 'Those are for deep gold.'], ['Limestone', false, 'Only for the skarns at the edge.']] }, practice: ['granitegold', 'name', 'apart'], tool: 'compare' },
 		] },
-		{ title: 'Copper and its relatives', lessons: [
+		{ title: 'Copper systems', lessons: [
 			{ id: 'porphyry', title: 'Porphyry copper and its family', about: 'One magma, several kinds of ore', parts: [
 				{ text: 'A porphyry is the engine room. Magma stops a few kilometres down, freezes from the outside, and its trapped water bursts the rock into a maze of cracks. Then it happens again, and again.' },
 				{ explore: 'rings', start: { at: 60 } },
@@ -177,7 +177,7 @@ const Lessons = (function () {
 				{ heading: 'What to check first' },
 				{ list: ['<b>Magnetite in the middle</b> often means gold with the copper. So does bornite.', '<b>Molybdenite on the edges of quartz veins</b> points to the other kind.', '<b>Number of intrusions.</b> The good ones have several, one inside the other. The last is often barren, and cuts the ore out.'] },
 			], check: { ask: 'A syenite has bornite, magnetite and pink feldspar, but almost no quartz veins. What might it be?', choices: [['An alkalic copper-gold porphyry', true, 'Few veins is normal for that kind.'], ['Barren: porphyries need quartz veins', false, 'Most have them. This kind doesn’t.'], ['A molybdenum porphyry', false, 'Those are in granite full of quartz veins.'], ['A skarn', false, 'There’d be garnet and limestone.']] }, practice: ['kinds-porphyry', 'name'], tool: 'kinds' },
-			{ id: 'skarn', title: 'Skarn, by its metal', about: 'Where magma met limestone', parts: [
+			{ id: 'skarn', title: 'Skarn types', about: 'Where magma met limestone', parts: [
 				{ text: 'Skarn is limestone that’s been replaced by garnet, pyroxene and other calcium minerals. The metal depends on <b>what the magma was, and how deep</b>.' },
 				{ explore: 'skarns', start: { kind: 'Copper' } },
 				{ heading: 'Which way to the ore' },
@@ -194,7 +194,7 @@ const Lessons = (function () {
 				{ text: 'They’re easy to see with gravity and magnetics, because iron oxide is heavy. But so is every barren pile of iron oxide. Look for where the two maps <b>don’t</b> quite match: hematite is heavy and hardly magnetic, and copper often comes in with it.' },
 				{ text: 'In Canada, look around Great Bear Lake, where NICO has cobalt, gold and bismuth.' },
 			], check: { ask: 'Gravity is high, but magnetics is flat. There’s copper in the soil. What could it be?', choices: [['Hematite, with copper', true, 'Heavy and not magnetic. That’s how Olympic Dam looks from above.'], ['Magnetite', false, 'It would be strongly magnetic.'], ['Salt', false, 'It’s light.'], ['Nothing', false, 'Something heavy is down there.']] }, practice: ['iocg', 'name', 'apart'], tool: 'compare' },
-			{ id: 'redbeds', title: 'Copper in red beds', about: 'Look where red turns to grey', parts: [
+			{ id: 'redbeds', title: 'Sediment-hosted copper', about: 'Look where red turns to grey', parts: [
 				{ text: 'Some of the richest copper anywhere is in plain sandstone and shale, with no magma for hundreds of kilometres. All it took was <b>rust, salt and a dirty grey layer</b>.' },
 				{ list: ['<b>Red sandstone</b> held a little copper, loosely, on its rust.', '<b>Salt</b> in the basin made water that could pick it up.', '<b>Grey or black rock</b> above had carbon and pyrite. When the water got there, the copper dropped.'] },
 				{ text: 'So the ore is a sheet, often only metres thick, along that line. It can go on for tens of kilometres.' },
@@ -202,7 +202,7 @@ const Lessons = (function () {
 				{ text: 'The copper minerals change as you leave the red: <b>chalcocite, bornite, chalcopyrite, then pyrite with none</b>. Copper drops at every step, from 80% of the mineral to zero. If you’re in pyrite, go back toward the red.' },
 				{ text: 'Saskatchewan has its own. In the Wollaston Domain, at Janice Lake, sandstone laid down over 1.8 billion years ago holds chalcocite and native copper. It’s been cooked and folded since, so it looks more like gneiss than sandstone.' },
 			], check: { ask: 'A drill hole goes from red sandstone up into grey shale. Where do you sample most closely?', choices: [['The first few metres of grey', true, 'That’s where the copper ran out of oxygen.'], ['The deepest red', false, 'The copper left there.'], ['The top of the shale', false, 'It rarely got that far.']] }, practice: ['redbed', 'name', 'apart'], tool: 'compare' },
-			{ id: 'blanket', title: 'Copper that rain made richer', about: 'What’s under the rust', parts: [
+			{ id: 'blanket', title: 'Supergene enrichment', about: 'What’s under the rust', parts: [
 				{ text: 'Over a long time, rain eats the top of a copper deposit. Pyrite makes acid, acid dissolves copper, and the copper trickles down. <b>At the water table it runs out of oxygen, and drops as chalcocite.</b>' },
 				{ explore: 'blanket', start: { cap: 80, layer: 40 } },
 				{ heading: 'From the top down' },
@@ -211,7 +211,7 @@ const Lessons = (function () {
 				{ text: '<b>Don’t judge a deposit by one part of it.</b> The cap looks too poor. The blanket looks too good. The fresh rock is what the mine will live on.' },
 			], check: { ask: 'Your first hole hits rusty rock with 0.03% copper to 70 m, and stops. Was that enough?', choices: [['No: it stopped in the leached cap', true, 'The copper that’s missing went somewhere just below.'], ['Yes: 0.03% is barren', false, 'The top is supposed to be empty.'], ['Yes: rust is never ore', false, 'What’s under it might be.']] }, practice: ['blanket', 'name'], tool: 'blanket' },
 		] },
-		{ title: 'Sea floor and basins', lessons: [
+		{ title: 'Zinc, lead and iron', lessons: [
 			{ id: 'zinc', title: 'Massive sulphides and zinc', about: 'Three ways to get zinc and lead', parts: [
 				{ text: 'Zinc and lead travel well in warm, salty water. So the question is always <b>where was the water when it dropped them?</b>' },
 				{ explore: 'seafloor', start: { deposit: 'vms' } },
@@ -228,7 +228,7 @@ const Lessons = (function () {
 				{ list: ['<b>Beside rhyolite domes,</b> even in belts that are mostly basalt.', '<b>Where the volcano paused.</b> A thin layer of chert, tuff or sulphide-rich mud means there was time to build something.', '<b>Over a flat intrusion.</b> A big sheet of magma a couple of kilometres down is often the stove.', '<b>In a low spot</b> along an old fault, where mud covered it before the sea could rust it away.'] },
 				{ text: 'A few are rich in gold, like LaRonde and Eskay Creek. They tend to have very acid alteration, and arsenic, antimony or mercury.' },
 			], check: { ask: 'A belt is 95% basalt, with one rhyolite dome. Where do you begin?', choices: [['Around the dome', true, 'Heat and faults were there, and that’s where most of them sit.'], ['In the thickest basalt', false, 'It’s the least special part.'], ['In the youngest granite', false, 'That came long after.']] }, practice: ['kinds-vms', 'name'], tool: 'kinds' },
-			{ id: 'vmsway', title: 'Which way was up?', about: 'Reading a sulphide that’s been folded', parts: [
+			{ id: 'vmsway', title: 'Way-up in massive sulphides', about: 'Reading a sulphide that’s been folded', parts: [
 				{ text: 'A massive sulphide grows upward from a pipe. In old belts, folding has usually tipped it on edge or right over. Work out <b>which side was the sea floor</b>, and you know which way to drill.' },
 				{ explore: 'flip', start: { way: 'up' } },
 				{ heading: 'Three clues, and they should agree' },
@@ -236,7 +236,7 @@ const Lessons = (function () {
 				{ text: 'When rock is squeezed hard, sulphide flows like toothpaste. It gets thick in fold hinges, and thin on the sides. The pipe can end up lined up with the lens, instead of under it. Then <b>trust the metals and the lavas, not the shape</b>.' },
 				{ text: 'In very hot belts, chlorite and sericite turn into something else: cordierite, anthophyllite, garnet, staurolite, sillimanite or kyanite. Odd aluminum-rich or magnesium-rich gneiss in old lavas may be an altered pipe that’s been cooked. Snow Lake, in Manitoba, was found that way.' },
 			], check: { ask: 'You find gneiss full of cordierite and anthophyllite, in a belt of old lavas. Why get excited?', choices: [['It could be a cooked alteration pipe', true, 'Magnesium in, calcium and sodium out: chlorite, before it was heated.'], ['It’s ore', false, 'It isn’t. It’s a sign.'], ['It’s a rare gemstone deposit', false, 'Not usually.'], ['It shows there was limestone', false, 'There’d be calcium minerals instead.']] }, practice: ['vmsway', 'name'], tool: 'deposits' },
-			{ id: 'shalezinc', title: 'Zinc in black shale', about: 'Big, layered and far from any volcano', parts: [
+			{ id: 'shalezinc', title: 'SEDEX zinc-lead', about: 'Big, layered and far from any volcano', parts: [
 				{ text: 'The largest zinc deposits are in quiet black mud. Salty water rose along a fault on the edge of a sinking basin, and spread out over or just under the sea floor. <b>Layers of sulphide a few millimetres thick can add up to 50 m.</b>' },
 				{ heading: 'What to look for' },
 				{ list: ['<b>A fault that was moving at the time.</b> The shale gets much thicker on one side, and there are slabs and blocks that slid off it.', '<b>A pause.</b> Fine, black, pyrite-rich shale, with little else falling in.', '<b>Barite,</b> beside or above. In the Selwyn basin, it’s often white and easy to see.', '<b>Iron and manganese in carbonate,</b> which can reach for kilometres.'] },
@@ -244,7 +244,7 @@ const Lessons = (function () {
 				{ text: 'Sullivan, in British Columbia, ran for over 90 years. Howards Pass and Macmillan Pass, on the Yukon border, are huge and not yet mined.' },
 				{ text: 'The word SEDEX says the metal came out onto the sea floor. More and more, it looks like much of it <b>grew in the mud just below</b>. So some people now say “clastic-dominated”, which only describes the rock.' },
 			], check: { ask: 'Shale gets three times thicker across an old fault, and there’s barite in it. What do you do?', choices: [['Look on the thick side, close to the fault', true, 'That was the low spot, and the fault was the way up.'], ['Look on the thin side', false, 'That was the high ground. Little collected there.'], ['Go look for a volcano', false, 'This kind doesn’t need one.']] }, practice: ['zincway', 'name', 'apart'], tool: 'compare' },
-			{ id: 'holes', title: 'Zinc in old reefs', about: 'Filling holes in dolomite', parts: [
+			{ id: 'holes', title: 'Mississippi Valley-type zinc', about: 'Filling holes in dolomite', parts: [
 				{ text: 'Take a reef that’s been rock for a hundred million years. Push warm brine through it from a basin next door. Zinc and lead sulphide <b>fill whatever holes they find</b>. That’s the Mississippi Valley kind.' },
 				{ explore: 'carbonate', start: { deposit: 'mvt' } },
 				{ heading: 'Where the holes are' },
@@ -272,7 +272,7 @@ const Lessons = (function () {
 				{ list: ['<b>Find the graphite:</b> it conducts electricity, so electromagnetics can trace it through hundreds of metres of sandstone.', '<b>Look for a step</b> in the unconformity. It means the fault moved after the sandstone was laid down.', '<b>Read the sandstone above:</b> clay, bleaching, boron, and missing quartz all spread much farther than the uranium.', '<b>Look below, too.</b> Some are right at the unconformity, and some are hundreds of metres down in the gneiss.'] },
 				{ text: 'Check the units: U and U₃O₈ aren’t the same. 1% U₃O₈ is 0.85% U.' },
 			], check: { ask: 'A hole in the Athabasca sandstone hits no uranium, but 80 m of bleached clay and high boron. What do you make of it?', choices: [['Close: check the fault below and beside it', true, 'That’s the halo. It’s many times bigger than the ore.'], ['Barren: move on', false, 'Fresh sandstone would be barren. This was soaked by something.'], ['It’s just weathering', false, 'Weathering is at the top, and doesn’t bring in boron.']] }, practice: ['name', 'apart'], tool: 'deposits' },
-			{ id: 'athabasca', title: 'The Athabasca’s two kinds', about: 'In the sandstone or down in the gneiss', parts: [
+			{ id: 'athabasca', title: 'Athabasca uranium styles', about: 'In the sandstone or down in the gneiss', parts: [
 				{ text: 'The same fluid met the same graphite, in two places. Some uranium stopped at the bottom of the sandstone. Some went down the fault. <b>They look different, and you find them differently.</b>' },
 				{ explore: 'athabasca', start: { kind: 'Sandstone, many metals' } },
 				{ heading: 'What it means for drilling' },
@@ -281,7 +281,7 @@ const Lessons = (function () {
 				{ heading: 'What the faults did' },
 				{ text: 'Look for reverse faults that pushed basement up. Bends, splits and cross-faults opened spaces. Where graphite is wiped out, bleached or cut by quartz, fluid was there. A strong conductor that suddenly goes weak can be better than one that carries on.' },
 			], check: { ask: 'The sandstone in your hole is fresh, top to bottom. The conductor is 40 m below the unconformity. Stop?', choices: [['No: go through the conductor', true, 'The basement kind can leave no sign above.'], ['Yes: fresh sandstone means barren', false, 'It rules out one kind, not the other.'], ['Yes: uranium can’t get below the unconformity', false, 'Arrow goes down for most of a kilometre.']] }, practice: ['kinds-uranium', 'name', 'apart'], tool: 'kinds' },
-			{ id: 'olduranium', title: 'Uranium in other places', about: 'Fronts, veins and old rivers', parts: [
+			{ id: 'olduranium', title: 'Other uranium deposits', about: 'Fronts, veins and old rivers', parts: [
 				{ text: 'Most of the world’s uranium isn’t in the Athabasca. The grade’s lower elsewhere, but the same rule holds: <b>oxygen carries it, and running out of oxygen drops it</b>.' },
 				{ explore: 'uranium', start: { deposit: 'rollfront' } },
 				{ heading: 'A front that moves' },
@@ -291,7 +291,7 @@ const Lessons = (function () {
 				{ text: 'Wear a badge, keep the dust down, and wash before you eat. Uranium ore is easy to work with safely if you take the rules seriously.' },
 			], check: { ask: 'You drill sandstone and find red, then ore, then grey. Where’s the next hole?', choices: [['Along the line between red and grey', true, 'The front is long and winding. Follow it.'], ['Deeper in the red', false, 'The uranium has left there.'], ['Far into the grey', false, 'It hasn’t arrived there yet.']] }, practice: ['name', 'section'], tool: 'compare' },
 		] },
-		{ title: 'Nickel, platinum and other heavy things', lessons: [
+		{ title: 'Nickel, platinum and chromium', lessons: [
 			{ id: 'nickel', title: 'Nickel, platinum and chromium', about: 'Heavy things sink', parts: [
 				{ text: 'Some magma holds enough sulphur that it splits, like oil and vinegar. The sulphide droplets are heavy, and they grab nickel, copper and platinum as they fall. <b>So look at the bottom.</b>' },
 				{ explore: 'nickel', start: { deposit: 'magmaticnickel' } },
@@ -299,7 +299,7 @@ const Lessons = (function () {
 				{ text: 'In core, <b>net texture</b> is a great sign: sulphide filling the gaps between olivine crystals, like mortar. It means the solid sulphide may be just under it.' },
 				{ text: 'Don’t be fooled by nickel locked in olivine. Ordinary ultramafic rock has 0.2 or 0.3% of it, and no mill can get it out. Ask if there’s sulphur, copper and platinum with it.' },
 			], check: { ask: 'Ultramafic rock assays 0.25% nickel, with almost no sulphur or copper. Is it ore?', choices: [['No: the nickel is in the olivine', true, 'That’s ordinary for ultramafic rock.'], ['Yes: 0.25% over a wide width is good', false, 'Not if it can’t be recovered. There’s no sulphide here to float.'], ['Yes, if the hole is deep enough', false, 'Depth doesn’t change what mineral it’s in.']] }, practice: ['name', 'minerals'], tool: 'deposits' },
-			{ id: 'lavanickel', title: 'Nickel in old lava', about: 'Thin, rich ribbons', parts: [
+			{ id: 'lavanickel', title: 'Komatiite nickel', about: 'Thin, rich ribbons', parts: [
 				{ text: 'Komatiite was so hot that it ran like water, and <b>melted a trench in whatever it ran over</b>. If that was sulphur-rich mud, sulphide dropped out and settled in the trench.' },
 				{ heading: 'Finding the trench' },
 				{ list: ['<b>Thick flows with coarse olivine at the bottom.</b> That’s where the lava kept running.', '<b>Missing sediment.</b> If the black shale under the flow is gone in one spot, the lava ate it. That’s the place.', '<b>Stretched feathery crystals</b> (spinifex) show the top of a flow. So you know which way was up.', '<b>Rock that’s short of platinum metals.</b> Sulphide already took them, and it went somewhere.'] },
@@ -307,7 +307,7 @@ const Lessons = (function () {
 				{ heading: 'Reading the assay' },
 				{ text: 'Look at nickel, copper and sulphur together. <b>High nickel with no sulphur is only olivine.</b> And divide the nickel by the sulphide to see how rich the sulphide itself is. If it’s 10% nickel or more, even a small lens can pay. The <a href="/guides/geochemistry/">Geochemistry Guide</a> has a lesson on it.' },
 			], check: { ask: 'Black shale lies under every flow except one, where it’s missing. What do you think?', choices: [['The lava melted it, so look right there', true, 'That’s where sulphur got in and sulphide pooled.'], ['It was never laid down there', false, 'Possible, but a gap that size under a thick flow is a clue.'], ['That’s the worst place to look', false, 'It’s the best.']] }, practice: ['net', 'name'], tool: 'kinds' },
-			{ id: 'nickelkinds', title: 'Bigger nickel', about: 'Feeders, craters and giant poor ones', parts: [
+			{ id: 'nickelkinds', title: 'Intrusion-hosted nickel', about: 'Feeders, craters and giant poor ones', parts: [
 				{ text: 'Most of the world’s nickel sulphide doesn’t come from lava. It comes from <b>places where a lot of magma went through a small space</b>.' },
 				{ explore: 'nickels', start: { kind: 'Pipe or feeder' } },
 				{ text: 'Think of a river. It drops its load where it slows down: where a passage widens, bends, or opens into a chamber. At Voisey’s Bay, the best ore is where the feeder meets the bottom of the chamber.' },
@@ -327,12 +327,12 @@ const Lessons = (function () {
 				{ text: 'In anorthosite, the last liquid was heavy with iron and titanium. It sank, or was squeezed into cracks, as solid ilmenite. Lac Tio, in Quebec, is the biggest of its kind being mined. If vanadium’s in the magnetite, that can pay too.' },
 			], check: { ask: 'Drilling up through an intrusion, sulphur drops to nothing, and so does platinum. What probably happened just below?', choices: [['Sulphide dropped out there, and took the platinum', true, 'So assay that part closely.'], ['The magma never had platinum', false, 'It did, lower down.'], ['The platinum floated up', false, 'It’s about the heaviest thing there.']] }, practice: ['reefs', 'name', 'minerals'], tool: 'compare' },
 		] },
-		{ title: 'The last of the melt', lessons: [
+		{ title: 'Lithium, rare metals and diamonds', lessons: [
 			{ id: 'leftovers', title: 'Lithium, tin, rare earths, diamonds', about: 'Odd elements from odd melts', parts: [
 				{ text: 'Some elements don’t fit into ordinary crystals. They stay in the melt until there’s hardly any left, and then they all come out together.' },
 				{ explore: 'late', start: { deposit: 'pegmatite' } },
 				{ text: 'So <b>rare metals come from small things at the end of big ones</b>: a dyke off a granite, or a tiny melt from deep in the mantle.' },
-				{ list: ['<b>Lithium, tantalum, tin and tungsten</b> come from granite made of melted sediments.', '<b>Rare earths and niobium</b> come from carbonatite and syenite, which are short on silica.', '<b>Diamonds</b> didn’t form in the kimberlite. It’s just the elevator.'] },
+				{ list: ['<b>Lithium, tantalum, tin and tungsten</b> come from granite made of melted sediments.', '<b>Rare earths and niobium</b> come from carbonatite and syenite, which are short on silica.', '<b>Diamond value</b> didn’t form in the kimberlite. It’s just the elevator.'] },
 				{ heading: 'Finding kimberlite in till' },
 				{ text: 'Its minerals are tough and bright: purple garnet, green diopside, black ilmenite. Ice spread them out in a trail. Count them in till samples, and follow the trail <b>up-ice</b> until it stops. The Glacial Guide covers how till trails work.' },
 			], check: { ask: 'A swarm of pegmatites surrounds a granite. Which ones do you check first for lithium?', choices: [['The ones farthest from the granite', true, 'The last, most evolved melt travelled farthest.'], ['The ones right beside it', false, 'Those are usually plain quartz and feldspar.'], ['The granite itself', false, 'It has a little lithium, spread too thin.'], ['The biggest one, wherever it is', false, 'Size helps later. Distance tells you more about lithium.']] }, practice: ['name', 'minerals'], tool: 'commodities' },
@@ -344,7 +344,7 @@ const Lessons = (function () {
 				{ list: ['<b>Rock</b> is 50 times richer than brine. But it has to be mined, crushed and roasted.', '<b>Salt flat brine</b> costs little, but takes a year or more to dry, and a lot of a desert’s water.', '<b>Oilfield brine</b> is thin. But the wells and the know-how are already there, and the water goes back down.', '<b>Clay</b> is easy to dig, but it takes a lot of acid.'] },
 				{ text: 'Saskatchewan’s is the third kind, in the Duperow, far below the southeast.' },
 			], check: { ask: 'Clay at 3,000 ppm lithium, or pegmatite at 1.2% Li₂O. Which is richer?', choices: [['The pegmatite', true, '1.2% Li₂O is about 5,600 ppm lithium.'], ['The clay', false, '3,000 is a bigger number, but it’s 0.3%.'], ['They’re the same', false, 'Put both in ppm of lithium first.']] }, practice: ['kinds-lithium', 'minerals'], tool: 'kinds' },
-			{ id: 'pegmatites', title: 'Working through a pegmatite swarm', about: 'From barren to rich, as you walk', parts: [
+			{ id: 'pegmatites', title: 'Pegmatite zoning', about: 'From barren to rich, as you walk', parts: [
 				{ text: 'One granite can have hundreds of pegmatites around it. Most are only feldspar and quartz. But <b>they change in order as you go outward</b>, so you can tell which way to walk.' },
 				{ explore: 'pegmatites', start: { kind: 'Barren' } },
 				{ heading: 'What to check in each dyke' },
@@ -386,7 +386,7 @@ const Lessons = (function () {
 				{ text: 'Fort à la Corne, east of Prince Albert, has around 70 kimberlites. They’re wide and flat, like stacked saucers, because they burst out into a shallow sea about 100 million years ago. Huge, but the grade is low, and they’re under 100 m of wet till.' },
 			], check: { ask: 'A pipe has 25 carats per hundred tonnes at $400 each. Another has 150 at $50. Which rock is worth more?', choices: [['The first', true, '$100 a tonne, against $75.'], ['The second', false, 'It has more stones, but cheap ones.'], ['They’re equal', false, 'Multiply each, and divide by a hundred.']] }, practice: ['pipe', 'name', 'section'], tool: 'diamonds' },
 		] },
-		{ title: 'Salt, water and gas', lessons: [
+		{ title: 'Potash, brines and industrial minerals', lessons: [
 			{ id: 'salt', title: 'Potash, brine and red beds', about: 'What a dried-up sea leaves', parts: [
 				{ text: 'When seawater evaporates, salts come out in order: <b>gypsum, then halite, then potassium salts</b>. Potash needs nearly all of the water to go, without a storm refilling it. That’s why it’s rare, and why Saskatchewan’s is such a prize.' },
 				{ explore: 'salty', start: { deposit: 'potash' } },
@@ -394,7 +394,7 @@ const Lessons = (function () {
 				{ heading: 'At a well' },
 				{ list: ['<b>Gamma log:</b> potash is a sharp high, since potassium is slightly radioactive. Shale is high as well, so check it against the density log: salt is light.', '<b>Core:</b> drill it with salt-saturated or oil-based mud, or it’ll dissolve on the way up.', '<b>Carnallite</b> goes wet in air. It’s weaker than sylvite, and poorer.'] },
 			], check: { ask: 'Which comes out last as seawater dries up?', choices: [['Potassium salts', true, 'They need nearly all the water gone.'], ['Gypsum', false, 'That comes out early.'], ['Halite', false, 'That’s in the middle.']] }, practice: ['name', 'minerals'], tool: 'commodities' },
-			{ id: 'potash', title: 'Potash, up close', about: 'What cuts it out, and how it’s dug', parts: [
+			{ id: 'potash', title: 'Potash geology and mining', about: 'What cuts it out, and how it’s dug', parts: [
 				{ text: 'A potash bed can run for hundreds of kilometres and hardly change. So finding it isn’t the hard part. <b>Finding where it’s missing is.</b>' },
 				{ heading: 'Three kinds of trouble' },
 				{ list: ['<b>Leached:</b> water took the sylvite and left halite. The bed’s still there, with nothing in it. Miners call it a salt horse.', '<b>Washed out:</b> a channel cut it away while it was forming, and filled with halite.', '<b>Collapsed:</b> water dissolved the salt from below, and everything above fell in. These are the dangerous ones, because they can let water in.'] },
@@ -403,7 +403,7 @@ const Lessons = (function () {
 				{ list: ['<b>Machines,</b> at about 1,000 m. Salt creeps, so rooms slowly close. It’s planned for.', '<b>Hot water,</b> below about 1,100 m. It dissolves the potash, and brine comes up. Belle Plaine has done it since 1964.'] },
 				{ text: 'Saskatchewan’s ore is in the top of the Prairie Evaporite, in three main layers: Patience Lake, Belle Plaine and Esterhazy. Grade is given as <b>K₂O</b>, though there isn’t any. Clay is the other thing to watch, since it gets into everything in the mill. The <a href="/guides/commodity/">Commodity Guide</a> follows it from there.' },
 			], check: { ask: 'Seismic shows a round sag 400 m wide in the beds over the salt. What do you do with it?', choices: [['Stay well away from it', true, 'It’s likely a collapse, and water may be connected to it.'], ['Aim for it: it’s thicker there', false, 'Thicker fill, not thicker potash.'], ['Ignore it', false, 'That’s how mines flood.']] }, practice: ['potash', 'name'], tool: 'deposits' },
-			{ id: 'brine', title: 'Lithium in deep brine', about: 'Selling water by what’s in it', parts: [
+			{ id: 'brine', title: 'Lithium brines', about: 'Selling water by what’s in it', parts: [
 				{ text: 'There’s no ore body to see. It’s salty water in the pores of old dolomite, 2 or 3 km down. <b>What you’re looking for is rock that leaks, full of the right water.</b>' },
 				{ explore: 'brine', start: { flow: 3000, lithium: 100 } },
 				{ heading: 'What makes a good spot' },
@@ -430,15 +430,15 @@ const Lessons = (function () {
 				{ text: 'If you’ve worked in the Athabasca, you’ve seen plenty. It’s what the uranium conductors are.' },
 			], check: { ask: 'Two graphite projects both run 7%. What do you ask for?', choices: [['How much of it is large flake', true, 'It sets the price, and it varies a lot.'], ['How dark it is', false, 'They’re all black.'], ['How old the gneiss is', false, 'It doesn’t change what you can sell.']] }, practice: ['fertilizer', 'name', 'minerals'], tool: 'deposits' },
 		] },
-		{ title: 'Made by weather', lessons: [
-			{ id: 'surface', title: 'Weather and water', about: 'Ore made by rain and rivers', parts: [
+		{ title: 'Placers and laterites', lessons: [
+			{ id: 'surface', title: 'Surface processes', about: 'Ore made by rain and rivers', parts: [
 				{ text: 'You don’t need heat to make ore. Rain and rivers do it by <b>taking everything else away</b>.' },
 				{ explore: 'surface', start: { deposit: 'placer' } },
 				{ text: 'Laterite needs millions of years of warm rain and flat land, so look near the equator. In Canada, ice sheets scraped the soil away, and spread placers and ore through the till instead.' },
 				{ text: 'For a placer, think about where a river slows down: inside bends, behind big rocks, where a steep stretch goes flat, and in the cracks of the bedrock. <b>Rough, chunky gold hasn’t gone far.</b>' },
 				{ text: 'The oldest placers have pyrite and uraninite in them as rounded grains. Both would rust or dissolve in a river today, so those formed before the air had oxygen, over about 2.3 billion years ago.' },
 			], check: { ask: 'Why are there no big nickel laterites in Canada?', choices: [['Ice scraped them off, and it’s been too cold since', true, 'They need long, warm, wet weathering, and land that’s left alone.'], ['There’s no ultramafic rock here', false, 'There’s plenty.'], ['Nobody has looked', false, 'They have. The rotted blanket isn’t there.']] }, practice: ['name', 'section'], tool: 'deposits' },
-			{ id: 'placers', title: 'Placers, in the creek', about: 'Where heavy things stop', parts: [
+			{ id: 'placers', title: 'Placer deposits', about: 'Where heavy things stop', parts: [
 				{ text: 'Gold is about seven times as heavy as sand. Water that rolls sand along can’t shift gold. <b>So gold stops wherever the river lets go, and hardly ever moves again.</b>' },
 				{ heading: 'Where to look' },
 				{ list: ['<b>On bedrock,</b> and down in its cracks. Rough, layered rock that crosses the stream catches the most.', '<b>On the inside of bends,</b> and just below where a steep stretch flattens.', '<b>Behind boulders,</b> and where a side creek joins.', '<b>In old channels,</b> up on benches, or buried under till. The river used to be there.'] },
@@ -446,7 +446,7 @@ const Lessons = (function () {
 				{ text: '<b>Rough, with bits of quartz:</b> the vein is close. <b>Flat and smooth:</b> it’s come a long way. Look at the black sand with it, too. Cassiterite, scheelite, garnet and monazite all point to what’s upstream.' },
 				{ text: 'The Klondike was never under ice. That’s why its gold is still in the creeks. Over most of Canada, ice mixed the gravels up, and gold ended up in till. The North Saskatchewan has very fine gold that people still pan for fun. <b>Check the rules first:</b> even panning needs permission in some places.' },
 			], check: { ask: 'You pan your way up a creek. Gold gets better and better, then stops. Where’s the source?', choices: [['On the hillside, near where it stopped', true, 'It comes in from there. Now sample the slope.'], ['Farther up the creek', false, 'There’d still be gold in the pan.'], ['Back at the start', false, 'It was poorest there.']] }, practice: ['placer', 'name', 'section'], tool: 'deposits' },
-			{ id: 'laterite', title: 'Rotted rock: nickel and aluminum', about: 'What the tropics leave behind', parts: [
+			{ id: 'laterite', title: 'Laterites and bauxite', about: 'What the tropics leave behind', parts: [
 				{ text: 'Millions of years of warm rain can rot rock 50 m deep. <b>What you get depends on what you began with.</b> Ultramafic rock gives nickel. Anything with aluminum and not much iron gives bauxite. Granite can give rare earths.' },
 				{ explore: 'surface', start: { deposit: 'laterite' } },
 				{ heading: 'Down through a nickel laterite' },
@@ -456,7 +456,7 @@ const Lessons = (function () {
 				{ text: 'Ice took nearly all of it. But old weathering is still there <b>under</b> younger rock. The red and green rotted gneiss below the Athabasca sandstone is a 1.7-billion-year-old soil. Loggers call it the paleoweathered zone. It isn’t ore, but you need to tell it from alteration that came with uranium.' },
 			], check: { ask: 'Under the sandstone, gneiss goes from red to green to fresh over 30 m, evenly, in every hole. What is it?', choices: [['An old soil', true, 'It’s everywhere, and gets fresher with depth.'], ['Alteration from uranium', false, 'That would be patchy, and follow the faults.'], ['A different rock', false, 'It’s the same gneiss, rotted.']] }, practice: ['nickelsoil', 'name'], tool: 'compare' },
 		] },
-		{ title: 'In Saskatchewan', lessons: [
+		{ title: 'Saskatchewan', lessons: [
 			{ id: 'sasknorth', title: 'Saskatchewan: the north', about: 'Uranium, copper, zinc and gold', parts: [
 				{ text: 'Saskatchewan’s Shield is three stories. An old continent on each side, an ocean that closed between them about 1.85 billion years ago, and <b>a big sheet of sandstone laid over the top</b>.' },
 				{ explore: 'north', start: { which: 'McArthur River' } },
@@ -473,8 +473,8 @@ const Lessons = (function () {
 				{ text: 'Most of this is found with <b>wells, logs and seismic</b>, not hammers. Old oil and gas wells already went through it. Their logs, core and tests are public, and the core is kept in Regina.' },
 			], check: { ask: 'You’re after lithium, potash and helium. What’s the cheapest first step for all three?', choices: [['Reading old well logs, core and tests', true, 'Thousands of holes already went through those layers.'], ['Drilling a new well', false, 'That’s the most expensive.'], ['Walking the fields', false, 'It’s all a kilometre or more down.'], ['Sampling soil', false, 'Nothing gets up through that much rock.']] }, practice: ['homewhere', 'name'], tool: 'home' },
 		] },
-		{ title: 'Putting it to use', lessons: [
-			{ id: 'worth', title: 'Is it any good?', about: 'Size, grade, and everything else', parts: [
+		{ title: 'Evaluation and targeting', lessons: [
+			{ id: 'worth', title: 'Grade, tonnage and value', about: 'Size, grade, and everything else', parts: [
 				{ text: 'Size times grade gives you the metal in the ground. A small rich one and a huge poor one can hold the same amount.' },
 				{ explore: 'worth', start: { size: 1.5, grade: 0 } },
 				{ text: 'But they aren’t worth the same. Going underground costs many times more per tonne than a big open pit. So <b>grade decides how you can mine it, and size decides if it’s worth building</b>.' },
@@ -482,7 +482,7 @@ const Lessons = (function () {
 				{ list: ['<b>Can you get it out of the mineral?</b> Fine grains, or metal in the wrong mineral, can lose half.', '<b>What else is in it?</b> Arsenic, mercury and fluorine bring penalties.', '<b>How deep, how thick, how solid?</b> Bad rock and water cost more than drilling does.', '<b>Where is it?</b> A road, power, and people who agree to it.'] },
 				{ text: 'Mind the words. A <b>resource</b> is what’s likely there. A <b>reserve</b> is the part shown to be worth mining. In Canada, public numbers have to follow NI 43-101, with a qualified person’s name on them. Inferred resources are the shakiest kind.' },
 			], check: { ask: '20 Mt at 2% copper, or 100 Mt at 0.4%. Which holds more copper?', choices: [['They’re the same', true, '20 × 2% and 100 × 0.4% are both 0.4 Mt.'], ['The 2% one', false, 'It’s richer, but there’s a fifth as much of it.'], ['The 100 Mt one', false, 'It’s bigger, but a fifth as rich.']] }, practice: ['metal', 'better'], tool: 'metal' },
-			{ id: 'sizes', title: 'How big is big?', about: 'Comparing it with its own kind', parts: [
+			{ id: 'sizes', title: 'Typical deposit sizes', about: 'Comparing it with its own kind', parts: [
 				{ text: '5 Mt is a big silver vein and a tiny porphyry. <b>A size only means something beside others of its kind.</b>' },
 				{ explore: 'sizes', start: { kind: 'porphyry' } },
 				{ heading: 'Three things about sizes' },
@@ -490,22 +490,22 @@ const Lessons = (function () {
 				{ heading: 'A quick size from a few holes' },
 				{ text: 'Length, times depth, times <b>true</b> thickness, times density. Ordinary rock is about 2.7 tonnes a cubic metre. Solid sulphide is about 4.5. Then cut it down, because no lens fills its box. It isn’t a resource, and you can’t publish it as one. It tells you whether to keep going. The <a href="/guides/resource-estimation/">Resource Estimation Guide</a> does it properly.' },
 			], check: { ask: 'A lens is 300 m by 150 m by 6 m, at 4.5 t per cubic metre. If it fills two-thirds of that box, how big is it?', choices: [['About 0.8 Mt', true, '270,000 m³ × 4.5 × 0.67.'], ['About 1.2 Mt', false, 'That’s the full box.'], ['About 0.18 Mt', false, 'That’s the volume. Multiply by the density.'], ['About 8 Mt', false, 'Count the zeros.']] }, practice: ['typical', 'tonnes'], tool: 'size' },
-			{ id: 'written', title: 'Grades in disguise', about: 'U or U₃O₈, Li or Li₂O', parts: [
+			{ id: 'written', title: 'Grades as oxides', about: 'U or U₃O₈, Li or Li₂O', parts: [
 				{ text: 'The same rock can be 1% or 2.2%, depending on how it’s written. Many metals are given <b>as an oxide</b>, by habit, even when there’s no such oxide in the rock.' },
 				{ explore: 'written', start: { metal: 'lithium', grade: 0.5 } },
 				{ heading: 'The ones that catch people' },
 				{ list: ['<b>Uranium:</b> U₃O₈ is 85% uranium. A small difference that adds up over a mine.', '<b>Lithium:</b> Li₂O is 46% lithium, and lithium carbonate is 19%. So LCE numbers look over five times as big.', '<b>Potash:</b> K₂O is 83% potassium. Pure sylvite is 63% K₂O.', '<b>Tungsten:</b> WO₃ is 79% tungsten. It’s often sold by the “metric tonne unit”, which is 10 kg.', '<b>Phosphate:</b> P₂O₅, or an old one called BPL, which is over twice as large.'] },
 				{ text: 'When you compare two deposits, <b>put both in the element first</b>. And when somebody gives a grade in ppm for one thing and percent for another, ask yourself why.' },
 			], check: { ask: 'One company reports 0.5% Li, and another 1% Li₂O. Who’s richer?', choices: [['The first, by a little', true, '1% Li₂O is 0.46% lithium.'], ['The second, by double', false, 'They’re not the same units.'], ['Exactly equal', false, 'Close, but no.']] }, practice: ['written', 'metal'], tool: 'written' },
-			{ id: 'which', title: 'Working out what you have', about: 'From a box of core to a name', parts: [
+			{ id: 'which', title: 'Identifying a deposit type', about: 'From a box of core to a name', parts: [
 				{ text: 'You rarely get told what kind of deposit you’re on. You get a rock, some alteration, a few minerals and an assay. Here’s an order that works.' },
 				{ list: ['<b>What’s the rock, and what was it before?</b> That gives you the setting, and cuts the list to a few.', '<b>What shape is the ore?</b> Along the layers, across them, in cracks or in a pipe.', '<b>What did the fluid change?</b> Alteration is bigger than the ore, so it’s what you’ll see most of.', '<b>Which metals, and which are missing?</b> Zinc with no copper says as much as zinc with it.'] },
 				{ heading: 'An example' },
 				{ text: 'Black chlorite with chalcopyrite stringers, in altered rhyolite. Solid pyrite and sphalerite 20 m above, with sharp edges along the layers. <b>Underwater volcanics, a lens along the layers, chlorite underneath, and copper below zinc:</b> a volcanic massive sulphide, right way up. So the next hole follows the layer sideways.' },
 				{ text: 'Keep a second guess, and <b>ask what would rule it out</b>. If it’s really a skarn, there should be garnet and limestone. If you look and there’s neither, you’ve learned something.' },
-				{ text: 'The What is it? tool does this with clues you tick off. It’s a way to practise thinking, not an answer. Real deposits break the rules, and plenty are a mix of two.' },
+				{ text: 'The <b>Identify a deposit</b> tool does this with clues you tick off. It’s a way to practise thinking, not an answer. Real deposits break the rules, and plenty are a mix of two.' },
 			], check: { ask: 'Garnet, pyroxene and scheelite beside marble, near a granite. What’s the best guess?', choices: [['Skarn', true, 'Limestone, cooked and replaced beside an intrusion.'], ['Orogenic gold', false, 'You’d expect veins, carbonate and arsenic.'], ['Greisen', false, 'That’s inside the granite: quartz and mica, not garnet.'], ['Carbonatite', false, 'Marble can look like it, but garnet and scheelite point to a skarn.']] }, practice: ['name', 'apart', 'section'], tool: 'which' },
-			{ id: 'nexthole', title: 'Where’s the next hole?', about: 'Letting the last one tell you', parts: [
+			{ id: 'nexthole', title: 'Planning follow-up drilling', about: 'Letting the last one tell you', parts: [
 				{ text: 'A hole that misses isn’t wasted, if you can say <b>which way it missed</b>. That’s what all of this is for.' },
 				{ explore: 'next', start: { hit: 'Sericite with 5% pyrite, and a trace of copper' } },
 				{ heading: 'Four questions after every hole' },
@@ -513,14 +513,14 @@ const Lessons = (function () {
 				{ text: 'Change one thing at a time. If you move the collar, the angle and the target all at once, you can’t tell which one mattered.' },
 				{ text: 'And look at the hole with geophysics before you leave. For sulphides, a survey down the hole can see 100 m or more to each side. <b>It’s cheaper than another hole.</b>' },
 			], check: { ask: 'Your hole hit exactly what you predicted, except no metal. What’s best?', choices: [['Work out what else a trap would need, and where that is', true, 'Your map is good. The metal needs one more thing.'], ['Drill the same hole again', false, 'It’ll say the same.'], ['Say it was a success and stop', false, 'It was, for the geology. It isn’t the end.']] }, practice: ['next'], tool: 'next' },
-			{ id: 'claims', title: 'Reading a claim', about: 'What a comparison really tells you', parts: [
+			{ id: 'claims', title: 'Evaluating comparisons', about: 'What a comparison really tells you', parts: [
 				{ text: '“A Voisey’s Bay look-alike.” “The next Red Lake.” You’ll read these, and you may be asked to write them. A comparison is a <b>reason to look</b>. It’s never a result.' },
 				{ heading: 'Ask of any claim' },
 				{ list: ['<b>What’s been measured,</b> and what’s only been compared?', '<b>Is the key thing there?</b> For nickel, sulphur. For lithium, the mineral. For gold, the width.', '<b>What’s missing from the list?</b> A release that gives grade but no length has left something out.', '<b>“Up to” what?</b> It’s the best one. Ask for the middle one.', '<b>How far away is the famous neighbour,</b> and is it really the same rock?'] },
 				{ text: 'In Canada, a company that talks about a neighbour’s deposit has to say it doesn’t mean there’s one on their ground. The <a href="/guides/reporting/">Reporting Guide</a> has those rules.' },
 				{ text: 'Turn it on yourself, too. When you like an idea, it’s easy to collect what fits. <b>Give your maps to somebody who doesn’t like it,</b> and see what they ask.' },
 			], check: { ask: '“Drilling hit 12% zinc.” What do you ask first?', choices: [['Over how many metres, and is that true thickness?', true, '12% over 20 cm isn’t much.'], ['What colour was it?', false, 'It hardly matters.'], ['Who drilled it?', false, 'It won’t change the number.']] }, practice: ['claims'], tool: 'compare' },
-			{ id: 'talk', title: 'Talking about deposits', about: 'The words, all in one place', parts: [
+			{ id: 'talk', title: 'Terminology', about: 'Terms that get mixed up, and the glossary', parts: [
 				{ text: 'You don’t have to learn them all. But a few get mixed up, and that causes real trouble.' },
 				{ list: ['<b>Showing, deposit, resource, reserve, mine.</b> Each one takes far more proof than the one before.', '<b>Stratiform and stratabound.</b> The first lies flat in the layers. The second only stays inside them.', '<b>Syngenetic and epigenetic.</b> With the rock, or after it.', '<b>Hypogene and supergene.</b> From below, or from rain.', '<b>Footwall and hanging wall.</b> Under, or over. In flipped rock, say which one you mean: as it is now, or as it was.'] },
 				{ text: 'Names pile up. The same deposit can be called VMS, VHMS, volcanogenic, Noranda-type or bimodal-mafic. <b>When it matters, describe it instead:</b> “copper-zinc sulphide lens, between basalt and rhyolite, with chlorite under it”. Nobody can misread that.' },

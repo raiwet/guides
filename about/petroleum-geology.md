@@ -33,7 +33,7 @@ The lessons, practice and tabs work the same way in every guide. That part is sh
 - **Helium:** the province, June and October 2026: about 3% of the world's.
 - **The layers:** the Geology Guide's, which has its own sources.
 - **API gravity:** 141.5 / specific gravity − 131.5, the American Petroleum Institute's own rule, with water at 999.016 kg/m³ at 60 °F.
-- **Decline:** Arps' equations (1945).
+- **Decline curves:** Arps' equations (1945).
 - **Everything else** (temperatures for oil and gas, kerogen types, typical porosity and permeability, log readings) is standard and rounded, and was written from general knowledge, not looked up one by one.
 
 ## Keeping it current

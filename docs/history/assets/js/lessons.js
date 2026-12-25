@@ -6,7 +6,7 @@
 //   practice, tool       the kinds of problem, and the tool, that go with it
 const Lessons = (function () {
 	const PARTS = [
-		{ title: 'How we know', lessons: [
+		{ title: 'Sources and dating', lessons: [
 			{ id: 'sources', title: 'What’s left behind', about: 'The past is gone. This is what we have', parts: [
 				{ text: '<b>The past</b> is everything that happened. <b>History</b> is what we can work out about it, from what’s left. Most of the past left nothing at all.' },
 				{ list: ['A <b>primary source</b> comes from the time: a letter, a law, a photo, a pot, a bone, a story handed down.', 'A <b>secondary source</b> was made later, by someone who studied the first kind.'] },
@@ -35,7 +35,7 @@ const Lessons = (function () {
 				{ text: 'There’s a catch: the air hasn’t always had the same amount. So labs correct the result with tree rings and cave deposits, and give you a <b>range</b>, not a year. A date like “3340 ± 30 BP” is raw. BP means years before 1950.' },
 			], check: { ask: 'You find a charred seed under a stone wall. It’s 2,000 years old by radiocarbon. How old is the wall?', choices: [['2,000 years or less', true, 'The wall was built on top, so it can’t be older than what’s under it.'], ['Exactly 2,000 years', false, 'It could have been built long after the seed fell.'], ['More than 2,000 years', false, 'What’s on top came later.']] }, practice: ['carbon', 'digging'], tool: 'carbon' },
 		] },
-		{ title: 'The long view', lessons: [
+		{ title: 'Overview', lessons: [
 			{ id: 'scale', title: 'The whole story, quickly', about: '300,000 years in five minutes', parts: [
 				{ text: 'Before the details, get the shape. Our species has been around for about <b>300,000 years</b>. Writing has been around for about 5,300 of them. So <b>98% of our story was never written down</b>.' },
 				{ explore: 'people', start: { what: 'out' } },
@@ -55,7 +55,7 @@ const Lessons = (function () {
 				{ text: 'Writing was invented from scratch at least three times: in Sumer, in China and in Mexico. Egypt may make four.' },
 			], check: { ask: 'If farming made people less healthy, why did it win?', choices: [['It fed more people from the same land', true, 'Farmers outnumbered their neighbours, and spread.'], ['Kings forced everyone to do it', false, 'Kings came after farming, not before.'], ['It was less work', false, 'By most accounts, it was more.']] }, practice: ['farmers'] },
 		] },
-		{ title: 'Old worlds', lessons: [
+		{ title: 'Ancient and medieval', lessons: [
 			{ id: 'empires', title: 'Empires', about: 'Persia, Athens, Rome, China, India', parts: [
 				{ text: 'An <b>empire</b> is one people ruling many others. From about 550 BCE, they came one after another. Slide along and see who was around together.' },
 				{ explore: 'empires', start: { at: 100 } },
@@ -83,7 +83,7 @@ const Lessons = (function () {
 				{ explore: 'plague', start: { share: 40 } },
 			], check: { ask: 'Why is “the Dark Ages” a poor name for these centuries?', choices: [['They were bright in much of the world, and less dark in Europe than people think', true, 'Universities, cathedrals and windmills all come from Europe’s middle ages too.'], ['The Sun was brighter', false, 'It was about the same.'], ['They only lasted 50 years', false, 'It’s about a thousand.']] }, practice: ['middle'], tool: 'around' },
 		] },
-		{ title: 'The world joins up', lessons: [
+		{ title: 'Early modern to industrial', lessons: [
 			{ id: 'print', title: 'Print and new ideas', about: 'Books, faith, science and rights', parts: [
 				{ text: 'Around 1450, in Mainz, <b>Johannes Gutenberg</b> put together metal type, oily ink and a wine press. China had printed for centuries, and Korea had metal type before him. But with an alphabet of only a few dozen letters, his way was fast and cheap. In 50 years, Europe went from thousands of books to <b>20 million</b>.' },
 				{ list: ['<b>The Renaissance</b> had already begun in Italy: a rush of art and learning, inspired by Greece and Rome.', '<b>The Reformation:</b> in 1517, a monk named Martin Luther attacked the Church for selling forgiveness. Print carried it everywhere in weeks. Western Christianity split, and fought over it for more than a century.', '<b>The Scientific Revolution:</b> Copernicus, Galileo, Harvey, Newton. Don’t trust the old books. Measure.', '<b>The Enlightenment:</b> if reason can explain the planets, why not kings? People have rights, and rulers need their consent.'] },
@@ -117,7 +117,7 @@ const Lessons = (function () {
 				{ text: 'It isn’t over. Much of the world industrialized within living memory. China did in 40 years what had taken Britain 150.' },
 			], check: { ask: 'For most of history, why didn’t better farming make people richer?', choices: [['Populations grew to eat up the gain', true, 'That’s Malthus’s trap. From about 1800, output finally grew faster than people did.'], ['It never got better', false, 'It did, slowly, all the time.'], ['Kings took all of it', false, 'They took plenty. But the same thing happened where they were weak.']] }, practice: ['steam'], tool: 'crowds' },
 		] },
-		{ title: 'The last hundred years', lessons: [
+		{ title: 'The twentieth century', lessons: [
 			{ id: 'wars', title: 'Two world wars', about: 'How it happened, and what it cost', parts: [
 				{ explore: 'war', start: { what: 'a' } },
 				{ text: 'Everyone thought that the <b>First World War</b> would be over by Christmas. It lasted four years, and killed around <b>16 to 20 million people</b>. Four empires fell: German, Austrian, Russian and Ottoman. In Russia, the Bolsheviks took over in 1917. As it ended, a flu killed perhaps 50 million more.' },

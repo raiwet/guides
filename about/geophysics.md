@@ -4,7 +4,7 @@ For learning geophysics from the start, practising it, and doing the same sums f
 
 - **Learn:** short lessons, each with something to play with and a question at the end
 - **Practice:** a new problem every time, with wrong answers that come from real mistakes
-- **Tools:** which survey to use, depth from an anomaly, rock properties, seismic, well logs, and lag
+- **Tools:** survey selection, gravity reduction, residuals, electrode arrays, EM, radar, radiometrics, uranium probes, seismic, well logs, lag and more
 
 Live at **[raiwet.ca/guides/geophysics](https://raiwet.ca/guides/geophysics/)**.
 
@@ -16,6 +16,8 @@ Live at **[raiwet.ca/guides/geophysics](https://raiwet.ca/guides/geophysics/)**.
 | `docs/geophysics/assets/css/style.css` | This tool's own styles, and the colours of rocks and log curves |
 | `docs/geophysics/assets/js/properties.js` | The reference numbers: rocks, log readings, surveys and targets |
 | `docs/geophysics/assets/js/physics.js` | The maths |
+| `docs/geophysics/assets/js/sums.js` | The newer maths: corrections, profiles, arrays, EM, radar, refraction, AVO |
+| `docs/geophysics/assets/js/facts.js` | Arrays, filters, EM systems, logging tools, Saskatchewan's surveys, the checklist and the glossary |
 | `docs/geophysics/assets/js/figures.js` | The drawings, with the made-up magnetic map and logs |
 | `docs/geophysics/assets/js/lessons.js` | The lessons, in order. To add or change one, start here |
 | `docs/geophysics/assets/js/explorers.js` | What you play with in the lessons |
@@ -29,6 +31,17 @@ The lessons, practice and tabs work the same way in every guide. That part is sh
 - **Log readings of minerals:** Schlumberger's tables (halite 2.03, sylvite 1.86, anhydrite 2.98), sonic from Crain's Petrophysical Handbook, photoelectric factors from the Kansas Geological Survey, gamma ranges from the AAPG Wiki. Sylvite (500 API) and carnallite (about 200 to 220 API, 1.57, neutron 65) follow Alger and Crider's values, as used by the Saskatchewan Geological Survey (2009). Shale, coal, and the neutron shifts for sandstone (-4) and dolomite (+4) are typical values.
 - **Rock properties:** ranges put together from Telford and others, tables from the Colorado School of Mines (by way of UBC), and USGS SIR 2010-5070-C. They're wide on purpose.
 - **The magnetic field over Saskatchewan** (73.8 degrees and 55,800 nT at Regina, 79.0 and 57,700 at the Athabasca Basin): IGRF for 2027-01-01, worked out with ppigrf.
+- **Normal gravity:** Somigliana's formula on GRS80. The free-air (0.3086) and slab (0.04193) factors are the usual ones; Hinze and others (2005) set the North American standard.
+- **Median depths and geometric factors of arrays** are worked out in `sums.js`. They match the published table (Edwards 1977, in Loke's tutorial): 0.519 for Wenner, 0.416 to 1.730 for dipole-dipole.
+- **Structural indexes:** Reid and others (1990), Reid and Thurston (2014).
+- **Detail lost between lines:** from the decay of the magnetic power spectrum with height, after Reid (1980).
+- **Conductance from a time constant:** S = 10τ / (μ₀L), for a thin plate (Nabighian and Macnae, 1991).
+- **Radar permittivities:** US EPA and University of Alberta course notes. How far radar reaches is a rough range.
+- **Radiometric energies, corrections and height decay:** IAEA-TECDOC-1363 (2003). Heat: Rybach. API from K, U and Th: the usual 16, 8 and 4.
+- **AVO:** Shuey (1985), Rutherford and Williams (1989), Castagna and Swan (1997). **Shale volume:** Larionov. **Water resistivity and temperature:** Arps.
+- **Seismic in hard rock:** Halfmile Lake (Malehmir and Bellefleur, 2009) and Flin Flon (White and others, 2012). **Potash:** Prugger and others (2004), CSEG Recorder.
+- **EM's part in finding about 80% of the Athabasca's deposits:** Powell and others (2007). **AMT at McArthur River:** Tuncer and others (2006).
+- **From general knowledge, not one source:** the reach of each EM system, conductances and chargeabilities of rock types, IP per percent of sulphide, drone and aircraft heights, and which surveys are usual where.
 - **Half-width rules:** 1.305 for a sphere's gravity, 1 for a horizontal cylinder's, 2 for a vertical dipole's field. They come from the formulas, and the tests check them.
 - **Ordinary rock's K, U and Th:** upper continental crust, Rudnick and Gao (2003).
 - **Water saturation:** Archie, with a = 1 and m = n = 2. **Gas:** the root of the mean square of density and neutron porosity.

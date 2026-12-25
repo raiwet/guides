@@ -6,7 +6,7 @@
 //   practice, tool       the kinds of problem, and the tool, that go with it
 const Lessons = (function () {
 	const PARTS = [
-		{ title: 'The idea', lessons: [
+		{ title: 'The systems approach', lessons: [
 			{ id: 'start', title: 'Ore is the end of a story', about: 'What a mineral system is', parts: [
 				{ text: 'A deposit’s the last page. Before it, metal was in ordinary rock, something picked it up, something moved it, and something made it stop. <b>All of that is the mineral system.</b> The ore’s often less than a thousandth of it.' },
 				{ explore: 'links', start: { what: 'none' } },
@@ -41,7 +41,7 @@ const Lessons = (function () {
 				{ text: 'Keep the reason beside each clue. In three years, someone will ask why you wanted magnetic lows, and <b>“because the last one had one” isn’t an answer</b>.' } ],
 				check: { ask: 'Which of these could you put on a map?', choices: [['Bleached sandstone', true, 'Yes. It’s what the fluid left. It stands in for the flow.'], ['Oxidized brine moving through', false, 'That’s the process. It’s long gone, so what did it leave?'], ['Uranium dropping out', false, 'You can’t see it happen. You can map the graphite that made it.'], ['A favourable setting', false, 'What would that look like? Say what you’d measure.']] }, practice: ['proxy', 'turn'], tool: 'table' },
 		] },
-		{ title: 'Where the metal comes from', lessons: [
+		{ title: 'Metal and fluid sources', lessons: [
 			{ id: 'rich', title: 'How much richer is ore?', about: 'Iron is easy, and gold isn’t', parts: [
 				{ text: 'There’s some of every metal in the rock under your house. Ore’s just much more of it, in one place.' },
 				{ explore: 'rich', start: { metal: 'copper' } },
@@ -106,7 +106,7 @@ const Lessons = (function () {
 				{ list: ['When a continent’s stretched, it breaks at the edge of the thick part, over and over', 'So there are deep faults, and basins filled with sand, mud and salt', 'Thick crust keeps the basin cool enough for brine to work at the right heat', 'And afterward, <b>the thick part protects it</b>'] } ],
 				check: { ask: 'How does the edge of a craton help zinc and copper in sediments?', choices: [['It’s where rifts and deep faults form, again and again, and it’s kept after', true, 'Yes: pathway, basin and safekeeping, in one place.'], ['It’s where all the magma is', false, 'These don’t need magma.'], ['It’s the coldest place', false, 'The middle’s colder.'], ['It has more copper in it', false, 'It’s the structure that matters, not the rock.']] }, practice: ['edge', 'size'], tool: 'setting' },
 		] },
-		{ title: 'Why it stops', lessons: [
+		{ title: 'Traps and deposition', lessons: [
 			{ id: 'drop', title: 'Something has to change', about: 'Five ways to drop metal', parts: [
 				{ text: 'Water that can carry metal will go on carrying it, until <b>something changes, and quickly</b>.' },
 				{ explore: 'drops', start: { what: 'boil' } },
@@ -137,7 +137,7 @@ const Lessons = (function () {
 				{ text: 'Not every system has one. Nickel and diamonds hardly touch the rock around them.' } ],
 				check: { ask: 'Your target’s 400 m wide, and its halo’s 4 km wide. How many times bigger is the halo’s area?', choices: [['100 times', true, 'Yes. Ten times as wide, and ten times as long.'], ['10 times', false, 'That’s its width. Area goes up by the square.'], ['1,000 times', false, 'That’s for volume.'], ['4 times', false, 'Both in metres first: 4,000 ÷ 400 is 10. Then square it.']] }, practice: ['halo', 'far'], tool: 'metal' },
 		] },
-		{ title: 'Is it still there?', lessons: [
+		{ title: 'Preservation', lessons: [
 			{ id: 'worn', title: 'Too deep, or gone', about: 'You need the right slice', parts: [
 				{ text: 'Every kind forms at its own depth. Then the land rises and wears down. <b>You only get to see one slice.</b>' },
 				{ explore: 'worn', start: { what: '2.5', gone: 1 } },
@@ -167,7 +167,7 @@ const Lessons = (function () {
 				{ text: 'This is where systems thinking pays best. <b>If you can’t see rock, you’d better know what you’re looking for.</b>' } ],
 				check: { ask: 'What’s the upside of cover?', choices: [['It’s protected what’s below, and fewer people have looked', true, 'Yes. It’s harder, so it’s less picked over.'], ['It’s cheaper to drill', false, 'You pay for every metre of it.'], ['Geochemistry works better', false, 'It’s usually harder.'], ['There’s more ore in it', false, 'It’s what’s under it that counts.']] }, practice: ['deeptool', 'kept'], tool: 'belts' },
 		] },
-		{ title: 'The systems, one at a time', lessons: [
+		{ title: 'Major mineral systems', lessons: [
 			{ id: 'copper', title: 'Three ways to make copper', about: 'Magma, mystery and mud', parts: [
 				{ explore: 'copper', start: { what: 'porphyry' } },
 				{ text: 'The same metal, and three different maps. For a porphyry you’d want arcs, for iron oxide copper-gold the edges of old cratons, and for sediment copper, big red basins with salt.' },
@@ -193,7 +193,7 @@ const Lessons = (function () {
 				{ text: 'And look how well the six questions work for a gas. For helium, the source is uranium and thorium in the basement, ticking away for 1.8 billion years. The hard part’s the seal.' } ],
 				check: { ask: 'What’s usually the weakest link for helium?', choices: [['The seal: it leaks through nearly anything', true, 'Yes. Salt and tight shale are best.'], ['The source', false, 'Old granite makes it everywhere, all the time.'], ['The temperature', false, 'It isn’t fussy.'], ['There’s no way to find it', false, 'Oil drillers found it by accident, and seismic finds the domes.']] }, practice: ['which', 'missing'], tool: 'system' },
 		] },
-		{ title: 'Saskatchewan’s systems', lessons: [
+		{ title: 'Saskatchewan', lessons: [
 			{ id: 'history', title: 'Two billion years, in six steps', about: 'One place, many systems', parts: [
 				{ explore: 'history', start: { what: 'arcs' } },
 				{ text: 'It’s <b>the same place each time</b>. The old belt’s faults were there when the sand came, and uranium used them. The salty sea sat on both.' },
@@ -216,7 +216,7 @@ const Lessons = (function () {
 				{ text: 'You already know how to do this. It’s the same well-site work as oil: see the <a href="/guides/well-site/">Well-Site Guide</a>.' } ],
 				check: { ask: 'You want helium in southern Saskatchewan. Which map do you want first?', choices: [['The top of the basement, from seismic and old wells', true, 'Yes. Gas collects over the highs.'], ['Till', false, 'It’s 2 km above, and helium leaves no mark there.'], ['Kimberlite pipes', false, 'That’s for diamonds.'], ['Surface geology', false, 'It’s all young and flat. It tells you nothing about 2 km down.']] }, practice: ['sask', 'deeptool'], tool: 'belts' },
 		] },
-		{ title: 'Making it a map', lessons: [
+		{ title: 'Prospectivity mapping', lessons: [
 			{ id: 'table', title: 'The targeting table', about: 'Your whole plan on one page', parts: [
 				{ explore: 'table', start: { what: 'orogenic', size: '1' } },
 				{ text: 'Down the side: the six links. Across the top: <b>what happened, what it left, what data shows it, and what you’ve got</b>. Fill it in for each size.' },
@@ -247,7 +247,7 @@ const Lessons = (function () {
 				{ list: ['<b>Hide whole areas,</b> not scattered points', '<b>Or hide by date:</b> make it with what was known in 2000, and see if it finds what came after. It’s the fairest test there is', '<b>Shrinking the ground’s the point.</b> A map that says 60% is “favourable” hasn’t helped'] } ],
 				check: { ask: 'Which map would you pay for?', choices: [['Best 5% of the ground has 40% of the hidden deposits', true, 'Yes. That’s 8 times better than chance.'], ['Best 50% has 80%', false, 'That’s only 1.6 times, and half the map’s left to explore.'], ['Best 20% has all of the ones it was made from', false, 'It’s seen those. It proves little.'], ['It has the nicest colours', false, 'They’re all pretty.']] }, practice: ['success', 'lift'], tool: 'test' },
 		] },
-		{ title: 'Choosing where to go', lessons: [
+		{ title: 'Area selection', lessons: [
 			{ id: 'shared', title: 'They fail together', about: 'Belts before targets', parts: [
 				{ text: 'You have ten targets in one new belt, each with a 6% chance. Is your chance of a find about 46%? <b>No. They all lean on the same belt.</b>' },
 				{ explore: 'shared', start: { shared: 30, each: 20, many: 10 } },

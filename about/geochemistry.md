@@ -45,7 +45,7 @@ The lessons, practice and tabs work the same way in every guide. That part is sh
 - **Lake sediments:** the Geological Survey of Canada’s open files. **Spruce twigs:** Dunn (1981, 1982). **Duperow lithium:** talks given in 2024. **Bromine:** Schwerdtner (1964) and the U.S. Geological Survey.
 - **What a mill adds:** tests with pure quartz at São Paulo. **Portable XRF:** the CAMIRO project (Hall and others, 2014).
 - **Molybdenum in shale (25 and 100 ppm):** Scott and Lyons (2012), from memory of the paper, not checked against it.
-- **What travels together:** Spearman’s ranks, and principal components of the correlations between logs. Checked against numpy.
+- **Correlation:** Spearman’s ranks, and principal components of the correlations between logs. Checked against numpy.
 - **What dissolves in what:** the commercial labs' own notes on aqua regia, four-acid and fusion.
 
 The rules of thumb that aren't from one source are this tool's own: how steep counts as steep, and when a blank fails (five times the limit). Practice problems use made-up samples.

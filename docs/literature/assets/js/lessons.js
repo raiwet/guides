@@ -6,7 +6,7 @@
 //   practice, tool       the kinds of problem, and the tool, that go with it
 const Lessons = (function () {
 	const PARTS = [
-		{ title: 'How to read', lessons: [
+		{ title: 'Close reading', lessons: [
 			{ id: 'close', title: 'Reading closely', about: 'Slow down, and ask why', parts: [
 				{ text: 'You already know how to read a story for what happens. Reading <b>closely</b> means asking a second question: <b>why like this?</b> A writer could have said it a hundred ways, and picked this one.' },
 				{ list: ['<b>Read it once</b> just to enjoy it', '<b>Mark what’s odd:</b> a strange word, a repeat, a thing left out', '<b>Ask why it’s there.</b> What would be lost without it?', '<b>Find what else fits.</b> One odd thing is a detail. Three are a pattern'] },
@@ -21,7 +21,7 @@ const Lessons = (function () {
 				{ text: 'Avoid the ones off a poster. “Love conquers all” is hardly ever what a great book thinks.' },
 			], check: { ask: 'Which one is a theme?', choices: [['Revenge destroys the one who takes it', true, 'It’s a whole sentence, and you could argue with it.'], ['Revenge', false, 'That’s a subject.'], ['A captain hunts a whale', false, 'That’s the plot of Moby-Dick.']] }, practice: ['close'], tool: 'next' },
 		] },
-		{ title: 'Stories', lessons: [
+		{ title: 'Fiction', lessons: [
 			{ id: 'plot', title: 'The shape of a story', about: 'From “once” to “after that”', parts: [
 				{ text: 'Somebody wants something, and something’s in the way. Most stories rise from there to a point where it’s <b>decided</b>, then come down.' },
 				{ explore: 'plot', start: { part: 'spark' } },
@@ -50,7 +50,7 @@ const Lessons = (function () {
 				{ text: 'If you can’t say how the story itself points to it, let it be a thing. Moby-Dick is about God, and nature, and madness. It’s also about a whale.' },
 			], check: { ask: 'A clock is mentioned once, on page 40. Is it a symbol of death?', choices: [['Likely not', true, 'Once isn’t a pattern. If it stops when someone dies, look again.'], ['Yes, clocks always are', false, 'There’s no code book.'], ['Yes, all objects are symbols', false, 'Then none would be.']] }, practice: ['place'], tool: 'device' },
 		] },
-		{ title: 'Language at work', lessons: [
+		{ title: 'Figurative language', lessons: [
 			{ id: 'figures', title: 'Saying it another way', about: 'Metaphor and its cousins', parts: [
 				{ text: 'A <b>figure of speech</b> says something that isn’t literally so, because it’s the best way to say it.' },
 				{ explore: 'comparing', start: { id: 'metaphor' } },
@@ -73,7 +73,7 @@ const Lessons = (function () {
 				{ text: '<b>Tone</b> is the writer’s attitude, and you hear it in the choice of words. “Slim”, “thin” and “scrawny” could be one person. <b>Satire</b> uses irony as a weapon, to make you see something as ridiculous, or shameful.' },
 			], check: { ask: 'In a play, a woman tells her husband’s lover how much she trusts her husband. She doesn’t know. What is it?', choices: [['Dramatic irony', true, 'You and the lover know. She doesn’t.'], ['Verbal irony', false, 'She means what she says.'], ['Satire', false, 'It could be part of one, but the gap in what they know is the irony.']] }, practice: ['ironies'], tool: 'device' },
 		] },
-		{ title: 'Poems', lessons: [
+		{ title: 'Poetry', lessons: [
 			{ id: 'poem', title: 'How to read a poem', about: 'Three times, once out loud', parts: [
 				{ text: 'Poems aren’t riddles with an answer at the back. They’re more like songs without the music, or with the music built in.' },
 				{ list: ['<b>First time:</b> just let it go by. Don’t stop', '<b>Second time: out loud.</b> Follow the full stops, not the ends of lines', '<b>Third time:</b> who’s speaking, to whom, and what’s happened just before?'] },
@@ -102,7 +102,7 @@ const Lessons = (function () {
 				{ text: 'When a poem uses an old form, ask how it’s <b>keeping the rules, and where it breaks them</b>.' },
 			], check: { ask: 'A poem has 14 lines of about 10 syllables, and ends with two lines that rhyme. What is it?', choices: [['A Shakespearean sonnet', true, 'The closing couplet gives it away.'], ['A Petrarchan sonnet', false, 'It’s 14 lines too, but rarely ends in a couplet.'], ['A villanelle', false, 'That’s 19 lines, with two that keep coming back.']] }, practice: ['forms'], tool: 'form' },
 		] },
-		{ title: 'Plays', lessons: [
+		{ title: 'Drama', lessons: [
 			{ id: 'plays', title: 'On the stage', about: 'Tragedy, comedy and Shakespeare', parts: [
 				{ text: 'A play is a set of <b>instructions for a performance</b>. There’s no narrator to tell you what people think, so listen to what they say, what they <b>don’t</b>, and what they do meanwhile.' },
 				{ list: ['<b>Tragedy:</b> someone great falls, partly through their own doing', '<b>Comedy:</b> a muddle gets sorted out, traditionally with a wedding', '<b>Soliloquy:</b> alone, thinking aloud. They’re telling the truth as they see it', '<b>Aside:</b> a quick word to us that the others don’t hear'] },
@@ -111,7 +111,7 @@ const Lessons = (function () {
 				{ text: 'And <b>wherefore means why</b>. Juliet isn’t looking for Romeo. She’s asking why he has to be a Montague.' },
 			], check: { ask: 'A lord who always says “you” to his servant suddenly says “thou”. What’s up?', choices: [['His feelings have shifted', true, 'Closer, or angrier. The rest of the scene will tell you which.'], ['It’s an old spelling', false, 'They were two different words, with different uses.'], ['Nothing', false, 'Shakespeare’s audience would have heard it at once.']] }, practice: ['plays'], tool: 'next' },
 		] },
-		{ title: 'The long story', lessons: [
+		{ title: 'Literary history', lessons: [
 			{ id: 'ages', title: 'Four thousand years in one go', about: 'From Gilgamesh to now', parts: [
 				{ text: 'Writers talk to the ones before them. Knowing roughly who came when makes everything easier.' },
 				{ explore: 'ages', start: { name: 'Romantic' } },
@@ -131,7 +131,7 @@ const Lessons = (function () {
 				{ text: 'Saskatchewan does well for its size: Sinclair Ross, W. O. Mitchell, Maria Campbell, Guy Vanderhaeghe, and the poet Louise Bernice Halfe, also called Sky Dancer, who was Canada’s Parliamentary Poet Laureate and writes in Cree and English.' },
 			], check: { ask: 'What’s the oldest literature in what’s now Canada?', choices: [['Indigenous stories and songs', true, 'Thousands of years older than anything printed here.'], ['Explorers’ journals', false, 'From the 1500s on.'], ['Settlers’ poems', false, 'Later still.']] }, practice: ['canada'], tool: 'when' },
 		] },
-		{ title: 'Your turn', lessons: [
+		{ title: 'Writing about literature', lessons: [
 			{ id: 'essay', title: 'Writing about it', about: 'Claim, quote, so what', parts: [
 				{ text: 'An essay isn’t a summary. It’s an <b>argument</b> about how something works, and the text is your evidence.' },
 				{ list: ['<b>Claim:</b> something a sensible person could disagree with', '<b>Quote:</b> short. A few words are often enough', '<b>So what:</b> what those words do, and how they back you up. This is the part that counts'] },

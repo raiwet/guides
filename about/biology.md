@@ -31,7 +31,7 @@ The lessons, practice and tabs work the same way in every guide. That part is sh
 - **Big events:** boundaries from the International Chronostratigraphic Chart (Cambrian 538.8, end-Permian 251.9, end-Cretaceous 66.0 million years), and rounded published estimates for the rest.
 - **The genetic code:** the standard one (NCBI's table 1). The tests check it.
 - **How fast oxygen drifts:** 2 × 10⁻⁹ m²/s in water, and time = distance² / (2 × that).
-- **Carriers:** Hardy-Weinberg. **Variety:** Shannon's index with the natural log, and Simpson's 1 − D.
+- **Carriers:** Hardy-Weinberg. **Biodiversity:** Shannon's index with the natural log, and Simpson's 1 − D.
 - **Sizes and counts:** ordinary textbook values, rounded.
 
 The curves for enzymes, light, body temperature and antibodies are made up, to show the usual shape. So are the populations in the lesson on selection, though the sums behind them are the real ones.

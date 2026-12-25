@@ -8,13 +8,13 @@
 	const THINGS = [['a house cat', 0.0045], ['a person', 0.075], ['a horse', 0.5], ['a pickup truck', 2.3], ['an African elephant', 6], ['a loaded cement truck', 30]], like = mass => { const [name, each] = THINGS.reduce((best, one) => Math.abs(Math.log(one[1] / mass)) < Math.abs(Math.log(best[1] / mass)) ? one : best), many = mass / each; return many > 0.75 && many < 1.35 ? `About as heavy as ${name}` : `About ${say(many, 2)} times as heavy as ${name}`; };
 
 	const TOOLS = {
-		look: { name: 'Look one up', about: 'Size, age, food, and how to say it.', fields: () => [choose('look', 'Dinosaur', 'trex')],
+		look: { name: 'Dinosaurs', about: 'Size, age, food, and how to say it.', fields: () => [choose('look', 'Dinosaur', 'trex')],
 			answer() {
 				const one = find(typed('look', 'trex')), kin = group(one.group), met = KINDS.filter(other => other !== one && Dinosaurs.together(one, other) && (other.where === one.where || (/Western North|Alberta/.test(other.where) && /Western North|Alberta/.test(one.where))));
 				return [result(one.name, `${one.say}. It means “${one.means}”.`, one.note), figure({ dino: { id: one.id } }), table(null, [['Lived', when(one)], ['Period', `${Time.where((one.from + one.to) / 2).period}`], ['Where', one.where], ['Length', `${say(one.long)} m`], ['Weight', `${kg(one.mass)}. ${like(one.mass)}`], ['Ate', one.food], ['Group', `${kin.name}: ${kin.plain.toLowerCase()}`], ['Near here', one.here || 'Not found'], ...(met.length ? [['Neighbours', met.map(({ name }) => name).join(', ')]] : [])]), note('Sizes are for big adults, and are estimates. The outline is the shape of its group.')];
 			} },
 
-		beside: { name: 'Side by side', about: 'Two dinosaurs and a person, all to the same scale.', fields: () => [choose('beside-one', 'First', 'trex'), choose('beside-two', 'Second', 'tri')],
+		beside: { name: 'Compare two', about: 'Two dinosaurs and a person, all to the same scale.', fields: () => [choose('beside-one', 'First', 'trex'), choose('beside-two', 'Second', 'tri')],
 			answer() {
 				const one = find(typed('beside-one', 'trex')), two = find(typed('beside-two', 'tri'));
 				if (one === two) return problem('Pick two different ones.');
@@ -22,7 +22,7 @@
 				return [result(times < 1.05 ? 'About the same weight' : `${big.name} was ${say(times, 2)} times as heavy`, `${long < 1.05 ? 'They were about the same length.' : `${one.long > two.long ? one.name : two.name} was ${say(long, 2)} times as long.`}`, both ? 'They were alive at the same time.' : 'They never met. They lived at different times.'), figure({ beside: { ids: [one.id, two.id] } }), table(['', one.name, two.name], [['Length', ...[one, two].map(({ long }) => `${say(long)} m`)], ['Weight', ...[one, two].map(({ mass }) => kg(mass))], ['Lived', ...[one, two].map(({ from, to }) => `${say(from)} to ${say(to)} Ma`)], ['Where', one.where, two.where], ['Ate', one.food, two.food]]), note('The person is 1.7 m tall.')];
 			} },
 
-		met: { name: 'Could they meet?', about: 'Whether two dinosaurs shared a time and a place.', fields: () => [choose('met-one', 'First', 'trex'), choose('met-two', 'Second', 'stego')],
+		met: { name: 'Time overlap', about: 'Whether two dinosaurs shared a time and a place.', fields: () => [choose('met-one', 'First', 'trex'), choose('met-two', 'Second', 'stego')],
 			answer() {
 				const one = find(typed('met-one', 'trex')), two = find(typed('met-two', 'stego'));
 				if (one === two) return problem('Pick two different ones.');
@@ -52,7 +52,7 @@
 				return [result(`About ${write(mass)}`, `${like(mass)}.`, `Likely between ${write(mass * 0.75)} and ${write(mass * 1.25)}.`), figure({ ladder: { rows: [...near.map(({ name, mass }) => ({ name: name.replace('Tyrannosaurus', 'T.'), value: mass * 1000 })), { name: 'Yours', value: mass * 1000, picked: true }].sort((a, b) => a.value - b.value), unit: ' kg', label: 'Weights' } }), note(`log(grams) = 2.754 × log(${isFour ? 'thigh + arm' : 'thigh × √2'}, in mm) − 1.097. From Campione and Evans. Measure around the shaft at its thinnest. If you only have the width, multiply by about 3.14.`)];
 			} },
 
-		here: { name: 'Near here', about: 'Dinosaurs from Saskatchewan and Alberta, by place.', fields: () => [pills('here', 'Show', [['', 'Saskatchewan'], ['Alberta', 'Alberta']])],
+		here: { name: 'Local finds', about: 'Dinosaurs from Saskatchewan and Alberta, by place.', fields: () => [pills('here', 'Show', [['', 'Saskatchewan'], ['Alberta', 'Alberta']])],
 			answer() {
 				const where = typed('here') || 'Saskatchewan', list = KINDS.filter(({ here }) => here.includes(where)).sort((a, b) => b.from - a.from || a.to - b.to);
 				return [result(`${list.length} from this guide are from ${where}`, where === 'Alberta' ? 'Over 50 kinds are known from Alberta. It was the sea’s western shore.' : 'All from the southwest, from the last million years or so. Before that, most of the province was sea.', where === 'Alberta' ? 'See them at the Royal Tyrrell Museum in Drumheller, and Dinosaur Provincial Park.' : 'See them at the Royal Saskatchewan Museum in Regina, and the T. rex Discovery Centre in Eastend.'), figure({ spans: { rows: list.map(({ name, from, to }) => ({ name, from, to })), from: 78, to: 65 } }), table(['Dinosaur', 'Length', 'Weight'], list.map(({ name, long, mass }) => [name, `${say(long)} m`, kg(mass)])), ...(where === 'Saskatchewan' ? [sub('Not dinosaurs, but from here'), table(null, [['Big Bert', 'A crocodile, 92 million years old, from near Carrot River'], ['Mo', 'A long-necked sea reptile, from near Ponteix'], ['Tylosaurus', 'A giant sea lizard, from Lake Diefenbaker']])] : []), note('The dates are for the whole kind, wherever it’s found.')];

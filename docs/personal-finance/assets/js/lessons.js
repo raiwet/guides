@@ -7,7 +7,7 @@
 const Lessons = (function () {
 	const { YEAR, TAX, ROOM, HOME, WORK, PENSION, RATES, SAFE, QUICK, KIDS, FRAUD, PROBATE, DEBTS } = Rules, dollars = value => `$${value.toLocaleString('en-CA')}`, percent = value => `${Number((value * 100).toPrecision(4))}%`;
 	const PARTS = [
-		{ title: 'Where your money goes', lessons: [
+		{ title: 'Income and budgeting', lessons: [
 			{ id: 'pay', title: 'Reading your pay stub', about: 'Why $80,000 doesn’t feel like $80,000', parts: [
 				{ text: 'The number in a job offer is your <b>gross pay</b>. What lands in your account is <b>net pay</b>. Three things come off in between:' },
 				{ list: ['<b>Income tax:</b> federal and provincial, together', `<b>CPP:</b> about 5.75% for your pension, up to ${dollars(TAX.cpp.top)} of pay in ${YEAR}, and a bit more past that. Your employer pays the same again`, `<b>EI:</b> ${percent(TAX.ei.rate)}, up to ${dollars(TAX.ei.top)} of pay. It’s insurance for losing your job`] },
@@ -109,7 +109,7 @@ const Lessons = (function () {
 				{ text: 'Only a <b>Licensed Insolvency Trustee</b> can do either one. The first talk is usually free, and stops you paying someone else to send you there. Once it’s filed, collectors have to stop calling.' },
 			], check: { ask: 'An ad says “the government program to cut your debt by 80%”, and wants $1,500 to start. What is it?', choices: [['Likely a middleman for something you can get directly', true, 'Go straight to a Licensed Insolvency Trustee. There’s no secret program.'], ['A new law', false, 'It’s the consumer proposal, dressed up.'], ['Worth it for 80%', false, 'Nobody can promise the number. Your creditors vote on it.']] }, practice: ['stuck'] },
 		] },
-		{ title: 'Taxes, and the accounts that cut them', lessons: [
+		{ title: 'Taxes and registered accounts', lessons: [
 			{ id: 'tax', title: 'How tax brackets work', about: 'No, a raise won’t cost you money', parts: [
 				{ text: `Canada taxes income in <b>slices</b>. In ${YEAR}, federal tax is 14% on the first ${dollars(TAX.federal[1][0])}, 20.5% on the next slice, and so on up. Saskatchewan adds 10.5%, 12.5% or 14.5% the same way.` },
 				{ explore: 'tax', start: { income: 60000, more: 5000 } },
@@ -161,7 +161,7 @@ const Lessons = (function () {
 				{ text: 'Skip any plan with big sign-up fees, or where you must pay every month or lose out. A bank, credit union or online broker can open one for free.' },
 			], check: { ask: 'You can only manage $50 a month. Is an RESP worth it?', choices: [['Yes: you’d get $120 a year on top', true, 'Nothing else gives you a sure 20%.'], ['No, you need $2,500 a year', false, 'That’s only what gets the most grant.'], ['No, it’s only for university', false, 'It covers trades and college as well.']] }, practice: ['kids'] },
 		] },
-		{ title: 'Investing, the basics', lessons: [
+		{ title: 'Investing basics', lessons: [
 			{ id: 'invest', title: 'Shares, bonds and cash', about: 'Three things, and what each is for', parts: [
 				{ list: [`<b>Cash and GICs:</b> safe, and barely ahead of inflation. Planners expect about ${RATES.short}% a year`, `<b>Bonds:</b> loans to governments and companies. A bit more, and a bit bumpier: about ${RATES.bonds}%`, `<b>Shares:</b> pieces of companies. The most growth, and the biggest drops: about ${RATES.shares}%`] },
 				{ text: `Those are FP Canada’s 2026 guidelines for the long run, before fees, with inflation at ${RATES.inflation}%. They’re an assumption, and not a promise.` },
@@ -203,7 +203,7 @@ const Lessons = (function () {
 				{ list: ['How do you get paid, and how much is it, in dollars?', 'Do you have to put my interests first, by law?', 'What are you <b>not</b> able to offer me?', 'What licence do you have? Look for <b>CFP</b> for planning, and check them at <b>aretheyregistered.ca</b>'] },
 			], check: { ask: 'An adviser says there’s no fee. What’s the likeliest truth?', choices: [['You pay through the products', true, 'Nobody works for free. Ask what the fund pays them.'], ['They’re volunteers', false, 'They have rent to pay.'], ['The government pays them', false, 'It doesn’t.']] }, practice: ['advice'], tool: 'fees' },
 		] },
-		{ title: 'A place to live', lessons: [
+		{ title: 'Housing', lessons: [
 			{ id: 'rent', title: 'Rent or buy?', about: 'Compare what you’d never get back', parts: [
 				{ text: '“Renting is throwing money away.” But owners throw money away too: <b>interest, property tax, insurance and repairs</b>. Only what comes off the mortgage is yours.' },
 				{ explore: 'rent', start: { price: 340000, month: 1900, up: 2.5, long: 7 } },
@@ -234,7 +234,7 @@ const Lessons = (function () {
 				{ text: 'When you renew, the first offer isn’t the best one. Start shopping <b>four months</b> ahead. At renewal you can switch for free.' },
 			], check: { ask: 'You add $200 a month to a $320,000 mortgage at 4.75%. What’s the main thing you gain?', choices: [['Years off the end, and tens of thousands in interest', true, 'Every extra dollar comes straight off what you owe.'], ['A lower payment next month', false, 'The payment stays the same. The end comes sooner.'], ['A better credit score', false, 'It hardly matters for that.']] }, practice: ['mortgage'], tool: 'mortgage' },
 		] },
-		{ title: 'When life happens', lessons: [
+		{ title: 'Insurance, retirement and estates', lessons: [
 			{ id: 'insure', title: 'What to insure', about: 'Big things you couldn’t replace', parts: [
 				{ text: 'Insurance is for what would <b>ruin</b> you, and not for what would annoy you. On average you pay in more than you get back. You’re buying sleep.' },
 				{ explore: 'insure', start: { kind: 'disability' } },

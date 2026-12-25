@@ -94,7 +94,7 @@ const Practice = (function () {
 			const metres = anyOf(random, [20, 40, 65, 130, 200]), refills = Grains.refills(metres);
 			return { ask: `A salt bed is ${metres} m thick. A sea 1,000 m deep leaves about 13 m of salt when it dries up. How many seas’ worth is that?`, choices: numbers(random, refills, [[metres * 13, 'Divide. Don’t multiply.'], [refills * 2, 'Thickness ÷ 13.'], [refills / 2.2, 'Thickness ÷ 13.'], [metres, 'Each one leaves about 13 m, not 1.']], value => `About ${say(value, 2)}`), worked: `${metres} ÷ 13.3 is about ${say(refills, 2)}. So sea water kept on coming in while it was drying up.` };
 		} },
-		{ id: 'place', name: 'Where was it?', lesson: 'land', make(random) {
+		{ id: 'place', name: 'Depositional environment', lesson: 'land', make(random) {
 			const one = anyOf(random, PLACES);
 			return { ask: 'These beds are from one hole, oldest at the bottom. Where were they laid down?', figure: { beds: { beds: one.beds } }, choices: words(random, one.name, mixed(random, PLACES.filter(other => other !== one && !(['delta', 'shore'].includes(one.id) && ['delta', 'shore'].includes(other.id)))).map(({ name, clue }) => [name, `There you’d expect: ${small(clue)}`])), worked: `${one.clue} ${one.why}`, after: { coast: { picked: one.id } } };
 		} },

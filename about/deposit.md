@@ -36,7 +36,7 @@ The lessons, practice and tabs work the same way in every guide. That part is sh
 - **Lithium pegmatites** (middle values 21.2 Mt and 1.12% Li2O): USGS grade and tonnage data, 2026. The model: USGS Open-File Report 2013-1008.
 - **Which metals go with which deposit:** USGS Bulletin 1693 (Cox and Singer, 1986).
 - **Flake graphite's sizes:** USGS grade and tonnage data for disseminated flake graphite, 2024.
-- **Gold in granite tops:** Hart (2007), in *Mineral Deposits of Canada*. **The three kinds of shallow gold:** Sillitoe and Hedenquist (2003); USGS SIR 2010-5070-Q.
+- **Intrusion-related gold:** Hart (2007), in *Mineral Deposits of Canada*. **The three kinds of shallow gold:** Sillitoe and Hedenquist (2003); USGS SIR 2010-5070-Q.
 - **The kinds of massive sulphide:** Barrie and Hannington (1999), Galley and others (2007). The example deposits are from general knowledge of the literature.
 - **Rare earths:** USGS SIR 2010-5070-J (carbonatite and syenite), Xie and others (2016) and USGS notes on clay (500 to 3,000 ppm).
 - **Lithium clay:** Castor and Henry (2020), *Minerals* 10, 68. **Phosphate:** British Columbia deposit profile F07, USGS Bulletin 1693 model 34c.
@@ -47,7 +47,7 @@ The lessons, practice and tabs work the same way in every guide. That part is sh
 - **Saskatchewan's deposits:** the province's Mineral Deposits Index and resource map.
 - **IOCG, laterite, brine and diamond grades** are general ranges from standard texts, not from one source.
 
-How far each sign reaches, when things formed, where dots sit on the map, and the advice on the next hole are rounded, general knowledge, and not from one source. The Report 36 figures are from 1984, and newer mines work on lower grades. The lists of clues, and how they're weighed in What is it?, are this tool's own judgement. The sketches are simplified, not to scale, and not any one place.
+How far each sign reaches, when things formed, where dots sit on the map, and the advice on the next hole are rounded, general knowledge, and not from one source. The Report 36 figures are from 1984, and newer mines work on lower grades. The lists of clues, and how they're weighed in Identify a deposit, are this tool's own judgement. The sketches are simplified, not to scale, and not any one place.
 
 ## What it keeps
 

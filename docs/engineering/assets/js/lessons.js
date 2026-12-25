@@ -6,7 +6,7 @@
 //   practice, tool       the kinds of problem, and the tool, that go with it
 const Lessons = (function () {
 	const PARTS = [
-		{ title: 'How engineers think', lessons: [
+		{ title: 'Engineering basics', lessons: [
 			{ id: 'design', title: 'What engineers do', about: 'Good enough, on time, and safe', parts: [
 				{ text: 'A scientist asks <b>how the world works</b>. An engineer asks <b>how to make something work in it</b>, with the money, time and materials there are.' },
 				{ explore: 'design', start: { what: 'ask' } },
@@ -23,7 +23,7 @@ const Lessons = (function () {
 				{ text: 'Codes now often split it in two. They raise the load a bit (more for snow, which varies, and less for the building’s own weight) and lower the strength a bit.' },
 			], check: { ask: 'A hoist is rated for 1,000 kg, with a safety factor of 5. Can it lift 3,000 kg, just once?', choices: [['No. The rating is the limit', true, 'The rest is for wear, jerks and surprises you can’t see.'], ['Yes, it can take 5,000', false, 'It could when it was new, held still, in a lab.'], ['Yes, if you go slowly', false, 'You don’t know what it’s been through.']] }, practice: ['safety', 'factor'] },
 		] },
-		{ title: 'Holding things up', lessons: [
+		{ title: 'Structures', lessons: [
 			{ id: 'balance', title: 'Everything balances', about: 'If it’s not moving, the forces cancel', parts: [
 				{ text: 'If something’s sitting still, two things are true. <b>The pushes cancel out</b>: up equals down, and left equals right. And <b>the turning cancels out</b>, about any point you like.' },
 				{ explore: 'balance', start: { at: 2, push: 30 } },
@@ -57,7 +57,7 @@ const Lessons = (function () {
 				{ text: 'It’s dangerous because it’s sudden. A beam sags and groans. A column looks fine, then it’s gone. Scaffolds and drill rods fail this way.' },
 			], check: { ask: 'A tall, thin post is close to buckling. What helps most?', choices: [['A brace at its middle', true, 'Each half is half as long, so four times as strong.'], ['Stronger steel of the same size', false, 'All steel is about equally stiff, and it’s stiffness that counts.'], ['Paint', false, 'It’ll be a prettier failure.']] }, practice: ['column'], tool: 'column' },
 		] },
-		{ title: 'What it’s made of', lessons: [
+		{ title: 'Materials', lessons: [
 			{ id: 'stress', title: 'Stress and stretch', about: 'What a material feels', parts: [
 				{ text: 'A thick rope and a thin one feel the same pull differently. What matters is force <b>for each bit of area</b>. That’s <b>stress</b>, in megapascals: newtons on each square millimetre.' },
 				{ text: 'Everything stretches when it’s pulled, even steel. How much, for its length, is <b>strain</b>.' },
@@ -83,7 +83,7 @@ const Lessons = (function () {
 				{ text: 'So round the corners, smooth the welds, keep it dry, and <b>go and look at it</b>.' },
 			], check: { ask: 'A drill rod has been used for years, never over its limit, and snaps. What’s most likely?', choices: [['Fatigue, from being flexed again and again', true, 'Each turn of a bent rod is one more cycle. They’re counted for that reason.'], ['Someone must have overloaded it', false, 'It can happen well under the limit.'], ['The steel got old', false, 'Steel sitting on a shelf doesn’t age like that.']] }, practice: ['fails'] },
 		] },
-		{ title: 'Making things go', lessons: [
+		{ title: 'Machines and systems', lessons: [
 			{ id: 'machines', title: 'Gears, levers and power', about: 'You never get something for nothing', parts: [
 				{ text: 'A lever, a pulley, a ramp, a screw and a gear all do the same trick: they trade <b>distance for force</b>. Pull twice as far, and it’s half as hard.' },
 				{ explore: 'gears', start: { first: 12, second: 36 } },
@@ -124,7 +124,7 @@ const Lessons = (function () {
 				{ text: 'The same goes for steering a drill bit. Your gamma tool is 15 m behind, so big corrections make a wavy hole.' },
 			], check: { ask: 'A system keeps swinging too high, then too low. What’s the first thing to try?', choices: [['Correct more gently', true, 'It’s overreacting to old news.'], ['Correct harder', false, 'That makes it swing more.'], ['Stop measuring', false, 'Then it can’t correct at all.']] }, practice: ['control'] },
 		] },
-		{ title: 'Ground, people and mistakes', lessons: [
+		{ title: 'Foundations, projects and failures', lessons: [
 			{ id: 'soil', title: 'What it stands on', about: 'Soil: the part you didn’t choose', parts: [
 				{ text: 'Every building ends in dirt. You can order steel to a standard. You get the soil you’re given.' },
 				{ explore: 'soil', start: { kind: 'stiff', wide: 0.5 } },

@@ -6,7 +6,7 @@
 //   practice, tool       the kinds of problem, and the tool, that go with it
 const Lessons = (function () {
 	const PARTS = [
-		{ title: 'What minerals are', lessons: [
+		{ title: 'Structure and chemistry', lessons: [
 			{ id: 'recipe', title: 'A recipe and a pattern', about: 'Why diamond isn\u2019t graphite', parts: [
 				{ text: 'A mineral is two things: a <b>recipe</b> (which elements, and how many of each) and a <b>pattern</b> (how the atoms are stacked, over and over). You need both. The same recipe stacked another way is another mineral.' },
 				{ explore: 'twins', start: { which: 'carbon' } },
@@ -35,7 +35,7 @@ const Lessons = (function () {
 				{ list: ['<b>The total</b> should be 98.5 to 101% for a dry mineral. Mica comes to about 95 and chlorite about 88, because a microprobe can\u2019t see water.', '<b>The metals</b> should come out within about 1% of what they should.', '<b>A microprobe can\u2019t tell the two kinds of iron apart.</b> If there are too many metals, some of the iron has three plus. The tool works that out.'] },
 			], check: { ask: 'A garnet analysis adds up to 103.8%, with 2.8 silicon instead of 3. What do you do?', choices: [['Don\u2019t trust it', true, 'Both checks fail. That\u2019s a real one, from the USGS, and the tool flags it.'], ['Use it, since it\u2019s near 100', false, 'More than about 101 means something\u2019s wrong.'], ['Call it a new mineral', false, 'Bad data is far likelier.']] }, practice: ['ends'], tool: 'analysis' },
 		] },
-		{ title: 'In the hand', lessons: [
+		{ title: 'Physical properties', lessons: [
 			{ id: 'hardness', title: 'Hardness and streak', about: 'Two tests that take ten seconds', parts: [
 				{ text: '<b>Hardness is what scratches what.</b> It runs from 1 (talc) to 10 (diamond). You only need to know which side of your knife a mineral is on.' },
 				{ explore: 'scratch', start: { tool: 'Knife or nail' } },
@@ -115,7 +115,7 @@ const Lessons = (function () {
 				{ text: 'Glass and opal have no planes, so they make a broad hump. Anything under about 2 to 5% won\u2019t show at all.' },
 			], check: { ask: 'Two carbonates. One\u2019s main peak is at 29.4\u00b0, and the other\u2019s at 31.0\u00b0. Which is dolomite?', choices: [['The one at 31.0\u00b0', true, 'Smaller magnesium, closer planes, bigger angle.'], ['The one at 29.4\u00b0', false, 'That\u2019s calcite.'], ['You can\u2019t tell', false, '1.6\u00b0 is a big gap for XRD.']] }, practice: ['bragg', 'pattern'], tool: 'xray' },
 		] },
-		{ title: 'The groups, one by one', lessons: [
+		{ title: 'Mineral groups', lessons: [
 			{ id: 'islands', title: 'Islands, pairs and rings', about: 'Nesosilicates, sorosilicates and cyclosilicates', parts: [
 				{ text: 'Little or no sharing. These are packed tight, so most are <b>hard, dense, and without good cleavage</b>. They\u2019re the ones that survive in sand, and the ones cut as gems.' },
 				{ explore: 'frames', start: { which: 'ring' } },
@@ -174,7 +174,7 @@ const Lessons = (function () {
 				{ list: ['<b>Ends in S:</b> smell it when you scratch it.', '<b>Ends in O or OH:</b> look at the streak.', '<b>Ends in CO\u2083:</b> try acid.', '<b>Ends in Cl:</b> it dissolves.', '<b>Ends in SO\u2084:</b> pale, no fizz. Check the weight for barite.'] },
 			], check: { ask: 'Jarosite is KFe\u2083(SO\u2084)\u2082(OH)\u2086. Which family?', choices: [['Sulphate', true, 'SO\u2084 is the clue. The OH doesn\u2019t change that.'], ['Sulphide', false, 'That has S with no oxygen on it.'], ['Hydroxide', false, 'It has OH, but the sulphate comes first.'], ['Silicate', false, 'There\u2019s no Si in it.']] }, practice: ['family'], tool: 'contents' },
 		] },
-		{ title: 'Under the microscope', lessons: [
+		{ title: 'Optical mineralogy', lessons: [
 			{ id: 'plain', title: 'Plain light', about: 'Colour, outline, and what changes as you turn', parts: [
 				{ text: 'A thin section is a slice of rock <b>0.03 mm</b> thick, glued to glass. At that thickness, nearly everything is see-through. Below it is a <b>polarizer</b>, which lets through only light that shakes side to side.' },
 				{ text: 'First, just look. <b>Colour:</b> most are clear, so a coloured one is a real clue. <b>Relief:</b> how strongly its outline stands out. That depends on how much more it bends light than the glue does.' },
@@ -236,7 +236,7 @@ const Lessons = (function () {
 				{ text: 'This matters for money. Gold locked inside pyrite needs different treatment than gold sitting free beside it, and a polished section is how you find out.' },
 			], check: { ask: 'Two pale yellow minerals in polished ore. One is brighter and stands up. The other is yellower, softer and scratched. Which is the hard one?', choices: [['Pyrite', true, 'Brighter and harder. The other is chalcopyrite.'], ['Chalcopyrite', false, 'That\u2019s the soft, yellower one.'], ['Galena', false, 'It\u2019s white, and very soft.']] }, practice: ['lookalike'], tool: 'density' },
 		] },
-		{ title: 'Minerals together', lessons: [
+		{ title: 'Assemblages', lessons: [
 			{ id: 'together', title: 'What goes with what', about: 'Some minerals can\u2019t share a rock', parts: [
 				{ text: 'A rock isn\u2019t a random mix. Given heat and time, minerals react until the ones left can live together. So <b>each one you\u2019re sure of rules others out.</b>' },
 				{ explore: 'clash', start: { which: '0' } },

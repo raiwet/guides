@@ -19,14 +19,14 @@
 		<meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; worker-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
 		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 		<title>Geophysics Guide</title>
-		<meta name="description" content="Learn geophysics from scratch, practise it, and use it: picking a survey, magnetics, gravity, seismic, well logs and lag.">
+		<meta name="description" content="Geophysics for exploration and well-site work: gravity, magnetics, electrical, EM, radiometric and seismic surveys, and well logs. Lessons, practice and working tools.">
 		<!-- How the link looks when shared (Teams, Outlook, Messages, LinkedIn…) -->
 		<meta property="og:type" content="website">
 		<meta property="og:site_name" content="Michael Raiwet">
 		<meta property="og:locale" content="en_CA">
 		<meta property="og:url" content="https://raiwet.ca/guides/geophysics/">
 		<meta property="og:title" content="Geophysics Guide">
-		<meta property="og:description" content="Learn geophysics from scratch, practise it, and use it: picking a survey, magnetics, gravity, seismic, well logs and lag.">
+		<meta property="og:description" content="Geophysics for exploration and well-site work: gravity, magnetics, electrical, EM, radiometric and seismic surveys, and well logs. Lessons, practice and working tools.">
 		<meta property="og:image" content="https://raiwet.ca/guides/geophysics/assets/png/share.png">
 		<meta property="og:image:width" content="1200">
 		<meta property="og:image:height" content="630">
@@ -42,6 +42,7 @@
 		<link rel="stylesheet" href="/projects/assets/css/2026-12-23/tool.css">
 		<link rel="stylesheet" href="/projects/assets/css/2026-12-23/popup.css">
 		<link rel="stylesheet" href="/projects/assets/css/2026-12-23/learn.css">  <!-- lessons, practice and tools -->
+		<link rel="stylesheet" href="/projects/assets/css/2026-12-23/learn-parts.css">  <!-- the drawings, shared with other guides -->
 		<script defer src="/projects/assets/js/2026-12-23/popup.js"></script>  <!-- the Guide pop-up -->
 		<link rel="stylesheet" href="assets/css/style.css">
 		<script src="/projects/assets/js/2026-12-23/store.js"></script>  <!-- a second copy of what's saved on this device -->
@@ -95,7 +96,7 @@
 				<div class="dialog-body">
 					<section class="part">
 						<h3>How to use this</h3>
-						<p><b>Learn</b> starts from nothing and builds up. <b>Practice</b> makes a new problem every time, and tells you what a wrong answer likely mixed up. <b>Tools</b> does the same sums with your own numbers.</p>
+						<p><b>Learn</b> starts with the basics and builds up to interpretation. <b>Practice</b> makes a new problem every time, and tells you what a wrong answer likely mixed up. <b>Tools</b> does the same sums with your own numbers.</p>
 						<p>A mix of problems gives you more of what you get wrong. Little and often works better than a long session.</p>
 					</section>
 					<section class="part">
@@ -115,7 +116,7 @@
 					</section>
 					<section class="part">
 						<h3>Depth from an anomaly</h3>
-						<p><b>How deep?</b> uses the width at half the height. It takes the body as a simple shape, by itself, with the background already removed. The answer is the depth to its middle, and about the deepest it could be.</p>
+						<p><b>Anomaly depth</b> uses the width at half the height. It takes the body as a simple shape, by itself, with the background already removed. The answer is the depth to its middle, and about the deepest it could be. <b>Residual and half-width</b> removes the background and finds the width for you.</p>
 					</section>
 					<section class="part">
 						<h3>Where it comes from</h3>
@@ -124,9 +125,14 @@
 							<li><b>Rock properties:</b> ranges from standard tables, mostly Telford and others, the Colorado School of Mines, and the U.S. Geological Survey</li>
 							<li><b>Saskatchewan’s magnetic field:</b> the international reference field (IGRF) for 2027</li>
 							<li><b>Ordinary rock’s potassium, uranium and thorium:</b> Rudnick and Gao (2003)</li>
-							<li><b>Water in the holes:</b> Archie’s rule</li>
+							<li><b>Water saturation:</b> Archie’s equation, with Arps’s temperature correction</li>
+							<li><b>Gravity corrections:</b> the GRS80 ellipsoid and the North American standards (Hinze and others, 2005)</li>
+							<li><b>Electrode arrays:</b> worked out from potential theory, and matching Loke’s published table</li>
+							<li><b>Radiometrics:</b> the IAEA’s guidelines (2003), and Rybach’s formula for heat</li>
+							<li><b>Radar velocities:</b> the U.S. EPA’s and the University of Alberta’s tables</li>
+							<li><b>AVO:</b> Shuey (1985), with Rutherford and Williams’s classes (1989) and Castagna’s fourth</li>
 						</ul>
-						<p>Which survey suits which target, and how deep each one sees, are this tool’s own rules of thumb.</p>
+						<p>Which survey suits which target, and how deep each one sees, are this tool’s own rules of thumb. So are typical conductances, chargeabilities and radar reach.</p>
 					</section>
 					<section class="part">
 						<h3>What it can’t do</h3>
@@ -140,8 +146,12 @@
 				</div>
 			</dialog>
 		</main>
+		<script src="/projects/assets/js/2026-12-23/learn-parts.js"></script>  <!-- what the drawings, problems and tools share with other guides -->
+		<script src="../assets/js/amounts.js"></script>  <!-- shared by the guides -->
 		<script src="assets/js/properties.js"></script>
 		<script src="assets/js/physics.js"></script>
+		<script src="assets/js/sums.js"></script>
+		<script src="assets/js/facts.js"></script>
 		<script src="assets/js/figures.js"></script>
 		<script src="assets/js/practice.js"></script>
 		<script src="assets/js/explorers.js"></script>

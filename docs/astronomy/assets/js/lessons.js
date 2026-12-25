@@ -6,7 +6,7 @@
 //   practice, tool       the kinds of problem, and the tool, that go with it
 const Lessons = (function () {
 	const PARTS = [
-		{ title: 'Look up', lessons: [
+		{ title: 'The night sky', lessons: [
 			{ id: 'start', title: 'Tonight', about: 'You need a coat, and no gear', parts: [
 				{ text: 'You live in one of the best places on Earth for this. <b>An hour from Regina, the sky’s dark enough to see the Milky Way</b>, and it’s dry and clear more often than not.' },
 				{ explore: 'dark', start: { when: 10 } },
@@ -69,7 +69,7 @@ const Lessons = (function () {
 				{ text: '“100 an hour” means a perfect sky, with the spot straight overhead. Expect a third to a half of that. It takes one wide patch of dark sky, and patience.' },
 			], check: { ask: 'Why are there more shooting stars after midnight?', choices: [['Your side of the Earth’s facing the way we’re going', true, 'It’s like bugs on the windshield, and not on the back window.'], ['It’s darker', false, 'It’s about as dark at 11.'], ['They come out when it’s cold', false, 'They’re 80 km up. They don’t know.']] }, practice: ['shower'], tool: 'calendar' },
 		] },
-		{ title: 'How we worked it out', lessons: [
+		{ title: 'Distance, gravity and light', lessons: [
 			{ id: 'far', title: 'How far is a star?', about: 'With a triangle', parts: [
 				{ text: 'Hold up your thumb, and blink one eye, then the other. It jumps. <b>The closer it is, the more it jumps.</b> We do it with stars, using the two sides of our orbit as our eyes, six months apart.' },
 				{ explore: 'thumb', start: { far: 9 } },
@@ -263,7 +263,7 @@ const Lessons = (function () {
 				{ text: 'Each generation of stars seeded the next. The Sun’s about 1.3% heavier stuff. The oldest stars have a thousandth of that, or less, and could never have had rocky planets.' },
 			], check: { ask: 'Where was the gold in an orogenic vein made?', choices: [['In a crash of neutron stars, or something like it, before the Sun formed', true, 'The fluid only moved it. The atoms are over 4.6 billion years old.'], ['In the fluid', false, 'Chemistry can’t make elements. It just moves them.'], ['In the Sun', false, 'The Sun can’t get past carbon and oxygen.']] }, practice: ['elements'], tool: 'spectra' },
 		] },
-		{ title: 'Other worlds', lessons: [
+		{ title: 'Exoplanets and life', lessons: [
 			{ id: 'finding', title: 'Finding planets', about: 'By what they do to their stars', parts: [
 				{ text: 'A planet beside its star’s like a firefly by a searchlight, seen from another province. So <b>we watch the star instead</b>.' },
 				{ explore: 'dip', start: { planet: '1', star: '0.15' } },
@@ -292,7 +292,7 @@ const Lessons = (function () {
 				{ text: 'We’ve been listening since 1960. One loud signal, in 1977, had “Wow!” written beside it. <b>It never came back.</b>' },
 			], check: { ask: 'What’s the Drake equation good for?', choices: [['Showing what we’d need to know', true, 'It splits one huge question into seven smaller ones.'], ['Proving that aliens exist', false, 'Put in small guesses, and we’re alone.'], ['Finding them', false, 'It doesn’t say where to look.']] }, practice: ['drake'], tool: 'light' },
 		] },
-		{ title: 'Galaxies and everything', lessons: [
+		{ title: 'Galaxies and cosmology', lessons: [
 			{ id: 'milkyway', title: 'The Milky Way', about: 'You’re inside it', parts: [
 				{ text: 'That pale band across a summer sky is <b>our own galaxy, seen from inside</b>, edge-on. It’s a disc about 100,000 light years across, and only about 1,000 thick. We’re a bit over halfway out.' },
 				{ explore: 'milky', start: { far: '26700' } },
@@ -343,7 +343,7 @@ const Lessons = (function () {
 				{ text: 'It’s a lot like seismology: many stations, tiny signals, trucks going by, and <b>matching what you got to what a model says you’d get</b>.' },
 			], check: { ask: 'Why do they need at least two detectors, far apart?', choices: [['To rule out local shaking, and to tell where it came from', true, 'A truck in Louisiana doesn’t shake Washington State.'], ['One’s a spare', false, 'It helps. But with one, you can’t be sure of anything.'], ['To make the signal louder', false, 'It’s more for trust, and direction.']] }, practice: ['ripples'], tool: 'hole' },
 		] },
-		{ title: 'Doing it', lessons: [
+		{ title: 'Practical astronomy', lessons: [
 			{ id: 'gear', title: 'What to buy', about: 'Not the one with “600×” on the box', parts: [
 				{ explore: 'buy', start: { what: 'bino' } },
 				{ text: '<b>Power = the telescope’s focal length ÷ the eyepiece’s.</b> A 650 mm scope with a 25 mm eyepiece gives 26 times. With a 10 mm, it’s 65. Start low. It’s brighter, steadier, and easier to find things in.' },

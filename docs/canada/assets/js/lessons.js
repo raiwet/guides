@@ -56,7 +56,7 @@ const Lessons = (function () {
 				{ text: 'How many people should come each year is one of the big debates now. The numbers rose fast after 2021, and were cut from 2024. In 2025 and 2026, the population stopped growing for a while, which had almost never happened.' },
 			], check: { ask: 'You live in Regina and only speak French. What can you count on?', choices: [['Federal services in French', true, 'That’s what official bilingualism promises, at least at offices where there’s enough demand, and by phone.'], ['City services in French', false, 'It might, but it doesn’t have to.'], ['Everyone around you speaking it', false, 'About 1 in 20 people in Saskatchewan can.']] }, practice: ['people'] },
 		] },
-		{ title: 'How it came to be', lessons: [
+		{ title: 'History', lessons: [
 			{ id: 'colonies', title: 'Before Canada', about: 'Furs, forts and a change of kings', parts: [
 				{ explore: 'story', start: { part: 'early' } },
 				{ text: 'The French came for fish, and then for <b>furs</b>. The trade ran on First Nations’ skill, and on alliances with them. In 1608, Samuel de Champlain built a post at Québec. New France grew slowly along the St. Lawrence.' },
@@ -116,7 +116,7 @@ const Lessons = (function () {
 				{ text: 'In 1999, after more than 20 years of talks, <b>Nunavut</b> was created, with the biggest Indigenous land agreement in Canada behind it.' },
 			], check: { ask: 'What did the Supreme Court say about a province leaving?', choices: [['It can’t just go, but a clear vote would mean talks', true, 'That was 1998. Both sides claimed they’d won.'], ['It can leave whenever it votes to', false, 'Not on its own say-so.'], ['It can never leave', false, 'It could, by changing the constitution.']] }, practice: ['modern', 'pms'], tool: 'leaders' },
 		] },
-		{ title: 'How it runs', lessons: [
+		{ title: 'Government and economy', lessons: [
 			{ id: 'parliament', title: 'Crown and Parliament', about: 'Who does what in Ottawa', parts: [
 				{ text: 'Canada is a <b>constitutional monarchy</b> and a <b>parliamentary democracy</b>. That means the King is head of state, and has almost no say. Elected people run the country in his name.' },
 				{ list: ['<b>The King:</b> Charles III. In Canada, the <b>Governor General</b> acts for him. Since June 2026, that’s Louise Arbour, a former Supreme Court judge.', '<b>The House of Commons:</b> 343 elected MPs. This is where power is.', '<b>The Senate:</b> 105 appointed senators, who look bills over again.', '<b>The prime minister:</b> whoever has the support of most MPs. They pick a <b>cabinet</b>, whose ministers each run a department.'] },

@@ -34,7 +34,7 @@ const Lessons = (function () {
 				{ text: 'New facts can’t hurt a valid deduction. They can sink the best induction there is. That isn’t a flaw. It’s how we learn anything new.' },
 			], check: { ask: 'A detective sees a tan line, a military bearing and a hurt arm, and says “You’ve been in a war.” What kind of reasoning is it?', choices: [['Abduction', true, 'It’s the best explanation of the clues. Another one could still be right, whatever the stories call it.'], ['Deduction', false, 'The stories say so, but he could be wrong. A tanned rancher with a sore arm would fit too.'], ['Induction', false, 'It doesn’t go from many cases to the rest.']] }, practice: ['certain'] },
 		] },
-		{ title: 'Statements', lessons: [
+		{ title: 'Propositional logic', lessons: [
 			{ id: 'joiners', title: 'And, or, not', about: 'Joining statements together', parts: [
 				{ text: 'Now to build arguments out of small, exact parts. Take any statement that’s true or false, like “it’s cold”, and give it a letter. Then there are only a few ways to join them.' },
 				{ explore: 'joiner', start: { sign: 'P or Q', p: 'yes', q: 'yes' } },
@@ -73,7 +73,7 @@ const Lessons = (function () {
 				{ text: 'An “if” can be written without an “if”, too: <b>P → Q</b> is <b>¬P ∨ Q</b>. “If you’re late, call” is the same as “be on time, or call”.' },
 			], check: { ask: '“It’s false that he’s tall and rich.” What do you know?', choices: [['He’s not tall, or not rich, or neither', true, 'At least one part fails. You don’t know which one.'], ['He’s not tall, and not rich', false, 'That’s too strong. Only one has to fail.'], ['He’s tall, but not rich', false, 'It doesn’t say which part is false.']] }, practice: ['alike'], tool: 'same' },
 		] },
-		{ title: 'Proving things', lessons: [
+		{ title: 'Proof', lessons: [
 			{ id: 'moves', title: 'Good moves, and their lookalikes', about: 'Two that work, two that don’t', parts: [
 				{ text: 'You don’t need a table for every argument. A few shapes come up again and again, so it pays to know them on sight. Two of them work. Two only look like they do.' },
 				{ explore: 'moves', start: { what: 'ponens' } },
@@ -93,7 +93,7 @@ const Lessons = (function () {
 				{ text: 'Proof is what makes math different from science. A million examples of something being true don’t prove it. In 1769, Euler guessed that at least four fourth powers are needed to add up to another one. It took until 1986 to find that three can do it, with numbers up to 20 million.' },
 			], check: { ask: 'You suppose something, and it leads to a contradiction. What have you shown?', choices: [['What you supposed is false', true, 'As long as every step was sound, the only thing left to blame is what you supposed.'], ['Logic has a flaw', false, 'The steps are fine. It’s what you fed them that’s wrong.'], ['What you supposed is true', false, 'It led to nonsense, so it’s the opposite.']] }, practice: ['follows'], tool: 'argument' },
 		] },
-		{ title: 'All, some and none', lessons: [
+		{ title: 'Sets and quantifiers', lessons: [
 			{ id: 'groups', title: 'Groups and circles', about: 'All dogs, no dogs, some dogs', parts: [
 				{ text: 'A letter for each statement can’t see inside it. “All dogs are animals” and “Rex is a dog” share the word dog, and that’s what makes the argument work. So draw each group as a circle.' },
 				{ explore: 'groups', start: { what: 'all' } },
@@ -123,7 +123,7 @@ const Lessons = (function () {
 				{ text: 'Listen for this in arguments about causes. “Plenty of smokers never get lung cancer” shows that smoking isn’t <b>enough</b>. “Some people who never smoked got it” shows it isn’t <b>needed</b>. Neither one shows that it isn’t a cause.' },
 			], check: { ask: 'A job says: “You’ll be hired only if you have a licence.” You have a licence. Will you be hired?', choices: [['Not for sure', true, 'It’s needed. It never says that it’s enough.'], ['Yes', false, 'That would be “if you have a licence, you’ll be hired”.'], ['No', false, 'You might be. You’ve got one of the things you need.']] }, practice: ['needed'] },
 		] },
-		{ title: 'Out in the world', lessons: [
+		{ title: 'Everyday reasoning', lessons: [
 			{ id: 'fallacies', title: 'Fallacies', about: 'Bad arguments that feel good', parts: [
 				{ text: 'A <b>fallacy</b> is a mistake in reasoning that’s common enough to have a name. They work because each one looks like something sensible.' },
 				{ explore: 'fallacy', start: { what: 'straw' } },

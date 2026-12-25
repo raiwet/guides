@@ -8,7 +8,7 @@
 	const KIND = { metal: 'A metal', nonmetal: 'A nonmetal', metalloid: 'In between a metal and a nonmetal', noble: 'A noble gas: it hardly reacts', unknown: 'Too short-lived for anyone to be sure what it’s like' };
 
 	const TOOLS = {
-		mass: { name: 'Weigh a formula', about: 'What a mole weighs, what percent each element is, and grams to moles.', fields: () => [box('formula', 'Formula', 'CuFeS2', 'text'), note('Capitals matter: Co is cobalt, and CO is carbon monoxide. For built-in water, use a dot or a star: CaSO4*2H2O.'), pair(box('formula-grams', 'Grams', '100'), box('formula-moles', 'Or moles', '')), example('mass', { formula: 'CuFeS2', 'formula-grams': '100', 'formula-moles': '' })],
+		mass: { name: 'Molar mass', about: 'What a mole weighs, what percent each element is, and grams to moles.', fields: () => [box('formula', 'Formula', 'CuFeS2', 'text'), note('Capitals matter: Co is cobalt, and CO is carbon monoxide. For built-in water, use a dot or a star: CaSO4*2H2O.'), pair(box('formula-grams', 'Grams', '100'), box('formula-moles', 'Or moles', '')), example('mass', { formula: 'CuFeS2', 'formula-grams': '100', 'formula-moles': '' })],
 			answer() {
 				const words = String(typed('formula')).trim(), grams = number('formula-grams'), moles = number('formula-moles');
 				if (!words) return problem('Type a formula, like CuFeS2.');
@@ -21,7 +21,7 @@
 					table(['Element', 'Atoms', 'By weight', ...(amount !== null ? ['Grams'] : [])], Object.entries(counts).sort(([a, x], [b, y]) => y * BY[b].mass - x * BY[a].mass).map(([symbol, count]) => [BY[symbol].name, whole(count), `${say(100 * count * BY[symbol].mass / each, 4)}%`, ...(amount !== null ? [say(amount * count * BY[symbol].mass, 4)] : [])]))];
 			} },
 
-		balance: { name: 'Balance', about: 'Finds the numbers that balance a reaction, and how much of everything it takes.', fields: () => [box('reaction', 'Reaction', 'FeS2 + O2 -> Fe2O3 + SO2', 'text'), note('Put + between things, and -> or = between the sides. You don’t need numbers in front.'), pair(select('reaction-which', 'You have this much of', parts().map((one, i) => [String(i), pretty(one)]), '0'), box('reaction-grams', 'Grams', '100')), example('balance', { reaction: 'FeS2 + O2 -> Fe2O3 + SO2', 'reaction-which': '0', 'reaction-grams': '100' })],
+		balance: { name: 'Balance an equation', about: 'Finds the numbers that balance a reaction, and how much of everything it takes.', fields: () => [box('reaction', 'Reaction', 'FeS2 + O2 -> Fe2O3 + SO2', 'text'), note('Put + between things, and -> or = between the sides. You don’t need numbers in front.'), pair(select('reaction-which', 'You have this much of', parts().map((one, i) => [String(i), pretty(one)]), '0'), box('reaction-grams', 'Grams', '100')), example('balance', { reaction: 'FeS2 + O2 -> Fe2O3 + SO2', 'reaction-which': '0', 'reaction-grams': '100' })],
 			answer() {
 				if (!String(typed('reaction')).trim()) return problem('Type a reaction, like H2 + O2 -> H2O.');
 				const made = balance(typed('reaction')), grams = number('reaction-grams');

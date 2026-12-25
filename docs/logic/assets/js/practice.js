@@ -91,7 +91,7 @@ const Practice = (function () {
 				[[`not (${p} and ${q})`, p], `not ${q}`, [q, `not ${p}`, r], 'They can’t both be true, and the first one is.']]).map((one, i) => i === 3 ? one : [].concat(one).map(said => tree(said))), end = right[0];
 			return { ask: `You know that ${given.map(one => write(one)).join(', and ')}. What has to be true?`, choices: words(random, write(end), wrong.filter(one => !check(given, one).valid).map(one => { const { against, clash } = check(given, one); return [write(one), clash ? 'That can’t be so.' : `It doesn’t have to be. Everything you know still fits with ${Object.entries(against).map(([name, value]) => `${name} ${value ? 'true' : 'false'}`).join(', ')}.`]; })), worked };
 		} },
-		{ id: 'venn', name: 'Groups', lesson: 'groups', make(random) {
+		{ id: 'venn', name: 'Venn diagrams', lesson: 'groups', make(random) {
 			const [A, B, C] = anyOf(random, GROUPS), names = { A, B, C }, [first, second, end] = anyOf(random, [
 				[['all', 'A', 'B'], ['all', 'B', 'C'], ['all', 'A', 'C']], [['all', 'A', 'B'], ['no', 'B', 'C'], ['no', 'A', 'C']], [['all', 'A', 'B'], ['all', 'C', 'B'], ['all', 'A', 'C']], [['some', 'A', 'B'], ['some', 'B', 'C'], ['some', 'A', 'C']], [['some', 'A', 'B'], ['all', 'B', 'C'], ['some', 'A', 'C']], [['no', 'A', 'B'], ['no', 'B', 'C'], ['no', 'A', 'C']], [['all', 'A', 'B'], ['some', 'B', 'C'], ['some', 'A', 'C']], [['no', 'A', 'B'], ['some', 'C', 'A'], ['not', 'C', 'B']]]).map(([how, one, two]) => ({ how, one, two }));
 			const { valid, against } = groups([first, second], end), marks = valid ? [] : Array.from({ length: 8 }, (_, r) => r).filter(r => r && against >> r & 1);

@@ -52,7 +52,7 @@ const Lessons = (function () {
 				{ text: 'On the first day of every job, stand on a spot with known coordinates and compare. It catches nearly everything.' },
 			], check: { ask: 'You’re picking up drill collars for a resource. What do you use?', choices: [['Corrected GPS, on a pole', true, 'A few centimetres, and good heights.'], ['A phone', false, 'It could be 5 m out, and more in height.'], ['A tape from the last hole', false, 'Every mistake adds to the next.']] }, practice: ['gps'], tool: 'exact' },
 		] },
-		{ title: 'Where on earth', lessons: [
+		{ title: 'Coordinates and projections', lessons: [
 			{ id: 'datums', title: 'Datums', about: 'Same numbers, different place', parts: [
 				{ text: 'To give something coordinates, you need somewhere to <b>measure from</b>: a shape for the earth, pinned down somewhere. That’s a <b>datum</b>. Change the datum, and the same spot gets different numbers.' },
 				{ explore: 'datum', start: { kind: 'nad27' } },
@@ -99,7 +99,7 @@ const Lessons = (function () {
 				{ text: 'The old ones are treasure, too. They show mine roads, camps and cut lines that have since grown over. Check the corner for <b>NAD27</b>, which most of them are in.' },
 			], check: { ask: 'Which covers the most land?', choices: [['72', true, 'A block of 16 lettered sheets.'], ['72I', false, 'It’s one sixteenth of 72.'], ['72I/7', false, 'It’s one sixteenth of 72I.']] }, practice: ['sheet'], tool: 'utm' },
 		] },
-		{ title: 'Inside a GIS', lessons: [
+		{ title: 'GIS basics', lessons: [
 			{ id: 'stack', title: 'Layers', about: 'Points, lines, polygons and pictures', parts: [
 				{ text: 'A <b>GIS</b> is a stack of see-through maps that all know where they are. Each sheet’s a <b>layer</b>, and holds one kind of thing.' },
 				{ explore: 'stack', start: { kind: 'point' } },
@@ -129,7 +129,7 @@ const Lessons = (function () {
 				{ text: 'That’s most of what people do all day. When something doesn’t show up, it’s nearly always one of three things: it’s <b>under</b> another layer, you’re <b>looking somewhere else</b>, or its <b>coordinate system’s wrong</b>.' },
 			], check: { ask: 'You add a layer, zoom to it, and land in the ocean off Africa. What’s wrong?', choices: [['Its coordinate system', true, 'UTM metres are being read as degrees, or the coordinates are blank.'], ['Its colour', false, 'You wouldn’t move to the ocean for that.'], ['Your internet', false, 'It’d only affect the background.']] }, practice: ['qgis'] },
 		] },
-		{ title: 'Asking it questions', lessons: [
+		{ title: 'Spatial analysis', lessons: [
 			{ id: 'ask', title: 'Cookie cutters', about: 'Clip, intersect, union and friends', parts: [
 				{ explore: 'task', start: { kind: 'clip' } },
 				{ text: 'Nearly every GIS question’s a few of these in a row. “How much peatland is in our claims, by claim?” is: intersect claims with peatland, work out areas, then add them up by claim.' },
@@ -172,7 +172,7 @@ const Lessons = (function () {
 				{ text: 'When you’re done, look for <b>slivers</b> (thin scraps between polygons), gaps and overlaps. QGIS has a checker for it.' },
 			], check: { ask: 'You find 400 tiny polygons along a contact. What are they?', choices: [['Slivers. Two edges were drawn separately', true, 'Snap them together, or draw the edge once.'], ['Real rock', false, 'Look closer. They’re a few cm wide.'], ['A virus', false, 'It’s only untidy.']] }, practice: ['dig'], tool: 'area' },
 		] },
-		{ title: 'Making a map people can read', lessons: [
+		{ title: 'Cartography', lessons: [
 			{ id: 'classes', title: 'Colours and classes', about: 'Same numbers, four stories', parts: [
 				{ explore: 'classes', start: { way: 'even', many: 4 } },
 				{ list: ['<b>Low to high:</b> one colour, light to dark', '<b>Above and below something:</b> two colours, with a pale middle', '<b>Kinds of things:</b> different colours, and no more than about eight', '<b>No rainbows.</b> They make edges that aren’t there, and about 1 man in 12 can’t read them'] },
@@ -191,7 +191,7 @@ const Lessons = (function () {
 				{ text: 'If you’re a geologist, it’s more than manners. Maps in a news release fall under NI 43-101, like the numbers do. The <a href="/guides/mining-finance/">Mining Finance Guide</a> has more on that.' },
 			], check: { ask: 'Your map shows the 6 holes that hit. You drilled 14. What do you do?', choices: [['Show all 14', true, 'Misses are results, too.'], ['Show the 6, and say so in small print', false, 'Few people will read it.'], ['Show the 6', false, 'That’s fooling people.']] }, practice: ['lie'], tool: 'check' },
 		] },
-		{ title: 'On the job', lessons: [
+		{ title: 'Field and data practice', lessons: [
 			{ id: 'data', title: 'Free data', about: 'Canada gives a lot of it away', parts: [
 				{ explore: 'data', start: { kind: 'geoatlas' } },
 				{ text: 'Before you pay for anything, spend an hour looking. Old assessment reports are free, too, and hold maps, assays and drill logs that cost someone millions.' },

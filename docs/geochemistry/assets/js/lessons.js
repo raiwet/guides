@@ -6,8 +6,8 @@
 //   practice, tool       the kinds of problem, and the tool, that go with it
 const Lessons = (function () {
 	const PARTS = [
-		{ title: 'The numbers', lessons: [
-			{ id: 'units', title: 'Percent, ppm and grams per tonne', about: 'What the numbers on an assay sheet mean', parts: [
+		{ title: 'Units and notation', lessons: [
+			{ id: 'units', title: 'Concentration units', about: 'What the numbers on an assay sheet mean', parts: [
 				{ text: 'An assay says how much of something is in the rock, by weight. Common things are given in <b>percent</b>: parts in a hundred. Rare ones are given in <b>parts per million</b>, or ppm.' },
 				{ text: 'A tonne is a million grams. So one gram in a tonne is one part in a million, and <b>1 ppm and 1 g/t are the same number</b>. Gold usually gets g/t. Everything else gets ppm.' },
 				{ explore: 'units', start: { power: 0 } },
@@ -24,7 +24,7 @@ const Lessons = (function () {
 				{ text: 'Potassium and K₂O aren’t the same number. K₂O is 83% potassium. <b>Never compare an element column with an oxide column</b> without converting.' },
 				{ list: ['<b>Iron</b> comes as FeO, Fe₂O₃, or a total written as one of them. Fe₂O₃ × 0.9 = FeO.', '<b>LOI</b> (loss on ignition) is what burned off in the furnace: water, carbon dioxide and sulphur. Fresh igneous rock has under about 2%. More means it’s altered.'] },
 			], check: { ask: 'You logged 6% chalcopyrite over a metre. About what copper assay should come back?', choices: [['About 2%', true, 'A third of it is copper.'], ['About 6%', false, 'That would need pure copper.'], ['About 18%', false, 'You multiplied by three. The copper is only part of the mineral, so divide.'], ['About 0.2%', false, 'Ten times too low.']] }, practice: ['mineral', 'oxide'], tool: 'convert' },
-			{ id: 'atoms', title: 'Count atoms, not weight', about: 'The trick that makes ratios mean something', parts: [
+			{ id: 'atoms', title: 'Molar proportions', about: 'The trick that makes ratios mean something', parts: [
 				{ text: 'Minerals are built by <b>counting atoms</b>. White mica has one potassium for every three aluminums, every time. But a lab reports weights, and a potassium atom weighs half as much again as an aluminum one. So the simple number in the formula gets hidden.' },
 				{ explore: 'atoms', start: { mineral: 'mica' } },
 				{ text: 'To get it back, <b>divide each weight by that element’s atomic weight</b>. What’s left is a count, called moles. Now take the ratio.' },
@@ -32,7 +32,7 @@ const Lessons = (function () {
 				{ text: 'A rock has 3.2% K and 6.6% Al. Potassium’s atomic weight is 39.1, and aluminum’s is 27.0. So 3.2 / 39.1 = 0.082, and 6.6 / 27.0 = 0.244. The ratio is 0.082 / 0.244 = <b>0.33: a third</b>. All the potassium and aluminum is in mica.' },
 				{ list: ['<b>From an oxide,</b> change it to the element first. K₂O × 0.83 = K, and Al₂O₃ × 0.529 = Al.', '<b>You’ll see it called</b> a molar ratio, or an element ratio.', '<b>It works for anything</b> with a formula: iron against sulphur for pyrite, or carbon against calcium for calcite.'] },
 			], check: { ask: 'Pyrite is FeS₂. Counting atoms, what’s its sulphur to iron?', choices: [['2', true, 'Straight from the formula.'], ['1.15', false, 'That’s by weight: 53% over 47%.'], ['0.5', false, 'That’s iron to sulphur, the other way up.'], ['You’d need an assay', false, 'The formula already says it.']] }, practice: ['count'], tool: 'rock' },
-			{ id: 'total', title: 'Does it add up?', about: 'The first thing to look at on a rock analysis', parts: [
+			{ id: 'total', title: 'Totals and closure', about: 'The first thing to look at on a rock analysis', parts: [
 				{ text: 'A whole-rock analysis lists the ten or so things that make up nearly all of a rock, plus what burned off. <b>They should add up to about 100.</b> The lab doesn’t force it, so it’s a free check on the whole sheet.' },
 				{ explore: 'total', start: { what: 'fresh' } },
 				{ list: ['<b>98.5 to 101:</b> fine.', '<b>Under 98:</b> something wasn’t measured. In ore, that’s the metal. In a plain rock, it’s a mistake.', '<b>Over 101.5:</b> something was counted twice. Often it’s iron, or sulphur that shows in LOI and by itself.'] },
@@ -51,8 +51,8 @@ const Lessons = (function () {
 				{ text: 'And watch the limits when you join old data to new. An old limit of 100 ppb next to a new one of 1 can draw an “anomaly” that’s only a change of lab.' },
 			], check: { ask: 'The limit is 5 ppb. Two samples come back at 7 and 11. What do you make of it?', choices: [['Nothing: they could be the same', true, 'So close to the limit, a gap of 4 is just noise.'], ['The second has 57% more gold', false, 'The arithmetic is right, but neither number is good enough to say so.'], ['There’s an anomaly at the second', false, 'Not from this. Look for a group of high ones, well above the limit.'], ['The lab made a mistake', false, 'This is normal so close to the limit.']] }, practice: ['limits'] },
 		] },
-		{ title: 'Getting good numbers', lessons: [
-			{ id: 'prep', title: 'Crush, split, grind', about: 'Where most of the error gets in', parts: [
+		{ title: 'Sampling and analysis', lessons: [
+			{ id: 'prep', title: 'Sample preparation', about: 'Where most of the error gets in', parts: [
 				{ text: 'You send 3 kg. The machine sees less than a gram. Everything between is <b>making a small pile that’s the same as the big one</b>, and it’s where most assays go wrong.' },
 				{ list: ['<b>Crush</b> it, often till 70 to 90% is finer than 2 mm.', '<b>Split</b> off a part: 250 g to a kilogram. The rest is the reject.', '<b>Grind</b> that to a powder, often till 85% is finer than 0.075 mm. That’s the pulp.', '<b>Weigh out</b> a quarter of a gram for acids, or 30 to 50 g for fire assay.'] },
 				{ explore: 'splitting', start: { crush: 4, keep: '250' } },
@@ -76,7 +76,7 @@ const Lessons = (function () {
 				{ list: ['<b>Aqua regia</b> (two acids) is cheap and gets the sulphides. Good for soils, and for finding ore metals. It’s no good for judging the rock itself: its potassium or aluminum is only the part that came off.', '<b>Four-acid</b> gets nearly everything, so it’s good for rock types and alteration. Tough minerals, like zircon, hold out, and silica can’t be measured, because it boils off.', '<b>Fusion</b> melts the whole rock in a flux. Use it for silica, zirconium, the rare earths, and tough minerals of tin, tungsten or tantalum.', '<b>Fire assay</b> is for gold, platinum and palladium. It melts 30 or 50 g and collects them in lead, so it uses a hundred times more rock than the acids do.'] },
 				{ text: 'So before you compare two sets of data, look up the method codes. <b>Aqua regia chromium can’t be put on the same map as fusion chromium.</b>' },
 			], check: { ask: 'You want to tell rock types apart by zirconium and titanium. Which method?', choices: [['Fusion', true, 'It’s the only one that gets all of the zircon.'], ['Aqua regia', false, 'It hardly touches zircon.'], ['Fire assay', false, 'That’s for gold, platinum and palladium.'], ['Four-acid', false, 'Close. But some zircon survives it, so zirconium can read low.']] }, practice: ['digestion'] },
-			{ id: 'machines', title: 'What the machine sees', about: 'ICP, XRF, and what to ask for', parts: [
+			{ id: 'machines', title: 'Instruments', about: 'ICP, XRF, and what to ask for', parts: [
 				{ text: 'Once it’s dissolved or pressed, a machine counts atoms. There are three you’ll meet, and each is good at a different size of number.' },
 				{ list: ['<b>ICP-MS</b> turns the liquid into gas as hot as the Sun’s face, and <b>weighs the atoms</b>. It reads parts per billion.', '<b>ICP-OES</b> does the same, but <b>reads the colours</b> they glow. It’s steadier at bigger numbers.', '<b>XRF</b> hits a glass disc or a pressed pill with X-rays, and reads what comes back. It’s the best there is for the main elements of a rock.'] },
 				{ explore: 'machines', start: { want: 'trace' } },
@@ -122,7 +122,7 @@ const Lessons = (function () {
 				{ text: 'It takes for granted that both sets cover the same kind of ground. If the old one was all over a mining camp, and the new one’s over farmland, levelling will <b>erase the real difference</b>. The better way is to run some of the old pulps again with the new method, and compare the same samples both ways.' },
 			], check: { ask: 'Copper in an old survey has a middle of 10. In the new one it’s 30, over the same rocks. Which is more unusual?', choices: [['40 in the old one', true, 'Four times its middle. In the new one, 60 is only double.'], ['60 in the new one', false, 'Higher, but only double what’s normal there.'], ['They’re the same', false, 'Compare each with its own middle.'], ['You can’t compare them', false, 'You can, once each is judged against its own set.']] }, practice: ['zscore'], tool: 'level' },
 		] },
-		{ title: 'Why elements go where they go', lessons: [
+		{ title: 'Element behaviour', lessons: [
 			{ id: 'families', title: 'Element families', about: 'What each element would rather bond with', parts: [
 				{ text: 'You don’t have to learn a hundred elements one by one. Each one has company it prefers, and there are four kinds.' },
 				{ explore: 'families', start: { family: 'sulphide' } },
@@ -137,7 +137,7 @@ const Lessons = (function () {
 				{ text: 'Look how quickly the compatible one goes. And look how late the other one climbs: the melt has to be nearly used up. That’s why <b>nickel is in the first rocks to form, and lithium in the last</b>. Lithium pegmatites are the final few percent of a big granite.' },
 				{ text: 'It also works as a clock. In one family of rocks, plot nickel against thorium. The high-nickel ones came first, and the high-thorium ones last.' },
 			], check: { ask: 'A melt starts with 5 ppm of an element that no crystal wants. When a quarter of the melt is left, how much is in it?', choices: [['About 20 ppm', true, 'All of it is packed into a quarter of the melt: four times as much.'], ['About 1 ppm', false, 'That’s what happens to one that crystals do want.'], ['5 ppm: it doesn’t react', false, 'It stays put, but the melt around it shrinks.'], ['About 7 ppm', false, 'Think of the same amount squeezed into a quarter of the space.']] }, practice: ['melt'] },
-			{ id: 'carry', title: 'How hot water carries metal', about: 'Salt, sulphur, and why metals part ways', parts: [
+			{ id: 'carry', title: 'Metal transport in fluids', about: 'Salt, sulphur, and why metals part ways', parts: [
 				{ text: 'Metal barely dissolves in plain water, even hot. It needs something to hold on to. In ore fluids there are two main carriers, and <b>which one’s there decides which metals come</b>.' },
 				{ list: ['<b>Chloride,</b> from salt, carries copper, zinc, lead, silver and iron. The saltier and hotter, the more.', '<b>Bisulphide,</b> from dissolved sulphur, carries gold, with arsenic and antimony in the same water.'] },
 				{ explore: 'carry', start: { heat: 300, water: 'salt' } },
@@ -145,7 +145,7 @@ const Lessons = (function () {
 				{ list: ['<b>It cools.</b> Best for copper. That’s why it’s in the hot middle, with zinc outside.', '<b>It boils.</b> The gas leaves with the sulphur, and gold has nothing to hold on to.', '<b>It meets iron.</b> Iron-rich rock grabs the sulphur to make pyrite, and gold drops right there.', '<b>It mixes</b> with cool or fresh water.', '<b>It meets carbon,</b> or anything starved of oxygen. That’s what stops uranium.', '<b>Acid gets used up.</b> Limestone does that, and zinc and lead drop.'] },
 				{ text: 'So the rock beside a vein matters as much as the vein. Ask what it could have done to the water. More on this is in <a href="/guides/mineral-systems/">Mineral Systems</a>.' },
 			], check: { ask: 'Gold sits only where veins cut iron-rich basalt, and not where they cut quartzite. Why?', choices: [['Iron took the sulphur that carried it', true, 'It made pyrite, and the gold had nothing left to ride on.'], ['Basalt has more gold in it', false, 'A few ppb. Not enough to matter.'], ['Quartzite is too hot', false, 'They were side by side, at the same heat.'], ['Gold sinks', false, 'It was dissolved. It dropped when the water changed.']] }, practice: ['carrier'] },
-			{ id: 'acid', title: 'Acid and rust', about: 'Two numbers that decide what moves', parts: [
+			{ id: 'acid', title: 'pH and redox', about: 'Two numbers that decide what moves', parts: [
 				{ text: 'Near the surface, two things about the water run the show. <b>pH</b> is how acid it is. <b>Eh</b> is how rusty: how much oxygen it has to give.' },
 				{ explore: 'acid', start: { acid: 6, rust: 'rusty' } },
 				{ text: 'Uranium is the one to remember. <b>In rusty water, it dissolves and travels for kilometres. When the water’s starved of oxygen, it drops out as pitchblende.</b> A layer of black shale, coal, graphite or oil is a wall that uranium runs into. Iron’s the other way round: it moves when it’s starved, and drops as rust.' },
@@ -154,7 +154,7 @@ const Lessons = (function () {
 				{ heading: 'What pyrite does' },
 				{ text: 'Pyrite in air and water makes sulphuric acid. The pH can fall to 2 or 3, and then copper, zinc and iron all move at once. But limestone nearby eats the acid, and everything drops within metres. So a stream can carry hundreds of ppm of zinc below one deposit, and nothing at all below its twin. The <a href="/guides/environmental-science/">Environmental Science Guide</a> has the other side of that: acid from mine waste.' },
 			], check: { ask: 'Rusty groundwater with a trace of uranium flows into a bed full of old plant bits. What happens?', choices: [['Uranium drops there', true, 'The plants use up the oxygen, and uranium can’t stay dissolved without it.'], ['Uranium speeds up', false, 'It’s the oxygen that kept it moving.'], ['Nothing', false, 'This is how a whole kind of uranium deposit forms.'], ['Iron rusts', false, 'The opposite: rust dissolves when the oxygen runs out.']] }, practice: ['moves'] },
-			{ id: 'sticky', title: 'What metals stick to', about: 'Why some samples are high for no good reason', parts: [
+			{ id: 'sticky', title: 'Adsorption', about: 'Why some samples are high for no good reason', parts: [
 				{ text: 'Most metal in soil, streams and lakes isn’t in minerals. It’s <b>stuck to the outside of something</b>: rust, black manganese oxide, clay, or rotted plants. So a sample can be high because there’s metal near, or because it’s stickier than the rest.' },
 				{ explore: 'sticky', start: { acid: 6 } },
 				{ list: ['<b>Rust</b> takes arsenic, lead, copper, zinc and molybdenum.', '<b>Manganese oxide</b> takes cobalt, zinc, barium, nickel and lead. It’s the black skin on stream pebbles.', '<b>Rotted plants</b> take copper, uranium, mercury, gold and lead.', '<b>Clay</b> takes a bit of everything.'] },
@@ -180,7 +180,7 @@ const Lessons = (function () {
 				{ text: 'So always log how deep the rust goes. Grades above and below that line are two different rocks, and a mill treats them differently.' },
 			], check: { ask: 'A gossan runs 40 ppm copper, 900 arsenic, 60 antimony and 25 bismuth. Drill it?', choices: [['Yes: the ones that stay are high', true, 'Low copper is expected. It’s been washed out.'], ['No: there’s no copper', false, 'There wouldn’t be, up here.'], ['No: it’s only rust', false, 'Barren pyrite doesn’t leave antimony and bismuth like that.'], ['Only if zinc is high', false, 'Zinc leaves first of all.']] }, practice: ['gossan'] },
 		] },
-		{ title: 'What rock was it?', lessons: [
+		{ title: 'Rock classification', lessons: [
 			{ id: 'patterns', title: 'Spider and rare earth plots', about: 'What the wiggles mean', parts: [
 				{ text: 'The rare earths, lanthanum to lutetium, are nearly the same as each other, but each is a bit smaller than the last. So any difference between them comes from how the rock formed.' },
 				{ text: 'Raw numbers zigzag, because even-numbered elements are more common everywhere in the universe. So each is <b>divided by the same element in something simple</b>, like a meteorite. What’s left is a smooth line you can read.' },
@@ -190,7 +190,7 @@ const Lessons = (function () {
 				{ text: 'Always say <b>what you divided by, and whose numbers</b>. The same rock looks different against a chondrite and against the mantle. And altered rock can fool you on the left-hand side, because rubidium, barium, potassium and strontium move.' },
 				{ text: 'What’s a chondrite, and why’s it so close to what the Earth was made from? That’s in the <a href="/guides/astronomy/">Astronomy Guide</a>.' },
 			], check: { ask: 'A granite’s rare earths slope down to the right, with a deep dip at europium. What does the dip say?', choices: [['Plagioclase took europium out', true, 'It was left behind, or it crystallised and stayed below.'], ['Garnet was left behind', false, 'That shows as a steep right-hand end.'], ['The lab missed europium', false, 'It’s common, and real, in granite.'], ['It came straight from the mantle', false, 'Those melts have little or no dip.']] }, practice: ['pattern', 'ratio'], tool: 'pattern' },
-			{ id: 'hidden', title: 'Naming a rock that’s been changed', about: 'When silica and alkalis lie', parts: [
+			{ id: 'hidden', title: 'Classifying altered rocks', about: 'When silica and alkalis lie', parts: [
 				{ text: 'Fresh volcanic rock is named with a chart of silica against sodium plus potassium. It’s called <b>TAS</b>, and the <a href="/rock-classifier/">Rock Classifier</a> has it. But all three move easily, so for old or altered rock, <b>that chart names the alteration</b>.' },
 				{ explore: 'hidden', start: { much: 0 } },
 				{ text: 'So use elements that stay. Two ratios do nearly everything:' },
@@ -251,7 +251,7 @@ const Lessons = (function () {
 				{ text: 'Foul bottoms keep their dead plankton, so these are oil and gas source rocks. They’re also what stops uranium and copper. And they’re a trap for you: <b>black shale can have 50 ppm of arsenic, molybdenum and uranium, and 200 of zinc and vanadium, all by itself</b>. A soil line over it looks like a discovery. Check the bedrock map before you stake.' },
 			], check: { ask: 'Zinc, molybdenum, vanadium, arsenic and uranium are all up in soil along a long, straight band. First thought?', choices: [['Black shale underneath', true, 'That set, in a band along the layers, is ordinary for it.'], ['A porphyry copper', false, 'You’d want copper, and a round shape.'], ['Orogenic gold', false, 'Vanadium and uranium don’t belong to it.'], ['The lab', false, 'It wouldn’t follow a line on the ground.']] }, practice: ['foul'], tool: 'enrich' },
 		] },
-		{ title: 'What happened to it?', lessons: [
+		{ title: 'Alteration', lessons: [
 			{ id: 'alteration', title: 'Alteration indexes', about: 'One number for how altered it is', parts: [
 				{ text: 'Around many ore deposits, hot water destroys feldspar. Sodium and calcium wash out, and potassium or magnesium goes in. You can turn that into one number.' },
 				{ list: ['<b>Alteration index</b> (Ishikawa): 100 × (K₂O + MgO) / (K₂O + MgO + Na₂O + CaO). Fresh volcanic rock is about 20 to 65. Near 100, the feldspar’s gone.', '<b>Chlorite index</b> (CCPI): 100 × (MgO + FeO) / (MgO + FeO + Na₂O + K₂O). It’s high for chlorite, pyrite and iron carbonate, and low for sericite.'] },
@@ -261,14 +261,14 @@ const Lessons = (function () {
 				{ text: 'The quickest check of all is <b>sodium by itself</b>. A volcanic rock with under 1% Na₂O has lost its feldspar. On a map, a patch of low sodium can be far bigger than the ore.' },
 				{ text: 'The catch is that these compare amounts, so carbonate can fool them: calcite adds CaO, and pulls the alteration index down in a rock that’s badly altered. Look at the core, too.' },
 			], check: { ask: 'A rhyolite has 0.2% Na₂O, 0.1% CaO, 5% K₂O and 1% MgO. What happened to it?', choices: [['Its feldspar became sericite', true, 'Sodium and calcium are gone, and potassium is high.'], ['Nothing: it’s fresh', false, 'Fresh rhyolite has about 3 or 4% Na₂O.'], ['It became chlorite', false, 'Then MgO would be high, and K₂O low.'], ['Seawater turned it to albite', false, 'That would add sodium.']] }, practice: ['alteration'], tool: 'alteration' },
-			{ id: 'feldspar', title: 'From feldspar to mica, by counting', about: 'The most useful alteration plot there is', parts: [
-				{ text: 'You’ve met the idea in <b>Count atoms, not weight</b>. Now use it. Put sodium over aluminum across, and potassium over aluminum up. Each mineral has one spot, and <b>your rock plots between the minerals it’s made of</b>.' },
+			{ id: 'feldspar', title: 'Molar element ratios', about: 'The most useful alteration plot there is', parts: [
+				{ text: 'You’ve met the idea in <b>Molar proportions</b>. Now use it. Put sodium over aluminum across, and potassium over aluminum up. Each mineral has one spot, and <b>your rock plots between the minerals it’s made of</b>.' },
 				{ explore: 'molar', start: { mica: 0, clay: 0 } },
 				{ list: ['<b>Near the top line:</b> it’s all feldspar. Fresh, or altered to more feldspar.', '<b>K/Al of a third, with no sodium:</b> all white mica. Sericite, or phyllic.', '<b>Down to zero:</b> kaolin, pyrophyllite or chlorite. Acid was here.', '<b>Up towards 1:</b> new potassium feldspar or biotite. The potassic middle of a porphyry.', '<b>Out along the bottom towards 1:</b> albite.'] },
 				{ text: 'It beats an alteration index in three ways. Carbonate and quartz don’t change it. It works for sediments and granites, not just lava. And it needs only three elements, all of which <b>four-acid</b> gets.' },
 				{ text: 'It can’t see everything. Chlorite and kaolin land on the same spot, so add magnesium over aluminum to tell them apart. And with aqua regia, the aluminum’s only what dissolved, so don’t use it.' },
 			], check: { ask: 'A porphyry sample has K/Al of 0.33 and Na/Al of 0.02. What’s it altered to?', choices: [['White mica', true, 'A third, with no sodium left.'], ['Potassium feldspar', false, 'That heads for 1.'], ['Kaolin', false, 'That heads for 0.'], ['Nothing: it’s fresh', false, 'Fresh rock still has its sodium.']] }, practice: ['spot'], tool: 'molar' },
-			{ id: 'carbonate', title: 'How much carbonate?', about: 'A cheap arrow towards gold', parts: [
+			{ id: 'carbonate', title: 'Carbonate alteration', about: 'A cheap arrow towards gold', parts: [
 				{ text: 'The fluid that makes orogenic gold is full of carbon dioxide. It soaks into the wall rock and turns its calcium, then its iron and magnesium, into carbonate. <b>The closer to the vein, the further it got.</b>' },
 				{ text: 'Count atoms again. CO₂ over CaO is 1 when every calcium is in calcite.' },
 				{ explore: 'carbonate', start: { gas: 4, ca: 8 } },
@@ -286,8 +286,8 @@ const Lessons = (function () {
 				{ text: 'It all rests on picking the right fresh rock. If the “fresh” sample came from another layer, every answer is wrong, and they’ll look fine. Use the ratios from <b>What moves and what stays</b> to check they match first.' },
 			], check: { ask: 'TiO₂ went from 0.8% to 1.0%, and nothing moved it. What happened to the rock?', choices: [['It lost 20% of its mass', true, '0.8 / 1.0 = 0.8, so 100 g became 80 g.'], ['It gained 25% of its mass', false, 'It got richer in what stayed, so something else left.'], ['Titanium was added', false, 'We said it stayed.'], ['Nothing changed', false, 'Then TiO₂ would be the same.']] }, practice: ['gain'], tool: 'gains' },
 		] },
-		{ title: 'Isotopes and old fluids', lessons: [
-			{ id: 'heavy', title: 'Heavy and light', about: 'What δ means, and why it’s worth paying for', parts: [
+		{ title: 'Isotopes and fluid inclusions', lessons: [
+			{ id: 'heavy', title: 'Stable isotope basics', about: 'What δ means, and why it’s worth paying for', parts: [
 				{ text: 'Atoms of one element can have different weights. Sulphur comes mostly as 32, with a few percent of 34. They do the same chemistry, <b>almost</b>. The light one moves and reacts a tiny bit faster. So each time sulphur goes through something, the mix shifts, and the shift remembers what happened.' },
 				{ text: 'The shifts are tiny, so they’re written as parts per thousand away from a standard. That’s <b>delta, δ</b>, and the sign for it is ‰, called per mil.' },
 				{ explore: 'heavy', start: { ratio: 45 } },
@@ -296,7 +296,7 @@ const Lessons = (function () {
 				{ text: 'The colder it is, the more two things differ. Hot things shake too hard to be choosy. <b>So big gaps mean cold, and life.</b> And the heavy one goes where the bonds are stiffest: quartz over magnetite, sulphate over sulphide.' },
 				{ text: 'These are the <b>stable</b> isotopes. They don’t decay. The ones that do are clocks, and they get their own lesson.' },
 			], check: { ask: 'Two pyrites have δ³⁴S of +2‰ and −25‰. Which one has more heavy sulphur?', choices: [['The one at +2', true, 'Higher is heavier.'], ['The one at −25', false, 'Minus means it has less of the heavy one than the standard.'], ['The same', false, 'They’re 27 parts in a thousand apart. That’s a lot.'], ['It depends on the mineral', false, 'Delta already compares like with like.']] }, practice: ['delta'] },
-			{ id: 'sulphur', title: 'Where the sulphur came from', about: 'Magma, seawater or bacteria', parts: [
+			{ id: 'sulphur', title: 'Sulphur isotopes', about: 'Magma, seawater or bacteria', parts: [
 				{ text: 'No sulphur, no sulphide ore. There are three big supplies, and each has its own δ³⁴S.' },
 				{ explore: 'sulphur', start: { delta: 2 } },
 				{ list: ['<b>Magma:</b> about 0, give or take 2 or 3.', '<b>Seawater sulphate:</b> +21 today. It’s been from about +10 to +35 over the last half billion years.', '<b>Bacteria</b> living in mud make sulphide that’s 20 to 50 lighter than the sulphate they ate, so it’s often well below zero. But if they use up every bit, the last of it is heavy.'] },
@@ -304,7 +304,7 @@ const Lessons = (function () {
 				{ heading: 'Be careful' },
 				{ list: ['<b>Zero doesn’t prove magma.</b> A mix of +20 and −20 averages zero.', '<b>One number is nothing.</b> Do ten, from different stages, and look at the spread.', '<b>If the fluid turned rusty,</b> sulphide drops 5 to 10 lighter than it started. Some rich gold shows this.'] },
 			], check: { ask: 'Pyrite in a sediment-hosted zinc deposit runs from −30 to −5‰. Where’s that sulphur from?', choices: [['Bacteria in the mud', true, 'Light, and all over the place. Magma is neither.'], ['Magma', false, 'That sits close to zero.'], ['Straight from seawater', false, 'That’s heavy, about +20.'], ['A meteorite', false, 'Zero is a meteorite.']] }, practice: ['source'], tool: 'sulphur' },
-			{ id: 'thermometer', title: 'Two minerals, one temperature', about: 'How hot was it?', parts: [
+			{ id: 'thermometer', title: 'Isotope geothermometry', about: 'How hot was it?', parts: [
 				{ text: 'When two sulphides grow side by side, they split the sulphur between them. Pyrite takes the most heavy, then sphalerite, then galena. <b>The gap depends only on temperature.</b> So measure two, and you have a thermometer that’s been sitting in the rock for a billion years.' },
 				{ explore: 'thermometer', start: { pair: 'galena', gap: 2.6 } },
 				{ text: 'For sphalerite and galena, the sum is <b>T = √(730,000 / gap)</b>, in kelvins. Take 273 off for Celsius. Pressure doesn’t matter, which is rare for a rock thermometer.' },
@@ -312,7 +312,7 @@ const Lessons = (function () {
 				{ list: ['<b>They didn’t grow together.</b> Look for straight, touching edges, and no veins of one in the other.', '<b>The order’s wrong.</b> Galena should be lightest. If it isn’t, stop.', '<b>You drilled a mix.</b> A bit of pyrite in the galena is enough to spoil it.', '<b>It’s been cooked since.</b> Then it tells you about that.'] },
 				{ text: 'Even when it’s right, it’s good to about ±20 or 30 degrees. Check it against bubbles of fluid, or the minerals themselves. Two ways that agree beat one that’s precise.' },
 			], check: { ask: 'Sphalerite is +4.0‰ and galena is +5.5‰, side by side. What’s the temperature?', choices: [['You can’t say: they’re the wrong way round', true, 'Galena should be lighter. They didn’t grow together.'], ['About 420 °C', false, 'The gap’s 1.5, but it’s backwards.'], ['Very cold', false, 'No temperature gives this order.'], ['0 °C', false, 'The sum has nothing to say here.']] }, practice: ['heat'], tool: 'sulphur' },
-			{ id: 'waters', title: 'Whose water was it?', about: 'Rain, sea, magma or rock', parts: [
+			{ id: 'waters', title: 'Oxygen and hydrogen isotopes', about: 'Rain, sea, magma or rock', parts: [
 				{ text: 'Water has two elements, so it carries two isotope numbers: oxygen and hydrogen. Plot one against the other, and waters from different places sit in different spots.' },
 				{ explore: 'waters', start: { which: 'snow' } },
 				{ text: 'Rain and snow all fall on one line: <b>δD = 8 × δ¹⁸O + 10</b>. The colder and the farther inland, the lower down it. Prairie snow in January is a long way down, and rain on the coast is near the top. That’s also how people can tell where a well’s water fell.' },
@@ -321,7 +321,7 @@ const Lessons = (function () {
 				{ list: ['<b>Quartz veins of orogenic gold</b> are heavy, about +10 to +16, and hardly change for kilometres down.', '<b>Epithermal veins</b> made from rain are light: often under +5.', '<b>Rock around a hot spring or a massive sulphide</b> gets reset. A map of δ¹⁸O shows where the hot water went, in rock that looks untouched.'] },
 				{ text: 'That last one has found ore. But every sample costs a hundred dollars or so, and hydrogen in clays can swap again with later rain. So test the idea on ten before you pay for two hundred.' },
 			], check: { ask: 'Clay from an old vein plots right on the rain line. What made it?', choices: [['Rainwater, heated underground', true, 'Or it swapped with later rain. Check if the quartz says the same.'], ['Magma', false, 'That sits in its own box, off the line.'], ['Seawater', false, 'That’s at zero and zero.'], ['A meteorite', false, 'The word is meteoric, and it means rain.']] }, practice: ['water'] },
-			{ id: 'clock', title: 'Isotopes that keep time', about: 'Clocks, and fingerprints of old crust', parts: [
+			{ id: 'clock', title: 'Radiogenic isotopes', about: 'Clocks, and fingerprints of old crust', parts: [
 				{ text: 'Some atoms decay at a steady rate, whatever you do to them. If a crystal lets the parent in, keeps the daughter out, and then locks shut, <b>counting both tells you when it locked</b>.' },
 				{ explore: 'clock', start: { age: 1800 } },
 				{ list: ['<b>Uranium to lead, in zircon:</b> when the magma froze. The best there is, often to within a million years or two.', '<b>Rhenium to osmium, in molybdenite:</b> when the ore came. It dates the metal itself.', '<b>Potassium to argon, in mica:</b> when it last cooled below about 300 to 400 °C.', '<b>Uranium to lead, in pitchblende:</b> when uranium dropped. It leaks, so expect a smear of ages, with the oldest closest to true.'] },
@@ -349,7 +349,7 @@ const Lessons = (function () {
 				{ text: 'The bubble temperature is a minimum. Deep down, the true one can be 50 to 100 degrees more, because pressure keeps the gas squeezed in.' },
 			], check: { ask: 'Bubbles in vein quartz: ice melts at −3 °C, and each has a blob of carbon dioxide in it. What do they fit?', choices: [['Orogenic gold', true, 'About 5% salt, with carbon dioxide.'], ['Porphyry copper', false, 'That’s 30% salt or more.'], ['Limestone zinc-lead', false, 'That’s very salty: −15 or lower.'], ['Rainwater', false, 'Fresh water melts at 0.']] }, practice: ['fluid'], tool: 'salt' },
 		] },
-		{ title: 'Out sampling', lessons: [
+		{ title: 'Surface surveys', lessons: [
 			{ id: 'survey', title: 'Planning a survey', about: 'What to take, how close, and what to write down', parts: [
 				{ text: 'The cheapest mistake to fix is one on paper. Before you take a sample, answer four questions: <b>what am I looking for, how big is its halo, what moved it, and what did it land in?</b>' },
 				{ explore: 'spacing', start: { gap: 400, target: 300 } },
@@ -359,7 +359,7 @@ const Lessons = (function () {
 				{ heading: 'Write down at every spot' },
 				{ text: 'Where, how deep, which layer, colour, wet or dry, slope, what’s growing, and anything people have done: roads, old trenches, culverts, burnt ground. <b>When one comes back high, that note’s what tells you if it’s real.</b> And no rings, no sunscreen, no galvanized shovel. They’ve got gold, zinc oxide and zinc on them.' },
 			], check: { ask: 'A halo is 200 m long. Lines are 400 m apart. What’s the chance you cross it?', choices: [['Half', true, '200 out of 400.'], ['Certain', false, 'Only once lines are 200 m apart or closer.'], ['A quarter', false, '200 is half of 400.'], ['None', false, 'You might get lucky, and half the time you will.']] }, practice: ['plan'] },
-			{ id: 'soil', title: 'Which layer to dig for', about: 'Reading a soil pit', parts: [
+			{ id: 'soil', title: 'Soil horizons', about: 'Reading a soil pit', parts: [
 				{ text: 'Soil isn’t a pile of dirt. It’s layers, and each one holds metal differently. <b>If half your samples are from one layer and half from another, you’ve mapped your digging.</b>' },
 				{ explore: 'profile', start: { where: 'forest' } },
 				{ list: ['<b>Humus (Ah):</b> what trees pulled up and dropped. Good where cover is thick. Noisy.', '<b>Leached (Ae):</b> pale grey and washed out. Never sample it by mistake.', '<b>B:</b> rusty or brown. The usual one.', '<b>C:</b> the parent, hardly changed. Usually till here. The best of all, if you can reach it.'] },
@@ -388,7 +388,7 @@ const Lessons = (function () {
 				{ list: ['<b>Always scale to the same weight.</b> 12 grains from 8 kg is 15 in 10 kg.', '<b>Know the ice direction,</b> and that it may have changed. Two directions give a fan, not a ribbon.', '<b>Get under the weathering.</b> Near the top, sulphides rot and set tiny sharp grains free, wherever they came from.', '<b>Be sure it’s till.</b> In an esker, the gold came by water, from who knows where.'] },
 				{ text: 'The same trick finds other things: chalcopyrite, scheelite, chromite, and the garnets that lead to diamonds. How shape changes with distance is a rule of thumb, though. Small grains keep their shape longer, so <b>compare with till over something known</b>.' },
 			], check: { ask: 'Site A: 40 rounded grains. Site B: 14 grains, 10 of them sharp. Both from 10 kg. Where do you go up-ice from first?', choices: [['B', true, 'Sharp grains haven’t come far.'], ['A', false, 'More gold, but it’s travelled. The source could be kilometres off.'], ['Neither', false, 'B is a good result.'], ['Halfway between', false, 'Follow the ice, not the map’s middle.']] }, practice: ['graincount'], tool: 'grains' },
-			{ id: 'lakes', title: 'Lake mud', about: 'How the Shield was sampled, for free', parts: [
+			{ id: 'lakes', title: 'Lake sediment', about: 'How the Shield was sampled, for free', parts: [
 				{ text: 'The Shield has more lakes than creeks, and each lake’s mud is the sum of what drains into it. So from the 1970s on, a helicopter would land on a small lake, drop a tube in the middle, and be gone in two minutes. <b>Much of northern Saskatchewan has one sample about every 13 square kilometres</b>, and it’s free to download from the federal government.' },
 				{ list: ['<b>Take the brown jelly</b> from the deep middle, not sand from the shore.', '<b>Small lakes.</b> Big ones are stirred together and thinned out.', '<b>The water too.</b> It’s good for uranium and fluoride, and for pH.'] },
 				{ heading: 'The big trap' },
@@ -418,7 +418,7 @@ const Lessons = (function () {
 				{ text: 'Sometimes. Above the <b>Phoenix</b> uranium deposit, about 400 m down, a student at Ottawa got uranium, lead, cobalt, nickel, molybdenum and tungsten in the humus, and uranium, tungsten and arsenic in the B horizon. Elsewhere it’s shown nothing. The signal’s so thin that a road, a fire or a change of soil can make one just as big. Never drill on it alone.' },
 			], check: { ask: 'You’re over 80 m of sand that was washed in after the ore formed. Which digestion of the soil has the best chance?', choices: [['A weak leach', true, 'It takes only what’s stuck on the grains, and that’s all that could have come up.'], ['Four-acid', false, 'It measures the sand, and the sand’s from somewhere else.'], ['Fusion', false, 'Even more of the sand.'], ['Fire assay', false, 'For gold in rock. Not for this.']] }, practice: ['gentle'] },
 		] },
-		{ title: 'Finding ore', lessons: [
+		{ title: 'Anomalies and vectors', lessons: [
 			{ id: 'background', title: 'Background and anomalies', about: 'How high is high?', parts: [
 				{ text: '<b>Background</b> is what’s normal here. An <b>anomaly</b> is what isn’t. You can’t have the second without the first, and there’s no number for it in a book: 80 ppm nickel is odd in granite, and low in ultramafic rock.' },
 				{ explore: 'line', start: { cut: 60, logs: '' } },
@@ -434,7 +434,7 @@ const Lessons = (function () {
 				{ list: ['<b>One element alone proves little.</b> Arsenic is high in plenty of black shale. Look for the set.', '<b>Look for what’s missing.</b> Gold and arsenic without copper, lead or zinc is a different deposit from gold with all of them.', '<b>Ratios can show direction.</b> Zinc over copper goes up as you move away from the hot middle of a massive sulphide.'] },
 				{ text: 'These are the usual sets. Real deposits vary, so <b>the best guide is a known one nearby</b>: sample across it, and see what shows up.' },
 			], check: { ask: 'Arsenic, antimony, mercury and thallium are up, with some gold, and base metals are low. Best match?', choices: [['Carlin-type gold', true, 'That’s its set, and it has hardly any base metals.'], ['Porphyry copper', false, 'You’d expect copper and molybdenum.'], ['Magmatic nickel-copper', false, 'You’d expect nickel, copper and platinum.'], ['Volcanic massive sulphide', false, 'You’d expect zinc and copper.']] }, practice: ['deposit'] },
-			{ id: 'closer', title: 'Getting warmer', about: 'Turning numbers into a direction', parts: [
+			{ id: 'closer', title: 'Vectoring', about: 'Turning numbers into a direction', parts: [
 				{ text: 'You’ve drilled three holes and missed. Were you close? <b>A hole that misses isn’t empty.</b> It’s in the halo or it isn’t, and near one side or the other. A number that changes steadily towards ore is called a <b>vector</b>.' },
 				{ explore: 'closer', start: { at: 500 } },
 				{ text: 'A ratio beats a single metal, because both get thinned by the same quartz. And ratios keep changing after the grades have faded away.' },
@@ -444,7 +444,7 @@ const Lessons = (function () {
 				{ text: 'And remember it might be folded, faulted or upside down since. The arrow points to where the ore was.' },
 			], check: { ask: 'Zn/(Zn + Cu) × 100 is 95 in the west hole, 80 in the middle, and 60 in the east. Which way’s the hot centre?', choices: [['East', true, 'Copper’s share is growing that way.'], ['West', false, 'That’s where zinc leads by most: the cool edge.'], ['Under the middle hole', false, 'It keeps falling past there.'], ['You can’t tell', false, 'Three in a row, all one way. That’s an arrow.']] }, practice: ['warmer'] },
 		] },
-		{ title: 'What’s it worth?', lessons: [
+		{ title: 'Drill results and grade', lessons: [
 			{ id: 'intercepts', title: 'Drill intercepts', about: 'What “12 m at 3 g/t” hides', parts: [
 				{ text: 'An intercept boils a lot of assays down to one line. To average them, <b>weight each by its length</b>: grade times metres, added up, then divided by all the metres.' },
 				{ text: 'Say 1 m runs 10 g/t, and the next 3 m run 2. That’s (10 + 6) / 4 = 4 g/t. The plain average of 10 and 2 is 6, and it’s wrong.' },
@@ -464,7 +464,7 @@ const Lessons = (function () {
 				{ list: ['<b>Each metal by itself,</b> right beside the equivalent. If they aren’t there, be suspicious.', '<b>The prices.</b> Last week’s record high, or something sensible?', '<b>The recoveries.</b> “Assumed 100%” means it’s only a value, not an equivalent.', '<b>Which metal’s doing the work?</b> One company got 0.93% “copper equivalent” out of rock with 0.05% copper.', '<b>Would a mill really get them all?</b> Copper in chalcopyrite and rare earths in apatite don’t come out of the same tank.'] },
 				{ text: 'In Canada, the rules want the grade of every metal, and the prices, recoveries and other things behind the sum. More on that is in the <a href="/guides/reporting/">Reporting Guide</a>.' },
 			], check: { ask: 'A release says “52 m of 1.1% CuEq”, and nothing else. What do you ask?', choices: [['What each metal ran', true, 'And at what prices and recoveries. Without that, it’s only a headline.'], ['How deep it was', false, 'Good to know, but it won’t tell you what’s in the rock.'], ['Nothing: 1.1% is good', false, 'It might be 0.1% copper and a lot of hope.'], ['Which lab they used', false, 'Later. First, find out what they found.']] }, practice: ['worth'], tool: 'equivalent' },
-			{ id: 'tenor', title: 'How rich is the sulphide?', about: 'Grade is about the hole. Tenor is about the magma', parts: [
+			{ id: 'tenor', title: 'Nickel tenor', about: 'Grade is about the hole. Tenor is about the magma', parts: [
 				{ text: 'A hole hits 0.4% nickel. Is it worth following? It depends on <b>why</b> it’s only 0.4. If it’s a sprinkle of rich sulphide, then a puddle of the same stuff nearby is ore. If it’s a lot of poor sulphide, no puddle will ever help.' },
 				{ text: 'So imagine squeezing out all the rock. What’s left is pure sulphide, and its nickel is the <b>tenor</b>. In nickel ore, the sulphides together are about 36% sulphur. So:' },
 				{ text: '<b>Tenor = nickel × 35.7 / sulphur.</b>' },
@@ -474,7 +474,7 @@ const Lessons = (function () {
 				{ list: ['<b>With under about 1% sulphur.</b> Nickel in olivine takes over. Take off about 0.1 to 0.2% first, or don’t bother.', '<b>With pyrite about.</b> It’s 53% sulphur, so it throws the sum off.', '<b>In rusty rock.</b> The sulphur’s gone, and the answer goes through the roof.'] },
 				{ text: 'The idea works elsewhere. Gold over sulphur or arsenic tells you if gold rides with sulphide, and gold over copper tells one part of a porphyry from another.' },
 			], check: { ask: 'Hole 1: 1.5% nickel, 30% sulphur. Hole 2: 0.6% nickel, 3% sulphur. Which one do you follow?', choices: [['Hole 2', true, 'Its sulphide runs about 7% nickel. A puddle of that is ore.'], ['Hole 1', false, 'It’s nearly solid sulphide already, and only makes 1.8%.'], ['Both the same', false, 'Work out the tenor: 1.8 against 7.1.'], ['Neither', false, 'Hole 2 is a good sign.']] }, practice: ['pure'], tool: 'tenor' },
-			{ id: 'spoilers', title: 'What a smelter won’t want', about: 'Elements that can sink a good grade', parts: [
+			{ id: 'spoilers', title: 'Penalty elements', about: 'Elements that can sink a good grade', parts: [
 				{ text: 'Mines don’t sell metal. They sell <b>concentrate</b>: a grey sand that’s a quarter copper or half zinc. The smelter that buys it has to do something with whatever else is in there. If that’s nasty, it charges you, or says no.' },
 				{ list: ['<b>Arsenic.</b> The big one. In copper concentrate, charges often start around 0.2%, and China has long barred anything over 0.5%.', '<b>Mercury.</b> Goes up the stack. Limits are very low.', '<b>Antimony and bismuth.</b> They make copper brittle.', '<b>Fluorine and chlorine.</b> They eat the acid plant.', '<b>Cadmium.</b> Comes with zinc, always.', '<b>Uranium and thorium.</b> Now it’s a radioactive cargo.', '<b>Talc and other magnesium minerals,</b> in nickel. They float along with the sulphide and gum up the furnace.'] },
 				{ heading: 'Why it’s your problem' },
@@ -484,8 +484,8 @@ const Lessons = (function () {
 				{ text: 'And some extras are a gift: gold and silver in copper, cobalt in nickel, germanium and indium in zinc.' },
 			], check: { ask: 'Two copper deposits, same grade and size. One’s chalcopyrite, and the other’s enargite. Which would you rather have?', choices: [['Chalcopyrite', true, 'Enargite is a fifth arsenic, and you can’t part it from the copper.'], ['Enargite: it has more copper', false, 'It does, 48% against 35. But nobody wants to buy it.'], ['No difference', false, 'One can be sold, and the other may not be.'], ['Whichever is deeper', false, 'Deeper costs more, too.']] }, practice: ['spoiler'] },
 		] },
-		{ title: 'A pile of data', lessons: [
-			{ id: 'shape', title: 'Boxes and percentiles', about: 'Seeing a thousand samples at once', parts: [
+		{ title: 'Working with data', lessons: [
+			{ id: 'shape', title: 'Exploring data', about: 'Seeing a thousand samples at once', parts: [
 				{ text: 'Never start with the average. Start with a picture of <b>all of them</b>. Then you’ll see the two rock types, the bad batch, and the ten that matter, before a sum can hide them.' },
 				{ explore: 'boxes', start: { logs: '' } },
 				{ list: ['<b>The box</b> is the middle half.', '<b>The line in it</b> is the median: half above, half below.', '<b>The whiskers</b> reach out to what’s still ordinary: no more than one and a half boxes away.', '<b>The dots</b> are past that. They’re called outliers. It doesn’t mean wrong. In exploration, it may mean good.'] },
@@ -495,16 +495,16 @@ const Lessons = (function () {
 				{ heading: 'One more: the probability plot' },
 				{ text: 'Plot each value against its percentile, on a scale made so that a bell curve comes out as a straight line. If yours has a <b>bend</b>, there are two crowds mixed together, and the bend is about where one takes over from the other. It’s the best place to put a line between background and not. The <a href="/guides/statistics/">Statistics Guide</a> goes deeper.' },
 			], check: { ask: 'You take the 98th percentile of 500 soils and call those anomalies. How many will you get?', choices: [['10, whatever the ground’s like', true, 'It’s 2% of 500. Even a gravel pit would give you 10.'], ['Only the real ones', false, 'A percentile can’t tell real from not.'], ['None, if it’s barren', false, 'There’s always a top 2%.'], ['98', false, 'It’s the share below the line, and there are 500.']] }, practice: ['box'], tool: 'background' },
-			{ id: 'closure', title: 'Adding to 100 plays tricks', about: 'Why everything seems linked to silica', parts: [
+			{ id: 'closure', title: 'Compositional data', about: 'Why everything seems linked to silica', parts: [
 				{ text: 'If a rock’s 90% quartz, there’s room for 10% of anything else. If it’s 50%, there’s room for 50. So as silica goes up, <b>everything else goes down together, even if they’ve nothing to do with each other</b>. That’s called closure.' },
 				{ explore: 'closure', start: { quartz: 40 } },
 				{ text: 'It fools people daily. Plot any two oxides from sandstone, and they’ll line up beautifully. It isn’t chemistry. It’s arithmetic. And two trace metals can look like friends only because quartz veins water both down.' },
 				{ heading: 'Three ways out' },
 				{ list: ['<b>Use ratios.</b> Al₂O₃/TiO₂ doesn’t care how much quartz there is.', '<b>Divide by something that stays put.</b> Then a straight line means what it says.', '<b>Use log-ratios.</b> Divide each element by the middle of them all, and take the log. It’s called <b>CLR</b>, from a Scottish statistician named Aitchison, in the 1980s.'] },
-				{ text: 'You don’t have to do it by hand. The tool <b>What travels together</b> has a switch for it. The rule is: <b>before you believe a link between two elements, see if it’s still there with CLR on</b>.' },
+				{ text: 'You don’t have to do it by hand. The tool <b>Correlation and principal components</b> has a switch for it. The rule is: <b>before you believe a link between two elements, see if it’s still there with CLR on</b>.' },
 				{ text: 'A trap on the other side: don’t plot A/C against B/C, and get excited. The C in both makes a line by itself, even out of random numbers.' },
 			], check: { ask: 'In a set of quartz-veined samples, arsenic and zirconium both fall as silica rises. Are they linked?', choices: [['Not from this: quartz waters both down', true, 'Check their ratio. If it’s all over the place, they aren’t.'], ['Yes: they fall together', false, 'So would any two things.'], ['Yes: arsenic is in zircon', false, 'It isn’t.'], ['No: two metals never are', false, 'Often they are. This just doesn’t show it.']] }, practice: ['trick'], tool: 'together' },
-			{ id: 'together', title: 'What travels together', about: 'Letting 40 elements sort themselves', parts: [
+			{ id: 'together', title: 'Correlation and principal components', about: 'Letting 40 elements sort themselves', parts: [
 				{ text: 'Forty elements make 780 pairs. You can’t plot them all. But they aren’t forty separate stories. They move in <b>gangs</b>: clay elements, mafic ones, zircon’s crowd, and with luck, the ore.' },
 				{ text: 'Start with a <b>correlation</b> table. It gives each pair a number from −1 to 1. Use <b>Spearman’s</b>, which goes by rank, so that one bonanza assay can’t fake a link.' },
 				{ list: ['<b>Over about 0.7:</b> they’re in the same mineral, or came together.', '<b>Near 0:</b> strangers.', '<b>Under −0.5:</b> one’s in what the other isn’t.'] },
@@ -526,7 +526,7 @@ const Lessons = (function () {
 				{ text: 'Lay it over the geology and the glacial map. Most anomalies are a rock type you already knew about. The one that isn’t is yours.' },
 			], check: { ask: 'One huge number makes the rest of the map all one colour. What’s the fix?', choices: [['Colour by percentiles', true, 'Then the top few stand out, however big they are.'], ['Delete the big one', false, 'It might be the best sample you’ll ever take.'], ['Use more colours', false, 'They’d all still be used up by the one.'], ['Contour it', false, 'You’d get one bull’s-eye.']] }, practice: ['mapping'] },
 		] },
-		{ title: 'Saskatchewan, and doubt', lessons: [
+		{ title: 'Saskatchewan and interpretation', lessons: [
 			{ id: 'sandstone', title: 'Sandstone above uranium', about: 'How the Athabasca gives itself away', parts: [
 				{ text: 'The richest uranium in the world sits at the bottom of the Athabasca Basin, under up to 800 m or more of sandstone that’s nearly all quartz. That’s a gift. <b>In such clean rock, anything that came through shows.</b>' },
 				{ text: 'Ordinary sandstone there has about 1.1% Al₂O₃, 0.1% K₂O, 100 ppm zirconium and 43 ppm boron. That’s the middle of thousands of samples. The aluminum’s in clay. So the sum is easy: work out which clay.' },
@@ -537,7 +537,7 @@ const Lessons = (function () {
 				{ list: ['<b>Two digestions:</b> four-acid for the clays, and a weak one for uranium that moved.', '<b>Lead isotopes.</b>', '<b>Uranium over thorium.</b> Thorium sits in old heavy minerals. High U/Th is uranium that came later.', '<b>Nickel, cobalt, arsenic, molybdenum, copper and lead.</b> Some deposits have plenty, and some have next to none.', '<b>Short-wave infrared</b> on every box. It reads the clays for free.'] },
 				{ text: 'Take a composite: chips every metre or so, over 10 m, down the whole hole. One sample from one spot tells you about that spot. The whole system’s in <a href="/guides/mineral-systems/">Mineral Systems</a>.' },
 			], check: { ask: 'Sandstone at 200 m has 700 ppm boron. The unconformity’s at 500 m. What do you make of it?', choices: [['Something came up through here', true, 'It’s about sixteen times ordinary, 300 m above where ore would be.'], ['It’s ordinary', false, 'The middle is about 43.'], ['The uranium’s at 200 m', false, 'Boron rises far above it. That’s what makes it useful.'], ['Seawater soaked it', false, 'This sandstone was laid down by rivers.']] }, practice: ['clays'], tool: 'clays' },
-			{ id: 'brine', title: 'Salt, potash and lithium water', about: 'Geochemistry under the wheat', parts: [
+			{ id: 'brine', title: 'Potash and brine geochemistry', about: 'Geochemistry under the wheat', parts: [
 				{ text: 'The south has no outcrop to speak of. But it has the world’s biggest potash, and old seawater that’s been stewing for 380 million years.' },
 				{ heading: 'Potash, in two units' },
 				{ text: 'Potash grades are written as <b>K₂O</b>, though there’s no K₂O in the mine. It’s sylvite, KCl. Multiply by 1.58. So 25% K₂O is about 40% sylvite, and the rest is mostly salt. Two things spoil it: <b>clay</b>, and <b>carnallite</b>, which has magnesium in it and soaks up water. So watch insolubles and MgCl₂.' },
@@ -556,7 +556,7 @@ const Lessons = (function () {
 				{ list: ['<b>The provincial assessment files:</b> what companies drilled, sampled and gave up on. Decades of it.', '<b>The Mineral Deposits Index:</b> every known showing.', '<b>The federal geochemical surveys:</b> lakes, streams and till.', '<b>GeoAtlas:</b> the province’s map, with most of this on it.'] },
 				{ text: 'A good week’s work is to take one map sheet, pull everything on it, level it, and see what’s left over. It costs nothing, and people have found ground worth staking that way.' },
 			], check: { ask: 'You’ve no budget, and want to look for uranium in the north. Where do you start?', choices: [['Free lake sediment data, with its LOI', true, 'And check for the newer re-analysis first.'], ['Flying up with a shovel', false, 'Know where to dig first.'], ['Buying a gun-type XRF', false, 'It’s thousands of dollars, and its limits for uranium are poor.'], ['Drilling', false, 'You said no budget.']] }, practice: ['place'] },
-			{ id: 'doubt', title: 'Six ways to fool yourself', about: 'Before you call the boss', parts: [
+			{ id: 'doubt', title: 'Common pitfalls', about: 'Before you call the boss', parts: [
 				{ text: 'You’ve got a map with a red spot on it. Go through these before you tell anyone.' },
 				{ list: ['<b>Is it the rock?</b> Nickel over ultramafic, copper over basalt, everything over black shale. Level by rock type and look again.', '<b>Is it the sample?</b> More clay, more rust, more plants. Compare with aluminum, iron, manganese and LOI.', '<b>Is it the lab?</b> One batch, one day, one survey. Colour the map by batch.', '<b>Is it people?</b> Roads, old mines, power lines, shotgun pellets, treated wood, a culvert.', '<b>Is it chance?</b> With 50 elements and 100 samples, some will line up by luck. Ask for two or three that belong together.', '<b>Did you want it?</b> The strongest one. Ask what you’d say if someone else showed you this.'] },
 				{ heading: 'Then try to kill it' },
@@ -565,8 +565,8 @@ const Lessons = (function () {
 				{ list: ['It <b>can’t prove there’s nothing there</b>. Only that this method, here, didn’t see it.', 'It <b>can’t tell you the size</b> of an ore body from a soil number.', 'It <b>can’t fix a bad sample</b>. No sum ever has.'] },
 				{ text: 'Write it all down with the reasons, the ones against as well as for. The next person will thank you. It’s often you.' },
 			], check: { ask: 'Lead is sky-high in one soil sample beside an old cutline, and nothing else is up. What’s your first move?', choices: [['Go back and take it again', true, 'And look for shotgun pellets, or an old battery.'], ['Stake it', false, 'One element, one sample, near people.'], ['Drill it', false, 'Dig first. It’s cheaper.'], ['Throw it out', false, 'It might be real. Ten minutes with a shovel will tell you.']] }, practice: ['fooled'] },
-			{ id: 'words', title: 'The words', about: 'Look any of them up', parts: [
-				{ text: 'Geochemists like long names for simple things. <b>Lithophile</b> means it likes rock. <b>Supergene</b> means from above. <b>Meteoric</b> means rain. They’re all in the tool called <b>The words</b>, with what each one means and why it matters.' },
+			{ id: 'words', title: 'Terminology', about: 'Look any of them up', parts: [
+				{ text: 'Geochemists like long names for simple things. <b>Lithophile</b> means it likes rock. <b>Supergene</b> means from above. <b>Meteoric</b> means rain. They’re all in the tool called <b>Terminology</b>, with what each one means and why it matters.' },
 				{ heading: 'Some that get mixed up' },
 				{ list: ['<b>Accurate</b> is right. <b>Precise</b> is the same every time. You can have either without the other.', '<b>Grade</b> is how much metal’s in the rock. <b>Tenor</b> is how much is in the sulphide.', '<b>Partial</b> digestions leave rock behind on purpose. <b>Near-total</b> ones try not to, and still miss some.', '<b>Compatible</b> goes into crystals. <b>Incompatible</b> stays in the melt.', '<b>Mobile</b> moves in water. That’s not the same as incompatible: thorium is incompatible, and hardly moves at all.', '<b>Halo</b> is around ore. <b>Train</b> is dragged off to one side.', '<b>Anomaly</b> isn’t ore. It’s a reason to go and look.'] },
 				{ text: 'If you’re writing for people who don’t do this, use the plain one. They’ll trust you more, not less.' },

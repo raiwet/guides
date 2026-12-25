@@ -6,7 +6,7 @@
 //   practice, tool       the kinds of problem, and the tool, that go with it
 const Lessons = (function () {
 	const PARTS = [
-		{ title: 'Numbers', lessons: [
+		{ title: 'Arithmetic and units', lessons: [
 			{ id: 'percent', title: 'Fractions, decimals and percents', about: 'Three ways to say the same thing', parts: [
 				{ text: 'A fraction is a division that nobody has done yet. 3/4 means 3 divided by 4, which is 0.75. <b>Percent</b> means “out of a hundred”, so 0.75 is 75%.' },
 				{ explore: 'share', start: { share: 75 } },
@@ -73,7 +73,7 @@ const Lessons = (function () {
 				{ text: 'On log paper, growth by a steady percent makes a <b>straight line</b>. If your data does that, you’ve found out how it grows.' },
 			], check: { ask: 'Water at pH 4 against water at pH 6. How much more acid is there?', choices: [['100 times', true, 'Two steps of ten: 10 × 10.'], ['2 times', false, 'Each step of 1 is ten times, not one more.'], ['20 times', false, 'Multiply the tens, don’t add them.']] }, practice: ['logs'], tool: 'growth' },
 		] },
-		{ title: 'Shapes', lessons: [
+		{ title: 'Geometry', lessons: [
 			{ id: 'triangles', title: 'Triangles', about: 'Sine, cosine and tangent, without tears', parts: [
 				{ text: 'In a triangle with a square corner, <b>the shape depends only on the angle</b>. Make it bigger and every side grows together. So for each angle, someone worked out the ratios once, and named them.' },
 				{ explore: 'right', start: { angle: 30, long: 10 } },
@@ -97,7 +97,7 @@ const Lessons = (function () {
 				{ text: 'Forces, speeds and drill holes all add up like this. A hole’s survey is a chain of small vectors, end to end.' },
 			], check: { ask: 'Walk 3 km east, then 4 km north. How far are you from the start?', choices: [['5 km', true, '√(9 + 16) = 5.'], ['7 km', false, 'That’s how far you walked.'], ['1 km', false, 'They don’t cancel. They’re in different directions.']] }, practice: ['vector'], tool: 'triangle' },
 		] },
-		{ title: 'Chance and data', lessons: [
+		{ title: 'Probability and statistics', lessons: [
 			{ id: 'chance', title: 'Chance', about: 'Why “at least one” is easier backwards', parts: [
 				{ text: 'A chance runs from 0 (never) to 1 (always). If all the outcomes are equally likely, it’s <b>the ones you want / all of them</b>.' },
 				{ list: ['<b>This and that:</b> multiply, if one doesn’t affect the other. Two sixes in a row is 1/6 × 1/6.', '<b>This or that:</b> add, if they can’t both happen.', '<b>Not this:</b> 1 minus it.'] },

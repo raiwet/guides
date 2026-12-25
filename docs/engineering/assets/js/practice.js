@@ -65,11 +65,11 @@ const Practice = (function () {
 			const mass = between(random, 100, 1000, 100), high = between(random, 5, 30, 5), time = anyOf(random, [10, 20, 30]), right = mass * 9.81 * high / time / 1000;
 			return { ask: `How much power does it take to lift ${whole(mass)} kg up ${high} m in ${time} seconds, with nothing lost?`, choices: numbers(random, right, [[right / 9.81, 'You left out gravity: 9.81.'], [mass * 9.81 * high / 1000, 'That’s the energy, in kilojoules. Divide by the time.'], [right * 2, 'Twice too much.']], unit('kW'), 0.02), worked: `${whole(mass)} × 9.81 × ${high} ÷ ${time} = ${whole(right * 1000)} W, or ${say(right)} kW. A real hoist loses some, so buy a bigger motor.` };
 		} },
-		{ id: 'pipe', name: 'Pipes', lesson: 'pipes', make(random) {
+		{ id: 'pipe', name: 'Pipe flow', lesson: 'pipes', make(random) {
 			const [change, right, why] = anyOf(random, [['Twice as much water goes through the same pipe.', 'About four times as much', 'It goes with speed squared.'], ['The pipe is twice as long.', 'Twice as much', 'Each metre costs the same.'], ['The pipe is half as wide, with the same flow.', 'About 32 times as much', 'Speed goes up four times, and there’s less room. It goes with width to the fifth power.'], ['The pipe is twice as wide, with the same flow.', 'About 1/32 as much', 'It goes with width to the fifth power.']]);
 			return { ask: `${change} How much pressure is lost to friction?`, choices: words(random, right, mixed(random, [['About four times as much', 'That’s for doubling the flow.'], ['Twice as much', 'That’s for doubling the length.'], ['About 32 times as much', 'That’s for a pipe half as wide.'], ['About 1/32 as much', 'That’s for a pipe twice as wide.']].filter(([name]) => name !== right))), worked: `${why} One size up on the pipe can save years of pumping.` };
 		} },
-		{ id: 'wire', name: 'Wires', lesson: 'power', make(random) {
+		{ id: 'wire', name: 'Wire sizing', lesson: 'power', make(random) {
 			const volts = anyOf(random, [120, 240, 600]), watts = anyOf(random, [1200, 2400, 6000]), right = watts / volts;
 			return { ask: `A ${whole(watts)} W heater runs at ${volts} V. How many amps does it pull?`, choices: numbers(random, right, [[volts / watts, 'Upside down: watts over volts.'], [watts * volts, 'Divide. Don’t multiply.'], [right * 2, 'Twice too many.'], [right / 2, 'Half of what it needs.']], unit('A'), 0.02), worked: `${whole(watts)} ÷ ${volts} = ${say(right)} A. ${right > 12 ? 'That’s too much for an ordinary 15 A outlet to run for long: the usual limit is 80%, or 12 A.' : 'The higher the voltage, the fewer the amps, and the thinner the wire can be.'}` };
 		} },

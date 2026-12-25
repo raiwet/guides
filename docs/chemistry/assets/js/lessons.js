@@ -6,7 +6,7 @@
 //   practice, tool       the kinds of problem, and the tool, that go with it
 const Lessons = (function () {
 	const PARTS = [
-		{ title: 'Atoms', lessons: [
+		{ title: 'Atomic structure', lessons: [
 			{ id: 'atoms', title: 'What an atom is', about: 'Three kinds of piece, and mostly nothing', parts: [
 				{ text: 'Everything is made of <b>atoms</b>. Each has a tiny, heavy middle called the nucleus, made of <b>protons</b> (+) and <b>neutrons</b> (no charge). Around it are light, fast <b>electrons</b> (−).' },
 				{ explore: 'building', start: { protons: 6, neutrons: 6, electrons: 6 } },
@@ -26,7 +26,7 @@ const Lessons = (function () {
 				{ text: 'Opposite charges attract, so ions pack into crystals. <b>The charges have to add up to zero.</b> Calcium is 2+ and chloride is 1−, so it takes two chlorides: CaCl₂.' },
 			], check: { ask: 'What’s the formula for magnesium (2+) with oxide (2−)?', choices: [['MgO', true, 'One of each already adds up to zero.'], ['Mg₂O₂', false, 'Use the smallest whole numbers.'], ['MgO₂', false, 'That would be 2+ and 4−.']] }, practice: ['ions', 'formula'], tool: 'mass' },
 		] },
-		{ title: 'Bonds', lessons: [
+		{ title: 'Bonding', lessons: [
 			{ id: 'bonds', title: 'How atoms hold on', about: 'Sharing, taking and pooling', parts: [
 				{ text: 'A bond is two atoms pulling on the same electrons. What kind it is depends on <b>how evenly matched they are</b>.' },
 				{ explore: 'sharing', start: { one: 'Na', other: 'Cl' } },
@@ -47,7 +47,7 @@ const Lessons = (function () {
 				{ text: '<b>Like dissolves like.</b> Polar things mix with water, and oily ones mix with oil. Soap has one end of each kind, so it can hold the two together. The same trick floats ore: a collector sticks to the mineral with one end, and its oily tail clings to an air bubble.' },
 			], check: { ask: 'Carbon dioxide has polar bonds too, but the molecule isn’t polar. Why not?', choices: [['It’s straight, so the two sides cancel', true, 'O=C=O pulls equally both ways. Water is bent, so it doesn’t.'], ['Carbon pulls as hard as oxygen', false, 'Oxygen pulls harder: 3.44 against 2.55.'], ['It’s a gas', false, 'That’s a result, not the reason.']] }, practice: ['bond'] },
 		] },
-		{ title: 'Counting atoms', lessons: [
+		{ title: 'Moles and equations', lessons: [
 			{ id: 'moles', title: 'The mole', about: 'A chemist’s dozen', parts: [
 				{ text: 'Reactions happen atom by atom, but you can only weigh things. The <b>mole</b> connects the two. It’s a number, like a dozen: <b>6.022 × 10²³</b> of something.' },
 				{ text: 'It was chosen so that <b>a mole of anything weighs its atomic mass in grams</b>. Carbon’s is 12, so a mole of carbon is 12 g. For a molecule, add up its atoms. Water is 1 + 1 + 16 = 18 g.' },

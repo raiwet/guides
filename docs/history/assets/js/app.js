@@ -18,7 +18,7 @@
 				return [result(`${whole(far)} year${far === 1 ? '' : 's'}`, `From ${plain(early)}, in the ${century(early)}, to ${plain(late)}, in the ${century(late)}.`, early < 0 && late > 0 ? 'That allows for there being no year 0.' : ''), table(null, [['Lifetimes of 80 years', say(far / 80, 2)], ['Generations of 27 years', say(far / 27, 2)], ['Of the time since writing began', `${say(far / 5300 * 100, 2)}%`]]), ...(within.length ? [el('h3', { textContent: 'In between' }), figure({ timeline: { events: [{ at: early, name: 'from here', picked: true }, ...within.filter((_, i) => i % step === 0), { at: late, name: 'to here', picked: true }] } })] : [])];
 			} },
 
-		around: { name: 'What else?', about: 'What was going on around any year, all over the world.', fields: () => [box('around-when', 'Year', '1324', 'text'), pills('around-wide', 'Look', [['50', '50 years either way'], ['150', '150 years'], ['500', '500 years']]), note(HOW), example('around', { 'around-when': '1500', 'around-wide': '50' })],
+		around: { name: 'At the same time', about: 'What was going on around any year, all over the world.', fields: () => [box('around-when', 'Year', '1324', 'text'), pills('around-wide', 'Look', [['50', '50 years either way'], ['150', '150 years'], ['500', '500 years']]), note(HOW), example('around', { 'around-when': '1500', 'around-wide': '50' })],
 			answer() {
 				if (!String(typed('around-when')).trim()) return problem(HOW);
 				const at = readYear(typed('around-when')), wide = Number(typed('around-wide', '50'));

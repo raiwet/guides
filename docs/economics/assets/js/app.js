@@ -73,7 +73,7 @@
 				return [result(`${money(each)} a month`, `You’d pay ${money(all)} in all, ${money(all - sum)} of it interest.`), figure({ bars: { label: 'What you pay', rows: [{ name: 'What you borrowed', value: sum, note: money(sum) }, { name: 'Interest', value: all - sum, look: 'fill-second', note: money(all - sum) }] } }), table(['Pay it off in', 'A month', 'Interest'], [years / 2, years, years * 1.5].map(long => { const month = Sums.payment(sum, rate, long); return [`${say(long, 2)} years`, money(month), money(month * long * 12 - sum)]; })), note(`${real} Interest is worked out monthly. Canadian mortgages use twice a year, so theirs come out slightly lower. This explains how loans work, and isn’t advice about yours.`)];
 			} },
 
-		share: { name: 'How it’s shared', about: 'How evenly a list of incomes, or anything else, is shared.', fields: () => [pasteBox('share-list', 'Numbers, separated by spaces or new lines', '32000\n41000\n48000\n55000\n210000'), example('share', { 'share-list': '18000 27000 32000 41000 48000 55000 63000 78000 95000 210000' })],
+		share: { name: 'Income inequality', about: 'How evenly a list of incomes, or anything else, is shared.', fields: () => [pasteBox('share-list', 'Numbers, separated by spaces or new lines', '32000\n41000\n48000\n55000\n210000'), example('share', { 'share-list': '18000 27000 32000 41000 48000 55000 63000 78000 95000 210000' })],
 			answer() {
 				const words = String(typed('share-list')).replace(/\$/g, '').replace(/(\d),(?=\d{3}\b)/g, '$1').split(/[\s;,]+/).filter(Boolean), list = words.map(Number);
 				if (!list.length) return problem('Paste or type a list.');

@@ -6,7 +6,7 @@
 //   practice, tool       the kinds of problem, and the tool, that go with it
 const Lessons = (function () {
 	const PARTS = [
-		{ title: 'What it is', lessons: [
+		{ title: 'Overview', lessons: [
 			{ id: 'what', title: 'Counting what you can’t see', about: 'Tonnes, grade, and how sure you are', parts: [
 				{ text: 'You’ve drilled a deposit. How much is there? You can’t dig it all up to find out. So you <b>work out the rock between the holes</b> from the rock in them. That’s resource estimation.' },
 				{ explore: 'share', start: { gap: 50 } },
@@ -39,7 +39,7 @@ const Lessons = (function () {
 				{ text: '<b>Write down every choice,</b> and why. Someone should be able to follow it and get the same answer, even if they’d have chosen differently.' },
 			], check: { ask: 'Where do the biggest mistakes come from?', choices: [['Data and geology', true, 'They come first, so everything rests on them.'], ['The kriging', false, 'It gets the attention. It seldom does the damage.'], ['Rounding', false, 'It’s the least of your worries.']] }, practice: [], tool: 'review' },
 		] },
-		{ title: 'Data you can trust', lessons: [
+		{ title: 'Data quality', lessons: [
 			{ id: 'data', title: 'Is it where you think?', about: 'Collars, surveys and a clean database', parts: [
 				{ text: 'A perfect assay in the wrong place is a wrong assay. Three tables put each sample in space:' },
 				{ list: ['<b>Collars:</b> where each hole starts, and how long it is', '<b>Surveys:</b> which way it points, all the way down', '<b>Assays:</b> from, to, and the grade'] },
@@ -67,7 +67,7 @@ const Lessons = (function () {
 				{ text: 'In heavy ore, grade and density go up together. Then the rich metres also weigh more, so average <b>grade × density</b>, not grade alone.' },
 			], check: { ask: 'Core with open holes is weighed in water without sealing. What goes wrong?', choices: [['It reads too dense', true, 'Water fills the holes, so you never count them.'], ['It reads too light', false, 'The other way: the holes vanish.'], ['Nothing', false, 'Your tonnes will be too high.']] }, practice: ['density'], tool: 'size' },
 		] },
-		{ title: 'Drawing the shape', lessons: [
+		{ title: 'Geological modelling', lessons: [
 			{ id: 'model', title: 'Joining the holes', about: 'The same hits, three different deposits', parts: [
 				{ text: 'Here are five hits in three holes. How do they join?' },
 				{ explore: 'joins', start: { way: 'flat' } },
@@ -88,7 +88,7 @@ const Lessons = (function () {
 				{ text: 'Be careful with shapes drawn around a <b>grade</b> alone. If you wrap a line around everything over 0.5 g/t, the inside will look rich, because you chose it that way.' },
 			], check: { ask: 'Why not put everything over the cut-off into a shape, and estimate that?', choices: [['You’d leave out low samples that sit in the middle of the ore', true, 'So the model comes out too rich, and the miners find the poor rock.'], ['It takes too long', false, 'It’s quick. That’s the temptation.'], ['It’s against the law', false, 'It isn’t. It’s just a trap.']] }, practice: ['domains'] },
 		] },
-		{ title: 'Getting samples ready', lessons: [
+		{ title: 'Sample preparation', lessons: [
 			{ id: 'composite', title: 'Compositing', about: 'Make them all the same length', parts: [
 				{ text: 'A geologist samples 40 cm of rich vein, then 2 m of dull wall. If each counts once, the vein counts for far too much. So first, make them <b>equal lengths</b>.' },
 				{ explore: 'joinup', start: { long: 2 } },
@@ -117,7 +117,7 @@ const Lessons = (function () {
 				{ text: 'You need this number to check your model later. If you compare the model to a plain average, a good model looks too poor.' },
 			], check: { ask: 'Four holes sit in one square, and one hole in the next. How much does each count?', choices: [['The four count a quarter each, and the one counts fully', true, 'Each square gets one vote.'], ['All five the same', false, 'That’s the plain average.'], ['Only the best of the four counts', false, 'They share.']] }, practice: ['crowd'], tool: 'cluster' },
 		] },
-		{ title: 'How far can a sample speak?', lessons: [
+		{ title: 'Variography', lessons: [
 			{ id: 'vario', title: 'The variogram', about: 'Near things are alike. How near?', parts: [
 				{ text: 'You know this already: rock a metre away is probably the same. Rock a kilometre away, who knows? A <b>variogram</b> turns that into a graph.' },
 				{ list: ['Take every pair of samples about 10 m apart', 'For each: subtract, square, and halve it', 'Average them. That’s one dot', 'Do it again at 20 m, 30 m, and so on'] },
@@ -142,7 +142,7 @@ const Lessons = (function () {
 				{ text: 'It also tells you how to drill: <b>closer together in the short direction</b>.' },
 			], check: { ask: 'The egg’s pointed the wrong way in a steep vein. What happens?', choices: [['Ore spreads into the walls, and gaps open up along the vein', true, 'It’s one of the easiest mistakes to see in a section. So look.'], ['Nothing much', false, 'It can ruin the whole model.'], ['It runs slower', false, 'You wouldn’t notice. That’s the trouble.']] }, practice: ['ways'], tool: 'krige' },
 		] },
-		{ title: 'Filling the blocks', lessons: [
+		{ title: 'Block modelling', lessons: [
 			{ id: 'blocks', title: 'Cutting it into blocks', about: 'How big should they be?', parts: [
 				{ text: 'Now fill the shape with boxes. Each gets a grade, a density, a rock type and a class. That’s a <b>block model</b>.' },
 				{ list: ['<b>Too small:</b> neighbours get nearly the same grade, and it looks far more detailed than it is', '<b>Too big:</b> ore and waste end up in one box', 'A common start is <b>a third to a half of the hole spacing</b>, and the height of a bench'] },
@@ -188,7 +188,7 @@ const Lessons = (function () {
 				{ text: 'None of these can prove a model right. They only catch it being wrong. If one fails, go back. <b>Don’t adjust the answer until it passes</b> without knowing why it failed.' },
 			], check: { ask: 'With no cut-off, a model is 2% below the declustered average. What do you do?', choices: [['Carry on to the next check', true, 'That’s close. A few percent either way is normal.'], ['Raise every block by 2%', false, 'Never “fix” it like that.'], ['Start again', false, 'It’s fine.']] }, practice: ['valid'] },
 		] },
-		{ title: 'What’s worth counting?', lessons: [
+		{ title: 'Cut-off and classification', lessons: [
 			{ id: 'cutoff', title: 'The cut-off grade', about: 'Where rock turns into ore', parts: [
 				{ text: 'The cut-off is where a tonne <b>just pays for itself</b>.' },
 				{ text: '<b>Cut-off = cost of a tonne ÷ what one gram (or 1%) brings the mine.</b>' },
@@ -231,7 +231,7 @@ const Lessons = (function () {
 				{ text: 'For <b>this</b> project. “Prices may fall” is true of every mine on earth. “A third of the tonnes rest on two holes” is worth reading. When Canada’s regulators looked at 86 reports in 2020, <b>over 40%</b> didn’t do this well.' },
 			], check: { ask: 'Which is the best way to state an inferred resource?', choices: [['8 million tonnes at 1.2 g/t, for about 300,000 ounces', true, 'It’s as exact as you can be.'], ['8,214,530 tonnes at 1.183 g/t', false, 'Nobody knows that.'], ['A big, exciting deposit', false, 'It needs numbers, and it needs less excitement.']] }, practice: ['report'], tool: 'size' },
 		] },
-		{ title: 'After the estimate', lessons: [
+		{ title: 'Reconciliation and review', lessons: [
 			{ id: 'reserve', title: 'From resource to reserve', about: 'Eight more questions, and some mud', parts: [
 				{ text: 'To become a reserve, a resource has to get past the <b>modifying factors</b>.' },
 				{ explore: 'factors', start: { one: '0' } },

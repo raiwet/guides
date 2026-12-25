@@ -22,7 +22,7 @@ Live at **[raiwet.ca/guides/web-development](https://raiwet.ca/guides/web-develo
 | `docs/web-development/assets/js/practice.js` | The kinds of practice problem |
 | `docs/web-development/assets/js/explorers.js` | What you play with in the lessons |
 | `docs/web-development/assets/js/lessons.js` | The lessons, in order |
-| `docs/web-development/assets/js/app.js` | The tools, with “Try it” |
+| `docs/web-development/assets/js/app.js` | The tools, with “Code playground” |
 | `docs/web-development/assets/js/finder.js` | Tries a pattern on some text, where it can be stopped |
 
 The lessons, practice and tabs work the same way in every guide. That part is shared, on the main site:

@@ -6,7 +6,7 @@
 //   practice, tool       the kinds of problem, and the tool, that go with it
 const Lessons = (function () {
 	const PARTS = [
-		{ title: 'What happens', lessons: [
+		{ title: 'Metamorphic processes', lessons: [
 			{ id: 'what', title: 'Changed while solid', about: 'What heat, pressure and water do', parts: [
 				{ text: 'Bake cookie dough and it turns into something else, without ever melting. <b>Metamorphic</b> rock is like that. Heat, pressure and water change it <b>while it’s solid</b>.' },
 				{ list: ['<b>Heat</b> does the most. It makes new minerals grow, and crystals get bigger', '<b>Pressure</b> favours minerals that pack tighter. Squeezing from one side lines up the flat ones', '<b>Water</b> carries atoms around, so everything happens faster. Without it, rock can stay hot for ages and hardly change'] },
@@ -20,7 +20,7 @@ const Lessons = (function () {
 				{ text: 'You’ll see other units. 1 kilobar is 100 megapascals, or 0.1 gigapascals.' },
 			], check: { ask: 'Rock is at 5 kilobars. About how deep is it?', choices: [['18 km', true, '5 × 3.6.'], ['5 km', false, 'Each kilobar is about 3.6 km.'], ['50 km', false, 'That’s about 14 kilobars.']] }, practice: ['depth'], tool: 'facies' },
 		] },
-		{ title: 'Reading the rock', lessons: [
+		{ title: 'Textures and minerals', lessons: [
 			{ id: 'texture', title: 'Slate, schist and gneiss', about: 'Textures, and what they say', parts: [
 				{ text: 'Squeeze a rock while it’s hot, and flat minerals like mica grow <b>lined up</b>, at right angles to the squeeze. That’s <b>foliation</b>.' },
 				{ explore: 'textures', start: { kind: 'schist' } },
@@ -47,7 +47,7 @@ const Lessons = (function () {
 				{ text: 'Gold likes the line between green and black. That’s where the rock lets go of a lot of water, and where it changes from flowing to breaking.' },
 			], check: { ask: 'Two old basalts have the same analysis. One’s green and one’s black. Why?', choices: [['The black one got hotter', true, 'Chlorite and actinolite gave way to hornblende.'], ['The black one has more iron', false, 'The analysis is the same.'], ['The green one is weathered', false, 'Weathered basalt goes brown.']] }, practice: ['colour'], tool: 'become' },
 		] },
-		{ title: 'Heat and pressure together', lessons: [
+		{ title: 'Pressure and temperature', lessons: [
 			{ id: 'facies', title: 'The map of heat and pressure', about: 'Facies', parts: [
 				{ text: 'Draw heat across and pressure down, and you can mark off areas where the same minerals grow. Each is a <b>facies</b> (FAY-sheez), named for what <b>basalt</b> becomes there.' },
 				{ explore: 'facies', start: { heat: 550, squeeze: 5 } },
@@ -79,7 +79,7 @@ const Lessons = (function () {
 				{ text: 'Past about 700 °C the rings blur, so the hottest rocks have the worst memories.' },
 			], check: { ask: 'Garnet next to biotite takes more magnesium when it’s…', choices: [['Hotter', true, 'That’s what the thermometer is built on.'], ['Colder', false, 'Then it takes mostly iron.'], ['Older', false, 'Age doesn’t matter to it.']] }, practice: ['garnet'], tool: 'garnet' },
 		] },
-		{ title: 'Special cases', lessons: [
+		{ title: 'Contact, shear and melting', lessons: [
 			{ id: 'baked', title: 'Baked by magma', about: 'Hornfels and skarn', parts: [
 				{ text: 'Magma heats the rock around it. The baked rim is called an <b>aureole</b>. It’s hot, but nothing’s squeezing it, so the rock has <b>no layers</b>.' },
 				{ explore: 'bake', start: { size: 3, far: 0.25 } },

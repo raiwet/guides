@@ -6,7 +6,7 @@
 //   practice, tool       the kinds of problem, and the tool, that go with it
 const Lessons = (function () {
 	const PARTS = [
-		{ title: 'Starting out', lessons: [
+		{ title: 'Introduction', lessons: [
 			{ id: 'what', title: 'What philosophy is', about: 'Questions that won’t go away', parts: [
 				{ text: 'Some questions can be answered by looking. Some can be answered by adding up. Philosophy is about the ones that are left: the ones where you have to <b>think it through</b>, and where the first thing you say turns out to be not quite right.' },
 				{ explore: 'branches', start: { what: 'real' } },
@@ -17,7 +17,7 @@ const Lessons = (function () {
 				{ text: 'This guide won’t tell you what to think. It gives you the main answers, the best case for each, and what’s hard about it.' },
 			], check: { ask: 'Two friends argue over whether a hot dog is a sandwich. What would a philosopher ask first?', choices: [['What do we mean by “sandwich”?', true, 'And why does it matter here? A tax law and a lunch menu might answer differently.'], ['What’s in it?', false, 'They agree on what’s in it. That isn’t the trouble.'], ['Who’s older?', false, 'It might settle the argument. It won’t settle the question.']] }, practice: ['questions'], tool: 'argue' },
 		] },
-		{ title: 'Knowing', lessons: [
+		{ title: 'Knowledge', lessons: [
 			{ id: 'know', title: 'What it is to know', about: 'More than being right', parts: [
 				{ text: 'You think it’s 3:00. What more would it take for you to <b>know</b> it?' },
 				{ explore: 'knowing', start: { what: 'hunch' } },
@@ -54,7 +54,7 @@ const Lessons = (function () {
 				{ text: 'Does that mean it’s all just fashion? Few think so. Bridges stand and vaccines work. Something is being got right. Saying exactly what, and how, is still an open question.' },
 			], check: { ask: 'A theory says “people act from hidden motives”. A kind act proves it, and so does a cruel one. What’s wrong?', choices: [['Nothing could count against it', true, 'It explains everything, so it predicts nothing.'], ['It has too much evidence', false, 'It has none. If anything fits, nothing supports it.'], ['It’s about people', false, 'You can study people scientifically.']] }, practice: ['sciences'] },
 		] },
-		{ title: 'What there is', lessons: [
+		{ title: 'Metaphysics', lessons: [
 			{ id: 'same', title: 'Is it still the same?', about: 'Ships, rivers and you', parts: [
 				{ text: 'The Athenians kept the ship of the hero Theseus for hundreds of years. As planks rotted, they put in new ones.' },
 				{ explore: 'ship', start: { swapped: 4 } },
@@ -93,7 +93,7 @@ const Lessons = (function () {
 				{ text: 'You can find every one of these arguments weak and still believe. You can find them strong and not. What philosophy can do is help you to see what your own view rests on, and to understand someone who’s landed somewhere else.' },
 			], check: { ask: 'An argument for God turns out to be bad. What does that show?', choices: [['Only that this argument fails', true, 'It might still be true for another reason. The same goes for bad arguments against.'], ['That there’s no God', false, 'A bad argument doesn’t make its conclusion false.'], ['That all arguments for God are bad', false, 'Each has to be looked at on its own.']] }, practice: ['gods'], tool: 'argue' },
 		] },
-		{ title: 'Right and wrong', lessons: [
+		{ title: 'Ethics', lessons: [
 			{ id: 'results', title: 'Results', about: 'The most good, for the most people', parts: [
 				{ text: 'What makes an act right? Here’s one answer, and it’s hard to argue with at first: <b>what comes of it</b>. Do whatever leaves the world best off, counting everyone equally. That’s <b>utilitarianism</b>. Jeremy Bentham and John Stuart Mill built it, and used it to argue for ending slavery, votes for women, and kindness to animals, well ahead of their time.' },
 				{ text: 'Then somebody brought in a trolley. It’s heading for five people who can’t get off the track.' },

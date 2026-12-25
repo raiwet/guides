@@ -34,7 +34,7 @@ const Lessons = (function () {
 				{ text: 'And remember that <b>everything in a page can be read</b> by whoever opens it. You can’t hide a password in JavaScript. If it’s secret, it has to stay on a server.' },
 			], check: { ask: 'Which of these can’t be done with only files?', choices: [['Friends seeing each other’s posts', true, 'It has to be kept somewhere they can all get to.'], ['A mortgage calculator', false, 'It’s all sums. Your browser can do those.'], ['A colour that changes each day', false, 'The browser knows what day it is.']] }, practice: ['static'], tool: 'ready' },
 		] },
-		{ title: 'HTML: what’s there', lessons: [
+		{ title: 'HTML', lessons: [
 			{ id: 'tags', title: 'Tags', about: 'Wrapping words in what they are', parts: [
 				{ explore: 'tags', start: { part: 'open' } },
 				{ text: 'They go inside each other. Close them in the reverse order, like boxes in boxes.' },
@@ -75,7 +75,7 @@ const Lessons = (function () {
 				{ text: 'Apps keep a <b>copy</b> of that card. If you change it, they may show the old one for days.' },
 			], check: { ask: 'On a phone, your page is the right shape but tiny. What’s missing?', choices: [['The viewport line', true, 'It’s the most common reason by far.'], ['The title', false, 'That’s only its name.'], ['A bigger font', false, 'It’d be big on a computer too. Something’s telling the phone that it’s wide.']] }, practice: ['head'], tool: 'head' },
 		] },
-		{ title: 'CSS: how it looks', lessons: [
+		{ title: 'CSS', lessons: [
 			{ id: 'rule', title: 'A rule', about: 'Who it’s for, and what to do', parts: [
 				{ text: 'A rule has a <b>selector</b> (who), then curly brackets with <b>lines</b> in them (what). Each line’s a property, a colon, a value, and a semicolon.' },
 				{ explore: 'rule', start: { on: 'p' } },
@@ -149,12 +149,12 @@ const Lessons = (function () {
 				{ text: 'Use position for <b>small touches</b>, like a badge on a corner. For laying out a page, use grid and flex.' },
 			], check: { ask: 'position: absolute sent your badge to the corner of the whole page. Why?', choices: [['The card isn’t position: relative', true, 'It looks for the nearest parent that isn’t static. There wasn’t one, so it used the page.'], ['Badges always do', false, 'They go where they’re told.'], ['z-index is too low', false, 'That’s about what’s on top, and not where it is.']] }, practice: ['place'], tool: 'play' },
 		] },
-		{ title: 'JavaScript: thinking in steps', lessons: [
+		{ title: 'JavaScript basics', lessons: [
 			{ id: 'known', title: 'You already know this', about: 'If you’ve used Shortcuts or Excel', parts: [
 				{ text: 'JavaScript is a list of steps. If you’ve built a shortcut with an If in it, or an Excel formula inside a formula, you’ve done the hard part.' },
 				{ explore: 'known', start: { job: 'each', in: 'shortcuts' } },
 				{ text: 'It’s fussier about <b>spelling</b>. Capitals count. Brackets come in pairs. Each step usually ends with a semicolon.' },
-				{ text: 'Don’t try to memorize it. Nobody does. Learn to <b>read</b> it, try small changes, and look up the rest. The “Say it in JavaScript” tool has 50 things you know, side by side.' },
+				{ text: 'Don’t try to memorize it. Nobody does. Learn to <b>read</b> it, try small changes, and look up the rest. The “Shortcuts and Excel to JavaScript” tool has 50 things you know, side by side.' },
 				{ text: '(In these lessons, <b>say( )</b> stands for showing something. In real life, that’s console.log( ), or putting it on the page.)' },
 			], check: { ask: 'What’s the best way to learn it?', choices: [['Change something that works, and see', true, 'Then you learn what each part does. The first tool’s made for it.'], ['Memorize the commands', false, 'You’ll remember the ones you use.'], ['Read about it first, then start', false, 'It doesn’t stick without trying it.']] }, practice: ['same'], tool: 'translate' },
 			{ id: 'values', title: 'Values', about: 'Numbers, text, true and false', parts: [
@@ -209,7 +209,7 @@ const Lessons = (function () {
 				{ text: 'A <b>while</b> loop goes until something’s false. If it never is, the page freezes. (In the first tool, it’s stopped for you.)' },
 			], check: { ask: 'You want the total length of all the songs. Which one?', choices: [['reduce', true, 'Many things, boiled down to one.'], ['map', false, 'That gives a list as long as the one you had.'], ['find', false, 'That gives you one song.']] }, practice: ['loop', 'chain'], tool: 'play' },
 		] },
-		{ title: 'JavaScript: making a page do things', lessons: [
+		{ title: 'JavaScript in the page', lessons: [
 			{ id: 'dom', title: 'Finding and changing', about: 'The page is a tree, and you can reach it', parts: [
 				{ explore: 'dom', start: { which: 'find' } },
 				{ text: '<b>querySelector</b> gives the first match, or nothing. <b>querySelectorAll</b> gives them all. <b>getElementById(\'town\')</b> is the same as querySelector(\'#town\').' },
@@ -257,7 +257,7 @@ const Lessons = (function () {
 				{ text: 'Or explain it out loud, line by line, to a rubber duck, or a dog. You’ll hear the mistake.' },
 			], check: { ask: 'It says “total is not defined, app.js:42”. What do you do first?', choices: [['Go to line 42 of app.js', true, 'It’s told you what and where. Then ask: where’s total made, and how’s it spelled?'], ['Start again', false, 'You’d lose what works, and likely make the same mistake.'], ['Ask someone', false, 'In a minute. You’ve got a good clue, so use it.']] }, practice: ['bug', 'error'], tool: 'errors' },
 		] },
-		{ title: 'raiwet.ca, taken apart', lessons: [
+		{ title: 'How raiwet.ca works', lessons: [
 			{ id: 'apart', title: 'Data by itself', about: 'Why the songs aren’t in the HTML', parts: [
 				{ text: 'The homepage’s list of facts, the playlists and the resume are all kept in <b>files of data</b>. A script reads them, and makes the page. At first it looks like more trouble than writing it in the HTML.' },
 				{ explore: 'apart', start: { way: 'html', songs: 14, change: 'none' } },
@@ -304,7 +304,7 @@ const Lessons = (function () {
 				{ text: 'And it’s written down. A page of notes says how a tool’s built, <b>and why</b>. In a year, you’re a stranger to your own code.' },
 			], check: { ask: 'Two tools need nearly the same thing, but each needs it a bit differently. What now?', choices: [['Leave them for now, and watch', true, 'If a third comes along, you’ll know what’s really common.'], ['Share it, with 12 options', false, 'Then nobody can change it without breaking somebody.'], ['Rewrite both', false, 'They work. That’s worth something.']] }, practice: ['share'], tool: 'ready' },
 		] },
-		{ title: 'Doing it well', lessons: [
+		{ title: 'Good practice', lessons: [
 			{ id: 'everyone', title: 'For everyone', about: 'Try it with only the keyboard', parts: [
 				{ text: 'About 1 in 4 Canadians over 15 has a disability. Then there’s everyone with a broken wrist, a cracked screen, bright sun, or a baby on one arm.' },
 				{ explore: 'focus', start: { tab: 1, ring: 'on' } },
@@ -348,7 +348,7 @@ const Lessons = (function () {
 				{ text: 'Test what would <b>hurt</b>, and the odd cases: nothing, zero, one, too many, and the last day of February. Whenever you fix a bug, add a test for it. The tools here have hundreds, and they run each time something’s pushed.' },
 			], check: { ask: 'You’ve just fixed a bug. What next?', choices: [['Write a test that would’ve caught it', true, 'Bugs come back. Now this one can’t, without you knowing.'], ['Move on', false, 'You’ll meet again.'], ['Test everything else', false, 'Start with what you know can break.']] }, practice: ['tests'], tool: 'ready' },
 		] },
-		{ title: 'Getting it out there', lessons: [
+		{ title: 'Publishing', lessons: [
 			{ id: 'git', title: 'Git', about: 'Every version, forever', parts: [
 				{ text: 'You’ve had a folder with resume-final, resume-final2 and resume-REAL-final. <b>Git</b> does that properly: one folder, and every version it’s ever been.' },
 				{ explore: 'git', start: { step: 1 } },
@@ -388,7 +388,7 @@ const Lessons = (function () {
 				{ text: 'There’s an old joke: there are only two hard things in computing. Remembering when a copy’s out of date, naming things, and being off by one.' },
 			], check: { ask: 'You’ve pushed a fix, and still see the old page. What’s the quickest check?', choices: [['Open it in a private window', true, 'It starts with no copies of its own. If it’s fixed there, wait a bit.'], ['Fix it again', false, 'Now there are two changes to be confused by.'], ['Buy faster hosting', false, 'It isn’t slow. It’s remembering.']] }, practice: ['cache'], tool: 'load' },
 		] },
-		{ title: 'Where to go next', lessons: [
+		{ title: 'Next steps', lessons: [
 			{ id: 'frameworks', title: 'Do you need a framework?', about: 'React, and when not to', parts: [
 				{ explore: 'frame', start: { build: 'tool' } },
 				{ text: 'A framework’s main gift: you say <b>what the page should look like</b> for any data, and it works out what to change. The price is a build step, hundreds of packages, and updates forever.' },

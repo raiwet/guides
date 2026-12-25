@@ -33,10 +33,10 @@ The lessons, practice and tabs work the same way in every guide. That part is sh
 - **Sand names:** Folk (1980), as in the Rock Classifier. **Limestone:** Dunham (1962).
 - **What the bed does:** a simple reading of Southard and Boguchwal (1990), for water 0.25 to 0.4 m deep at 10 °C. Their fields overlap, so the edges here are soft.
 - **Burial:** porosity against depth from Sclater and Christie (1980): sand 49% and 0.27 per km, shaly sand 56% and 0.39, shale 63% and 0.51, chalk 70% and 0.71.
-- **Drying seas:** 1,000 m of sea water leaves about 0.1 m of calcite, 0.61 of gypsum, 13.3 of salt and 2.99 of potash and magnesium salts. They start when about 50, 15, 10 and 5% of the water is left (LibreTexts, *Sedimentary Geology*, 7.1).
+- **Evaporites:** 1,000 m of sea water leaves about 0.1 m of calcite, 0.61 of gypsum, 13.3 of salt and 2.99 of potash and magnesium salts. They start when about 50, 15, 10 and 5% of the water is left (LibreTexts, *Sedimentary Geology*, 7.1).
 - **Where sand came from:** the idea is Dickinson and Suczek (1979). The four example mixes are this guide's own, set inside their fields. Later work found the method right about two-thirds to three-quarters of the time (Weltje, 2006).
 - **Prairie Evaporite:** up to 200 m thick in southern Saskatchewan (Manitoba open file OF83-3), with four potash members in its top 100 m (USGS SIR 2010-5090-CC).
-- **Where was it?** The clues and how they're weighed are this guide's own judgement, in `sediments.js`.
+- **Depositional environment** The clues and how they're weighed are this guide's own judgement, in `sediments.js`.
 
 What the marks and burrows mean is general geology, not from one source.
 

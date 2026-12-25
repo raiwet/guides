@@ -26,11 +26,11 @@ The lessons, practice and tabs work the same way in every guide. That part is sh
 
 ## Where it comes from
 
-- **Curves:** the normal, t, chi-squared, binomial and Poisson are worked out from their formulas (Lanczos's gamma, and continued fractions for the incomplete gamma and beta). The tests check them against printed tables.
-- **Two groups:** Welch's t-test (1947). Checked against Student's sleep data (1908).
+- **Distributions:** the normal, t, chi-squared, binomial and Poisson are worked out from their formulas (Lanczos's gamma, and continued fractions for the incomplete gamma and beta). The tests check them against printed tables.
+- **Compare two groups:** Welch's t-test (1947). Checked against Student's sleep data (1908).
 - **Shares:** Wilson's interval (1927).
 - **Lines:** least squares. Checked against Anscombe's quartet (1973).
-- **Counts:** Pearson's chi-squared, with no correction. The tool warns when expected counts are under 5.
+- **Contingency table:** Pearson's chi-squared, with no correction. The tool warns when expected counts are under 5.
 - **Pairs of assays:** half the absolute relative difference (HARD), and the root-mean-square coefficient of variation, as used in assay quality control.
 - **Lognormal averages:** the plain formula, e^(mean of logs + variance of logs / 2). It's jumpy with few samples, and the tool says so.
 

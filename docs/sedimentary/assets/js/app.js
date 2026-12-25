@@ -9,7 +9,7 @@
 	const SIEVED = '1, 2\n0.5, 18\n0.25, 50\n0.125, 24\n0.0625, 5\npan, 1';
 
 	const TOOLS = {
-		where: { name: 'Where was it?', about: 'Pick what you see, and it lines up the places that fit.', fields: () => Object.entries(Sediments.ASK).map(([id, [name, options]]) => select(`where-${id}`, name, options)).concat(example('where', { 'where-grain': 'sand', 'where-sign': 'graded', 'where-life': 'none', 'where-colour': 'grey' })),
+		where: { name: 'Depositional environment', about: 'Pick what you see, and it lines up the places that fit.', fields: () => Object.entries(Sediments.ASK).map(([id, [name, options]]) => select(`where-${id}`, name, options)).concat(example('where', { 'where-grain': 'sand', 'where-sign': 'graded', 'where-life': 'none', 'where-colour': 'grey' })),
 			answer() {
 				const picked = Object.fromEntries(Object.keys(Sediments.ASK).map(id => [id, typed(`where-${id}`)]));
 				if (!Object.values(picked).some(Boolean)) return problem('Pick at least one. Two or three that agree are much better.');
@@ -17,19 +17,19 @@
 				return [result(place.name, place.clue, off.length ? `One thing doesn’t fit well: ${off.map(small).join(', ')}.` : place.why), figure({ bars: { label: 'How well each fits', unit: '%', most: 100, rows: all.slice(0, 5).map(({ place: { name }, share }, i) => ({ name, value: Math.round(share), look: i ? 'fill-soft' : 'fill-main' })) } }), figure({ beds: { beds: place.beds, label: place.name } }), note('This is what one would usually look like. Judge a stack of beds, not one, and check how they change going up.')];
 			} },
 
-		signs: { name: 'Marks', about: 'What a mark means, and which way was up.', fields: () => [select('sign', 'Mark', Sediments.SIGNS.map(({ id, name }) => [id, name]), 'cross')],
+		signs: { name: 'Sedimentary structures', about: 'What a mark means, and which way was up.', fields: () => [select('sign', 'Mark', Sediments.SIGNS.map(({ id, name }) => [id, name]), 'cross')],
 			answer() {
 				const one = Sediments.SIGNS.find(({ id }) => id === typed('sign', 'cross'));
 				return [result(one.name, `${one.look}.`, one.means), figure({ sign: { kind: one.id } }), table(null, [['Which way was up', one.up === 'No.' ? 'It can’t tell you' : one.up], ['Where', one.where]])];
 			} },
 
-		burrows: { name: 'Burrows', about: 'What made it, and where that usually happens.', fields: () => [select('burrow', 'Burrow', Sediments.BURROWS.map(({ id, name }) => [id, name]), 'skolithos')],
+		burrows: { name: 'Trace fossils', about: 'What made it, and where that usually happens.', fields: () => [select('burrow', 'Burrow', Sediments.BURROWS.map(({ id, name }) => [id, name]), 'skolithos')],
 			answer() {
 				const one = Sediments.BURROWS.find(({ id }) => id === typed('burrow', 'skolithos')), zone = Sediments.ZONES[one.zone];
 				return [result(one.name, `${one.look}.`, `${one.made}.`), figure({ burrow: { kind: one.id } }), table(null, [['Usual place', zone.where], ['Its group', `${zone.name}: ${small(zone.what)}`]]), el('h3', { textContent: 'The groups' }), table(null, Object.values(Sediments.ZONES).map(({ name, what, where }) => [name, `${what}. ${where}`])), note('Go by the whole mix. Many burrows turn up outside their usual place, and storms move sand and animals into deeper water.')];
 			} },
 
-		sieve: { name: 'Sieves', about: 'How coarse and how even a sand is, from what each sieve caught.', fields: () => [pasteBox('sieve', 'Sieve size in mm, then weight caught, one to a line', SIEVED), example('sieve', { sieve: SIEVED })],
+		sieve: { name: 'Grain size analysis', about: 'How coarse and how even a sand is, from what each sieve caught.', fields: () => [pasteBox('sieve', 'Sieve size in mm, then weight caught, one to a line', SIEVED), example('sieve', { sieve: SIEVED })],
 			answer() {
 				const lines = typed('sieve').split('\n').map(line => line.trim()).filter(Boolean);
 				if (!lines.length) return problem('Type each sieve’s size and what it caught. Put “pan” for what went through them all.');
@@ -66,7 +66,7 @@
 				return [result(`${say(was)} m thick when fresh`, `It’s ${say(bottom - top)} m now, with about ${say(now * 100, 2)}% pores.`), figure({ graph: { label: 'Pores against depth', x: { from: 0, to: Math.max(3, Math.ceil(bottom / 1000) + 0.5), name: 'km down' }, y: { from: 0, to: 80, name: 'pores, %' }, lines: [{ points: curve(x => 100 * Grains.pores(one, x), 0, Math.max(3, Math.ceil(bottom / 1000) + 0.5)) }], dots: [{ x: (top + bottom) / 2000, y: now * 100 }] } }), table(null, [['Solid grains only', `${say(solid)} m`], ['Water squeezed out', `${say(was - (bottom - top))} m of bed`], ['Pores at the surface', `${whole(one.first * 100)}%`]]), note('These are averages, for rock that’s as deep now as it ever was. If some has worn off the top since, it was buried deeper, so use the greatest depth.')];
 			} },
 
-		drying: { name: 'Drying seas', about: 'How much sea water it takes to make a salt bed.', fields: () => [select('drying-kind', 'Bed', Grains.DRYING.map(({ id, name }) => [id, name]), 'salt'), pair(box('drying-metres', 'How thick, m', '200'), box('drying-deep', 'The sea was, m deep', '100')), example('drying', { 'drying-kind': 'salt', 'drying-metres': '200', 'drying-deep': '100' })],
+		drying: { name: 'Evaporites', about: 'How much sea water it takes to make a salt bed.', fields: () => [select('drying-kind', 'Bed', Grains.DRYING.map(({ id, name }) => [id, name]), 'salt'), pair(box('drying-metres', 'How thick, m', '200'), box('drying-deep', 'The sea was, m deep', '100')), example('drying', { 'drying-kind': 'salt', 'drying-metres': '200', 'drying-deep': '100' })],
 			answer() {
 				const [metres, deep] = ['drying-metres', 'drying-deep'].map(number), one = Grains.DRYING.find(({ id }) => id === typed('drying-kind', 'salt'));
 				if (unread(['drying-metres', 'drying-deep'])) return problem(UNREAD);

@@ -32,9 +32,9 @@ The lessons, practice and tabs work the same way in every guide. That part is sh
 - **Dry mantle melting:** the solidus of Hirschmann (2000), 1120.7 + 132.9P − 5.104P², with P in gigapascals. Mantle rising without losing heat is taken to cool 18 °C for each gigapascal, and 10% more of it to melt for each. Both are middling values.
 - **Diopside and anorthite:** Bowen (1915): 1392 and 1553 °C, meeting at 1274 °C and 42% anorthite. The curves between are drawn through points read off his diagram, good to about 10 °C.
 - **Plagioclase:** worked out from the heats of melting of albite and anorthite (64.3 and 133.0 kJ/mol), with ideal mixing. It gives Bowen's 1913 numbers: 60% anorthite starts to freeze at 1475 °C.
-- **Crystals leaving:** Rayleigh's formula. Crystals staying: batch crystallization. How much each mineral likes each element varies a lot, so the tool takes what you type.
-- **Zircon heat:** Watson and Harrison (1983) and Boehnke and others (2013), with 497,644 ppm of zirconium in zircon.
-- **Olivine:** iron and magnesium share between olivine and melt with a ratio of 0.30 (Roeder and Emslie, 1970).
+- **Fractional crystallization:** Rayleigh's formula. Crystals staying: batch crystallization. How much each mineral likes each element varies a lot, so the tool takes what you type.
+- **Zircon thermometry:** Watson and Harrison (1983) and Boehnke and others (2013), with 497,644 ppm of zirconium in zircon.
+- **Olivine and magma:** iron and magnesium share between olivine and melt with a ratio of 0.30 (Roeder and Emslie, 1970).
 - **Cooling:** `docs/assets/js/heat.js`, shared with the Metamorphic Guide. Plain conduction, with heat spreading at 1 mm² a second.
 - **Names:** the IUGS triangle, with its fields simplified. The [Rock Classifier](https://raiwet.ca/rock-classifier/) has all of it.
 - **How runny:** round numbers from the middle of published ranges, which cover a hundred times or more.

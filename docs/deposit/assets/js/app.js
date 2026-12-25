@@ -56,7 +56,7 @@
 					...(also.length ? [el('h3', { textContent: main.length ? 'Also comes along in' : 'Comes along in' }), row(...also.map(toDeposit))] : []))];
 			} },
 
-		which: { name: 'What is it?', about: 'Tick what you see, and it ranks the deposits that fit. It’s for practice, not proof.', fields() {
+		which: { name: 'Identify a deposit', about: 'Tick what you see, and it ranks the deposits that fit. It’s for practice, not proof.', fields() {
 			const picked = typed('clues', []);
 			return [...CLUES.map(({ title, clues }) => el('details', { className: 'clue-group', open: title === CLUES[0].title || clues.some(([id]) => picked.includes(id)) }, el('summary', { textContent: title }), el('div', { className: 'choices' }, ...clues.map(([id, name]) => el('label', {}, el('input', { type: 'checkbox', name: 'clue', value: id, checked: picked.includes(id), onchange() { data.typed.clues = [...document.querySelectorAll('[name="clue"]:checked')].map(input => input.value); keep(); showAnswer(); } }), el('span', { textContent: name })))))),
 				el('div', { className: 'row clue-bar' }, el('button', { type: 'button', className: 'main', id: 'see-fits', onclick() { $('tool-answer').scrollIntoView({ block: 'start' }); } }), el('button', { type: 'button', id: 'clear-clues', textContent: 'Clear', onclick() { data.typed.clues = []; keep(); showTool('which'); } }))];
@@ -82,7 +82,7 @@
 					...[['shape', 'Shape'], ['rocks', 'Rocks'], ['alteration', 'Alteration'], ['how', 'How it got there'], ['size', 'Size'], ['grade', 'Grade'], ['survey', 'What surveys see']].map(([id, title]) => side(title, one[id], other[id])), row(toDeposit(one), toDeposit(other)))];
 			} },
 
-		metal: { name: 'Metal in it', about: 'How much metal a deposit holds, from its size and grade.', fields: () => [select('metal', 'Metal', [['', byName(COMMODITIES.filter(({ sold }) => sold)).map(option)]], 'gold'), pair(box('tonnes', 'Million tonnes', '5'), box('grade', gradeUnit() === 'g/t' ? 'Grade, g/t' : 'Grade, %', '2'))], after: () => { const label = document.querySelector('label[for="box-grade"]'); if (label) label.textContent = `Grade, ${gradeUnit()}`; },
+		metal: { name: 'Contained metal', about: 'How much metal a deposit holds, from its size and grade.', fields: () => [select('metal', 'Metal', [['', byName(COMMODITIES.filter(({ sold }) => sold)).map(option)]], 'gold'), pair(box('tonnes', 'Million tonnes', '5'), box('grade', gradeUnit() === 'g/t' ? 'Grade, g/t' : 'Grade, %', '2'))], after: () => { const label = document.querySelector('label[for="box-grade"]'); if (label) label.textContent = `Grade, ${gradeUnit()}`; },
 			answer() {
 				const { name, sold: [unit, each], id } = commodityOf(typed('metal', 'gold')), size = given('tonnes'), grade = given('grade'), unitOf = gradeUnit();
 				if (size === null || grade === null) return problem('Type the size and the grade.');
@@ -94,10 +94,10 @@
 					...(['uranium', 'lithium', 'potash', 'titanium', 'niobium', 'chromium', 'tungsten', 'aluminum'].includes(id) ? [paragraph('Check what the grade is written as. These are often given as an oxide, and then so is the answer.', 'muted')] : [])];
 			} },
 
-		kinds: { name: 'Kinds within a kind', about: 'The types of porphyry, massive sulphide, skarn and others, and how to tell which one you have.', fields: () => [pick('family', 'Group', Facts.KINDS.map(({ id, name }) => [id, name]))],
+		kinds: { name: 'Deposit subtypes', about: 'The types of porphyry, massive sulphide, skarn and others, and how to tell which one you have.', fields: () => [pick('family', 'Group', Facts.KINDS.map(({ id, name }) => [id, name]))],
 			answer() { const { name, ask, kinds, deposit } = Facts.KINDS.find(({ id }) => id === typed('family')) ?? Facts.KINDS[0]; return [card(name, paragraph(ask, 'family'), ...kinds.map(({ name, what, clue, where }) => item(name, `From: ${lower(what)}.`, `Look for: ${lower(clue)}.`, note(`${where}.`))), row(toDeposit(find(deposit))))]; } },
 
-		near: { name: 'What’s nearby', about: 'You’ve found one kind. Here’s what else is worth checking for, and where.', fields: () => [select('found', 'You’ve found', allDeposits(), 'porphyry')],
+		near: { name: 'Associated deposits', about: 'You’ve found one kind. Here’s what else is worth checking for, and where.', fields: () => [select('found', 'You’ve found', allDeposits(), 'porphyry')],
 			answer() {
 				const one = find(typed('found', 'porphyry')) ?? find('porphyry'), all = Facts.near(one.id);
 				if (!all.length) return [result('Nothing that’s closely tied', 'Look for more of the same kind. They often come in groups.'), row(toDeposit(one))];
@@ -113,13 +113,13 @@
 					card('What fits', ...all.slice(0, 5).map(({ name, has, minerals, says, where }) => item(name, `You ticked: ${has.map(lower).join(', ')}.`, `The fluid was ${says}.`, `${where}.`, has.length < minerals.length && note(`Look for the rest: ${minerals.filter(one => !has.includes(one)).map(lower).join(', ')}.`))))];
 			} },
 
-		textures: { name: 'Textures', about: 'What ore looks like up close, and what that says about how it got there.', fields: () => [pick('texture', 'Texture', names(Facts.TEXTURES))],
+		textures: { name: 'Ore textures', about: 'What ore looks like up close, and what that says about how it got there.', fields: () => [pick('texture', 'Texture', names(Facts.TEXTURES))],
 			answer() { const { name, draw, what, means } = chosen('texture', Facts.TEXTURES); return [card(name, figure({ texture: { draw } }), paragraph('Ore is gold-coloured, whatever the metal.', 'muted key-note'), paragraph(`${capital(what)}.`), el('h3', { textContent: 'What it means' }), paragraph(`${means}.`))]; } },
 
-		next: { name: 'Where’s the next hole?', about: 'What you hit, what it likely means, and what to try next.', fields: () => [pick('drilled', 'You’re drilling', [...new Set(Facts.NEXT.map(({ deposit }) => deposit))].map(id => [id, find(id).name]))],
+		next: { name: 'Drill follow-up', about: 'What you hit, what it likely means, and what to try next.', fields: () => [pick('drilled', 'You’re drilling', [...new Set(Facts.NEXT.map(({ deposit }) => deposit))].map(id => [id, find(id).name]))],
 			answer() { const id = typed('drilled') || Facts.NEXT[0].deposit; return [card(find(id).name, ...Facts.NEXT.filter(({ deposit }) => deposit === id).map(({ hit, means, next, not }) => item(hit, `${means}.`, el('p', {}, el('b', { textContent: 'Next: ' }), `${lower(next)}.`), note(`Don’t: ${lower(not)}.`))), row(toDeposit(find(id)))), note('It’s a start for a conversation, not a drill plan. Your own maps and sections come first.')]; } },
 
-		size: { name: 'Size of it', about: 'Tonnes from a few measurements, and how that compares with others of its kind.', fields: () => [pick('size-kind', 'Kind', Facts.TYPICAL.map(({ id }) => [id, find(id).name]), 'vms', () => showTool('size')), trio(box('size-long', 'Length, m', '400'), box('size-deep', 'Depth, m', '250'), box('size-thick', 'Thickness, m', '8')), trio(box('size-density', 'Tonnes in 1 m³', '2.8'), box('size-full', 'How full, %', '70'), box('size-grade', `Grade, ${typicalOf().unit.split(' ')[0]}`, 'Optional')),
+		size: { name: 'Tonnage estimate', about: 'Tonnes from a few measurements, and how that compares with others of its kind.', fields: () => [pick('size-kind', 'Kind', Facts.TYPICAL.map(({ id }) => [id, find(id).name]), 'vms', () => showTool('size')), trio(box('size-long', 'Length, m', '400'), box('size-deep', 'Depth, m', '250'), box('size-thick', 'Thickness, m', '8')), trio(box('size-density', 'Tonnes in 1 m³', '2.8'), box('size-full', 'How full, %', '70'), box('size-grade', `Grade, ${typicalOf().unit.split(' ')[0]}`, 'Optional')),
 			example('size', { 'size-kind': 'vms', 'size-long': '420', 'size-deep': '300', 'size-thick': '9', 'size-density': '4.2', 'size-full': '65', 'size-grade': '6.5' })],
 			answer() {
 				const ids = ['size-long', 'size-deep', 'size-thick'], { id, unit, size, grade, middle } = typicalOf(), full = or('size-full', 70), density = or('size-density', 2.8), percent = given('size-grade'), per = unit.startsWith('%') ? '%' : 'g/t';
@@ -136,7 +136,7 @@
 					note(`It uses true thickness, and ${say(density)} tonnes a cubic metre, and says ${say(full)}% of the box is ore. A few holes can’t give you a resource, so don’t publish this as one.`)];
 			} },
 
-		rank: { name: 'Which is biggest?', about: 'Puts a list of deposits in order by how much metal they hold.', fields: () => [pick('rank-unit', 'Grades are in', [['%', '%'], ['g/t', 'g/t']]), pasteBox('rank-rows', 'A name, then Mt, then grade, on each line', 'North zone 12 1.8\nSouth zone 45 0.6'),
+		rank: { name: 'Rank deposits', about: 'Puts a list of deposits in order by how much metal they hold.', fields: () => [pick('rank-unit', 'Grades are in', [['%', '%'], ['g/t', 'g/t']]), pasteBox('rank-rows', 'A name, then Mt, then grade, on each line', 'North zone 12 1.8\nSouth zone 45 0.6'),
 			example('rank', { 'rank-unit': '%', 'rank-rows': 'North zone 12 1.8\nSouth zone 45 0.6\nHilltop 3.2 4.1\nLake lens 0.9 7.5' })],
 			answer() {
 				const unit = typed('rank-unit', '%'), lines = String(typed('rank-rows', '')).split('\n').filter(line => /\S/.test(line)), rows = [], bad = [];
@@ -153,7 +153,7 @@
 					...(bad.length ? [note(`Couldn’t read: ${bad.slice(0, 3).map(line => `“${line.trim().slice(0, 40)}”`).join(', ')}.`)] : []), note('Only compare deposits of the same metal. How deep they are, and how easily the metal comes out, can turn this order around.')];
 			} },
 
-		written: { name: 'Grade, another way', about: 'Turns U₃O₈ into U, Li₂O into LCE, and others like them.', fields() { const { forms } = writtenOf(); return [pick('written-metal', 'Metal', Facts.WRITTEN.map(({ id, name }) => [id, name]), 'uranium', () => { delete data.typed['written-form']; keep(); showTool('written'); }), pair(box('written-grade', 'Amount', '0.5'), pick('written-form', 'Written as', forms.map(([form]) => [form, form]), forms[1][0])), pick('written-unit', 'In', [['%', '%'], ['ppm', 'ppm or g/t'], ['tonnes', 'tonnes']])]; },
+		written: { name: 'Grade conversion', about: 'Turns U₃O₈ into U, Li₂O into LCE, and others like them.', fields() { const { forms } = writtenOf(); return [pick('written-metal', 'Metal', Facts.WRITTEN.map(({ id, name }) => [id, name]), 'uranium', () => { delete data.typed['written-form']; keep(); showTool('written'); }), pair(box('written-grade', 'Amount', '0.5'), pick('written-form', 'Written as', forms.map(([form]) => [form, form]), forms[1][0])), pick('written-unit', 'In', [['%', '%'], ['ppm', 'ppm or g/t'], ['tonnes', 'tonnes']])]; },
 			answer() {
 				const { name, forms } = writtenOf(), amount = given('written-grade'), form = forms.find(([one]) => one === typed('written-form')) ?? forms[1], unit = typed('written-unit', '%');
 				if (amount === null) return problem('Type an amount.');
@@ -164,7 +164,7 @@
 					table(['Written as', 'Amount', 'Share that’s metal'], forms.map(([one, share]) => { const value = Sums.convert(amount, form[1], share); return [one, unit === '%' && value > 100 ? 'Not possible' : write(value), `${say(share * 100)}%`]; })), ...(name === 'Lithium' ? [note('LCE is lithium carbonate equivalent. Companies use it to add up different kinds of lithium.')] : [])];
 			} },
 
-		blanket: { name: 'Copper washed down', about: 'How rich the layer under a leached cap could be, if the copper from above went into it.', fields: () => [pair(box('blanket-fresh', 'Fresh rock, % copper', '0.4'), box('blanket-top', 'Leached cap, %', '0.05')), trio(box('blanket-cap', 'Cap, m', '80'), box('blanket-layer', 'Layer, m', '40'), box('blanket-kept', 'Stayed, %', '100')), example('blanket', { 'blanket-fresh': '0.38', 'blanket-top': '0.04', 'blanket-cap': '90', 'blanket-layer': '45', 'blanket-kept': '70' })],
+		blanket: { name: 'Supergene enrichment', about: 'How rich the layer under a leached cap could be, if the copper from above went into it.', fields: () => [pair(box('blanket-fresh', 'Fresh rock, % copper', '0.4'), box('blanket-top', 'Leached cap, %', '0.05')), trio(box('blanket-cap', 'Cap, m', '80'), box('blanket-layer', 'Layer, m', '40'), box('blanket-kept', 'Stayed, %', '100')), example('blanket', { 'blanket-fresh': '0.38', 'blanket-top': '0.04', 'blanket-cap': '90', 'blanket-layer': '45', 'blanket-kept': '70' })],
 			answer() {
 				const ids = ['blanket-fresh', 'blanket-cap', 'blanket-layer'], [fresh, cap, layer] = ids.map(given), capGrade = or('blanket-top'), kept = or('blanket-kept', 100);
 				if (ids.every(id => given(id) === null)) return problem('Type the grades and thicknesses, or fill in the example.');
@@ -177,7 +177,7 @@
 				return [result(`About ${round(rich)}% copper`, `That’s ${round(rich / fresh)} times the fresh rock.`, rich > fresh * 4 ? 'That’s more than you’d usually see. Some copper most likely washed away.' : ''), figure({ blanket: { cap, layer, fresh, capGrade, rich } }), note('It takes the rock to weigh the same all the way down, and the fresh grade to have been even. If your assays are lower than this, copper left the area. Look downhill.')];
 			} },
 
-		brine: { name: 'Lithium from brine', about: 'What wells could make in a year, from their flow and what’s in the water.', fields: () => [trio(box('brine-flow', 'Flow, m³ a day', '1,500'), box('brine-lithium', 'Lithium, mg/L', '110'), box('brine-got', 'Taken out, %', '85')), pair(box('brine-wells', 'Wells', '1'), box('brine-price', 'LCE, $ a tonne', 'Optional')), example('brine', { 'brine-flow': '2,500', 'brine-lithium': '120', 'brine-got': '88', 'brine-wells': '6', 'brine-price': '15,000' })],
+		brine: { name: 'Lithium brine', about: 'What wells could make in a year, from their flow and what’s in the water.', fields: () => [trio(box('brine-flow', 'Flow, m³ a day', '1,500'), box('brine-lithium', 'Lithium, mg/L', '110'), box('brine-got', 'Taken out, %', '85')), pair(box('brine-wells', 'Wells', '1'), box('brine-price', 'LCE, $ a tonne', 'Optional')), example('brine', { 'brine-flow': '2,500', 'brine-lithium': '120', 'brine-got': '88', 'brine-wells': '6', 'brine-price': '15,000' })],
 			answer() {
 				const ids = ['brine-flow', 'brine-lithium'], got = or('brine-got', 85), wells = or('brine-wells', 1), price = given('brine-price');
 				if (ids.every(id => given(id) === null)) return problem('Type the flow of one well, and the lithium.');
@@ -203,7 +203,7 @@
 				return [...out, ...(hasRock ? [note('The rate is Craig and Lupton’s, at today’s speed. Old granite made it a little faster at first, since it had more uranium then.')] : [])];
 			} },
 
-		diamonds: { name: 'Diamonds', about: 'What a tonne of kimberlite is worth, from its grade and the price of its stones.', fields: () => [pair(box('diamonds-carats', 'Carats in 100 t', '60'), box('diamonds-price', 'Price a carat, $', '90')), pair(box('diamonds-size', 'Size, Mt', 'Optional'), box('diamonds-cost', 'Cost a tonne, $', 'Optional')), example('diamonds', { 'diamonds-carats': '14', 'diamonds-price': '230', 'diamonds-size': '170', 'diamonds-cost': '18' })],
+		diamonds: { name: 'Diamond value', about: 'What a tonne of kimberlite is worth, from its grade and the price of its stones.', fields: () => [pair(box('diamonds-carats', 'Carats in 100 t', '60'), box('diamonds-price', 'Price a carat, $', '90')), pair(box('diamonds-size', 'Size, Mt', 'Optional'), box('diamonds-cost', 'Cost a tonne, $', 'Optional')), example('diamonds', { 'diamonds-carats': '14', 'diamonds-price': '230', 'diamonds-size': '170', 'diamonds-cost': '18' })],
 			answer() {
 				const ids = ['diamonds-carats', 'diamonds-price'], [grade, price] = ids.map(given), size = given('diamonds-size'), cost = given('diamonds-cost');
 				if (ids.every(id => given(id) === null)) return problem('Type the grade and the price.');
@@ -213,13 +213,13 @@
 				return [result(`$${round(worth)} in a tonne`, cost ? `At a cost of $${say(cost)}, ${worth > cost ? `$${round(worth - cost)} is left over` : `it’s $${round(cost - worth)} short`}.` : '', size ? `The whole thing holds ${inSize(size * 1e6 * grade / 100)} carats.` : ''), note('The price has to come from a real parcel of stones from that pipe. One or two big stones can change it a lot, so ask how many carats were valued.')];
 			} },
 
-		when: { name: 'When it formed', about: 'When each kind mostly formed, and why then.', fields: () => [pick('when-name', 'Which', names(Facts.AGES))],
+		when: { name: 'Deposits through time', about: 'When each kind mostly formed, and why then.', fields: () => [pick('when-name', 'Which', names(Facts.AGES))],
 			answer() { const { name, from, to, why, deposit } = chosen('when-name', Facts.AGES), year = value => value.toLocaleString('en-CA'); return [result(from === to ? `About ${year(from)} million years ago` : `About ${year(from)} to ${year(to)} million years ago`, `${capital(why)}.`), figure({ timeline: { label: 'When they formed, in millions of years ago', when: at => year(-at), events: Facts.AGES.map(one => ({ name: one.name, at: -one.from, ...(one.to === one.from ? {} : { to: -one.to }), picked: one.name === name })) } }), note('In millions of years ago, and rounded.'), row(toDeposit(find(deposit)))]; } },
 
-		home: { name: 'Saskatchewan', about: 'The province’s known deposits: where they are, what they are, and what’s going on there.', fields: () => [pick('home-name', 'Deposit', byName(Facts.HOME).map(({ name }) => [name, name]), 'McArthur River')],
+		home: { name: 'Saskatchewan deposits', about: 'The province’s known deposits: where they are, what they are, and what’s going on there.', fields: () => [pick('home-name', 'Deposit', byName(Facts.HOME).map(({ name }) => [name, name]), 'McArthur River')],
 			answer() { const { name, where, what, now, deposit } = Facts.HOME.find(one => one.name === typed('home-name', 'McArthur River')) ?? Facts.HOME[0]; return [card(name, paragraph(find(deposit).name, 'family'), paragraph(`${capital(what)}.`), figure({ map: { spots: Facts.HOME, picked: name } }), paragraph('The dots are only roughly in place.', 'muted key-note'), facts([['Where', where], ['Now', now]]), row(toDeposit(find(deposit)))), note('Checked in December 2026. Mines open, close and change hands, so look up the latest.')]; } },
 
-		terms: { name: 'The words', about: 'What the words about ore deposits mean, in plain language.', fields: () => [box('term-find', 'Look for', 'gossan, stockwork, manto…', 'search'), pick('term-group', 'Or pick a subject', [...Facts.GROUPS.map(name => [name, name]), ['all', 'All of them']])],
+		terms: { name: 'Glossary', about: 'What the words about ore deposits mean, in plain language.', fields: () => [box('term-find', 'Look for', 'gossan, stockwork, manto…', 'search'), pick('term-group', 'Or pick a subject', [...Facts.GROUPS.map(name => [name, name]), ['all', 'All of them']])],
 			answer() {
 				const find = String(typed('term-find', '')).trim().toLowerCase(), group = typed('term-group') || Facts.GROUPS[0], all = Facts.TERMS.filter(one => find ? `${one.name} ${one.means} ${one.note}`.toLowerCase().includes(find) : group === 'all' || one.group === group).sort((a, b) => find ? b.name.toLowerCase().includes(find) - a.name.toLowerCase().includes(find) || a.name.localeCompare(b.name) : a.name.localeCompare(b.name));
 				if (!all.length) return problem('No word here matches that. Try part of it, or pick a subject.');

@@ -62,7 +62,7 @@
 				return [result(at ? `${Math.ceil(at / 2)}${at % 2 ? '.' : '…'} ${words}` : 'The start', `Move ${at} of ${count}. ${state === 'mate' ? 'Checkmate.' : state === 'stalemate' ? 'Stalemate.' : gap ? `${gap > 0 ? 'White' : 'Black'} is ${Math.abs(gap)} ahead, counting pieces.` : 'Even, counting pieces.'}`, wrong ? `It stops there: “${wrong.slice(0, 20)}” can’t be played after move ${count}.` : ''), board({ position, below: typed('read-below', 'w'), last: move ? [move.from, move.to] : [], tap() {} }), listed(all.slice(1, at + 1).map(({ words }) => words)), el('p', { className: 'muted chess-line', textContent: `This position: ${Rules.write(position)}` })];
 			} },
 
-		look: { name: 'Look into it', about: 'Paste a position, and see what’s going on: checks, captures, and a good move.', fields: () => [box('look-fen', 'The position (FEN)', Rules.START, 'text'), note('FEN is a line that says where everything is. Replay gives you one, and so does any chess site.'), example('look', { 'look-fen': 'r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 4 4' })],
+		look: { name: 'Analysis', about: 'Paste a position, and see what’s going on: checks, captures, and a good move.', fields: () => [box('look-fen', 'The position (FEN)', Rules.START, 'text'), note('FEN is a line that says where everything is. Replay gives you one, and so does any chess site.'), example('look', { 'look-fen': 'r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 4 4' })],
 			answer() {
 				if (!String(typed('look-fen')).trim()) return problem('Paste a position. It looks like the grey line in the box.');
 				const position = Rules.read(typed('look-fen')); if (position.wrong) return problem(position.wrong);

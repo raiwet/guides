@@ -93,7 +93,7 @@ const Lessons = (function () {
 				{ text: 'How all of this gets paid for, from the first claim to the mine, is in the <a href="/guides/mining-finance/">Mining Finance Guide</a>.' },
 			], check: { ask: 'A mine loses money this year. Which deal still gets paid?', choices: [['An NSR royalty', true, 'It comes off the top, before costs.'], ['A net profits interest', false, 'There’s no profit to share.'], ['Neither', false, 'An NSR doesn’t care about costs.']] }, practice: ['royalty'] },
 		] },
-		{ title: 'One group at a time', lessons: [
+		{ title: 'Commodity groups', lessons: [
 			{ id: 'precious', title: 'Precious metals and diamonds', about: 'Gold, silver, platinum, palladium, diamonds', parts: [
 				{ explore: 'precious', start: { one: 'gold' } },
 				{ text: '<b>Gold is odd.</b> It’s hardly used up, so nearly all of it ever mined, over 200,000 t, is still around. A year’s mining adds under 2%. So its price is about how people feel, not about mines.' },

@@ -21,7 +21,7 @@
 				return [result(one.name, `${one.looks}.`, `About ${say(squeeze)} kilobars, or ${say(km)} km down${km > 0 ? `. That’s ${whole(each)} °C for each km` : ''}.`), figure({ facies: { ...(inView ? { heat, squeeze } : {}), melt: true, ...(each > 4 ? { each } : {}) } }), table(null, [['Basalt becomes', one.basalt], ['Mud becomes', one.mud], ...(heat >= 300 && squeeze <= 12 ? [['With spare aluminium', Heating.aluminium(heat, squeeze)]] : []), ['Melting, with water', heat > Heating.melts(squeeze) ? 'Yes, granite and mud would start to' : `Not yet. That’s at about ${whole(Heating.melts(squeeze))} °C`], ['Found', one.where]]), note('The heavy line is where wet granite and mud start to melt, and the dashed one is how it warms going down. Real edges are blurry, by 50 °C or more.')];
 			} },
 
-		become: { name: 'What it becomes', about: 'A rock, heated under mountains.', fields: () => [select('become-rock', 'It started as', Metamorphic.FROM.map(({ id, name }) => [id, name]), 'mud'), box('become-heat', 'Heat, °C', '550'), example('become', { 'become-rock': 'mud', 'become-heat': '550' })],
+		become: { name: 'Protolith and grade', about: 'A rock, heated under mountains.', fields: () => [select('become-rock', 'It started as', Metamorphic.FROM.map(({ id, name }) => [id, name]), 'mud'), box('become-heat', 'Heat, °C', '550'), example('become', { 'become-rock': 'mud', 'become-heat': '550' })],
 			answer() {
 				const heat = number('become-heat'), rock = Metamorphic.FROM.find(({ id }) => id === typed('become-rock', 'mud'));
 				if (unread(['become-heat'])) return problem(UNREAD);
@@ -38,7 +38,7 @@
 				return [result(one.name, one.tells), table(null, [['Looks like', one.look], ['Heat', one.heat], ['Where', one.where]]), note('For hardness, colour and tests, and to tell it from look-alikes, use the Mineral Identifier.')];
 			} },
 
-		bake: { name: 'Beside magma', about: 'The hottest a spot gets near a dyke, sill or pluton.', fields: () => [pair(box('bake-wide', 'Magma’s width, m', '1000'), box('bake-away', 'How far from it, m', '200')), pair(box('bake-magma', 'Magma, °C', '850'), box('bake-rock', 'Rock, °C', '150')), example('bake', { 'bake-wide': '1000', 'bake-away': '200', 'bake-magma': '850', 'bake-rock': '150' })],
+		bake: { name: 'Contact metamorphism', about: 'The hottest a spot gets near a dyke, sill or pluton.', fields: () => [pair(box('bake-wide', 'Magma’s width, m', '1000'), box('bake-away', 'How far from it, m', '200')), pair(box('bake-magma', 'Magma, °C', '850'), box('bake-rock', 'Rock, °C', '150')), example('bake', { 'bake-wide': '1000', 'bake-away': '200', 'bake-magma': '850', 'bake-rock': '150' })],
 			answer() {
 				const ids = ['bake-wide', 'bake-away', 'bake-magma', 'bake-rock'], [wide, away, magma, rock] = ids.map(number);
 				if (unread(ids)) return problem(UNREAD);
@@ -48,7 +48,7 @@
 				return [result(`Up to ${whole(heat)} °C`, away ? `After about ${Heat.write(years)}.` : 'Right away, and never more.', heat > 480 ? 'Enough for hornfels, with new minerals all through it.' : heat > 350 ? 'Enough for spots, and harder rock.' : heat > 230 ? 'It might be a little harder.' : 'You wouldn’t see a change.'), figure({ graph: { label: 'The hottest each spot gets', x: { from: 0, to: most, name: 'm from the edge' }, y: { from: 0, to: Math.ceil((magma + rock) / 200) * 100 + 50, name: '°C' }, lines: [{ points: curve(x => Heat.peak({ wide, magma, rock, away: x }).heat, 0, most, 40) }], dots: [{ x: away, y: heat }] } }), note('For a flat sheet, with heat moving through still rock. Around a blob it’s less, since heat goes out every way. Hot water in cracks can carry it much farther.')];
 			} },
 
-		garnet: { name: 'Garnet heat', about: 'How hot it was, from garnet and biotite that touch.', fields: () => [pair(box('garnet-mg', 'Garnet: Mg', '0.35'), box('garnet-fe', 'Garnet: Fe', '2.2')), pair(box('garnet-biotite-mg', 'Biotite: Mg', '1.1'), box('garnet-biotite-fe', 'Biotite: Fe', '1.2')), box('garnet-squeeze', 'Pressure, kilobars', '5'), example('garnet', { 'garnet-mg': '0.35', 'garnet-fe': '2.2', 'garnet-biotite-mg': '1.1', 'garnet-biotite-fe': '1.2', 'garnet-squeeze': '5' })],
+		garnet: { name: 'Garnet thermometry', about: 'How hot it was, from garnet and biotite that touch.', fields: () => [pair(box('garnet-mg', 'Garnet: Mg', '0.35'), box('garnet-fe', 'Garnet: Fe', '2.2')), pair(box('garnet-biotite-mg', 'Biotite: Mg', '1.1'), box('garnet-biotite-fe', 'Biotite: Fe', '1.2')), box('garnet-squeeze', 'Pressure, kilobars', '5'), example('garnet', { 'garnet-mg': '0.35', 'garnet-fe': '2.2', 'garnet-biotite-mg': '1.1', 'garnet-biotite-fe': '1.2', 'garnet-squeeze': '5' })],
 			answer() {
 				const ids = ['garnet-mg', 'garnet-fe', 'garnet-biotite-mg', 'garnet-biotite-fe', 'garnet-squeeze'], [mg, fe, otherMg, otherFe, given] = ids.map(number), squeeze = given ?? 5;
 				if (unread(ids)) return problem(UNREAD);

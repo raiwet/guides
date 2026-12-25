@@ -58,7 +58,7 @@ const Lessons = (function () {
 				{ text: 'Canada’s index is <b>lopsided</b>. In late 2025, banks and insurers were 32% of it, mining and materials 18%, and energy 15%. Three things were two-thirds of the whole. If you work in mining or oil here, your job and Canada’s market can go down together.' },
 			], check: { ask: 'The index went up 1%, and most companies in it fell. How?', choices: [['A few giants went up a lot', true, 'It’s counted by size.'], ['It’s a mistake', false, 'It happens often.'], ['It counts yesterday’s prices', false, 'It’s live.']] }, practice: ['index'] },
 		] },
-		{ title: 'What you can own', lessons: [
+		{ title: 'Investments', lessons: [
 			{ id: 'things', title: 'The menu', about: 'Eight things, and what each is for', parts: [
 				{ explore: 'thing', start: { kind: 'fund' } },
 				{ text: 'There’s a line through the middle of that list. Companies, bonds and rent <b>make money</b>, so you can be paid without anyone else losing. Gold, crypto, options and futures don’t. With those, you only do well if someone pays you more later.' },
@@ -106,7 +106,7 @@ const Lessons = (function () {
 				{ text: 'And there’s a toll. Brokers often charge about <b>1.5%</b> to turn Canadian dollars into American ones, and again to come back. On a $10,000 trade, that’s $300, in and out. It’s usually more than every other cost put together, and it doesn’t show as a fee.' },
 			], check: { ask: 'Your US shares are flat for a year, and the loonie falls 8%. How did you do?', choices: [['Up about 9%', true, 'Each US dollar buys more Canadian ones.'], ['Flat', false, 'In American dollars, yes.'], ['Down 8%', false, 'It’s the other way around.']] }, practice: ['dollar'], tool: 'trade' },
 		] },
-		{ title: 'What’s a company worth?', lessons: [
+		{ title: 'Valuation', lessons: [
 			{ id: 'reports', title: 'Reading the accounts', about: 'Three pages, three questions', parts: [
 				{ text: 'Every public company in Canada has to put its accounts on <b>SEDAR+</b>, for free. There are three that matter:' },
 				{ list: ['<b>Income statement:</b> did it make money this year? Sales, less costs', '<b>Balance sheet:</b> what does it own, and owe, today?', '<b>Cash flow statement:</b> where did the actual cash come from, and go?'] },
@@ -257,7 +257,7 @@ const Lessons = (function () {
 				{ text: 'Newer ones do it to a <b>single company</b>. Others promise yields of 20 or 50%, by selling options on something jumpy. The cash is real. So’s the slow leak in the price. Add the two together before you judge.' },
 			], check: { ask: 'An index falls 10%, then rises 11.1%, so it’s back to even. Where’s a 3x fund?', choices: [['Down about 7%', true, 'Down 30%, then up 33.3% of what’s left.'], ['Even, too', false, 'It multiplies each day, not the trip.'], ['Up 3%', false, 'It’s down.']] }, practice: ['double'] },
 		] },
-		{ title: 'You, and the people after your money', lessons: [
+		{ title: 'Behaviour and fraud', lessons: [
 			{ id: 'mind', title: 'Your own head', about: 'It was built for lions, not markets', parts: [
 				{ explore: 'mind', start: { which: 'loss' } },
 				{ text: 'Everyone has these. Smart people are just better at explaining why it’s different this time.' },
@@ -284,7 +284,7 @@ const Lessons = (function () {
 				{ text: 'The simplest rule for a consultant: <b>don’t own any junior you might work for, or beside</b>. Then it never comes up. How companies have to handle news is in <a href="/guides/reporting/">Reporting</a>.' },
 			], check: { ask: 'You’re logging a hole full of visible gold. It’s not public. Can you buy shares in the company beside it?', choices: [['No', true, 'What you know could move that one, too.'], ['Yes, you don’t work for them', false, 'It’s the information that matters, not the paycheque.'], ['Yes, if it’s under $5,000', false, 'There’s no small amount.']] }, practice: ['inside'] },
 		] },
-		{ title: 'Doing it', lessons: [
+		{ title: 'In practice', lessons: [
 			{ id: 'account', title: 'Opening an account', about: 'What to pick, and what to check', parts: [
 				{ list: ['<b>What kind of broker?</b> Most online ones only take orders. They <b>can’t tell you</b> if it’s a bad idea. A full-service one can, and costs more', '<b>Which box?</b> A TFSA, RRSP or FHSA first, if you have the room. An ordinary account after that', '<b>Cash or margin?</b> Pick <b>cash</b>. Some sign you up for margin by default. You can’t owe money you haven’t borrowed', '<b>What does it cost?</b> Trades, <b>changing dollars</b>, moving out, and doing nothing'] },
 				{ heading: 'What if something goes wrong?' },

@@ -6,7 +6,7 @@
 //   practice, tool       the kinds of problem, and the tool, that go with it
 const Lessons = (function () {
 	const PARTS = [
-		{ title: 'How it happens', lessons: [
+		{ title: 'Fossilization', lessons: [
 			{ id: 'what', title: 'What counts as a fossil', about: 'Bodies, and things that bodies did', parts: [
 				{ text: 'A <b>fossil</b> is any sign of old life, kept in rock or sediment. Most people draw the line at about 10,000 years.' },
 				{ list: ['<b>Body fossils:</b> part of the living thing. Shell, bone, tooth, leaf, or the shape one left', '<b>Trace fossils:</b> something it did. A track, a burrow, a bite, a nest or dung'] },
@@ -34,7 +34,7 @@ const Lessons = (function () {
 				{ text: 'If you’re buying one, look for <b>bubbles, tool marks and paint</b>. Trilobites with long thin spines are often fakes, or many broken ones glued into one.' },
 			], check: { ask: 'Black branches spread out along a crack in limestone. What are they?', choices: [['Crystals', true, 'Dendrites, of manganese oxide.'], ['Ferns', false, 'Ferns have stems and veins, and lie in the beds.'], ['Roots', false, 'Roots go through the rock, and taper.']] }, practice: ['fooled'], tool: 'clues' },
 		] },
-		{ title: 'Who’s who', lessons: [
+		{ title: 'Fossil groups', lessons: [
 			{ id: 'shells', title: 'Clam or lampshell?', about: 'The first thing to learn, and it takes ten seconds', parts: [
 				{ text: 'Most fossils you’ll ever find are shells with two halves. There are two kinds, and <b>symmetry</b> tells them apart.' },
 				{ explore: 'shells', start: { id: 'lampshell' } },
@@ -90,7 +90,7 @@ const Lessons = (function () {
 				{ text: 'And be happy with “ribbed lampshell”. <b>A right family beats a wrong species.</b>' },
 			], check: { ask: 'What should you look at first?', choices: [['Its overall shape', true, 'It narrows things down fastest.'], ['Its colour', false, 'That comes from the rock, so it says little.'], ['Its size', false, 'Young ones and old ones differ. It helps later.']] }, practice: ['any'], tool: 'clues' },
 		] },
-		{ title: 'What they tell you', lessons: [
+		{ title: 'Using fossils', lessons: [
 			{ id: 'time', title: 'When', about: 'Dating a bed from what’s in it', parts: [
 				{ text: 'Each kind lived for a while, then was <b>gone for good</b>. So it stands for a slice of time. Two together narrow it down: the bed is from when <b>both</b> were alive.' },
 				{ explore: 'overlap', start: { set: 'shale' } },
@@ -118,7 +118,7 @@ const Lessons = (function () {
 				{ text: 'The gaps are real, because so little lasts. And <b>looking alike isn’t the same as being related</b>: sharks, dolphins and the reptile ichthyosaurs all got the same shape, from the same way of life.' },
 			], check: { ask: 'What made Tiktaalik such a strong find?', choices: [['They predicted where it would be, and it was', true, 'Right age, right kind of rock.'], ['It was the biggest fish', false, 'It was 1 to 3 m long.'], ['It was found by accident', false, 'They’d been looking for years.']] }, practice: ['change'], tool: 'look' },
 		] },
-		{ title: 'Close to home', lessons: [
+		{ title: 'Saskatchewan', lessons: [
 			{ id: 'here', title: 'Saskatchewan’s finds', about: 'Scotty, Big Bert and Mo', parts: [
 				{ text: 'For much of the Cretaceous this was a sea. So we have <b>sea reptiles and crocodiles</b> as well as dinosaurs, and mammals on top.' },
 				{ explore: 'finds', start: { name: 'Scotty' } },

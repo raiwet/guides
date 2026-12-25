@@ -6,7 +6,7 @@
 //   practice, tool       the kinds of problem, and the tool, that go with it
 const Lessons = (function () {
 	const PARTS = [
-		{ title: 'The idea', lessons: [
+		{ title: 'Understanding deep time', lessons: [
 			{ id: 'deep', title: 'How old is old?', about: 'Four and a half billion years, and where we are in it', parts: [
 				{ text: 'The Earth is about <b>4,567 million years</b> old. Nobody can picture that, so geologists cut it into named pieces, the way we cut a day into hours. That’s the <b>geologic time scale</b>.' },
 				{ text: 'Slide back through it. Each step goes farther than the last, because <b>most of what we know about is recent</b>.' },
@@ -14,7 +14,7 @@ const Lessons = (function () {
 				{ text: 'The top bar is all of time. Everything with shells or bones fits in the last piece of it, on the right. That piece is stretched out underneath, and its last part is stretched again.' },
 				{ text: 'Gaps are bigger than they feel. <b>T. rex is closer in time to you than to Stegosaurus.</b>' },
 			], check: { ask: 'How much of the Earth’s history went by before animals with shells?', choices: [['Nearly nine-tenths', true, 'Shells show up about 539 million years ago, of 4,567.'], ['About half', false, 'Half would be 2,280 million years ago. There were only microbes then.'], ['Hardly any', false, 'It’s the other way around. Shells came very late.']] }, practice: ['first', 'closer'], tool: 'name' },
-			{ id: 'words', title: 'The words', about: 'Eon, era, period. Ma, Ga and ka. Early or Lower?', parts: [
+			{ id: 'words', title: 'Time terms and units', about: 'Eon, era, period. Ma, Ga and ka. Early or Lower?', parts: [
 				{ text: 'Time is cut into pieces, and the pieces into smaller ones. Each has <b>two names</b>: one for the time, and one for the rock laid down in it.' },
 				{ list: ['<b>Eon</b> (rock: eonothem). Phanerozoic', '<b>Era</b> (erathem). Mesozoic', '<b>Period</b> (system). Cretaceous', '<b>Epoch</b> (series). Late Cretaceous for the time, Upper Cretaceous for the rock', '<b>Age</b> (stage). Maastrichtian'] },
 				{ text: 'So <b>Early, Middle and Late</b> go with time. <b>Lower, Middle and Upper</b> go with rock. Scotty lived in the <i>Late</i> Cretaceous, and was dug out of <i>Upper</i> Cretaceous rock.' },
@@ -79,7 +79,7 @@ const Lessons = (function () {
 				{ text: 'How long something lasted is just one take away the other: <b>bigger number first</b>.' },
 			], check: { ask: 'An ash is 370 million years old. Where does it go?', choices: [['Devonian', true, 'Between 420 and 359. Near the Three Forks and Bakken.'], ['Jurassic', false, 'That’s 201 to 143.'], ['Permian', false, 'That’s 299 to 252.']] }, practice: ['date', 'edges', 'long'], tool: 'name' },
 		] },
-		{ title: 'How it’s set', lessons: [
+		{ title: 'How ages are set', lessons: [
 			{ id: 'spikes', title: 'Golden spikes', about: 'One spot on Earth for each edge', parts: [
 				{ text: 'If two people argue about where the Triassic starts, who’s right? To settle it, geologists pick <b>one spot in one cliff</b>, and agree that it starts there. That’s a <b>golden spike</b>.' },
 				{ explore: 'spike', start: { name: 'Cambrian' } },
@@ -116,7 +116,7 @@ const Lessons = (function () {
 				{ text: 'Most end in <b>-ian</b>, and are named after places. A few in the Cambrian have only a number so far.' },
 			], check: { ask: 'A report calls the Viking “upper Albian”. Which period is that?', choices: [['Cretaceous', true, 'The Albian is the last stage of the Early Cretaceous, 113 to 100.5 million years ago.'], ['Jurassic', false, 'That ended 143 million years ago.'], ['Devonian', false, 'Far too old. That’s the potash.']] }, practice: ['stage'], tool: 'name' },
 		] },
-		{ title: 'Using it', lessons: [
+		{ title: 'Applications', lessons: [
 			{ id: 'local', title: 'Old names and local names', about: 'What you’ll meet in reports', parts: [
 				{ text: 'Reports live a long time, and so do their words. You’ll meet names that are out of date, and ones only used in one part of the world.' },
 				{ explore: 'local', start: { name: 'Helikian' } },

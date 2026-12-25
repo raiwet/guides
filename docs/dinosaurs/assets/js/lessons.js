@@ -6,7 +6,7 @@
 //   practice, tool       the kinds of problem, and the tool, that go with it
 const Lessons = (function () {
 	const PARTS = [
-		{ title: 'Meet the family', lessons: [
+		{ title: 'What dinosaurs are', lessons: [
 			{ id: 'what', title: 'What is a dinosaur?', about: 'It’s in the hips, not the size', parts: [
 				{ text: 'Big and extinct isn’t enough. A dinosaur is one of a group that stood with its <b>legs straight under its body</b>. The sign is in the hip: a <b>hole right through the socket</b> where the leg fits.' },
 				{ explore: 'stance', start: { kind: 'upright' } },
@@ -57,7 +57,7 @@ const Lessons = (function () {
 				{ text: 'Alberta has beds with <b>thousands</b> of horned dinosaurs in them. They moved in herds, and rivers in flood caught them.' },
 			], check: { ask: 'What’s the best evidence that frills were for display?', choices: [['Each kind’s is different, and they only grew big in adults', true, 'A shield would be useful to the young, and would all look alike.'], ['They’re solid bone', false, 'Many have big holes in them.'], ['They’re pretty', false, 'We don’t know what colour they were.']] }, practice: ['plants', 'who'], tool: 'look' },
 		] },
-		{ title: 'How we know', lessons: [
+		{ title: 'Evidence and methods', lessons: [
 			{ id: 'size', title: 'How big, how heavy', about: 'Weighing something that’s been gone 66 million years', parts: [
 				{ text: 'You can lay out a skeleton and measure its length, if you have it all. You rarely do. So the rest is scaled up from cousins.' },
 				{ text: 'For weight, use the bones that <b>held it up</b>. In living animals, from mice to elephants, the distance around the leg bones tracks weight very well.' },
@@ -96,7 +96,7 @@ const Lessons = (function () {
 				{ text: 'In Myanmar, somebody found a feathered dinosaur <b>tail in amber</b>. One of the people who described it, Ryan McKellar, works at the Royal Saskatchewan Museum.' },
 			], check: { ask: 'What were feathers for, at first?', choices: [['Likely warmth and show', true, 'The first animals to have them couldn’t fly.'], ['Flying', false, 'That came much later.'], ['Swimming', false, 'There’s no sign of it.']] }, practice: ['feathers'], tool: 'look' },
 		] },
-		{ title: 'The end, and here', lessons: [
+		{ title: 'Extinction and Saskatchewan', lessons: [
 			{ id: 'end', title: 'The worst day', about: '66 million years ago, on a spring day', parts: [
 				{ text: 'A rock about <b>10 km wide</b> hit what’s now Mexico. It left a crater about 180 km across.' },
 				{ list: ['<b>Minutes:</b> heat, and quakes bigger than any known', '<b>Hours:</b> waves, fires, and glass beads raining down', '<b>Months:</b> dark. Plants stopped growing', '<b>Years:</b> cold', '<b>After:</b> ferns, then forest, with no dinosaurs in it but birds'] },

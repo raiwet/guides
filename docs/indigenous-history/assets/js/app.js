@@ -9,7 +9,7 @@
 	const thisYear = new Date().getFullYear(), called = id => /^\d+$/.test(id) ? `Treaty ${id}` : { Robinson: 'The Robinson Treaties', Douglas: 'The Douglas Treaties', 'Peace and Friendship': 'The Peace and Friendship Treaties', Niagara: 'The Treaty of Niagara', 'James Bay': 'The James Bay Agreement', Nunavut: 'The Nunavut Agreement' }[id] ?? `The ${id} Treaty`;
 
 	const TOOLS = {
-		land: { name: 'Whose land?', about: 'The treaty and nations for a town or city.', fields: () => [select('land-place', 'Town or city', [...PLACES].sort((a, b) => a.name.localeCompare(b.name, 'en')).map(({ name }) => [name, name]), 'Regina, SK'), note('Not there? Pick the closest, then look at native-land.ca, or ask your town.'), example('land', { 'land-place': 'Saskatoon, SK' })],
+		land: { name: 'Territories', about: 'The treaty and nations for a town or city.', fields: () => [select('land-place', 'Town or city', [...PLACES].sort((a, b) => a.name.localeCompare(b.name, 'en')).map(({ name }) => [name, name]), 'Regina, SK'), note('Not there? Pick the closest, then look at native-land.ca, or ask your town.'), example('land', { 'land-place': 'Saskatoon, SK' })],
 			answer() {
 				const { name, treaty: id, who, words } = PLACES.find(({ name }) => name === typed('land-place', 'Regina, SK')) ?? PLACES[0], made = id ? treaty(id) : null;
 				return [result(name, made ? `${called(id)}, ${made.year}` : 'No numbered or modern treaty'), card('Whose land', '', who + '.', words), ...(made ? [card(called(id), `${made.year}. With ${made.who}.`, made.words)] : []), note('It’s a general answer. Territories overlap, and people moved. If you’re writing a land acknowledgement, ask the nations themselves how they’d like it said, and say what you mean to do.')];
@@ -22,7 +22,7 @@
 				return [result(`${found.length} ${found.length === 1 ? 'nation' : 'nations or peoples'}`), ...found.map(({ name, other, where, family, words, more }) => card(name, [other, where, `Language: ${family}`].filter(Boolean).join('. ').replace(/\.\./g, '.') + '.', words, more)), note('Marks on letters don’t matter when you search. Spellings vary, and some communities prefer others.')];
 			} },
 
-		years: { name: 'Years', about: 'What was happening around any year.', fields: () => [box('years-at', 'Year', '1885'), note('For long ago, type how many years ago, like “6000 years ago”.'), example('years', { 'years-at': '1885' })].map((one, i) => { if (!i) one.querySelector('input').inputMode = 'text'; return one; }),
+		years: { name: 'Timeline', about: 'What was happening around any year.', fields: () => [box('years-at', 'Year', '1885'), note('For long ago, type how many years ago, like “6000 years ago”.'), example('years', { 'years-at': '1885' })].map((one, i) => { if (!i) one.querySelector('input').inputMode = 'text'; return one; }),
 			answer() {
 				const words = String(typed('years-at')).trim(); if (!words) return problem('Type a year, like 1885.');
 				const ago = words.match(/^([\d, ]+)\s*(years?)?\s*ago$/i), value = Number((ago ? ago[1] : words).replace(/[, ]/g, '')), at = ago ? thisYear - value : value;
@@ -38,7 +38,7 @@
 				return [result(`${name}, ${year}`, court), card('What it was about', '', about), card('What it said', '', said), card('What it means', '', means), figure({ timeline: { events: CASES.map(one => ({ at: one.year, name: one.name, picked: one.name === name })) } })];
 			} },
 
-		words: { name: 'Words', about: 'What a word means, and whether to use it.', fields: () => [box('words-find', 'Word (or leave empty for all)', 'status', 'text'), example('words', { 'words-find': 'treaty' })],
+		words: { name: 'Glossary', about: 'What a word means, and whether to use it.', fields: () => [box('words-find', 'Word (or leave empty for all)', 'status', 'text'), example('words', { 'words-find': 'treaty' })],
 			answer() {
 				const want = String(typed('words-find')).trim(), found = want ? [...new Set([...search(WORDS, want, 'word'), ...search(WORDS, want, 'means')])] : WORDS;
 				if (!found.length) return problem(`Nothing here for “${want.slice(0, 30)}”.`);

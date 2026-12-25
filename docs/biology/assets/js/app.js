@@ -11,7 +11,7 @@
 	const sized = metres => { const [name, size] = [['m', 1], ['mm', 1e-3], ['µm', 1e-6], ['nm', 1e-9]].find(([, size]) => metres >= size * 0.9999) ?? ['nm', 1e-9]; return `${say(metres / size)} ${name}`; };
 
 	const TOOLS = {
-		cross: { name: 'Cross', about: 'What two parents’ children could get, for up to three genes.', fields: () => [pair(box('cross-one', 'One parent', 'AaBb', 'text'), box('cross-two', 'The other', 'AaBb', 'text')), note('Two letters for each gene: a capital for the version that shows, and a small one for the version that hides.'), example('cross', { 'cross-one': 'AaBb', 'cross-two': 'AaBb' })],
+		cross: { name: 'Genetic crosses', about: 'What two parents’ children could get, for up to three genes.', fields: () => [pair(box('cross-one', 'One parent', 'AaBb', 'text'), box('cross-two', 'The other', 'AaBb', 'text')), note('Two letters for each gene: a capital for the version that shows, and a small one for the version that hides.'), example('cross', { 'cross-one': 'AaBb', 'cross-two': 'AaBb' })],
 			answer() {
 				if (!String(typed('cross-one')).trim() || !String(typed('cross-two')).trim()) return problem('Type both parents, like Aa and Aa.');
 				const [one, two] = ['cross-one', 'cross-two'].map(id => Genes.parent(typed(id))), wrong = one.problem ?? two.problem, names = ({ pairs }) => pairs.map(([a]) => a.toUpperCase()).join('');
@@ -22,7 +22,7 @@
 					...(all <= 16 ? [figure({ square: made })] : []), table(['Shows', 'Chance', ''], made.looks.map(({ name, many, share }) => [shows(name), fraction(many, all), pct(share)])), el('details', {}, el('summary', { textContent: 'Every combination' }), table(['Genes', 'Chance', ''], made.kinds.map(({ name, many, share }) => [name, fraction(many, all), pct(share)]))), note('That’s for each child, however many there are. It takes the genes as being on different chromosomes, with one version hiding the other. Many real traits aren’t that simple.')];
 			} },
 
-		dna: { name: 'DNA', about: 'Paste some DNA or RNA to get its other strand, its message, and the protein it makes.', fields: () => [pasteBox('dna-letters', 'DNA', 'ATGGAAGTTTGA', 6), pills('dna-from', 'Start reading at letter', [['', '1'], ['1', '2'], ['2', '3']]), example('dna', { 'dna-letters': 'GCCATGGAAGTTCTGTCACCGGGTAAATGACTT', 'dna-from': '' })],
+		dna: { name: 'DNA to protein', about: 'Paste some DNA or RNA to get its other strand, its message, and the protein it makes.', fields: () => [pasteBox('dna-letters', 'DNA', 'ATGGAAGTTTGA', 6), pills('dna-from', 'Start reading at letter', [['', '1'], ['1', '2'], ['2', '3']]), example('dna', { 'dna-letters': 'GCCATGGAAGTTCTGTCACCGGGTAAATGACTT', 'dna-from': '' })],
 			answer() {
 				if (!String(typed('dna-letters')).trim()) return problem('Type or paste some DNA: the letters A, C, G and T.');
 				const { letters, problem: wrong } = Genes.read(typed('dna-letters'));
@@ -33,7 +33,7 @@
 					...(letters.length - shift >= 3 && letters.length <= 12 && !shift && letters.length % 3 === 0 && !letters.includes('N') ? [figure({ strand: { letters } })] : []), ...(made ? [long(`Protein, from letter ${shift + 1}`, three.length <= 60 ? three.join(' ') : made)] : []), ...(best ? [long('The longest stretch', best.protein)] : []), long('The other strand, read its own way', Genes.reversed(letters)), long('As RNA', Genes.message(letters)), note('The other strand runs the opposite way, so it’s written backward here, as biologists do. Single letters are the usual short names for amino acids, and a * is a stop.')];
 			} },
 
-		pool: { name: 'Gene pool', about: 'From how many show a hidden trait, how many carry it. And how selection changes that.', fields: () => [box('pool-shows', 'Show the hidden trait (aa), %', '1'), signedBox('pool-help', 'The A version helps by, %', '0'), box('pool-times', 'Generations', '100'), example('pool', { 'pool-shows': '4', 'pool-help': '5', 'pool-times': '100' })],
+		pool: { name: 'Allele frequencies', about: 'From how many show a hidden trait, how many carry it. And how selection changes that.', fields: () => [box('pool-shows', 'Show the hidden trait (aa), %', '1'), signedBox('pool-help', 'The A version helps by, %', '0'), box('pool-times', 'Generations', '100'), example('pool', { 'pool-shows': '4', 'pool-help': '5', 'pool-times': '100' })],
 			answer() {
 				const ids = ['pool-shows', 'pool-help', 'pool-times'], [shows, help, times] = ids.map(number);
 				if (unread(ids)) return problem(UNREAD);
@@ -58,7 +58,7 @@
 				return [result(`About ${end >= 1e7 ? say(end) : whole(end)}`, `With nothing in the way, it doubles every ${say(Math.log(2) / real)} years.`, half ? `It grows fastest at ${say(limit / 2)}, after ${say(half)} years. Then it adds about ${whole(real * limit / 4)} a year.` : limit && from > limit ? 'It starts above the limit, so it falls.' : ''), figure({ graph: { label: 'The population over time', x: { from: 0, to: time, name: 'years' }, y: { from: 0, to: Math.max(from, end, limit ?? 0) * 1.12 }, lines: [{ points: Array.from({ length: 161 }, (_, i) => [time * i / 160, rule(time * i / 160)]) }], marks: limit ? [{ y: limit, name: 'the limit' }] : [] } }), note('Use any unit of time, as long as the growth is for each one. Real populations are bumpier: weather, disease and hunters all have a say.')];
 			} },
 
-		variety: { name: 'Variety', about: 'How varied a place is, from a count of each species.', fields: () => [pasteBox('variety-list', 'A species and a count on each line', 'Spruce 40\nPine 25\nBirch 10', 7), example('variety', { 'variety-list': 'Wheatgrass 120\nFescue 45\nClover 30\nThistle 12\nSage 6' })],
+		variety: { name: 'Biodiversity', about: 'How varied a place is, from a count of each species.', fields: () => [pasteBox('variety-list', 'A species and a count on each line', 'Spruce 40\nPine 25\nBirch 10', 7), example('variety', { 'variety-list': 'Wheatgrass 120\nFescue 45\nClover 30\nThistle 12\nSage 6' })],
 			answer() {
 				const lines = String(typed('variety-list')).split('\n').map(line => line.trim()).filter(Boolean), rows = lines.map(line => { const [, name, count] = line.match(/^(.*?)[\s,;:]*(\d[\d,]*\.?\d*)$/) ?? []; return count === undefined ? null : { name: name.trim() || 'Unnamed', count: Number(count.replace(/,/g, '')) }; }), good = rows.filter(row => row && Number.isFinite(row.count)), counted = good.filter(({ count }) => count > 0);
 				if (!lines.length) return problem('Type a species and a count on each line, like: Spruce 40');

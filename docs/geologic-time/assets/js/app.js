@@ -12,7 +12,7 @@
 	function half(at) { const { period } = Time.where(at), found = HALVES[period]?.find(([, from]) => at <= from); return found && (found[0].includes('(') ? found[0] : `${found[0]} ${period}`); }
 
 	const TOOLS = {
-		name: { name: 'An age', about: 'Type an age. Get its name, and what was going on.', fields: () => [box('name-at', 'Millions of years ago', '66'), example('name', { 'name-at': '386' })],
+		name: { name: 'Look up an age', about: 'Type an age. Get its name, and what was going on.', fields: () => [box('name-at', 'Millions of years ago', '66'), example('name', { 'name-at': '386' })],
 			answer() {
 				const at = number('name-at');
 				if (at === null) return problem('Type how many million years ago. For thousands of years, use a decimal: 0.012 is 12,000.');
@@ -22,7 +22,7 @@
 				return [result(big, rows.slice(0, 4).map(([, name]) => name).join(', '), `${Time.write(at)}${at ? ' ago' : ''}. If all of time were one year, that’s ${Time.day(at)}.`), figure({ zoom: { at } }), table(null, [...rows, ...(story ? [['Life', story.life], ['The world', story.world]] : []), ['Here', here.length ? here.map(({ name, rock }) => `${name}: ${rock[0].toLowerCase()}${rock.slice(1)}`).join('. ') : 'No rock from then, as far as we know'], ['Before it', `${before.name}, ${Time.write(before.at)} ago`], ...(next ? [['After it', `${next.name}, ${Time.write(next.at)} ago`]] : [])])];
 			} },
 
-		compare: { name: 'Two ages', about: 'How far apart, what came between, and whether they could be the same.', fields: () => [pair(box('compare-one', 'First, million years', '66.05'), box('compare-plus', '± (if you have it)', '0.1')), pair(box('compare-two', 'Second, million years', '65.6'), box('compare-more', '± (if you have it)', '0.1')), example('compare', { 'compare-one': '66.05', 'compare-plus': '0.1', 'compare-two': '65.9', 'compare-more': '0.2' })],
+		compare: { name: 'Compare ages', about: 'How far apart, what came between, and whether they could be the same.', fields: () => [pair(box('compare-one', 'First, million years', '66.05'), box('compare-plus', '± (if you have it)', '0.1')), pair(box('compare-two', 'Second, million years', '65.6'), box('compare-more', '± (if you have it)', '0.1')), example('compare', { 'compare-one': '66.05', 'compare-plus': '0.1', 'compare-two': '65.9', 'compare-more': '0.2' })],
 			answer() {
 				const ids = ['compare-one', 'compare-two', 'compare-plus', 'compare-more'], [one, two, plus, more] = ids.map(number);
 				if (unread(ids)) return problem(UNREAD);
@@ -43,7 +43,7 @@
 				return [result(picked, `${stretch(one)}. It lasted ${say(one.from - one.to, 3)} million years.`, `${Time.where(one.to + 0.001).era}, ${Time.where(one.to + 0.001).eon}.`), figure({ column: { rows: down(PERIODS.slice(Math.max(0, i - 2), i + 3)), picked, even, label: `Around the ${picked}` } }), table(null, [...(story ? [['Life', story.life], ['The world', story.world], ['How it ends', story.end], ['Its name', story.origin]] : []), ...(spike ? [['Golden spike', spike.place ? `${spike.place}. ${spike.mark}` : spike.mark]] : [['Where it starts', 'A round number of years. There’s no golden spike']]), ['Here', here.length ? here.map(({ name }) => name).join(', ') : 'No rock from then, as far as we know']]), ...(stages.length ? [sub('Its stages'), table(['Name', 'Million years ago', 'Lasted'], down(stages).map(stage => [stage.name, `${say(stage.from, 6)} to ${say(stage.to, 6)}`, say(stage.from - stage.to, 2)]))] : [])];
 			} },
 
-		shrink: { name: 'Shrink it', about: 'All of time on a wall, a walk or a day. Handy for teaching.', fields: () => [pair(box('shrink-long', 'How long?', '100'), select('shrink-unit', 'In', [['m', 'metres'], ['cm', 'centimetres'], ['km', 'kilometres'], ['hours', 'hours'], ['sheets', 'sheets of toilet paper']])), pills('shrink-from', 'Start at', [['', 'The Earth’s beginning'], ['animals', 'The first animals'], ['dinosaurs', 'The first dinosaurs']]), example('shrink', { 'shrink-long': '200', 'shrink-unit': 'sheets' })],
+		shrink: { name: 'Scale model', about: 'All of time on a wall, a walk or a day. Handy for teaching.', fields: () => [pair(box('shrink-long', 'How long?', '100'), select('shrink-unit', 'In', [['m', 'metres'], ['cm', 'centimetres'], ['km', 'kilometres'], ['hours', 'hours'], ['sheets', 'sheets of toilet paper']])), pills('shrink-from', 'Start at', [['', 'The Earth’s beginning'], ['animals', 'The first animals'], ['dinosaurs', 'The first dinosaurs']]), example('shrink', { 'shrink-long': '200', 'shrink-unit': 'sheets' })],
 			answer() {
 				const long = number('shrink-long'), unit = typed('shrink-unit', 'm'), first = { animals: 538.8, dinosaurs: 235 }[typed('shrink-from')] ?? 4567;
 				if (long === null) return problem('Type how long it is.');
@@ -59,7 +59,7 @@
 				return [result(one.place || 'Not agreed yet', `The start of the ${one.name}, ${say(PERIODS[i].from, 6)} million years ago.`), figure({ column: { rows: down(PERIODS.slice(Math.max(0, i - 1), i + 1)), picked: one.name, label: `The base of the ${one.name}` } }), table(null, [['The mark', one.mark], ...(one.year ? [['Agreed', String(one.year)]] : []), ['Below it', PERIODS[i - 1].name]]), note('The spot stays put. The number can change, as dates get better.')];
 			} },
 
-		clocks: { name: 'Clocks', about: 'Which ways of dating would work, for an age you expect.', fields: () => [box('clocks-at', 'About how old, million years', '0.03'), example('clocks', { 'clocks-at': '75' })],
+		clocks: { name: 'Dating methods', about: 'Which ways of dating would work, for an age you expect.', fields: () => [box('clocks-at', 'About how old, million years', '0.03'), example('clocks', { 'clocks-at': '75' })],
 			answer() {
 				const at = number('clocks-at');
 				if (at === null) return problem('Type about how old you think it is, in millions of years. 30,000 years is 0.03.');

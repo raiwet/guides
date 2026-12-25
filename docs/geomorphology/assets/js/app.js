@@ -39,7 +39,7 @@
 				return [result(`Safety factor ${now.toFixed(2)}`, now < 1 ? 'Below 1, so this would slide.' : now < 1.3 ? 'Above 1, but only just.' : now < 1.5 ? 'It holds, with a little to spare. Engineers usually want about 1.5.' : 'It holds, with room to spare.', `Dry it would be ${safe(0).toFixed(2)}, and full of water ${safe(1).toFixed(2)}.`), table(null, [['Friction angle', `${say(soil.holds)}°`], ['Cohesion', `${say(soil.sticks)} kPa`], ['Weight', `${say(soil.heavy)} kN/m³`]]), note('This is a textbook formula with textbook numbers. Real slopes have layers, old slides and hidden water. If one is cracking or moving, stay off it and call a geotechnical engineer.')];
 			} },
 
-		river: { name: 'River', about: 'How fast a river goes, how much it carries, and what it can move.', fields: () => [select('river-bed', 'Bed', Land.BEDS.map(({ id, name }) => [id, name]), 'clean'), trio(box('river-wide', 'Width, m', '20'), box('river-deep', 'Depth, m', '1.5'), box('river-slope', 'Drop, m per km', '2')), example('river', { 'river-bed': 'clean', 'river-wide': '20', 'river-deep': '1.5', 'river-slope': '2' })],
+		river: { name: 'River flow', about: 'How fast a river goes, how much it carries, and what it can move.', fields: () => [select('river-bed', 'Bed', Land.BEDS.map(({ id, name }) => [id, name]), 'clean'), trio(box('river-wide', 'Width, m', '20'), box('river-deep', 'Depth, m', '1.5'), box('river-slope', 'Drop, m per km', '2')), example('river', { 'river-bed': 'clean', 'river-wide': '20', 'river-deep': '1.5', 'river-slope': '2' })],
 			answer() {
 				const ids = ['river-wide', 'river-deep', 'river-slope'], [wide, deep, slope] = ids.map(number), bed = Land.BEDS.find(({ id }) => id === typed('river-bed', 'clean'));
 				if (unread(ids)) return problem(UNREAD);
@@ -49,7 +49,7 @@
 				return [result(`${say(made.amount)} m³ a second`, `It’s going ${say(made.speed)} m/s, or ${say(made.speed * 3.6)} km/h.`, `It can roll stones up to about ${size(Land.carries(made.drag))} across.`), table(null, [['Drag on the bed', `${say(made.drag)} Pa`], ['Power, each metre', `${say(made.power)} W`], ['In a day', `${say(made.amount * 86400)} m³`]]), ...(made.speed > 5 ? [note('That’s faster than nearly any real river. Check the drop: it’s metres in a kilometre.')] : []), note('This treats the river as a plain box with an even slope, and Manning’s formula for roughness. Real ones are usually within a third or so. Not for bridges or flood maps.')];
 			} },
 
-		grains: { name: 'Grains in water', about: 'What it takes to move a grain, and how fast it sinks.', fields: () => [pair(box('grains-size', 'Size, mm', '0.3'), box('grains-deep', 'Water depth, m', '2')), example('grains', { 'grains-size': '0.3', 'grains-deep': '2' })],
+		grains: { name: 'Sediment transport', about: 'What it takes to move a grain, and how fast it sinks.', fields: () => [pair(box('grains-size', 'Size, mm', '0.3'), box('grains-deep', 'Water depth, m', '2')), example('grains', { 'grains-size': '0.3', 'grains-deep': '2' })],
 			answer() {
 				const [mm, deep] = ['grains-size', 'grains-deep'].map(number);
 				if (unread(['grains-size', 'grains-deep'])) return problem(UNREAD);
@@ -60,7 +60,7 @@
 				return [result(time === null ? `Sinks ${say(sinks * 100)} cm a second` : `${write(time)} to sink ${say(deep)} m`, time === null ? '' : `It sinks ${say(sinks * 100)} cm a second in still water.`), table(null, [['Drag to start it moving', `${say(drag)} Pa`], ['That’s a river 1 m deep, dropping', `${say(drag / 9.81)} m per km`], ['Speed to pick it up, about', `${say(Land.lifts(Math.min(100, Math.max(0.001, mm))), 2)} m/s`]]), note(mm < 0.03 ? 'Fine mud clumps together, so real clay sinks faster than this, and takes more to pick up than the drag says.' : 'For quartz-like grains, all one size, in water at 20 °C. Grains tucked between bigger ones are harder to move.')];
 			} },
 
-		floods: { name: 'Flood odds', about: 'The chance of a big flood while you’re there. Or how big a one to plan for.', fields: () => [pair(box('floods-every', '1 in this many years', '100'), box('floods-years', 'Over this many years', '30')), example('floods', { 'floods-every': '100', 'floods-years': '30' })],
+		floods: { name: 'Flood probability', about: 'The chance of a big flood while you’re there. Or how big a one to plan for.', fields: () => [pair(box('floods-every', '1 in this many years', '100'), box('floods-years', 'Over this many years', '30')), example('floods', { 'floods-every': '100', 'floods-years': '30' })],
 			answer() {
 				const [every, years] = ['floods-every', 'floods-years'].map(number);
 				if (unread(['floods-every', 'floods-years'])) return problem(UNREAD);

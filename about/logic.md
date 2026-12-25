@@ -30,7 +30,7 @@ The lessons, practice and tabs work the same way in every guide. That part is sh
 The tests check the logic itself. The stories and studies were written from general knowledge, and not looked up.
 
 - **Statements and tables:** ordinary two-valued logic. Every row is worked out, so nothing is looked up.
-- **Groups:** it tries every way of filling the eight parts of three circles. “All” and “no” don't promise there are any, as in modern logic.
+- **Venn diagrams:** it tries every way of filling the eight parts of three circles. “All” and “no” don't promise there are any, as in modern logic.
 - **Evidence:** Bayes' rule.
 - **The card puzzle:** Peter Wason's selection task (1966). The version with beer and ages is from Griggs and Cox (1982).
 - **The planes:** Abraham Wald's work on aircraft survival for the US military in 1943. The story is often told more neatly than it happened.

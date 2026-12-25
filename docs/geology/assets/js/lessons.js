@@ -6,7 +6,7 @@
 //   practice, tool       the kinds of problem, and the tool, that go with it
 const Lessons = (function () {
 	const PARTS = [
-		{ title: 'The Earth', lessons: [
+		{ title: 'Earth structure', lessons: [
 			{ id: 'inside', title: 'Inside the Earth', about: 'Crust, mantle and core', parts: [
 				{ text: 'If the Earth were a peach, the <b>crust</b> we live on would be thinner than its skin. Under it is the <b>mantle</b>, which is dense, hot, solid rock. In the middle is the <b>core</b>, which is mostly iron.' },
 				{ explore: 'dig', start: { km: 20 } },
@@ -144,7 +144,7 @@ const Lessons = (function () {
 				{ text: 'Cuttings come up late and mixed, and salt dissolves on the way. The <a href="/guides/geophysics/">Geophysics Guide</a> has lag and well logs, and the <a href="/mineral-identifier/">Mineral Identifier</a> helps with crystals. For hard rock core, see the <a href="/guides/core-logging/">Drilling and Core Logging Guide</a>.' },
 			], check: { ask: 'A pale rock doesn’t fizz until you scratch it to powder. What is it?', choices: [['Dolomite', true, 'More surface lets the acid work.'], ['Limestone', false, 'It fizzes right away.'], ['Quartzite', false, 'It never fizzes, and you couldn’t scratch it.']] }, practice: ['chips'] },
 		] },
-		{ title: 'Close to home', lessons: [
+		{ title: 'Saskatchewan', lessons: [
 			{ id: 'saskatchewan', title: 'Saskatchewan, from the top down', about: 'What you’d drill through in the south', parts: [
 				{ text: 'The north is <b>Shield</b>: Precambrian rock, scraped bare by ice. The south is a big, shallow bowl of layers on top of it, called the <b>Williston Basin</b>. It’s thickest near the U.S. border, at over 3 km.' },
 				{ explore: 'hole', start: { layer: 18 } },

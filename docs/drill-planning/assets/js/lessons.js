@@ -6,7 +6,7 @@
 //   practice, tool       the kinds of problem, and the tool, that go with it
 const Lessons = (function () {
 	const PARTS = [
-		{ title: 'What makes a target?', lessons: [
+		{ title: 'Targets', lessons: [
 			{ id: 'what', title: 'A target’s a prediction', about: 'Say what, where and why, or don’t drill', parts: [
 				{ text: 'Drilling is the dearest question you can ask a rock. So ask a good one.' },
 				{ text: 'A <b>target</b> isn’t a place on a map. It’s a <b>prediction</b>: what’s down there, how deep, which way it leans, and why you think so. “The north block” isn’t a target. “The fault should be mineralized where it bends, 150 m down, dipping steeply east” is.' },
@@ -35,7 +35,7 @@ const Lessons = (function () {
 				{ text: 'A lot of discoveries were made beside old holes that “tested” the target and didn’t. And if you still want to drill it after all that, you’ll know why <b>they</b> stopped, and what you’d do differently.' },
 			], check: { ask: 'A target has an old hole marked “no significant values”. What’s that worth?', choices: [['It depends where it went, and what they assayed for', true, 'Look it up before you believe it.'], ['The target’s dead', false, 'Maybe. That line doesn’t prove it.'], ['Nothing', false, 'It’s free rock description, at least.']] }, practice: ['old'], tool: 'ready' },
 		] },
-		{ title: 'Which one first?', lessons: [
+		{ title: 'Risk and ranking', lessons: [
 			{ id: 'chance', title: 'What are the chances?', about: 'Multiply, and be honest', parts: [
 				{ text: 'Put a number on each link in the chain. Then <b>multiply</b>. It’s humbling.' },
 				{ explore: 'chain', start: { source: 80, path: 70, trap: 40, kept: 80 } },
@@ -69,7 +69,7 @@ const Lessons = (function () {
 				{ text: 'The money already spent is <b>gone either way</b>. The only question is: with what I know today, would I start here?' },
 			], check: { ask: 'Three well-aimed holes missed. The boss says, “One more, a bit deeper.” What’s a fair reply?', choices: [['“What did we say would make us stop?”', true, 'That’s why you wrote it down.'], ['“Sure”', false, 'There’s always one more.'], ['“Two more”', false, 'Then two more after that.']] }, practice: ['miss'], tool: 'miss' },
 		] },
-		{ title: 'Aiming a hole', lessons: [
+		{ title: 'Hole geometry', lessons: [
 			{ id: 'words', title: 'Azimuth, dip and length', about: 'Three numbers, and three ways to get them wrong', parts: [
 				{ list: ['<b>Azimuth:</b> which way it points, from 0 to 360°, clockwise from north', '<b>Dip:</b> how steeply down. Straight down is 90, and many write it as −90', '<b>Length:</b> along the hole. It’s not the depth'] },
 				{ text: 'So “<b>270/−55, 300 m</b>” points west, goes down at 55°, and is 300 m long. Its end is 246 m below the ground, and 172 m to the west.' },
@@ -118,7 +118,7 @@ const Lessons = (function () {
 				{ list: ['Look at the <b>surveys of nearby holes</b>. If they all flatten 2° in 100 m, yours will too', 'Then <b>aim off</b>: start steeper, and a little to the left', 'Survey at 15 to 30 m to catch a bad start, then every 30 m or so', 'Plot it <b>as you go</b>, while you can still do something', 'Near magnetite, pyrrhotite or steel, magnetic tools lie. Use a <b>gyro</b>'] },
 			], check: { ask: 'All five holes here flatten about 3° in every 100 m. How should you plan the sixth?', choices: [['Start it steeper than the straight line to the target', true, 'It’ll flatten into place.'], ['Start it flatter', false, 'It’ll end up even flatter, and go over the top.'], ['The same as the others, and hope', false, 'Five out of five isn’t luck.']] }, practice: ['drift'], tool: 'aim' },
 		] },
-		{ title: 'Laying out the holes', lessons: [
+		{ title: 'Drill patterns', lessons: [
 			{ id: 'first', title: 'The first few holes', about: 'One, two, scissors or a fence', parts: [
 				{ explore: 'layout', start: { way: 'under' } },
 				{ text: 'Which one depends on <b>what you don’t know</b>. Sure of the dip? One hole. Unsure? Scissors. Sure of nothing but the rough place? A fence.' },
@@ -153,7 +153,7 @@ const Lessons = (function () {
 				{ text: 'Branches spread out slowly, so plan them from the <b>bottom up</b>: where do you want each one to pierce, and how high does it have to leave? Ask the driller early. Not every crew does this.' },
 			], check: { ask: 'When does branching pay off?', choices: [['When the shared top part is long, and the targets are close together', true, 'You only drill the expensive bit once.'], ['Always', false, 'For a 150 m hole, start a new one.'], ['When the targets are far apart', false, 'Branches can’t reach far.']] }, practice: ['wedge'] },
 		] },
-		{ title: 'Choosing the rig', lessons: [
+		{ title: 'Drill methods', lessons: [
 			{ id: 'rig', title: 'Core or chips?', about: 'Four drills, and what each one brings up', parts: [
 				{ explore: 'rig', start: { rig: 'core' } },
 				{ text: 'You can mix them. RC to 100 m, then core below it. Air core to map under sand, then core on what it finds.' },
@@ -165,7 +165,7 @@ const Lessons = (function () {
 				{ list: ['<b>Oriented core.</b> A small cost a run, and you get real strikes and dips. For a new target, it’s nearly always worth it', 'A <b>survey tool</b>, and a gyro if the rock’s magnetic', '<b>Triple tube</b> for broken ground, so soft ore isn’t washed away', 'Casing <b>left in</b>, with a cap, if you’ll want to go back down: for borehole EM, or to go deeper', 'Spare rods, and enough bits for the rock you have'] },
 			], check: { ask: 'Ore here’s soft clay with uranium in it, and recovery’s been poor. What helps most?', choices: [['Bigger core and a triple tube', true, 'You’re trying to get the soft part up in one piece.'], ['BQ, as it’s faster', false, 'You’d lose even more.'], ['Drilling faster', false, 'Slow down there.']] }, practice: ['size'] },
 		] },
-		{ title: 'Making it happen', lessons: [
+		{ title: 'Permits, budget and logistics', lessons: [
 			{ id: 'permits', title: 'Permits', about: 'Saskatchewan’s, and how long they take', parts: [
 				{ text: 'A claim gives you the <b>minerals</b>. To touch the ground, you need permits. On Crown land in the north, most come from the <b>Ministry of Environment</b>.' },
 				{ explore: 'permit', start: { one: 'work' } },
@@ -210,7 +210,7 @@ const Lessons = (function () {
 				{ text: 'Give one to the driller. Tell the crew <b>what you’re looking for</b>, too. They see every metre before you do.' },
 			], check: { ask: 'The old hole’s listed in NAD27, and your GPS is on NAD83. You ignore it. How far off are you?', choices: [['A couple of hundred metres', true, 'Enough to miss anything. Always write the datum.'], ['A metre or two', false, 'If only.'], ['Not at all', false, 'It’s one of the commonest big mistakes.']] }, practice: ['ready'], tool: 'ready' },
 		] },
-		{ title: 'At the rig, and after', lessons: [
+		{ title: 'During and after drilling', lessons: [
 			{ id: 'call', title: 'Decisions at the drill', about: 'Six moments when you have to choose', parts: [
 				{ heading: 'Before it turns' },
 				{ list: ['Check the pad with your own GPS', 'Line up with <b>two pickets</b>, or a gyro. Stay well back from the rig with a compass: it’s a big magnet', 'Check the <b>dip on the rods</b> yourself, and take a photo', 'Watch the first runs. Survey early'] },

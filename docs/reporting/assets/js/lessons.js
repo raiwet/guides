@@ -3,7 +3,7 @@
 const Lessons = (function () {
 	const { NEVER, RESULTS, HISTORY, RESOURCE, SWORN, FORWARD, ALWAYS } = Papers;
 	const PARTS = [
-		{ title: 'Writing that people can trust', lessons: [
+		{ title: 'Technical writing', lessons: [
 			{ id: 'who', title: 'Who’s going to read it?', about: 'Six kinds of report, and what each reader wants', parts: [
 				{ text: 'A geologist’s work ends up on paper. If the paper’s bad, the work may as well not have happened.' },
 				{ text: 'The same drill hole can go into six reports, each for someone different. Before you write a word, ask <b>who’s reading</b>, and <b>what they need to decide</b>.' },
@@ -41,7 +41,7 @@ const Lessons = (function () {
 				{ text: 'These are from APEGS. Other provinces are close, but check theirs. Permission to consult is in the <a href="/guides/small-business/">Small Business Guide</a>.' },
 			], check: { ask: 'A client wants the draft “with your seal on it, so it looks official”. What do you say?', choices: [['No. It gets sealed when it’s final', true, 'A sealed draft will get used as if it were done.'], ['Sure, it’s only a draft', false, 'With your seal on it, nobody will know that.'], ['Yes, for a bit extra', false, 'It isn’t for sale.']] }, practice: ['sign'], tool: 'certificate' },
 		] },
-		{ title: 'NI 43-101: what you can say', lessons: [
+		{ title: 'NI 43-101 disclosure', lessons: [
 			{ id: 'covers', title: 'What the rule covers', about: 'Nearly anything, said to nearly anyone', parts: [
 				{ text: 'After Bre-X, Canada’s securities regulators wrote one rule for what companies say about mineral projects: <b>National Instrument 43-101</b>. It’s been in force since 2001. The text used now is from 2011.' },
 				{ text: 'The heart of it is short: anything scientific or technical that a company tells the public has to be <b>based on a qualified person’s work</b>, or approved by one.' },
@@ -198,7 +198,7 @@ const Lessons = (function () {
 				{ text: 'CIM’s <b>definitions</b> of resources and reserves were being updated at the same time.' },
 			], check: { ask: 'You’re starting a report. How do you know which rule to follow?', choices: [['Check the regulator’s website for what’s in force', true, 'And check again before you file.'], ['Copy the last report', false, 'It may follow the old one.'], ['Use the proposed one, to be safe', false, 'It isn’t law yet. You have to meet the one in force.']] }, practice: ['coming'] },
 		] },
-		{ title: 'News, and what companies file', lessons: [
+		{ title: 'News releases and filings', lessons: [
 			{ id: 'material', title: 'Does it need news?', about: 'Facts, changes, and a pit wall in Chile', parts: [
 				{ text: 'If something could <b>move the share price a lot</b>, it’s material. Two kinds matter:' },
 				{ list: ['A <b>material fact</b>: anything true that could do it', 'A <b>material change</b>: a change in the company’s own business, operations or capital. That needs news <b>right away</b>, and a report within <b>10 days</b>'] },
@@ -240,7 +240,7 @@ const Lessons = (function () {
 				{ text: 'If a date falls on a weekend, it’s usually due the next business day. Don’t count on it. Ask.' },
 			], check: { ask: 'The MD&A’s project section has a resource that’s different from the filed report. What’s the matter?', choices: [['The company’s now said two things in public', true, 'One’s wrong. Someone has to find out which, and fix it.'], ['Nothing. The MD&A’s only for accountants', false, 'It’s public, and the rule covers it.'], ['The report needs to be changed', false, 'Maybe. Find out which one’s right first.']] }, practice: ['filings'], tool: 'year' },
 		] },
-		{ title: 'Reports to the province', lessons: [
+		{ title: 'Assessment reports', lessons: [
 			{ id: 'need', title: 'Why there are assessment reports', about: 'A deal: you keep the ground, and share what you learn', parts: [
 				{ text: 'A claim isn’t yours forever. Each year you have to <b>spend money exploring it</b>, and hand in a report. After a while, everyone gets to read it.' },
 				{ explore: 'need', start: { size: 1500, nth: 5 } },
@@ -282,7 +282,7 @@ const Lessons = (function () {
 				{ text: 'And <b>cite it</b>: author, year, report number.' },
 			], check: { ask: 'You drop a claim one year after handing in a report. When can others read it?', choices: [['As soon as the claim’s gone', true, 'The three years only protect you while you hold the ground.'], ['After three years', false, 'Not if the claim lapses first.'], ['Never', false, 'That was the deal: sooner or later it’s public.']] }, practice: ['secret'] },
 		] },
-		{ title: 'Permits, and the rest', lessons: [
+		{ title: 'Permits and records', lessons: [
 			{ id: 'field', title: 'Papers for the field', about: 'What you apply for, and what you owe afterward', parts: [
 				{ explore: 'field', start: { what: 'drill' } },
 				{ text: 'An application is a report too: on work you <b>haven’t done yet</b>. It’s read by a biologist, a heritage officer, and maybe a trapper whose line runs across your grid.' },

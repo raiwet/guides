@@ -57,7 +57,7 @@ const Facts = (function () {
 		{ name: 'The Duperow brines', what: 'lithium in old, salty water, up to 259 mg/L', where: 'Southeast, deep under the farmland', lesson: 'It changes a lot over short distances, so one well doesn’t speak for its neighbours' },
 	];
 
-	// ── The words ────────────────────────────────
+	// ── Glossary ────────────────────────────────
 	const GROUPS = ['The numbers', 'In the lab', 'How elements behave', 'Rocks', 'Changed rocks', 'Isotopes and fluids', 'Out sampling', 'Data and drill holes'];
 	const words = (group, list) => list.map(([name, means, note]) => ({ name, group: GROUPS[group], means, note }));
 	const TERMS = [

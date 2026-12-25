@@ -15,11 +15,11 @@ const Facts = (function () {
 			{ name: 'Mafic with mud', what: 'basalt sills in mudstone and sandstone', clue: 'Wide, thin sheets with copper and cobalt', where: 'Windy Craggy (British Columbia), Besshi (Japan)' },
 			{ name: 'Bimodal-felsic', what: 'mostly rhyolite, with some basalt', clue: 'Zinc and lead, silver, gold and barite', where: 'Myra Falls (British Columbia), Kuroko (Japan)' },
 			{ name: 'Felsic with mud', what: 'rhyolite in thick piles of mudstone', clue: 'Huge, with zinc and lead, and iron formation along the layer', where: 'Bathurst (New Brunswick)' } ] },
-		{ id: 'epithermal', name: 'Shallow gold and silver', deposit: 'epithermal', ask: 'Was the water gentle, or acid?', kinds: [
+		{ id: 'epithermal', name: 'Epithermal gold and silver', deposit: 'epithermal', ask: 'Was the water gentle, or acid?', kinds: [
 			{ name: 'Low sulphidation', what: 'gentle water, a long way from the magma', clue: 'Banded quartz, adularia and bladed calcite. Mostly gold, and little sulphide', where: 'Hishikari (Japan), Midas (Nevada)' },
 			{ name: 'Intermediate sulphidation', what: 'saltier water, with more magma in it', clue: 'Silver with zinc, lead and tetrahedrite, and pink manganese minerals', where: 'Fresnillo (Mexico), Premier (British Columbia)' },
 			{ name: 'High sulphidation', what: 'acid straight off a magma', clue: 'Spongy quartz, alunite and enargite, often with copper', where: 'Yanacocha (Peru), Goldfield (Nevada)' } ] },
-		{ id: 'orogenic', name: 'Deep gold', deposit: 'orogenic', ask: 'What did the rock do: slide, snap or react?', kinds: [
+		{ id: 'orogenic', name: 'Orogenic gold', deposit: 'orogenic', ask: 'What did the rock do: slide, snap or react?', kinds: [
 			{ name: 'Shear veins', what: 'steep veins inside a zone that slid', clue: 'Laminated quartz with slivers of wall rock, along the foliation', where: 'Santoy (Saskatchewan), Sigma (Quebec)' },
 			{ name: 'Flat veins', what: 'stiff rock that snapped open beside the slide', clue: 'Nearly flat quartz-tourmaline veins that pinch out, in a small intrusion', where: 'Val-d’Or (Quebec)' },
 			{ name: 'In iron formation', what: 'iron that grabbed the sulphur from the fluid', clue: 'Pyrrhotite or pyrite eating into magnetite bands, thickest in fold hinges', where: 'Musselwhite (Ontario), Meliadine (Nunavut), Homestake (South Dakota)' },
@@ -186,8 +186,8 @@ const Facts = (function () {
 		{ name: 'Choiceland', at: [53.5, -104.5], deposit: 'ironformation', where: 'East of Prince Albert', what: 'magnetite iron formation, under 600 m of younger rock', now: 'Never mined' },
 	];
 
-	// ── The words ────────────────────────────────
-	const GROUPS = ['Ore and what’s around it', 'Shapes', 'Textures', 'Fluids and how it formed', 'Weather', 'Kinds and models', 'Is it any good?'];
+	// ── Glossary ────────────────────────────────
+	const GROUPS = ['Ore and host rocks', 'Shapes', 'Textures', 'Fluids and origin', 'Weathering', 'Classification', 'Evaluation'];
 	const words = (group, list) => list.map(([name, means, note]) => ({ name, group: GROUPS[group], means, note }));
 	const TERMS = [
 		...words(0, [

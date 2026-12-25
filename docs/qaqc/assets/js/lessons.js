@@ -7,7 +7,7 @@
 const Lessons = (function () {
 	const { RULES, VISIT, CUSTODY, SOP, FLAGS, NEWS } = Protocols;
 	const PARTS = [
-		{ title: 'What it’s for', lessons: [
+		{ title: 'Principles', lessons: [
 			{ id: 'what', title: 'Two halves: QA and QC', about: 'Stop mistakes, then prove you did', parts: [
 				{ text: 'An assay’s just a number. <b>QA/QC is why anyone should believe it.</b>' },
 				{ list: ['<b>Quality assurance (QA)</b> is what you do ahead of time, so things go right: training, written steps, a good lab, clean equipment', '<b>Quality control (QC)</b> is checking that they did: standards, blanks, duplicates, a second lab'] },
@@ -40,7 +40,7 @@ const Lessons = (function () {
 				{ text: 'If you think a project might turn into a resource one day, do it properly from the <b>first hole</b>. You can’t go back and add checks to a finished one.' },
 			], check: { ask: 'It’s an early program with ten holes. Why bother with full QA/QC?', choices: [['If it works, those holes will be in the resource', true, 'Without checks, they may have to be redrilled.'], ['It’s the law for every hole', false, 'You have to say what you did. Nobody sets a number.'], ['It makes the grades higher', false, 'If anything, it takes away false hope.']] }, practice: ['enough'] },
 		] },
-		{ title: 'Making the plan', lessons: [
+		{ title: 'Planning a program', lessons: [
 			{ id: 'size', title: 'How big a sample?', about: 'Crush finer, or take more', parts: [
 				{ text: 'Imagine a bucket of white beans with four red ones in it. Take a cupful, and count. You might get none, or two. <b>Gold’s like that</b>: a few heavy grains, in a lot of rock.' },
 				{ text: 'A French engineer named Pierre Gy worked out the least error a scoop can have. It depends on how <b>coarse</b> the pieces are, how <b>much</b> you take, how big the <b>grains</b> are, and the <b>grade</b>.' },
@@ -86,7 +86,7 @@ const Lessons = (function () {
 				{ text: 'Give it a <b>version and a date</b>. When you change it, write down when and why. Later you’ll need to know which samples were done which way.' },
 			], check: { ask: 'What’s the test of a good procedure?', choices: [['Two people who’ve never met do it the same way', true, 'That’s what it’s for.'], ['It’s long', false, 'Then nobody will read it.'], ['It mentions best practice', false, 'It has to say what to do.']] }, practice: ['sop'] },
 		] },
-		{ title: 'In the field', lessons: [
+		{ title: 'Field practice', lessons: [
 			{ id: 'rig', title: 'At the rig', about: 'You can’t check what never came up', parts: [
 				{ heading: 'Core' },
 				{ text: 'Write down the <b>recovery</b> of every run. If a soft, rich zone washes away, the sample that’s left isn’t the rock you drilled. No lab check will ever show it.' },
@@ -112,7 +112,7 @@ const Lessons = (function () {
 				{ text: 'That last one’s worth a lot, and it’s free. Send lines in order, and a lab’s bad afternoon turns into an anomaly.' },
 			], check: { ask: 'A soil map has a sharp edge in copper, right where Monday’s samples end. What do you check first?', choices: [['The batch, the crew and the layer they dug', true, 'Nature doesn’t work Monday to Friday.'], ['The geology map for a fault', false, 'It could be. Rule out the calendar first.'], ['The price of copper', false, 'That won’t help.']] }, practice: ['soil'] },
 		] },
-		{ title: 'The lab', lessons: [
+		{ title: 'Laboratory practice', lessons: [
 			{ id: 'choose', title: 'Picking a lab', about: 'What to ask before you send a rock', parts: [
 				{ list: ['Is it <b>ISO 17025 accredited</b>, for <b>your method</b>, at the place where it’s done? Ask for the list', 'Is it <b>independent</b> of the company? If not, you’ll have to say so', 'What’s the <b>detection limit</b>? You want a tenth of the lowest grade that matters', 'What happens to results that are <b>too high</b>? Agree that they go on to the next method by themselves', 'How long are <b>rejects and pulps</b> kept, and what does it cost to get them back?', 'Will they send you <b>their own checks</b>, and the crush and grind tests?'] },
 				{ text: 'The cheapest lab isn’t cheap if you have to do it twice. And the fastest one, in the busy season, may be cutting corners to get there.' },
@@ -141,7 +141,7 @@ const Lessons = (function () {
 				{ text: 'Write it up the same day: date, who you met, what you saw, what they said they’d fix. It’s part of your QA, and it goes in the report.' },
 			], check: { ask: 'What’s the best sign you’ll see in a prep room?', choices: [['Someone cleaning the machine, without being asked', true, 'It’s a habit, and not a show.'], ['A framed certificate', false, 'Nice. It doesn’t clean the bowl.'], ['A new machine', false, 'New ones get dirty too.']] }, practice: ['visit'] },
 		] },
-		{ title: 'Reading the results', lessons: [
+		{ title: 'Interpreting results', lessons: [
 			{ id: 'chart', title: 'Draw it', about: 'Your eye finds what a table hides', parts: [
 				{ text: 'Put a standard’s results <b>in the order they were run</b>, with lines at 2 and 3 SD. It’s called a control chart.' },
 				{ explore: 'chart', start: { what: 'fine' } },
@@ -186,7 +186,7 @@ const Lessons = (function () {
 				{ text: 'The line can’t say <b>who’s right</b>. The standards can. And don’t pick only rich samples to send: they’ll come back lower by luck alone.' },
 			], check: { ask: 'The labs differ by 6%, and you forgot to send standards to the second one. What do you know?', choices: [['Only that they differ', true, 'Send the standards, and run some of the pulps again.'], ['Yours is wrong', false, 'You can’t tell.'], ['Theirs is wrong', false, 'You can’t tell that either.']] }, practice: ['lean'], tool: 'labs' },
 		] },
-		{ title: 'When something fails', lessons: [
+		{ title: 'Handling failures', lessons: [
 			{ id: 'fail', title: 'What to run again', about: 'From the last good one to the next', parts: [
 				{ text: 'A failed standard isn’t about the standard. It’s about <b>the samples around it</b>.' },
 				{ explore: 'fail', start: { bad: 's2' } },
@@ -209,7 +209,7 @@ const Lessons = (function () {
 				{ text: 'One page, one hour, sent to whoever signs. If it’s boring, good.' },
 			], check: { ask: 'You find the standard’s averaged 3% high since spring, and nothing ever failed. The best next step?', choices: [['Send a set of pulps, with standards, to the second lab', true, 'It tells you if your samples are high too, and by how much.'], ['Take 3% off every grade', false, 'Never. You’d be making up data from one clue.'], ['Wait and see', false, 'It’s waited since spring.']] }, practice: ['month'], tool: 'standard' },
 		] },
-		{ title: 'The rest of the data', lessons: [
+		{ title: 'Data management', lessons: [
 			{ id: 'survey', title: 'Not just assays', about: 'Collars, surveys, density and logs', parts: [
 				{ text: 'A perfect assay in the wrong place is a wrong assay. Everything that goes in the model needs a check.' },
 				{ list: ['<b>Collars:</b> survey them with a good GPS, and have some done twice. Compare with the ground surface: a hole can’t start 8 m in the air', '<b>Down-hole surveys:</b> run a test on a stand with a known direction. Watch for magnetic rock. Write <b>true or magnetic</b> every time', '<b>Density:</b> weigh a metal block every day, repeat 1 in 20, and send some to a lab', '<b>Recovery and RQD:</b> have a second person redo 1 in 20', '<b>Logging:</b> two people log the same 100 m, and compare', '<b>Magnetic and XRF readings:</b> a daily check on something you know'] },
@@ -230,7 +230,7 @@ const Lessons = (function () {
 				{ text: 'If you can’t confirm it, you may still use it for <b>shapes</b>, and to pick targets. Don’t use it for grades, and say so.' },
 			], check: { ask: 'Old assays average 12% higher than your resamples of the same core. What’s the honest thing to do?', choices: [['Find out why, and don’t use the old grades until you have', true, 'It may be the old lab, the old sampling, or your resampling.'], ['Average the two', false, 'One of them’s wrong.'], ['Use the old ones. They’re published', false, 'You now have proof they may be high.']] }, practice: ['old'], tool: 'labs' },
 		] },
-		{ title: 'Telling people', lessons: [
+		{ title: 'Reporting', lessons: [
 			{ id: 'tell', title: 'Writing it up', about: 'What has to be said, and how', parts: [
 				{ text: 'In Canada, <b>NI 43-101</b> says that when a company puts out results in writing, it has to say what QA/QC it had, and what the qualified person did to verify the data. A news release should cover:' },
 				{ list: NEWS },

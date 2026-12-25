@@ -7,7 +7,7 @@
 const Lessons = (function () {
 	const { NOW } = Nations, { whole } = Draw, LINE = { text: 'If this is close to home, the National Residential School Crisis Line is open day and night, at <b>1-866-925-4419</b>.' };
 	const PARTS = [
-		{ title: 'Starting well', lessons: [
+		{ title: 'Approach and sources', lessons: [
 			{ id: 'words', title: 'Who, and what to say', about: 'Three peoples, hundreds of nations', parts: [
 				{ text: `There isn’t one Indigenous history. There are hundreds. The Constitution names three peoples: <b>First Nations, Métis and Inuit</b>. Together they were ${Draw.say(NOW.all / 1e6, 2)} million people in the 2021 Census, or 1 in 20. In Saskatchewan, it’s about 1 in 6.` },
 				{ explore: 'three', start: { what: 'first' } },
@@ -24,7 +24,7 @@ const Lessons = (function () {
 				{ text: 'The best work uses all of them together, and is led by the people it’s about. Some knowledge isn’t meant for everyone. If you’re told that something isn’t to be shared, that’s your answer.' },
 			], check: { ask: 'A trader’s journal and a nation’s oral history disagree about a fight. What should a historian do?', choices: [['Weigh both, and look for other evidence', true, 'Neither wins just by being written or spoken.'], ['Trust the journal, it’s written', false, 'People write down mistakes and lies.'], ['Ignore both', false, 'Then you’d have nothing.']] }, practice: ['knowing'] },
 		] },
-		{ title: 'Before newcomers', lessons: [
+		{ title: 'Before contact', lessons: [
 			{ id: 'before', title: 'Fourteen thousand years', about: 'Longer than you can picture', parts: [
 				{ explore: 'scale', start: { back: 500 } },
 				{ text: 'Archaeologists agree that people were here by about 14,000 years ago, and some sites may be far older. At <b>Bluefish Caves</b> in the Yukon, cut marks on bones have been dated to 24,000 years, though not everyone is convinced. Many nations’ own histories say that they’ve <b>always been here</b>, or came into the world in this place.' },
@@ -37,7 +37,7 @@ const Lessons = (function () {
 				{ explore: 'lands', start: { what: 'plains' } },
 				{ text: 'Canada had more than <b>a dozen language families</b>. BC alone has about half of them. All of Europe has about four.' },
 				{ text: 'People changed the land as well. They <b>burned</b> grassland to bring buffalo and berries, moved rocks to farm clams, built weirs for fish, and bred corn that could ripen in Ontario’s short summer.' },
-				{ text: 'The <b>Nations</b> tool has a page for each of these, and the <b>Whose land?</b> tool starts from your town.' },
+				{ text: 'The <b>Nations</b> tool has a page for each of these, and the <b>Territories</b> tool starts from your town.' },
 			], check: { ask: 'Why could people on the northwest coast live in large, settled towns without farming?', choices: [['Salmon and the sea gave so much food', true, 'Enough could be dried in weeks to last the year.'], ['They had no neighbours', false, 'There were many, and they traded, married and fought.'], ['They grew corn', false, 'That was in the east.']] }, practice: ['regions', 'nations'], tool: 'nations' },
 			{ id: 'governing', title: 'Laws and trade', about: 'Governments older than Canada', parts: [
 				{ text: 'Every nation had law: who could fish where, how to settle a killing, how to make peace, how to choose a leader. It just wasn’t written in books.' },
@@ -46,7 +46,7 @@ const Lessons = (function () {
 				{ text: 'It wasn’t paradise. There were wars, raids, and slavery on parts of the coast. People were people. But when newcomers said there was “no government here”, they were wrong, and often knew it: they’d been making treaties with those governments.' },
 			], check: { ask: 'Canada banned the potlatch in 1884. Why did it matter so much?', choices: [['It was how law, land and rank were settled', true, 'Ban it, and you’ve taken away a people’s government.'], ['It was the only holiday', false, 'It was far more than a party.'], ['It brought in tax', false, 'It gave wealth away. It wasn’t taxed.']] }, practice: ['before'] },
 		] },
-		{ title: 'Meeting', lessons: [
+		{ title: 'Contact and treaties', lessons: [
 			{ id: 'meeting', title: 'Allies, furs and disease', about: 'The first 300 years', parts: [
 				{ explore: 'meeting', start: { when: 'early' } },
 				{ text: 'For most of the time since Europeans arrived, they were <b>the weaker side</b>. They needed food, guides, canoes, snowshoes, furs and allies. Nations dealt with them as they would with any other: with gifts, marriages and terms.' },
@@ -74,7 +74,7 @@ const Lessons = (function () {
 				{ text: 'Regina, Saskatoon and every town in between stand on that promise. That’s what’s meant by <b>“we are all treaty people”</b>.' },
 			], check: { ask: 'If you live in Saskatoon and aren’t First Nations, does Treaty 6 have anything to do with you?', choices: [['Yes, it’s what lets you live there', true, 'The Crown signed it on behalf of everyone who came after.'], ['No, it’s between others', false, 'You’re one of the two sides.'], ['Only if you farm', false, 'It covers the city, too.']] }, practice: ['treaties', 'promises'], tool: 'land' },
 		] },
-		{ title: 'Hard truths', lessons: [
+		{ title: 'Colonial policy', lessons: [
 			{ id: 'hunger', title: 'Hunger, and 1885', about: 'How the plains were cleared', parts: [
 				{ text: 'This part of the story is hard to read. It happened here.' },
 				{ explore: 'buffalo', start: { year: 1870 } },
@@ -118,7 +118,7 @@ const Lessons = (function () {
 				{ list: ['In 2016, the Canadian Human Rights Tribunal found that Canada <b>discriminated</b> by underfunding services for First Nations children', 'A <b>$23.3 billion</b> settlement followed, for those who were harmed', 'Since 2020, a federal law lets nations run their own child welfare. <b>Cowessess</b>, in Saskatchewan, was among the first.', 'Chiefs twice turned down a $47.8 billion national plan in 2024, saying that it didn’t go far enough. Ontario’s own deal, for $8.5 billion, was approved in March 2026.'] },
 			], check: { ask: 'What does Jordan’s Principle say to do when governments disagree about who pays for a First Nations child’s care?', choices: [['Give the care now, and settle the bill later', true, 'Jordan River Anderson spent over two years in hospital waiting while they argued, and never got home.'], ['Wait for a judge', false, 'That’s just what it’s meant to stop.'], ['Ask the family to pay', false, 'It’s a duty of governments.']] }, practice: ['children'] },
 		] },
-		{ title: 'Standing up', lessons: [
+		{ title: 'Rights and resistance', lessons: [
 			{ id: 'standing', title: 'Never gone quiet', about: 'From petitions to Idle No More', parts: [
 				{ text: 'There was never a time when people didn’t push back. Chiefs went to London to see the king in 1906 and 1909. In 1923, <b>Deskaheh</b> of the Six Nations took their case to the League of Nations in Geneva. When it was a crime to raise money for a claim, people did it in secret.' },
 				{ explore: 'standing', start: { when: 'wake' } },
@@ -156,7 +156,7 @@ const Lessons = (function () {
 				{ text: 'Not everyone is for modern treaties. Some say that they give up too much for certainty. Others say they’re the only way out from under the Indian Act. Each nation decides for itself.' },
 			], check: { ask: 'What is Treaty Land Entitlement?', choices: [['Paying a debt from the first treaties', true, 'Those nations were shorted when reserves were surveyed.'], ['A new gift of land', false, 'It was owed all along.'], ['A way to end treaties', false, 'It’s a way to keep them.']] }, practice: ['now'], tool: 'nations' },
 		] },
-		{ title: 'Now', lessons: [
+		{ title: 'Today', lessons: [
 			{ id: 'truth', title: 'Truth, then reconciliation', about: 'Two inquiries, and what’s been done', parts: [
 				{ text: 'From 2008 to 2015, the <b>Truth and Reconciliation Commission</b> travelled the country and listened to more than 6,500 people, most of them survivors. It called what was done <b>cultural genocide</b>, and made <b>94 calls to action</b>.' },
 				{ explore: 'register', start: { what: 'calls' } },
@@ -171,7 +171,7 @@ const Lessons = (function () {
 				{ explore: 'today', start: { what: 'young' } },
 				{ list: ['<b>Language:</b> immersion schools, apps, and children who are the first in two generations to grow up speaking', '<b>Business:</b> nations own potash services, trucking, hotels, solar farms, and shares in pipelines and power lines. The <b>Meadow Lake</b> nations own mills and power plants.', '<b>Learning:</b> the First Nations University in Regina, and the Gabriel Dumont Institute', '<b>Art and film:</b> Kent Monkman (Cree), Tanya Tagaq (Inuk), Jeremy Dutcher (Wolastoqiyik), Alanis Obomsawin (Abenaki) and Christi Belcourt (Métis)', '<b>Science:</b> Inuit sea-ice maps, prairie fire, and water testing, with people who’ve watched the land for generations', '<b>Leaders:</b> Wab Kinew became premier of Manitoba in 2023, the first First Nations premier of a province'] },
 				{ text: 'Gaps remain, in health, housing, water, income and prison. They’re not mysteries. They come from the history you’ve just read, and most can be fixed with money, time, and control in the right hands.' },
-				{ text: 'What next? Look up your own town in the <b>Whose land?</b> tool. Find that nation’s website. Let them tell you.' },
+				{ text: 'What next? Look up your own town in the <b>Territories</b> tool. Find that nation’s website. Let them tell you.' },
 			], check: { ask: 'What’s the best next step after this guide?', choices: [['Learn from the nations where you live, in their own words', true, 'They’re the ones whose history it is.'], ['You’re done: that’s all of it', false, 'It’s a sketch of hundreds of histories.'], ['Read only old textbooks', false, 'Many left most of this out.']] }, practice: ['now', 'order'], tool: 'land' },
 		] },
 	];

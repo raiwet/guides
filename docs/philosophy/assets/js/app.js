@@ -17,7 +17,7 @@
 				return [result(one.name, `${one.where}, ${dates(one)}`, one.idea), table(null, [['Wrote about', join(one.fields.map(id => FIELDS[id].toLowerCase()))], ['Try reading', one.work]]), ...(near.length ? [el('h3', { textContent: 'Alive at the same time' }), figure({ lives: { people: [one, ...near].sort((a, b) => a.born - b.born).map(person => ({ ...person, picked: person === one })) } })] : [note('Nobody else in this list was alive at the same time.')])];
 			} },
 
-		alive: { name: 'Same time?', about: 'Whether two philosophers could have met, and who else was around.', fields: () => { const names = sorted.map(({ name }) => [name, name]); return [select('alive-one', 'First', names, 'Confucius'), select('alive-two', 'Second', names, 'Socrates'), example('alive', { 'alive-one': 'David Hume', 'alive-two': 'Immanuel Kant' })]; },
+		alive: { name: 'Contemporaries', about: 'Whether two philosophers could have met, and who else was around.', fields: () => { const names = sorted.map(({ name }) => [name, name]); return [select('alive-one', 'First', names, 'Confucius'), select('alive-two', 'Second', names, 'Socrates'), example('alive', { 'alive-one': 'David Hume', 'alive-two': 'Immanuel Kant' })]; },
 			answer() {
 				const one = find(typed('alive-one', 'Confucius')), two = find(typed('alive-two', 'Socrates'));
 				if (one === two) return problem('Pick two different people.');

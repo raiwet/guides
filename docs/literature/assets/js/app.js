@@ -11,7 +11,7 @@
 	const EASE = [[90, 'Very easy: a child of 10 could read it'], [80, 'Easy'], [70, 'Fairly easy'], [60, 'Plain English'], [50, 'Fairly hard'], [30, 'Hard: university level'], [-Infinity, 'Very hard: a contract, or a scientific paper']];
 
 	const TOOLS = {
-		poem: { name: 'A poem', about: 'Paste a poem. See its rhymes, its syllables and its repeated sounds.', fields: () => [pasteBox('poem', 'The poem', 'One line on each line, with a gap between stanzas', 7), example('poem', { poem: BLAKE })],
+		poem: { name: 'Poem analysis', about: 'Paste a poem. See its rhymes, its syllables and its repeated sounds.', fields: () => [pasteBox('poem', 'The poem', 'One line on each line, with a gap between stanzas', 7), example('poem', { poem: BLAKE })],
 			answer() {
 				const text = String(typed('poem'));
 				if (!Verse.words(text).length) return problem('Paste or type a poem. Even two lines will do.');
@@ -36,13 +36,13 @@
 		form: { name: 'Forms', about: 'The rules of each kind of poem, and one to read.', fields: () => [select('form', 'Form', FORMS.map(({ id, name }) => [id, name]), 'shakespeare')],
 			answer() { const one = find(FORMS, typed('form', 'shakespeare')); return [result(one.name, `${one.shape}.`, one.what), ...(one.read ? [read(one.read, 'Read one in the Library')] : []), note('Want to try one? Write it, then paste it into the Poem tool to check your lines and rhymes.')]; } },
 
-		when: { name: 'When', about: 'What was being written at any time, and what came before and after.', fields: () => [select('when', 'Around', AGES.map(({ name }) => [name, name]), 'Modernist'), pills('when-where', 'Show', [['', 'Everywhere'], ['canada', 'Canada only']])],
+		when: { name: 'Timeline', about: 'What was being written at any time, and what came before and after.', fields: () => [select('when', 'Around', AGES.map(({ name }) => [name, name]), 'Modernist'), pills('when-where', 'Show', [['', 'Everywhere'], ['canada', 'Canada only']])],
 			answer() {
 				const isHere = typed('when-where') === 'canada', one = AGES.find(({ name }) => name === typed('when', 'Modernist')), list = WORKS.filter(({ at, where }) => isHere ? ['Canada', 'Saskatchewan', 'Manitoba'].includes(where) : at >= one.from && at < one.to), row = ({ name, by, at, about }) => [at < 0 ? `${-at} BCE` : String(at), `${name}, ${by}. ${about}`];
 				return [isHere ? result('Canadian works in this guide', 'From every age, oldest first. The oldest of all, Indigenous stories and songs, were told and not written, so they have no date here.') : result(one.name, `${one.from < 0 ? `${-one.from} BCE` : one.from} to ${one.to > 2000 ? 'now' : one.to}. ${one.what}.`, `Look for: ${one.like}.`), ...(list.length > 1 ? [figure({ timeline: { events: (list.length > 12 ? list.filter((_, i) => i % 2 === 0) : list).map(({ name, at }) => ({ name, at, note: at < 0 ? `${-at} BCE` : String(at) })), label: 'Works' } })] : []), table(['Year', 'What'], list.map(row)), note('Very old dates are rough. Works are here because they’re often read, or matter to the story of what came next. There are many thousands more.')];
 			} },
 
-		next: { name: 'What to read', about: 'Something to read next, by what you’re in the mood for.', fields: () => [select('next-kind', 'Kind', [['', 'Anything'], ...[...new Set(WORKS.map(({ kind }) => kind))].sort().map(kind => [kind, kind])], ''), select('next-where', 'From', [['', 'Anywhere'], ['here', 'Canada'], ...['England', 'Russia', 'United States', 'France', 'Ireland', 'Greece'].map(name => [name, name])], ''), pills('next-free', 'Show', [['', 'All'], ['free', 'Free in the Library']])],
+		next: { name: 'Reading suggestions', about: 'Something to read next, by what you’re in the mood for.', fields: () => [select('next-kind', 'Kind', [['', 'Anything'], ...[...new Set(WORKS.map(({ kind }) => kind))].sort().map(kind => [kind, kind])], ''), select('next-where', 'From', [['', 'Anywhere'], ['here', 'Canada'], ...['England', 'Russia', 'United States', 'France', 'Ireland', 'Greece'].map(name => [name, name])], ''), pills('next-free', 'Show', [['', 'All'], ['free', 'Free in the Library']])],
 			answer() {
 				const kind = typed('next-kind'), where = typed('next-where'), isFree = typed('next-free') === 'free', list = WORKS.filter(one => (!kind || one.kind === kind) && (!where || (where === 'here' ? ['Canada', 'Saskatchewan', 'Manitoba'].includes(one.where) : one.where === where)) && (!isFree || one.read));
 				if (!list.length) return problem('Nothing here fits all of that. Change one of them.');

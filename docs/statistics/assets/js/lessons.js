@@ -6,7 +6,7 @@
 //   practice, tool       the kinds of problem, and the tool, that go with it
 const Lessons = (function () {
 	const PARTS = [
-		{ title: 'Getting good data', lessons: [
+		{ title: 'Data and summaries', lessons: [
 			{ id: 'data', title: 'What statistics is for', about: 'Saying something true about what you didn’t measure', parts: [
 				{ text: 'You can’t assay a whole mountain, or ask everyone in Canada. So you measure <b>some</b>, and say something about <b>all</b>. Statistics is how to do that honestly, with a number for how wrong you might be.' },
 				{ list: ['<b>Population:</b> everything you care about', '<b>Sample:</b> the part you measured'] },
@@ -37,7 +37,7 @@ const Lessons = (function () {
 				{ text: 'And don’t throw out the odd one because it’s odd. <b>Find out why</b> first. Satellites saw the hole in the ozone layer early, and their software flagged it as likely errors.' },
 			], check: { ask: 'The mean is 12 and the median is 4. What does that tell you?', choices: [['A few big values are pulling the mean up', true, 'More than half the values are at or below 4.'], ['Someone made a mistake', false, 'It could be, but long tails do this all the time.'], ['Most values are near 12', false, 'Half are 4 or less.']] }, practice: ['middle'], tool: 'list' },
 		] },
-		{ title: 'The shapes of chance', lessons: [
+		{ title: 'Distributions', lessons: [
 			{ id: 'bell', title: 'The bell curve', about: '68, 95 and 99.7', parts: [
 				{ text: 'When many small, separate things add up, you get a <b>normal</b> curve: a bell. Two numbers describe all of it, the mean and the standard deviation (SD).' },
 				{ explore: 'bell', start: { z: 2 } },
@@ -60,7 +60,7 @@ const Lessons = (function () {
 				{ text: 'So a “hundred-year flood” has a 1 in 100 chance <b>every year</b>. Two in three years is unlucky, not impossible.' },
 			], check: { ask: 'A road gets 4 rockfalls a year on average. This year it had 7. Is something wrong?', choices: [['Likely not. The usual wobble is about 2', true, '7 or more happens in about 1 year in 9.'], ['Yes, it’s nearly double', false, 'Small counts jump around a lot.'], ['Yes, it should be 4 every year', false, 'That’s the average, not a promise.']] }, practice: ['counts'], tool: 'curves' },
 		] },
-		{ title: 'From some to all', lessons: [
+		{ title: 'Estimation', lessons: [
 			{ id: 'wobble', title: 'How averages wobble', about: 'The most useful idea in the whole subject', parts: [
 				{ text: 'Take ten samples and average them. Take another ten. You’ll get a different answer. <b>How different?</b> That’s the whole game.' },
 				{ explore: 'wobble', start: { shape: 'tail', n: 1 } },
@@ -83,7 +83,7 @@ const Lessons = (function () {
 				{ text: 'Too few, and you’ll miss things that are there. That’s <b>low power</b>, and it wastes the money you did spend.' },
 			], check: { ask: 'With 100 samples you’re at ± 4. You want ± 1. How many?', choices: [['1,600', true, 'A quarter of the error takes 16 times the samples.'], ['400', false, 'That gets you to ± 2.'], ['104', false, 'That hardly changes it.']] }, practice: ['enough'], tool: 'many' },
 		] },
-		{ title: 'Is it real?', lessons: [
+		{ title: 'Hypothesis testing', lessons: [
 			{ id: 'tests', title: 'Could it just be chance?', about: 'P-values, and what they don’t say', parts: [
 				{ text: 'Two groups never average exactly the same. So ask: <b>if there were really no difference, how often would chance give one this big?</b> That’s the <b>p-value</b>.' },
 				{ explore: 'chance', start: { gap: 1, n: 8 } },
@@ -112,7 +112,7 @@ const Lessons = (function () {
 				{ text: 'With 40 elements in every assay, this happens to geologists all the time. <b>Say how many things you tried</b>, use a stricter line, and check what you found on new samples.' },
 			], check: { ask: 'You check 40 elements against gold and find 2 with p < 0.05. What do you think?', choices: [['Chance alone would give about 2', true, '5% of 40. Test those two again on new samples.'], ['Two real links found', false, 'That’s just what you’d get from nothing.'], ['The other 38 are proven useless', false, 'Not finding a link doesn’t prove there’s none.']] }, practice: ['wrong'], tool: 'counts' },
 		] },
-		{ title: 'How things go together', lessons: [
+		{ title: 'Correlation and regression', lessons: [
 			{ id: 'together', title: 'Correlation', about: 'One number for how two things move', parts: [
 				{ text: '<b>r</b> runs from −1 to 1. At 1 they’re on a rising line, at −1 a falling one, and at 0 there’s no line.' },
 				{ explore: 'together', start: { r: 0.7 } },
@@ -134,7 +134,7 @@ const Lessons = (function () {
 				{ text: 'The cleanest proof is to <b>decide by chance</b> who gets what. On a mountain you can’t, so build a case: it comes first, more does more, and there’s a way it could work.' },
 			], check: { ask: 'Towns with more fire trucks have more fires. Should we get rid of the trucks?', choices: [['No. Bigger towns have more of both', true, 'Size is behind both.'], ['Yes, the data is clear', false, 'It’s clear that they go together. Not why.'], ['Yes, if r is high', false, 'A strong link can still have a hidden cause.']] }, practice: ['cause'], tool: 'line' },
 		] },
-		{ title: 'Putting it to work', lessons: [
+		{ title: 'Applications', lessons: [
 			{ id: 'after', title: 'Changing your mind', about: 'What a positive test is worth', parts: [
 				{ text: 'You start with a rough chance. Evidence comes in, and you <b>move it</b>, by the right amount. That’s <b>Bayes’ rule</b>, and the easy way to do it is to count a crowd.' },
 				{ explore: 'after', start: { have: 2, alarms: 10 } },

@@ -116,7 +116,7 @@ const Lessons = (function () {
 				{ heading: 'In shorthand' },
 				{ text: '<b>70% SS, lt gry, f gr, sbrnd, w srt, fri, calc cmt, tr glauc, fr por, spty stn, yel fluor, strmg ct</b>' },
 				{ text: '70% sandstone, light grey, fine grained, subrounded, well sorted, friable, calcite cement, a trace of glauconite, fair porosity, spotty stain, yellow glow, streaming cut.' },
-				{ text: 'The <b>Write it up</b> tool makes these for you, and <b>Read it</b> turns them back into words. Companies differ a bit, so use theirs.' },
+				{ text: 'The <b>Sample description</b> tool makes these for you, and <b>Abbreviation reader</b> turns them back into words. Companies differ a bit, so use theirs.' },
 				{ heading: 'Good habits' },
 				{ list: ['Write <b>what you see</b> in the description. Put what you think on the log', 'Don’t write “as above” for hours. Things change slowly, and you’ll miss it', 'Lay the last ten samples out in a row, and look along them. Changes jump out'] },
 			], check: { ask: '“LS, buff, micxln, hd, tt, NS”. What is it?', choices: [['A buff, very finely crystalline, hard, tight limestone, with no show', true, 'You’ll read hundreds like it between the good parts.'], ['A soft limestone with good porosity', false, 'hd is hard, and tt is tight.'], ['A sandstone with no stain', false, 'LS is limestone. SS is sandstone.']] }, practice: ['short', 'share', 'order'], tool: 'write' },
@@ -161,7 +161,7 @@ const Lessons = (function () {
 				{ text: 'Check the gear before the rock. Lines freeze and plug. Test it every day with a known gas, and write down when it was out.' },
 			], check: { ask: 'Gas spikes come after every connection: 10, 20, 45, 80 units. What do you do?', choices: [['Tell the driller and supervisor now', true, 'The mud’s losing. It may need more weight.'], ['Log it as four thin gas sands', false, 'They’re tied to connections, not depths.'], ['Wait for the next one', false, 'You’ve got four. That’s a trend.']] }, practice: ['gas', 'ratios'], tool: 'gas' },
 		] },
-		{ title: 'Knowing where you are', lessons: [
+		{ title: 'Correlation and tops', lessons: [
 			{ id: 'rate', title: 'Drilling rate and gamma', about: 'The two that know first', parts: [
 				{ text: '<b>Rate of penetration</b>, ROP, is how fast the bit’s going. In Western Canada it’s often <b>minutes for each metre</b>. So a <b>small</b> number’s fast, and logs are drawn so that fast goes one way, usually right.' },
 				{ text: 'Move the bit, and watch the samples fall behind.' },
@@ -203,9 +203,9 @@ const Lessons = (function () {
 				{ text: 'At total depth, a truck may lower tools on a cable. Or it’s all been logged while drilling. Your part: make sure they’re <b>deep enough</b> (leave extra hole for the tools), check that they repeat, and match your tops to them.' },
 			], check: { ask: 'Core point is “the top of the porous dolomite”. The rate’s just gone from 8 minutes a metre to 3. The chips aren’t up yet. What do you do?', choices: [['Stop, circulate, and look', true, 'It costs an hour. Drilling on could cost you the core.'], ['Drill 10 m more to be sure', false, 'You’d be drilling up what you came to core.'], ['Start coring', false, 'Maybe, if you’ve agreed to. But it could be shale.']] }, practice: ['core'], tool: 'when' },
 		] },
-		{ title: 'Going sideways', lessons: [
+		{ title: 'Horizontal wells', lessons: [
 			{ id: 'land', title: 'Landing the well', about: 'Hitting a 6 m layer, at the right angle, 1,500 m down', parts: [
-				{ text: 'Most oil wells here go down, curve, and run flat through the target for a kilometre or more. <b>Landing</b> is getting into the target just as the hole gets flat.' },
+				{ text: 'Most oil wells here go down, curve, and run flat through the target for a kilometre or more. <b>Landing the well</b> is getting into the target just as the hole gets flat.' },
 				{ explore: 'land', start: { build: 9, early: 0 } },
 				{ text: 'You don’t steer. You tell the <b>directional driller</b> where the target is, and they tell you what the tools can do.' },
 				{ list: ['Come in <b>shallow</b>, at 80 to 88°, near the target. It’s easier to drop in than to climb back', 'Use <b>every marker</b> on the way down. Each one moves the target', 'If it’s high, they need to <b>build faster</b>. If it’s low, hold the angle for a while first', 'Remember that the gamma’s <b>10 to 20 m back</b>'] },
@@ -236,7 +236,7 @@ const Lessons = (function () {
 				{ text: 'If you jump from good sand to something else with no warning, it may be a <b>fault</b>. Think: would the beds have dropped or risen? What’s in the tray? Then try the likely side, a small move at a time, with everyone knowing it’s a guess.' },
 			], check: { ask: 'A marker’s crossed twice, 200 m apart, 3.5 m deeper the second time. About what dip?', choices: [['1° down ahead', true, '1.75 m for each 100 m is 1°.'], ['3.5° down', false, 'That’s the metres.'], ['1° up ahead', false, 'Deeper means down.']] }, practice: ['dip'], tool: 'steer' },
 		] },
-		{ title: 'Paper and people', lessons: [
+		{ title: 'Reporting and communication', lessons: [
 			{ id: 'report', title: 'Reports and the strip log', about: 'If it isn’t written down, it didn’t happen', parts: [
 				{ heading: 'The morning report' },
 				{ list: ['<b>Depth</b> now, and at the same time yesterday. Metres drilled', '<b>What’s happening</b> right now: drilling, tripping, waiting', '<b>Where you are</b> in the rock. The last top, and high or low', '<b>Shows</b>', '<b>What’s next</b>, and when you expect it', '<b>Problems</b>, plainly'] },

@@ -6,7 +6,7 @@
 //   practice, tool       the kinds of problem, and the tool, that go with it
 const Lessons = (function () {
 	const PARTS = [
-		{ title: 'The idea', lessons: [
+		{ title: 'Concepts', lessons: [
 			{ id: 'idea', title: 'What it’s for', about: 'Sorting rock by time, not by type', parts: [
 				{ text: 'Walk out from a beach today and you cross sand, then silt, then mud. All three are forming <b>right now</b>. In rock, though, people draw lines around “the sandstone” as if it were one moment. It isn’t. It’s a beach that moved.' },
 				{ text: '<b>Sequence stratigraphy</b> sorts rock by <b>what formed together</b>. It looks for surfaces made at about one moment, and treats what’s between them as a package.' },
@@ -22,7 +22,7 @@ const Lessons = (function () {
 				{ text: 'What matters is the sea next to <b>that spot’s own floor</b>: <b>relative</b> sea level. One coast can be drowning while another is building out, on the same day.' },
 			], check: { ask: 'The sea rises slowly, and a big river dumps lots of sand. What does the coast do?', choices: [['Moves out', true, 'There’s more sand than room.'], ['Backs up, because the sea is rising', false, 'Only if the sand can’t keep up.'], ['Stays put', false, 'Only if they match.']] }, practice: ['coast', 'room'], tool: 'room' },
 		] },
-		{ title: 'The packages', lessons: [
+		{ title: 'Sequences and tracts', lessons: [
 			{ id: 'stacks', title: 'Small packages, and how they stack', about: 'Parasequences', parts: [
 				{ text: 'The smallest package is a coast building out once, then being flooded. It gets <b>shallower going up</b>: mud, then silt, then beach sand. Then a sharp jump back to mud. That’s a <b>parasequence</b>, usually a few metres to tens of metres thick.' },
 				{ text: 'One tells you little. How a <b>row of them stacks up</b> tells you a lot.' },
@@ -50,7 +50,7 @@ const Lessons = (function () {
 				{ text: 'That last one is a <b>condensed section</b>. A few centimetres can hold a million years. Watch for it in core: black shale, phosphate, piles of tiny fossils, high uranium.' },
 			], check: { ask: 'On a time chart, where is the blank part widest?', choices: [['Near the land', true, 'It was out of the water longest.'], ['In deep water', false, 'Mud kept on settling there.'], ['It’s the same all over', false, 'It narrows seaward, until it’s gone.']] }, practice: ['chart'], tool: 'build' },
 		] },
-		{ title: 'Finding it in real rock', lessons: [
+		{ title: 'Recognition in data', lessons: [
 			{ id: 'logs', title: 'Reading it from logs', about: 'Funnels, bells and boxes', parts: [
 				{ text: 'The <b>gamma ray</b> log goes left for clean sand and right for mud. So its shape shows how things changed going up.' },
 				{ explore: 'shapes', start: { kind: 'funnel' } },
@@ -78,7 +78,7 @@ const Lessons = (function () {
 				{ text: 'Seismic can miss anything thinner than about 10 to 20 m, so a bed that seems to end may only have got too thin to see.' },
 			], check: { ask: 'Sloping beds end down onto a flat surface. What is that surface likely?', choices: [['A maximum flooding surface', true, 'A coast built out over it afterward.'], ['A sequence boundary', false, 'Look for onlap above, and cut-off beds below.'], ['A fault', false, 'A fault breaks beds. It doesn’t gather their ends like this.']] }, practice: ['ends'], tool: 'surfaces' },
 		] },
-		{ title: 'Special places', lessons: [
+		{ title: 'Special cases', lessons: [
 			{ id: 'valleys', title: 'Valleys cut and filled', about: 'Where the best sand hides', parts: [
 				{ text: 'When the sea drops far enough, rivers <b>cut down</b> into what used to be sea floor. When it comes back, those valleys fill first.' },
 				{ explore: 'valley', start: { step: 3 } },
@@ -106,7 +106,7 @@ const Lessons = (function () {
 				{ text: 'So when you read a report, <b>check which way it uses</b>. A “lowstand” in one may be a “falling stage” in another. If you write one, say which you used, and mark the surfaces.' },
 			], check: { ask: 'Two reports draw sequences at different places in the same well. What’s the first thing to check?', choices: [['Which surface each one starts a sequence at', true, 'They may agree on everything but that.'], ['Which is newer', false, 'Neither has to be wrong.'], ['Whether the well was logged twice', false, 'That’s rarely it.']] }, practice: ['surface', 'moment'], tool: 'surfaces' },
 		] },
-		{ title: 'Putting it to work', lessons: [
+		{ title: 'Applications', lessons: [
 			{ id: 'oil', title: 'Source, sand and seal', about: 'Where each one tends to be', parts: [
 				{ list: ['<b>Source rock:</b> near the maximum flooding surface, where hardly any mud settled', '<b>Reservoir:</b> lowstand sand in valleys and at the shelf’s edge, falling-stage beaches, highstand beaches and deltas', '<b>Seal:</b> transgressive mud', '<b>Coal:</b> behind the coast, while it backs up'] },
 				{ explore: 'pieces', start: { tract: 'low' } },

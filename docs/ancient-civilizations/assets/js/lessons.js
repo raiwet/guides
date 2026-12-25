@@ -6,7 +6,7 @@
 //   practice, tool       the kinds of problem, and the tool, that go with it
 const Lessons = (function () {
 	const PARTS = [
-		{ title: 'Finding out', lessons: [
+		{ title: 'How we know', lessons: [
 			{ id: 'what', title: 'What’s a civilization?', about: 'A useful word, with baggage', parts: [
 				{ text: 'People usually mean a big group with <b>cities, rulers, specialists, big buildings</b> and often <b>writing</b>. The word’s from Latin, for people who live in towns.' },
 				{ explore: 'marks', start: { who: 'indus' } },
@@ -38,7 +38,7 @@ const Lessons = (function () {
 				{ text: 'Meanwhile, holes are being dug by night, right now, in Iraq, Syria, Egypt and Peru. A looted pot has <b>lost where it lay and what lay with it</b>, which was most of what it could tell us. So don’t buy old things with no papers.' },
 			], check: { ask: 'An old coin for sale online has “from an old collection” and no papers. What’s the worry?', choices: [['It may be looted, and buying it pays for more digging', true, '“Old collection” is what they all say.'], ['It may be worn', false, 'It’s the least of it.'], ['Nothing, it’s only one coin', false, 'So’s everyone’s.']] }, practice: ['whose'] },
 		] },
-		{ title: 'Between the rivers', lessons: [
+		{ title: 'Mesopotamia', lessons: [
 			{ id: 'before', title: 'Before cities', about: 'Temples first, or farms?', parts: [
 				{ text: 'On a hill in Türkiye, around <b>9500 BCE</b>, people who hadn’t yet started farming carved pillars up to 5.5 m tall, with foxes, scorpions and vultures on them. It’s called <b>Göbekli Tepe</b>. That’s 7,000 years before the pyramids.' },
 				{ text: 'We used to say that farming came first, then spare food, then temples. This looks the other way around: maybe <b>feeding the crowd that came to build</b> is what pushed people to farm.' },
@@ -75,7 +75,7 @@ const Lessons = (function () {
 				{ text: 'Then came Babylon’s last great age, under <b>Nebuchadnezzar</b>: blue gates, and the Hanging Gardens. Nobody’s ever found those. They may have been in Nineveh, or in a story.' },
 			], check: { ask: 'Who’s the first author we know by name?', choices: [['Enheduanna, a priestess at Ur', true, 'About 1,500 years before Homer.'], ['Homer', false, 'If there was one Homer.'], ['Hammurabi', false, 'He had writers for that. And he’s 500 years later.']] }, practice: ['which', 'first'], tool: 'compare' },
 		] },
-		{ title: 'The Nile', lessons: [
+		{ title: 'Egypt and Nubia', lessons: [
 			{ id: 'nile', title: 'A river that farms for you', about: 'Until it doesn’t', parts: [
 				{ text: 'Every summer, rain in Ethiopia sent the Nile over its banks, and left a coat of black mud. Then it went back down. You planted, waited, and picked. <b>And it washed the salt away</b>, which Iraq’s rivers didn’t.' },
 				{ explore: 'flood', start: { high: 7.5 } },
@@ -140,7 +140,7 @@ const Lessons = (function () {
 				{ text: 'Rome and Han knew of each other, dimly. Each had 50 to 60 million people. A Han envoy got as far as the Gulf in 97 CE, and some Parthian sailors told him that the crossing took two years. <b>They were lying, to protect their trade.</b> He went home.' },
 			], check: { ask: 'Why did Parthia tell the Han envoy that the trip to Rome was awful?', choices: [['It made its living in the middle', true, 'If they’d met, who’d need Parthia?'], ['It was awful', false, 'It was a few weeks, by sea.'], ['They didn’t know', false, 'They were at war with Rome half the time.']] }, practice: ['together', 'which'], tool: 'journey' },
 		] },
-		{ title: 'The Bronze Age sea', lessons: [
+		{ title: 'The Bronze Age Mediterranean', lessons: [
 			{ id: 'bronze', title: 'Tin, the oil of its day', about: 'Why the whole world had to trade', parts: [
 				{ explore: 'tin', start: { share: 10 } },
 				{ text: 'Copper’s here and there. <b>Tin’s rare</b>, as you’d expect of something that comes with a certain kind of granite. There’s hardly any near the cities that needed it. So for 1,500 years, every sword depended on someone’s very long trip.' },
@@ -274,7 +274,7 @@ const Lessons = (function () {
 				{ text: 'December 21, 2012 was 13.0.0.0.0: a big round number. That’s all. One carving at Palenque gives a date in the year <b>4772</b>.' },
 			], check: { ask: 'Why’s the Long Count so useful to us?', choices: [['It names one exact day, and never repeats for thousands of years', true, 'It’s the same idea as an astronomer’s day number.'], ['It tells the future', false, 'It tells the date.'], ['It’s in English', false, 'You’d need to read the glyphs. The numbers are easy.']] }, practice: ['longcount'], tool: 'maya' },
 		] },
-		{ title: 'The big questions', lessons: [
+		{ title: 'Collapse, legacy and myths', lessons: [
 			{ id: 'rocks', title: 'What it’s all made of', about: 'A geologist’s tour', parts: [
 				{ text: 'Every great building’s also a <b>map of the local rock</b>. Mud where there’s mud. Limestone where there’s a sea floor. And a few stones hauled absurdly far, to show off.' },
 				{ explore: 'stone', start: { which: 'stonehenge' } },

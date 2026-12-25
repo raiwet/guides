@@ -42,7 +42,7 @@ const Lessons = (function () {
 				{ text: 'Coal, oil and gas are old photosynthesis that never got burned. Burning them now finishes the reaction, and puts the CO₂ back.' },
 			], check: { ask: 'A seed weighs a gram, and the tree weighs a tonne. Where did most of its dry weight come from?', choices: [['The air', true, 'It’s carbon from CO₂. The soil gives only a small part.'], ['The soil', false, 'Minerals are only a few percent of it.'], ['The sunlight', false, 'Light gives energy, not weight.']] }, practice: ['exchange'] },
 		] },
-		{ title: 'Genes', lessons: [
+		{ title: 'Genetics', lessons: [
 			{ id: 'dna', title: 'DNA', about: 'Four letters, three billion long', parts: [
 				{ text: 'DNA is two long strands twisted together. Along each run four letters: <b>A, C, G and T</b>. They only pair one way: <b>A with T, and C with G</b>. So each strand is a full copy of the other, and that’s how it can be copied.' },
 				{ text: 'You have about three billion letters in each set, and two sets, one from each parent. A <b>gene</b> is a stretch that says how to make one thing, usually a protein. You have about 20,000. They’re only 1 to 2% of it. Some of the rest switches genes on and off, and much of it may do nothing.' },
@@ -90,7 +90,7 @@ const Lessons = (function () {
 				{ text: 'Fossils also tell time. A species lives for a while, then never comes back. So a fossil that was <b>common, widespread and short-lived</b> dates the bed it’s in. The best are called index fossils: ammonites, conodonts, and pollen in younger rocks.' },
 			], check: { ask: 'What makes the best index fossil?', choices: [['It lived everywhere, but not for long', true, 'Then it’s easy to find, and pins down the time.'], ['It lived in one place for a very long time', false, 'It would be hard to find elsewhere, and wouldn’t narrow the date.'], ['It’s very rare', false, 'You need to be able to find it.']] }, practice: ['order'] },
 		] },
-		{ title: 'Bodies', lessons: [
+		{ title: 'The human body', lessons: [
 			{ id: 'supply', title: 'Why you need a heart', about: 'The trouble with being big', parts: [
 				{ text: 'A single cell gets oxygen for free: it drifts in. That works over short distances and fails badly over long ones.' },
 				{ explore: 'spreading', start: { far: -5 } },
@@ -113,7 +113,7 @@ const Lessons = (function () {
 				{ text: '<b>Bacteria</b> are living cells, and antibiotics hit parts that they have and you don’t. <b>Viruses</b> aren’t cells and use yours, so antibiotics do nothing to them.' },
 			], check: { ask: 'Why don’t antibiotics help with a cold?', choices: [['A cold is a virus, and has none of the parts they attack', true, 'They hit things like a bacterium’s wall.'], ['Colds have become resistant to them', false, 'They never worked on viruses in the first place.'], ['They’re too weak', false, 'More of them wouldn’t help.']] }, practice: ['germs'] },
 		] },
-		{ title: 'Living together', lessons: [
+		{ title: 'Ecology', lessons: [
 			{ id: 'food', title: 'Who eats what', about: 'And why hunters are rare', parts: [
 				{ text: 'Energy comes in as light, plants catch it, and then it gets eaten, and eaten again. At each step, <b>only about a tenth gets passed on</b>. The rest is used up by living, and leaves as heat.' },
 				{ explore: 'eating', start: { share: 10 } },

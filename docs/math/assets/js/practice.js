@@ -14,7 +14,7 @@ const Practice = (function () {
 	const pairOf = ([x, y]) => `(${say(x)}, ${say(y)})`, square = (random, low, high) => [0, 1].map(() => [0, 1].map(() => between(random, low, high))), shown = (rows, name) => ({ grids: { parts: [...(name ? [`${name} =`] : []), { rows }] } });
 
 	const KINDS = [
-		{ id: 'percent', name: 'Percents', lesson: 'percent', make(random) {
+		{ id: 'percent', name: 'Percentages', lesson: 'percent', make(random) {
 			const share = anyOf(random, [5, 12, 15, 20, 30, 35, 40, 60]), all = between(random, 40, 400, 20), part = share * all / 100;
 			if (random() < 0.5) return { ask: `What’s ${share}% of ${all}?`, choices: numbers(random, part, [[all / share, 'You divided. Turn the percent into a decimal and multiply.'], [part * 10, 'The point slipped one place.'], [all - part, 'That’s what’s left after taking it away.'], [part / 10, 'The point slipped one place.'], [all + part, 'That’s the whole thing plus the percent.']], plain => say(plain, 6)), worked: `${share / 100} × ${all} = ${say(part, 6)}.` };
 			return { ask: `${say(part, 6)} is what percent of ${all}?`, choices: numbers(random, share, [[all / part, 'Upside down. Divide the part by the whole.'], [100 - share, 'That’s the percent left over.'], [part, 'That’s the number itself. Divide it by the whole.'], [share * 10, 'The point slipped one place.'], [share / 2, 'Too low. Divide the part by the whole, then times 100.']], percent), worked: `${say(part, 6)} / ${all} = ${share / 100}, or ${share}%.`, after: { hundred: { share } } };

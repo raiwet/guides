@@ -6,7 +6,7 @@
 //   practice, tool       the kinds of problem, and the tool, that go with it
 const Lessons = (function () {
 	const PARTS = [
-		{ title: 'Water in the ground', lessons: [
+		{ title: 'Aquifers and head', lessons: [
 			{ id: 'where', title: 'Where the water is', about: 'Not in rivers. In the gaps', parts: [
 				{ text: 'Dig down almost anywhere, and sooner or later the hole fills with water. It isn’t from an underground river or lake. It’s in the <b>tiny gaps</b> between grains of sand, and in cracks. Nearly all the fresh water on Earth that isn’t ice is down there.' },
 				{ text: 'Below a certain level, every gap’s full. That level’s the <b>water table</b>. Above it, the ground’s damp, with air in it, too.' },
@@ -41,7 +41,7 @@ const Lessons = (function () {
 				{ text: 'It’s worth knowing before you put anything dirty on the ground. Where water’s coming <b>up</b>, a spill mostly stays shallow. Where it’s going <b>down</b>, it’s on its way to someone’s well.' },
 			], check: { ask: 'Shallow head 581 m, deep head 584 m. What do you expect nearby?', choices: [['A spring, or salty wet ground', true, 'Water’s coming up.'], ['A good place for a landfill cover', false, 'It says nothing about that.'], ['A dry, sandy hill', false, 'There, it’d be going down.']] }, practice: ['updown'], tool: 'darcy' },
 		] },
-		{ title: 'How it moves', lessons: [
+		{ title: 'Groundwater flow', lessons: [
 			{ id: 'darcy', title: 'How much? Darcy’s law', about: 'The one equation', parts: [
 				{ text: 'In 1856, Henry Darcy ran water through pipes full of sand for the fountains of Dijon. He found that:' },
 				{ text: '<b>Flow = K × gradient × area</b>' },
@@ -131,7 +131,7 @@ const Lessons = (function () {
 				{ text: 'It only tests the metre or so around the screen. If that was smeared with drilling mud, you’ve tested the mud. So do each one three times, and do lots of wells.' },
 			], check: { ask: 'Ten slug tests in one sand run from 0.5 to 20 m a day. What do you make of that?', choices: [['It’s normal. Sand varies. Use the middle, and say the range', true, 'A pumping test usually comes out near the high side.'], ['Nine of them are wrong', false, 'Each one’s right, for its own metre.'], ['Use the highest', false, 'It depends what you’re afraid of.']] }, practice: ['slug'], tool: 'slug' },
 		] },
-		{ title: 'What’s in it', lessons: [
+		{ title: 'Water chemistry', lessons: [
 			{ id: 'picks', title: 'What water picks up', about: 'Rain goes in. Something else comes out', parts: [
 				{ text: 'Rain’s nearly pure. In the soil, it picks up carbon dioxide from roots and bugs, and turns into a weak acid. Then it starts <b>dissolving things</b>.' },
 				{ explore: 'water', start: { kind: 'young' } },
@@ -142,7 +142,7 @@ const Lessons = (function () {
 			], check: { ask: 'A sandstone well has hardly any calcium, and lots of sodium and bicarbonate. What happened to it?', choices: [['Clay took the calcium, and gave sodium', true, 'It’s nature’s own water softener.'], ['Salt dissolved', false, 'Then it’d be full of chloride.'], ['It’s fresh rain', false, 'Rain’s got next to nothing in it.']] }, practice: ['picks'], tool: 'water' },
 			{ id: 'read', title: 'Reading a water test', about: 'Check it before you believe it', parts: [
 				{ text: 'A lab sheet’s a list of ions in mg/L. Before anything else, <b>check the lab</b>. Water has no charge, so the pluses and minuses must match. If they’re more than <b>5%</b> apart, something’s wrong or missing.' },
-				{ text: 'To add them up fairly, each one’s turned into <b>milliequivalents</b>: its weight, divided by how much of it carries one charge. The <b>Read a water test</b> tool does it, and draws the shape.' },
+				{ text: 'To add them up fairly, each one’s turned into <b>milliequivalents</b>: its weight, divided by how much of it carries one charge. The <b>Water quality</b> tool does it, and draws the shape.' },
 				{ list: ['<b>Dissolved solids:</b> everything, added up', '<b>Hardness:</b> 2.5 × calcium + 4.1 × magnesium. Over 180’s very hard, and most of Saskatchewan’s wells are', '<b>Sodium adsorption ratio:</b> over about 6 to 9, think twice before you water clay soil with it'] },
 				{ text: 'The shape’s called a <b>Stiff diagram</b>. Two wells with the same shape are likely from the same water. If one well’s shape changes, find out why.' },
 			], check: { ask: 'The pluses and minuses are 22% apart. What do you do?', choices: [['Ask the lab to check, before you use any of it', true, 'One number’s wrong, or something big wasn’t measured.'], ['Average them', false, 'You’d hide the mistake.'], ['Use it. Water varies', false, 'Not its charge.']] }, practice: ['shape', 'hard'], tool: 'water' },
@@ -160,7 +160,7 @@ const Lessons = (function () {
 				{ text: 'If an old water suddenly shows young signs, look for a leak. It’s usually down the outside of the well.' },
 			], check: { ask: 'You want to know if the clay really protects an aquifer. What do you test the water for?', choices: [['Tritium', true, 'If there’s none, nothing’s got through since the 1950s.'], ['Hardness', false, 'Old and new can both be hard.'], ['Temperature', false, 'It tells you about depth.']] }, practice: ['age'] },
 		] },
-		{ title: 'When it’s dirty', lessons: [
+		{ title: 'Contamination', lessons: [
 			{ id: 'harms', title: 'How it gets dirty', about: 'Septic fields, tanks, and old wells', parts: [
 				{ explore: 'harm', start: { kind: 'septic' } },
 				{ text: 'What it does down there depends on whether it <b>floats, sinks or dissolves</b>.' },
@@ -188,7 +188,7 @@ const Lessons = (function () {
 				{ text: 'In Saskatchewan, a spill over the reportable amount has to be reported, whoever’s fault it was. The Spill Control Centre’s number is <b>1-800-667-7525</b>.' },
 			], check: { ask: 'After five years of pumping, the water’s clean, so you stop. Two years later, it’s dirty again. Why?', choices: [['It’s been leaking back out of the clay', true, 'It’s called rebound. Expect it.'], ['Someone spilled more', false, 'Check. But this happens nearly everywhere.'], ['The pump was dirty', false, 'It’s been off for two years.']] }, practice: ['clean'] },
 		] },
-		{ title: 'On the job', lessons: [
+		{ title: 'Applied hydrogeology', lessons: [
 			{ id: 'cracks', title: 'Water in hard rock', about: 'It’s all about the cracks', parts: [
 				{ text: 'In granite, basalt or gneiss, the rock’s dry. <b>The cracks are the aquifer.</b> One hole gives 100 L a minute, and another, 20 m away, gives none.' },
 				{ list: ['Cracks get <b>fewer and tighter</b> with depth, most of the time', 'Straight valleys and lines of lakes often follow big ones', 'What matters is whether they <b>join up</b>. A hundred that don’t are no use', 'If one crack’s twice as open, it carries <b>eight times</b> as much'] },

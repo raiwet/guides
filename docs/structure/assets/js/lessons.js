@@ -87,7 +87,7 @@ const Lessons = (function () {
 				{ text: 'To read a plane: the curve’s ends give the strike, the bulge gives the dip direction, and how far it is from the rim gives the dip.' },
 				{ text: 'It doesn’t show <b>where</b> anything is, only which way it lies. Two parallel veins a kilometre apart plot as the same curve.' },
 			], check: { ask: 'A curve hugs the rim on the east side of the net. What is it?', choices: [['A plane dipping gently east', true, 'Near the rim is gentle, and it bulges the way it dips.'], ['A plane dipping steeply east', false, 'Steep planes run close to the middle.'], ['A plane dipping gently west', false, 'It bulges the way it dips.']] }, practice: ['circle', 'point'], tool: 'stereonet' },
-			{ id: 'byhand', title: 'Plot one by hand', about: 'Tracing paper and a pin', parts: [
+			{ id: 'byhand', title: 'Plotting by hand', about: 'Tracing paper and a pin', parts: [
 				{ text: 'The computer does this for you. But do ten by hand and you’ll read any net at a glance, and you’ll notice when the computer’s been given nonsense.' },
 				{ text: 'You need a printed net, tracing paper, and a pin through the middle of both. The net stays still, and the paper turns.' },
 				{ explore: 'tracing', start: { step: 1, strike: 50, dip: 40 } },
@@ -206,7 +206,7 @@ const Lessons = (function () {
 			], check: { ask: 'Poles to a cleavage you know is constant make a ring around the hole’s direction. What happened?', choices: [['The core lines are unreliable', true, 'Right alpha with the wrong beta makes exactly this ring.'], ['The cleavage is folded', false, 'A fold makes a band along a great circle. A ring centred on the hole points at the core.'], ['The hole wandered', false, 'That would shift things a little, not spin them right round.']] }, practice: ['oriented'], tool: 'core' },
 		] },
 		{ title: 'Stress and strain', lessons: [
-			{ id: 'strain', title: 'Push, and what it does', about: 'Stress and strain aren’t the same', parts: [
+			{ id: 'strain', title: 'Stress and strain', about: 'Stress and strain aren’t the same', parts: [
 				{ text: '<b>Stress</b> is how hard rock is pushed. <b>Strain</b> is how much its shape changed. The stress is long gone by the time you get there. All you can ever measure is the strain, and then you work back.' },
 				{ explore: 'strain', start: { kind: 'pure', much: 1 } },
 				{ list: ['<b>Squashed</b> (pure shear): shorter one way, longer the other. Nothing turns.', '<b>Sheared</b> (simple shear): it slides like a deck of cards. The stretched direction turns as it goes.', '<b>Most rock</b> had some of each.'] },
@@ -216,7 +216,7 @@ const Lessons = (function () {
 				{ text: 'Look for things that used to be round, or used to be alike: pebbles, pillows, gas bubbles, reduction spots, fossils. A stretched pebble shows you the long direction at a glance.' },
 				{ text: 'Be careful going from strain to push. In a sheared rock, the long direction isn’t square to the hardest push, because it’s been turned since.' },
 			], check: { ask: 'In one outcrop, some veins are folded and others are pulled into pieces. What’s the simplest reason?', choices: [['One event, and the veins ran different ways', true, 'Those across the stretch folded, and those along it broke up.'], ['Two events', false, 'It could be, but you don’t need two.'], ['The veins are different minerals', false, 'That changes how they break, not whether they’re squeezed or stretched.']] }, practice: ['ellipse'] },
-			{ id: 'mohr', title: 'One circle for every crack', about: 'When rock breaks, and why water helps', parts: [
+			{ id: 'mohr', title: 'Mohr\u2019s circle', about: 'When rock breaks, and why water helps', parts: [
 				{ text: 'Push on a block, and each surface in it feels something different. Some are clamped shut. Some want to slide. <b>Mohr’s circle</b> shows all of them at once.' },
 				{ list: ['<b>Across</b> is how hard a surface is clamped: normal stress.', '<b>Up</b> is how hard it’s being made to slide: shear stress.', '<b>Each point on the circle</b> is one surface. The two ends are the weakest push, σ3, and the hardest, σ1.', '<b>The slanted line</b> is what the rock can take. The more it’s clamped, the more it can stand.'] },
 				{ explore: 'mohr', start: { most: 90, least: 20, water: 0 } },
@@ -226,7 +226,7 @@ const Lessons = (function () {
 				{ text: 'That’s how pumping water down a well can set off small earthquakes, how a slope lets go after rain, and how gold veins open 10 km down.' },
 				{ text: 'It’s a flat picture that leaves out the middle push, σ2. It’s good enough for nearly everything.' },
 			], check: { ask: 'What does more fluid pressure do to the circle?', choices: [['It moves left, at the same size', true, 'Every surface is clamped less, and pushed sideways as much as before.'], ['It gets bigger', false, 'Its size is the difference between the hardest and weakest push. Fluid takes the same off both.'], ['It moves right', false, 'That would clamp the rock tighter.']] }, practice: ['mohr', 'pore'], tool: 'mohr' },
-			{ id: 'crust', title: 'Snap or flow', about: 'What changes on the way down', parts: [
+			{ id: 'crust', title: 'Brittle and ductile behaviour', about: 'What changes on the way down', parts: [
 				{ text: 'The same rock can break like glass near the surface, and flow like toffee deep down. Three things decide it.' },
 				{ list: ['<b>Heat.</b> Quartz starts to flow at about 300 to 350 °C, and feldspar at about 450 °C.', '<b>Depth.</b> The more it’s clamped, the harder it is to break.', '<b>Speed.</b> Pull slowly enough, and it flows. Pull fast, and it snaps.'] },
 				{ explore: 'crust', start: { warm: 25 } },
@@ -259,7 +259,7 @@ const Lessons = (function () {
 				{ text: 'This fault only moved up and down, and then the ground wore flat again. Because the bed is tilted, its line on the map moved sideways. Try a gentle dip: a small lift makes a huge shift.' },
 				{ text: 'So one shifted bed never tells you how a fault moved. You need the direction of slip, such as scratches on the fault, or something like a pipe or a fold hinge that cuts across it as a line. Then look back at the Rake lesson.' },
 			], check: { ask: 'On a map, a dipping vein is shifted 50 m to the right across a fault. What do you know?', choices: [['The vein looks shifted 50 m, but the fault could have moved several ways', true, 'Find the direction of slip before you go looking for the other half.'], ['The fault is right-lateral, with 50 m of slip', false, 'Only if it slid level. Up-and-down movement can make the same map.'], ['The fault is normal', false, 'Nothing here shows that.']] }, practice: ['faults'], tool: 'rake' },
-			{ id: 'slip', title: 'How far did it really move?', about: 'From a shift on the map to real slip', parts: [
+			{ id: 'slip', title: 'True displacement', about: 'From a shift on the map to real slip', parts: [
 				{ text: 'You’ve got a vein, a fault cuts it, and it’s gone. Where’s the other half? You need the <b>slip</b>: the real distance and direction.' },
 				{ explore: 'slip', start: { rake: 40 } },
 				{ text: 'That’s one fault and one bed, always shifted 50 m on the map. Only the direction it slid is different, and look what it does to the answer.' },
@@ -269,7 +269,7 @@ const Lessons = (function () {
 				{ text: 'Long faults moved farther. The most a fault slid, somewhere near its middle, is often around <b>1% of its length</b>, give or take ten times. It fades to nothing at the ends. So a fault that you can trace for 500 m has likely moved metres, not hundreds of metres.' },
 				{ text: 'And it isn’t the same all along. If you measure 30 m here, it may be 10 m a kilometre away.' },
 			], check: { ask: 'What proves how far a fault slid, and which way?', choices: [['The same fold hinge, found on both sides', true, 'A hinge is a line, so it meets the fault at a point.'], ['The same bed, found on both sides', false, 'A bed is a surface. It could have slid along itself.'], ['Scratches on the fault', false, 'They give a direction for the last slip, but no distance.']] }, practice: ['slip'], tool: 'slip' },
-			{ id: 'repeat', title: 'Missing, or there twice', about: 'Finding faults you never see', parts: [
+			{ id: 'repeat', title: 'Missing and repeated section', about: 'Finding faults you never see', parts: [
 				{ text: 'Core is often lost in a fault, and cuttings never show one. But the beds give it away. If you know the order they should be in, you’ll notice when it’s wrong.' },
 				{ explore: 'holed', start: { kind: 'normal' } },
 				{ list: ['<b>Beds missing:</b> in a vertical hole, a normal fault.', '<b>Beds there twice, in the same order:</b> a reverse fault.', '<b>Beds there twice, in reverse order:</b> a fold. The beds turn upside down past the hinge.'] },
@@ -279,7 +279,7 @@ const Lessons = (function () {
 				{ list: ['Lost core, gouge, or water coming in.', 'Bedding angles that change suddenly.', 'Alteration on one side only.', 'Two holes side by side that won’t join up.'] },
 				{ text: 'Beds can also be missing because they were never laid down, or wore away. An unconformity follows the beds above it. A fault cuts across.' },
 			], check: { ask: 'A vertical hole goes through A, B, C, B, A. What did it cross?', choices: [['A fold', true, 'The order turns round. A reverse fault would give A, B, C, A, B, C.'], ['A reverse fault', false, 'That repeats them in the same order.'], ['A normal fault', false, 'That leaves beds out.']] }, practice: ['repeat', 'faults'] },
-			{ id: 'signs', title: 'Reading a fault’s surface', about: 'Scratches, steps and polish', parts: [
+			{ id: 'signs', title: 'Slickenlines and fault surfaces', about: 'Scratches, steps and polish', parts: [
 				{ text: 'Find a clean piece of the fault and catch the light across it. You’re after two things: the line it slid along, and which way.' },
 				{ heading: 'The line' },
 				{ text: 'Scratches, grooves and streaks of mineral fibre all run the way it slid. Measure their rake. If there are two sets, it moved twice, so note which one is on top.' },
@@ -291,7 +291,7 @@ const Lessons = (function () {
 				{ list: ['<b>Small faults</b> that branch off it. Beside a sideways fault, below, says what their angles mean.', '<b>Beds dragged</b> next to the fault. They usually bend the way the other side went, but not always.', '<b>Pieces of a dark bed</b> smeared along it, away from where they came from.'] },
 				{ text: 'Write it with a compass direction, and how sure you are: “rake 30 from the 045 end, northwest side up, from fibres, sure”.' },
 			], check: { ask: 'You’re looking at the lower side of a fault. Its calcite fibres step down to the north. Which way did the upper side go?', choices: [['North', true, 'The missing side went down the steps.'], ['South', false, 'It would have had to climb the steps.'], ['You can’t tell from fibres', false, 'Fibres are the best clue there is.']] }, practice: ['steps', 'rake'], tool: 'rake' },
-			{ id: 'stress', title: 'Which way it was pushed', about: 'Reading the push from the faults', parts: [
+			{ id: 'stress', title: 'Paleostress', about: 'Reading the push from the faults', parts: [
 				{ text: 'Rock deep down is pushed from every side, but not equally. Call the hardest push <b>σ1</b> (sigma one), the weakest <b>σ3</b>, and the one between <b>σ2</b>. They’re square to each other. Rock breaks and moves out in the direction of the weakest.' },
 				{ explore: 'squeezed', start: { push: 'up' } },
 				{ text: 'Fresh faults form about 30° from the hardest push, and often in pairs that cross. The ground surface can’t be pushed sideways by the air, so near it, one of the three is close to vertical. That gives the three classic kinds: normal faults at about 60°, thrusts at about 30°, and upright strike-slip faults.' },
@@ -358,7 +358,7 @@ const Lessons = (function () {
 				{ text: 'Then say it so nobody can misread it. “Top to the right” means nothing once you walk round the outcrop. Write “top to the northwest”, or “west side up”. In core, that takes oriented core.' },
 				{ text: 'Get several clues that agree. One lone grain can mislead.' },
 			], check: { ask: 'Looking north at a flat-lying shear zone, the foliation leans to the right (east). Which way did the top go?', choices: [['East', true, 'Foliation leans the way the top went.'], ['West', false, 'That’s how gashes work. Foliation leans with the movement.'], ['North', false, 'Movement towards or away from you wouldn’t show on this face.']] }, practice: ['sense'] },
-			{ id: 'fabric', title: 'Sheets and lines', about: 'What the fabric says about the flow', parts: [
+			{ id: 'fabric', title: 'S-C fabrics and lineation', about: 'What the fabric says about the flow', parts: [
 				{ text: 'Rock that flowed has a fabric: sheets, lines, or both. Before you look for which way it went, look at which of those you have.' },
 				{ explore: 'fabric', start: { kind: 'LS' } },
 				{ list: ['<b>The line shows the way it flowed.</b> In a shear zone, a stretching lineation runs along the movement. Steep line, up-and-down movement. Level line, sideways.', '<b>Stretching isn’t the only kind of line.</b> Where two sheets cross makes a line too, and so do tiny crinkles. Those show a fold axis, not a flow. Look closely, and say which you’ve got.'] },
@@ -368,7 +368,7 @@ const Lessons = (function () {
 				{ text: 'Shoots in shear zones come in two kinds. Many run <b>along the stretch</b>, because the ore was pulled out with everything else. Others run <b>square to it</b>, where the zone bent and opened. So plot the line, plot the square to it, and see which one your long section likes.' },
 				{ text: 'At Flin Flon, the ore lenses are drawn out along a stretching line that plunges southeast. At Seabee, near La Ronge, the veins plunge 45° to 60° east.' },
 			], check: { ask: 'A shear zone has a level stretching lineation. How did it mostly move?', choices: [['Sideways', true, 'The line follows the movement.'], ['Up and down', false, 'Then the line would be steep.'], ['You can’t say anything', false, 'You can’t yet say left or right, but you know it was sideways.']] }, practice: ['fabric', 'cut'], tool: 'stereonet' },
-			{ id: 'grains', title: 'Hard grains and small bands', about: 'More clues to which way it went', parts: [
+			{ id: 'grains', title: 'Shear sense indicators', about: 'More clues to which way it went', parts: [
 				{ text: 'Get at least three clues that agree. Foliation that leans is one. Here are some more.' },
 				{ explore: 'clast', start: { way: 'right', kind: 'sigma' } },
 				{ list: ['<b>Sigma tails</b> step up towards the way the top went.', '<b>Delta tails</b> got wound round the grain as it rolled. They need a lot of movement.', '<b>Shear bands</b> (C′) cut down through the foliation at about 15° to 35°. They’re easy to see in schist.', '<b>Broken grains</b> whose pieces slid like books on a shelf. They can go either way, depending on the angle of the cracks, so don’t use them alone.', '<b>Mica fish:</b> single flakes shaped like a lens, leaning like the foliation.'] },
@@ -387,7 +387,7 @@ const Lessons = (function () {
 				{ text: 'Flatten the plunge and the noses stretch out until the beds look like stripes. That’s why a level fold is easy to miss on a map: you only see beds repeat, in reverse order.' },
 				{ text: 'Little folds copy big ones. Folds the size of your hand, made at the same time, usually have the same axis and axial plane as the ones the size of a mountain. So measure the small ones.' },
 			], check: { ask: 'On a map, beds make a V pointing south, with the oldest in the middle. What is it?', choices: [['An anticline plunging south', true, 'Oldest in the middle, and an anticline’s nose points the way it plunges.'], ['A syncline plunging north', false, 'That would have the youngest in the middle.'], ['An anticline plunging north', false, 'An anticline’s nose points down its plunge.']] }, practice: ['nose', 'fold'], tool: 'stereonet' },
-			{ id: 'tight', title: 'Saying what a fold’s like', about: 'Tightness, lean and plunge', parts: [
+			{ id: 'tight', title: 'Describing folds', about: 'Tightness, lean and plunge', parts: [
 				{ text: 'Three numbers describe a fold: the angle between its limbs, how its axial surface leans, and how steeply its hinge plunges. All three come from one strike and dip on each limb.' },
 				{ explore: 'tight', start: { between: 90 } },
 				{ list: ['<b>Gentle:</b> 180° to 120°. <b>Open:</b> 120° to 70°. <b>Close:</b> 70° to 30°. <b>Tight:</b> under 30°. <b>Isoclinal:</b> the limbs are parallel, or within about 10°.', '<b>Upright:</b> the axial surface is within 10° of vertical. <b>Inclined:</b> it leans. <b>Recumbent:</b> it’s within 10° of flat.', '<b>Then the plunge.</b> “An open, upright fold, plunging 20° to the north.”'] },
@@ -455,7 +455,7 @@ const Lessons = (function () {
 			], check: { ask: 'A gold vein is folded, and the cleavage runs straight through it, along the folds’ axial surfaces. When did the vein form?', choices: [['Before that folding', true, 'It was there to be folded and cleaved.'], ['After it', false, 'Then it’d cut across the folds, and have no cleavage.'], ['There’s no telling', false, 'Being bent and cleaved both say that it’s older.']] }, practice: ['order', 'crossed'] },
 		] },
 		{ title: 'Veins and ore', lessons: [
-			{ id: 'boudins', title: 'Pulled into sausages', about: 'What stiff layers do in soft rock', parts: [
+			{ id: 'boudins', title: 'Boudinage', about: 'What stiff layers do in soft rock', parts: [
 				{ text: 'Stretch soft rock with a stiff layer in it. The soft rock flows, and the stiff layer can’t. It necks, snaps, and drifts apart in pieces called <b>boudins</b>, from the French for a kind of sausage.' },
 				{ explore: 'boudins', start: { stretch: 140 } },
 				{ list: ['<b>The gaps are square to the stretch.</b> So they’re a quick way to find its direction.', '<b>In three dimensions, the pieces are long logs.</b> A log’s direction is a line that you can plot.', '<b>Pieces that are turned,</b> like dominoes, mean there was shear as well.', '<b>Pieces both ways,</b> like a bar of chocolate, mean that it was squashed flat.'] },
@@ -471,7 +471,7 @@ const Lessons = (function () {
 				{ text: 'So measure veins as sets, not as one big average. Plot the poles. Two clusters, one flat and one steep, are telling you how the whole system works, and which way to drill each kind.' },
 				{ text: 'One hole can’t test both. A hole that’s square to the steep veins often runs nearly along the flat ones, and will hardly hit any.' },
 			], check: { ask: 'You find flat veins beside a steep reverse fault, with crystals growing straight across them. Which way was the weakest push?', choices: [['Up and down', true, 'Flat veins opened upward. That fits a reverse fault: squeezed from the sides, giving upward.'], ['Sideways', false, 'Then the veins would be steep.'], ['You can’t tell', false, 'A vein that opened straight apart is square to the weakest push.']] }, practice: ['push', 'aim'], tool: 'stereonet' },
-			{ id: 'valve', title: 'How a gold camp works', about: 'Steep faults, flat veins, and earthquakes', parts: [
+			{ id: 'valve', title: 'Structure of gold camps', about: 'Steep faults, flat veins, and earthquakes', parts: [
 				{ text: 'Many gold camps in old greenstone belts share a plan: steep reverse shear zones with veins in them, and flat veins that branch off into the rock beside. One idea explains both.' },
 				{ explore: 'valve', start: { step: 1 } },
 				{ text: 'It’s called a <b>fault valve</b>. The fault holds fluid back, lets go in an earthquake, and seals. Each turn leaves a stripe of quartz. Some veins have hundreds.' },
@@ -495,7 +495,7 @@ const Lessons = (function () {
 				{ text: 'Some shoots don’t match any of them. Two directions that happen to agree aren’t proof, so say what would show you were wrong, and drill that. Aiming the hole is in the <a href="/guides/drill-planning/">Drill Planning and Targeting Guide</a>.' },
 			], check: { ask: 'A right-lateral fault has two bends: one steps right, one steps left. Which do you drill first?', choices: [['The one that steps right', true, 'Right-lateral, right step: it pulls open.'], ['The one that steps left', false, 'That one is squeezed.'], ['Either: bends are all the same', false, 'One opens and the other shuts, depending on the way it slid.']] }, practice: ['jog', 'meet'], tool: 'planes' },
 		] },
-		{ title: 'Putting it to work', lessons: [
+		{ title: 'Applications', lessons: [
 			{ id: 'map', title: 'Making a structure map', about: 'Symbols, notes and what to write down', parts: [
 				{ text: 'A good map lets someone else see the folds and faults without you there. The symbols do most of that.' },
 				{ explore: 'key', start: {} },
@@ -515,7 +515,7 @@ const Lessons = (function () {
 				{ heading: 'Looking down the plunge' },
 				{ text: 'If folds plunge steadily, the map is already a section, only slanted. Hold it up and look at it along the plunge, at the plunge’s angle, and you see the fold’s true shape. It’s the best trick in structural geology, and it’s free.' },
 			], check: { ask: 'On a section stretched 10 times, a fault is drawn at 80°. Could it really be gentle?', choices: [['Yes: it could be about 30°', true, 'Stretching makes everything steeper. tan(80) ÷ 10 gives 30°.'], ['No, it’s 80°', false, 'Only if the section isn’t stretched.'], ['It must be 8°', false, 'It’s the tangent that’s ten times, not the angle.']] }, practice: ['stretched', 'apparent'], tool: 'apparent' },
-			{ id: 'slopes', title: 'Will it slide out?', about: 'Joints, faces and pit walls', parts: [
+			{ id: 'slopes', title: 'Slope stability', about: 'Joints, faces and pit walls', parts: [
 				{ text: 'Rock faces rarely fail through solid rock. They fail along joints that point the wrong way. You can check for that with a stereonet, or in your head.' },
 				{ explore: 'face', start: { dip: 45, slope: 70, grip: 30 } },
 				{ text: 'A slab can slide on one set of joints only if all three are true:' },
@@ -525,7 +525,7 @@ const Lessons = (function () {
 				{ text: 'It says what <b>could</b> move, by direction alone. It knows nothing about water, blasting, how strong or long the joints are, or frost. Water makes everything worse. Real slopes are designed by a geotechnical engineer, with your measurements.' },
 				{ text: 'So this is a reason to step back and tell someone. It’s never a reason to decide that a wall is safe to stand under.' },
 			], check: { ask: 'A pit wall slopes 65° to the east. One joint set dips 45° east, and friction is 30°. What do you think?', choices: [['Slabs could slide out', true, 'It comes out of the face, and it’s steeper than friction.'], ['It’s fine, because 45 is less than 65', false, 'That’s what lets it come out of the face.'], ['It’s fine, because joints have friction', false, 'They do, but 45° beats 30°.']] }, practice: ['slide'], tool: 'slope' },
-			{ id: 'areas', title: 'Split it into areas', about: 'One stereonet for each kind of ground', parts: [
+			{ id: 'areas', title: 'Structural domains', about: 'One stereonet for each kind of ground', parts: [
 				{ text: 'A stereonet forgets where everything was. Put a whole property on one, and two simple areas become one big mess.' },
 				{ explore: 'areas', start: { which: '' } },
 				{ text: 'A <b>domain</b> is a piece of ground where the structure’s all one kind: one steady dip, or one clean fold. Find their edges, and plot each by itself.' },
@@ -534,7 +534,7 @@ const Lessons = (function () {
 				{ list: ['Each domain gets its own <b>drill direction</b>.', 'Each one gets its own <b>search direction</b> in a resource model, so the grades are joined up along the right line. The <a href="/guides/resource-estimation/">Resource Estimation Guide</a> has the rest.', 'Pit walls are designed domain by domain.'] },
 				{ text: 'And when a domain’s edge has no fault on the map, there might be one that nobody has drawn yet.' },
 			], check: { ask: 'The average of all your foliation poles lies where there are no poles at all. What should you do?', choices: [['Split the area up, and plot each part', true, 'It’s an average of two or more things.'], ['Use the average anyway', false, 'It describes nothing that’s really there.'], ['Take more readings everywhere', false, 'You’ll get the same two clusters, only fuller.']] }, practice: ['areas'], tool: 'stereonet' },
-			{ id: 'doubt', title: 'Doubt your own picture', about: 'How good geologists get it wrong', parts: [
+			{ id: 'doubt', title: 'Testing an interpretation', about: 'How good geologists get it wrong', parts: [
 				{ text: 'In a well-known test, 412 interpretations of one made-up seismic picture were collected. The people who made it knew the right answer.' },
 				{ explore: 'doubt', start: {} },
 				{ text: 'Only about one in five saw the right kind of structure. People tended to see what they knew. If they’d worked on thrusts, they drew thrusts. Experts did it too.' },
@@ -556,7 +556,7 @@ const Lessons = (function () {
 			], check: { ask: 'Beds under a prairie town drop 100 m, with no sign of squeezing or stretching. What would you check first?', choices: [['Whether the salt below is missing', true, 'Dissolved salt is the usual reason in the south.'], ['Whether there’s a thrust', false, 'There’s no squeezing here.'], ['Whether a river cut it', false, 'That would take beds away, not lower them.']] }, practice: ['home'] },
 			{ id: 'words', title: 'Find the word', about: 'More than a hundred terms, in plain English', parts: [
 				{ text: 'Structural geology has more words than it needs. Some are old names for the same thing: pitch is rake, dextral is right-lateral, and attitude is orientation.' },
-				{ text: 'They’re all in <b>The words</b>, under Tools. Search for one, or read through a subject.' },
+				{ text: 'They’re all in <b>Glossary</b>, under Tools. Search for one, or read through a subject.' },
 				{ list: ['<b>Ones that catch people:</b> normal stress has nothing to do with normal faults. An antiform isn’t always an anticline. Slip isn’t separation. Planes dip, and lines plunge.', '<b>Ones worth using:</b> hanging wall, vergence, competent, boudin, domain. Each saves you a sentence.', '<b>Ones to spell out</b> for anyone who isn’t a geologist: all of them.'] },
 				{ text: 'When you read a report, look up what you don’t know instead of skating over it. When you write one, use the plain word if there is one.' },
 			], check: { ask: 'A report says that a fold “verges east”. What does it mean?', choices: [['It leans over towards the east', true, 'Vergence is the way a lopsided fold leans.'], ['It gets bigger to the east', false, 'It’s about lean, not size.'], ['It plunges east', false, 'That’s about its hinge.']] }, practice: ['words'], tool: 'terms' },

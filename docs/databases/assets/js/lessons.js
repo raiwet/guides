@@ -73,7 +73,7 @@ const Lessons = (function () {
 			{ id: 'wide', title: 'Wide or long', about: 'One column for each element, or one row?', parts: [
 				{ explore: 'wide', start: { way: 'wide', more: 'no' } },
 				{ list: ['<b>Keep it long.</b> Each result has its own unit, method, limit and certificate. British Columbia’s public drill hole database is built this way', '<b>Show it wide.</b> Maps, 3D programs and people want a column for each element'] },
-				{ text: 'You can turn one into the other whenever you like. In a spreadsheet, that’s <b>unpivot</b>, and a <b>pivot table</b>. The “Wide or long” tool here does both.' },
+				{ text: 'You can turn one into the other whenever you like. In a spreadsheet, that’s <b>unpivot</b>, and a <b>pivot table</b>. The “Reshape a table” tool here does both.' },
 			], check: { ask: 'The lab sends 48 elements, by two methods. How do you store them?', choices: [['Long: one row for each result', true, 'With the element, method, value and unit.'], ['Wide: 96 columns', false, 'And another 48 when the method changes.'], ['Only the gold', false, 'You paid for the rest. Someone will want it.']] }, practice: ['wide'], tool: 'shape' },
 			{ id: 'rules', title: 'Rules it can’t forget', about: 'Let the database say no', parts: [
 				{ explore: 'rule', start: { what: 'back' } },
@@ -101,7 +101,7 @@ const Lessons = (function () {
 				{ explore: 'select', start: { which: 'all' } },
 				{ text: 'You say <b>what</b> you want, and not how to get it. SELECT only looks. You <b>can’t break anything</b> with it, so play.' },
 				{ list: ['Capitals don’t matter. People write SQL’s words in capitals so they stand out', 'Neither do spaces or new lines', 'It ends with a semicolon'] },
-				{ text: 'The tables are from a small, made-up drill program. The “Ask with SQL” tool has them all, and you can paste in your own.' },
+				{ text: 'The tables are from a small, made-up drill program. The “SQL console” tool has them all, and you can paste in your own.' },
 			], check: { ask: 'What does SELECT DISTINCT rock FROM rocks give you?', choices: [['Each rock code, once', true, 'However many times it’s been logged.'], ['Every row', false, 'That’s without DISTINCT.'], ['The rarest rock', false, 'You’d have to count them for that.']] }, practice: ['select'], tool: 'sql' },
 			{ id: 'where', title: 'WHERE', about: 'Only the rows that pass', parts: [
 				{ explore: 'where', start: { over: 1, and: '' } },
@@ -238,7 +238,7 @@ const Lessons = (function () {
 				{ text: 'And <b>don’t mix it in</b> until it’s been checked. CIM’s guidelines say the current company has to check old data before it joins the rest, and takes responsibility for it once it does.' },
 			], check: { ask: 'Old logs use “D4” for a rock you call DIOR. What do you do?', choices: [['Keep D4, and add a table that says it means DIOR', true, 'If you were wrong, you can still go back.'], ['Find and replace', false, 'If D4 meant dacite, you’ve just lost it for good.'], ['Make up a new code', false, 'Then nobody knows what either meant.']] }, practice: ['old'], tool: 'compare' },
 		] },
-		{ title: 'Looking after it', lessons: [
+		{ title: 'Maintenance and tools', lessons: [
 			{ id: 'csv', title: 'Moving data around', about: 'CSV, and what spreadsheets do to it', parts: [
 				{ text: 'A <b>CSV</b> is plain text: a row on each line, with commas between. Anything can read it, now and in 50 years. The danger is <b>opening it by double-clicking</b>.' },
 				{ explore: 'csv', start: { what: 'date' } },

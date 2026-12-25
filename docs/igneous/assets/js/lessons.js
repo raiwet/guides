@@ -6,7 +6,7 @@
 //   practice, tool       the kinds of problem, and the tool, that go with it
 const Lessons = (function () {
 	const PARTS = [
-		{ title: 'Making magma', lessons: [
+		{ title: 'Magma generation', lessons: [
 			{ id: 'magma', title: 'What magma is', about: 'Melt, crystals and gas', parts: [
 				{ text: '<b>Igneous</b> rock is rock that was once melted. Underground it’s <b>magma</b>, and once it’s out it’s <b>lava</b>. Most of it is somewhere between 700 and 1,200 °C.' },
 				{ text: 'It’s rarely pure liquid. Think of a slushy: <b>melt, with crystals in it, and gas dissolved under pressure</b>. Past about half crystals, it locks up and won’t flow.' },
@@ -29,7 +29,7 @@ const Lessons = (function () {
 				{ text: 'A small amount of melt also carries nearly all of the things that don’t fit in crystals, like potassium, uranium and the light rare earths. So <b>tiny melts are rich in odd elements</b>, and big melts are plain. Kimberlite is a tiny melt.' },
 			], check: { ask: 'Mantle under a hot spot is hotter than usual. What does that do?', choices: [['It melts deeper, and more of it does', true, 'So the crust ends up thicker, like Iceland’s.'], ['It melts to granite', false, 'It’s still mantle, so it still gives basalt.'], ['It melts all the way', false, 'Even there it’s well under half.']] }, practice: ['why'], tool: 'melting' },
 		] },
-		{ title: 'Growing crystals', lessons: [
+		{ title: 'Crystallization', lessons: [
 			{ id: 'order', title: 'What grows first', about: 'Bowen’s series', parts: [
 				{ text: 'As magma cools, minerals grow in an order. Norman Bowen, from Kingston, Ontario, worked it out with furnaces about a century ago.' },
 				{ explore: 'cooling', start: { heat: 1100 } },
@@ -54,7 +54,7 @@ const Lessons = (function () {
 			{ id: 'leaving', title: 'When crystals leave', about: 'How one magma makes many rocks', parts: [
 				{ text: 'If crystals sink, float or stick to the walls, the melt is left without what they took. So <b>it changes</b>. This is <b>fractional crystallization</b>, and it’s how basalt can end up as rhyolite.' },
 				{ explore: 'leave', start: { likes: '0.01', frozen: 50 } },
-				{ list: ['<b>Olivine</b> takes nickel and magnesium', '<b>Chromite and pyroxene</b> take chromium', '<b>Plagioclase</b> takes strontium and europium', '<b>Magnetite</b> takes iron, titanium and vanadium', '<b>Zircon</b> takes zirconium', '<b>Nothing</b> takes much lithium, caesium, tantalum or water, until the very end'] },
+				{ list: ['<b>Olivine and magma</b> takes nickel and magnesium', '<b>Chromite and pyroxene</b> take chromium', '<b>Plagioclase</b> takes strontium and europium', '<b>Magnetite</b> takes iron, titanium and vanadium', '<b>Zircon</b> takes zirconium', '<b>Nothing</b> takes much lithium, caesium, tantalum or water, until the very end'] },
 				{ text: 'So you can read a rock’s past from what’s missing. No nickel means olivine left. A dip in europium means plagioclase did. The <a href="/guides/geochemistry/">Geochemistry Guide</a> does this with spider plots.' },
 			], check: { ask: 'Two basalts look the same. One has 300 ppm of nickel and the other 30. What happened to the second?', choices: [['Olivine left it', true, 'Even a little olivine takes most of the nickel.'], ['It’s been weathered', false, 'Nickel tends to stay put in weathered rock.'], ['It mixed with sea water', false, 'That adds sodium. It doesn’t take nickel.']] }, practice: ['leaves', 'left'], tool: 'fraction' },
 			{ id: 'mixing', title: 'Mixing and melting in', about: 'Other ways magma changes', parts: [
@@ -65,7 +65,7 @@ const Lessons = (function () {
 				{ text: 'Magma can also <b>swallow its walls</b>. It costs a lot of heat, so crystals have to grow to pay for it. If the wall has sulphur in it, the magma may drop <b>nickel and copper sulphides</b>. That’s how several big deposits formed. The <a href="/guides/deposit/">Deposit Guide</a> has them.' },
 			], check: { ask: 'Why can’t magma melt as much of its walls as it likes?', choices: [['Melting rock uses up its heat', true, 'So it freezes as it eats.'], ['The walls are too hard', false, 'Hardness doesn’t matter. Heat does.'], ['It can', false, 'It would soon freeze solid.']] }, practice: ['mixing'], tool: 'mixing' },
 		] },
-		{ title: 'Reading the rock', lessons: [
+		{ title: 'Textures and classification', lessons: [
 			{ id: 'texture', title: 'What the crystals say', about: 'Textures, and what they mean', parts: [
 				{ text: 'Minerals say <b>what</b> the magma was. The size and shape of the crystals, called <b>texture</b>, say <b>what happened to it</b>.' },
 				{ explore: 'textures', start: { kind: 'porphyry' } },
@@ -96,7 +96,7 @@ const Lessons = (function () {
 				{ text: 'Plenty of granites are a mix of these, so treat the letter as a hint. The Rock Classifier can plot a rock on the family charts.' },
 			], check: { ask: 'Why doesn’t iron build up in wet magma?', choices: [['Magnetite grows early and takes it', true, 'Water helps magnetite form.'], ['Water washes it out', false, 'The water is dissolved in the melt.'], ['Wet magma starts with none', false, 'It starts with about the same.']] }, practice: ['series'], tool: 'mantle' },
 		] },
-		{ title: 'Shapes and volcanoes', lessons: [
+		{ title: 'Intrusions and volcanoes', lessons: [
 			{ id: 'shapes', title: 'Shapes underground', about: 'Dykes, sills and bigger things', parts: [
 				{ text: 'Most magma never gets out. What it leaves behind is named for its shape.' },
 				{ explore: 'shapes', start: { kind: 'dyke' } },
@@ -130,7 +130,7 @@ const Lessons = (function () {
 				{ text: 'Ash falls everywhere at once, so <b>one bed is one moment</b>. It often has zircon, so it can be dated. On the Prairies, thin pale <b>bentonite</b> beds in the Cretaceous shale are old ash turned to swelling clay. They’re markers on well logs, and they give drillers trouble.' },
 			], check: { ask: 'Why are thin ash beds so useful?', choices: [['They fell everywhere at the same time', true, 'So they line up holes far apart.'], ['They’re easy to see', false, 'They’re often thin and pale, and easily missed.'], ['They hold oil', false, 'They usually turn to tight clay.']] }, practice: ['bits'] },
 		] },
-		{ title: 'Where, and what for', lessons: [
+		{ title: 'Tectonic settings and uses', lessons: [
 			{ id: 'where', title: 'Where each kind forms', about: 'Reading the setting from the rock', parts: [
 				{ text: 'Put it together: why it melted, what it became, and what it looks like now.' },
 				{ explore: 'places', start: { kind: 'arc' } },

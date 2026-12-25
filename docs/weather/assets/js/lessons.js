@@ -6,7 +6,7 @@
 //   practice, tool       the kinds of problem, and the tool, that go with it
 const Lessons = (function () {
 	const PARTS = [
-		{ title: 'The air', lessons: [
+		{ title: 'The atmosphere', lessons: [
 			{ id: 'start', title: 'Why there’s weather', about: 'It’s all from the Sun, spread unevenly', parts: [
 				{ text: 'The Sun heats some places more than others. Air and water move to even it out. <b>That’s all weather is:</b> heat, trying to get from where there’s too much to where there’s too little.' },
 				{ explore: 'sunbeam', start: { high: 16 } },
@@ -97,7 +97,7 @@ const Lessons = (function () {
 				{ text: 'It reaches Maple Creek and Swift Current quite often, Moose Jaw sometimes, and Regina when it’s feeling strong. It’s a main reason the southwest’s winters are milder.' } ],
 				check: { ask: 'Why’s the air warmer on the Alberta side than at the same height in BC?', choices: [['It kept the heat from the rain that it dropped', true, 'Yes. The water stayed in BC, and the heat came along.'], ['Alberta’s closer to the Sun', false, 'It’s a nice slogan.'], ['Rubbing on the mountains', false, 'That’s next to nothing.'], ['The oil', false, 'It’s well sealed, mostly.']] }, practice: ['chinook', 'updown'], tool: 'chinook' },
 			] },
-		{ title: 'Highs, lows and fronts', lessons: [
+		{ title: 'Weather systems', lessons: [
 			{ id: 'masses', title: 'Where’s your air from?', about: 'It brings its home along', parts: [
 				{ text: 'If air sits in one place for a week or two, it takes after it. Then it comes to visit.' },
 				{ explore: 'masses', start: { what: 'arctic' } },
@@ -125,7 +125,7 @@ const Lessons = (function () {
 				{ text: 'That upside-down layer’s an <b>inversion</b>. The next time it’s −35 °C, look at the chimneys. Smoke goes up, stops, and runs sideways. It’s why it can be 8 °C warmer on top of the valley than in the bottom, and why <b>smoke and exhaust pile up in town</b>.' } ],
 				check: { ask: 'Your camp’s in a creek bottom, on a clear calm January night. Where’s it warmer?', choices: [['Up on the bench, 40 m higher', true, 'Yes. Cold air drains down, and sits on you.'], ['Lower down the creek', false, 'That’s where the cold air’s going.'], ['It’s the same', false, 'It can be 5 to 10 °C different.'], ['Nowhere', false, 'Walk up the hill and feel it.']] }, practice: ['inversion', 'frost'], tool: 'frost' },
 		] },
-		{ title: 'Summer storms', lessons: [
+		{ title: 'Thunderstorms', lessons: [
 			{ id: 'build', title: 'How to build a thunderstorm', about: 'Three things, and you need them all', parts: [
 				{ list: ['<b>Water:</b> a dew point of 15 °C or more helps', '<b>Lift that keeps going:</b> warm below, cold above, so a rising blob’s always warmer than what’s around it', '<b>A push to start:</b> a front, a hill, or just a hot field'] },
 				{ explore: 'grow', start: { temp: 29, dew: 17 } },
@@ -264,7 +264,7 @@ const Lessons = (function () {
 				{ text: 'And those odds come from old records, some of them short. For anything that has to last 50 years, ask what they’ll be then. The Environmental Science and Hydrogeology Guides use these too.' } ],
 				check: { ask: 'You had a 100-year flood last year. What’s the chance this year?', choices: [['1%', true, 'Yes. It has no memory.'], ['0%, for 99 years', false, 'That’s the usual mistake.'], ['50%', false, 'It’s either yes or no, but not evenly.'], ['2%', false, 'Last year’s doesn’t add to it.']] }, practice: ['return', 'odds'], tool: 'chance' },
 		] },
-		{ title: 'Putting it to work', lessons: [
+		{ title: 'Applied weather', lessons: [
 			{ id: 'garden', title: 'Gardens and crops', about: 'Frost, heat and rain', parts: [
 				{ text: 'Regina’s last spring frost is usually in <b>late May</b>, and the first fall one’s in <b>mid-September</b>. But that’s the middle: half the years are worse. So the old rule, to wait for the first weekend of June with tomatoes, isn’t silly.' },
 				{ explore: 'farm', start: { high: 26, low: 12 } },

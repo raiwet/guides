@@ -9,17 +9,11 @@
 //   well      a hole with mud coming up the outside
 //   ranges    how much each rock's property varies, on a log or plain scale
 //   bars      a few named bars
+//   electrodes  where each electrode goes in an array
+//   rows      named bars from learn-parts.js. graph, ladder, flow and cells are from there too
 const Figures = (function () {
-	const fixed = value => (Math.abs(value) < 0.05 ? 0 : value).toFixed(1);
-	const safe = words => String(words).replace(/[&<>"]/g, sign => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[sign]);
-	const path = (points, name, closed) => `<path d="M${points.map(([x, y]) => `${fixed(x)} ${fixed(y)}`).join('L')}${closed ? 'Z' : ''}" class="${name}"/>`;
-	const line = (x1, y1, x2, y2, name) => path([[x1, y1], [x2, y2]], name);
-	const text = (x, y, words, name = '') => `<text x="${fixed(x)}" y="${fixed(y)}" class="${name}">${safe(words)}</text>`;
-	const rect = (x, y, wide, tall, name, round = 0) => `<rect x="${fixed(x)}" y="${fixed(y)}" width="${fixed(Math.max(0, wide))}" height="${fixed(Math.max(0, tall))}" rx="${round}" class="${name}"/>`;
-	const dot = (x, y, name, size = 5) => `<circle cx="${fixed(x)}" cy="${fixed(y)}" r="${fixed(size)}" class="${name}"/>`;
-	const svg = (wide, tall, label, inside) => `<svg viewBox="0 0 ${wide} ${tall}" role="img" aria-label="${safe(label)}">${inside}</svg>`;
-	const clamp = (value, low, high) => Math.min(high, Math.max(low, value));
-	const say = value => { if (value === 0) return '0'; const rounded = Number(value.toPrecision(3)), size = Math.floor(Math.log10(Math.abs(rounded))); return (size >= 3 ? rounded.toLocaleString('en-CA') : rounded.toFixed(Math.max(0, 2 - size)).replace(/(\.\d*?)0+$/, '$1').replace(/\.$/, '')).replace('-', '\u2212'); };
+	const { fixed, path, line, text, rect, dot, svg, clamp } = Draw;
+	const say = value => { if (value === 0) return '0'; const rounded = Number(value.toPrecision(3)), size = Math.floor(Math.log10(Math.abs(rounded))); return (size >= 3 ? rounded.toLocaleString('en-CA') : rounded.toFixed(Math.max(0, 2 - size)).replace(/(\.\d*?)0+$/, '$1').replace(/\.$/, '')).replace('-', '−'); };
 
 	// bodies: [{ x, depth, radius, look, flat }]. flat squashes it into a lens. reads(x) is what the survey sees x metres along. half marks the half-width
 	function anomaly({ bodies, reads, unit, span = 300, half, ends = ['', ''], most }) {
@@ -49,17 +43,17 @@ const Figures = (function () {
 		return `rgb(${stops[i].map((value, j) => Math.round(value + (stops[i + 1][j] - value) * (at - i))).join(',')})`;
 	}
 
-	const SPOTS = { sulphide: ['Specks of sulphide', 2.7, 34], massive: ['Solid sulphide', -0.6, 26], graphite: ['Graphite', 0.7, 40], clay: ['Wet clay', 1.2, 4], fresh: ['Fresh granite', 4.3, 3], broken: ['Wet, broken rock', 2.4, 3], silica: ['Silica with pyrite', 3.9, 24] };
+	const SPOTS = { sulphide: ['Disseminated sulphide', 2.7, 34], massive: ['Massive sulphide', -0.6, 26], graphite: ['Graphite', 0.7, 40], clay: ['Wet clay', 1.2, 4], fresh: ['Fresh granite', 4.3, 3], broken: ['Wet, broken rock', 2.4, 3], silica: ['Silica with pyrite', 3.9, 24] };
 	function charged({ at }) {
 		const wide = 340, tall = 236, X = value => 46 + (value + 1) / 6 * (wide - 62), Y = value => 10 + (1 - value / 46) * (tall - 52);
 		return svg(wide, tall, `Resistivity across, chargeability up. ${SPOTS[at][0]} is picked out`, [0, 1, 2, 3, 4, 5].map(power => line(X(power), 10, X(power), tall - 42, 'grid') + text(X(power), tall - 27, power > 3 ? `${10 ** (power - 3)}k` : 10 ** power, 'axis-name')).join('') + [0, 20, 40].map(value => line(46, Y(value), wide - 16, Y(value), 'grid') + text(40, Y(value) + 4, value, 'axis-left')).join('')
-			+ Object.entries(SPOTS).map(([id, [name, x, y]]) => dot(X(x), Y(y), id === at ? 'spot' : 'known', id === at ? 11 : 7) + text(clamp(X(x), 84, wide - 58), Y(y) - (id === 'broken' ? 29 : 14), name, id === at ? 'figure-note-over picked' : 'figure-note-over')).join('') + text(wide / 2 + 16, tall - 8, 'Resistivity, ohm-metres \u2192', 'axis-name') + `<text transform="translate(12 ${fixed(tall / 2 - 16)}) rotate(-90)" class="axis-name">Chargeability, mV/V \u2192</text>`);
+			+ Object.entries(SPOTS).map(([id, [name, x, y]]) => dot(X(x), Y(y), id === at ? 'spot fill-second' : 'known', id === at ? 11 : 7) + text(clamp(X(x), 84, wide - 58), Y(y) - (id === 'broken' ? 29 : 14), name, id === at ? 'figure-note-over picked' : 'figure-note-over')).join('') + text(wide / 2 + 16, tall - 8, 'Resistivity, ohm-metres →', 'axis-name') + `<text transform="translate(12 ${fixed(tall / 2 - 16)}) rotate(-90)" class="axis-name">Chargeability, mV/V →</text>`);
 	}
 
 	// lines: [{ name, constant (ms), look }], and the overburden, on log scales
 	function decays({ lines, at }) {
 		const wide = 340, tall = 220, left = 14, X = time => left + Math.log10(time / 0.1) / 2.3 * (wide - left - 12), Y = value => 10 + clamp(-Math.log10(value), 0, 4) / 4 * (tall - 48), times = Array.from({ length: 70 }, (_, i) => 0.1 * 10 ** (i * 2.3 / 69));
-		return svg(wide, tall, `The signal dying away. ${lines.map(({ name }) => name).join(', ')}`, [0.1, 1, 10].map(time => line(X(time), 10, X(time), tall - 36, 'grid') + text(X(time), tall - 20, `${time} ms`, `axis-name${time === 0.1 ? ' at-start' : ''}`)).join('') + lines.map(({ constant, look }) => { const points = times.map(time => [time, 0.9 * Physics.decay(time, constant)]).filter(([, value]) => value > 1e-4); return points.length > 1 ? path(points.map(([time, value]) => [X(time), Y(value)]), `series ${look}`) : ''; }).join('') + line(left, tall - 40, wide - 12, tall - 40, 'ground') + (at ? line(X(at), 10, X(at), tall - 36, 'marker') : '') + text(wide / 2, tall - 4, 'After the transmitter shuts off \u2192', 'axis-name'));
+		return svg(wide, tall, `The signal dying away. ${lines.map(({ name }) => name).join(', ')}`, [0.1, 1, 10].map(time => line(X(time), 10, X(time), tall - 36, 'grid') + text(X(time), tall - 20, `${time} ms`, `axis-name${time === 0.1 ? ' at-start' : ''}`)).join('') + lines.map(({ constant, look }) => { const points = times.map(time => [time, 0.9 * Physics.decay(time, constant)]).filter(([, value]) => value > 1e-4); return points.length > 1 ? path(points.map(([time, value]) => [X(time), Y(value)]), `series ${look}`) : ''; }).join('') + line(left, tall - 40, wide - 12, tall - 40, 'ground') + (at ? line(X(at), 10, X(at), tall - 36, 'marker') : '') + text(wide / 2, tall - 4, 'After the transmitter shuts off →', 'axis-name'));
 	}
 
 	const ORDINARY = { K: 2.3, U: 2.7, Th: 10.5 };
@@ -90,11 +84,11 @@ const Figures = (function () {
 		const every = [1, 2, 5, 10, 20, 50, 100].find(size => total / size <= 8) ?? 200, marks = []; for (let mark = Math.ceil(top / every) * every; mark < top + total; mark += every) marks.push(mark);
 		// Off the scale to the right, gamma comes back in from the left, as it does on paper
 		const spill = gamma.map(([value, here]) => [value > 150 ? columns.gamma[0] + clamp((value - 150) / 450, 0, 1) * columns.gamma[1] : NaN, here]).filter(([value]) => value === value);
-		return svg(wide, tall, `Logs from ${top} to ${Math.round(top + total)} m. ${names ? drawn.map(bed => `${LOGS[bed.rock].name}, ${say(bed.thick)} m`).join('. ') : 'The rocks aren\u2019t named'}`, drawn.map(({ rock, from, to }) => rect(columns.rock[0], Y(from), columns.rock[1], Y(to) - Y(from), names ? `rock ${LOGS[rock].colour}` : 'rock unknown')).join('') + frame(columns.gamma, 3) + frame(columns.porous, 4) + frame(columns.resist, 4) + marks.map(mark => text(36, Y(mark - top) + 4, mark, 'axis-left')).join('')
+		return svg(wide, tall, `Logs from ${top} to ${Math.round(top + total)} m. ${names ? drawn.map(bed => `${LOGS[bed.rock].name}, ${say(bed.thick)} m`).join('. ') : 'The rocks aren’t named'}`, drawn.map(({ rock, from, to }) => rect(columns.rock[0], Y(from), columns.rock[1], Y(to) - Y(from), names ? `rock ${LOGS[rock].colour}` : 'rock unknown')).join('') + frame(columns.gamma, 3) + frame(columns.porous, 4) + frame(columns.resist, 4) + marks.map(mark => text(36, Y(mark - top) + 4, mark, 'axis-left')).join('')
 			+ (at === undefined ? '' : `${rect(columns.rock[0], Y(drawn[at].from), wide - columns.rock[0] - 4, Y(drawn[at].to) - Y(drawn[at].from), 'bed-at')}`)
 			+ path([[columns.gamma[0], Y(0)], ...gamma.map(([value, here]) => [G(value), Y(here)]), [columns.gamma[0], Y(total)]], 'gamma-fill', true) + path(gamma.map(([value, here]) => [G(value), Y(here)]), 'series log-gamma') + spill.map(([x, here]) => dot(x, Y(here), 'log-spill', 1.3)).join('')
 			+ path(dense.map(([value, here]) => [D(value), Y(here)]), 'series log-density') + path(holes.map(([value, here]) => [N(value), Y(here)]), 'series log-neutron') + path(resist.map(([value, here]) => [R(value), Y(here)]), 'series log-resist')
-			+ text(columns.gamma[0] + 44, 12, 'Gamma', 'log-title log-gamma-name') + text(columns.gamma[0], 38, '0', 'axis-name at-start') + text(columns.gamma[0] + 88, 38, '150', 'axis-name at-end') + text(columns.porous[0] + 52, 12, 'Density', 'log-title log-density-name') + text(columns.porous[0], 12, '1.95', 'axis-name at-start') + text(columns.porous[0] + 104, 12, '2.95', 'axis-name at-end') + text(columns.porous[0] + 52, 26, 'Neutron', 'log-title log-neutron-name') + text(columns.porous[0], 26, '45', 'axis-name at-start') + text(columns.porous[0] + 104, 26, '\u221215', 'axis-name at-end') + text(columns.resist[0] + 43, 12, 'Resistivity', 'log-title log-resist-name') + text(columns.resist[0], 38, '0.2', 'axis-name at-start') + text(columns.resist[0] + 86, 38, '2,000', 'axis-name at-end'));
+			+ text(columns.gamma[0] + 44, 12, 'Gamma', 'log-title log-gamma-name') + text(columns.gamma[0], 38, '0', 'axis-name at-start') + text(columns.gamma[0] + 88, 38, '150', 'axis-name at-end') + text(columns.porous[0] + 52, 12, 'Density', 'log-title log-density-name') + text(columns.porous[0], 12, '1.95', 'axis-name at-start') + text(columns.porous[0] + 104, 12, '2.95', 'axis-name at-end') + text(columns.porous[0] + 52, 26, 'Neutron', 'log-title log-neutron-name') + text(columns.porous[0], 26, '45', 'axis-name at-start') + text(columns.porous[0] + 104, 26, '−15', 'axis-name at-end') + text(columns.resist[0] + 43, 12, 'Resistivity', 'log-title log-resist-name') + text(columns.resist[0], 38, '0.2', 'axis-name at-start') + text(columns.resist[0] + 86, 38, '2,000', 'axis-name at-end'));
 	}
 	// What each log reads in a bed
 	function reading({ rock, holes = 0, fluid = 'water', mix }) {
@@ -106,7 +100,7 @@ const Figures = (function () {
 
 	function well({ up }) {
 		const wide = 340, tall = 230, Y = part => 34 + part * 176, specks = Array.from({ length: 13 }, (_, i) => { const part = 1 - ((i / 13) * up + 0.02); return dot(i % 2 ? 137 : 203, Y(clamp(part, 0, 1)), i ? 'cutting' : 'cutting-first', i ? 2.6 : 5); }).join('');
-		return svg(wide, tall, `A drill hole with cuttings ${Math.round(up * 100)}% of the way up`, rect(0, 34, wide, tall - 34, 'earth', 8) + rect(126, 34, 88, 184, 'mud') + rect(148, 6, 44, 204, 'pipe-steel') + rect(160, 6, 20, 204, 'mud') + path([[146, 208], [194, 208], [184, 222], [156, 222]], 'bit', true) + path([[170, 60], [170, 120]], 'flow') + path([[164, 112], [170, 122], [176, 112]], 'flow') + path([[137, 170], [137, 130]], 'flow') + path([[131, 138], [137, 128], [143, 138]], 'flow') + specks + line(0, 34, 126, 34, 'ground') + line(214, 34, wide, 34, 'ground') + text(100, 24, 'Shaker', 'axis-name at-end') + text(226, 24, 'Mud goes down', 'axis-name at-start') + text(226, 140, 'and back up', 'rock-name at-start'));
+		return svg(wide, tall, `A drill hole with cuttings ${Math.round(up * 100)}% of the way up`, rect(0, 34, wide, tall - 34, 'earth', 8) + rect(126, 34, 88, 184, 'mud') + rect(148, 6, 44, 204, 'pipe-steel') + rect(160, 6, 20, 204, 'mud') + path([[146, 208], [194, 208], [184, 222], [156, 222]], 'bit', true) + path([[170, 60], [170, 120]], 'flow') + path([[164, 112], [170, 122], [176, 112]], 'flow') + path([[137, 170], [137, 130]], 'flow') + path([[131, 138], [137, 128], [143, 138]], 'flow') + specks + line(0, 34, 126, 34, 'ground') + line(214, 34, wide, 34, 'ground') + text(100, 24, 'Shaker', 'axis-name at-end') + text(226, 24, 'Mud goes down', 'axis-name at-start') + text(226, 140, 'and back up', 'figure-note-over at-start'));
 	}
 
 	// rows: [{ name, from, to, at }]. isLog for things that vary by powers of ten
@@ -121,5 +115,11 @@ const Figures = (function () {
 		return svg(wide, rows.length * step + 6, rows.map(({ name, value }) => `${name} ${say(value)}${unit}`).join(', '), rows.map(({ name, value, look = '' }, i) => { const size = room * clamp(value / (top || 1), 0, 1); return text(left - 8, i * step + 23, name, 'axis-left bar-name') + rect(left, i * step + 8, size, 20, `bar ${look}`, 4) + text(left + size + 7, i * step + 23, `${say(value)}${unit}`, 'bar-value'); }).join(''));
 	}
 
-	return { anomaly, mapped, charged, decays, counts, echoes, logs, reading, well, ranges, bars, say, SPOTS, ORDINARY };
+	// at: [[metres, letter]]. median is the middle depth it sees, in the same units
+	function electrodes({ at, median }) {
+		const wide = 340, ground = 54, places = at.map(([x]) => x), low = Math.min(...places), long = Math.max(...places) - low, X = x => 34 + (x - low) / long * (wide - 68), down = ground + clamp(median / long * (wide - 68), 14, 118);
+		return svg(wide, 190, `Electrodes in a line: ${at.map(([, letter]) => letter).join(', ')}. Half the signal comes from above the dashed line`, rect(0, ground, wide, 136, 'earth', 8) + line(0, ground, wide, ground, 'ground') + at.map(([x, letter]) => line(X(x), ground - 20, X(x), ground + 9, `series ${'AB'.includes(letter) ? 'look-second' : 'look-main'}`) + text(X(x), ground - 27, letter, 'strong')).join('') + line(14, down, wide - 14, down, 'marker') + text(wide - 14, down + 16, 'median depth', 'over marker-name at-end'));
+	}
+
+	return { ...Draw.figures, rows: Draw.figures.bars, electrodes, anomaly, mapped, charged, decays, counts, echoes, logs, reading, well, ranges, bars, say, SPOTS, ORDINARY };
 })();

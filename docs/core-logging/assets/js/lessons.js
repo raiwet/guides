@@ -34,7 +34,7 @@ const Lessons = (function () {
 				{ list: ['Tell them <b>what you’re looking for</b>, and about when', 'Ask for short runs through it, and be ready to pay for them', 'Thank them for bad news', 'Say when it’s good. Take pictures of their best core back to them', 'Never change their depth or their setup without talking to the foreman'] },
 			], check: { ask: 'Two days ago, the return went black at 188 m, and nobody told you. Whose problem is it?', choices: [['Yours. You never asked them to tell you', true, 'Put it on the shift report form, and say why it matters.'], ['The driller’s', false, 'They thought it was only black water.'], ['Nobody’s', false, 'You may have just gone by your target.']] }, practice: ['water', 'rigside'] },
 		] },
-		{ title: 'From box to numbers', lessons: [
+		{ title: 'Recovery and rock quality', lessons: [
 			{ id: 'layout', title: 'Laying it out', about: 'Boxes, blocks and metre marks', parts: [
 				{ text: 'Everything you’ll ever say about this hole is hung on its <b>depths</b>. So get those right first.' },
 				{ list: ['Lay the boxes in order, and check that <b>none’s missing</b>. Top left is the shallow end, and it reads like a page', '<b>Fit the pieces together.</b> Flip and turn until they lock. A piece that won’t fit might be upside down', 'Check each <b>depth block</b> against your tape', 'Mark every <b>metre</b> on the core, in a colour that shows when it’s wet', 'Draw arrows <b>down the hole</b> on each piece', 'Take out the <b>cave</b>: loose pebbles at the top of a run that belong somewhere higher up', 'Then tag the boxes: hole, box number, from and to. <b>Metal tags.</b> Ink fades'] },
@@ -142,7 +142,7 @@ const Lessons = (function () {
 				{ text: 'None of these gives you a <b>grade</b> to put in a news release. They point, and the lab answers. XRF guns make X-rays: keep fingers out of the front, and never point one at anyone.' },
 			], check: { ask: 'What’s the best use for a handheld XRF on gold core?', choices: [['Tracking arsenic, or telling two look-alike rocks apart', true, 'Things it can see well, that go along with gold.'], ['Measuring the gold', false, 'It can’t see such small amounts, on such a small spot.'], ['Replacing the lab', false, 'It points. The lab answers.']] }, practice: ['meters'] },
 		] },
-		{ title: 'Staying in one piece', lessons: [
+		{ title: 'Safety', lessons: [
 			{ id: 'safe', title: 'The core shack can hurt you', about: 'Saws, dust, backs and rigs', parts: [
 				{ explore: 'hazard', start: { kind: 'dust' } },
 				{ text: `<b>Dust is the one people shrug at.</b> Saskatchewan’s limit for silica is ${SILICA} mg in a cubic metre of air, averaged over 8 hours. Alberta’s and BC’s are half of that. You can’t see dust that fine. If your shack looks dusty, it’s far over.` },
@@ -158,7 +158,7 @@ const Lessons = (function () {
 				{ text: 'If you’re on a uranium project, there has to be a radiation plan, and someone whose job it is. Read it on your first day, and ask that person about your badge.' },
 			], check: { ask: 'You have ten boxes of hot core and 90 plain ones. How do you run your day?', choices: [['Air it out, log the hot ones quickly, move them away, then do the rest', true, 'Less time, and more distance.'], ['Mix them, to average it out', false, 'You’d be beside hot core all day.'], ['Leave them on the next table until last', false, 'You’d be beside them the whole time.']] }, practice: ['dose'], tool: 'dose' },
 		] },
-		{ title: 'Making it count', lessons: [
+		{ title: 'Records and interpretation', lessons: [
 			{ id: 'done', title: 'Before you put it away', about: 'Eleven checks, and one last look', parts: [
 				{ list: ['Depths add up, with no gaps or overlaps', 'Recovery on every run', 'Photos, wet and dry, that you can really read', 'Every sample in the box has a tag, and is in the list', 'Checks are in', 'Boxes tagged in metal, and stacked where the list says'] },
 				{ text: 'Then <b>plot it</b>. Put the log on a section, beside the last hole. Things that looked fine in a table jump out: a dyke that should be here, a contact 20 m off, or a fault you called rubble.' },

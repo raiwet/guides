@@ -8,31 +8,17 @@
 main.tool { --ink: #1f1a14; --gamma: #2e8b3d; --density: #c03028; --neutron: #2563c9; --resist: #7a4fb0; }
 @media (prefers-color-scheme: dark) { main.tool { --gamma: #6cc97a; --density: #ff8a7d; --neutron: #7fb0ff; --resist: #c39df0; } }
 
-/* The drawings */
-.figure path { fill: none; stroke-linejoin: round; stroke-linecap: round; }
-.figure text { fill: var(--text-muted); font-size: 12px; text-anchor: middle; }
+/* The drawings. What they share with other guides is in learn-parts.css */
 .figure .axis-left { text-anchor: end; }
-.figure .bar-name { fill: var(--text); font-size: 13px; }
-.figure .small { font-size: 11px; }
-.figure .bar-value { fill: var(--text); font-size: 13px; font-weight: 700; text-anchor: start; }
-.figure .at-start { text-anchor: start; }
-.figure .at-end { text-anchor: end; }
 .figure .figure-note-over { fill: var(--text); stroke: var(--bg); stroke-width: 3.5; paint-order: stroke; font-size: 11px; }
 .figure .picked { font-size: 12px; font-weight: 700; }
 .figure .measure-name { fill: var(--second); stroke: var(--bg); stroke-width: 3.5; paint-order: stroke; font-weight: 700; }
-.series { stroke-width: 2.6; }
 .series.thin { stroke-width: 1.6; }
-.look-main { stroke: var(--brand); }
-.look-second { stroke: var(--second); }
-.look-faint { stroke: color-mix(in srgb, var(--text) 38%, var(--bg)); }
-.grid { stroke: color-mix(in srgb, var(--text) 14%, var(--bg)); stroke-width: 1; }
 .ground { stroke: var(--text); stroke-width: 2; }
-.marker { stroke: var(--second); stroke-width: 2; stroke-dasharray: 5 4; }
 .measure { stroke: var(--second); stroke-width: 1.8; }
 .earth { fill: color-mix(in srgb, #b79c78 45%, var(--bg)); }
 .body { fill: var(--brand); stroke: var(--ink); stroke-width: 1; }
 .body.magnet { fill: #c03028; }
-.spot { fill: var(--second); stroke: var(--bg); stroke-width: 2.5; }
 .known { fill: color-mix(in srgb, var(--brand) 50%, var(--bg)); }
 .bar { fill: var(--brand); }
 .bar.bar-second { fill: var(--second); }
@@ -77,6 +63,11 @@ main.tool { --ink: #1f1a14; --gamma: #2e8b3d; --density: #c03028; --neutron: #25
 .cutting-first { fill: var(--second); stroke: #fff; stroke-width: 1.5; }
 
 /* Tools */
+.facts { margin: 1rem 0 0; }
+.facts div { display: grid; grid-template-columns: 7rem minmax(0, 1fr); gap: 0.8rem; padding: 0.55rem 0; border-top: 1px solid var(--pill-bg); }
+.facts dt { font-weight: 600; }
+.facts dd { margin: 0; }
+.check { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.7rem; align-items: start; padding: 0.5rem 0; font-weight: 400; }
 .survey { padding: 0.9rem 0; border-top: 1px solid var(--pill-bg); }
 .survey h3 { display: flex; flex-wrap: wrap; align-items: center; gap: 0.2rem 0.7rem; margin: 0; }
 .survey p { margin: 0.3rem 0 0; }

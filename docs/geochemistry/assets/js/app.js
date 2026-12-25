@@ -102,7 +102,7 @@
 					...note(`${drawn.length > 4 ? `Showing the first 4 of ${drawn.length}. ` : ''}Divided by ${NORMS[norm].name.toLowerCase().replace('n-morb', 'N-MORB')}, ${NORMS[norm].from}. The ratios always use chondrite, and Nb/Nb* uses primitive mantle.`)];
 			} },
 
-		enrich: { name: 'How many times normal?', about: 'Compares a sample with the average crust or average shale, and says what stands out.', fields: () => [pasteBox('enrich-rows', 'One element on each line, in ppm', 'As 85\nMo 22\nU 14\nAl_pct 7.1', 9), pills('enrich-with', 'Compare with', [['crust', 'Average crust'], ['shale', 'Average shale']]), pills('enrich-clay', 'Allow for clay', [['', 'If there’s aluminum'], ['no', 'No']]),
+		enrich: { name: 'Enrichment factor', about: 'Compares a sample with the average crust or average shale, and says what stands out.', fields: () => [pasteBox('enrich-rows', 'One element on each line, in ppm', 'As 85\nMo 22\nU 14\nAl_pct 7.1', 9), pills('enrich-with', 'Compare with', [['crust', 'Average crust'], ['shale', 'Average shale']]), pills('enrich-clay', 'Allow for clay', [['', 'If there’s aluminum'], ['no', 'No']]),
 			example('enrich', { 'enrich-rows': 'Al_pct 7.2\nAs 48\nMo 41\nU 19\nV 620\nNi 145\nZn 390\nCu 88\nCr 105\nPb 24\nTh 9.5\nAu_ppb 3\nAg 0.9', 'enrich-with': 'shale', 'enrich-clay': '' })],
 			answer() {
 				if (!lines('enrich-rows').length) return problem('Paste a sample, or fill in the example.');
@@ -133,7 +133,7 @@
 					...(rocks.length > 1 ? [table(['', 'Alteration', 'Chlorite', 'Looks', 'Weathering'], rocks.map(rock => [rock.name, String(whole(rock.ai)), rock.index === null ? '–' : String(whole(rock.index)), rock.ai > 85 ? 'Strongly altered' : rock.ai > 65 ? 'Altered' : rock.ai < 20 ? 'Albite or carbonate' : rock.values.Na2O < 1 ? 'Low sodium' : 'Fresh', rock.weathering === null ? '–' : String(whole(rock.weathering))]))] : rocks[0].weathering === null ? [] : [result('', `Weathering index (CIA) ${whole(rocks[0].weathering)}. Fresh igneous rock is about 45 to 55, and 100 is all clay. It counts every bit of CaO, so carbonate pulls it down.`)]), ...note('The boxes are where fresh volcanic rocks usually plot, from Large and others (2001).')];
 			} },
 
-		molar: { name: 'Feldspar or mica?', about: 'Plots potassium and sodium against aluminum, counting atoms, to show which minerals a rock has turned to.', fields: () => [pasteBox('molar-rows', 'A table with K, Na and Al across the top, or K₂O, Na₂O and Al₂O₃. In %', 'Sample Al2O3 K2O Na2O\nA-1 14.1 3.1 3.8', 8), el('p', { className: 'muted', textContent: 'For plain K, Na and Al in percent, write K_pct, Na_pct and Al_pct. Add MgO too, to tell chlorite from kaolin.' }),
+		molar: { name: 'Molar ratios', about: 'Plots potassium and sodium against aluminum, counting atoms, to show which minerals a rock has turned to.', fields: () => [pasteBox('molar-rows', 'A table with K, Na and Al across the top, or K₂O, Na₂O and Al₂O₃. In %', 'Sample Al2O3 K2O Na2O\nA-1 14.1 3.1 3.8', 8), el('p', { className: 'muted', textContent: 'For plain K, Na and Al in percent, write K_pct, Na_pct and Al_pct. Add MgO too, to tell chlorite from kaolin.' }),
 			example('molar', { 'molar-rows': 'Sample Al2O3 K2O Na2O MgO\nFresh 14.2 3.6 3.9 0.8\nEdge 14.0 4.4 2.1 0.9\nMica 13.6 4.2 0.2 0.7\nPotassic 14.1 9.6 0.7 1.1\nClay 17.5 0.6 0.1 0.2' })],
 			answer() {
 				if (!lines('molar-rows').length) return problem('Paste some results, or fill in the example.');
@@ -242,7 +242,7 @@
 				return [result(`Look above ${say(threshold)}`, `The middle one is ${say(median)}. ${above.length ? `${above.length} of ${values.length} are above the line.` : 'None are above the line.'}`, 'If they’re from more than one rock or soil type, do each by itself.'), figure({ counts: { values, cut: threshold, logs } }), ...(above.length ? [table(['Sample', 'Result', 'Times the middle'], above.slice(0, 50).map(({ name, at, value }) => [name || `Row ${at}`, say(value), `${say(value / median)}×`]))] : []), ...note(`${underNote(under)}The line is the median plus two spreads, using the median absolute deviation, so high results can’t drag it up.`)];
 			} },
 
-		level: { name: 'Level surveys', about: 'Judges each sample against its own survey, or its own rock type, so they can go on one map.', fields: () => [pasteBox('level-rows', 'The group, then the result, on each row. A sample’s name can go first', '1983 12\n1983 9\n2024 34\n2024 41', 9),
+		level: { name: 'Survey levelling', about: 'Judges each sample against its own survey, or its own rock type, so they can go on one map.', fields: () => [pasteBox('level-rows', 'The group, then the result, on each row. A sample’s name can go first', '1983 12\n1983 9\n2024 34\n2024 41', 9),
 			example('level', { 'level-rows': [...'8 11 9 14 10 12 7 31 13 9 11 10'.split(' ').map((value, i) => `OLD-${i + 1} 1983 ${value}`), ...'26 34 41 29 37 22 31 45 28 36 33 30'.split(' ').map((value, i) => `NEW-${i + 1} 2024 ${value}`)].join('\n') })],
 			answer() {
 				const read = lines('level-rows').map(line => { const all = Chemistry.cells(line), value = Chemistry.reading(all.at(-1)); return all.length > 1 && value && { name: all.slice(0, -2).join(' '), group: all.at(-2), value: value.value, under: value.under }; }), rows = read.filter(row => row && row.value > 0), bad = read.length - rows.length;
@@ -258,7 +258,7 @@
 					...note(`${bad ? `${many(bad, 'row')} left out: zero, or can’t be read. ` : ''}${thin.length ? `${thin.join(', ')} ${thin.length === 1 ? 'has' : 'have'} under 5 samples, so don’t trust ${thin.length === 1 ? 'it' : 'them'}. ` : ''}It works on logs, with the median and a spread that high ones can’t stretch. It takes for granted that each group covers the same kind of ground. If one was all over a mine, levelling hides that.`)];
 			} },
 
-		together: { name: 'What travels together', about: 'Finds which elements go together across a set of samples, and the main patterns behind them.', fields: () => [pasteBox('gang-rows', 'A table with the elements across the top. At least 8 samples', 'Sample Au_ppb As Sb Cu Zn Ni\n1 12 40 2 55 80 60', 10), pills('gang-how', 'Before comparing', [['', 'Logs'], ['clr', 'Log-ratios (CLR)']]),
+		together: { name: 'Correlation', about: 'Finds which elements go together across a set of samples, and the main patterns behind them.', fields: () => [pasteBox('gang-rows', 'A table with the elements across the top. At least 8 samples', 'Sample Au_ppb As Sb Cu Zn Ni\n1 12 40 2 55 80 60', 10), pills('gang-how', 'Before comparing', [['', 'Logs'], ['clr', 'Log-ratios (CLR)']]),
 			example('together', { 'gang-rows': 'Sample Au_ppb As W Al2O3 K2O Ti Ni Cr\nT-01 5 12 1.1 14.1 2.9 3100 28 60\nT-02 8 15 1.4 9.8 1.9 2200 21 44\nT-03 210 480 22 11.2 2.4 2500 25 52\nT-04 4 9 0.9 15.6 3.4 3600 33 71\nT-05 65 160 9 14.8 3.1 3350 30 66\nT-06 3 14 1.2 6.1 1.1 1350 12 30\nT-07 900 1500 61 8.2 1.8 1800 18 37\nT-08 11 18 1.5 12.9 2.7 2900 24 58\nT-09 33 95 4.1 6.9 1.4 1500 15 33\nT-10 6 11 1.0 10.4 2.1 2350 95 210\nT-11 7 13 1.3 13.3 2.6 4200 120 260\nT-12 120 260 14 13.8 2.9 3050 29 61' })],
 			answer() {
 				if (!lines('gang-rows').length) return problem('Paste a table, or fill in the example.');
@@ -278,7 +278,7 @@
 					...note(`${dropped.length ? `Left out ${dropped.join(', ')}: too many gaps, or all one number. ` : ''}${all.length > rows.length ? `${many(all.length - rows.length, 'sample')} with a gap left out. ` : ''}${rows.length < names.length * 5 ? 'There are few samples for this many elements, so take the patterns lightly. ' : ''}Links are Spearman’s, by rank. ${isRatio ? 'Log-ratios take away the trick that adding to 100 plays, but with few elements they push some apart that aren’t.' : 'If quartz waters everything down, everything will seem linked. Switch to log-ratios to check.'}`)];
 			} },
 
-		catchment: { name: 'Which creek?', about: 'Ranks stream samples by how much metal they stand for, after allowing for the ground above each.', fields: () => [box('creek-background', 'Background', '20'), pasteBox('creek-rows', 'Result, then km² upstream, on each row. A name can go first', 'A 60 1\nB 45 20', 7),
+		catchment: { name: 'Catchment analysis', about: 'Ranks stream samples by how much metal they stand for, after allowing for the ground above each.', fields: () => [box('creek-background', 'Background', '20'), pasteBox('creek-rows', 'Result, then km² upstream, on each row. A name can go first', 'A 60 1\nB 45 20', 7),
 			example('catchment', { 'creek-background': '20', 'creek-rows': 'Loon 62 1.2\nBeaver 44 18\nMuskeg 28 6\nEsker 21 11\nPortage 95 0.5' })],
 			answer() {
 				const background = given('creek-background'), rows = lines('creek-rows').map(line => { const all = Chemistry.cells(line), [value, area] = all.slice(-2).map(cell => Chemistry.reading(cell)?.value); return all.length > 1 && value >= 0 && area > 0 && { name: all.slice(0, -2).join(' '), value, area }; }), good = rows.filter(Boolean).map((row, i) => ({ ...row, name: row.name || `Creek ${i + 1}`, supply: Sums.supply(row.value, background ?? 0, row.area) })).sort((a, b) => b.supply - a.supply);
@@ -337,7 +337,7 @@
 				return [...out, ...note('Lithium × 5.323 is lithium carbonate, which is how companies report it (LCE). Sylvite is K₂O × 1.583.')];
 			} },
 
-		terms: { name: 'The words', about: 'What it means, and why it matters. Search, or pick a subject.', fields: () => [box('terms-find', 'Look for', 'isocon, tenor, humus…', 'search'), select('terms-group', 'Or pick a subject', [...Facts.GROUPS.map(name => [name, name]), ['all', 'All of them']], Facts.GROUPS[0])],
+		terms: { name: 'Glossary', about: 'What it means, and why it matters. Search, or pick a subject.', fields: () => [box('terms-find', 'Look for', 'isocon, tenor, humus…', 'search'), select('terms-group', 'Or pick a subject', [...Facts.GROUPS.map(name => [name, name]), ['all', 'All of them']], Facts.GROUPS[0])],
 			answer() {
 				const wanted = typed('terms-find').trim().toLowerCase(), group = typed('terms-group') || Facts.GROUPS[0], all = Facts.TERMS.filter(one => (wanted || group === 'all' || one.group === group) && (!wanted || `${one.name} ${one.means} ${one.note}`.toLowerCase().includes(wanted))).sort((a, b) => (wanted ? b.name.toLowerCase().includes(wanted) - a.name.toLowerCase().includes(wanted) : 0) || a.name.localeCompare(b.name));
 				if (!all.length) return problem('That word isn’t here. Try a shorter piece of it.');

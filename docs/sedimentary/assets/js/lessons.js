@@ -6,7 +6,7 @@
 //   practice, tool       the kinds of problem, and the tool, that go with it
 const Lessons = (function () {
 	const PARTS = [
-		{ title: 'From rock to sediment', lessons: [
+		{ title: 'Weathering and transport', lessons: [
 			{ id: 'travel', title: 'Breaking down and moving on', about: 'Why the world is mostly sand and mud', parts: [
 				{ text: 'Rain, air, frost and roots take rock apart. Some of it <b>breaks</b> into bits. Some of it <b>dissolves</b>, and ends up in the sea. Some <b>turns to clay</b>.' },
 				{ list: ['<b>Quartz</b> survives. It becomes sand', '<b>Feldspar and mica</b> turn to clay. They become mud', '<b>Olivine and pyroxene</b> rot quickly, and leave rust and clay', '<b>Calcium, sodium and potassium</b> wash away. They come back as limestone and salt'] },
@@ -22,7 +22,7 @@ const Lessons = (function () {
 				{ text: 'A <b>tail of fine grains</b> often means a river. Beaches lose their fines, so they can have a tail of coarse ones. It’s a hint, not proof.' },
 			], check: { ask: 'Which sand lets water through best?', choices: [['Coarse and all one size', true, 'Big gaps, with nothing in them.'], ['Fine and all one size', false, 'As much room, but the gaps are tiny.'], ['Coarse and mixed with silt', false, 'The silt fills the gaps.']] }, practice: ['phi'], tool: 'sieve' },
 		] },
-		{ title: 'Marks in the rock', lessons: [
+		{ title: 'Sedimentary structures', lessons: [
 			{ id: 'flow', title: 'Ripples, dunes and flat beds', about: 'What sand does as water speeds up', parts: [
 				{ text: 'Sand under moving water doesn’t stay flat. What it does depends on <b>how fast</b> the water is, and <b>how big</b> the grains are.' },
 				{ explore: 'flow', start: { speed: 0.7, grain: '0.3' } },
@@ -47,7 +47,7 @@ const Lessons = (function () {
 				{ text: 'That last one matters in the <a href="/guides/sequence-stratigraphy/">Sequence Stratigraphy Guide</a>.' },
 			], check: { ask: 'Core has only one kind of burrow, all of them tiny. What might that mean?', choices: [['Water that most animals couldn’t stand', true, 'Brackish water in a bay does this.'], ['A healthy open sea floor', false, 'There you’d see many kinds and sizes.'], ['A desert', false, 'There’d be hardly any, and rarely tubes like these.']] }, practice: ['burrow'], tool: 'burrows' },
 		] },
-		{ title: 'Kinds of rock', lessons: [
+		{ title: 'Rock types', lessons: [
 			{ id: 'sand', title: 'Naming sandstone', about: 'Quartz, feldspar and rock bits', parts: [
 				{ text: 'Count the grains, and leave out the mud and cement. Three things matter: <b>quartz, feldspar and bits of other rock</b>.' },
 				{ explore: 'sand', start: { quartz: 80, share: 60 } },
@@ -95,7 +95,7 @@ const Lessons = (function () {
 				{ text: 'Coal beds are also good markers on a log: very light, and low on the gamma ray.' },
 			], check: { ask: 'Why hasn’t the coal at Estevan become bituminous?', choices: [['It was never buried deep enough to heat up', true, 'It’s still lignite.'], ['It’s too old', false, 'It’s young, and age matters less than heat.'], ['It formed in the sea', false, 'It formed in swamps.']] }, practice: ['coal'] },
 		] },
-		{ title: 'Where it was laid down', lessons: [
+		{ title: 'Depositional environments', lessons: [
 			{ id: 'land', title: 'On land', about: 'Rivers, fans, lakes, deserts and ice', parts: [
 				{ text: 'Now put the clues together. Look at <b>the whole stack</b>, not one bed: what’s there, in what order, and what’s missing.' },
 				{ explore: 'places', start: { place: 'river' } },
@@ -118,7 +118,7 @@ const Lessons = (function () {
 				{ text: 'Reefs grow in clear, sunlit water. They’ve been built by different things at different times: microbes, then sponges and corals. The <b>Winnipegosis</b> reefs under Saskatchewan are buried in salt, and the Leduc reefs in Alberta are full of oil.' },
 			], check: { ask: 'Fifty graded sand beds, with dark mud between and no wave ripples. Where?', choices: [['At the foot of a slope, in deep water', true, 'Each bed is one muddy rush.'], ['On a beach', false, 'Waves would leave their own marks.'], ['In a river', false, 'You’d see roots, and big cross-beds.']] }, practice: ['place', 'shape'], tool: 'where' },
 		] },
-		{ title: 'After it’s buried', lessons: [
+		{ title: 'Diagenesis', lessons: [
 			{ id: 'burial', title: 'Squeezed', about: 'How pores shrink with depth', parts: [
 				{ text: 'Fresh sand is nearly half water. Fresh mud is over 60%. Pile more on top, and the water’s pushed out.' },
 				{ explore: 'bury', start: { kind: 'mud', deep: 2 } },
@@ -132,7 +132,7 @@ const Lessons = (function () {
 				{ text: 'Rough numbers for sandstone: 5 to 10% is poor, 15 is fair, and over 20 is good. It’s tight under 1 millidarcy, and good over 100.' },
 			], check: { ask: 'Can a rock have lots of pores and still not let oil through?', choices: [['Yes, if the pores aren’t joined, or clay clogs them', true, 'Shale does this all the time.'], ['No, pores always connect', false, 'Think of pumice. It floats because they don’t.'], ['Only if it’s limestone', false, 'It happens in sandstone and shale as well.']] }, practice: ['after'], tool: 'burial' },
 		] },
-		{ title: 'Putting it to work', lessons: [
+		{ title: 'Applications', lessons: [
 			{ id: 'logging', title: 'Drawing a core log', about: 'The habit that makes sense of it all', parts: [
 				{ text: 'Lay the core out, wet it, and <b>look at all of it first</b>. Find the sharp breaks. Then draw a column from the bottom up, with <b>grain size as the width</b>.' },
 				{ list: ['<b>Rock and grain size</b>', '<b>Marks:</b> cross-beds, ripples, graded', '<b>Burrows:</b> which, how many, how big', '<b>Fossils, plant bits, colour</b>', '<b>Contacts:</b> sharp, worn or fading. Sharp ones matter most', '<b>Oil stain, pores, cement</b>'] },

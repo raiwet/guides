@@ -6,7 +6,7 @@
 //   practice, tool       the kinds of problem, and the tool, that go with it
 const Lessons = (function () {
 	const PARTS = [
-		{ title: 'Everything is a number', lessons: [
+		{ title: 'Data and binary', lessons: [
 			{ id: 'bits', title: 'Bits', about: 'Counting with on and off', parts: [
 				{ text: 'A computer is a huge pile of switches. Each one is <b>on or off</b>, and that’s all it can say. One switch is a <b>bit</b>, written 1 or 0. Everything you’ve ever seen on a screen is made of them.' },
 				{ text: 'One bit can say two things. Two bits can say four: 00, 01, 10, 11. Each new bit <b>doubles</b> how many patterns there are. Eight bits make a <b>byte</b>, with 256 patterns.' },
@@ -43,7 +43,7 @@ const Lessons = (function () {
 				{ text: 'One trap: files are measured in <b>bytes</b> and internet speed in <b>bits</b>. The B in GB is bytes, and the b in Mbps is bits. There are 8 bits in a byte, so a 100 Mbps line moves about 12 MB a second.' },
 			], check: { ask: 'You need to send a scanned map that has to stay perfectly sharp. Which should you use?', choices: [['PNG', true, 'Lossless. Every dot comes back just as it was.'], ['JPEG', false, 'It smudges sharp edges and small print. It’s made for photos.'], ['It makes no difference', false, 'JPEG throws some of it away.']] }, practice: ['files'], tool: 'size' },
 		] },
-		{ title: 'The machine', lessons: [
+		{ title: 'Hardware', lessons: [
 			{ id: 'gates', title: 'Gates', about: 'Switches that work other switches', parts: [
 				{ text: 'A <b>transistor</b> is a switch worked by electricity instead of a finger. Put a few together and you get a <b>gate</b>: something that takes in bits, and puts one out by a simple rule. It’s the same and, or, not as in <a href="/guides/logic/">logic</a>.' },
 				{ explore: 'gate', start: { kind: 'and', a: '1', b: '0' } },
@@ -65,7 +65,7 @@ const Lessons = (function () {
 				{ text: 'Windows, Android, iOS and Linux are <b>operating systems</b>. They share out the machine. Dozens of programs take turns, thousands of times a second, and each one thinks it’s alone. They also keep one program out of another’s memory.' },
 			], check: { ask: 'Why does more memory often make an old computer feel faster?', choices: [['It stops using the slow drive as extra memory', true, 'When the desk is full, it keeps running to the cabinet.'], ['The processor runs faster', false, 'It’s the same processor. It just waits less.'], ['Files take less space', false, 'Files are on the drive. They don’t change.']] }, practice: ['machines', 'waits'] },
 		] },
-		{ title: 'Programs', lessons: [
+		{ title: 'Programming', lessons: [
 			{ id: 'steps', title: 'Boxes, choices and loops', about: 'Three ideas that make every program', parts: [
 				{ text: 'Nearly every program is built from three things. These examples are in JavaScript, which your website uses, but the ideas are the same everywhere.' },
 				{ list: ['<b>Variables</b> are named boxes. <code>let x = 5;</code> makes one called x, and puts 5 in it.', '<b>Conditions</b> choose. <code>if (x > 3) { … }</code> only does what’s in the brackets when it’s true.', '<b>Loops</b> repeat. <code>for</code> and <code>while</code> go around until told to stop.'] },
@@ -94,7 +94,7 @@ const Lessons = (function () {
 				{ text: 'And be ready to undo. <b>Git</b> keeps every version you’ve saved, with a note on why. “What changed?” is the best question there is when something that worked has stopped.' },
 			], check: { ask: 'It worked yesterday, and it’s broken today. What should you look at first?', choices: [['What changed since then', true, 'With Git, you can see it line by line. That’s nearly always where the bug is.'], ['The whole program, from the top', false, 'It worked yesterday, so most of it is fine.'], ['The computer', false, 'It’s hardly ever the computer.']] }, practice: ['bugs'] },
 		] },
-		{ title: 'Doing it well', lessons: [
+		{ title: 'Algorithms and data structures', lessons: [
 			{ id: 'search', title: 'Finding things', about: 'Why order is worth so much', parts: [
 				{ text: 'An <b>algorithm</b> is a set of steps that gets something done. The same job can often be done in many ways, and some are millions of times faster than others.' },
 				{ text: 'To find a name in a messy pile, you have to look at each one. But if they’re <b>in order</b>, look at the middle one. Too high? The top half is out. Look at the middle of what’s left. This is <b>binary search</b>.' },
@@ -134,7 +134,7 @@ const Lessons = (function () {
 				{ text: 'It never has to go back and change its mind, because every other way is already longer. The map on your phone uses the same idea, with shortcuts worked out ahead of time so that it doesn’t have to look at every street in Canada.' },
 			], check: { ask: 'Which of these is a tree, and not just a graph?', choices: [['Folders inside folders', true, 'Each one is inside exactly one other, and it never loops back.'], ['Who follows who online', false, 'People can follow each other in circles.'], ['Roads between towns', false, 'There’s more than one way around.']] }, practice: ['routes'] },
 		] },
-		{ title: 'Out in the world', lessons: [
+		{ title: 'Networks, security and AI', lessons: [
 			{ id: 'internet', title: 'The internet', about: 'What happens when you open a page', parts: [
 				{ text: 'The <b>internet</b> is a great many networks that agreed to pass along each other’s messages. The <b>web</b> is one thing that runs on it. Here’s what happens in the half second after you type an address.' },
 				{ explore: 'page', start: { step: 1 } },

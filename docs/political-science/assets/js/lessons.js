@@ -6,7 +6,7 @@
 //   practice, tool       the kinds of problem, and the tool, that go with it
 const Lessons = (function () {
 	const PARTS = [
-		{ title: 'The basics', lessons: [
+		{ title: 'Power and the state', lessons: [
 			{ id: 'power', title: 'Power', about: 'Who gets what, and why others go along', parts: [
 				{ text: '<b>Politics</b> is how a group of people who disagree make decisions that bind all of them. A family does it. So does a curling club. Political science studies it, mostly in countries.' },
 				{ text: 'At the centre is <b>power</b>: getting others to do what they wouldn’t have done. It has more than one face.' },
@@ -35,7 +35,7 @@ const Lessons = (function () {
 				{ list: ['<b>For:</b> it treats people as equals, gets rid of bad rulers without blood, and makes famines and wars between democracies rare.', '<b>Against:</b> it can be slow and short-sighted, voters often know little, and a majority can be cruel.', '<b>Churchill’s answer</b>, in 1947: it’s the worst form of government, except for all the others that have been tried.'] },
 			], check: { ask: 'Which one tells you the most about whether a country is a democracy?', choices: [['Whether a ruling party has ever lost and left', true, 'That’s the real test. Anyone can hold a vote.'], ['Whether it calls itself one', false, 'North Korea is officially the Democratic People’s Republic.'], ['Whether it holds elections', false, 'Nearly all countries do. Many of them don’t matter.']] }, practice: ['regimes'] },
 		] },
-		{ title: 'Big ideas', lessons: [
+		{ title: 'Political ideas', lessons: [
 			{ id: 'contract', title: 'Why have a government?', about: 'Hobbes, Locke and Rousseau', parts: [
 				{ text: 'Imagine there’s no government at all. No police, no courts, no laws. What’s life like? And what would you give up to get out of it? This is the <b>social contract</b>, and three people gave three famous answers.' },
 				{ explore: 'contract', start: { what: 'hobbes' } },
@@ -63,7 +63,7 @@ const Lessons = (function () {
 				{ text: 'And we tend to be wrong about the other side. In study after study, people think that their opponents are <b>more extreme, and more hostile, than they really are</b>. The people who follow politics most closely are often the most wrong.' },
 			], check: { ask: 'Why do people use a left-right line at all, if it’s so rough?', choices: [['It’s a quick map, and good enough for many things', true, 'All maps leave things out. The trouble starts when you forget that.'], ['Because it’s exact', false, 'It’s anything but.'], ['Because the law requires it', false, 'No law does.']] }, practice: ['spectrum'] },
 		] },
-		{ title: 'The machinery', lessons: [
+		{ title: 'Institutions', lessons: [
 			{ id: 'systems', title: 'Parliament or president', about: 'Who picks the leader, and who can fire them', parts: [
 				{ text: 'There are two main designs for a democracy, and some mixtures.' },
 				{ explore: 'systems', start: { what: 'parliament' } },
@@ -91,7 +91,7 @@ const Lessons = (function () {
 				{ text: 'Most countries try to split the difference. In Canada, a government can answer back, by showing that a limit is reasonable, or by using the notwithstanding clause.' },
 			], check: { ask: 'A president loses in court, and says “the judges have no army”. What’s being tested?', choices: [['Whether people will still treat the ruling as binding', true, 'Courts run on legitimacy. It works as long as enough people insist on it.'], ['Whether the judges are clever', false, 'It isn’t about their reasoning any more.'], ['The army', false, 'It might come to that. Then it’s already gone badly wrong.']] }, practice: ['courts'] },
 		] },
-		{ title: 'Choosing', lessons: [
+		{ title: 'Elections', lessons: [
 			{ id: 'votes', title: 'Turning votes into seats', about: 'Same votes, different winners', parts: [
 				{ text: 'Here are 100 seats and four parties. The votes stay exactly the same. Only the <b>way of counting</b> changes.' },
 				{ explore: 'seats', start: { what: 'first' } },
@@ -138,7 +138,7 @@ const Lessons = (function () {
 				{ list: ['A 2-point lead with a 3-point margin is <b>not a lead</b> you can count on.', '<b>Average several polls.</b> One odd one is usually just odd.', 'Ask who paid, who was asked, when, and in what words.', 'An online “vote” where anyone can click <b>isn’t a poll</b>.'] },
 			], check: { ask: 'A party goes from 31% to 33% in the same poll. The news says it’s “surging”. What do you think?', choices: [['It may be nothing', true, 'Two points is inside the usual margin. Wait and see if other polls agree.'], ['It’s surging', false, 'The same poll done twice on one day could differ by that much.'], ['Polls are useless', false, 'They’re quite good, if you don’t ask too much of them.']] }, practice: ['polls'], tool: 'poll' },
 		] },
-		{ title: 'Working together, or not', lessons: [
+		{ title: 'Cooperation and international relations', lessons: [
 			{ id: 'together', title: 'Why cooperation is hard', about: 'Games that explain a lot', parts: [
 				{ text: 'Many problems in politics have the same shape. Everyone would be better off if everyone helped, and each one is better off <b>letting the others do it</b>. A <b>game</b> shows it in four boxes. The first number is yours, and the second is theirs. Higher is better.' },
 				{ explore: 'game', start: { what: 'prisoner' } },
