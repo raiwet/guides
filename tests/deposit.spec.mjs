@@ -84,7 +84,7 @@ test('a sketch with its words hidden doesn\u2019t give the answer away', () => {
 
 // ── The page ─────────────────────────────────
 const tab = (page, name) => page.click(`label:has([name="view"][value="${name}"])`);
-const tool = async (page, name) => { await tab(page, 'tools'); await page.click(`label:has([name="tool"][value="${name}"])`); };
+const tool = async (page, name) => { await tab(page, 'tools'); await page.selectOption('#tool-names', name); };
 const tick = (page, clue) => page.evaluate(clue => { document.querySelector(`[name="clue"][value="${clue}"]`).closest('details').open = true; }, clue).then(() => page.click(`label:has([name="clue"][value="${clue}"])`));
 const TOOLS = ['deposits', 'commodities', 'which', 'compare', 'metal'];
 

@@ -133,7 +133,7 @@ test('every lesson is complete, and what you play with never breaks', () => {
 
 // ── The page ─────────────────────────────────
 const tab = (page, name) => page.click(`label:has([name="view"][value="${name}"])`);
-const tool = async (page, name) => { await tab(page, 'tools'); await page.click(`label:has([name="tool"][value="${name}"])`); };
+const tool = async (page, name) => { await tab(page, 'tools'); await page.selectOption('#tool-names', name); };
 const type = async (page, values) => { for (const [id, value] of Object.entries(values)) await page.fill(`#box-${id}`, String(value)); };
 const pick = (page, id, value) => page.click(`label:has([name="pick-${id}"][value="${value}"])`);
 const TOOLS = ['intercepts', 'convert', 'pattern', 'alteration', 'gains', 'checks', 'background'];
