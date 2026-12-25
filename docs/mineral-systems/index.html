@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<!--
+	Mineral Systems Guide: raiwet.ca/guides/mineral-systems/
+	Learn how a whole ore system works, from the metal's source to whether it's still there, and how to turn that into a map.
+	Look up 17 systems, compare two, build a targeting table, work out how much rock and water an ore took, and score clues.
+
+	Everything happens on your device. Nothing is sent, and the Content-Security-Policy below
+	stops the page from making data requests. Lessons done, scores and what's typed in are kept
+	on this device.
+
+	The sums are in flow.js, the systems, metals, belts and words are in systems.js, the drawings in figures.js, the lessons in
+	lessons.js (and what you play with in them in explorers.js), the problems in practice.js, and the tools in app.js. The lessons,
+	practice and tabs are the shared learn.js and learn-parts.js.
+-->
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; worker-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+		<title>Mineral Systems Guide</title>
+		<meta name="description" content="How ore systems work, from source to pathway to trap to what’s kept, and how to use that to choose the right district. Lessons, practice and tools.">
+		<!-- How the link looks when shared (Teams, Outlook, Messages, LinkedIn…) -->
+		<meta property="og:type" content="website">
+		<meta property="og:site_name" content="Michael Raiwet">
+		<meta property="og:locale" content="en_CA">
+		<meta property="og:url" content="https://raiwet.ca/guides/mineral-systems/">
+		<meta property="og:title" content="Mineral Systems Guide">
+		<meta property="og:description" content="How ore systems work, from source to pathway to trap to what’s kept, and how to use that to choose the right district. Lessons, practice and tools.">
+		<meta property="og:image" content="https://raiwet.ca/guides/mineral-systems/assets/png/share.png">
+		<meta property="og:image:width" content="1200">
+		<meta property="og:image:height" content="630">
+		<meta property="og:image:alt" content="Mineral Systems Guide icon">
+		<meta name="twitter:card" content="summary_large_image">
+
+		<link rel="icon" type="image/png" sizes="192x192" href="assets/png/icon.png">  <!-- home screens need a PNG -->
+		<link rel="icon" type="image/svg+xml" href="assets/svg/icon.svg">
+		<link rel="apple-touch-icon" href="assets/png/icon.png">
+		<link rel="manifest" href="manifest.webmanifest">  <!-- installable as an app -->
+		<meta name="theme-color" content="#8a4a2f">
+		<link rel="stylesheet" href="/projects/assets/css/2026-12-23/scroll.css">
+		<link rel="stylesheet" href="/projects/assets/css/2026-12-23/tool.css">
+		<link rel="stylesheet" href="/projects/assets/css/2026-12-23/popup.css">
+		<link rel="stylesheet" href="/projects/assets/css/2026-12-23/learn.css">  <!-- lessons, practice and tools -->
+		<link rel="stylesheet" href="/projects/assets/css/2026-12-23/learn-parts.css">  <!-- their drawings -->
+		<script defer src="/projects/assets/js/2026-12-23/popup.js"></script>  <!-- the Guide pop-up -->
+		<link rel="stylesheet" href="assets/css/style.css">
+		<script src="/projects/assets/js/2026-12-23/store.js"></script>  <!-- a second copy of what's saved on this device -->
+		<script src="/projects/assets/js/2026-12-23/look.js"></script>  <!-- the site's look, when opened from raiwet.ca -->
+		<script src="/projects/assets/js/2026-12-23/remember.js" data-remember="view"></script>  <!-- after a refresh: the same tab, and the same place on the page -->
+		<script src="/projects/assets/js/2026-12-23/pin.js" defer></script>  <!-- the tabs stay at the top while scrolling -->
+		<script src="/projects/assets/js/2026-12-23/guide.js" defer></script>  <!-- the Guide: contents on the left, topics on the right -->
+		<script src="/projects/assets/js/2026-12-23/install.js" defer></script>  <!-- works offline, and can be installed -->
+	</head>
+	<body>
+		<nav class="nav" id="site-nav" data-logo></nav>
+
+		<main class="tool">
+			<img class="logo" src="assets/svg/icon.svg" alt="">
+			<h1>Mineral Systems Guide</h1>
+
+			<div class="pin">
+				<div class="choices views" id="tabs" role="radiogroup" aria-label="View">
+					<label><input type="radio" name="view" value="learn" checked><span>Learn</span></label>
+					<label><input type="radio" name="view" value="practice"><span>Practice</span></label>
+					<label><input type="radio" name="view" value="tools"><span>Tools</span></label>
+				</div>
+			</div>
+
+			<div id="view-learn">
+				<div id="lesson-list"></div>
+				<div id="lesson" hidden></div>
+			</div>
+
+			<div id="view-practice" hidden>
+				<label for="practice-kind">What to practise</label>
+				<select id="practice-kind"></select>
+				<div id="problem"></div>
+			</div>
+
+			<div id="view-tools" hidden>
+				<div class="choices" id="tool-names" role="radiogroup" aria-label="Tool"></div>
+				<p id="tool-about"></p>
+				<div id="tool-body">
+					<div id="tool-fields"></div>
+					<div id="tool-answer" aria-live="polite"></div>
+				</div>
+			</div>
+
+			<div class="foot">
+				<button type="button" id="open-guide"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg><span>Guide</span></button>
+			</div>
+			<dialog id="guide" aria-labelledby="guide-title">
+				<div class="dialog-head"><h2 id="guide-title">Guide</h2><button type="button" data-close>Done</button></div>
+				<div class="dialog-body">
+					<section class="part">
+						<h3>How to use this</h3>
+						<p><b>Learn</b> goes in order: the idea, where metal comes from, what moves it, why it stops, whether it’s still there, the systems one at a time, Saskatchewan’s, making a map, and choosing where to go. <b>Practice</b> makes a new problem every time, and tells you what a wrong answer likely mixed up. <b>Tools</b> are for real ground.</p>
+						<p>In a hurry? Do the first part, <b>The idea</b>, then open <b>Targeting table</b>.</p>
+					</section>
+					<section class="part">
+						<h3>Where this fits</h3>
+						<p>The <a href="/guides/deposit/">Deposit Guide</a> says what each kind of deposit looks like. This one says why it’s there. The <a href="/guides/drill-planning/">Drill Planning and Targeting Guide</a> takes over once you’ve picked your ground.</p>
+					</section>
+					<section class="part">
+						<h3>How far to trust it</h3>
+						<ul>
+						<li><b>Chances are guesses,</b> yours and anyone’s. Use them to compare, and to find the weak link</li>
+						<li><b>A few curves are sketches,</b> and say so: gold lost on heating, copper on cooling, and porphyries by age</li>
+						<li><b>Ages and depths</b> are when and where most of the known big ones formed. There are always exceptions</li>
+						<li><b>Much of this is still argued over:</b> where gold’s fluid comes from, how long porphyries take, and where Athabasca’s uranium came from. The lessons say where</li>
+						<li><b>What’s newest</b> was looked up in December 2026. Much of the rest is general knowledge, and wasn’t looked up one by one</li>
+						<li><b>It isn’t advice</b> on what to stake, buy or drill</li>
+						</ul>
+					</section>
+					<section class="part">
+						<h3>Typing numbers</h3>
+						<p>A comma is for thousands, like 5,000. Ages are in millions of years, so 1,800 is 1.8 billion. Metal’s in tonnes: one tonne of gold is about 32,000 ounces.</p>
+					</section>
+					<section class="part">
+						<h3>Where it comes from</h3>
+						<ul>
+						<li><b>The idea:</b> Wyborn, Heinrich and Jaques, 1994. McCuaig, Beresford and Hronsky, 2010, and McCuaig and Hronsky, 2014</li>
+						<li><b>Multiplying the links:</b> Kreuzer and others, 2008</li>
+						<li><b>The edge of thick lithosphere:</b> Hoggard and others, 2020</li>
+						<li><b>Gold’s source in Otago:</b> Pitcairn and others</li>
+						<li><b>Porphyries, how many and how long:</b> Kesler and Wilkinson, 2008. Chelle-Michou and others, 2017. Virmond and others, 2024</li>
+						<li><b>Copper on cooling:</b> Landtwing and others, 2005</li>
+						<li><b>Zircon cut-offs:</b> Carrasco Godoy and others</li>
+						<li><b>Olympic Dam:</b> its discoverers’ own accounts, and Heinson and others, 2018</li>
+						<li><b>Average crust:</b> Rudnick and Gao, 2003</li>
+						<li><b>Scoring clues:</b> Bonham-Carter and others, from 1988</li>
+						<li><b>Finds and their cover:</b> Richard Schodde, 2025</li>
+						<li><b>Saskatchewan:</b> the Saskatchewan Geological Survey, its deposit index, and company news to 2026</li>
+						</ul>
+					</section>
+					<section class="part">
+						<h3>Privacy</h3>
+						<p>Everything happens on your device. The lessons you’ve done, your scores and what you type in the tools are kept here until you clear them, and nothing’s sent anywhere.</p>
+					</section>
+				</div>
+			</dialog>
+		</main>
+		<script src="/projects/assets/js/2026-12-23/learn-parts.js"></script>  <!-- what the drawings, problems and tools share with other guides -->
+		<script src="assets/js/flow.js"></script>
+		<script src="assets/js/systems.js"></script>
+		<script src="../assets/js/amounts.js"></script>  <!-- shared by the guides -->
+		<script src="../assets/js/time.js"></script>  <!-- shared by the guides -->
+		<script src="assets/js/figures.js"></script>
+		<script src="assets/js/practice.js"></script>
+		<script src="assets/js/explorers.js"></script>
+		<script src="assets/js/lessons.js"></script>
+		<script src="/projects/assets/js/2026-12-23/learn.js"></script>  <!-- the lessons, practice and tabs, shared with the other guides -->
+		<script src="assets/js/app.js"></script>
+	</body>
+</html>

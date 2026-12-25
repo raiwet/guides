@@ -1,5 +1,5 @@
 // Geological time, and what happened when. Ages are in millions of years. Shared by the Geology, Geologic Time, Fossils and
-// Dinosaurs Guides. Load it after learn-parts.js, with time.css if the drawings are used. Nothing here touches the page.
+// Dinosaurs Guides. The Mineral Systems Guide uses where(). Load it after learn-parts.js, with time.css if the drawings are used. Nothing here touches the page.
 //   EONS, ERAS, PERIODS, EPOCHS   { name, from, to }: from is the older end. The ages are the International
 //                                 Commission on Stratigraphy's chart, 2026/06. To update it, change these and STAGES
 //   STAGES                        the smallest parts, { name, from, to, period }

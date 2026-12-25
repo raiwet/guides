@@ -1,0 +1,7 @@
+/* The tool's own colours. look.js swaps in the site's when you come from raiwet.ca. The drawings' colours are in learn-parts.css. */
+@layer tool {  /* after the shared layers, before states (see tool.css) */
+
+:where(html) { --brand: #8a4a2f; }
+@media (prefers-color-scheme: dark) { :where(html) { --brand: #f0b08e; } }
+
+}

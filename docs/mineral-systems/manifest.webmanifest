@@ -1,0 +1,29 @@
+{
+	"id": "/guides/mineral-systems/",
+	"name": "Mineral Systems Guide",
+	"short_name": "Mineral Systems",
+	"description": "How ore systems work, from source to pathway to trap to what’s kept, and how to use that to choose the right district. Lessons, practice and tools.",
+	"start_url": "/guides/mineral-systems/",
+	"scope": "/guides/mineral-systems/",
+	"display": "standalone",
+	"background_color": "#ffffff",
+	"theme_color": "#8a4a2f",
+	"icons": [
+		{
+			"src": "assets/png/icon.png",
+			"sizes": "192x192",
+			"type": "image/png"
+		},
+		{
+			"src": "assets/png/icon-512.png",
+			"sizes": "512x512",
+			"type": "image/png"
+		},
+		{
+			"src": "assets/png/icon-maskable.png",
+			"sizes": "512x512",
+			"type": "image/png",
+			"purpose": "maskable"
+		}
+	]
+}

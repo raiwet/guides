@@ -19,7 +19,7 @@ const Lessons = (function () {
 				{ text: 'Every deposit needed a whole chain of things. Geologists call it a <b>mineral system</b>. Miss one link, and there’s no ore.' },
 				{ explore: 'need', start: { one: 'trap' } },
 				{ text: 'Use it at different sizes. <b>Source and pathway</b> pick your region. <b>Traps</b> pick your target. <b>Still there</b> can wipe out both.' },
-				{ text: 'The <a href="/guides/deposit/">Deposit Guide</a> has the chain for each kind of deposit, and what to look for.' },
+				{ text: 'The <a href="/guides/deposit/">Deposit Guide</a> has the chain for each kind of deposit, and what to look for. The <a href="/guides/mineral-systems/">Mineral Systems Guide</a> goes much further, for choosing the region itself.' },
 			], check: { ask: 'You’re on a good belt, with a big fault. Which question picks where to put the hole?', choices: [['Where’s the trap?', true, 'It’s the smallest of the four, and the one you can aim at.'], ['Where’s the source?', false, 'It picks the belt. You’re there.'], ['How old is it?', false, 'Good to know. It won’t place a hole.']] }, practice: ['need'] },
 			{ id: 'evidence', title: 'What the clues really say', about: 'And how each one fools you', parts: [
 				{ text: 'No survey sees gold. Each one sees something that <b>sometimes</b> goes with it.' },
