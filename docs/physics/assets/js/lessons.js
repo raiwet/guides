@@ -104,6 +104,7 @@ const Lessons = (function () {
 				{ heading: 'Light is more than what you see' },
 				{ explore: 'colours', start: { size: -6.3 } },
 				{ text: 'Light also comes in lumps, called <b>photons</b>. Shorter waves have bigger lumps. A dim blue lamp can do what a blazing red one can’t, because each lump is big enough. That discovery started quantum physics.' },
+				{ text: 'Spread a star’s light out, and it tells you what it’s made of, how hot it is and how fast it’s moving. That’s in the <a href="/guides/astronomy/">Astronomy Guide</a>.' },
 			], check: { ask: 'A fish looks closer to the surface than it is. Why?', choices: [['Its light bends away as it leaves the water', true, 'Your eye follows the ray straight back, to a shallower spot.'], ['Water magnifies things', false, 'It’s the bending at the surface that does it.'], ['Light goes faster in water', false, 'It goes slower.']] }, practice: ['refract', 'photon'], tool: 'waves' },
 		] },
 		{ title: 'Electricity and atoms', lessons: [

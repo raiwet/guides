@@ -43,6 +43,7 @@ const guides = [
 	{ name: "Well-Site", folder: "well-site", group: "earth", text: "The well-site geologist’s job, from the call to rig release: samples, lag, gas, shows, tops, and steering a horizontal well. With tools for the shift." },
 
 	// Math and science
+	{ name: "Astronomy", folder: "astronomy", group: "science", text: "Tonight’s sky from Saskatchewan, planets, craters, meteorites, stars, black holes and the Big Bang. With a live sky map, eclipses, and a check for odd rocks." },
 	{ name: "Biology", folder: "biology", group: "science", text: "Learn biology from scratch, practise it, and use it: cells, energy, genes, evolution, bodies and ecology." },
 	{ name: "Chemistry", folder: "chemistry", group: "science", text: "Learn chemistry from scratch, practise it, and use it: weighing a formula, balancing a reaction, pH, solutions and gases." },
 	{ name: "Computer Science", folder: "computer-science", group: "science", text: "Learn computer science from scratch, practise it, and use it: binary, gates, code, sorting, the internet, secrets and AI." },
