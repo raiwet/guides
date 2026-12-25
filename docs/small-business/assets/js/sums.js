@@ -1,5 +1,5 @@
 // The sums. Nothing here touches the page. The rates are in rules.js, for one person in Saskatchewan with no other income.
-//   personal   { self, salary, dividends }  →  tax, CPP, and what's left
+//   personal   tax, CPP, and what's left: from the money guides' shared taxes.js
 //   sole       a business's profit, all taxed as yours
 //   withJob    a business on the side of a job
 //   company    the same profit through a corporation: all paid as salary, all as dividends, or only what you need
@@ -9,18 +9,10 @@
 //   cashflow   what's in the bank after each month
 //   breakEven, late, share, dates
 const Sums = (function () {
-	const { TAX, COMPANY, GST } = Rules, clamp = (value, low, high) => Math.min(high, Math.max(low, value));
-	const climb = (income, brackets) => brackets.reduce((sum, [from, rate], i) => sum + Math.max(0, Math.min(income, brackets[i + 1]?.[0] ?? Infinity) - from) * rate, 0);
+	const { TAX, COMPANY, GST } = Rules, { climb, pension, personal } = Taxes, clamp = (value, low, high) => Math.min(high, Math.max(low, value));
 	// Finds x where f(x) is target. f has to rise
 	function solve(f, target, high) { let low = 0; if (f(high) < target) return null; for (let i = 0; i < 80; i++) { const middle = (low + high) / 2; if (f(middle) < target) low = middle; else high = middle; } return (low + high) / 2; }
 
-	function pension(pay) { const { free, top, second, base, extra, two } = TAX.cpp, first = clamp(pay - free, 0, top - free), next = clamp(pay - top, 0, second - top); return { base: first * base, extra: first * extra + next * two }; }
-	// The CPP's base part earns a credit. The rest, and the employer's half if you're self-employed, comes off income
-	function personal({ self = 0, salary = 0, dividends = 0 }) {
-		const { basic, local, job, dividend } = TAX, { base, extra } = pension(self + salary), isSelf = self > 0, cpp = (base + extra) * (isSelf ? 2 : 1), off = extra + (isSelf ? base + extra : 0), grossed = dividends * (1 + dividend.gross), income = Math.max(0, self + salary - off) + grossed;
-		const exempt = basic.most - (basic.most - basic.least) * clamp((income - basic.from) / (basic.to - basic.from), 0, 1), federal = Math.max(0, climb(income, TAX.federal) - TAX.federal[0][1] * (exempt + base + (salary ? Math.min(job, salary) : 0)) - grossed * dividend.federal), province = Math.max(0, climb(income, TAX.province) - TAX.province[0][1] * (local + base) - grossed * dividend.province), tax = federal + province;
-		return { federal, province, tax, cpp, income, left: self + salary + dividends - tax - cpp };
-	}
 	// The business's part, on top of a salary from a job. CPP already paid at the job uses up some of the room
 	function withJob(profit, job) {
 		if (!job) { const one = sole(profit); return { ...one, next: nextOf(at => { const { tax, cpp } = sole(at); return tax + cpp; }, profit) }; }

@@ -36,6 +36,7 @@ Live at **[raiwet.ca/guides](https://raiwet.ca/guides/)**, served by GitHub Page
 | [Metamorphic Guide](https://raiwet.ca/guides/metamorphic/) | [about/metamorphic.md](about/metamorphic.md) |
 | [Mineralogy Guide](https://raiwet.ca/guides/mineralogy/) | [about/mineralogy.md](about/mineralogy.md) |
 | [Mining Finance Guide](https://raiwet.ca/guides/mining-finance/) | [about/mining-finance.md](about/mining-finance.md) |
+| [Personal Finance Guide](https://raiwet.ca/guides/personal-finance/) | [about/personal-finance.md](about/personal-finance.md) |
 | [Petroleum Geology Guide](https://raiwet.ca/guides/petroleum-geology/) | [about/petroleum-geology.md](about/petroleum-geology.md) |
 | [Philosophy Guide](https://raiwet.ca/guides/philosophy/) | [about/philosophy.md](about/philosophy.md) |
 | [Physics Guide](https://raiwet.ca/guides/physics/) | [about/physics.md](about/physics.md) |
@@ -55,9 +56,10 @@ Live at **[raiwet.ca/guides](https://raiwet.ca/guides/)**, served by GitHub Page
 | `docs/index.html` | The list of guides |
 | `docs/assets/js/guides.js` | What's on that list. Add a new guide here |
 | `docs/assets/js/rocks.js`, `docs/assets/css/rocks.css` | Draws rock and beds the way geologists do. Shared by the Drilling and Core Logging, Geology, Hydrogeology, Igneous, Sedimentary, Metamorphic, Petroleum Geology, Sequence Stratigraphy and Well-Site Guides |
-| `docs/assets/js/amounts.js` | Reads big typed numbers, where a comma is for thousands. Shared by the Drill Planning, Hydrogeology, Maps and GIS, Resource Estimation, Small Business and Well-Site Guides |
+| `docs/assets/js/amounts.js` | Reads big typed numbers, where a comma is for thousands. Shared by the Drill Planning, Hydrogeology, Maps and GIS, Personal Finance, Resource Estimation, Small Business and Well-Site Guides |
 | `docs/assets/js/geometry.js` | The maths of planes, lines and core. Shared by the Structure and Drill Planning Guides |
-| `docs/assets/js/dollars.js`, `docs/assets/css/dollars.css` | Draws money: who has what share, and what’s added and taken off. Shared by the Mining Finance and Small Business Guides |
+| `docs/assets/js/dollars.js`, `docs/assets/css/dollars.css` | Draws money: who has what share, and what’s added and taken off. Shared by the Mining Finance, Personal Finance and Small Business Guides |
+| `docs/assets/js/taxes.js` | Income tax, CPP and EI for one person in Saskatchewan. Its rates change every January. Shared by the Personal Finance and Small Business Guides |
 | `docs/assets/js/heat.js` | How a dyke or sill cools, and heats what’s beside it. Shared by the Igneous and Metamorphic Guides |
 | `docs/assets/js/time.js`, `docs/assets/css/time.css` | The time chart: every age, its colours, and its drawings. Shared by the Geology, Geologic Time, Fossils and Dinosaurs Guides. When the world’s chart changes, change it here |
 | `docs/<guide>/` | One guide: its page, styles, scripts and icons. The folder's name is its address |

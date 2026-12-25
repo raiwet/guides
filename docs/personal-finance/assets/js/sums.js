@@ -1,0 +1,80 @@
+// The sums. Nothing here touches the page. Rates are typed the way people say them: 5 is 5% a year.
+//   take       a year's pay, and what's taken off it (a job in Saskatchewan)
+//   refund     the tax an RRSP or FHSA deposit saves
+//   grow       savings with something added every month: [{ year, value, put }]
+//   real       what an amount will be worth in today's money
+//   payment    what a loan costs each month            payoff   how long it takes at so much a month
+//   card       paying a card's minimum, month by month
+//   debts      several debts, paid off in some order
+//   mortgage   its payment, and what's owed each year. By law, fixed mortgages count interest twice a year
+//   buy        the cash and mortgage to buy a home      afford   the most a lender would likely allow
+//   shelter    TFSA or RRSP, from the same money out of your pocket
+//   deposit, outRate   an RRSP deposit that costs so much after its refund, and the tax on it later
+//   room       TFSA room by the year you turned 18
+//   fees       the same savings with two different fees
+//   cpp        starting CPP early or late               evens    the age when waiting comes out ahead
+//   last       how long savings last                    nest     how much it takes
+//   estate     who gets what with no will, in Saskatchewan
+//   rent       renting or buying, after some years
+const Sums = (function () {
+	const { TAX, ROOM, HOME, PENSION, SPOUSE, PROBATE, YEAR } = Rules, { personal } = Taxes, clamp = (value, low, high) => Math.min(high, Math.max(low, value));
+	const monthly = rate => (1 + rate / 100) ** (1 / 12) - 1;  // a yearly return, as a month's
+
+	function take(salary, off = 0) { const one = personal({ salary, off, ei: true }), next = personal({ salary: salary + 100, off, ei: true }); return { ...one, salary, saved: off, left: one.left - off, next: (salary + 100 - next.left - (salary - one.left)) / 100, tax100: (next.tax - one.tax) / 100 }; }
+	const refund = (income, put) => personal({ salary: income, ei: true }).tax - personal({ salary: income, off: put, ei: true }).tax;
+	const extra = (income, more) => personal({ salary: income, other: more, ei: true }).tax - personal({ salary: income, ei: true }).tax;
+
+	function grow({ start = 0, each = 0, rate, years }) { const step = 1 + monthly(rate), list = [{ year: 0, value: start, put: start }]; let value = start; for (let year = 1; year <= years; year++) { for (let i = 0; i < 12; i++) value = value * step + each; list.push({ year, value, put: start + each * 12 * year }); } return list; }
+	const real = (value, years, inflation) => value / (1 + inflation / 100) ** years, needed = ({ goal, start = 0, rate, years }) => { const step = monthly(rate), many = years * 12, left = goal - start * (1 + step) ** many; return step ? left * step / ((1 + step) ** many - 1) : left / many; };
+
+	const payment = ({ owe, rate, months }) => { const step = rate / 1200; return step ? owe * step / (1 - (1 + step) ** -months) : owe / months; };
+	// null if the payment never gets ahead of the interest
+	function payoff({ owe, rate, each }) { const step = rate / 1200; if (each <= owe * step) return null; const months = step ? -Math.log(1 - owe * step / each) / Math.log(1 + step) : owe / each; const whole = Math.ceil(months - 1e-9); let left = owe, paid = 0; for (let i = 0; i < whole; i++) { left *= 1 + step; const now = Math.min(each, left); left -= now; paid += now; } return { months: whole, paid, interest: paid - owe }; }
+	// The least a card asks for: a share of what's owed, or a floor, whichever's more
+	function card({ owe, rate, share = 3, floor = 10 }) { let left = owe, paid = 0, months = 0; const list = [owe]; while (left > 0.005 && months < 1200) { left *= 1 + rate / 1200; const now = Math.min(left, Math.max(floor, left * share / 100)); left -= now; paid += now; months++; if (months % 12 === 0) list.push(left); } return { months, paid, interest: paid - owe, first: Math.min(owe, Math.max(floor, owe * (1 + rate / 1200) * share / 100)), list, ends: left <= 0.005 }; }
+	// list: [{ name, owe, rate, least }]. order is 'rate' (dearest first) or 'size' (smallest first). spend is for all of them
+	function debts(list, spend, order) {
+		const all = list.map(one => ({ ...one, left: one.owe, done: 0 })), line = [...all].sort((a, b) => order === 'size' ? a.owe - b.owe || b.rate - a.rate : b.rate - a.rate || a.owe - b.owe), graph = [all.reduce((sum, { owe }) => sum + owe, 0)]; let months = 0, paid = 0;
+		if (spend < list.reduce((sum, { least }) => sum + least, 0) - 0.005) return null;
+		while (all.some(({ left }) => left > 0.005)) {
+			if (++months > 1200) return null;
+			let have = spend; for (const one of all) { one.left *= 1 + one.rate / 1200; const now = Math.min(one.left, one.least); one.left -= now; have -= now; paid += now; }
+			for (const one of line) { const now = Math.min(one.left, Math.max(0, have)); one.left -= now; have -= now; paid += now; if (one.left <= 0.005 && !one.done) { one.left = 0; one.done = months; } }
+			graph.push(all.reduce((sum, { left }) => sum + left, 0));
+		}
+		return { months, paid, interest: paid - graph[0], order: line.map(({ name, done }) => ({ name, done })), graph };
+	}
+
+	const twice = rate => (1 + rate / 200) ** (1 / 6) - 1;
+	function mortgage({ owe, rate, years, extra: more = 0 }) { const step = twice(rate), many = years * 12, base = step ? owe * step / (1 - (1 + step) ** -many) : owe / many, each = base + more, list = [{ year: 0, left: owe }]; let left = owe, interest = 0, months = 0; while (left > 0.005 && months < many + 1) { const cost = left * step, now = Math.min(left + cost, each); left += cost - now; interest += cost; months++; if (months % 12 === 0 || left <= 0.005) list.push({ year: months / 12, left: Math.max(0, left) }); } return { base, each, interest, months, list, first: { interest: owe * step, principal: each - owe * step } }; }
+	const least = price => price >= HOME.limit ? price * HOME.plain : price * HOME.low + Math.max(0, price - HOME.first) * (HOME.next - HOME.low);
+	function buy({ price, down, years = 25, other = 0 }) { const need = least(price), loan = price - down, share = loan / price, rate = share <= 0.8 + 1e-9 ? 0 : HOME.premium.find(([to]) => share <= to + 1e-9)?.[1] ?? null, premium = rate === null ? null : loan * (rate + (rate && years > 25 ? HOME.longer : 0)); return { need, enough: down >= need - 0.005, loan, share, rate, premium, pst: (premium ?? 0) * HOME.pst, title: price * HOME.title, owe: loan + (premium ?? 0), cash: down + (premium ?? 0) * HOME.pst + price * HOME.title + other }; }
+	// Housing may take 39% of pay before tax, and all debts 44%. bills is property tax and heat, a month
+	function afford({ income, down, owing = 0, bills = 500, rate, years = 25 }) {
+		const test = Math.max(rate + HOME.extra * 100, HOME.floor * 100), month = income / 12, each = Math.min(month * HOME.housing - bills, month * HOME.debts - bills - owing), step = twice(test), loan = Math.max(0, each) * (1 - (1 + step) ** (-years * 12)) / step;
+		let low = 0, high = 5e6; for (let i = 0; i < 60; i++) { const price = (low + high) / 2, one = buy({ price, down: Math.min(down, price), years }); if (one.enough && one.premium !== null && one.owe <= loan) low = price; else high = price; }
+		return { test, each, loan, price: low, held: down < least(low) * 1.001 && buy({ price: low, down: Math.min(down, low), years }).owe < loan * 0.995 ? 'down' : month * HOME.housing - bills <= month * HOME.debts - bills - owing ? 'housing' : 'debts' };
+	}
+
+	// now and later are tax rates in %. The RRSP side starts with more, since its refund goes in too
+	function shelter({ put, now, later, rate, years }) { const times = (1 + rate / 100) ** years, tfsa = put * times, start = put / (1 - now / 100), rrsp = start * times * (1 - later / 100); return { tfsa, rrsp, start, spent: put * times * (1 - later / 100) }; }
+	// The RRSP deposit that costs just put after the tax it saves, and the tax on a little more coming out on top of a later income
+	function deposit(income, put) { let low = put, high = put * 2.2; for (let i = 0; i < 60; i++) { const middle = (low + high) / 2; if (middle - refund(income, middle) < put) low = middle; else high = middle; } return (low + high) / 2; }
+	const outRate = income => (personal({ other: income + 1000 }).tax - personal({ other: income }).tax) / 1000;
+	const room = (adult, year = YEAR) => Object.entries(ROOM.tfsa).reduce((sum, [at, limit]) => sum + (Number(at) >= adult && Number(at) <= year ? limit : 0), 0);
+	const fees = ({ start = 0, each = 0, rate, years, low, high }) => { const [cheap, dear] = [low, high].map(fee => grow({ start, each, rate: rate - fee, years })); return { cheap, dear, lost: cheap.at(-1).value - dear.at(-1).value }; };
+
+	const cpp = (full, age) => full * (1 + (age < 65 ? -PENSION.cpp.early : PENSION.cpp.late) * Math.abs(age - 65) * 12), oas = (full, age) => full * (1 + PENSION.oas.late * Math.max(0, age - 65) * 12);
+	const evens = (early, first, late, second) => (second * late - first * early) / (second - first);  // the age when both have paid the same
+	const total = (each, from, until) => Math.max(0, until - from) * 12 * each;
+	// spend is a year, in today's money, and rate is after inflation
+	function last({ have, spend, rate }) { const step = 1 + rate / 100, list = [{ year: 0, left: have }]; let left = have; for (let year = 1; year <= 60; year++) { left = (left - spend) * step; if (left <= 0) { const before = list.at(-1).left; return { years: year - 1 + clamp(before / spend, 0, 1), list: [...list, { year, left: 0 }] }; } list.push({ year, left }); } return { years: null, list }; }
+	const nest = ({ spend, rate, years }) => rate ? spend * (1 - (1 + rate / 100) ** -years) / (rate / 100) * (1 + rate / 100) : spend * years;
+
+	// kids: 'none', 'ours' (all of them are the spouse's too) or 'mine' (at least one isn't)
+	function estate({ worth, spouse, kids, many = 2 }) { if (!spouse) return kids === 'none' ? [['Your parents, then brothers and sisters', worth]] : [['Your children, split evenly', worth]]; if (kids !== 'mine') return [['Your spouse', worth]]; const first = Math.min(worth, SPOUSE), rest = worth - first, share = many === 1 ? 1 / 2 : 1 / 3; return [['Your spouse', first + rest * share], [many === 1 ? 'Your child' : 'Your children, split evenly', rest * (1 - share)]]; }
+	const probate = worth => Math.ceil(worth / 1000) * PROBATE;
+	// What you'd have after some years: the home less what's owed and the cost to sell, or the savings from renting
+	function rent({ price, down, rate, years, month, keep = 0.02, up, earn, rise = 2.5, sell = 0.05 }) { const one = buy({ price, down }), loan = mortgage({ owe: one.owe, rate, years: 25 }); let invest = one.cash, home = price, owe = one.owe, rents = month, side = 0; for (let year = 1; year <= years; year++) { const own = loan.base * 12 + home * keep, gap = own - rents * 12; for (let i = 0; i < 12; i++) { invest = invest * (1 + monthly(earn)) + Math.max(0, gap) / 12; side = side * (1 + monthly(earn)) + Math.max(0, -gap) / 12; } home *= 1 + up / 100; rents *= 1 + rise / 100; owe = loan.list[year]?.left ?? 0; } return { own: home * (1 - sell) - owe + side, rent: invest, home, owe, each: loan.base, first: loan.base + price * keep / 12 }; }
+	return { monthly, take, refund, extra, grow, real, needed, payment, payoff, card, debts, mortgage, least, buy, afford, shelter, deposit, outRate, room, fees, cpp, oas, evens, total, last, nest, estate, probate, rent, TAX };
+})();

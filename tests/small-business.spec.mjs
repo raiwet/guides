@@ -3,7 +3,7 @@ import { test, expect } from './.site/tests/kit/common.mjs';
 import { load, guideTests, tool, type, pick } from './.site/tests/kit/guide.mjs';
 
 const DOCS = '../docs/small-business';
-const made = await load(['../../../assets/js/dollars', 'rules', 'sums', 'figures', 'practice', 'explorers', 'lessons'], 'Dollars, Rules, Sums, Figures, Practice, Explorers, Lessons', DOCS), { Rules, Sums } = made;
+const made = await load(['../../../assets/js/dollars', '../../../assets/js/taxes', 'rules', 'sums', 'figures', 'practice', 'explorers', 'lessons'], 'Dollars, Rules, Sums, Figures, Practice, Explorers, Lessons', DOCS), { Rules, Sums } = made;
 const TOOLS = ['compare', 'real', 'rate', 'invoice', 'aside', 'quick', 'cash', 'even', 'share', 'dates', 'terms'];
 guideTests({ name: 'Small Business Guide', docs: DOCS, made, tools: TOOLS, examples: TOOLS.filter(name => !['real', 'dates', 'terms'].includes(name)) });
 

@@ -39,12 +39,13 @@ The lessons, practice and tabs work the same way in every guide. That part is sh
 
 ## Keeping it current
 
-Nearly all of it changes on January 1. Everything's in `rules.js`; the tests hold the 2027 rates, so they need changing too. Look each one up, and don't go from memory.
+Nearly all of it changes on January 1. Personal tax and CPP are in the shared `docs/assets/js/taxes.js`, which the Personal Finance Guide uses too, and the rest is in `rules.js`; the tests hold the 2027 rates, so they need changing too. Look each one up, and don't go from memory.
 
 - Each December: tax brackets, basic amounts, CPP rates and ceilings, and kilometre rates
 - Each spring, after the budgets: corporate tax rates, PST, and what new equipment can be written off in its first year
 - Registry fees in Saskatchewan (a new table came out in April 2026), so the guide gives only rough amounts
 - APEGS: whether Permission to Consult is fully gone, and the certificate for sole proprietors
+- **Proposed, and not law as of December 2026:** one May 15 date to file and pay, first for 2027 taxes, and a $7,500 limit for instalments from 2028. If it passes, change `dates` in `sums.js`, `INSTALMENT` in `rules.js`, and the lessons `tax` and `year`
 - WCB rates and its highest insurable earnings
 
 ## What it keeps

@@ -146,6 +146,7 @@ const Lessons = (function () {
 				{ text: 'Only the money <b>inside</b> a bracket is taxed at its rate. Going into a higher one never leaves you with less. In Saskatchewan, federal and provincial together go from 24.5% to 47.5%.' },
 				{ heading: 'When' },
 				{ list: ['<b>April 30:</b> the money', '<b>June 15:</b> the return, if you or your spouse are self-employed', `<b>March 15, June 15, September 15, December 15:</b> instalments, once you’ve owed over ${dollars(INSTALMENT)} this year and in one of the last two`] },
+				{ text: 'The November 2026 federal budget proposed <b>one date for everyone, May 15</b>, to file and to pay. It would start with 2027 taxes, so in spring 2028. The $3,000 for instalments would go up to $7,500 from 2028. Neither was law as of December 2026.' },
 				{ text: 'The first year feels great, as there are no instalments. Then in the second spring you may pay <b>all of last year and part of this one</b> within weeks. Be ready for it.' },
 			], check: { ask: 'It’s your first year on your own. No one’s asked you for any tax by December. What’s going on?', choices: [['It’s all coming, on April 30', true, 'Be sure it’s sitting in that other account.'], ['You don’t owe any', false, 'You do. Nobody’s sent a reminder yet.'], ['They’ve forgotten you', false, 'They haven’t.']] }, practice: ['aside'], tool: 'aside' },
 			{ id: 'write', title: 'What you can write off', about: 'Costs of earning money, and only those', parts: [
@@ -181,7 +182,7 @@ const Lessons = (function () {
 				{ list: ['A <b>cushion</b> for slow months', '<b>Equipment</b>', 'Taking it out in a <b>low year</b>: parental leave, a slump, going back to school, or retiring', 'Investing it, with care'] },
 				{ heading: 'The catches' },
 				{ list: ['<b>Investment income</b> inside a company is taxed at about <b>50%</b> at first. Some comes back when it pays you dividends', 'Over <b>$50,000 a year</b> of it starts to take away your low rate', 'It’s <b>in the business</b>. If the business is sued, so is your savings account. Some people use a second, <b>holding</b> company for this', 'Paying a <b>spouse or child</b> dividends to split income rarely works now. The rules are strict. Pay them a fair wage for real work'] },
-				{ text: 'Fill your own <b>TFSA and RRSP</b> first? For many people, yes. It depends on your numbers, so ask someone who can see them.' },
+				{ text: 'Fill your own <b>TFSA and RRSP</b> first? For many people, yes. It depends on your numbers, so ask someone who can see them. How each one works is in the <a href="/guides/personal-finance/">Personal Finance Guide</a>.' },
 				{ text: 'And if you ever sell the <b>shares</b> of a company that qualifies, a lifetime exemption can make a large gain tax-free: <b>$1.25 million</b>, as of 2026. For a one-person consultancy there’s often nothing to sell. For a shop, it can matter a great deal.' },
 			], check: { ask: 'Why’s $50,000 left in a company not really a $50,000 nest egg?', choices: [['You’ll owe tax when you take it out', true, 'Think of part of it as already spoken for.'], ['It shrinks each year', false, 'Only by what you spend.'], ['The bank owns it', false, 'The company does.']] }, practice: ['keep'], tool: 'compare' },
 		] },

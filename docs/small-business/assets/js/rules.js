@@ -1,6 +1,6 @@
 // Every rate, limit and date, with the year it's for, and the words. Nothing here touches the page. To bring the guide up
 // to date, change them here: the lessons, problems and tools all read from this. about/small-business.md says what to check.
-//   TAX        personal tax and CPP for YEAR: brackets are [starts at, rate]
+//   TAX        personal tax and CPP for YEAR, from the shared taxes.js. Change them there
 //   COMPANY    corporate tax: small up to a limit, and what a personal services business pays
 //   GST, PST   rates, limits, and the quick method
 //   CAR, KEEP, COURT   kilometres, how long to keep records, small claims
@@ -10,13 +10,7 @@
 //   COVERS     kinds of insurance
 //   WRITE      what can be written off: { id, name, how, note }
 const Rules = (function () {
-	const YEAR = 2027, CHECKED = 'December 2026';
-	const TAX = {
-		federal: [[0, 0.14], [60044, 0.205], [120088, 0.26], [186157, 0.29], [265203, 0.33]], province: [[0, 0.105], [55950, 0.125], [159856, 0.145]],
-		basic: { most: 16879, least: 15214, from: 186157, to: 265203 }, local: 21411, job: 1540,
-		cpp: { free: 3500, top: 76700, second: 87400, base: 0.0475, extra: 0.01, two: 0.04 },
-		dividend: { gross: 0.15, federal: 0.090301, province: 0.02519 },
-	};
+	const { YEAR, CHECKED, TAX } = Taxes;   // personal tax and CPP are in the money guides' shared taxes.js
 	const COMPANY = { small: 0.10, middle: 0.16, general: 0.27, limit: 500000, local: 600000, hired: 0.45, staff: 5 };
 	const GST = { rate: 0.05, small: 30000, days: 29, quick: 0.036, goods: 0.018, credit: 0.01, first: 30000, most: 400000 }, PST = 0.06;
 	const CAR = { first: 0.77, rest: 0.71, after: 5000, most: 40000 }, KEEP = 6, COURT = 50000, SUE = 2, INSTALMENT = 3000;
