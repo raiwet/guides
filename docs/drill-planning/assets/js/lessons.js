@@ -219,6 +219,7 @@ const Lessons = (function () {
 			{ id: 'after', title: 'The hole’s done', about: 'Hits, misses, and what each one’s for', parts: [
 				{ text: 'Go back to your three sentences. What did you predict, and what came up?' },
 				{ explore: 'after', start: { came: 'why' } },
+				{ text: 'How to log the core is in the <a href="/guides/core-logging/">Drilling and Core Logging Guide</a>.' },
 				{ heading: 'After every hole, on one page' },
 				{ list: ['Where it really went', 'What was as you thought, and what wasn’t', 'What it did to your <b>odds</b>', 'What you’d drill next, and why'] },
 				{ text: 'If a miss has you saying “we need to go deeper” every single time, look at that. It might be true once.' },

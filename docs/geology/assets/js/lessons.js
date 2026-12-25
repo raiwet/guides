@@ -141,7 +141,7 @@ const Lessons = (function () {
 				{ text: 'For example: <i>Sandstone, light grey, fine to medium, well sorted, rounded, calcite cement, 15% porosity, patchy brown oil stain.</i>' },
 				{ heading: 'Quick tests' },
 				{ list: ['<b>Dilute acid:</b> limestone fizzes hard. Dolomite barely does, until you powder it.', '<b>Scratch:</b> quartz marks steel. Calcite and dolomite don’t.', '<b>Teeth:</b> silt is gritty, shale is smooth.', '<b>Fingernail:</b> scratches gypsum, not anhydrite.', '<b>Gamma log:</b> shale and potash are high. Clean sand, limestone and plain salt are low.'] },
-				{ text: 'Cuttings come up late and mixed, and salt dissolves on the way. The <a href="/guides/geophysics/">Geophysics Guide</a> has lag and well logs, and the <a href="/mineral-identifier/">Mineral Identifier</a> helps with crystals.' },
+				{ text: 'Cuttings come up late and mixed, and salt dissolves on the way. The <a href="/guides/geophysics/">Geophysics Guide</a> has lag and well logs, and the <a href="/mineral-identifier/">Mineral Identifier</a> helps with crystals. For hard rock core, see the <a href="/guides/core-logging/">Drilling and Core Logging Guide</a>.' },
 			], check: { ask: 'A pale rock doesn’t fizz until you scratch it to powder. What is it?', choices: [['Dolomite', true, 'More surface lets the acid work.'], ['Limestone', false, 'It fizzes right away.'], ['Quartzite', false, 'It never fizzes, and you couldn’t scratch it.']] }, practice: ['chips'] },
 		] },
 		{ title: 'Close to home', lessons: [

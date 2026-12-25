@@ -15,6 +15,7 @@ Live at **[raiwet.ca/guides](https://raiwet.ca/guides/)**, served by GitHub Page
 | [Deposit Guide](https://raiwet.ca/guides/deposit/) | [about/deposit.md](about/deposit.md) |
 | [Dinosaurs Guide](https://raiwet.ca/guides/dinosaurs/) | [about/dinosaurs.md](about/dinosaurs.md) |
 | [Drill Planning and Targeting Guide](https://raiwet.ca/guides/drill-planning/) | [about/drill-planning.md](about/drill-planning.md) |
+| [Drilling and Core Logging Guide](https://raiwet.ca/guides/core-logging/) | [about/core-logging.md](about/core-logging.md) |
 | [Economics Guide](https://raiwet.ca/guides/economics/) | [about/economics.md](about/economics.md) |
 | [Engineering Guide](https://raiwet.ca/guides/engineering/) | [about/engineering.md](about/engineering.md) |
 | [Fossils Guide](https://raiwet.ca/guides/fossils/) | [about/fossils.md](about/fossils.md) |
@@ -51,7 +52,7 @@ Live at **[raiwet.ca/guides](https://raiwet.ca/guides/)**, served by GitHub Page
 | --- | --- |
 | `docs/index.html` | The list of guides |
 | `docs/assets/js/guides.js` | What's on that list. Add a new guide here |
-| `docs/assets/js/rocks.js`, `docs/assets/css/rocks.css` | Draws rock and beds the way geologists do. Shared by the Geology, Igneous, Sedimentary, Metamorphic, Petroleum Geology, Sequence Stratigraphy and Well-Site Guides |
+| `docs/assets/js/rocks.js`, `docs/assets/css/rocks.css` | Draws rock and beds the way geologists do. Shared by the Drilling and Core Logging, Geology, Igneous, Sedimentary, Metamorphic, Petroleum Geology, Sequence Stratigraphy and Well-Site Guides |
 | `docs/assets/js/amounts.js` | Reads big typed numbers, where a comma is for thousands. Shared by the Drill Planning, Resource Estimation, Small Business and Well-Site Guides |
 | `docs/assets/js/geometry.js` | The maths of planes, lines and core. Shared by the Structure and Drill Planning Guides |
 | `docs/assets/js/dollars.js`, `docs/assets/css/dollars.css` | Draws money: who has what share, and what’s added and taken off. Shared by the Mining Finance and Small Business Guides |
