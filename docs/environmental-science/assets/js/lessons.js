@@ -130,6 +130,7 @@ const Lessons = (function () {
 				{ text: 'If the world goes on with today’s policies, Canada’s expected to average about <b>5 °C</b> warmer than in the late 1800s by the end of this century, and maybe from 4 to 7. It’s already warmed 2 °C since 1948. About 1 °C more by 2040 is expected <b>whatever happens</b>. After that, it depends on what everybody does.' },
 				{ text: 'There are real gains here: a longer season, less heating, and some new crops. There are real losses: drought, smoke, heat, and northern ground and ice roads that don’t hold.' },
 				{ text: '<b>Temperature’s surer than rain, and averages are surer than one place in one year.</b> When someone gives you a forecast for 2080, ask for the range.' },
+				{ text: 'What it does to the weather itself, and why it’s like this here to begin with, is in the <a href="/guides/weather/">Weather and Climate Guide</a>.' },
 			], check: { ask: 'It rains more each year, but the soil’s drier in August. How?', choices: [['Heat dries it faster, and more falls in winter and in downpours', true, 'When it falls matters as much as how much.'], ['That can’t happen', false, 'It’s what’s expected for the southern prairies.'], ['Rain’s getting drier', false, 'Close, but no.']] }, practice: ['prairies'] },
 			{ id: 'doing', title: 'What can be done', about: 'Less of it, and getting ready', parts: [
 				{ text: 'There are two jobs. <b>Mitigation</b> is letting out less. <b>Adaptation</b> is getting ready for what’s coming. We need both, as they fix different parts.' },

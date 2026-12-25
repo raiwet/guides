@@ -1,0 +1,12 @@
+/* The tool's own colours. look.js swaps in the site's when you come from raiwet.ca. The drawings' colours are in learn-parts.css. */
+@layer tool {  /* after the shared layers, before states (see tool.css) */
+
+:where(html) { --brand: #1f6f8b; }
+@media (prefers-color-scheme: dark) { :where(html) { --brand: #8fd3ea; } }
+
+/* A temperature box, with a button that puts it above or below zero */
+.flip-row { display: flex; gap: 6px; }
+.flip-row input { flex: 1; min-width: 0; }
+.flip-row .flip { flex: none; width: 46px; padding: 0; font-size: 20px; }
+
+}

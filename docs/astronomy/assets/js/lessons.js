@@ -26,7 +26,7 @@ const Lessons = (function () {
 				{ text: 'We’re <b>closest to the Sun in early January</b>. So it can’t be distance. It’s that the Earth leans, by 23.4°, and always the same way. In June our end leans toward the Sun, and in December, away.' },
 				{ explore: 'tilt', start: { month: 11, lat: '50.45' } },
 				{ text: 'That does two things. The <b>day gets shorter</b>, and the <b>light comes in low</b>, so each beam’s spread over more ground. You’ve seen how long the shadows get.' },
-				{ text: 'The coldest day comes about a month after the shortest one. The ground and air keep losing more than they gain, for a while.' },
+				{ text: 'The coldest day comes about a month after the shortest one. The ground and air keep losing more than they gain, for a while. What the season does to the weather is in the <a href="/guides/weather/">Weather and Climate Guide</a>.' },
 				{ text: 'Over tens of thousands of years, the lean and the orbit both change a little. That’s what <b>paces the ice ages</b>. There’s more on that in the <a href="/guides/environmental-science/">Environmental Science Guide</a>.' },
 			], check: { ask: 'When it’s winter in Regina, what is it in Sydney?', choices: [['Summer', true, 'Their end’s leaning in. If it were distance, we’d have winter together.'], ['Winter too', false, 'It would be, if distance did it.'], ['Always summer there', false, 'It gets down to about 8 °C on July nights.']] }, practice: ['noon', 'season'], tool: 'daylight' },
 			{ id: 'moon', title: 'The Moon’s shapes', about: 'It’s half lit, always', parts: [

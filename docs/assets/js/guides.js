@@ -55,6 +55,7 @@ const guides = [
 	{ name: "Math", folder: "math", group: "science", text: "Learn math from scratch, practise it, and use it: percents, equations, triangles, statistics, calculus and linear algebra." },
 	{ name: "Physics", folder: "physics", group: "science", text: "Learn physics from scratch, practise it, and use it: motion, slopes, pressure, waves, light, circuits and half-lives." },
 	{ name: "Statistics", folder: "statistics", group: "science", text: "Learn statistics from scratch: fair samples, error bars, tests, lines through data, and assay checks. Tools to run the numbers on your own data." },
+	{ name: "Weather and Climate", folder: "weather", group: "science", text: "Why there’s weather, and how to read it: clouds, wind, fronts, storms, blizzards, forecasts, and why Saskatchewan’s like this. With wind chill, frost, storm and airport report tools." },
 
 	// People and ideas
 	{ name: "Ancient Civilizations", folder: "ancient-civilizations", group: "people", text: "Sumer, Egypt, Kush, the Indus, China, Persia, Greece, Rome, the Maya and more: how they lived, what they built, why they ended, and how we know. Tools for old dates, numbers and measures." },

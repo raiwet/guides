@@ -1,0 +1,29 @@
+{
+	"id": "/guides/weather/",
+	"name": "Weather and Climate Guide",
+	"short_name": "Weather",
+	"description": "How weather works, from the ground up and from Saskatchewan: clouds, wind, fronts, storms, blizzards, forecasts and climate. Lessons, practice and tools.",
+	"start_url": "/guides/weather/",
+	"scope": "/guides/weather/",
+	"display": "standalone",
+	"background_color": "#ffffff",
+	"theme_color": "#1f6f8b",
+	"icons": [
+		{
+			"src": "assets/png/icon.png",
+			"sizes": "192x192",
+			"type": "image/png"
+		},
+		{
+			"src": "assets/png/icon-512.png",
+			"sizes": "512x512",
+			"type": "image/png"
+		},
+		{
+			"src": "assets/png/icon-maskable.png",
+			"sizes": "512x512",
+			"type": "image/png",
+			"purpose": "maskable"
+		}
+	]
+}
