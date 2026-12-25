@@ -16,7 +16,7 @@ const groups = [
 const guides = [
 	// The Earth
 	{ name: "Commodity", folder: "commodity", group: "earth", text: "What gets mined and why: how it’s dug up, refined, priced and sold, and what a mine really gets paid. Lessons, practice, and 37 commodities to look up." },
-	{ name: "Deposit", folder: "deposit", group: "earth", text: "How ore deposits form, what each kind looks like, and where each metal comes from. Lessons, practice, and pages to look things up." },
+	{ name: "Deposit", folder: "deposit", group: "earth", text: "How ore deposits form, how to read the rock around them, and where to look next. Lessons, practice, and pages to look things up by deposit or commodity." },
 	{ name: "Dinosaurs", folder: "dinosaurs", group: "earth", text: "What counts as a dinosaur, how they’re related, and how we know their size, speed and colour. Look one up, stand two side by side, and meet Scotty." },
 	{ name: "Drill Planning and Targeting", folder: "drill-planning", group: "earth", text: "Where the next hole goes, and why: chances, ranking, aiming, bending, spacing, rigs, permits, costs, and what to do after a hit or a miss. With tools for the sums." },
 	{ name: "Drilling and Core Logging", folder: "core-logging", group: "earth", text: "How a diamond drill works, and how to log what comes up: recovery, RQD, rock, alteration, veins, sulphides, sampling, density and safety. With tools for the sums." },

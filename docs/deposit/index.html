@@ -8,7 +8,8 @@
 	stops the page from making data requests. Lessons done, scores and what's picked are kept
 	on this device.
 
-	The deposits, commodities and clues are in deposits.js, the sketches in sections.js, the other
+	The deposits, commodities and clues are in deposits.js, the kinds within a kind, Saskatchewan and
+	the words in facts.js, the arithmetic in sums.js, the sketches in sections.js, the other
 	drawings in figures.js, the lessons in lessons.js (and what you play with in them in
 	explorers.js), the problems in practice.js, and the pages to look things up in app.js. The
 	lessons, practice and tabs work the same way in every guide: that's the shared learn.js.
@@ -19,14 +20,14 @@
 		<meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; worker-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
 		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 		<title>Deposit Guide</title>
-		<meta name="description" content="How ore deposits form, what each kind looks like, and where each metal comes from. Lessons, practice, and pages to look things up.">
+		<meta name="description" content="How ore deposits form, how to read the rock around them, and where to look next. Lessons, practice, and pages to look things up by deposit or commodity.">
 		<!-- How the link looks when shared (Teams, Outlook, Messages, LinkedIn…) -->
 		<meta property="og:type" content="website">
 		<meta property="og:site_name" content="Michael Raiwet">
 		<meta property="og:locale" content="en_CA">
 		<meta property="og:url" content="https://raiwet.ca/guides/deposit/">
 		<meta property="og:title" content="Deposit Guide">
-		<meta property="og:description" content="How ore deposits form, what each kind looks like, and where each metal comes from. Lessons, practice, and pages to look things up.">
+		<meta property="og:description" content="How ore deposits form, how to read the rock around them, and where to look next. Lessons, practice, and pages to look things up by deposit or commodity.">
 		<meta property="og:image" content="https://raiwet.ca/guides/deposit/assets/png/share.png">
 		<meta property="og:image:width" content="1200">
 		<meta property="og:image:height" content="630">
@@ -42,6 +43,7 @@
 		<link rel="stylesheet" href="/projects/assets/css/2026-12-23/tool.css">
 		<link rel="stylesheet" href="/projects/assets/css/2026-12-23/popup.css">
 		<link rel="stylesheet" href="/projects/assets/css/2026-12-23/learn.css">  <!-- lessons, practice and tools -->
+		<link rel="stylesheet" href="/projects/assets/css/2026-12-23/learn-parts.css">  <!-- the drawings, shared with other guides -->
 		<script defer src="/projects/assets/js/2026-12-23/popup.js"></script>  <!-- the Guide pop-up -->
 		<link rel="stylesheet" href="assets/css/style.css">
 		<script src="/projects/assets/js/2026-12-23/store.js"></script>  <!-- a second copy of what's saved on this device -->
@@ -104,7 +106,11 @@
 							<li><b>By deposit</b> and <b>By commodity</b> link to each other, and each mineral opens in the <a href="/mineral-identifier/">Mineral Identifier</a>.</li>
 							<li><b>What is it?</b> ranks deposits by the clues you tick. What a deposit is known for counts double. A clue it can’t explain counts against it.</li>
 							<li><b>Compare</b> puts two side by side.</li>
-							<li><b>Metal in it</b> turns size and grade into tonnes, pounds or ounces.</li>
+							<li><b>Kinds within a kind</b>, <b>Alteration</b> and <b>Textures</b> are for narrowing it down.</li>
+							<li><b>What’s nearby</b> and <b>Where’s the next hole?</b> are for what to do about it.</li>
+							<li><b>Metal in it</b>, <b>Size of it</b>, <b>Which is biggest?</b> and <b>Grade, another way</b> do the arithmetic.</li>
+							<li><b>Copper washed down</b>, <b>Lithium from brine</b>, <b>Helium</b> and <b>Diamonds</b> are for one kind each.</li>
+							<li><b>Saskatchewan</b> has a rough map of the province’s deposits.</li>
 						</ul>
 					</section>
 					<section class="part">
@@ -118,7 +124,8 @@
 					<section class="part">
 						<h3>Sizes and grades</h3>
 						<p>They’re typical, not limits, and they show what’s been found and measured, not what’s worth mining today. Mt is a million tonnes.</p>
-						<p>Many are from the Geological Survey of Canada’s synopsis of Canadian deposit types. It’s from 1984, so the ranges are sound, but newer mines work on lower grades. Porphyry copper and lithium pegmatite use newer U.S. Geological Survey numbers.</p>
+						<p>Many are from the Geological Survey of Canada’s synopsis of Canadian deposit types. It’s from 1984, so the ranges are sound, but newer mines work on lower grades. Porphyry copper, lithium pegmatite and graphite use newer U.S. Geological Survey numbers.</p>
+						<p>How far signs reach, and how to sort one kind from another, are rough rules. Use them to think with, not to measure by.</p>
 					</section>
 					<section class="part">
 						<h3>Where it comes from</h3>
@@ -127,10 +134,15 @@
 							<li><b>Which metals go with which:</b> also U.S. Geological Survey Bulletin 1693 (1986)</li>
 							<li><b>Porphyry copper:</b> USGS Open-File Report 2008-1155</li>
 							<li><b>Pegmatites:</b> USGS, 2013 and 2026</li>
+							<li><b>Flake graphite:</b> USGS grade and tonnage data, 2024</li>
+							<li><b>Gold in granite:</b> Hart (2007). <b>Shallow gold:</b> Sillitoe and Hedenquist (2003)</li>
+							<li><b>Rare earths:</b> USGS, 2014 and 2016. <b>Lithium clay:</b> Castor and Henry (2020)</li>
+							<li><b>Helium:</b> the Saskatchewan Geological Survey, with Craig and Lupton’s rate (1976)</li>
 							<li><b>Ordinary rock:</b> Rudnick and Gao (2003)</li>
 							<li><b>Saskatchewan’s deposits:</b> the province’s Mineral Deposits Index and resource map</li>
 						</ul>
-						<p>The rest is standard economic geology, in this tool’s own words. The clues and their weights are its own judgement.</p>
+						<p>The rest is standard economic geology, in this tool’s own words. The clues and their weights are its own judgement, and so is the advice on where to drill next.</p>
+						<p>What’s happening at each Saskatchewan deposit was checked in December 2026.</p>
 					</section>
 					<section class="part">
 						<h3>What it can’t do</h3>
@@ -144,7 +156,11 @@
 				</div>
 			</dialog>
 		</main>
+		<script src="/projects/assets/js/2026-12-23/learn-parts.js"></script>  <!-- what the drawings, problems and tools share with other guides -->
+		<script src="../assets/js/amounts.js"></script>  <!-- shared by the guides -->
 		<script src="assets/js/deposits.js"></script>
+		<script src="assets/js/sums.js"></script>
+		<script src="assets/js/facts.js"></script>
 		<script src="assets/js/sections.js"></script>
 		<script src="assets/js/figures.js"></script>
 		<script src="assets/js/practice.js"></script>

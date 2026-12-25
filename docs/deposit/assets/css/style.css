@@ -5,8 +5,8 @@
 @media (prefers-color-scheme: dark) { :where(html) { --brand: #e6b07a; } }
 
 /* Rocks keep their colours whatever the day's scheme is, so a sketch always reads the same way */
-main.tool { --ore: #e0a526; --ink: #1f1a14; --second: #b5531c; }
-@media (prefers-color-scheme: dark) { main.tool { --second: #f0a070; } }
+main.tool { --ore: #e0a526; --ink: #1f1a14; --second: #1f7a8c; --third: #6a4a9c; }
+@media (prefers-color-scheme: dark) { main.tool { --second: #6cc4d6; --third: #b9a2e6; } }
 .rock { stroke: rgb(0 0 0 / 22%); stroke-width: 0.8; }
 .sediment, .cover { fill: #e3d9bd; }
 .shale { fill: #9aa0a3; }
@@ -57,6 +57,15 @@ main.tool { --ore: #e0a526; --ink: #1f1a14; --second: #b5531c; }
 .rock.ore { fill: var(--ore); stroke: #8a5e08; stroke-width: 1; }
 .stroke { fill: none; stroke-linecap: round; stroke-linejoin: round; }
 .ore-line { stroke: var(--ore); stroke-width: 4; paint-order: stroke; }
+.ore-thin { stroke: var(--ore); stroke-width: 2.2; }
+.quartz-vein { stroke: #fbfaf7; stroke-width: 3.5; }
+.blade { stroke: #fbfaf7; stroke-width: 5; }
+.sliver { stroke: #5f7a62; stroke-width: 1.8; }
+.quartz-white { fill: #fbfaf7; }
+.vug { fill: #6b6157; }
+.ore-dark { fill: #a87812; opacity: 0.55; }
+.town { fill: var(--ink); }
+.pointer-soft { stroke: color-mix(in srgb, var(--text) 45%, var(--bg)); stroke-width: 1.2; }
 .ore-thick { stroke: var(--ore); stroke-width: 8; }
 .fault { stroke: var(--ink); stroke-width: 1.8; stroke-dasharray: 7 4; }
 .dyke { stroke: #f7dfe6; stroke-width: 8; }
@@ -71,23 +80,16 @@ main.tool { --ore: #e0a526; --ink: #1f1a14; --second: #b5531c; }
 .well { stroke: var(--ink); stroke-width: 3; }
 .pointer { stroke: var(--ink); stroke-width: 1; }
 .pointer-end { fill: var(--ink); }
-.spot { fill: var(--second); stroke: var(--bg); stroke-width: 2.5; }
 
-.figure path { stroke-linejoin: round; }
-.figure text { fill: var(--text-muted); font-size: 12px; text-anchor: middle; }
 .figure .section-word { fill: var(--ink); stroke: rgb(255 255 255 / 78%); stroke-width: 3; paint-order: stroke; font-size: 12px; font-weight: 600; }
-.figure .at-start { text-anchor: start; }
-.figure .at-end, .figure .axis-left { text-anchor: end; }
-.figure .bar-name { fill: var(--text); font-size: 13px; }
-.figure .bar-value { fill: var(--text); font-size: 13px; font-weight: 700; text-anchor: start; }
+/* What the drawings share with other guides is in learn-parts.css */
+.figure .axis-left { text-anchor: end; }
 .figure .figure-note-over { fill: var(--text); stroke: var(--bg); stroke-width: 3.5; paint-order: stroke; font-size: 11px; }
 .figure .depth-name { fill: var(--text); font-size: 11px; font-weight: 600; }
 .figure .depth-name-in { fill: var(--brand-ink); }
 .bar { fill: var(--brand); }
 .bar-faint { fill: color-mix(in srgb, var(--brand) 28%, var(--bg)); }
-.grid { stroke: color-mix(in srgb, var(--text) 14%, var(--bg)); stroke-width: 1; }
 .ground { stroke: var(--text); stroke-width: 2; }
-.marker { stroke: var(--second); stroke-width: 2; stroke-dasharray: 5 4; }
 .known { fill: color-mix(in srgb, var(--brand) 65%, var(--bg)); stroke: var(--bg); stroke-width: 1.4; }
 .same-metal { stroke: var(--second); stroke-width: 1.6; stroke-dasharray: 5 4; }
 
@@ -110,6 +112,7 @@ main.tool { --ore: #e0a526; --ink: #1f1a14; --second: #b5531c; }
 #tool-answer { scroll-margin-top: calc(var(--pin-h, 4rem) + 1rem); }
 @media (min-width: 960px) { #see-fits { display: none; } }  /* the answer is beside the list there */
 .guess { padding: 0.9rem 0; border-top: 1px solid var(--pill-bg); }
+.tool .guess h3 { margin: 0; font-size: 1.12rem; }
 .guess p { margin: 0.2rem 0 0; }
 .tool .guess .link { font-size: 1.12rem; font-weight: 700; text-align: left; }
 .compare-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; overflow-wrap: break-word; }
