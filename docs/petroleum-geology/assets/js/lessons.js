@@ -104,7 +104,7 @@ const Lessons = (function () {
 				{ text: 'You aren’t in charge of well control. But you’re watching the same screens, and you may see it first. <b>Say so right away, even if you’re not sure.</b> Nobody minds a false alarm.' },
 			], check: { ask: 'You’re watching the screens, and the tanks have gone up by 1 m³ with nobody adding mud. What do you do?', choices: [['Tell the driller now', true, 'Seconds count, and it costs nothing to be wrong.'], ['Watch for ten minutes to be sure', false, 'A kick grows as it rises. Those ten minutes matter.'], ['Write it in your report', false, 'Later. Tell someone first.']] }, practice: ['mud', 'kick'], tool: 'pressure' },
 			{ id: 'cuttings', title: 'Cuttings and shows', about: 'Reading what comes over the shaker', parts: [
-				{ text: 'Every few metres, someone catches a bag of cuttings. You wash them, look under the microscope, and write down what’s there: rock, colour, grain, cement, holes, and any oil.' },
+				{ text: 'Every few metres, someone catches a bag of cuttings. You wash them, look under the microscope, and write down what’s there: rock, colour, grain, cement, holes, and any oil. The <a href="/guides/well-site/">Well-Site Guide</a> goes through the whole job.' },
 				{ heading: 'A good order' },
 				{ list: ['<b>Rock and its share:</b> “sandstone 70%, shale 30%”', '<b>Colour, grain size, sorting, roundness</b>', '<b>What holds it together</b>, and how hard it is', '<b>Holes:</b> how much, and what kind', '<b>Stain, glow and cut</b>'] },
 				{ text: 'Put the bag’s depth on it <b>after taking off the lag</b>. The <a href="/guides/geophysics/">Geophysics Guide</a> covers that.' },

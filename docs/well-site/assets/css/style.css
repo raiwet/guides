@@ -1,0 +1,16 @@
+/* The tool's own colours. look.js swaps in the site's when you come from raiwet.ca. The drawings' colours are in learn-parts.css, and the rocks' in the guides' rocks.css. */
+@layer tool {  /* after the shared layers, before states (see tool.css) */
+
+:where(html) { --brand: #17605c; }
+@media (prefers-color-scheme: dark) { :where(html) { --brand: #7fd6cd; } }
+:where(html) { --mud: #a9824f; }
+
+/* Chips in a tray, the well, and what's around it */
+.chip { stroke: #3a332a; stroke-width: 0.8; } .tray { fill: #f6f3ec; stroke: #8a8272; stroke-width: 1.5; }
+.chip-steel { fill: #7d8b99; } .chip-cement { fill: #c9ccc6; } .chip-fibre { fill: #b98a4e; }
+.hole { fill: #d9c6a5; } .steel { fill: #6f7b86; } .casing { fill: none; stroke: #4c5660; stroke-width: 3; }
+.mud-down { stroke: #2f6fa8; stroke-width: 2.4; fill: none; } .mud-up { stroke: #8a5a1f; stroke-width: 2.4; fill: none; }
+.well { fill: none; stroke: #17120c; stroke-width: 3.6; stroke-linecap: round; stroke-linejoin: round; } .well-halo { fill: none; stroke: #ffffff; stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; opacity: 0.85; }
+.bit { fill: #d8432b; stroke: #ffffff; stroke-width: 1.5; }
+.track { fill: none; stroke: var(--line, #8a8272); stroke-width: 1; }
+}
