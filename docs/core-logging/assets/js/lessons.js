@@ -130,7 +130,7 @@ const Lessons = (function () {
 				{ text: 'You’re about to spend millions on numbers from a building you’ve never seen. So check them.' },
 				{ explore: 'check', start: { kind: 'blank' } },
 				{ list: ['About <b>one in twenty</b> of each is common. More for a small program', 'Same bags, next number in line. The lab <b>shouldn’t be able to tell</b>', 'Standards that look like your rock, at the grades you care about', 'Write down <b>what counts as a fail</b> before the results come', 'Look at them <b>the day they arrive</b>, not at the end of the season'] },
-				{ text: 'The <a href="/guides/geochemistry/">Geochemistry Guide</a> has a tool that reads your standards, blanks and duplicates, and flags the bad ones.' },
+				{ text: 'The <a href="/guides/geochemistry/">Geochemistry Guide</a> has a tool that reads your standards, blanks and duplicates, and flags the bad ones. The <a href="/guides/qaqc/">QA/QC Guide</a> has all of it, from planning the checks to writing them up.' },
 			], check: { ask: 'A batch has a failed standard, and the best assays of the year. What do you do?', choices: [['Run it again before anyone hears a number', true, 'If it’s real, it’ll be there next week.'], ['Announce it, with a note', false, 'You’d be announcing something you know might be wrong.'], ['Drop the standard', false, 'That’s how careers end.']] }, practice: ['check', 'batch'], tool: 'samples' },
 			{ id: 'density', title: 'Weighing it', about: 'Two weights, and one trick for holes', parts: [
 				{ text: 'Weigh a dry piece of core. Then hang it in water, and weigh it again. <b>Density = dry ÷ (dry − wet).</b>' },

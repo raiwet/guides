@@ -49,7 +49,7 @@ const Lessons = (function () {
 			], check: { ask: 'A hole’s survey shows 85° at 100 m, 58° at 130 m and 84° at 160 m. What happened?', choices: [['The middle reading’s wrong', true, 'Rods can’t bend 27° and back in 60 m.'], ['The hole curved', false, 'Not like that. It would have broken.'], ['It hit ore', false, 'Magnetic ore can fool a compass. The hole still didn’t bend.']] }, practice: ['place'] },
 			{ id: 'quality', title: 'Are the assays any good?', about: 'Checks, twins, lost core and old holes', parts: [
 				{ list: ['<b>Blanks</b> catch dirt carried from one sample to the next', '<b>Standards</b> catch a lab that reads high or low', '<b>Duplicates</b> show how well a result repeats'] },
-				{ text: 'The Geochemistry Guide has a lesson and a tool on <a href="/guides/geochemistry/">reading them</a>. For an estimate, what matters most is <b>bias</b>: always high, or always low. Scatter averages out. <b>Bias goes straight to the ounces.</b>' },
+				{ text: 'The <a href="/guides/qaqc/">QA/QC Guide</a> covers all of it. For an estimate, what matters most is <b>bias</b>: always high, or always low. Scatter averages out. <b>Bias goes straight to the ounces.</b>' },
 				{ heading: 'Lost core' },
 				{ text: 'Plot grade against recovery. If grade changes as recovery drops, you’re washing something away, and you can’t trust those samples.' },
 				{ heading: 'Old holes' },

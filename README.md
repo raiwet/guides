@@ -41,6 +41,7 @@ Live at **[raiwet.ca/guides](https://raiwet.ca/guides/)**, served by GitHub Page
 | [Philosophy Guide](https://raiwet.ca/guides/philosophy/) | [about/philosophy.md](about/philosophy.md) |
 | [Physics Guide](https://raiwet.ca/guides/physics/) | [about/physics.md](about/physics.md) |
 | [Political Science Guide](https://raiwet.ca/guides/political-science/) | [about/political-science.md](about/political-science.md) |
+| [QA/QC Guide](https://raiwet.ca/guides/qaqc/) | [about/qaqc.md](about/qaqc.md) |
 | [Resource Estimation Guide](https://raiwet.ca/guides/resource-estimation/) | [about/resource-estimation.md](about/resource-estimation.md) |
 | [Sedimentary Guide](https://raiwet.ca/guides/sedimentary/) | [about/sedimentary.md](about/sedimentary.md) |
 | [Sequence Stratigraphy Guide](https://raiwet.ca/guides/sequence-stratigraphy/) | [about/sequence-stratigraphy.md](about/sequence-stratigraphy.md) |
@@ -56,7 +57,7 @@ Live at **[raiwet.ca/guides](https://raiwet.ca/guides/)**, served by GitHub Page
 | `docs/index.html` | The list of guides |
 | `docs/assets/js/guides.js` | What's on that list. Add a new guide here |
 | `docs/assets/js/rocks.js`, `docs/assets/css/rocks.css` | Draws rock and beds the way geologists do. Shared by the Drilling and Core Logging, Geology, Hydrogeology, Igneous, Sedimentary, Metamorphic, Petroleum Geology, Sequence Stratigraphy and Well-Site Guides |
-| `docs/assets/js/amounts.js` | Reads big typed numbers, where a comma is for thousands. Shared by the Drill Planning, Hydrogeology, Maps and GIS, Personal Finance, Resource Estimation, Small Business and Well-Site Guides |
+| `docs/assets/js/amounts.js` | Reads big typed numbers, where a comma is for thousands. Shared by the Drill Planning, Hydrogeology, Maps and GIS, Personal Finance, QA/QC, Resource Estimation, Small Business and Well-Site Guides |
 | `docs/assets/js/geometry.js` | The maths of planes, lines and core. Shared by the Structure and Drill Planning Guides |
 | `docs/assets/js/dollars.js`, `docs/assets/css/dollars.css` | Draws money: who has what share, and what’s added and taken off. Shared by the Mining Finance, Personal Finance and Small Business Guides |
 | `docs/assets/js/taxes.js` | Income tax, CPP and EI for one person in Saskatchewan. Its rates change every January. Shared by the Personal Finance and Small Business Guides |

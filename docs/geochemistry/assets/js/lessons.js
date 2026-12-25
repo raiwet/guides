@@ -58,6 +58,7 @@ const Lessons = (function () {
 				{ list: ['<b>Past 3 on either side: it fails.</b>', '<b>Two in a row past 2, on the same side: that fails too.</b>', '<b>Nearly all on one side:</b> nothing failed, but the lab leans. Ask.'] },
 				{ text: 'When one fails, don\u2019t just drop it. The ordinary samples around it went through the same furnace, so <b>get those redone</b>. First, though, check for a mix-up: if it reads exactly like one of your other standards, somebody grabbed the wrong packet.' },
 				{ text: 'Put a blank <b>right after</b> the best-looking sample, not in a random spot. That\u2019s where dirt from the crusher would show.' },
+				{ text: 'There\u2019s a whole guide on this: how many to send, which to buy, what to do when one fails, and how to write it up. See the <a href="/guides/qaqc/">QA/QC Guide</a>.' },
 			], check: { ask: 'A blank placed after a 60 g/t sample comes back at 0.4 g/t. What happened?', choices: [['Some of the rich sample got into it', true, 'The crusher wasn\u2019t cleaned well enough. Whatever comes after a rich sample is in doubt.'], ['The lab reads everything high', false, 'You\u2019d see that in the standards.'], ['The blank has gold in it', false, 'Possible, but check how the other blanks did. The timing points at the 60.'], ['Nothing: 0.4 is small', false, 'It\u2019s 0.4 where there should be none. The next real sample would get it too.']] }, practice: ['control'], tool: 'checks' },
 		] },
 		{ title: 'Why elements go where they go', lessons: [

@@ -1,0 +1,18 @@
+/* The tool's own colours. look.js swaps in the site's when you come from raiwet.ca. The drawings' colours are in learn-parts.css. */
+@layer tool {  /* after the shared layers, before states (see tool.css) */
+
+:where(html) { --brand: #8a3d5e; }
+@media (prefers-color-scheme: dark) { :where(html) { --brand: #f2b3cd; } }
+
+.band-1 { fill: color-mix(in srgb, var(--brand) 16%, var(--bg)); }
+.band-2 { fill: color-mix(in srgb, var(--brand) 8%, var(--bg)); }
+.band-line { stroke: color-mix(in srgb, var(--brand) 45%, var(--bg)); stroke-width: 1; stroke-dasharray: 4 3; }
+.joined { stroke: color-mix(in srgb, var(--text) 40%, var(--bg)); stroke-width: 1.3; }
+.ring { fill: none; stroke: color-mix(in srgb, var(--text) 35%, var(--bg)); stroke-width: 1.2; }
+.bag { fill: color-mix(in srgb, var(--text) 9%, var(--bg)); stroke: color-mix(in srgb, var(--text) 30%, var(--bg)); stroke-width: 1; }
+.bag-again { fill: color-mix(in srgb, var(--second) 28%, var(--bg)); stroke: var(--second); stroke-width: 1.4; }
+.bag-check { fill: var(--brand); }
+.bag-failed { fill: var(--second); }
+.figure .on-bag { fill: var(--brand-ink); font-weight: 700; font-size: 11px; }
+.pair-dot { fill: var(--brand); fill-opacity: 0.75; stroke: var(--bg); stroke-width: 1; }
+}
