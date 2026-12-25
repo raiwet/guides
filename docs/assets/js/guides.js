@@ -2,6 +2,7 @@
 //
 // groups: one line per group, in the order shown.
 // guides: one line per guide, in any order: they show A to Z.
+//   name    its name without “Guide”, as the page already says so. The guide’s own page is called “<name> Guide”.
 //   folder  the guide's folder in docs/, which is also its address: raiwet.ca/guides/<folder>/
 //   group   the id of the group it's in. To move a guide, change this.
 //   Its picture is its own assets/svg/icon.svg.
@@ -14,49 +15,49 @@ const groups = [
 
 const guides = [
 	// The Earth
-	{ name: "Commodity Guide", folder: "commodity", group: "earth", text: "What gets mined and why: how it’s dug up, refined, priced and sold, and what a mine really gets paid. Lessons, practice, and 37 commodities to look up." },
-	{ name: "Deposit Guide", folder: "deposit", group: "earth", text: "How ore deposits form, what each kind looks like, and where each metal comes from. Lessons, practice, and pages to look things up." },
-	{ name: "Dinosaurs Guide", folder: "dinosaurs", group: "earth", text: "What counts as a dinosaur, how they’re related, and how we know their size, speed and colour. Look one up, stand two side by side, and meet Scotty." },
-	{ name: "Drill Planning and Targeting Guide", folder: "drill-planning", group: "earth", text: "Where the next hole goes, and why: chances, ranking, aiming, bending, spacing, rigs, permits, costs, and what to do after a hit or a miss. With tools for the sums." },
-	{ name: "Drilling and Core Logging Guide", folder: "core-logging", group: "earth", text: "How a diamond drill works, and how to log what comes up: recovery, RQD, rock, alteration, veins, sulphides, sampling, density and safety. With tools for the sums." },
-	{ name: "Fossils Guide", folder: "fossils", group: "earth", text: "How fossils form, how to tell what you’ve found, dating a bed by what’s in it, the great extinctions, and Saskatchewan’s own finds." },
-	{ name: "Geochemistry Guide", folder: "geochemistry", group: "earth", text: "Learn geochemistry from scratch, practise it, and use it: drill intercepts, spider plots, alteration, lab checks and more." },
-	{ name: "Geologic Time Guide", folder: "geologic-time", group: "earth", text: "The whole time chart: the names and how to remember them, how the ages were worked out, and what was happening in Saskatchewan at any time." },
-	{ name: "Geology Guide", folder: "geology", group: "earth", text: "Learn geology from scratch, practise it, and use it: plates, rocks, deep time, maps, and what’s under Saskatchewan. A good place to start." },
-	{ name: "Geomorphology Guide", folder: "geomorphology", group: "earth", text: "Learn why land looks the way it does, practise it, and use it: slopes, rivers, wind, coasts, ice, and reading maps and lidar." },
-	{ name: "Geophysics Guide", folder: "geophysics", group: "earth", text: "Learn geophysics from scratch, practise it, and use it: picking a survey, magnetics, gravity, seismic, well logs and lag." },
-	{ name: "Glacial Guide", folder: "glacial", group: "earth", text: "Teaches you to read glacial deposits: till, outwash, lake beds and more. What to look at, what each clue means, how to write it up, and cases to practise on." },
-	{ name: "Igneous Guide", folder: "igneous", group: "earth", text: "Why rock melts, what grows as it cools, textures, volcanoes, and what each rock says about where it formed. Lessons, practice, and tools for the sums." },
-	{ name: "Metamorphic Guide", folder: "metamorphic", group: "earth", text: "What heat and pressure do to rock, and how to tell how deep and hot it’s been: slate to gneiss, facies, garnets and baked rims." },
-	{ name: "Mineralogy Guide", folder: "mineralogy", group: "earth", text: "Learn mineralogy, crystallography and optical mineralogy from scratch, practise them, and use them: silicates and clays, X-ray lines, thin sections and formulas." },
-	{ name: "Mining Finance Guide", folder: "mining-finance", group: "earth", text: "How exploration gets paid for, for geologists: shares, dilution, warrants, flow-through, joint ventures, royalties and takeovers. With tools for the sums." },
-	{ name: "Petroleum Geology Guide", folder: "petroleum-geology", group: "earth", text: "How oil and gas form, move and get caught, and what a well-site geologist does: shows, logs, pressure and steering a horizontal. With tools for the sums." },
-	{ name: "Resource Estimation Guide", folder: "resource-estimation", group: "earth", text: "From drill holes to tonnes and grade: domains, compositing, capping, variograms, kriging, cut-offs, classes, and judging someone else’s estimate. With tools for the sums." },
-	{ name: "Sedimentary Guide", folder: "sedimentary", group: "earth", text: "How sand, mud, limestone and salt are laid down, what their marks and burrows mean, and what burial does to them." },
-	{ name: "Sequence Stratigraphy Guide", folder: "sequence-stratigraphy", group: "earth", text: "How the sea’s rise and fall builds rock in packages, and how to find their edges. Build a coast of your own, then drill it." },
-	{ name: "Structure Guide", folder: "structure", group: "earth", text: "Learn structural geology from scratch, practise it, and use it: stereonets, core angles, true thickness and more." },
-	{ name: "Well-Site Guide", folder: "well-site", group: "earth", text: "The well-site geologist’s job, from the call to rig release: samples, lag, gas, shows, tops, and steering a horizontal well. With tools for the shift." },
+	{ name: "Commodity", folder: "commodity", group: "earth", text: "What gets mined and why: how it’s dug up, refined, priced and sold, and what a mine really gets paid. Lessons, practice, and 37 commodities to look up." },
+	{ name: "Deposit", folder: "deposit", group: "earth", text: "How ore deposits form, what each kind looks like, and where each metal comes from. Lessons, practice, and pages to look things up." },
+	{ name: "Dinosaurs", folder: "dinosaurs", group: "earth", text: "What counts as a dinosaur, how they’re related, and how we know their size, speed and colour. Look one up, stand two side by side, and meet Scotty." },
+	{ name: "Drill Planning and Targeting", folder: "drill-planning", group: "earth", text: "Where the next hole goes, and why: chances, ranking, aiming, bending, spacing, rigs, permits, costs, and what to do after a hit or a miss. With tools for the sums." },
+	{ name: "Drilling and Core Logging", folder: "core-logging", group: "earth", text: "How a diamond drill works, and how to log what comes up: recovery, RQD, rock, alteration, veins, sulphides, sampling, density and safety. With tools for the sums." },
+	{ name: "Fossils", folder: "fossils", group: "earth", text: "How fossils form, how to tell what you’ve found, dating a bed by what’s in it, the great extinctions, and Saskatchewan’s own finds." },
+	{ name: "Geochemistry", folder: "geochemistry", group: "earth", text: "Learn geochemistry from scratch, practise it, and use it: drill intercepts, spider plots, alteration, lab checks and more." },
+	{ name: "Geologic Time", folder: "geologic-time", group: "earth", text: "The whole time chart: the names and how to remember them, how the ages were worked out, and what was happening in Saskatchewan at any time." },
+	{ name: "Geology", folder: "geology", group: "earth", text: "Learn geology from scratch, practise it, and use it: plates, rocks, deep time, maps, and what’s under Saskatchewan. A good place to start." },
+	{ name: "Geomorphology", folder: "geomorphology", group: "earth", text: "Learn why land looks the way it does, practise it, and use it: slopes, rivers, wind, coasts, ice, and reading maps and lidar." },
+	{ name: "Geophysics", folder: "geophysics", group: "earth", text: "Learn geophysics from scratch, practise it, and use it: picking a survey, magnetics, gravity, seismic, well logs and lag." },
+	{ name: "Glacial", folder: "glacial", group: "earth", text: "Teaches you to read glacial deposits: till, outwash, lake beds and more. What to look at, what each clue means, how to write it up, and cases to practise on." },
+	{ name: "Igneous", folder: "igneous", group: "earth", text: "Why rock melts, what grows as it cools, textures, volcanoes, and what each rock says about where it formed. Lessons, practice, and tools for the sums." },
+	{ name: "Metamorphic", folder: "metamorphic", group: "earth", text: "What heat and pressure do to rock, and how to tell how deep and hot it’s been: slate to gneiss, facies, garnets and baked rims." },
+	{ name: "Mineralogy", folder: "mineralogy", group: "earth", text: "Learn mineralogy, crystallography and optical mineralogy from scratch, practise them, and use them: silicates and clays, X-ray lines, thin sections and formulas." },
+	{ name: "Mining Finance", folder: "mining-finance", group: "earth", text: "How exploration gets paid for, for geologists: shares, dilution, warrants, flow-through, joint ventures, royalties and takeovers. With tools for the sums." },
+	{ name: "Petroleum Geology", folder: "petroleum-geology", group: "earth", text: "How oil and gas form, move and get caught, and what a well-site geologist does: shows, logs, pressure and steering a horizontal. With tools for the sums." },
+	{ name: "Resource Estimation", folder: "resource-estimation", group: "earth", text: "From drill holes to tonnes and grade: domains, compositing, capping, variograms, kriging, cut-offs, classes, and judging someone else’s estimate. With tools for the sums." },
+	{ name: "Sedimentary", folder: "sedimentary", group: "earth", text: "How sand, mud, limestone and salt are laid down, what their marks and burrows mean, and what burial does to them." },
+	{ name: "Sequence Stratigraphy", folder: "sequence-stratigraphy", group: "earth", text: "How the sea’s rise and fall builds rock in packages, and how to find their edges. Build a coast of your own, then drill it." },
+	{ name: "Structure", folder: "structure", group: "earth", text: "Learn structural geology from scratch, practise it, and use it: stereonets, core angles, true thickness and more." },
+	{ name: "Well-Site", folder: "well-site", group: "earth", text: "The well-site geologist’s job, from the call to rig release: samples, lag, gas, shows, tops, and steering a horizontal well. With tools for the shift." },
 
 	// Math and science
-	{ name: "Biology Guide", folder: "biology", group: "science", text: "Learn biology from scratch, practise it, and use it: cells, energy, genes, evolution, bodies and ecology." },
-	{ name: "Chemistry Guide", folder: "chemistry", group: "science", text: "Learn chemistry from scratch, practise it, and use it: weighing a formula, balancing a reaction, pH, solutions and gases." },
-	{ name: "Computer Science Guide", folder: "computer-science", group: "science", text: "Learn computer science from scratch, practise it, and use it: binary, gates, code, sorting, the internet, secrets and AI." },
-	{ name: "Engineering Guide", folder: "engineering", group: "science", text: "How engineers think: beams, materials, machines, pipes, power and soil, and why things fail. Tools for rough checks." },
-	{ name: "Logic Guide", folder: "logic", group: "science", text: "Learn logic from scratch, practise it, and use it: arguments, truth tables, proofs, fallacies and weighing evidence." },
-	{ name: "Math Guide", folder: "math", group: "science", text: "Learn math from scratch, practise it, and use it: percents, equations, triangles, statistics, calculus and linear algebra." },
-	{ name: "Physics Guide", folder: "physics", group: "science", text: "Learn physics from scratch, practise it, and use it: motion, slopes, pressure, waves, light, circuits and half-lives." },
-	{ name: "Statistics Guide", folder: "statistics", group: "science", text: "Learn statistics from scratch: fair samples, error bars, tests, lines through data, and assay checks. Tools to run the numbers on your own data." },
+	{ name: "Biology", folder: "biology", group: "science", text: "Learn biology from scratch, practise it, and use it: cells, energy, genes, evolution, bodies and ecology." },
+	{ name: "Chemistry", folder: "chemistry", group: "science", text: "Learn chemistry from scratch, practise it, and use it: weighing a formula, balancing a reaction, pH, solutions and gases." },
+	{ name: "Computer Science", folder: "computer-science", group: "science", text: "Learn computer science from scratch, practise it, and use it: binary, gates, code, sorting, the internet, secrets and AI." },
+	{ name: "Engineering", folder: "engineering", group: "science", text: "How engineers think: beams, materials, machines, pipes, power and soil, and why things fail. Tools for rough checks." },
+	{ name: "Logic", folder: "logic", group: "science", text: "Learn logic from scratch, practise it, and use it: arguments, truth tables, proofs, fallacies and weighing evidence." },
+	{ name: "Math", folder: "math", group: "science", text: "Learn math from scratch, practise it, and use it: percents, equations, triangles, statistics, calculus and linear algebra." },
+	{ name: "Physics", folder: "physics", group: "science", text: "Learn physics from scratch, practise it, and use it: motion, slopes, pressure, waves, light, circuits and half-lives." },
+	{ name: "Statistics", folder: "statistics", group: "science", text: "Learn statistics from scratch: fair samples, error bars, tests, lines through data, and assay checks. Tools to run the numbers on your own data." },
 
 	// People and ideas
-	{ name: "Canada Guide", folder: "canada", group: "people", text: "Learn about Canada from scratch, practise it, and look things up: the land, the people, the history, and how it’s run." },
-	{ name: "Chess Guide", folder: "chess", group: "people", text: "From how the pieces move to forks, mates, endings and openings. Fresh puzzles every time, a simple computer to play, and a way to replay any game." },
-	{ name: "Economics Guide", folder: "economics", group: "people", text: "Prices, trade, inflation, jobs and interest, and what economists argue about, with each side’s best case. Tools for markets, loans and more." },
-	{ name: "History Guide", folder: "history", group: "people", text: "Learn world history from scratch, practise it, and use it: how we know, the long view, empires, revolutions and wars." },
-	{ name: "Indigenous History Guide", folder: "indigenous-history", group: "people", text: "First Nations, Métis and Inuit: before newcomers, treaties, hard truths, court cases, and today. Look up whose land you’re on." },
-	{ name: "Literature Guide", folder: "literature", group: "people", text: "Read stories, poems and plays more closely: plot, voice, figures of speech, metre and rhyme, and Canada’s own books. Paste in a poem to see how it’s built." },
-	{ name: "Philosophy Guide", folder: "philosophy", group: "people", text: "Learn philosophy from scratch, practise it, and use it: knowing, minds, free will, right and wrong, and how to live." },
-	{ name: "Political Science Guide", folder: "political-science", group: "people", text: "Learn political science from scratch, practise it, and use it: power, ideologies, voting systems, polls, coalitions and games." },
-	{ name: "Small Business Guide", folder: "small-business", group: "people", text: "Running a business in Saskatchewan: sole proprietor or corporation, day rates, invoices, GST and PST, tax, contracts, insurance and paying yourself. With tools for the sums." },
+	{ name: "Canada", folder: "canada", group: "people", text: "Learn about Canada from scratch, practise it, and look things up: the land, the people, the history, and how it’s run." },
+	{ name: "Chess", folder: "chess", group: "people", text: "From how the pieces move to forks, mates, endings and openings. Fresh puzzles every time, a simple computer to play, and a way to replay any game." },
+	{ name: "Economics", folder: "economics", group: "people", text: "Prices, trade, inflation, jobs and interest, and what economists argue about, with each side’s best case. Tools for markets, loans and more." },
+	{ name: "History", folder: "history", group: "people", text: "Learn world history from scratch, practise it, and use it: how we know, the long view, empires, revolutions and wars." },
+	{ name: "Indigenous History", folder: "indigenous-history", group: "people", text: "First Nations, Métis and Inuit: before newcomers, treaties, hard truths, court cases, and today. Look up whose land you’re on." },
+	{ name: "Literature", folder: "literature", group: "people", text: "Read stories, poems and plays more closely: plot, voice, figures of speech, metre and rhyme, and Canada’s own books. Paste in a poem to see how it’s built." },
+	{ name: "Philosophy", folder: "philosophy", group: "people", text: "Learn philosophy from scratch, practise it, and use it: knowing, minds, free will, right and wrong, and how to live." },
+	{ name: "Political Science", folder: "political-science", group: "people", text: "Learn political science from scratch, practise it, and use it: power, ideologies, voting systems, polls, coalitions and games." },
+	{ name: "Small Business", folder: "small-business", group: "people", text: "Running a business in Saskatchewan: sole proprietor or corporation, day rates, invoices, GST and PST, tax, contracts, insurance and paying yourself. With tools for the sums." },
 ];
 
 
