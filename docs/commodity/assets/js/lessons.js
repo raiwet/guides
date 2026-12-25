@@ -73,7 +73,7 @@ const Lessons = (function () {
 			], check: { ask: 'The price of cobalt falls by half. What do most cobalt producers do?', choices: [['Keep going', true, 'They’re really copper and nickel mines.'], ['Shut down', false, 'They’d lose their copper too.'], ['Dig faster', false, 'It’s copper that sets the pace.']] }, practice: ['extra', 'equal'], tool: 'equal' },
 			{ id: 'costs', title: 'Costs decide who lives', about: 'Cutoffs, margins and swings', parts: [
 				{ text: '<b>Ore is rock that pays.</b> So whether rock is ore depends on the price that day. The lowest grade worth sending to the mill is the <b>cutoff</b>.' },
-				{ text: 'Cutoff = what it costs to handle a tonne ÷ (what each gram or percent is worth × recovery).' },
+				{ text: 'Cutoff = what it costs to handle a tonne ÷ (what each gram or percent is worth × recovery). The <a href="/guides/resource-estimation/">Resource Estimation Guide</a> goes further with it.' },
 				{ explore: 'swing', start: { cost: 3, price: 4 } },
 				{ text: 'Line up all the world’s mines from cheapest to dearest and you get a <b>cost curve</b>. When the price falls, they shut from the dear end. A mine in the cheapest quarter can live through nearly anything.' },
 				{ text: 'For gold, companies quote an <b>all-in sustaining cost</b> (AISC): what it takes to make an ounce and keep the place going. It leaves out the cost of building the mine, plus interest and most taxes.' },

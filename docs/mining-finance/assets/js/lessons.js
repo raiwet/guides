@@ -196,6 +196,7 @@ const Lessons = (function () {
 				{ heading: 'Early: the people, the place and the money' },
 				{ text: 'Before there’s a resource, it’s cash, the team, the address, and what was found next door. Some count what’s been spent on the ground, or what others paid for ground like it.' },
 				{ heading: 'With a resource: dollars an ounce' },
+				{ text: 'How the ounces get counted, and how to judge the count, is in the <a href="/guides/resource-estimation/">Resource Estimation Guide</a>.' },
 				{ text: '<b>Enterprise value = market cap + debt − cash.</b> It’s what you’d really pay for the rocks. Divide it by the ounces, and compare.' },
 				{ explore: 'each', start: { at: 0.5, cash: 10 } },
 				{ text: 'But an ounce in a pit in Nevada and one 800 m down in a country at war aren’t the same thing. Compare like with like: grade, depth, stage, place, and how sure the resource is.' },

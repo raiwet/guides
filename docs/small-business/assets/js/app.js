@@ -5,10 +5,8 @@
 	const learn = Learn({ key: 'small-business-guide' }), { el, start, box, pasteBox, pills, result, problem } = learn;
 	const { typed, figure, pair, trio, note, table, select, example, UNREAD } = ToolParts(learn);
 	const sub = text => el('h3', { textContent: text }), exact = value => `${Math.round(value) < 0 ? '−' : ''}$${whole(Math.abs(Math.round(value)))}`, fine = value => `${value < 0 ? '−' : ''}$${Math.abs(value).toLocaleString('en-CA', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`, percent = (value, digits = 3) => `${say(value * 100, digits)}%`;
-	// Money is often typed with a dollar sign and commas: $12,500 is twelve thousand five hundred
-	const read = text => { const plain = String(text ?? '').trim().replace(/[$\s]/g, '').replace('\u2212', '-'); return plain === '' ? null : Number(/^-?\d{1,3}(,\d{3})+(\.\d+)?$/.test(plain) ? plain.replace(/,/g, '') : plain.replace(',', '.')); };
-	const given = id => read(typed(id)), or = (id, value = 0) => given(id) ?? value, unread = ids => ids.some(id => given(id) !== null && !Number.isFinite(given(id))), needs = ids => ids.some(id => !(given(id) > 0)), below = ids => ids.some(id => or(id) < 0), HUGE = 1e8, huge = ids => ids.some(id => or(id) > HUGE);
-	const checks = (ids, wanted, ask) => unread(ids) ? UNREAD : wanted.length && needs(wanted) ? ask : below(ids) ? 'Those can’t be below zero.' : huge(ids) ? 'That’s too big for a small business.' : null;
+	const { read, given, or, unread, needs, below, huge } = Amounts(typed), HUGE = 1e8;  // $12,500 is twelve thousand five hundred: the guides' amounts.js
+	const checks = (ids, wanted, ask) => unread(ids) ? UNREAD : wanted.length && needs(wanted) ? ask : below(ids) ? 'Those can’t be below zero.' : huge(ids, HUGE) ? 'That’s too big for a small business.' : null;
 	const TAX_NOTE = `${YEAR} rates, for one person in Saskatchewan with no other income or credits. A rough guide, and not tax advice.`, GROUPS = [...new Set(TERMS.map(({ group }) => group))], MONTHS = Sums.MONTHS.map((name, i) => [String(i), name]);
 	const FLOW = 'Jan, 0, 6000\nFeb, 0, 6000\nMar, 14000, 9000\nApr, 14000, 16000\nMay, 0, 5000\nJun, 0, 5000\nJul, 16000, 9000\nAug, 16000, 9000';
 

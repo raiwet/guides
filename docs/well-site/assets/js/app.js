@@ -5,9 +5,7 @@
 	const learn = Learn({ key: 'well-site-guide' }), { el, start, box, pasteBox, pills, result, problem } = learn;
 	const { typed, figure, pair, trio, note, table, select, example, UNREAD } = ToolParts(learn);
 	const sub = text => el('h3', { textContent: text }), GROUPS = [...new Set(TERMS.map(({ group }) => group))], signedBox = (id, name, place) => box(id, name, place, 'text'), signed = (value, digits = 5) => `${value < 0 ? '−' : ''}${say(Math.abs(value), digits)}`;
-	// Depths run to the thousands, so here a comma is for thousands: 1,450 is one thousand four hundred and fifty
-	const read = text => { const plain = String(text ?? '').trim().replace('\u2212', '-'); return plain === '' ? null : Number(/^-?\d{1,3}(,\d{3})+(\.\d+)?$/.test(plain) ? plain.replace(/,/g, '') : plain.replace(',', '.')); };
-	const given = id => read(typed(id)), unread = ids => ids.some(id => given(id) !== null && !Number.isFinite(given(id))), needs = ids => ids.some(id => !(given(id) > 0)), below = ids => ids.some(id => (given(id) ?? 0) < 0);
+	const { read, given, unread, needs, below } = Amounts(typed);  // depths run to the thousands, so 1,450 is one thousand four hundred and fifty: the guides' amounts.js
 	const clock = hours => { const minutes = Math.round(hours * 60); return hours >= 48 ? `${say(hours / 24, 2)} days` : minutes >= 60 ? `${Math.floor(minutes / 60)} h ${minutes % 60} min` : `${minutes} min`; }, metres = (value, digits = 4) => `${say(value, digits)} m`, highLow = off => Math.abs(off) < 0.05 ? 'on it' : `${say(Math.abs(off), 3)} m ${off < 0 ? 'high' : 'low'}`;
 	// Rows typed or pasted, with commas, tabs or spaces between
 	// A thousands comma is taken out first, but only where it can't be anything else

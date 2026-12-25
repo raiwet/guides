@@ -146,6 +146,7 @@ const Lessons = (function () {
 				{ text: 'Same hole, same gold. But you can make it long and thin or short and rich, just by picking the <b>cut-off</b> and how much barren rock to allow inside. So a report has to say which it used.' },
 				{ heading: 'Four things to ask' },
 				{ list: ['<b>Does one sample carry it?</b> Take out the best metre, and see what\u2019s left. If the answer is \u201cnothing\u201d, that\u2019s one rich metre dressed up as twenty. People call it smearing.', '<b>Is it capped?</b> One freak assay can swing a whole deposit, so very high ones are often cut down to a limit first.', '<b>Is that the true thickness?</b> A hole that runs along a vein makes it look thick. The Structure Guide shows how to fix that.', '<b>Was all the core there?</b> Lost core has no assay. It should count as zero, and be mentioned.'] },
+				{ text: 'Joining intercepts from many holes into a whole deposit is the <a href="/guides/resource-estimation/">Resource Estimation Guide</a>.' },
 			], check: { ask: 'A news release says 20 m at 5 g/t, including 1 m at 95. What do the other 19 m run?', choices: [['About 0.26 g/t', true, '20 \u00d7 5 = 100, less 95 leaves 5, spread over 19 m.'], ['About 5 g/t', false, 'That\u2019s with the rich metre in it.'], ['About 4.7 g/t', false, 'Take 95 away from the total of 100, not from the average.'], ['You can\u2019t tell', false, 'You can: grade times metres has to add up.']] }, practice: ['average', 'smear'], tool: 'intercepts' },
 		] },
 	];

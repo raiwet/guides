@@ -1,0 +1,97 @@
+// The facts: categories, the other factors, ways of estimating, checks, the questions for reviewing someone else's estimate,
+// and the words. Nothing here touches the page. The rules are Canada's, as of CHECKED: about/resource-estimation.md says what to look up again.
+const Resources = (function () {
+	const CHECKED = 'December 2026';
+	// From least sure to most. can is what a study may do with it
+	const CLASSES = [
+		{ id: 'inferred', name: 'Inferred', sure: 'Enough to suggest it carries on between holes, not enough to show it', can: 'It can’t become a reserve, and can’t be in the economics of a pre-feasibility or feasibility study', like: 'A few wide holes, all hitting the same thing' },
+		{ id: 'indicated', name: 'Indicated', sure: 'Enough to reasonably assume it carries on between holes', can: 'It can become a probable reserve. It’s enough to plan a mine on', like: 'Holes close enough that the next one rarely surprises you' },
+		{ id: 'measured', name: 'Measured', sure: 'Enough to confirm it carries on between holes', can: 'It can become a proven reserve, or a probable one if something else is unsure', like: 'Tight drilling, and often some mining' },
+	];
+	const FACTORS = [['Mining', 'the method, extra rock and lost ore'], ['Processing', 'can you get the metal out, and how much?'], ['Infrastructure', 'power, water, roads'], ['Money', 'prices, costs, financing'], ['Selling it', 'is there a buyer, and what do they take off?'], ['Law', 'title, permits'], ['Environment', 'water, waste, closure'], ['People', 'communities, Indigenous rights and agreements, governments']];
+	const WAYS = [
+		{ id: 'polygon', name: 'Polygons', does: 'Each block takes the grade of the nearest sample', good: 'Quick, and makes a fair check on the others', bad: 'One sample can fill a huge area, so highs are too high and lows too low' },
+		{ id: 'inverse', name: 'Inverse distance', does: 'An average of nearby samples, where nearer ones count for more', good: 'Simple, easy to explain, and often good enough', bad: 'It’s fooled by crowded samples, and you pick the power by habit' },
+		{ id: 'krige', name: 'Kriging', does: 'An average whose weights come from the variogram', good: 'Handles crowding and direction, and says how sure it is', bad: 'Only as good as the variogram, and it smooths' },
+		{ id: 'indicator', name: 'Indicator kriging', does: 'Estimates the chance of being above each of several cut-offs, and builds a grade from those', good: 'Copes with wild grades and mixed populations', bad: 'A lot of variograms, and more ways to go wrong' },
+		{ id: 'simulate', name: 'Simulation', does: 'Makes many equally likely versions, each as rough as the real thing', good: 'Shows the range of what could be there', bad: 'Slow, and no single version is the answer' },
+	];
+	const CHECKS = [
+		{ id: 'look', name: 'Look at it', does: 'Go through sections with the holes and blocks in the same colours', finds: 'blocks that ignore the holes beside them' },
+		{ id: 'whole', name: 'Compare averages', does: 'Set the model’s average, at no cut-off, beside the declustered samples’', finds: 'a model that’s too rich or too poor overall' },
+		{ id: 'swath', name: 'Swath plots', does: 'Slice the model, and plot each slice’s average for blocks and samples', finds: 'places where the model drifts away from the samples' },
+		{ id: 'leave', name: 'Leave one out', does: 'Hide a sample, estimate it from the rest, and compare', finds: 'a variogram or search that doesn’t work' },
+		{ id: 'other', name: 'Do it another way', does: 'Run a second method and compare', finds: 'an answer that depends on the method more than on the rock' },
+		{ id: 'match', name: 'Compare with mining', does: 'Set the model beside what the mill really got', finds: 'everything else. It’s the only true test' },
+	];
+	// For looking at someone else's estimate. weight is how much it matters
+	const REVIEW = [
+		{ id: 'seen', ask: 'Did the qualified person visit the site?', weight: 2, no: 'Nobody checked that the core matches the database. A technical report needs a visit.' },
+		{ id: 'data', ask: 'Were the data checked, old holes included?', weight: 3, no: 'Everything else rests on this. Old holes with no lab certificates or checks should count for less, or not at all.' },
+		{ id: 'shapes', ask: 'Do the ore shapes follow geology?', weight: 3, no: 'A shape drawn around grades alone will always look good. Ask what controls the metal.' },
+		{ id: 'caps', ask: 'Are high grades capped, or explained?', weight: 2, no: 'A few rich samples could be making much of the metal. Ask what share it is.' },
+		{ id: 'weight', ask: 'Is density measured, by rock type?', weight: 2, no: 'An error in density goes straight into the tonnes, and so into the metal.' },
+		{ id: 'checked', ask: 'Is the model checked, with plots to show it?', weight: 2, no: 'You can’t tell if it matches its own samples.' },
+		{ id: 'classes', ask: 'Do they say how it was put in classes?', weight: 2, no: 'You should be able to repeat it from what’s written.' },
+		{ id: 'held', ask: 'Is it inside a pit shell or mining shapes?', weight: 3, no: 'Blocks scattered in space can’t be mined. The total’s likely too high.' },
+		{ id: 'cut', ask: 'Do price, costs and recovery add up to the cut-off?', weight: 3, no: 'Work it out yourself. A low cut-off is the easiest way to make a deposit bigger.' },
+		{ id: 'risk', ask: 'Are there risks written for this project?', weight: 1, no: 'A line saying that prices may fall isn’t about this project. What could sink this one?' },
+	];
+	const TERMS = [
+		['resource', 'Mineral resource', 'Reporting', 'Material with reasonable prospects of being mined for a profit some day', 'It’s an estimate, not a count. It isn’t a resource without a reason to think it could be mined.'],
+		['reserve', 'Mineral reserve', 'Reporting', 'The part of a measured or indicated resource that a study shows is worth mining', 'It needs at least a pre-feasibility study. Extra rock and lost ore are already in it.'],
+		['inferred', 'Inferred resource', 'Reporting', 'The least sure kind of resource', 'Most of it is expected to become indicated with more drilling. Most, not all.'],
+		['indicated', 'Indicated resource', 'Reporting', 'A resource known well enough to plan a mine on', 'It can become a probable reserve.'],
+		['measured', 'Measured resource', 'Reporting', 'The surest kind of resource', 'It can become a proven reserve.'],
+		['prospects', 'Reasonable prospects', 'Reporting', 'The test a deposit has to pass to be called a resource', 'In full: reasonable prospects for eventual economic extraction. It takes a cut-off, and a shape you could mine.'],
+		['qp', 'Qualified person', 'Reporting', 'The engineer or geoscientist who puts their name to it', 'They need at least five years’ experience, some of it on that kind of deposit, and good standing with a body like APEGS.'],
+		['ni', 'NI 43-101', 'Reporting', 'Canada’s rule for what companies can say about mineral projects', 'It’s being replaced. Until that’s done, this one stands.'],
+		['cim', 'CIM definitions', 'Reporting', 'The wording for resources and reserves that Canada’s rule uses', 'The ones in force are from 2014. A new version was out for comment until January 4, 2027.'],
+		['jorc', 'JORC', 'Reporting', 'Australia’s code for reporting resources', 'Its categories mean the same as Canada’s. Other countries have their own, like S-K 1300 in the United States.'],
+		['target', 'Exploration target', 'Reporting', 'A guess, as a range, at what more drilling might find', 'It isn’t a resource, and has to say so.'],
+		['factors', 'Modifying factors', 'Reporting', 'Everything besides rock that decides if it can be mined', 'Mining, processing, money, permits, people and the rest.'],
+		['sensitivity', 'Sensitivity table', 'Reporting', 'The same resource at several cut-offs', 'Each row has to be something you could really mine, so each should have its own pit or shapes.'],
+		['collar', 'Collar', 'Samples', 'Where a hole starts, on the ground', 'Survey it properly. A phone’s GPS can be out by metres, and more in height.'],
+		['desurvey', 'Desurveying', 'Samples', 'Working out where each sample is, from the collar and the readings down the hole', 'Holes bend. Without readings, deep samples land in the wrong place.'],
+		['composite', 'Composite', 'Samples', 'Samples joined or split into equal lengths', 'So that each one carries the same weight.'],
+		['support', 'Support', 'Samples', 'The size and shape of what a grade stands for', 'A core sample and a truckload don’t vary the same way, even in the same rock.'],
+		['density', 'Bulk density', 'Samples', 'The weight of a cubic metre of rock, holes included', 'Leave the voids out and you’ll count tonnes that aren’t there.'],
+		['nuggety', 'Nugget effect', 'Samples', 'How different two samples are, even side by side', 'Some is the rock, and some is poor sampling. You can fix the second kind.'],
+		['recoverycore', 'Core recovery', 'Samples', 'How much of the core came up', 'If the soft, rich part washed away, the assay lies.'],
+		['twin', 'Twin hole', 'Samples', 'A new hole drilled beside an old one, to check it', 'Compare the zone and the pattern, not metre by metre.'],
+		['legacy', 'Legacy data', 'Samples', 'Holes drilled by someone else, often long ago', 'Use them only once you’ve checked them.'],
+		['domain', 'Domain', 'Shapes', 'A body of rock whose grades belong together', 'Estimate each one from its own samples.'],
+		['wireframe', 'Wireframe', 'Shapes', 'A 3D surface or solid, made of triangles', 'Used for ore shapes, faults and the ground surface.'],
+		['implicit', 'Implicit modelling', 'Shapes', 'Letting software fit surfaces through the data, by rules you give it', 'Fast, and easy to redo. It’ll happily draw blobs nobody would believe, so check it.'],
+		['explicit', 'Explicit modelling', 'Shapes', 'Drawing outlines on each section, and joining them', 'Slow, and full of your judgement, good or bad.'],
+		['hard', 'Hard boundary', 'Shapes', 'An edge that samples on the other side can’t cross', 'For sharp changes, like a vein’s wall. Where grades fade, use a soft one.'],
+		['block', 'Block model', 'Shapes', 'The ground cut into boxes, each with its own grade, density and rock type', 'Blocks much smaller than the drill spacing look precise, and aren’t.'],
+		['cap', 'Capping', 'Grades', 'Cutting very high assays down to a limit', 'Also called top-cutting. It keeps one wild sample from filling a block with gold.'],
+		['cv', 'Coefficient of variation', 'Grades', 'Spread divided by the average', 'Under 1 is easy to work with. Over about 2 is trouble: look for mixed populations, or cap.'],
+		['decluster', 'Declustering', 'Grades', 'Counting crowded samples for less', 'People drill more where it’s rich, so a plain average comes out too high.'],
+		['lognormal', 'Lognormal', 'Grades', 'A pile of low values with a long tail of high ones', 'Take logs, and it turns into a bell curve. Many gold deposits look like this.'],
+		['variogram', 'Variogram', 'Distance', 'A graph of how different samples are, against how far apart they are', 'It starts low, climbs, and levels off.'],
+		['sill', 'Sill', 'Distance', 'The height where a variogram levels off', 'About equal to the spread of all the samples, squared.'],
+		['range', 'Range', 'Distance', 'The distance where samples stop telling you about each other', 'Drill much wider than this and you’re guessing.'],
+		['anisotropy', 'Anisotropy', 'Distance', 'When the range is longer one way than another', 'Grades carry on farther along a vein than across it.'],
+		['lag', 'Lag', 'Distance', 'The step in distance used to group pairs for a variogram', 'Start with the spacing of the samples.'],
+		['kriging', 'Kriging', 'Estimating', 'A weighted average, with the weights worked out from the variogram', 'Named for Danie Krige, who studied South African gold mines. “Ordinary” kriging is the usual kind.'],
+		['idw', 'Inverse distance', 'Estimating', 'A weighted average where nearer samples count for more', 'Squared (power 2) and cubed (power 3) are common.'],
+		['error', 'Kriging variance', 'Estimating', 'How unsure kriging is about a block, going by where the samples are', 'It knows about distance. It doesn’t know if the grades there are wild.'],
+		['search', 'Search ellipse', 'Estimating', 'The shape around a block that samples have to be in to be used', 'Longer in the direction where grades carry on.'],
+		['pass', 'Pass', 'Estimating', 'One run at filling blocks, each with a wider search than the last', 'Often used to help put blocks into classes.'],
+		['screen', 'Screen effect', 'Estimating', 'When a near sample makes the one behind it count for almost nothing', 'Kriging does this by itself. Inverse distance doesn’t.'],
+		['smoothing', 'Smoothing', 'Estimating', 'Estimates that are closer to the average than the real blocks', 'So above a cut-off, you get the wrong tonnes and grade.'],
+		['swath', 'Swath plot', 'Estimating', 'Averages of blocks and samples, slice by slice', 'The two lines should follow each other, with the blocks smoother.'],
+		['cutoff', 'Cut-off grade', 'Economics', 'The lowest grade worth sending to the mill', 'It comes from price, costs and recovery. It isn’t a property of the rock.'],
+		['shell', 'Pit shell', 'Economics', 'The pit that makes the most money at a given price', 'Resources outside it aren’t counted for open pit mining.'],
+		['stope', 'Stope', 'Economics', 'A room mined out underground', 'A block that pays, alone in poor rock, can’t be a stope.'],
+		['strip', 'Strip ratio', 'Economics', 'Tonnes of waste moved for each tonne of ore', 'Also called stripping ratio.'],
+		['dilution', 'Dilution', 'Economics', 'Waste rock that gets mined along with the ore', 'It adds tonnes, lowers the grade, and costs money to mill.'],
+		['lost', 'Mining recovery', 'Economics', 'The share of the ore that really gets mined', 'The rest stays in pillars, edges and corners.'],
+		['curve', 'Grade-tonnage curve', 'Economics', 'Tonnes, and their grade, at every cut-off', 'As the cut-off goes up, tonnes go down and grade goes up.'],
+		['equivalent', 'Metal equivalent', 'Economics', 'Several metals added up as if they were one', 'Prices and recoveries have to be shown. Leave out recovery and it flatters.'],
+		['reconcile', 'Reconciliation', 'Economics', 'Comparing the model with what was really mined and milled', 'Do it every month. Look for a trend, not one bad month.'],
+	].map(([id, name, group, means, note]) => ({ id, name, group, means, note }));
+	return { CHECKED, CLASSES, FACTORS, WAYS, CHECKS, REVIEW, TERMS, find: (list, id) => list.find(one => one.id === id) };
+})();

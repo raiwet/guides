@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<!--
+	Resource Estimation Guide: raiwet.ca/guides/resource-estimation/
+	Learn how drill holes turn into tonnes and grade: checking data, drawing the shape, compositing and
+	capping, variograms, kriging, checking the model, cut-offs, pits, classes, and judging someone else's
+	estimate. Practise it, and do the sums.
+
+	Everything happens on your device. Nothing is sent, and the Content-Security-Policy below
+	stops the page from making data requests. Lessons done, scores and what's typed in are kept
+	on this device.
+
+	The sums are in estimate.js, with a made-up gold deposit that the lessons drill and estimate. The facts,
+	rules and words are in resources.js, the drawings in figures.js, the lessons in lessons.js (and what you
+	play with in them in explorers.js), the problems in practice.js, and the tools in app.js. The lessons,
+	practice and tabs are the shared learn.js and learn-parts.js.
+-->
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; worker-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+		<title>Resource Estimation Guide</title>
+		<meta name="description" content="Resource estimation from scratch: from drill holes to tonnes and grade. Domains, compositing, capping, variograms, kriging, cut-offs, classification and reading someone else’s estimate.">
+		<!-- How the link looks when shared (Teams, Outlook, Messages, LinkedIn…) -->
+		<meta property="og:type" content="website">
+		<meta property="og:site_name" content="Michael Raiwet">
+		<meta property="og:locale" content="en_CA">
+		<meta property="og:url" content="https://raiwet.ca/guides/resource-estimation/">
+		<meta property="og:title" content="Resource Estimation Guide">
+		<meta property="og:description" content="Resource estimation from scratch: from drill holes to tonnes and grade. Domains, compositing, capping, variograms, kriging, cut-offs, classification and reading someone else’s estimate.">
+		<meta property="og:image" content="https://raiwet.ca/guides/resource-estimation/assets/png/share.png">
+		<meta property="og:image:width" content="1200">
+		<meta property="og:image:height" content="630">
+		<meta property="og:image:alt" content="Resource Estimation Guide icon">
+		<meta name="twitter:card" content="summary_large_image">
+
+		<link rel="icon" type="image/png" sizes="192x192" href="assets/png/icon.png">  <!-- home screens need a PNG -->
+		<link rel="icon" type="image/svg+xml" href="assets/svg/icon.svg">
+		<link rel="apple-touch-icon" href="assets/png/icon.png">
+		<link rel="manifest" href="manifest.webmanifest">  <!-- installable as an app -->
+		<meta name="theme-color" content="#8a4b2a">
+		<link rel="stylesheet" href="/projects/assets/css/2026-12-23/scroll.css">
+		<link rel="stylesheet" href="/projects/assets/css/2026-12-23/tool.css">
+		<link rel="stylesheet" href="/projects/assets/css/2026-12-23/popup.css">
+		<link rel="stylesheet" href="/projects/assets/css/2026-12-23/learn.css">  <!-- lessons, practice and tools -->
+		<link rel="stylesheet" href="/projects/assets/css/2026-12-23/learn-parts.css">  <!-- their drawings -->
+		<script defer src="/projects/assets/js/2026-12-23/popup.js"></script>  <!-- the Guide pop-up -->
+		<link rel="stylesheet" href="assets/css/style.css">
+		<script src="/projects/assets/js/2026-12-23/store.js"></script>  <!-- a second copy of what's saved on this device -->
+		<script src="/projects/assets/js/2026-12-23/look.js"></script>  <!-- the site's look, when opened from raiwet.ca -->
+		<script src="/projects/assets/js/2026-12-23/remember.js" data-remember="view"></script>  <!-- after a refresh: the same tab, and the same place on the page -->
+		<script src="/projects/assets/js/2026-12-23/pin.js" defer></script>  <!-- the tabs stay at the top while scrolling -->
+		<script src="/projects/assets/js/2026-12-23/guide.js" defer></script>  <!-- the Guide: contents on the left, topics on the right -->
+		<script src="/projects/assets/js/2026-12-23/install.js" defer></script>  <!-- works offline, and can be installed -->
+	</head>
+	<body>
+		<nav class="nav" id="site-nav" data-logo></nav>
+
+		<main class="tool">
+			<img class="logo" src="assets/svg/icon.svg" alt="">
+			<h1>Resource Estimation Guide</h1>
+
+			<div class="pin">
+				<div class="choices views" id="tabs" role="radiogroup" aria-label="View">
+					<label><input type="radio" name="view" value="learn" checked><span>Learn</span></label>
+					<label><input type="radio" name="view" value="practice"><span>Practice</span></label>
+					<label><input type="radio" name="view" value="tools"><span>Tools</span></label>
+				</div>
+			</div>
+
+			<div id="view-learn">
+				<div id="lesson-list"></div>
+				<div id="lesson" hidden></div>
+			</div>
+
+			<div id="view-practice" hidden>
+				<label for="practice-kind">What to practise</label>
+				<select id="practice-kind"></select>
+				<div id="problem"></div>
+			</div>
+
+			<div id="view-tools" hidden>
+				<div class="choices" id="tool-names" role="radiogroup" aria-label="Tool"></div>
+				<p id="tool-about"></p>
+				<div id="tool-body">
+					<div id="tool-fields"></div>
+					<div id="tool-answer" aria-live="polite"></div>
+				</div>
+			</div>
+
+			<div class="foot">
+				<button type="button" id="open-guide"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg><span>Guide</span></button>
+			</div>
+			<dialog id="guide" aria-labelledby="guide-title">
+				<div class="dialog-head"><h2 id="guide-title">Guide</h2><button type="button" data-close>Done</button></div>
+				<div class="dialog-body">
+					<section class="part">
+						<h3>How to use this</h3>
+						<p><b>Learn</b> starts from nothing and builds up. <b>Practice</b> makes a new problem every time, and tells you what a wrong answer likely mixed up. <b>Tools</b> does the sums on your own numbers.</p>
+						<p>Assay checks are in the <a href="/guides/geochemistry/">Geochemistry Guide</a>, and what a company does with the answer is in the <a href="/guides/mining-finance/">Mining Finance Guide</a>.</p>
+					</section>
+					<section class="part">
+						<h3>Words you’ll see everywhere</h3>
+						<ul>
+						<li><b>Grade:</b> how much metal is in a tonne. g/t is grams a tonne</li>
+						<li><b>Domain:</b> a body of rock whose grades belong together</li>
+						<li><b>Composite:</b> samples joined into equal lengths</li>
+						<li><b>Block:</b> one box of the model, with its own grade</li>
+						<li><b>Variogram:</b> how different samples are, against how far apart they are</li>
+						<li><b>Kriging:</b> an average whose weights come from the variogram</li>
+						<li><b>Cut-off:</b> the lowest grade that pays</li>
+						<li><b>CV:</b> spread divided by the average</li>
+						</ul>
+					</section>
+					<section class="part">
+						<h3>The made-up deposit</h3>
+						<p>The lessons drill and estimate a gold deposit that doesn’t exist. Its grades are known every 5 m, so you can see how far off each method is. With a real one, nobody ever gets to look.</p>
+					</section>
+					<section class="part">
+						<h3>How far to trust the tools</h3>
+						<ul>
+						<li>They’re for learning, and for checking someone’s arithmetic. They can’t make a resource: that takes 3D work, geology and a qualified person</li>
+						<li><b>Estimate a block</b> does real ordinary kriging, on a flat map with one spherical variogram</li>
+						<li><b>Drill spacing</b> uses a common yardstick, not a rule</li>
+						<li><b>Grade and tonnage</b> assumes a lognormal spread</li>
+						</ul>
+					</section>
+					<section class="part">
+						<h3>Where it comes from</h3>
+						<ul>
+						<li><b>Definitions:</b> CIM Definition Standards, 2014</li>
+						<li><b>How to do it:</b> CIM’s best practice guidelines, 2019</li>
+						<li><b>What goes wrong in reports:</b> the Canadian Securities Administrators’ review, June 2020</li>
+						<li><b>The maths:</b> Isaaks and Srivastava, 1989, and it’s tested against the worked example in that book</li>
+						<li><b>When to cap:</b> Parrish, 1997</li>
+						<li><b>The drill spacing yardstick:</b> Parker and Dohm, 2014, and others</li>
+						</ul>
+					</section>
+					<section class="part">
+						<h3>Privacy</h3>
+						<p>Everything happens on your device. The lessons you’ve done, your scores and what you type are kept on this device, and never sent anywhere.</p>
+					</section>
+				</div>
+			</dialog>
+		</main>
+		<script src="/projects/assets/js/2026-12-23/learn-parts.js"></script>  <!-- what the drawings, problems and tools share with other guides -->
+		<script src="../assets/js/amounts.js"></script>  <!-- shared by the guides -->
+		<script src="assets/js/estimate.js"></script>
+		<script src="assets/js/resources.js"></script>
+		<script src="assets/js/figures.js"></script>
+		<script src="assets/js/practice.js"></script>
+		<script src="assets/js/explorers.js"></script>
+		<script src="assets/js/lessons.js"></script>
+		<script src="/projects/assets/js/2026-12-23/learn.js"></script>  <!-- the lessons, practice and tabs, shared with the other guides -->
+		<script src="assets/js/app.js"></script>
+	</body>
+</html>
