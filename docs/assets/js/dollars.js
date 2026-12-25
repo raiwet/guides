@@ -1,4 +1,4 @@
-// What the money guides draw with: Mining Finance, Personal Finance and Small Business. Load it after learn-parts.js and before the
+// What the money guides draw with: Markets, Mining Finance, Personal Finance and Small Business. Load it after learn-parts.js and before the
 // guide's own scripts, with dollars.css. Nothing here touches the page.
 //   cash    $1.25 million, $340,000, −$2,000
 //   owners  { steps }   a bar for each step, cut into who has what. steps: [{ name, note, slices: [{ name, share }] }]

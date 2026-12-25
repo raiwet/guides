@@ -187,7 +187,7 @@ const Lessons = (function () {
 				{ text: 'If you work in mining or oil, your <b>pay</b> already rides on it. Your house may too, if the whole town does. Try to have your savings depend on something else.' },
 				{ heading: 'What a simple start looks like' },
 				{ list: ['One fund that holds shares from around the world, and bonds too if you want it calmer', 'Money added <b>by itself</b> every payday', 'Left alone, for years'] },
-				{ text: 'Some people pick their own shares for fun. Keep that to money you could lose. How markets and trading work will have a guide of its own.' },
+				{ text: 'Some people pick their own shares for fun. Keep that to money you could lose. How markets and trading work is in the <a href="/guides/markets/">Stocks, Trading and Markets Guide</a>.' },
 			], check: { ask: 'You own eight different funds, all full of big American companies. How spread out are you?', choices: [['Not very', true, 'They likely hold many of the same names.'], ['Very. That’s eight funds', false, 'Look inside them.'], ['Too spread out', false, 'You have a lot of funds, and not much variety.']] }, practice: ['spread'] },
 			{ id: 'gains', title: 'Tax on what you make', about: 'Which kinds of growth cost less', parts: [
 				{ text: 'Inside a TFSA, RRSP or FHSA, none of this matters. In an <b>ordinary account</b>, it does:' },

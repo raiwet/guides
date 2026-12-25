@@ -1,0 +1,29 @@
+{
+	"id": "/guides/markets/",
+	"name": "Stocks, Trading and Markets Guide",
+	"short_name": "Markets",
+	"description": "How stock markets and trading work, from nothing: orders, companies, risk, options, tax and the traps. Lessons, practice and tools. Never what to buy.",
+	"start_url": "/guides/markets/",
+	"scope": "/guides/markets/",
+	"display": "standalone",
+	"background_color": "#ffffff",
+	"theme_color": "#20539a",
+	"icons": [
+		{
+			"src": "assets/png/icon.png",
+			"sizes": "192x192",
+			"type": "image/png"
+		},
+		{
+			"src": "assets/png/icon-512.png",
+			"sizes": "512x512",
+			"type": "image/png"
+		},
+		{
+			"src": "assets/png/icon-maskable.png",
+			"sizes": "512x512",
+			"type": "image/png",
+			"purpose": "maskable"
+		}
+	]
+}

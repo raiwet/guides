@@ -211,6 +211,7 @@ const Lessons = (function () {
 				{ heading: 'What moves one company’s price' },
 				{ list: ['<b>Results against hopes.</b> A good hole can sink a stock if people wanted a great one', '<b>The metal price.</b> Deposits that only just pay swing the most', '<b>A financing.</b> The price drifts to the deal price', '<b>The neighbour.</b> Someone else’s discovery lifts all the ground around it', '<b>Time of year.</b> Tax-loss selling each December, and the slow summer'] },
 				{ text: 'As a geologist, keep some months of savings, keep your skills broad, and notice who treated people well in the last bust.' },
+				{ text: 'Orders, spreads, charts, and how trading itself works, are in the <a href="/guides/markets/">Stocks, Trading and Markets Guide</a>.' },
 			], check: { ask: 'It’s the bottom of a bust. Which junior’s in the best spot?', choices: [['The one with cash', true, 'It can pick up projects, rigs and people for little.'], ['The one with the most projects', false, 'Each one costs money to keep.'], ['The one with the most staff', false, 'It has the most to pay.']] }, practice: ['market'] },
 			{ id: 'flags', title: 'Red flags', about: 'From lifestyle companies to outright fraud', parts: [
 				{ text: 'Most juniors are honest, and most fail anyway. A few aren’t. You’re well placed to spot them.' },

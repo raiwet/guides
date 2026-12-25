@@ -65,6 +65,7 @@ const guides = [
 	{ name: "Philosophy", folder: "philosophy", group: "people", text: "Learn philosophy from scratch, practise it, and use it: knowing, minds, free will, right and wrong, and how to live." },
 	{ name: "Political Science", folder: "political-science", group: "people", text: "Learn political science from scratch, practise it, and use it: power, ideologies, voting systems, polls, coalitions and games." },
 	{ name: "Small Business", folder: "small-business", group: "people", text: "Running a business in Saskatchewan: sole proprietor or corporation, day rates, invoices, GST and PST, tax, contracts, insurance and paying yourself. With tools for the sums." },
+	{ name: "Stocks, Trading and Markets", folder: "markets", group: "people", text: "How markets work, from nothing: shares, orders, what a company’s worth, risk, trading, borrowing, options, tax and the traps. It never says what to buy. Tools for fills, returns, tax, bonds, margin, options and how much to risk." },
 ];
 
 
