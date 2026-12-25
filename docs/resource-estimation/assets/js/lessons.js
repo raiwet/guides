@@ -31,6 +31,7 @@ const Lessons = (function () {
 				{ heading: 'It’s changing' },
 				{ list: ['The regulators plan to <b>replace NI 43-101</b>. They asked for comments in 2025. No start date had been given by December 2026, so the old one still applies', 'CIM’s definitions in force are <b>from 2014</b>. A new version was out for comment until January 4, 2027. It adds “exploration target”, “scoping study” and “life of mine plan”', 'Under the proposal, companies could add inferred to the rest in one total, if they also show each part'] },
 				{ text: 'Other countries have their own: <b>JORC</b> in Australia, <b>SAMREC</b> in South Africa, <b>S-K 1300</b> in the United States. The categories mean nearly the same thing in all of them.' },
+				{ text: 'When you need a technical report, by when, and what goes in it is in the <a href="/guides/reporting/">Reporting Guide</a>.' },
 			], check: { ask: 'What does NI 43-101 mostly control?', choices: [['What companies say, and who signs it', true, 'It’s about telling the public the truth.'], ['Which kriging to use', false, 'It never tells you how to do the sums.'], ['Where you can drill', false, 'That’s permits and mining law.']] }, practice: ['rules'], tool: 'terms' },
 			{ id: 'steps', title: 'The whole job, in order', about: 'From core boxes to a number', parts: [
 				{ explore: 'steps', start: { step: 'data' } },

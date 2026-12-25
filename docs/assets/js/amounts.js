@@ -1,5 +1,5 @@
 // Reading big numbers that people type, for guides where they run to thousands: 12,500 is twelve thousand five hundred, and a
-// dollar sign is fine. (Other guides read a comma as a decimal point.) Used by the Drill Planning, Hydrogeology, Maps and GIS, Personal Finance, QA/QC, Resource Estimation,
+// dollar sign is fine. (Other guides read a comma as a decimal point.) Used by the Drill Planning, Hydrogeology, Maps and GIS, Personal Finance, QA/QC, Reporting, Resource Estimation,
 // Small Business and Well-Site Guides. const { given, or, unread, needs, below, huge } = Amounts(typed); typed is from ToolParts.
 //   given   the number in a box, or null if it's empty      or      the same, with something to use if it's empty
 //   unread  is any of these not a number?                   needs   is any missing, or not above zero?

@@ -1,0 +1,29 @@
+{
+	"id": "/guides/reporting/",
+	"name": "Reporting Guide",
+	"short_name": "Reporting",
+	"description": "Reporting for geologists in Canada: NI 43-101, qualified persons, technical reports, news releases, what companies file, assessment reports, permits, and writing that people can trust.",
+	"start_url": "/guides/reporting/",
+	"scope": "/guides/reporting/",
+	"display": "standalone",
+	"background_color": "#ffffff",
+	"theme_color": "#2c5f63",
+	"icons": [
+		{
+			"src": "assets/png/icon.png",
+			"sizes": "192x192",
+			"type": "image/png"
+		},
+		{
+			"src": "assets/png/icon-512.png",
+			"sizes": "512x512",
+			"type": "image/png"
+		},
+		{
+			"src": "assets/png/icon-maskable.png",
+			"sizes": "512x512",
+			"type": "image/png",
+			"purpose": "maskable"
+		}
+	]
+}

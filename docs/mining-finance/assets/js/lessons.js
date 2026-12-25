@@ -232,7 +232,7 @@ const Lessons = (function () {
 				{ list: ['Hole, from, to, length, and <b>true width</b> if you know it', 'High-grade bits <b>and</b> the wider interval they’re in', 'How it was sampled, which lab, and your quality checks', 'The qualified person’s name, and that they checked the data'] },
 				{ heading: 'Never' },
 				{ list: ['A resource number that isn’t from a proper estimate', '“Ore”, unless there are reserves', 'Metal in the ground × today’s price', 'Another company’s results as if they were a sign of yours'] },
-				{ text: 'A new version of NI 43-101 was proposed in June 2025. As of late 2026 the final one hadn’t come out, so check which is in force.' },
+				{ text: 'A new version of NI 43-101 was proposed in June 2025. As of late 2026 the final one hadn’t come out, so check which is in force. The <a href="/guides/reporting/">Reporting Guide</a> has all of it: releases, technical reports, and a tool that checks a draft.' },
 				{ heading: 'The other papers you’ll help with' },
 				{ list: ['<b>Technical report:</b> for a listing, a first resource, or a big change', '<b>Data room:</b> everything a buyer or partner will want to go through', '<b>Presentation:</b> one good section beats ten slides', '<b>Site visit:</b> dry core, clean tables, and only what’s public'] },
 			], check: { ask: 'The CEO rewrites your sentence “may suggest” as “confirms”. The release has your name on it. What do you do?', choices: [['Have it changed back, or take your name off', true, 'You’re the one saying it’s true.'], ['Let it go. It’s their company', false, 'It’s your licence.'], ['Fix it in the next one', false, 'People will have bought shares on this one.']] }, practice: ['report'] },

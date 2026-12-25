@@ -201,6 +201,7 @@ const Lessons = (function () {
 				{ text: 'File it within <b>90 days</b> of the year’s end, or pay the shortfall. Miss both, and the claim <b>lapses without a letter to warn you</b>. Someone may be waiting for it.' },
 				{ text: 'Extra work can be carried forward, so one good drill program can hold ground for years. For drilling, the report needs hole locations, dips and surveys, logs, assays, sections, and <b>where the core is</b>.' },
 				{ text: 'It’s a reason to think hard about how much ground you hold. 20,000 hectares at $25 is <b>half a million dollars a year</b>. Drop what you don’t believe in.' },
+				{ text: 'What counts, what goes in the report, and sharing the cost across claims are in the <a href="/guides/reporting/">Reporting Guide</a>.' },
 			], check: { ask: 'A 1,000 hectare claim’s in its sixth year. How much work does it need this year?', choices: [['$15,000', true, '$15 × 1,000.'], ['$25,000', false, 'That starts in year 11.'], ['$90,000', false, 'It’s for one year, not six.']] }, practice: ['claim'], tool: 'claim' },
 			{ id: 'sheet', title: 'One page for each hole', about: 'So nobody has to guess', parts: [
 				{ text: 'Before the rig moves, each hole gets a sheet. If you were hit by a bus, someone could still drill it.' },
