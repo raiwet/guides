@@ -16,6 +16,13 @@
 //   stream    an anomaly fading downstream
 //   hole      assays down a drill hole, and the intercepts
 //   zones     what's found in the ore, close by, and farther out
+//   layers    layers of soil, or of weathered ore, with how much metal is in each
+//   boxplot   the middle half of each group, and what sticks out
+//   spots     samples on a map, bigger and darker for higher
+//   shapes    gold grains: sharp, bent and rounded
+//   train     the trail that ice left, seen from above
+//   bubble    a bubble of old fluid in a crystal
+//   rows      named bars from learn-parts.js. graph, flow, cells, ladder and timeline are from there too
 const Figures = (function () {
 	const { ORDER, NORMS, TABLE, FAMILIES, METHODS, DISSOLVES } = Elements;
 	const fixed = value => (Math.abs(value) < 0.05 ? 0 : value).toFixed(1);
@@ -90,13 +97,13 @@ const Figures = (function () {
 	function control({ off, failed = [] }) {
 		const wide = 340, tall = 190, top = 12, Y = z => top + (4.5 - clamp(z, -4.3, 4.3)) / 9 * (tall - top - 24), X = i => 46 + (i + 0.5) * (wide - 54) / off.length;
 		return svg(wide, tall, `A standard's results, in standard deviations from what it should be: ${off.map(z => z.toFixed(1)).join(', ')}`, rect(42, Y(3), wide - 46, Y(-3) - Y(3), 'control-3') + rect(42, Y(2), wide - 46, Y(-2) - Y(2), 'control-2') + line(42, Y(0), wide - 4, Y(0), 'axis-one')
-			+ [3, 2, 0, -2, -3].map(z => text(36, Y(z) + 4, z > 0 ? `+${z}` : z < 0 ? `\u2212${-z}` : '0', 'axis-left')).join('') + path(off.map((z, i) => [X(i), Y(z)]), 'control-line') + off.map((z, i) => dot(X(i), Y(z), failed[i] ? 'series-dot look-second' : 'series-dot look-main', off.length > 40 ? 3 : 5)).join('') + text((wide + 42) / 2, tall - 6, 'Order through the job \u2192', 'axis-name'));
+			+ [3, 2, 0, -2, -3].map(z => text(36, Y(z) + 4, z > 0 ? `+${z}` : z < 0 ? `\u2212${-z}` : '0', 'axis-left')).join('') + path(off.map((z, i) => [X(i), Y(z)]), 'control-line') + off.map((z, i) => dot(X(i), Y(z), failed[i] ? 'series-dot look-second' : 'series-dot look-main', off.length > 40 ? 3 : 5)).join('') + text((wide + 42) / 2, tall - 6, 'Order through the job →', 'axis-name'));
 	}
 
 	// lines: [{ preference, look, name }], left from 0 to 1
 	function melt({ lines, left: at }) {
 		const wide = 340, tall = 220, left = 42, top = 12, bottom = 34, X = left => 42 + (1 - left) / 0.95 * (wide - 56), Y = value => top + (1.3 - clamp(Math.log10(value), -1.3, 1.3)) / 2.6 * (tall - top - bottom);
-		return svg(wide, tall, `How much is in the melt as it crystallises, with ${Math.round(at * 100)}% melt left`, [0.1, 1, 10].map(value => line(left, Y(value), wide - 12, Y(value), value === 1 ? 'axis-one' : 'axis-line') + text(left - 6, Y(value) + 4, `${value}\u00d7`, 'axis-left')).join('')
+		return svg(wide, tall, `How much is in the melt as it crystallises, with ${Math.round(at * 100)}% melt left`, [0.1, 1, 10].map(value => line(left, Y(value), wide - 12, Y(value), value === 1 ? 'axis-one' : 'axis-line') + text(left - 6, Y(value) + 4, `${value}×`, 'axis-left')).join('')
 			+ lines.map(({ preference, look }) => { const points = []; for (let left = 1; left >= 0.0499; left -= 0.01) { const value = Chemistry.inMelt(preference, left); if (Math.abs(Math.log10(value)) <= 1.3) points.push([X(left), Y(value)]); } const now = Chemistry.inMelt(preference, at); return path(points, `series ${look}`) + (Math.abs(Math.log10(now)) <= 1.3 ? dot(X(at), Y(now), `series-dot ${look}`, 6) : ''); }).join('')
 			+ line(X(at), top, X(at), tall - bottom, 'marker') + [1, 0.5, 0.05].map(left => text(X(left) - (left === 0.05 ? 6 : 0), tall - 18, `${Math.round(left * 100)}%`, 'axis-name')).join('') + text((wide + left) / 2, tall - 3, 'Melt left', 'axis-name'));
 	}
@@ -109,7 +116,7 @@ const Figures = (function () {
 			+ rect(X(20), Y(85), X(65) - X(20), Y(40) - Y(85), 'unaltered', 4) + rect(X(20), Y(45), X(65) - X(20), Y(15) - Y(45), 'unaltered unaltered-2', 4) + text(X(42.5), Y(77), 'Fresh andesite, basalt', 'figure-note') + text(X(42.5), Y(20), 'Fresh rhyolite', 'figure-note')
 			+ edge(100, 100, 'Chlorite, pyrite', 'at-end', 0, -8) + edge(100, 1, 'Sericite', 'at-end', -7, -6) + edge(0, 0, 'Albite', 'at-start', 6, -7) + edge(0, 100, 'Epidote, calcite', 'at-start', 0, -8)
 			+ (joined ? path(dots.map(({ ai, index }) => [X(ai), Y(index)]), 'dot-path') : '') + dots.map(({ ai, index, look = 'look-main' }) => dot(X(ai), Y(index), `series-dot ${look}`, 6)).join('')
-			+ [0, 50, 100].map(value => text(X(value), tall - 22, String(value), 'axis-name') + text(left - 6, Y(value) + 4, String(value), 'axis-left')).join('') + text(X(50), tall - 5, 'Alteration index \u2192', 'axis-name') + `<text transform="translate(12 ${Y(50)}) rotate(-90)" class="axis-name">Chlorite index \u2192</text>`);
+			+ [0, 50, 100].map(value => text(X(value), tall - 22, String(value), 'axis-name') + text(left - 6, Y(value) + 4, String(value), 'axis-left')).join('') + text(X(50), tall - 5, 'Alteration index →', 'axis-name') + `<text transform="translate(12 ${Y(50)}) rotate(-90)" class="axis-name">Chlorite index →</text>`);
 	}
 
 	// Each one is spread along the bottom so they don't pile up. Its height keeps its ratio
@@ -117,7 +124,7 @@ const Figures = (function () {
 		const wide = 340, tall = 300, left = 34, top = 12, size = 254, most = 1.12, X = value => left + value / most * (size + 40), Y = value => top + size - value / most * size, slope = 1 / scale;
 		const spots = rows.map(({ name, fresh, altered }, i) => ({ name, x: (i + 1) / rows.length, y: (i + 1) / rows.length * altered / fresh })), end = slope > 1 ? [1.12 / slope, 1.12] : [1.12, 1.12 * slope];
 		return svg(wide, tall, `Fresh against altered. The line through ${still.join(' and ')} is what didn't move. ${rows.map(({ name, fresh, altered }) => `${name} ${altered / fresh * scale > 1.02 ? 'gained' : altered / fresh * scale < 0.98 ? 'lost' : 'the same'}`).join(', ')}`, rect(left, Y(most), X(most) - left, size, 'box-frame') + line(X(0), Y(0), X(1.12), Y(1.12), 'axis-dash') + line(X(0), Y(0), X(end[0]), Y(end[1]), 'isocon')
-			+ spots.map(({ name, x, y }, i) => dot(X(x), Y(Math.min(y, 1.12)), `series-dot ${still.includes(name) ? 'look-still' : y > x * slope * 1.02 ? 'look-main' : y < x * slope * 0.98 ? 'look-second' : 'look-still'}`, 5) + (i && X(x) - X(spots[i - 1].x) < 45 && Math.abs(Y(Math.min(y, 1.12)) - Y(Math.min(spots[i - 1].y, 1.12))) < 12 ? text(X(x), Y(Math.min(y, 1.12)) + (y > 1 ? 18 : -10), name, 'figure-note-over') : text(X(x) - 8, Y(Math.min(y, 1.1)) + 4, name, 'axis-left figure-note-over'))).join('') + text(X(0.56), tall - 14, 'In the fresh rock \u2192', 'axis-name') + `<text transform="translate(20 ${Y(0.56)}) rotate(-90)" class="axis-name">In the altered rock \u2192</text>`);
+			+ spots.map(({ name, x, y }, i) => dot(X(x), Y(Math.min(y, 1.12)), `series-dot ${still.includes(name) ? 'look-still' : y > x * slope * 1.02 ? 'look-main' : y < x * slope * 0.98 ? 'look-second' : 'look-still'}`, 5) + (i && X(x) - X(spots[i - 1].x) < 45 && Math.abs(Y(Math.min(y, 1.12)) - Y(Math.min(spots[i - 1].y, 1.12))) < 12 ? text(X(x), Y(Math.min(y, 1.12)) + (y > 1 ? 18 : -10), name, 'figure-note-over') : text(X(x) - 8, Y(Math.min(y, 1.1)) + 4, name, 'axis-left figure-note-over'))).join('') + text(X(0.56), tall - 14, 'In the fresh rock →', 'axis-name') + `<text transform="translate(20 ${Y(0.56)}) rotate(-90)" class="axis-name">In the altered rock →</text>`);
 	}
 
 	// groups: [{ share, middle, spread, look }], each spread evenly on a log scale. spread is in log units
@@ -142,7 +149,7 @@ const Figures = (function () {
 		const wide = 340, tall = 190, X = i => 40 + i * (wide - 80) / (spots.length - 1), Y = i => 74 + Math.sin(i * 1.25) * 20, most = Math.max(...spots.map(({ value }) => value));
 		const water = []; for (let i = -0.35; i <= spots.length - 0.5; i += 0.1) water.push([X(i), Y(i)]);
 		const arms = spots.slice(1).map((_, i) => { const x = X(i + 0.5), y = Y(i + 0.5), up = i % 2 ? 1 : -1; return path([[x, y], [x - 12, y + up * 24], [x - 30, y + up * 46]], 'water-arm'); }).join('');
-		return svg(wide, tall, `Samples going downstream: ${spots.map(({ value }) => `${Math.round(value)} ppm`).join(', ')}`, arms + path(water, 'water') + `<ellipse cx="22" cy="${Y(0) - 26}" rx="17" ry="12" class="source"/>` + spots.map(({ value }, i) => dot(X(i), Y(i), `stream-dot${i === at ? ' stream-dot-at' : ''}`, 5 + 11 * Math.sqrt((value - background) / (most - background || 1))) + text(X(i), 152, String(Math.round(value)), i === at ? 'bar-value at-middle' : 'axis-name')).join('') + text(wide / 2, 176, 'ppm in the sediment, going downstream \u2192', 'axis-name'));
+		return svg(wide, tall, `Samples going downstream: ${spots.map(({ value }) => `${Math.round(value)} ppm`).join(', ')}`, arms + path(water, 'water') + `<ellipse cx="22" cy="${Y(0) - 26}" rx="17" ry="12" class="source"/>` + spots.map(({ value }, i) => dot(X(i), Y(i), `stream-dot${i === at ? ' stream-dot-at' : ''}`, 5 + 11 * Math.sqrt((value - background) / (most - background || 1))) + text(X(i), 152, String(Math.round(value)), i === at ? 'bar-value at-middle' : 'axis-name')).join('') + text(wide / 2, 176, 'ppm in the sediment, going downstream →', 'axis-name'));
 	}
 
 	// rows: [{ from, to, grade }], found: from Chemistry.intercepts
@@ -159,5 +166,45 @@ const Figures = (function () {
 		return svg(340, 212, `In the ore: ${core.join(', ')}. Close by: ${near.join(', ')}. Farther out: ${far.join(', ')}`, `<ellipse cx="170" cy="106" rx="166" ry="103" class="zone zone-far"/><ellipse cx="170" cy="118" rx="122" ry="74" class="zone zone-near"/><ellipse cx="170" cy="138" rx="86" ry="40" class="zone zone-core"/>` + text(170, 20, 'Farther out', 'figure-note') + row(far, 37, 'zone-name') + text(170, 62, 'Close by', 'figure-note') + row(near, 82, 'zone-name') + text(170, 122, 'In the ore', 'zone-note-core') + row(core, 145, 'zone-name zone-name-core'));
 	}
 
-	return { pattern, scale, bars, stack, table, dissolved, grains, repeats, control, melt, box, isocon, spread, counts, stream, hole, zones, say };
+	// layers: [{ name, tall, look, value, note }], top to bottom. value is a share of the most, from 0 to 1
+	function layers({ layers, metal = 'Metal', label = 'Layers' }) {
+		const wide = 340, high = 230, all = layers.reduce((total, { tall }) => total + tall, 0); let y = 22;
+		return svg(wide, high + 26, `${label}: ${layers.map(({ name, note = '', value }) => `${name}${note ? `, ${note}` : ''}, ${value > 0.66 ? 'high' : value > 0.25 ? 'middling' : 'low'}`).join('; ')}`, text(240, 14, `${metal} →`, 'at-start') + layers.map(({ name, tall, look, value, note = '' }) => {
+			const top = y, size = tall / all * high; y += size;
+			return rect(4, top, 180, size, `ground ${look}`) + text(94, top + size / 2 + (note ? -2 : 4), name, 'ground-name') + (note ? text(94, top + size / 2 + 13, note, 'ground-note') : '') + rect(192, top + 3, Math.max(3, value * 140), size - 6, 'bar', 4);
+		}).join(''));
+	}
+
+	// boxes: [{ name, box, look }], box from Sums.boxOf
+	function boxplot({ boxes, logs, unit = 'ppm' }) {
+		const wide = 340, step = 46, to = value => logs ? Math.log10(Math.max(value, 1e-6)) : value, all = boxes.flatMap(({ box }) => [box.from, box.to, ...box.out]).map(to), low = Math.min(...all), high = Math.max(...all), X = value => 14 + (to(value) - low) / (high - low || 1) * (wide - 28), tall = boxes.length * step + 26, back = value => logs ? 10 ** value : value;
+		return svg(wide, tall, boxes.map(({ name, box }) => `${name}: half are between ${say(box.low)} and ${say(box.high)}, the middle is ${say(box.middle)}, and ${box.out.length} stick out`).join('. '), boxes.map(({ name, box, look = '' }, i) => {
+			const y = i * step + 30;
+			return text(14, y - 14, name, 'at-start strong') + line(X(box.from), y, X(box.to), y, 'whisker') + line(X(box.from), y - 5, X(box.from), y + 5, 'whisker') + line(X(box.to), y - 5, X(box.to), y + 5, 'whisker') + rect(X(box.low), y - 9, Math.max(2, X(box.high) - X(box.low)), 18, `box-body ${look}`, 3) + line(X(box.middle), y - 9, X(box.middle), y + 9, 'box-middle') + box.out.map(value => dot(X(value), y, 'series-dot look-second', 4)).join('');
+		}).join('') + [0, 0.5, 1].map(part => text(14 + part * (wide - 28), tall - 6, `${say(back(low + (high - low) * part))}${part === 1 ? ` ${unit}` : ''}`, part === 0 ? 'at-start' : part === 1 ? 'at-end' : '')).join(''));
+	}
+
+	// spots: [{ x, y, size, look }], places from 0 to 1. ore marks where it really is
+	function spots({ spots, ore, label = 'Samples on a map' }) {
+		return svg(340, 236, `${label}: ${spots.filter(({ look }) => look === 'high').length} of ${spots.length} stand out`, rect(1, 1, 338, 234, 'map-ground', 10) + (ore ? `<ellipse cx="${fixed(20 + ore.x * 300)}" cy="${fixed(20 + ore.y * 196)}" rx="26" ry="15" class="map-ore"/>` : '') + spots.map(({ x, y, size, look }) => dot(20 + x * 300, 20 + y * 196, `map-spot map-${look}`, size)).join(''));
+	}
+
+	// Each shape is drawn, not copied: a sharp leaf, a bent one, and a rounded one
+	function shapes({ counts = [1, 1, 1], names = ['Sharp', 'Bent', 'Rounded'] }) {
+		const draw = [[[-24, 6], [-14, -20], [-6, -8], [2, -26], [10, -10], [25, -14], [15, 6], [22, 22], [2, 14], [-12, 24]], [[-20, 8], [-15, -14], [-2, -12], [6, -20], [17, -9], [20, 6], [10, 16], [-6, 13], [-14, 18]], Array.from({ length: 20 }, (_, i) => [18 * Math.cos(i * Math.PI / 10), 14 * Math.sin(i * Math.PI / 10)])];
+		return svg(340, 118, names.map((name, i) => `${name}: ${counts[i]}`).join(', '), draw.map((points, i) => path(points.map(([x, y]) => [58 + i * 112 + x, 40 + y]), 'gold gold-shape', true) + text(58 + i * 112, 88, names[i], 'strong') + text(58 + i * 112, 106, String(counts[i]), 'bar-name')).join(''));
+	}
+
+	// far: how far down-ice of the ore you are, from 0 to 1
+	function train({ far, value }) {
+		const wide = 340, X = at => 52 + at * 270, half = at => 12 + at * 30, edge = side => Array.from({ length: 21 }, (_, i) => [X(i / 20), 62 + side * half(i / 20)]);
+		return svg(wide, 138, `Ice moved from left to right. The sample is ${Math.round(far * 100)}% of the way down the trail, and reads ${say(value)}`, [[1, 'train-far'], [0.55, 'train-near'], [0.22, 'train-head']].map(([to, look]) => path([...edge(-1).filter(([x]) => x <= X(to) + 0.1), ...edge(1).filter(([x]) => x <= X(to) + 0.1).reverse()], `train ${look}`, true)).join('') + rect(36, 48, 16, 28, 'source', 3) + text(44, 40, 'Ore', 'strong') + dot(X(far), 62, 'spot fill-second', 8) + Draw.arrow(120, 126, 220, 126, 'look-faint') + text(112, 130, 'Ice moved', 'at-end'));
+	}
+
+	// vapour and salt from 0 to 1: how much of it is gas, and whether a cube of salt grew
+	function bubble({ gas, cube, ice }) {
+		return svg(340, 180, `A bubble in quartz${gas ? ', with a gas bubble inside it' : ''}${cube ? ', and a cube of salt' : ''}${ice ? ', with ice in it' : ''}`, rect(2, 2, 336, 176, 'crystal', 12) + path([[96, 84], [120, 46], [176, 34], [236, 50], [262, 92], [238, 132], [176, 146], [118, 130]], 'old-fluid', true) + (gas ? dot(196, 82, 'old-gas', 8 + 34 * Math.sqrt(gas)) : '') + (cube ? rect(120, 88, 26, 26, 'old-salt', 2) : '') + (ice ? [[136, 66], [152, 116], [226, 112], [166, 60]].slice(0, Math.ceil(ice * 4)).map(([x, y]) => path([[x - 9, y], [x, y - 8], [x + 9, y], [x, y + 8]], 'old-ice', true)).join('') : ''));
+	}
+
+	return { ...Draw.figures, rows: Draw.figures.bars, layers, boxplot, spots, shapes, train, bubble, pattern, scale, bars, stack, table, dissolved, grains, repeats, control, melt, box, isocon, spread, counts, stream, hole, zones, say };
 })();

@@ -104,28 +104,35 @@ const Chemistry = (function () {
 	// La, La_ppm, "La (ppm)" or K2O_%: the element or oxide it is, and what one of it is in ppm of the element
 	function column(text) {
 		const [, name, unit = ''] = text.trim().match(/^([A-Z][A-Za-z0-9]*)[\s_\-(\[]*(ppm|ppb|pct|%|wt.*)?[\])]*$/) || [], isOxide = OXIDES.includes(name);
+		if (/^LOI\b/.test(text.trim())) return { name: 'LOI', element: 'LOI', toElement: 1e4 };  // what burned off isn't one element, but it counts in the total
 		if (!name || !(isOxide || WEIGHTS[name] || ORDER.multi.includes(name))) return null;
 		const times = /ppb/i.test(unit) ? 1e-3 : /pct|%|wt/i.test(unit) || (isOxide && !/ppm/i.test(unit)) ? 1e4 : 1;
 		return { name, element: isOxide ? elementOf(name) : name, toElement: times * (isOxide ? share(elementOf(name), name) : 1) };
 	}
 	// Rows with names across the top, or one name and number on each line. Gives [{ name, values: { La: 12 } }]
+	// A unit beside the name, on the row under it, or beside the number is used, so values are always in ppm, or percent for oxides
+	const inOwn = name => name && { ...name, times: name.toElement / column(name.name).toElement }, withUnit = (name, unit) => name && (column(`${name.name}_${unit.replace(/[()[\]]/g, '').replace(/^g\/t$/i, 'ppm')}`) ?? name);
 	function samples(text) {
-		const lines = text.split('\n').map(line => cells(line).filter(cell => !UNIT_WORD.test(cell))).filter(line => line.some(cell => cell !== ''));
-		const heads = lines.findIndex(line => line.filter(column).length > 2), out = [];
+		const rows = text.split('\n').map(cells).filter(line => line.some(cell => cell !== '')), isUnits = line => line.some(cell => UNIT_WORD.test(cell)) && line.every(cell => cell === '' || UNIT_WORD.test(cell) || !/\d/.test(cell) && !column(cell));
+		const heads = rows.findIndex(line => line.filter(column).length > 2), out = [];
 		if (heads >= 0) {
-			const names = lines[heads].map(column), first = names.findIndex(Boolean);
-			lines.slice(heads + 1).forEach((line, i) => {
-				const shift = line.length === names.length ? 0 : line.length - names.length, values = {};  // a name on each row, but nothing above it
-				names.forEach((name, j) => { const read = name && reading(line[j + shift] ?? ''); if (read) values[name.name] = read.value; });
+			let names = rows[heads].map(column), body = rows.slice(heads + 1);
+			const first = names.findIndex(Boolean);
+			if (body.length && isUnits(body[0])) { const units = body[0], shift = units.length - names.length; names = names.map((name, i) => name && UNIT_WORD.test(units[i + shift] ?? '') ? withUnit(name, units[i + shift]) : name); body = body.slice(1); }
+			names = names.map(inOwn);
+			body.filter(line => !isUnits(line)).forEach((line, i) => {
+				const shift = line.length - names.length, values = {};  // more than none when there's a name on each row, but nothing above it
+				names.forEach((name, j) => { const read = name && reading(line[j + shift] ?? ''); if (read) values[name.name] = read.value * name.times; });
 				if (Object.keys(values).length) out.push({ name: line.slice(0, first + shift).join(' ') || `Sample ${i + 1}`, values });
 			});
 			return out;
 		}
 		const values = {};
-		for (const line of lines) { const name = column(line[0]), read = name && reading(line[1] ?? ''); if (read) values[name.name] = read.value; }
+		for (const line of rows) { const unit = line.slice(1).find(cell => UNIT_WORD.test(cell)), found = column(line[0]), name = inOwn(unit ? withUnit(found, unit) : found), read = name && line.slice(1).map(reading).find(Boolean); if (read) values[name.name] = read.value * name.times; }
 		return Object.keys(values).length ? [{ name: 'Your rock', values }] : [];
 	}
-	const inPpm = values => Object.fromEntries(Object.entries(values).map(([name, value]) => { const { element, toElement } = column(name); return [element, value * toElement]; }));
+	// Iron given both ways, as FeO and Fe2O3, is added up. Anything else given twice is the same thing twice
+	const inPpm = values => { const out = {}; for (const [name, value] of Object.entries(values)) { const { element, toElement } = column(name), isBoth = /^Fe\d?O/.test(name) && 'FeO' in values && 'Fe2O3' in values; out[element] = value * toElement + (isBoth ? out[element] ?? 0 : 0); } return out; };
 
 	return { sum, mean, atoms, weight, share, elementOf, UNITS, patternNumbers, inMelt, ironOf, ishikawa, chloriteIndex, weathering, gains, grainWeight, grainsIn, chanceOf, bell, checkStandard, pairSpread, quantile, median, robustSpread, threshold, downstream, intercepts, reading, cells, column, samples, inPpm };
 })();

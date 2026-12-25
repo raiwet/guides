@@ -1,15 +1,15 @@
 <!DOCTYPE html>
 <!--
 	Geochemistry Guide: raiwet.ca/guides/geochemistry/
-	Learn geochemistry from the start, practise it, and do the same sums for real work: units,
-	intercepts, spider plots, alteration, gains and losses, lab checks and background.
+	Learn geochemistry from the start, practise it, and do the same sums for real work: intercepts,
+	whole rocks, alteration, isotopes, surveys, metal equivalents and what goes with what.
 
 	Everything happens on your device. Nothing is sent, and the Content-Security-Policy below
 	stops the page from making data requests. Lessons done, scores and what's typed in are kept
 	on this device.
 
-	The reference numbers are in elements.js, the maths in chemistry.js, the drawings in
-	figures.js, the lessons in lessons.js (and what you play with in them in explorers.js), the
+	The reference numbers are in elements.js, what's looked up (words, gold assays, fluids,
+	Saskatchewan) in facts.js, the maths in chemistry.js and sums.js, the drawings in figures.js, the lessons in lessons.js (and what you play with in them in explorers.js), the
 	problems in practice.js, and the tools in app.js. The lessons, practice and tabs work the
 	same way in every guide: that's the shared learn.js.
 -->
@@ -19,14 +19,14 @@
 		<meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; worker-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
 		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 		<title>Geochemistry Guide</title>
-		<meta name="description" content="Learn geochemistry from scratch, practise it, and use the same tools for real: intercepts, spider plots, alteration and lab checks.">
+		<meta name="description" content="Learn geochemistry from scratch, practise it, and use the same tools for real: intercepts, whole rocks, alteration, isotopes, surveys and lab checks.">
 		<!-- How the link looks when shared (Teams, Outlook, Messages, LinkedIn…) -->
 		<meta property="og:type" content="website">
 		<meta property="og:site_name" content="Michael Raiwet">
 		<meta property="og:locale" content="en_CA">
 		<meta property="og:url" content="https://raiwet.ca/guides/geochemistry/">
 		<meta property="og:title" content="Geochemistry Guide">
-		<meta property="og:description" content="Learn geochemistry from scratch, practise it, and use the same tools for real: intercepts, spider plots, alteration and lab checks.">
+		<meta property="og:description" content="Learn geochemistry from scratch, practise it, and use the same tools for real: intercepts, whole rocks, alteration, isotopes, surveys and lab checks.">
 		<meta property="og:image" content="https://raiwet.ca/guides/geochemistry/assets/png/share.png">
 		<meta property="og:image:width" content="1200">
 		<meta property="og:image:height" content="630">
@@ -42,6 +42,7 @@
 		<link rel="stylesheet" href="/projects/assets/css/2026-12-23/tool.css">
 		<link rel="stylesheet" href="/projects/assets/css/2026-12-23/popup.css">
 		<link rel="stylesheet" href="/projects/assets/css/2026-12-23/learn.css">  <!-- lessons, practice and tools -->
+		<link rel="stylesheet" href="/projects/assets/css/2026-12-23/learn-parts.css">  <!-- the drawings, shared with other guides -->
 		<script defer src="/projects/assets/js/2026-12-23/popup.js"></script>  <!-- the Guide pop-up -->
 		<link rel="stylesheet" href="assets/css/style.css">
 		<script src="/projects/assets/js/2026-12-23/store.js"></script>  <!-- a second copy of what's saved on this device -->
@@ -104,7 +105,7 @@
 						<ul>
 							<li><b>&lt;5</b> means under the detection limit. It’s counted as half: 2.5.</li>
 							<li><b>&gt;10000</b> means over the limit. It’s counted as 10,000, which is too low.</li>
-							<li><b>Units:</b> Spider plots reads ppm, ppb or % from the top of a column, like La_ppm. Everywhere else, keep one unit throughout.</li>
+							<li><b>Units:</b> oxides are read as %, and elements as ppm. If yours are different, say so beside the name: Au_ppb, Al_pct. In Intercepts, Lab checks and Background, any one unit works.</li>
 						</ul>
 					</section>
 					<section class="part">
@@ -120,12 +121,18 @@
 							<li><b>Alteration plot:</b> Large and others (2001), with Ishikawa’s index.</li>
 							<li><b>Gains and losses:</b> Gresens (1967), the way Grant (1986) does it.</li>
 							<li><b>Streams:</b> Hawkes (1976).</li>
+							<li><b>Rock families:</b> Ross and Bédard (2009). <b>Rock names from Zr/TiO₂:</b> after Winchester and Floyd (1977).</li>
+							<li><b>Average shale (PAAS):</b> Taylor and McLennan (1985).</li>
+							<li><b>Sulphur isotopes:</b> Ohmoto and Rye (1979), as given by Seal (2006). <b>Salt in fluid inclusions:</b> Bodnar (1993).</li>
+							<li><b>Nickel tenor:</b> Kerr (2001).</li>
+							<li><b>Saskatchewan:</b> the Geological Survey of Canada, the Saskatchewan Geological Survey, and theses from Ottawa and Memorial.</li>
 							<li><b>Which elements go with which deposit:</b> mostly the U.S. Geological Survey’s deposit models (Cox and Singer, 1986).</li>
 						</ul>
 					</section>
 					<section class="part">
 						<h3>What it can’t do</h3>
 						<p>It only knows what you paste. It can’t tell if two rocks were ever the same, if a sample was swapped, or if the core was looked at. The rules of thumb, like where fresh rock plots, have plenty of exceptions.</p>
+						<p><b>Clays above uranium, How many times normal and Gold grains in till</b> use simple sums and rules of thumb. Trust how things change from sample to sample more than the numbers themselves.</p>
 						<p>It’s for learning and for quick checks. Numbers that go into a public report need a qualified person to stand behind them.</p>
 					</section>
 					<section class="part">
@@ -135,8 +142,12 @@
 				</div>
 			</dialog>
 		</main>
+		<script src="/projects/assets/js/2026-12-23/learn-parts.js"></script>  <!-- what the drawings, problems and tools share with other guides -->
+		<script src="../assets/js/amounts.js"></script>  <!-- shared by the guides -->
 		<script src="assets/js/elements.js"></script>
 		<script src="assets/js/chemistry.js"></script>
+		<script src="assets/js/sums.js"></script>
+		<script src="assets/js/facts.js"></script>
 		<script src="assets/js/figures.js"></script>
 		<script src="assets/js/practice.js"></script>
 		<script src="assets/js/explorers.js"></script>

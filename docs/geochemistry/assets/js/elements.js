@@ -3,10 +3,10 @@
 // here is worked out: that's chemistry.js. The README says where each part comes from.
 const Elements = (function () {
 	// Standard atomic weights (IUPAC, abridged)
-	const WEIGHTS = { H: 1.008, Li: 6.94, Be: 9.0122, B: 10.81, C: 12.011, N: 14.007, O: 15.999, F: 18.998, Na: 22.99, Mg: 24.305, Al: 26.982, Si: 28.085, P: 30.974, S: 32.06, Cl: 35.45, K: 39.098, Ca: 40.078, Sc: 44.956, Ti: 47.867, V: 50.942, Cr: 51.996, Mn: 54.938, Fe: 55.845, Co: 58.933, Ni: 58.693, Cu: 63.546, Zn: 65.38, As: 74.922, Se: 78.971, Rb: 85.468, Sr: 87.62, Y: 88.906, Zr: 91.224, Nb: 92.906, Mo: 95.95, Ag: 107.87, Sn: 118.71, Sb: 121.76, Te: 127.6, Cs: 132.91, Ba: 137.33, La: 138.91, Ce: 140.12, Nd: 144.24, Hf: 178.49, Ta: 180.95, W: 183.84, Au: 196.97, Hg: 200.59, Pb: 207.2, Bi: 208.98, Th: 232.04, U: 238.03 };
+	const WEIGHTS = { H: 1.008, Li: 6.94, Be: 9.0122, B: 10.81, C: 12.011, N: 14.007, O: 15.999, F: 18.998, Na: 22.99, Mg: 24.305, Al: 26.982, Si: 28.085, P: 30.974, S: 32.06, Cl: 35.45, K: 39.098, Ca: 40.078, Sc: 44.956, Ti: 47.867, V: 50.942, Cr: 51.996, Mn: 54.938, Fe: 55.845, Co: 58.933, Ni: 58.693, Cu: 63.546, Zn: 65.38, Ga: 69.723, As: 74.922, Se: 78.971, Br: 79.904, Rb: 85.468, Sr: 87.62, Y: 88.906, Zr: 91.224, Nb: 92.906, Mo: 95.95, Pd: 106.42, Ag: 107.87, Cd: 112.41, Sn: 118.71, Sb: 121.76, Te: 127.6, Cs: 132.91, Ba: 137.33, La: 138.91, Ce: 140.12, Nd: 144.24, Hf: 178.49, Ta: 180.95, W: 183.84, Pt: 195.08, Au: 196.97, Hg: 200.59, Tl: 204.38, Pb: 207.2, Bi: 208.98, Th: 232.04, U: 238.03 };
 
 	// Element, and the oxides it's reported as
-	const OXIDES = ['SiO2', 'TiO2', 'Al2O3', 'Fe2O3', 'FeO', 'MnO', 'MgO', 'CaO', 'Na2O', 'K2O', 'P2O5', 'Cr2O3', 'BaO', 'Li2O', 'Rb2O', 'Cs2O', 'BeO', 'Ta2O5', 'Nb2O5', 'WO3', 'SnO2', 'ZrO2', 'V2O5', 'U3O8', 'ThO2', 'Y2O3', 'La2O3', 'Ce2O3', 'Nd2O3'];
+	const OXIDES = ['SiO2', 'TiO2', 'Al2O3', 'Fe2O3', 'FeO', 'MnO', 'MgO', 'CaO', 'Na2O', 'K2O', 'P2O5', 'Cr2O3', 'BaO', 'Li2O', 'Rb2O', 'Cs2O', 'BeO', 'Ta2O5', 'Nb2O5', 'WO3', 'SnO2', 'ZrO2', 'V2O5', 'U3O8', 'ThO2', 'Y2O3', 'La2O3', 'Ce2O3', 'Nd2O3', 'CO2'];
 
 	// The mineral, its simplest formula, and the element people work it out from
 	const MINERALS = [
@@ -50,14 +50,14 @@ const Elements = (function () {
 
 	// ── What points to what. core: in the ore. near: close by. far: farther out ──
 	const DEPOSITS = [
-		{ id: 'orogenic', name: 'Orogenic gold', core: ['Au', 'As', 'W'], near: ['Sb', 'Te', 'Bi', 'Ag'], far: ['As', 'K', 'CO\u2082'], say: 'Arsenic is the one to look for first. Copper, lead and zinc stay low.' },
+		{ id: 'orogenic', name: 'Orogenic gold', core: ['Au', 'As', 'W'], near: ['Sb', 'Te', 'Bi', 'Ag'], far: ['As', 'K', 'CO₂'], say: 'Arsenic is the one to look for first. Copper, lead and zinc stay low.' },
 		{ id: 'porphyry', name: 'Porphyry copper', core: ['Cu', 'Mo', 'Au'], near: ['W', 'Sn', 'Bi'], far: ['Zn', 'Pb', 'Mn', 'Ag', 'As', 'Sb'], say: 'Copper and molybdenum in the middle, with a ring of zinc, lead and manganese outside.' },
 		{ id: 'massive', name: 'Volcanic massive sulphide', core: ['Cu', 'Zn', 'Pb', 'Ag', 'Au'], near: ['As', 'Sb', 'Hg', 'Ba', 'Tl'], far: ['Mn', 'Mg', 'low Na'], say: 'Sodium and calcium are stripped from the rock below, and magnesium or potassium go in.' },
 		{ id: 'epithermal', name: 'Epithermal gold and silver', core: ['Au', 'Ag', 'Te', 'Se'], near: ['As', 'Sb', 'Hg'], far: ['Hg', 'As', 'Tl'], say: 'Mercury, arsenic and antimony sit above the gold. Lead, zinc and copper come in below it.' },
 		{ id: 'carlin', name: 'Carlin-type gold', core: ['Au', 'As'], near: ['Hg', 'Sb', 'Tl'], far: ['As', 'Sb'], say: 'Gold with arsenic, mercury, antimony and thallium, and hardly any silver or base metals.' },
 		{ id: 'uranium', name: 'Unconformity uranium', core: ['U', 'Ni', 'Co', 'As'], near: ['Pb', 'Cu', 'Mo', 'B'], far: ['B', 'K', 'Mg', 'U'], say: 'In the Athabasca Basin, boron and clay chemistry in the sandstone can show it from far above.' },
 		{ id: 'sedex', name: 'Sediment-hosted zinc-lead', core: ['Zn', 'Pb', 'Ag'], near: ['Cu', 'Cd', 'Tl'], far: ['Mn', 'Ba'], say: 'Zinc, lead and silver, with manganese and barium reaching farthest along the beds.' },
-		{ id: 'nickel', name: 'Magmatic nickel-copper', core: ['Ni', 'Cu', 'Co'], near: ['Pt', 'Pd', 'S'], far: ['Mg', 'Cr'], say: 'Nickel alone isn\u2019t enough: fresh olivine holds it too. Copper, platinum and sulphur with it mean sulphides.' },
+		{ id: 'nickel', name: 'Magmatic nickel-copper', core: ['Ni', 'Cu', 'Co'], near: ['Pt', 'Pd', 'S'], far: ['Mg', 'Cr'], say: 'Nickel alone isn’t enough: fresh olivine holds it too. Copper, platinum and sulphur with it mean sulphides.' },
 		{ id: 'pegmatite', name: 'Lithium pegmatite', core: ['Li', 'Cs', 'Ta'], near: ['Rb', 'Be', 'Sn'], far: ['Li', 'Cs', 'Rb', 'B'], say: 'Lithium, cesium and rubidium soak into the rock around it, well past the pegmatite itself.' },
 		{ id: 'kimberlite', name: 'Kimberlite', core: ['Mg', 'Ni', 'Cr'], near: ['Nb', 'Ti', 'Ba'], far: ['Cr', 'Ni', 'Nb'], say: 'It has both kinds: chromium and nickel from the mantle, with niobium, barium and light rare earths.' },
 	];
