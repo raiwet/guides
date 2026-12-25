@@ -142,6 +142,7 @@ const Lessons = (function () {
 				{ text: 'Everything is cut into small <b>packets</b>, each with an address on it. They’re passed from one machine to the next, and each only knows the next step. They can take different roads and arrive out of order. The far end puts them back together and asks for any that got lost.' },
 				{ heading: 'What a page is made of' },
 				{ list: ['<b>HTML</b> says what’s there: a heading, a list, a button.', '<b>CSS</b> says how it looks.', '<b>JavaScript</b> says what it does.'] },
+				{ text: 'The <a href="/guides/web-development/">Web Development Guide</a> teaches all three from the start, with a place to try them.' },
 				{ text: 'All three run on <b>your</b> device. The server only sends files. That’s why your site can sit on GitHub for free: nobody has to run anything. It’s called a <b>static site</b>. Sites that have to remember things for many people need a program and a database on the server as well.' },
 			], check: { ask: 'The lock icon is there, and the address is “raiwet-login.example”. Is it safe to type your password?', choices: [['Not because of the lock', true, 'The lock says the line is private. It doesn’t say who’s on the other end. Read the address.'], ['Yes, the lock means it’s been checked', false, 'Anyone can get a lock for a site they own, crooks too.'], ['Yes, since it has raiwet in it', false, 'Anyone can put any word in front. What counts is the end of the name.']] }, practice: ['nets'] },
 			{ id: 'data', title: 'Databases', about: 'Tables you can ask questions of', parts: [

@@ -1,0 +1,39 @@
+/* The tool's own colours. look.js swaps in the site's when you come from raiwet.ca. The drawings' colours are in learn-parts.css. */
+@layer tool {  /* after the shared layers, before states (see tool.css) */
+
+:where(html) { --brand: #7a3e9d; }
+@media (prefers-color-scheme: dark) { :where(html) { --brand: #d9b3f2; } }
+
+code, .code-lines, .code-says, .figure .mono { font-family: ui-monospace, Menlo, Consolas, monospace; }
+code { font-size: 0.92em; overflow-wrap: anywhere; }
+.figure .mono { font-size: 11.5px; }
+.figure .box-inside { fill: var(--pill-bg); stroke: var(--text); stroke-width: 0.5; }
+
+/* Some code to read, and what it prints */
+.block, .code-lines, .code-says { display: block; margin: 0.4em 0; padding: 0.8rem 1rem; border-radius: 12px; background: var(--pill-bg); font-size: 0.82rem; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; text-align: left; }
+.code-lines span { display: inline-block; min-width: 100%; }
+.code-lines .line-picked { margin: 0 -0.5rem; padding: 0 0.5rem; box-shadow: inset 3px 0 0 var(--brand); font-weight: 700; }
+.code-says { background: none; border: 1px dashed var(--brand); }
+.code-says::before { content: "→ "; }
+
+/* A small real page, in a frame of its own. It's always light, as pages are till they say otherwise */
+.little-page { display: block; box-sizing: border-box; width: 100%; border: 1px solid var(--text-muted, #888); border-radius: 12px; background: #fff; color-scheme: light; }
+.play-page { height: 300px; resize: vertical; }
+.play-lines p { margin: 0.3em 0; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.85rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+.play-lines .play-error { font-weight: 700; }
+.play-lines .play-error::before { content: "✕ "; }
+.play-lines .play-warn::before { content: "! "; }
+.play-lines .muted { font-family: inherit; }
+
+:is(#box-play-html, #box-play-css, #box-play-js, #box-html-text, #box-json-text, #box-csp-text, #box-winner-list, #box-regex-pattern, #box-regex-swap, #box-errors-said, #box-cron-text), .takeaway textarea { font-family: ui-monospace, Menlo, Consolas, monospace; }
+.takeaway textarea { white-space: pre; overflow-x: auto; }
+:is(.problem-ask, .answer-choice, .answer, #lesson, #tool-answer) { overflow-wrap: anywhere; }  /* long addresses and code */
+#tool-answer :is(th, td:first-child) { overflow-wrap: break-word; }
+.play-run { align-items: center; }
+.regex-text { white-space: pre-wrap; overflow-wrap: anywhere; }
+.regex-text mark { border-radius: 4px; background: #ffd75e; color: #1b1b1b; }
+.ready-row { display: flex; gap: 12px; align-items: flex-start; padding: 6px 0; font-weight: 400; }
+.ready-row input { flex: none; margin-top: 3px; }
+.ready-row span { display: block; }
+
+}
