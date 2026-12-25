@@ -5,10 +5,7 @@
 @media (prefers-color-scheme: dark) { :where(html) { --brand: #86cdbf; } }
 main.tool { --rock: color-mix(in srgb, var(--brand) 14%, var(--bg)); }  /* --second, in learn.css, is for whatever has to stand apart from the main plane */
 
-
-/* The drawings */
-.figure path, .figure circle, .figure ellipse, .figure rect { fill: none; stroke-linejoin: round; stroke-linecap: round; }
-.figure text { fill: var(--text-muted); font-size: 12px; text-anchor: middle; }
+/* The drawings. What they share with other guides is in learn-parts.css */
 .figure .north { fill: var(--text); font-weight: 700; font-size: 14px; }
 .figure-turns { cursor: grab; touch-action: pan-y; }
 .figure-turns:active { cursor: grabbing; }
@@ -88,6 +85,55 @@ main.tool { --rock: color-mix(in srgb, var(--brand) 14%, var(--bg)); }  /* --sec
 .figure .pillow { fill: color-mix(in srgb, var(--brand) 45%, var(--bg)); stroke: var(--text); stroke-width: 1.8; }
 .figure .pillow-between { fill: color-mix(in srgb, #d9a441 35%, var(--bg)); }
 .figure .mud { fill: color-mix(in srgb, var(--brand) 60%, var(--bg)); }
+
+.net-crowd { stroke: var(--third); stroke-width: 1.4; }
+.net-crowd-2 { stroke-width: 1.9; }
+.net-crowd-3 { stroke-width: 2.4; }
+.net-crowd-4 { stroke-width: 3; }
+.contour { stroke: color-mix(in srgb, var(--text) 26%, var(--bg)); stroke-width: 0.8; }
+.contour-main { stroke: color-mix(in srgb, var(--text) 50%, var(--bg)); stroke-width: 1.3; }
+.stream { stroke: #3f86b8; stroke-width: 2.4; }
+.map-trace { stroke: var(--brand); stroke-width: 4.5; }
+.figure .tracing-sheet { fill: color-mix(in srgb, #d9a441 12%, transparent); stroke: #b5852c; stroke-width: 1.4; }
+.tracing-north { stroke: var(--text); stroke-width: 3; }
+.tracing-mark { stroke: var(--second); stroke-width: 5; }
+.tracing-count { stroke: var(--second); stroke-width: 5; }
+.strain-grid { stroke: color-mix(in srgb, var(--text) 45%, var(--bg)); stroke-width: 1.1; }
+.strain-long { stroke: var(--brand); stroke-width: 3.4; }
+.figure .quartz { fill: color-mix(in srgb, var(--text) 9%, #fff); stroke: color-mix(in srgb, var(--text) 45%, var(--bg)); stroke-width: 1; }
+.fibre { stroke: #8d8d86; stroke-width: 1; }
+.figure .sky { fill: var(--bg); }
+.figure .new-bed { fill: color-mix(in srgb, var(--third) 34%, var(--bg)); }
+.figure .layer { stroke: color-mix(in srgb, var(--text) 40%, var(--bg)); stroke-width: 1; }
+.figure .layer-0 { fill: color-mix(in srgb, #d9a441 50%, var(--bg)); }
+.figure .layer-1 { fill: color-mix(in srgb, var(--brand) 42%, var(--bg)); }
+.figure .layer-2 { fill: color-mix(in srgb, var(--third) 30%, var(--bg)); }
+.figure .layer-3 { fill: color-mix(in srgb, var(--second) 30%, var(--bg)); }
+.figure .layer-4 { fill: color-mix(in srgb, var(--brand) 14%, var(--bg)); }
+.figure .letter { fill: var(--text); font-size: 15px; font-weight: 700; stroke: var(--bg); stroke-width: 3.5; paint-order: stroke; }
+.riedel-other { stroke: var(--second); }
+.riedel-p { stroke: var(--third); }
+.riedel-off { opacity: 0.28; }
+.figure .clast { fill: color-mix(in srgb, var(--second) 45%, var(--bg)); stroke: var(--text); stroke-width: 1.8; }
+.figure .clast-tail { fill: color-mix(in srgb, var(--second) 22%, var(--bg)); stroke: var(--second); stroke-width: 1.4; }
+.fold-thin { stroke-width: 1.6; }
+.figure .lens { fill: none; stroke: var(--second); stroke-width: 3; }
+.figure .lens-big { fill: var(--bg); }
+.figure .band-0 { fill: color-mix(in srgb, var(--brand) 60%, var(--bg)); }
+.figure .band-1 { fill: color-mix(in srgb, #d9a441 45%, var(--bg)); }
+.figure .band-2 { fill: color-mix(in srgb, var(--brand) 14%, var(--bg)); }
+.band-edge { stroke: color-mix(in srgb, var(--text) 60%, var(--bg)); stroke-width: 1.7; }
+.figure .vein-a { fill: #d9a441; stroke: #8a6420; stroke-width: 1.4; }
+.figure .vein-b { fill: color-mix(in srgb, var(--third) 55%, var(--bg)); stroke: var(--text); stroke-width: 1.4; }
+.bed-true { stroke: color-mix(in srgb, var(--text) 45%, var(--bg)); stroke-width: 3; stroke-dasharray: 7 7; }
+.bed-drawn { stroke: var(--brand); stroke-width: 7; }
+.face-joint { stroke: color-mix(in srgb, var(--text) 40%, var(--bg)); stroke-width: 1.2; }
+.figure .loose { fill: color-mix(in srgb, var(--second) 45%, var(--bg)); stroke: var(--second); stroke-width: 1.6; }
+.fault-line.joint { stroke-width: 2; vector-effect: non-scaling-stroke; }
+.symbol { stroke: var(--text); stroke-width: 1.8; }
+.figure :is(.symbol-full, .symbol-head) { fill: var(--text); stroke: none; }
+.figure .symbol-round { fill: none; stroke: var(--text); stroke-width: 1.8; }
+.figure .symbol-name { fill: var(--text); }
 
 /* The list of what's on the stereonet */
 .net-list { margin: 0; padding: 0; list-style: none; }

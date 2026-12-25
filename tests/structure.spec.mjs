@@ -1,12 +1,10 @@
 // The Structure Guide's tests
-import fs from 'node:fs/promises';
-import vm from 'node:vm';
-import { test, expect, toolTests } from './.site/tests/kit/common.mjs';
+import { test, expect } from './.site/tests/kit/common.mjs';
+import { load, guideTests, tab, tool, type } from './.site/tests/kit/guide.mjs';
 
-toolTests({ name: 'Structure Guide', docs: '../docs/structure' });
-
-const script = name => fs.readFile(`../docs/structure/assets/js/${name}.js`, 'utf8');
-const { Geometry, Figures, Practice, Explorers, Lessons } = vm.runInNewContext(`${await fs.readFile('../docs/assets/js/geometry.js', 'utf8')}; ${await script('figures')}; ${await script('practice')}; ${await script('explorers')}; ${await script('lessons')}; ({ Geometry, Figures, Practice, Explorers, Lessons })`);
+const DOCS = '../docs/structure', TOOLS = ['stereonet', 'convert', 'core', 'rings', 'plan', 'planes', 'limbs', 'apparent', 'rake', 'points', 'ground', 'untilt', 'slip', 'riedel', 'stress', 'mohr', 'shear', 'slope', 'terms'];
+const made = await load(['../../../assets/js/geometry', 'forces', 'facts', 'figures', 'practice', 'explorers', 'lessons'], 'Geometry, Forces, Facts, Figures, Practice, Explorers, Lessons', DOCS), { Geometry, Forces, Facts, Figures, Practice, Explorers } = made;
+guideTests({ name: 'Structure Guide', docs: DOCS, made, tools: TOOLS, examples: ['convert', 'rings', 'limbs', 'ground', 'untilt', 'slip', 'riedel', 'stress', 'mohr', 'shear', 'slope'] });
 const line = (trend, plunge) => ({ trend, plunge }), plane = (strike, dip) => ({ strike, dip });
 const apart = (a, b) => Geometry.angleBetween(Geometry.lineVector(a), Geometry.lineVector(b));
 
@@ -76,39 +74,62 @@ test('the net puts things where they belong', () => {
 	expect(middle.trend).toBeCloseTo(90, 5); expect(middle.plunge).toBeCloseTo(40, 5);
 });
 
+test('spread, tilt, folds and lines in core', () => {
+	const poles = list => list.map(([strike, dip]) => Geometry.poleVector(plane(strike, dip)));
+	// mplstereonet's Fisher statistics: kappa, and the 95% cone
+	const tight = Geometry.spread(poles([[200, 60], [205, 63], [198, 58], [210, 61], [203, 66]])), loose = Geometry.spread(poles([[40, 30], [70, 45], [10, 28], [55, 50], [30, 20], [60, 35]]));
+	expect(tight.kappa).toBeCloseTo(254.430, 2); expect(tight.sure).toBeCloseTo(4.806, 2); expect(loose.kappa).toBeCloseTo(24.889, 2); expect(loose.sure).toBeCloseTo(13.694, 2);
+	// A bed laid flat is flat, and an upside-down one ends up the right way up. What's square to it stays square
+	for (const strike of [0, 75, 210]) for (const dip of [20, 60, 90]) { const bed = plane(strike, dip); expect(Geometry.layFlat(bed, Geometry.poleVector(bed))[2]).toBeCloseTo(-1, 9); expect(Geometry.layFlat(bed, Geometry.poleVector(bed), true)[2]).toBeCloseTo(1, 9); expect(Geometry.layFlat(bed, Geometry.dipVector(bed))[2]).toBeCloseTo(0, 9); }
+	expect(Geometry.foldFrom(plane(0, 60), plane(180, 60)).between).toBeCloseTo(60, 9); expect(Geometry.foldFrom(plane(0, 60), plane(180, 60)).axial.dip).toBeCloseTo(90, 9);
+	const over = Geometry.foldFrom(plane(180, 75), plane(180.001, 30), 1); expect(over.between).toBeCloseTo(45, 2); expect(over.axial.dip).toBeCloseTo(52.5, 2);
+	// Gamma 0 is the ellipse's long axis, so it's alpha from the core. Otherwise cos(angle) = cos(alpha) cos(gamma), and it's always in the plane
+	for (const alpha of [20, 50, 85]) for (const beta of [0, 110, 250]) for (const gamma of [0, 35, 90, 140]) { const hole = line(37, 62), made = Geometry.lineVector(Geometry.lineInCore(hole, alpha, beta, gamma)); expect(Math.abs(Geometry.dot(made, Geometry.lineVector(hole)))).toBeCloseTo(Math.abs(Geometry.cos(alpha) * Geometry.cos(gamma)), 6); expect(Geometry.dot(made, Geometry.poleVector(Geometry.planeFromCore(hole, alpha, beta)))).toBeCloseTo(0, 6); }
+	// Down a vertical hole, clockwise from the south (away from azimuth 0) is west
+	const west = Geometry.lineInCore(line(0, 90), 45, 0, 90); expect(west.plunge).toBeCloseTo(0, 6); expect(Geometry.sin(west.trend * 2)).toBeCloseTo(0, 6); expect(Math.abs(Geometry.sin(west.trend))).toBeCloseTo(1, 6);
+});
+
+test('a plane comes back from its alphas alone', () => {
+	const holes = [line(60, 60), line(330, 55), line(200, 70)];
+	for (let strike = 0; strike < 360; strike += 24) for (const dip of [15, 40, 65, 85]) for (const many of [2, 3]) {
+		const wanted = plane(strike, dip), found = Geometry.planesFromAlphas(holes.slice(0, many).map(hole => ({ hole, alpha: Geometry.coreFromPlane(hole, wanted).alpha })));
+		expect(Math.min(...found.map(one => Geometry.angleOfPlanes(one, wanted))), `${strike}/${dip} from ${many}`).toBeLessThan(0.6); expect(found.length).toBeLessThanOrEqual(many === 2 ? 4 : 12); expect(found[0].off).toBeLessThan(0.3);
+	}
+	expect(Geometry.planesFromAlphas([{ hole: line(60, 60), alpha: 40 }, { hole: line(60, 60), alpha: 40 }])).toHaveLength(0);
+});
+
+test('planes are read however they’re written', () => {
+	for (const [text, strike, dip, isDirection] of [['045/60', 45, 60], ['045/60 NW', 225, 60], ['N45E 60SE', 45, 60], ['N30W 40 NE', 330, 40], ['S45E, 60 SW', 135, 60], ['60/135', 45, 60, true], ['220 \u221235', 220, 35], ['N 45° E, 60° SE', 45, 60]]) expect(Geometry.planeFromText(text, isDirection), text).toEqual({ strike, dip });
+	for (const text of ['045/60 NE', 'abc', '045/95', '400/20', 'N95E 20SE']) expect(Geometry.planeFromText(text), text).toBe(null);
+	for (const strike of [0, 40, 90, 135, 220, 315]) expect(Geometry.angleOfPlanes(Geometry.planeFromText(Geometry.inQuarters(plane(strike, 50)).replace('N–S', 'N0E').replace('E–W', 'N90E')), plane(strike, 50)), String(strike)).toBeLessThan(0.01);
+});
+
+test('stress, slip and strain match sums done by hand', () => {
+	const close = (made, wanted) => expect(made).toBeCloseTo(wanted, 3);
+	const { normal, shear } = Forces.onPlane(100, 20, 30); close(normal, 40); close(shear, 34.641); close(Forces.breaksAt(0.6), 29.518); close(Forces.locksAt(0.6), 59.036); expect(Forces.restart(0.6, 60)).toBe(Infinity); close(Forces.restart(0.6, Forces.breaksAt(0.6)), (Math.sqrt(1.36) + 0.6) ** 2);
+	// The rock breaks just as the circle touches the line, at the surface it should
+	const needed = Forces.strength({ most: 0, least: 20, water: 5, mu: 0.6, grip: 10 }).needed, at = Forces.onPlane(needed, 20, Forces.breaksAt(0.6)); close(at.shear, 10 + 0.6 * (at.normal - 5));
+	// A push from above makes a dipping fault normal, a level one makes it reverse, and sideways ones go the way they should
+	const kind = (one, push) => { const made = Forces.onFault(one, { water: 0, ...push }); return Forces.nameSlip(one, made.way).name; };
+	expect(kind(plane(0, 60), { up: 100, big: 70, small: 40, towards: 0 })).toBe('normal'); expect(kind(plane(0, 30), { up: 40, big: 100, small: 60, towards: 90 })).toBe('reverse'); expect(kind(plane(90, 90), { up: 70, big: 100, small: 40, towards: 120 })).toBe('right-lateral'); expect(kind(plane(90, 90), { up: 70, big: 100, small: 40, towards: 60 })).toBe('left-lateral');
+	const same = Forces.onFault(plane(0, 60), { up: 100, big: 70, small: 40, towards: 0 }), flat = Forces.onPlane(100, 40, 30); close(same.normal, flat.normal); close(same.shear, flat.shear);
+	// A bed dipping 45, shifted 40 by a fault that only went up and down, moved 40
+	const slip = Forces.slipFrom({ fault: plane(90, 90), bed: plane(0, 45), shift: 40, rake: 90 }); close(slip.slip, 40); close(slip.up, 40); close(slip.sideways, 0); expect(Forces.slipFrom({ fault: plane(90, 90), bed: plane(90, 90), shift: 40, rake: 20 })).toBe(null); close(Forces.slipFrom({ fault: plane(90, 60), bed: plane(0, 45), shift: 40, rake: 0 }).slip, 40);
+	close(Forces.stretchOf(1).long, 1.618); close(Forces.shearFrom(Figures.foliationAngle(1.7)), 1.7); close(Forces.waves(1, 6), 2 * Math.PI);
+	close(Forces.acrossBed(plane(0, 30), { far: 100, towards: 90 }), 50); close(Forces.acrossBed(plane(0, 30), { far: 100, towards: 90, slope: -30 }), 0); close(Forces.acrossBed(plane(0, 30), { far: 100, towards: 90, slope: 30 }), 86.603); close(Forces.depthTo(plane(0, 60), { far: 100, towards: 90, rise: 20 }), 193.205); close(Forces.stretched(20, 3), 47.516);
+	expect(Forces.beside(90, true).map(({ strike }) => strike)).toEqual([105, 165, 75, 135, 45]); expect(Forces.beside(90, false).map(({ strike }) => strike)).toEqual([75, 15, 105, 45, 135]);
+	// The crust's strength peaks near 300 °C, about 12 km down where it warms by 25 °C a km, and shallower where it's hotter
+	expect(Forces.turnsAt(25)).toBeGreaterThan(10); expect(Forces.turnsAt(25)).toBeLessThan(14); expect(Forces.turnsAt(40)).toBeLessThan(Forces.turnsAt(20));
+	expect(Forces.slides(plane(0, 70), plane(10, 45), 30).could).toBe(true); expect(Forces.slides(plane(0, 70), plane(10, 25), 30).could).toBe(false); expect(Forces.slides(plane(0, 70), plane(60, 45), 30).could).toBe(false); expect(Forces.topples(plane(0, 70), plane(180, 70), 30).could).toBe(true); expect(Forces.wedge(plane(0, 70), plane(320, 60), plane(40, 60), 30).could).toBe(true);
+});
+
+test('the lists hold together', () => {
+	const { TERMS, GROUPS, HOME, FAULT_ROCKS, SYMBOLS, TIGHT } = Facts; expect(TERMS.length).toBeGreaterThan(100); for (const all of [TERMS, HOME, FAULT_ROCKS, SYMBOLS]) expect(new Set(all.map(({ name }) => name)).size).toBe(all.length);
+	for (const { name, means, note, group } of TERMS) { expect(means, name).not.toMatch(/\.$/); expect(note, name).toMatch(/[.?)”]$/); expect(GROUPS).toContain(group); } expect([5, 20, 50, 100, 150].map(angle => Facts.called(TIGHT, angle))).toEqual(['Isoclinal', 'Tight', 'Close', 'Open', 'Gentle']);
+	for (const { name } of Practice.KINDS) expect(name.length, name).toBeLessThanOrEqual(25);
+});
+
 // ── The lessons and problems ─────────────────
-test('every problem has one right answer, different wrong ones, and a reason for each', () => {
-	let seed = 5;
-	const random = () => { seed = seed * 48271 % 2147483647; return seed / 2147483647; };
-	for (const kind of Practice.KINDS) {
-		expect(Lessons.find(kind.lesson), kind.id).toBeTruthy();
-		for (let i = 0; i < 150; i++) {
-			const { ask, choices, worked, figure, after } = kind.make(random);
-			expect(choices.filter(({ right }) => right).length, kind.id).toBe(1);
-			expect(choices.length, kind.id).toBeGreaterThan(2);
-			expect(new Set(choices.map(({ text }) => text)).size, kind.id).toBe(choices.length);
-			for (const { right, why } of choices) if (!right) expect(why.length).toBeGreaterThan(10);
-			for (const drawing of [figure, after].filter(Boolean)) { const [name] = Object.keys(drawing); expect(Figures[name](drawing[name])).not.toMatch(/NaN|undefined|Infinity/); }
-			expect(ask + worked).not.toMatch(/NaN|undefined/);
-		}
-	}
-});
-
-test('every lesson is complete, and what you play with never breaks', () => {
-	for (const { id, parts, check, practice } of Lessons.LIST) {
-		expect(check.choices.filter(([, right]) => right).length, id).toBe(1);
-		for (const kind of practice) expect(Practice.KINDS.some(({ id }) => id === kind), kind).toBe(true);
-		for (const { explore, start } of parts.filter(part => part.explore)) {
-			const { controls, show } = Explorers[explore], ends = controls.map(({ options, from, to }) => options ? options.map(([value]) => value) : [from, to]);
-			for (let pick = 0; pick < 2 ** controls.length; pick++) {
-				const values = { ...start, ...Object.fromEntries(controls.map(({ id }, i) => [id, ends[i][pick >> i & 1]])) }, { figures, words } = show(values);
-				expect(words, `${id} ${JSON.stringify(values)}`).not.toMatch(/NaN|undefined/);
-				for (const drawing of figures) { const [name] = Object.keys(drawing); expect(Figures[name](drawing[name]), `${id} ${JSON.stringify(values)}`).not.toMatch(/NaN|undefined|Infinity/); }
-			}
-		}
-	}
-});
-
 test('faults, folds and shear are drawn and described the right way round', () => {
 	const words = (name, values) => Explorers[name].show(values).words;
 	// Foliation: 45 degrees at first, and 31.7 at a shear strain of 1 (tan 2θ = 2/strain)
@@ -150,13 +171,10 @@ test('the hardest push is midway between two faults', () => {
 });
 
 // ── The page ─────────────────────────────────
-const tab = (page, name) => page.click(`label:has([name="view"][value="${name}"])`);
-const tool = async (page, name) => { await tab(page, 'tools'); await page.click(`label:has([name="tool"][value="${name}"])`); };
-const type = async (page, values) => { for (const [id, value] of Object.entries(values)) await page.fill(`#box-${id}`, String(value)); };
 
 test('a lesson: play, check yourself, and it\u2019s remembered', async ({ page }) => {
 	await page.goto('./');
-	await page.locator('.lesson-row', { hasText: 'Strike and dip' }).click();
+	await page.locator('.lesson-row', { hasText: 'How to say which way' }).click();
 	await expect(page.locator('.explorer-words')).toContainText('045/60 SE');
 	await page.locator('.slider input').first().fill('200');
 	await expect(page.locator('.explorer-words')).toContainText('200/60 W');
@@ -270,16 +288,23 @@ test('the other tools', async ({ page }) => {
 	await expect(result).toHaveText('000/45 E');
 });
 
-test('on a phone, nothing is wider than the screen', async ({ page }) => {
-	await page.setViewportSize({ width: 360, height: 740 });
+test('the newer tools answer', async ({ page }) => {
+	const answer = page.locator('#tool-answer'), says = words => expect(answer).toContainText(words), fill = async name => { await tool(page, name); await page.locator('#tool-fields .example').click(); }, pick = (id, value) => page.click(`label:has([name="pick-${id}"][value="${value}"])`);
 	await page.goto('./');
-	const wide = () => page.evaluate(() => document.documentElement.scrollWidth);
-	for (const { title } of Lessons.LIST) {
-		await page.locator('.lesson-row', { has: page.locator(`b:text-is("${title}")`) }).click();
-		expect(await wide(), title).toBeLessThanOrEqual(360);
-		await page.click('text=All lessons');
-	}
-	await tab(page, 'practice');
-	for (const { id } of Practice.KINDS) { await page.selectOption('#practice-kind', id); await page.locator('#problem .answer-choice').first().click(); expect(await wide(), id).toBeLessThanOrEqual(360); }
-	for (const name of ['stereonet', 'core', 'plan', 'planes', 'apparent', 'rake', 'points']) { await tool(page, name); expect(await wide(), name).toBeLessThanOrEqual(360); }
+	await fill('convert'); await says('4 converted'); await says('054/60 SE'); await says('229/35 NW'); await says('N54E 60SE'); await page.fill('#box-convert-list', '045/60 NE\n045/60'); await says('Can’t read: 045/60 NE'); await pick('format', 'direction'); await page.fill('#box-convert-list', '60/135'); await says('054/60 SE'); await pick('format', 'strike');
+	await fill('rings'); await says('084/55 S'); await says('off by'); await page.fill('#box-rings-list', '060 60 50\n330 55 35'); await says('2 planes fit'); await page.fill('#box-rings-list', '060 60 50\n062 61 35'); await says('nearly the same way'); await page.fill('#box-rings-list', '060 60 5\n240 60 85\n150 60 85'); await says('Nothing fits'); await page.fill('#box-rings-list', '060 60'); await says('Can’t read');
+	await fill('limbs'); await says('Open, steeply inclined'); await page.fill('#box-limb1-direction', '215'); await page.fill('#box-limb1-dip', '20'); await pick('limb-over', '2'); await says('Close'); await page.fill('#box-limb2-dip', '20'); await says('parallel');
+	await fill('ground'); await says('thick'); await type(page, { 'ground-direction': 0, 'ground-dip': 30, 'ground-towards': 90, 'ground-far': '1,000', 'ground-slope': 0 }); await says('500 thick'); await pick('ground-what', 'deep'); await type(page, { 'ground-dip': 45, 'ground-far': 100, 'ground-rise': 20 }); await says('120 below you'); await type(page, { 'ground-towards': 270, 'ground-rise': 0 }); await says('worn away');
+	await fill('untilt'); await says('went towards'); await type(page, { 'tilt-direction': 0, 'tilt-dip': 60, 'inside-direction': 0, 'inside-dip': 60 }); await says('Flat'); await pick('tilt-kind', 'line'); await type(page, { 'inside-trend': 90, 'inside-plunge': 60 }); await says('Towards 090'); await says('It was level');
+	await fill('slip'); await says('of slip'); await type(page, { 'marker-direction': 0, 'slip-rake': 90, 'slip-shift': 40, 'slipped-dip': 90 }); await says('40 of slip'); await type(page, { 'marker-direction': '090', 'marker-dip': 90 }); await says('can’t tell you');
+	await fill('riedel'); await says('near 115'); await says('085'); await pick('riedel-way', 'left'); await says('near 025');
+	await fill('stress'); await says('left-lateral'); await says('strike-slip faulting'); await type(page, { 'stress-water': '28' }); await says('It would slip'); await type(page, { 'stress-water': '45' }); await says('It would open'); await type(page, { 'stress-small': '70' }); await says('Swap them');
+	await fill('mohr'); await says('It holds'); await type(page, { 'mohr-water': '24' }); await says('It breaks'); await says('30° from the hardest push');
+	await fill('shear'); await says('2.4'); await type(page, { 'shear-angle': '45' }); await says('No shear yet'); await type(page, { 'shear-angle': '60' }); await says('steeper than that');
+	await fill('slope'); await says('It could move'); await says('as a wedge'); await type(page, { 'joint1-direction': 180, 'joint1-dip': 80, 'joint2-direction': '', 'joint2-dip': '' }); await says('leaning into the face'); await type(page, { 'joint1-dip': 10 }); await says('Not by these joints');
+	await tool(page, 'terms'); await type(page, { 'terms-find': 'dextral' }); await says('Strike-slip fault'); await type(page, { 'terms-find': 'zzz' }); await says('isn’t here');
+	// What was added to the older ones
+	await tool(page, 'core'); await type(page, { 'hole-trend': 0, 'hole-plunge': 90, alpha: 45, beta: 0, gamma: 90 }); await says('The line on it points 00 → '); await tool(page, 'apparent'); await type(page, { 'bed-direction': 0, 'bed-dip': 20, section: 90, 'section-times': 10 }); await says('draw it at 75°');
+	await tool(page, 'stereonet'); await page.click('text=Paste a list'); await page.fill('#net-paste', '200 60\n205 63\n198 58\n210 61\n203 66'); await page.click('#net-paste-add'); await says('good to about 5° either way'); await pick('net-crowd', 'yes'); await expect(page.locator('.net-crowd').first()).toBeAttached();
+	await tool(page, 'points'); await type(page, { 'A-east': '512,000', 'A-north': '5,592,000', 'A-elevation': '400', 'B-east': '512,100', 'B-north': '5,592,000', 'B-elevation': '300', 'C-east': '512,000', 'C-north': '5,592,050', 'C-elevation': '400' }); await says('000/45 E');
 });

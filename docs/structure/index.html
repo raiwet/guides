@@ -2,13 +2,14 @@
 <!--
 	Structure Guide: raiwet.ca/guides/structure/
 	Learn structural geology from the start, practise it, and do the same sums for real work:
-	stereonets, core angles, true thickness, apparent dip, where planes meet, and three points.
+	stereonets, core with or without orientation, thickness, faults, folds, stress and shear zones.
 
 	Everything happens on your device. Nothing is sent, and the Content-Security-Policy below
 	stops the page from making data requests. Lessons done, scores and what's typed in are kept
 	on this device.
 
-	The maths is in geometry.js, the drawings in figures.js, the lessons in lessons.js (and what
+	The maths of planes and lines is in the guides' shared geometry.js, stress and strain in forces.js,
+	what's looked up (names, symbols, Saskatchewan) in facts.js, the drawings in figures.js, the lessons in lessons.js (and what
 	you play with in them in explorers.js), the problems in practice.js, and the page in app.js.
 -->
 <html lang="en">
@@ -17,14 +18,14 @@
 		<meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; worker-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
 		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 		<title>Structure Guide</title>
-		<meta name="description" content="Learn structural geology from scratch, practise it, and use the same tools for real: stereonets, core angles and true thickness.">
+		<meta name="description" content="Learn structural geology from scratch, practise it, and use the same tools for real: stereonets, core, faults, folds, stress and shear zones.">
 		<!-- How the link looks when shared (Teams, Outlook, Messages, LinkedIn…) -->
 		<meta property="og:type" content="website">
 		<meta property="og:site_name" content="Michael Raiwet">
 		<meta property="og:locale" content="en_CA">
 		<meta property="og:url" content="https://raiwet.ca/guides/structure/">
 		<meta property="og:title" content="Structure Guide">
-		<meta property="og:description" content="Learn structural geology from scratch, practise it, and use the same tools for real: stereonets, core angles and true thickness.">
+		<meta property="og:description" content="Learn structural geology from scratch, practise it, and use the same tools for real: stereonets, core, faults, folds, stress and shear zones.">
 		<meta property="og:image" content="https://raiwet.ca/guides/structure/assets/png/share.png">
 		<meta property="og:image:width" content="1200">
 		<meta property="og:image:height" content="630">
@@ -40,6 +41,7 @@
 		<link rel="stylesheet" href="/projects/assets/css/2026-12-23/tool.css">
 		<link rel="stylesheet" href="/projects/assets/css/2026-12-23/popup.css">
 		<link rel="stylesheet" href="/projects/assets/css/2026-12-23/learn.css">  <!-- lessons, practice and tools -->
+		<link rel="stylesheet" href="/projects/assets/css/2026-12-23/learn-parts.css">  <!-- the drawings, shared with other guides -->
 		<script defer src="/projects/assets/js/2026-12-23/popup.js"></script>  <!-- the Guide pop-up -->
 		<link rel="stylesheet" href="assets/css/style.css">
 		<script src="/projects/assets/js/2026-12-23/store.js"></script>  <!-- a second copy of what's saved on this device -->
@@ -101,23 +103,39 @@
 							<li><b>Planes:</b> 045/60 SE is a strike of 045 by the right-hand rule, dipping 60° to the southeast. Tools can also use dip and dip direction.</li>
 							<li><b>Lines:</b> 35 → 120 plunges 35° towards 120.</li>
 							<li><b>Holes:</b> a dip of 60 or −60 both mean 60° down.</li>
-							<li><b>Directions</b> are from true north. Your compass reads magnetic north, so correct for declination first.</li>
+							<li><b>Directions</b> are from true north. Your compass reads magnetic north, so correct for declination first. <b>Convert a list</b> does that for many at once.</li>
+							<li><b>Big numbers:</b> a comma is for thousands, so 5,592,000 is fine.</li>
 						</ul>
 					</section>
 					<section class="part">
 						<h3>Core angles</h3>
 						<p><b>Alpha</b> is between the core’s axis and the plane. <b>Beta</b> is clockwise, looking down the hole, from the line on the bottom of the core to the down-hole end of the ellipse.</p>
 						<p>If your site does it another way, open <b>How beta was measured</b> under Core angles and pick what matches. If you don’t know, find out: a wrong guess gives answers that look fine and aren’t.</p>
+						<p><b>Gamma</b>, for a line on the plane, is measured in the plane, clockwise looking down the hole, from the down-hole end of the ellipse. Other people measure it other ways.</p>
 						<p>Use the hole’s azimuth and dip at that depth, from the survey, not at the collar.</p>
+						<p>No orientation? <b>Core with no line</b> works from alpha alone, if you have holes in different directions.</p>
 					</section>
 					<section class="part">
 						<h3>Stereonets</h3>
 						<p>These are lower-hemisphere nets, the usual kind in geology. <b>Equal area</b> (Schmidt) is best for seeing clusters. <b>Equal angle</b> (Wulff) keeps angles true. The answers don’t change with the net.</p>
-						<p>With three planes or more, it works out the average pole and the best-fit fold axis from all of them. It can’t tell when two sets are mixed together, so look at the picture first.</p>
+						<p>With three planes or more, it works out the average pole and the best-fit fold axis from all of them, and how good the average is. It can’t tell when two sets are mixed together, so look at the picture first.</p>
+						<p>The lines around crowded poles mean 2, 4, 8 and 16 times what an even scatter would give.</p>
 					</section>
 					<section class="part">
 						<h3>What it can’t do</h3>
 						<p>It treats every surface as flat and every number as exact. Real surfaces curve, and real measurements are off by a few degrees, or by far more in poorly oriented core. For anything that matters, check a few by hand and look at the rock.</p>
+						<p><b>The stress and rock face tools are for understanding.</b> They don’t know about blasting, weather, or how strong your rock is. Never use them to decide whether a face is safe to stand under, or whether it’s safe to pump something down a well.</p>
+					</section>
+					<section class="part">
+						<h3>Where it comes from</h3>
+						<ul>
+							<li><b>Core angles:</b> Holcombe’s Oriented Core Procedures, and Marjoribanks</li>
+							<li><b>Describing folds:</b> Fleuty, 1964. <b>Rock folded twice:</b> Ramsay, 1967</li>
+							<li><b>Friction:</b> Byerlee, 1978. <b>Fault valves and stuck faults:</b> Sibson and others, 1988, and Sibson, 2020</li>
+							<li><b>Rock faces:</b> Hoek and Bray, and Wyllie and Mah, 2004</li>
+							<li><b>The 412 interpretations:</b> Bond and others, 2007 and 2012</li>
+							<li><b>Saskatchewan:</b> the Geological Survey of Canada, the Saskatchewan Mineral Deposits Index, and theses from Regina and Saskatoon</li>
+						</ul>
 					</section>
 					<section class="part">
 						<h3>Privacy</h3>
@@ -126,7 +144,11 @@
 				</div>
 			</dialog>
 		</main>
+		<script src="/projects/assets/js/2026-12-23/learn-parts.js"></script>  <!-- what the drawings, problems and tools share with other guides -->
 		<script src="../assets/js/geometry.js"></script>  <!-- shared by the guides -->
+		<script src="../assets/js/amounts.js"></script>  <!-- shared by the guides -->
+		<script src="assets/js/forces.js"></script>
+		<script src="assets/js/facts.js"></script>
 		<script src="assets/js/figures.js"></script>
 		<script src="assets/js/practice.js"></script>
 		<script src="assets/js/explorers.js"></script>

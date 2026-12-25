@@ -4,7 +4,7 @@ For learning structural geology from the start, practising it, and doing the sam
 
 - **Learn:** short lessons, each with something to play with and a question at the end
 - **Practice:** a new problem every time, with wrong answers that come from real mistakes
-- **Tools:** stereonet, core angles, planning a hole, two planes, apparent dip, rake, and three points
+- **Tools:** stereonet, converting a list, core angles, core with no line, planning a hole, two planes, describing a fold, apparent dip, rake, three points, on the ground, laying beds flat, how far a fault slid, beside a big fault, would it slip, Mohr's circle, shear zone, could it slide, and the words
 
 Live at **[raiwet.ca/guides/structure](https://raiwet.ca/guides/structure/)**.
 
@@ -15,13 +15,15 @@ Live at **[raiwet.ca/guides/structure](https://raiwet.ca/guides/structure/)**.
 | `docs/structure/index.html` | The page, and the Guide |
 | `docs/structure/assets/css/style.css` | This tool's own styles, and the drawings' colours |
 | `docs/assets/js/geometry.js` | The maths of planes, lines and core. Shared with the Drill Planning and Targeting Guide |
+| `docs/structure/assets/js/forces.js` | Stress, strain, friction, slip, and rock faces: the sums that aren't only about directions |
+| `docs/structure/assets/js/facts.js` | What's looked up: fold names, fault rocks, map symbols, Saskatchewan's structures, and the words |
 | `docs/structure/assets/js/figures.js` | The drawings: block, stereonet, core, drill hole, folds, faults, shear zones and more |
 | `docs/structure/assets/js/lessons.js` | The lessons, in order. To add or change one, start here |
 | `docs/structure/assets/js/explorers.js` | What you play with in the lessons |
 | `docs/structure/assets/js/practice.js` | The kinds of practice problem |
 | `docs/structure/assets/js/app.js` | The tools, and turning the block |
 
-The lessons, practice and tabs work the same way in every guide. That part is shared: `learn.js` and `learn.css`, on the main site.
+The lessons, practice and tabs work the same way in every guide. That part is shared: `learn.js` and `learn-parts.js`, with their styles, on the main site. The drawings of blocks, nets and core are this guide's own.
 
 ## How it's checked
 
@@ -33,6 +35,33 @@ The lessons, practice and tabs work the same way in every guide. That part is sh
 - **Foliation in a shear zone** lies where simple shear puts it: strain = 2 / tan(2 × angle). The cleavage rule, the noses of plunging folds and the bends that open are drawn from their geometry, and the tests check that the words agree.
 
 The lessons are standard structural geology, in this tool's own words. When a set of planes counts as a cluster or a fold is this tool's own judgement (`summary` in `geometry.js`).
+
+- **How good an average is** (Fisher's kappa, and the 95% cone) matches mplstereonet.
+- **Gamma** is clockwise from the down-hole end of the ellipse's long axis, looking down the hole, as in structr. Holcombe notes that different conventions are in use, and the lesson says so.
+- **Core with no orientation** is checked by making up planes, working out their alphas, and getting them back.
+- **Stress on a fault, Mohr's circle, slip and thickness** match sums done by hand and textbook angles: faults at about 30 degrees from the push for a friction of 0.6, and locked past about 59.
+- **The strength of the crust** is a sketch: Byerlee friction for strike-slip faults with water, and wet quartz from Hirth and others (2001), stretching at 10⁻¹² a second. At 25 °C a km, that puts the change at about 12 km and 300 °C.
+
+## Where the facts come from
+
+Looked up on 2026-12-25, unless it says otherwise.
+
+- **Fold names:** Fleuty (1964), *The description of folds*. Isoclinal is under 10° here, as some people use it; strictly, it's 0.
+- **R, R′ and P shears:** about 15°, 75° and 15° from the main fault. P shears are given as 10° in some courses.
+- **Quartz flows at about 350 °C and feldspar at about 450 °C, and steep reverse faults lock at about 60°:** Sibson (2020), *Earth, Planets and Space* 72:31. The lesson says 300 to 350 for quartz, since many books use 300.
+- **Fault valves:** Sibson, Robert and Poulsen (1988), *Geology* 16.
+- **The 412 interpretations:** Bond and others (2007), *GSA Today* 17(11): 21% got the setting. That checking each step helped is from Bond and others (2012), with 184 experts.
+- **How far faults slide for their length:** Kim and Sanderson (2005), and Lathrop and others (2022). It varies by ten times or more either way, so 1% is only a rough guide.
+- **Phones as compasses:** Allmendinger and others (2017) tested iPhones, and Novakova and Pavlis (2017) tested Android phones.
+- **Declination** in the Measuring lesson is from the Maps and GIS Guide's `magnet.js`, for the start of 2027.
+- **P2 fault:** Geological Survey of Canada Open File 7462, and its scientific presentation: 045°, dipping 45 to 60° southeast, 13 km long, up to 80 m.
+- **Needle Falls Shear Zone:** Stauffer and Lewry (1993), and Fedorowich and others.
+- **Santoy:** Wood's thesis, University of Regina. **Seabee:** Saskatchewan Mineral Deposits Index 0382, and a University of Saskatchewan thesis.
+- **Flin Flon:** *Economic Geology* 111(4), 2016, two papers.
+- **The Regina Low:** Christiansen and Sauer (2002): 125 to 175 m.
+- **Bendigo's saddle reefs, joints, boudins and the rest** are standard, from general knowledge.
+
+**Look up now and then:** declination (each January), and whether anything new has been published on Santoy.
 
 ## What it keeps
 

@@ -40,7 +40,7 @@ const guides = [
 	{ name: "Resource Estimation", folder: "resource-estimation", group: "earth", text: "From drill holes to tonnes and grade: domains, compositing, capping, variograms, kriging, cut-offs, classes, and judging someone else’s estimate. With tools for the sums." },
 	{ name: "Sedimentary", folder: "sedimentary", group: "earth", text: "How sand, mud, limestone and salt are laid down, what their marks and burrows mean, and what burial does to them." },
 	{ name: "Sequence Stratigraphy", folder: "sequence-stratigraphy", group: "earth", text: "How the sea’s rise and fall builds rock in packages, and how to find their edges. Build a coast of your own, then drill it." },
-	{ name: "Structure", folder: "structure", group: "earth", text: "Learn structural geology from scratch, practise it, and use it: stereonets, core angles, true thickness and more." },
+	{ name: "Structure", folder: "structure", group: "earth", text: "Structural geology from scratch, and tools you can use: stereonets, core with or without orientation, faults, folds and stress." },
 	{ name: "Well-Site", folder: "well-site", group: "earth", text: "The well-site geologist’s job, from the call to rig release: samples, lag, gas, shows, tops, and steering a horizontal well. With tools for the shift." },
 
 	// Math and science
