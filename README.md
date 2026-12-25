@@ -12,6 +12,7 @@ Live at **[raiwet.ca/guides](https://raiwet.ca/guides/)**, served by GitHub Page
 | [Chess Guide](https://raiwet.ca/guides/chess/) | [about/chess.md](about/chess.md) |
 | [Commodity Guide](https://raiwet.ca/guides/commodity/) | [about/commodity.md](about/commodity.md) |
 | [Computer Science Guide](https://raiwet.ca/guides/computer-science/) | [about/computer-science.md](about/computer-science.md) |
+| [Databases Guide](https://raiwet.ca/guides/databases/) | [about/databases.md](about/databases.md) |
 | [Deposit Guide](https://raiwet.ca/guides/deposit/) | [about/deposit.md](about/deposit.md) |
 | [Dinosaurs Guide](https://raiwet.ca/guides/dinosaurs/) | [about/dinosaurs.md](about/dinosaurs.md) |
 | [Drill Planning and Targeting Guide](https://raiwet.ca/guides/drill-planning/) | [about/drill-planning.md](about/drill-planning.md) |

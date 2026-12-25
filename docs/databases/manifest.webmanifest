@@ -1,0 +1,29 @@
+{
+	"id": "/guides/databases/",
+	"name": "Databases Guide",
+	"short_name": "Databases",
+	"description": "Databases from nothing: planning tables, keys, asking questions in SQL you can run, drill hole databases, checking and cleaning data, moving it, and backing it up.",
+	"start_url": "/guides/databases/",
+	"scope": "/guides/databases/",
+	"display": "standalone",
+	"background_color": "#ffffff",
+	"theme_color": "#3f4f8c",
+	"icons": [
+		{
+			"src": "assets/png/icon.png",
+			"sizes": "192x192",
+			"type": "image/png"
+		},
+		{
+			"src": "assets/png/icon-512.png",
+			"sizes": "512x512",
+			"type": "image/png"
+		},
+		{
+			"src": "assets/png/icon-maskable.png",
+			"sizes": "512x512",
+			"type": "image/png",
+			"purpose": "maskable"
+		}
+	]
+}

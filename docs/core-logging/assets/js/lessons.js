@@ -162,6 +162,7 @@ const Lessons = (function () {
 			{ id: 'done', title: 'Before you put it away', about: 'Eleven checks, and one last look', parts: [
 				{ list: ['Depths add up, with no gaps or overlaps', 'Recovery on every run', 'Photos, wet and dry, that you can really read', 'Every sample in the box has a tag, and is in the list', 'Checks are in', 'Boxes tagged in metal, and stacked where the list says'] },
 				{ text: 'Then <b>plot it</b>. Put the log on a section, beside the last hole. Things that looked fine in a table jump out: a dyke that should be here, a contact 20 m off, or a fault you called rubble.' },
+				{ text: 'Where all of it is kept, and how to check that the tables agree, is in the <a href="/guides/databases/">Databases Guide</a>.' },
 				{ text: '<b>Back it up</b> the same day, in two places. A lost laptop has cost more than a lost hole.' },
 				{ text: 'Assays come back in weeks. Go and <b>stand in front of the core again with the numbers</b>. What did 8 g/t look like? What did you miss? Nothing teaches you faster, and hardly anybody does it.' },
 			], check: { ask: 'Assays are in. The best one’s in rock you called “barren wall”. What do you do?', choices: [['Go back and look at that half core', true, 'Whatever you see there is what to look for in the next hole.'], ['Change the log to say “ore”', false, 'The rock hasn’t changed. Say what it is.'], ['Blame the lab', false, 'Maybe. Look first.']] }, practice: ['done'], tool: 'done' },

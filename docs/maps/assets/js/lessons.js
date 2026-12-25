@@ -113,6 +113,7 @@ const Lessons = (function () {
 			], check: { ask: 'You need to see a 5 m wide trench. Which squares will do?', choices: [['1 to 2 m', true, 'So there are a few across it.'], ['5 m', false, 'It’d be a smudge, one square wide.'], ['30 m', false, 'It’d vanish.']] }, practice: ['raster', 'pixels'], tool: 'picture' },
 			{ id: 'table', title: 'The table behind the map', about: 'Where most of the trouble is', parts: [
 				{ text: 'Every vector layer has a table. One row’s one thing, and one column’s one fact. Most GIS headaches are really <b>table</b> headaches.' },
+				{ text: 'For more on tables, keys and joins, see the <a href="/guides/databases/">Databases Guide</a>.' },
 				{ explore: 'join', start: { kind: 'good' } },
 				{ list: ['<b>One fact in each cell.</b> Not “12.5 m, basalt?”', '<b>Units in the column’s name:</b> Au_ppm', '<b>Numbers as numbers.</b> One “<0.5” turns the whole column into words', '<b>Empty means empty.</b> Don’t use 0 for “didn’t measure”, or −9999 without telling anyone', '<b>Names spelled one way,</b> forever', 'After a join, <b>count</b> how many matched'] },
 			], check: { ask: 'Your grade column has “<0.01” in it, and it won’t average. What’s the best fix?', choices: [['Keep that column, and add one with numbers, such as half the limit', true, 'And write down that you did.'], ['Delete those rows', false, 'Your average would come out too high.'], ['Change them to 0.01', false, 'That’s a bit too high, and nobody can tell which were real.']] }, practice: ['table'] },

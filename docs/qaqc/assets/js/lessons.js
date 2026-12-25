@@ -217,6 +217,7 @@ const Lessons = (function () {
 			], check: { ask: 'What’s the “standard” for a density station?', choices: [['A metal block of known density', true, 'If it reads wrong today, so does every rock.'], ['A gold standard', false, 'It’s powder, and it’s for assays.'], ['The heaviest rock you have', false, 'You don’t know its true density.']] }, practice: ['measure'] },
 			{ id: 'base', title: 'From lab to database', about: 'Load it, don’t type it', parts: [
 				{ text: 'You can do everything right, and then lose it in a spreadsheet: a sorted column, a shifted row, a typed 1.4 for 14.' },
+				{ text: 'Rules that stop most of that are in the <a href="/guides/databases/">Databases Guide</a>.' },
 				{ list: ['Load the <b>lab’s own file</b>. No typing, and no copying from a PDF', 'Match on the <b>sample number</b>, and never on row order', 'Let <b>one or two people</b> change things, and keep a record of every change', 'Keep the <b>raw result, the unit, the method, the lab and the certificate</b> for each one', 'Use a <b>real database</b> once it’s more than a few holes. CIM’s guidelines say the same', '<b>Back it up</b>, somewhere else'] },
 				{ heading: 'Then check it' },
 				{ list: ['Run a program for <b>gaps, overlaps, repeats</b>, and depths past the end of the hole', 'Compare some with the <b>signed certificates</b>: 5 to 10%, and all of the rich ones. More than 1% wrong means check everything', 'Look at the <b>highest and lowest</b> 20 of everything'] },

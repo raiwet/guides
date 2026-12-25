@@ -46,6 +46,7 @@ const guides = [
 	{ name: "Biology", folder: "biology", group: "science", text: "Learn biology from scratch, practise it, and use it: cells, energy, genes, evolution, bodies and ecology." },
 	{ name: "Chemistry", folder: "chemistry", group: "science", text: "Learn chemistry from scratch, practise it, and use it: weighing a formula, balancing a reaction, pH, solutions and gases." },
 	{ name: "Computer Science", folder: "computer-science", group: "science", text: "Learn computer science from scratch, practise it, and use it: binary, gates, code, sorting, the internet, secrets and AI." },
+	{ name: "Databases", folder: "databases", group: "science", text: "Databases from scratch: planning tables, keys, SQL you can run, drill hole databases, cleaning data and backups. Tools to check your tables." },
 	{ name: "Engineering", folder: "engineering", group: "science", text: "How engineers think: beams, materials, machines, pipes, power and soil, and why things fail. Tools for rough checks." },
 	{ name: "Logic", folder: "logic", group: "science", text: "Learn logic from scratch, practise it, and use it: arguments, truth tables, proofs, fallacies and weighing evidence." },
 	{ name: "Math", folder: "math", group: "science", text: "Learn math from scratch, practise it, and use it: percents, equations, triangles, statistics, calculus and linear algebra." },

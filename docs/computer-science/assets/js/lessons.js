@@ -153,6 +153,7 @@ const Lessons = (function () {
 				{ text: 'Drill data works the same way. Collars are in one table, and surveys, lithology and assays each have their own. They’re joined by hole ID and depth.' },
 				{ heading: 'All or nothing' },
 				{ text: 'Move $100 from one account to another, and the power fails halfway. A good database makes sure that <b>both halves happen or neither does</b>. That’s a transaction, and a spreadsheet can’t promise it.' },
+				{ text: 'To plan tables and write your own SQL, there’s the <a href="/guides/databases/">Databases Guide</a>.' },
 			], check: { ask: 'Why shouldn’t a client’s address be typed on every invoice row?', choices: [['When it changes, some would be missed', true, 'Keep it once, and point to it.'], ['It takes too long to type', false, 'It’s a nuisance, but that isn’t the real trouble.'], ['Databases can’t hold addresses', false, 'They can. Once is enough.']] }, practice: ['queries'] },
 			{ id: 'secrets', title: 'Keeping secrets', about: 'Codes, fingerprints and passwords', parts: [
 				{ text: '<b>Encryption</b> scrambles a message so that only someone with the key can read it. The oldest kind just slides the alphabet.' },

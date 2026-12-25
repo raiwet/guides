@@ -1,0 +1,1443 @@
+{
+	"sqlite": "3.55.0",
+	"answers": [
+		{
+			"data": "drill",
+			"query": "SELECT * FROM holes",
+			"rows": [
+				[
+					"ML-01",
+					512010,
+					6215040,
+					431,
+					90,
+					-50,
+					120,
+					2025
+				],
+				[
+					"ML-02",
+					512060,
+					6215040,
+					433,
+					90,
+					-50,
+					150,
+					2025
+				],
+				[
+					"ML-03",
+					512010,
+					6215090,
+					430,
+					90,
+					-60,
+					135,
+					2025
+				],
+				[
+					"ML-04",
+					512060,
+					6215090,
+					434,
+					270,
+					-50,
+					180,
+					2026
+				],
+				[
+					"ML-05",
+					512110,
+					6215140,
+					436,
+					270,
+					-60,
+					165,
+					2026
+				],
+				[
+					"ML-06",
+					512160,
+					6215140,
+					438,
+					270,
+					-50,
+					90,
+					2026
+				]
+			]
+		},
+		{
+			"data": "drill",
+			"query": "SELECT hole, depth FROM holes WHERE depth > 140 ORDER BY depth DESC",
+			"rows": [
+				[
+					"ML-04",
+					180
+				],
+				[
+					"ML-05",
+					165
+				],
+				[
+					"ML-02",
+					150
+				]
+			]
+		},
+		{
+			"data": "drill",
+			"query": "SELECT DISTINCT rock FROM rocks ORDER BY rock",
+			"rows": [
+				[
+					"BSLT"
+				],
+				[
+					"GRDT"
+				],
+				[
+					"OVB"
+				],
+				[
+					"QV"
+				]
+			]
+		},
+		{
+			"data": "drill",
+			"query": "SELECT sample, gold FROM assays WHERE gold >= 1 AND hole <> 'ML-02' ORDER BY gold DESC LIMIT 3",
+			"rows": [
+				[
+					1016,
+					12.6
+				],
+				[
+					1003,
+					7.85
+				],
+				[
+					1015,
+					4.15
+				]
+			]
+		},
+		{
+			"data": "drill",
+			"query": "SELECT sample, gold FROM assays ORDER BY gold LIMIT 5 OFFSET 2",
+			"rows": [
+				[
+					1021,
+					null
+				],
+				[
+					1010,
+					0.005
+				],
+				[
+					1011,
+					0.02
+				],
+				[
+					1005,
+					0.05
+				],
+				[
+					1009,
+					0.08
+				]
+			]
+		},
+		{
+			"data": "drill",
+			"query": "SELECT COUNT(*), COUNT(gold), AVG(gold), SUM(gold), MIN(gold), MAX(gold) FROM assays",
+			"rows": [
+				[
+					21,
+					18,
+					2.314722222222222,
+					41.665,
+					0.005,
+					12.6
+				]
+			]
+		},
+		{
+			"data": "drill",
+			"query": "SELECT COUNT(DISTINCT hole) FROM assays",
+			"rows": [
+				[
+					5
+				]
+			]
+		},
+		{
+			"data": "drill",
+			"query": "SELECT hole, COUNT(*) AS samples, ROUND(AVG(gold), 2) AS mean FROM assays GROUP BY hole ORDER BY hole",
+			"rows": [
+				[
+					"ML-01",
+					5,
+					2.5
+				],
+				[
+					"ML-02",
+					5,
+					1.64
+				],
+				[
+					"ML-03",
+					3,
+					0.18
+				],
+				[
+					"ML-04",
+					6,
+					4.08
+				],
+				[
+					"ML-05",
+					2,
+					null
+				]
+			]
+		},
+		{
+			"data": "drill",
+			"query": "SELECT hole, MAX(gold) AS best FROM assays GROUP BY hole HAVING best > 3 ORDER BY best DESC",
+			"rows": [
+				[
+					"ML-04",
+					12.6
+				],
+				[
+					"ML-01",
+					7.85
+				],
+				[
+					"ML-02",
+					5.2
+				]
+			]
+		},
+		{
+			"data": "drill",
+			"query": "SELECT hole, MAX(gold) FROM assays GROUP BY hole HAVING COUNT(gold) > 4",
+			"rows": [
+				[
+					"ML-01",
+					7.85
+				],
+				[
+					"ML-02",
+					5.2
+				],
+				[
+					"ML-04",
+					12.6
+				]
+			]
+		},
+		{
+			"data": "drill",
+			"query": "SELECT hole, SUM(gold * (to_m - from_m)) / SUM(to_m - from_m) AS mean FROM assays WHERE gold IS NOT NULL GROUP BY hole ORDER BY mean DESC",
+			"rows": [
+				[
+					"ML-04",
+					4.08
+				],
+				[
+					"ML-01",
+					2.5039999999999996
+				],
+				[
+					"ML-02",
+					1.639
+				],
+				[
+					"ML-03",
+					0.18333333333333335
+				]
+			]
+		},
+		{
+			"data": "drill",
+			"query": "SELECT sample FROM assays WHERE gold IS NULL",
+			"rows": [
+				[
+					1018
+				],
+				[
+					1020
+				],
+				[
+					1021
+				]
+			]
+		},
+		{
+			"data": "drill",
+			"query": "SELECT sample FROM assays WHERE NOT (gold > 1)",
+			"rows": [
+				[
+					1001
+				],
+				[
+					1005
+				],
+				[
+					1006
+				],
+				[
+					1009
+				],
+				[
+					1010
+				],
+				[
+					1011
+				],
+				[
+					1012
+				],
+				[
+					1013
+				],
+				[
+					1014
+				],
+				[
+					1019
+				]
+			]
+		},
+		{
+			"data": "drill",
+			"query": "SELECT sample FROM assays WHERE gold > 1 OR batch IS NULL ORDER BY sample DESC",
+			"rows": [
+				[
+					1021
+				],
+				[
+					1020
+				],
+				[
+					1017
+				],
+				[
+					1016
+				],
+				[
+					1015
+				],
+				[
+					1008
+				],
+				[
+					1007
+				],
+				[
+					1004
+				],
+				[
+					1003
+				],
+				[
+					1002
+				]
+			]
+		},
+		{
+			"data": "drill",
+			"query": "SELECT sample FROM assays WHERE gold BETWEEN 1 AND 5",
+			"rows": [
+				[
+					1002
+				],
+				[
+					1004
+				],
+				[
+					1008
+				],
+				[
+					1015
+				],
+				[
+					1017
+				]
+			]
+		},
+		{
+			"data": "drill",
+			"query": "SELECT sample FROM assays WHERE gold NOT BETWEEN 0.05 AND 5",
+			"rows": [
+				[
+					1003
+				],
+				[
+					1007
+				],
+				[
+					1010
+				],
+				[
+					1011
+				],
+				[
+					1016
+				]
+			]
+		},
+		{
+			"data": "drill",
+			"query": "SELECT hole FROM holes WHERE hole LIKE 'ml-0_' AND hole NOT LIKE '%3'",
+			"rows": [
+				[
+					"ML-01"
+				],
+				[
+					"ML-02"
+				],
+				[
+					"ML-04"
+				],
+				[
+					"ML-05"
+				],
+				[
+					"ML-06"
+				]
+			]
+		},
+		{
+			"data": "drill",
+			"query": "SELECT hole FROM holes WHERE hole IN ('ML-01', 'ML-06', 'nope')",
+			"rows": [
+				[
+					"ML-01"
+				],
+				[
+					"ML-06"
+				]
+			]
+		},
+		{
+			"data": "drill",
+			"query": "SELECT hole FROM holes WHERE hole NOT IN (SELECT hole FROM assays)",
+			"rows": [
+				[
+					"ML-06"
+				]
+			]
+		},
+		{
+			"data": "drill",
+			"query": "SELECT sample FROM assays WHERE batch NOT IN ('B1', NULL)",
+			"rows": []
+		},
+		{
+			"data": "drill",
+			"query": "SELECT h.hole, h.year, a.sample, a.gold FROM holes h JOIN assays a ON a.hole = h.hole WHERE a.gold > 4",
+			"rows": [
+				[
+					"ML-01",
+					2025,
+					1003,
+					7.85
+				],
+				[
+					"ML-02",
+					2025,
+					1007,
+					5.2
+				],
+				[
+					"ML-04",
+					2026,
+					1015,
+					4.15
+				],
+				[
+					"ML-04",
+					2026,
+					1016,
+					12.6
+				]
+			]
+		},
+		{
+			"data": "drill",
+			"query": "SELECT h.hole, COUNT(a.sample) AS samples FROM holes AS h LEFT JOIN assays AS a ON a.hole = h.hole GROUP BY h.hole ORDER BY samples DESC, h.hole",
+			"rows": [
+				[
+					"ML-04",
+					6
+				],
+				[
+					"ML-01",
+					5
+				],
+				[
+					"ML-02",
+					5
+				],
+				[
+					"ML-03",
+					3
+				],
+				[
+					"ML-05",
+					2
+				],
+				[
+					"ML-06",
+					0
+				]
+			]
+		},
+		{
+			"data": "drill",
+			"query": "SELECT h.hole FROM holes h LEFT JOIN surveys s ON s.hole = h.hole WHERE s.hole IS NULL",
+			"rows": [
+				[
+					"ML-06"
+				]
+			]
+		},
+		{
+			"data": "drill",
+			"query": "SELECT a.sample, r.rock, a.gold FROM assays a JOIN rocks r ON r.hole = a.hole AND a.from_m >= r.from_m AND a.to_m <= r.to_m ORDER BY a.sample",
+			"rows": [
+				[
+					1001,
+					"BSLT",
+					0.12
+				],
+				[
+					1002,
+					"QV",
+					3.4
+				],
+				[
+					1003,
+					"QV",
+					7.85
+				],
+				[
+					1004,
+					"QV",
+					1.1
+				],
+				[
+					1005,
+					"BSLT",
+					0.05
+				],
+				[
+					1006,
+					"BSLT",
+					0.31
+				],
+				[
+					1007,
+					"QV",
+					5.2
+				],
+				[
+					1008,
+					"QV",
+					2.6
+				],
+				[
+					1009,
+					"GRDT",
+					0.08
+				],
+				[
+					1010,
+					"GRDT",
+					0.005
+				],
+				[
+					1011,
+					"BSLT",
+					0.02
+				],
+				[
+					1012,
+					"BSLT",
+					0.44
+				],
+				[
+					1013,
+					"GRDT",
+					0.09
+				],
+				[
+					1014,
+					"BSLT",
+					0.6
+				],
+				[
+					1015,
+					"QV",
+					4.15
+				],
+				[
+					1016,
+					"QV",
+					12.6
+				],
+				[
+					1017,
+					"QV",
+					2.9
+				],
+				[
+					1018,
+					"QV",
+					null
+				],
+				[
+					1019,
+					"BSLT",
+					0.15
+				],
+				[
+					1020,
+					"GRDT",
+					null
+				],
+				[
+					1021,
+					"GRDT",
+					null
+				]
+			]
+		},
+		{
+			"data": "drill",
+			"query": "SELECT r.rock, COUNT(*) AS n, ROUND(AVG(a.gold), 3) AS mean FROM assays a JOIN rocks r ON r.hole = a.hole AND a.from_m < r.to_m AND a.to_m > r.from_m GROUP BY r.rock ORDER BY mean DESC",
+			"rows": [
+				[
+					"QV",
+					9,
+					4.975
+				],
+				[
+					"BSLT",
+					7,
+					0.241
+				],
+				[
+					"GRDT",
+					5,
+					0.058
+				]
+			]
+		},
+		{
+			"data": "drill",
+			"query": "SELECT a.sample FROM assays a LEFT JOIN checks c ON c.batch = a.batch AND c.kind = 'standard' WHERE c.gold > 2.3",
+			"rows": [
+				[
+					1015
+				],
+				[
+					1016
+				],
+				[
+					1017
+				],
+				[
+					1018
+				],
+				[
+					1019
+				]
+			]
+		},
+		{
+			"data": "drill",
+			"query": "SELECT COUNT(*) FROM holes JOIN assays ON assays.hole = holes.hole JOIN surveys ON surveys.hole = holes.hole",
+			"rows": [
+				[
+					50
+				]
+			]
+		},
+		{
+			"data": "drill",
+			"query": "SELECT COUNT(*) FROM holes, surveys",
+			"rows": [
+				[
+					66
+				]
+			]
+		},
+		{
+			"data": "drill",
+			"query": "SELECT holes.*, surveys.dip FROM holes INNER JOIN surveys ON surveys.hole = holes.hole WHERE surveys.depth = 0 AND holes.year = 2026",
+			"rows": [
+				[
+					"ML-04",
+					512060,
+					6215090,
+					434,
+					270,
+					-50,
+					180,
+					2026,
+					-50
+				],
+				[
+					"ML-05",
+					512110,
+					6215140,
+					436,
+					270,
+					-60,
+					165,
+					2026,
+					-60
+				]
+			]
+		},
+		{
+			"data": "drill",
+			"query": "SELECT sample, gold FROM assays WHERE gold > (SELECT AVG(gold) FROM assays) ORDER BY gold",
+			"rows": [
+				[
+					1008,
+					2.6
+				],
+				[
+					1017,
+					2.9
+				],
+				[
+					1002,
+					3.4
+				],
+				[
+					1015,
+					4.15
+				],
+				[
+					1007,
+					5.2
+				],
+				[
+					1003,
+					7.85
+				],
+				[
+					1016,
+					12.6
+				]
+			]
+		},
+		{
+			"data": "drill",
+			"query": "SELECT sample, hole, gold FROM assays a WHERE gold = (SELECT MAX(gold) FROM assays b WHERE b.hole = a.hole)",
+			"rows": [
+				[
+					1003,
+					"ML-01",
+					7.85
+				],
+				[
+					1007,
+					"ML-02",
+					5.2
+				],
+				[
+					1012,
+					"ML-03",
+					0.44
+				],
+				[
+					1016,
+					"ML-04",
+					12.6
+				]
+			]
+		},
+		{
+			"data": "drill",
+			"query": "SELECT hole FROM holes h WHERE EXISTS (SELECT 1 FROM rocks r WHERE r.hole = h.hole AND r.rock = 'QV')",
+			"rows": [
+				[
+					"ML-01"
+				],
+				[
+					"ML-02"
+				],
+				[
+					"ML-04"
+				]
+			]
+		},
+		{
+			"data": "drill",
+			"query": "SELECT hole FROM holes h WHERE NOT EXISTS (SELECT * FROM rocks r WHERE r.hole = h.hole)",
+			"rows": [
+				[
+					"ML-06"
+				]
+			]
+		},
+		{
+			"data": "drill",
+			"query": "SELECT sample, CASE WHEN gold >= 5 THEN 'high' WHEN gold >= 1 THEN 'middle' WHEN gold IS NULL THEN 'none' ELSE 'low' END AS class FROM assays",
+			"rows": [
+				[
+					1001,
+					"low"
+				],
+				[
+					1002,
+					"middle"
+				],
+				[
+					1003,
+					"high"
+				],
+				[
+					1004,
+					"middle"
+				],
+				[
+					1005,
+					"low"
+				],
+				[
+					1006,
+					"low"
+				],
+				[
+					1007,
+					"high"
+				],
+				[
+					1008,
+					"middle"
+				],
+				[
+					1009,
+					"low"
+				],
+				[
+					1010,
+					"low"
+				],
+				[
+					1011,
+					"low"
+				],
+				[
+					1012,
+					"low"
+				],
+				[
+					1013,
+					"low"
+				],
+				[
+					1014,
+					"low"
+				],
+				[
+					1015,
+					"middle"
+				],
+				[
+					1016,
+					"high"
+				],
+				[
+					1017,
+					"middle"
+				],
+				[
+					1018,
+					"none"
+				],
+				[
+					1019,
+					"low"
+				],
+				[
+					1020,
+					"none"
+				],
+				[
+					1021,
+					"none"
+				]
+			]
+		},
+		{
+			"data": "drill",
+			"query": "SELECT CASE WHEN gold >= 1 THEN 'yes' ELSE 'no' END AS good, COUNT(*) FROM assays GROUP BY good ORDER BY good",
+			"rows": [
+				[
+					"no",
+					13
+				],
+				[
+					"yes",
+					8
+				]
+			]
+		},
+		{
+			"data": "drill",
+			"query": "SELECT CASE kind WHEN 'blank' THEN 0 ELSE 1 END AS k, SUM(gold) FROM checks GROUP BY 1",
+			"rows": [
+				[
+					0,
+					0.105
+				],
+				[
+					1,
+					6.4399999999999995
+				]
+			]
+		},
+		{
+			"data": "drill",
+			"query": "SELECT COALESCE(batch, 'not sent') AS batch, COUNT(*) FROM assays GROUP BY batch ORDER BY COUNT(*) DESC, 1",
+			"rows": [
+				[
+					"B1",
+					8
+				],
+				[
+					"B2",
+					6
+				],
+				[
+					"B3",
+					5
+				],
+				[
+					"not sent",
+					2
+				]
+			]
+		},
+		{
+			"data": "drill",
+			"query": "SELECT UPPER(kind), LOWER(name), LENGTH(name), SUBSTR(name, 1, 2), batch || '-' || name FROM checks",
+			"rows": [
+				[
+					"STANDARD",
+					"s-2",
+					3,
+					"S-",
+					"B1-S-2"
+				],
+				[
+					"BLANK",
+					"blk",
+					3,
+					"BL",
+					"B1-BLK"
+				],
+				[
+					"STANDARD",
+					"s-2",
+					3,
+					"S-",
+					"B2-S-2"
+				],
+				[
+					"BLANK",
+					"blk",
+					3,
+					"BL",
+					"B2-BLK"
+				],
+				[
+					"STANDARD",
+					"s-2",
+					3,
+					"S-",
+					"B3-S-2"
+				],
+				[
+					"BLANK",
+					"blk",
+					3,
+					"BL",
+					"B3-BLK"
+				]
+			]
+		},
+		{
+			"data": "drill",
+			"query": "SELECT REPLACE(hole, 'ML-', ''), TRIM('  a  '), ABS(dip), NULLIF(year, 2025) FROM holes",
+			"rows": [
+				[
+					"01",
+					"a",
+					50,
+					null
+				],
+				[
+					"02",
+					"a",
+					50,
+					null
+				],
+				[
+					"03",
+					"a",
+					60,
+					null
+				],
+				[
+					"04",
+					"a",
+					50,
+					2026
+				],
+				[
+					"05",
+					"a",
+					60,
+					2026
+				],
+				[
+					"06",
+					"a",
+					50,
+					2026
+				]
+			]
+		},
+		{
+			"data": "drill",
+			"query": "SELECT hole, depth * 3.28084 AS feet, -dip, depth % 50, 2 + 3 * 4, (2 + 3) * 4 FROM holes",
+			"rows": [
+				[
+					"ML-01",
+					393.7008,
+					50,
+					20,
+					14,
+					20
+				],
+				[
+					"ML-02",
+					492.126,
+					50,
+					0,
+					14,
+					20
+				],
+				[
+					"ML-03",
+					442.9134,
+					60,
+					35,
+					14,
+					20
+				],
+				[
+					"ML-04",
+					590.5512,
+					50,
+					30,
+					14,
+					20
+				],
+				[
+					"ML-05",
+					541.3386,
+					60,
+					15,
+					14,
+					20
+				],
+				[
+					"ML-06",
+					295.2756,
+					50,
+					40,
+					14,
+					20
+				]
+			]
+		},
+		{
+			"data": "drill",
+			"query": "SELECT hole FROM rocks WHERE rock = 'QV' UNION SELECT hole FROM holes WHERE year = 2026 ORDER BY hole",
+			"rows": [
+				[
+					"ML-01"
+				],
+				[
+					"ML-02"
+				],
+				[
+					"ML-04"
+				],
+				[
+					"ML-05"
+				],
+				[
+					"ML-06"
+				]
+			]
+		},
+		{
+			"data": "drill",
+			"query": "SELECT 'rock' AS what, COUNT(*) FROM rocks UNION ALL SELECT 'assay', COUNT(*) FROM assays",
+			"rows": [
+				[
+					"rock",
+					17
+				],
+				[
+					"assay",
+					21
+				]
+			]
+		},
+		{
+			"data": "drill",
+			"query": "WITH best AS (SELECT hole, MAX(gold) AS gold FROM assays GROUP BY hole) SELECT h.year, AVG(b.gold) FROM holes h JOIN best b ON b.hole = h.hole GROUP BY h.year",
+			"rows": [
+				[
+					2025,
+					4.496666666666667
+				],
+				[
+					2026,
+					12.6
+				]
+			]
+		},
+		{
+			"data": "drill",
+			"query": "SELECT mean FROM (SELECT hole, AVG(gold) AS mean FROM assays GROUP BY hole) AS m WHERE mean > 1 ORDER BY mean",
+			"rows": [
+				[
+					1.639
+				],
+				[
+					2.504
+				],
+				[
+					4.08
+				]
+			]
+		},
+		{
+			"data": "drill",
+			"query": "SELECT a.sample, b.sample FROM assays a JOIN assays b ON b.hole = a.hole AND b.from_m = a.to_m WHERE a.gold > 1 AND b.gold > 1",
+			"rows": [
+				[
+					1002,
+					1003
+				],
+				[
+					1003,
+					1004
+				],
+				[
+					1007,
+					1008
+				],
+				[
+					1015,
+					1016
+				],
+				[
+					1016,
+					1017
+				]
+			]
+		},
+		{
+			"data": "drill",
+			"query": "SELECT hole, from_m, to_m FROM assays WHERE to_m > (SELECT depth FROM holes WHERE holes.hole = assays.hole)",
+			"rows": []
+		},
+		{
+			"data": "drill",
+			"query": "SELECT COUNT(*), SUM(gold) FROM assays WHERE hole = 'none'",
+			"rows": [
+				[
+					0,
+					null
+				]
+			]
+		},
+		{
+			"data": "drill",
+			"query": "SELECT hole, COUNT(*) FROM assays WHERE hole = 'none' GROUP BY hole",
+			"rows": []
+		},
+		{
+			"data": "drill",
+			"query": "SELECT NULL IS NULL, NOT NULL, 1 OR NULL, 0 AND NULL, 'a' < 'b', 5 < 'a', 3 <> 3",
+			"rows": [
+				[
+					1,
+					null,
+					1,
+					0,
+					1,
+					1,
+					0
+				]
+			]
+		},
+		{
+			"data": "drill",
+			"query": "SELECT year, COUNT(*) AS n FROM holes GROUP BY year HAVING COUNT(*) = 3 AND year > 2025",
+			"rows": [
+				[
+					2026,
+					3
+				]
+			]
+		},
+		{
+			"data": "business",
+			"query": "SELECT c.client, COUNT(j.id) AS jobs FROM clients c LEFT JOIN jobs j ON j.client_id = c.id GROUP BY c.id, c.client ORDER BY jobs DESC, c.client",
+			"rows": [
+				[
+					"Northern Gold",
+					2
+				],
+				[
+					"City of Example",
+					1
+				],
+				[
+					"Prairie Potash",
+					1
+				],
+				[
+					"Wheatland Oil",
+					1
+				],
+				[
+					"Quiet Lake Ltd.",
+					0
+				]
+			]
+		},
+		{
+			"data": "business",
+			"query": "SELECT c.client, SUM(i.days * j.day_rate) AS billed FROM clients c JOIN jobs j ON j.client_id = c.id JOIN invoices i ON i.job_id = j.id GROUP BY c.client ORDER BY billed DESC",
+			"rows": [
+				[
+					"Wheatland Oil",
+					56000
+				],
+				[
+					"Northern Gold",
+					31650
+				],
+				[
+					"Prairie Potash",
+					18000
+				],
+				[
+					"City of Example",
+					2550
+				]
+			]
+		},
+		{
+			"data": "business",
+			"query": "SELECT i.invoice, c.client, i.days * j.day_rate AS owed FROM invoices i JOIN jobs j ON j.id = i.job_id JOIN clients c ON c.id = j.client_id WHERE i.paid IS NULL ORDER BY owed DESC",
+			"rows": [
+				[
+					507,
+					"Wheatland Oil",
+					14000
+				],
+				[
+					504,
+					"Northern Gold",
+					8550
+				]
+			]
+		},
+		{
+			"data": "business",
+			"query": "SELECT invoice, JULIANDAY(paid) - JULIANDAY(sent) AS days_to_pay FROM invoices WHERE paid IS NOT NULL ORDER BY days_to_pay DESC, invoice",
+			"rows": [
+				[
+					503,
+					48.0
+				],
+				[
+					502,
+					28.0
+				],
+				[
+					501,
+					20.0
+				],
+				[
+					506,
+					20.0
+				],
+				[
+					505,
+					15.0
+				],
+				[
+					508,
+					15.0
+				]
+			]
+		},
+		{
+			"data": "business",
+			"query": "SELECT SUBSTR(sent, 1, 7) AS month, SUM(days) FROM invoices GROUP BY month ORDER BY month",
+			"rows": [
+				[
+					"2026-02",
+					12
+				],
+				[
+					"2026-03",
+					8
+				],
+				[
+					"2026-04",
+					21
+				],
+				[
+					"2026-05",
+					9
+				],
+				[
+					"2026-06",
+					14
+				],
+				[
+					"2026-07",
+					16
+				],
+				[
+					"2026-08",
+					13
+				]
+			]
+		},
+		{
+			"data": "business",
+			"query": "SELECT job FROM jobs WHERE started >= '2026-05-01' AND started < '2026-08-01'",
+			"rows": [
+				[
+					"Database clean-up"
+				],
+				[
+					"Well-site"
+				],
+				[
+					"Gravel review"
+				]
+			]
+		},
+		{
+			"data": "business",
+			"query": "SELECT job, day_rate FROM jobs ORDER BY day_rate DESC, job",
+			"rows": [
+				[
+					"Well-site",
+					1400
+				],
+				[
+					"Drill supervision",
+					1100
+				],
+				[
+					"Database clean-up",
+					950
+				],
+				[
+					"Core logging",
+					900
+				],
+				[
+					"Gravel review",
+					850
+				],
+				[
+					"Own website",
+					null
+				]
+			]
+		},
+		{
+			"data": "business",
+			"query": "SELECT client FROM clients WHERE town IS NULL OR town LIKE 'S%'",
+			"rows": [
+				[
+					"Prairie Potash"
+				],
+				[
+					"Quiet Lake Ltd."
+				]
+			]
+		},
+		{
+			"data": "business",
+			"query": "SELECT client, town FROM clients WHERE town <> 'Regina'",
+			"rows": [
+				[
+					"Prairie Potash",
+					"Saskatoon"
+				],
+				[
+					"Northern Gold",
+					"La Ronge"
+				],
+				[
+					"Wheatland Oil",
+					"Weyburn"
+				]
+			]
+		},
+		{
+			"data": "business",
+			"query": "SELECT j.job, c.client FROM jobs j LEFT JOIN clients c ON c.id = j.client_id",
+			"rows": [
+				[
+					"Core logging",
+					"Prairie Potash"
+				],
+				[
+					"Drill supervision",
+					"Northern Gold"
+				],
+				[
+					"Database clean-up",
+					"Northern Gold"
+				],
+				[
+					"Well-site",
+					"Wheatland Oil"
+				],
+				[
+					"Gravel review",
+					"City of Example"
+				],
+				[
+					"Own website",
+					null
+				]
+			]
+		}
+	]
+}
