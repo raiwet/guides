@@ -17,6 +17,7 @@ const guides = [
 	{ name: "Commodity Guide", folder: "commodity", group: "earth", text: "What gets mined and why: how it’s dug up, refined, priced and sold, and what a mine really gets paid. Lessons, practice, and 37 commodities to look up." },
 	{ name: "Deposit Guide", folder: "deposit", group: "earth", text: "How ore deposits form, what each kind looks like, and where each metal comes from. Lessons, practice, and pages to look things up." },
 	{ name: "Dinosaurs Guide", folder: "dinosaurs", group: "earth", text: "What counts as a dinosaur, how they’re related, and how we know their size, speed and colour. Look one up, stand two side by side, and meet Scotty." },
+	{ name: "Drill Planning and Targeting Guide", folder: "drill-planning", group: "earth", text: "Where the next hole goes, and why: chances, ranking, aiming, bending, spacing, rigs, permits, costs, and what to do after a hit or a miss. With tools for the sums." },
 	{ name: "Fossils Guide", folder: "fossils", group: "earth", text: "How fossils form, how to tell what you’ve found, dating a bed by what’s in it, the great extinctions, and Saskatchewan’s own finds." },
 	{ name: "Geochemistry Guide", folder: "geochemistry", group: "earth", text: "Learn geochemistry from scratch, practise it, and use it: drill intercepts, spider plots, alteration, lab checks and more." },
 	{ name: "Geologic Time Guide", folder: "geologic-time", group: "earth", text: "The whole time chart: the names and how to remember them, how the ages were worked out, and what was happening in Saskatchewan at any time." },

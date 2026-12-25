@@ -14,7 +14,7 @@ Live at **[raiwet.ca/guides/structure](https://raiwet.ca/guides/structure/)**.
 | --- | --- |
 | `docs/structure/index.html` | The page, and the Guide |
 | `docs/structure/assets/css/style.css` | This tool's own styles, and the drawings' colours |
-| `docs/structure/assets/js/geometry.js` | The maths of planes, lines and core |
+| `docs/assets/js/geometry.js` | The maths of planes, lines and core. Shared with the Drill Planning and Targeting Guide |
 | `docs/structure/assets/js/figures.js` | The drawings: block, stereonet, core, drill hole, folds, faults, shear zones and more |
 | `docs/structure/assets/js/lessons.js` | The lessons, in order. To add or change one, start here |
 | `docs/structure/assets/js/explorers.js` | What you play with in the lessons |

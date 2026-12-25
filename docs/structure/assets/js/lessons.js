@@ -188,7 +188,7 @@ const Lessons = (function () {
 				{ list: ['<b>Where two structures cross,</b> the shoot follows the line where they meet.', '<b>Where a fault cuts one good rock,</b> such as iron-rich basalt, the shoot follows that line too.', '<b>In folded rock,</b> shoots often run along the fold axis.'] },
 				{ heading: 'What to do with it' },
 				{ text: 'Draw a <b>long section</b>: look straight at the vein, mark where each hole hit it, and colour each one by grade times true thickness. Look for a band that slants across. Then compare its direction with the lines you can work out: bends, crossings and fold axes. If one matches, you know why it\u2019s there and <b>where to drill next: down the plunge</b>, not just below the best hole.' },
-				{ text: 'Some shoots don\u2019t match any of them. Two directions that happen to agree aren\u2019t proof, so say what would show you were wrong, and drill that.' },
+				{ text: 'Some shoots don\u2019t match any of them. Two directions that happen to agree aren\u2019t proof, so say what would show you were wrong, and drill that. Aiming the hole is in the <a href="/guides/drill-planning/">Drill Planning and Targeting Guide</a>.' },
 			], check: { ask: 'A right-lateral fault has two bends: one steps right, one steps left. Which do you drill first?', choices: [['The one that steps right', true, 'Right-lateral, right step: it pulls open.'], ['The one that steps left', false, 'That one is squeezed.'], ['Either: bends are all the same', false, 'One opens and the other shuts, depending on the way it slid.']] }, practice: ['jog', 'meet'], tool: 'planes' },
 		] },
 	];

@@ -1,4 +1,4 @@
-// The maths of planes and lines. Nothing here touches the page.
+// The maths of planes and lines, for the Structure Guide and the Drill Planning and Targeting Guide. Nothing here touches the page.
 // Directions are [east, north, up], one unit long. Angles are in degrees.
 //   plane   { strike, dip }: right-hand rule, so facing along the strike, it dips to your right
 //   line    { trend, plunge }: the way it points, and how steeply down

@@ -249,7 +249,7 @@ const Lessons = (function () {
 				{ text: 'Before a financing, somebody asks you, “What do we need?” Your answer goes in the news release. So work it out from the <b>question</b>, not from the money.' },
 				{ list: ['What will this program <b>settle</b>? Say it in one sentence', 'What’s the <b>fewest</b> holes that could settle it?', 'What’s the all-in cost of a metre here?', 'What if it <b>works</b>? Will there be money for the next step, or do we stop on the best day we’ve had?'] },
 				{ explore: 'ground', start: { amount: 3, metre: 400 } },
-				{ text: '<b>All-in</b> means drilling, moves, pads, helicopters, core boxes, assays, camp, fuel, reclamation and people. It’s often double the driller’s price.' },
+				{ text: '<b>All-in</b> means drilling, moves, pads, helicopters, core boxes, assays, camp, fuel, reclamation and people. It’s often double the driller’s price. Planning the holes is in the <a href="/guides/drill-planning/">Drill Planning and Targeting Guide</a>.' },
 				{ heading: 'What a good one has' },
 				{ list: ['<b>Phases</b>, with a decision after each. “If holes 1 to 4 hit, then…”', 'About <b>10 to 20% extra</b> for the unexpected', 'Which lines are <b>flow-through</b>, and which need hard dollars', 'What’s needed to <b>keep the ground:</b> assessment work and option payments', 'Time for permits, and for talking with communities. Those can take longer than the drilling'] },
 				{ text: 'Then help them <b>tell it</b>. Investors don’t need the paragenesis. They need: what is it, why here, how big could it be, what will this money show, and what would make you quit?' },
