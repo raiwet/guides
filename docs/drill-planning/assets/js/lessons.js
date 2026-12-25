@@ -205,6 +205,7 @@ const Lessons = (function () {
 			{ id: 'sheet', title: 'One page for each hole', about: 'So nobody has to guess', parts: [
 				{ text: 'Before the rig moves, each hole gets a sheet. If you were hit by a bus, someone could still drill it.' },
 				{ list: ['<b>Name:</b> project, year, number. DP-27-001. Never use a number twice, even for a restart', '<b>Collar:</b> easting, northing, height, and <b>which datum</b>. NAD27 and NAD83 are over 200 m apart here', '<b>Azimuth</b> (true!), <b>dip</b>, <b>planned length</b>, core size', '<b>Why:</b> the one sentence', '<b>What to expect:</b> rocks and depths, down the hole', '<b>Extend or stop</b> rules, and who decides', '<b>Surveys:</b> how often, and with what', '<b>Hazards:</b> water pressure, gas, radioactivity, bad ground', 'A <b>section and a map</b>, on the back'] },
+				{ text: 'Datums, zones and compasses are in the <a href="/guides/maps/">Maps and GIS Guide</a>.' },
 				{ text: 'Give one to the driller. Tell the crew <b>what you’re looking for</b>, too. They see every metre before you do.' },
 			], check: { ask: 'The old hole’s listed in NAD27, and your GPS is on NAD83. You ignore it. How far off are you?', choices: [['A couple of hundred metres', true, 'Enough to miss anything. Always write the datum.'], ['A metre or two', false, 'If only.'], ['Not at all', false, 'It’s one of the commonest big mistakes.']] }, practice: ['ready'], tool: 'ready' },
 		] },

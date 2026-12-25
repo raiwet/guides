@@ -1,0 +1,40 @@
+/* The tool's own colours. look.js swaps in the site's when you come from raiwet.ca. The drawings' colours are in learn-parts.css. */
+@layer tool {  /* after the shared layers, before states (see tool.css) */
+
+:where(html) { --brand: #2f6b4f; }
+@media (prefers-color-scheme: dark) { :where(html) { --brand: #9fdcb9; } }
+
+.same-size { stroke: var(--brand); stroke-width: 1.8; }
+.province { fill: color-mix(in srgb, var(--second) 28%, transparent); stroke: var(--text); stroke-width: 1.6; }
+.middle-line { stroke: color-mix(in srgb, var(--text) 45%, var(--bg)); stroke-width: 1.2; stroke-dasharray: 2 4; }
+.map-edge { stroke: color-mix(in srgb, var(--text) 45%, var(--bg)); stroke-width: 1.2; }
+.contour { stroke: color-mix(in srgb, #a0673a 80%, var(--text)); stroke-width: 1; }
+.contour.index { stroke-width: 2; }
+.river { stroke: #2f86b8; stroke-width: 2.4; }
+.water { fill: #6fb3d6; }
+.shore { stroke: #2f86b8; stroke-width: 1.6; }
+.sun-line { stroke: #e0a100; stroke-width: 4; }
+.leaf { fill: color-mix(in srgb, var(--bg) 88%, var(--text)); stroke: color-mix(in srgb, var(--text) 35%, var(--bg)); stroke-width: 1.2; }
+.picked-leaf { stroke: var(--second); stroke-width: 2.8; }
+.shape-edge { stroke: var(--brand); stroke-width: 1.8; }
+.second-edge { stroke: var(--second); stroke-width: 2.2; }
+.zone { stroke: color-mix(in srgb, var(--second) 30%, var(--bg)); }
+.zone-edge { stroke: color-mix(in srgb, var(--second) 40%, var(--bg)); stroke-width: 30; }
+.shade-1 { fill: color-mix(in srgb, var(--brand) 12%, var(--bg)); }
+.shade-2 { fill: color-mix(in srgb, var(--brand) 30%, var(--bg)); }
+.shade-3 { fill: color-mix(in srgb, var(--brand) 50%, var(--bg)); }
+.shade-4 { fill: color-mix(in srgb, var(--brand) 74%, var(--bg)); }
+.shade-5 { fill: var(--brand); }
+.figure .on-dark { fill: var(--brand-ink); font-weight: 700; }
+.figure .on-light { fill: var(--text); }
+.hole-dot { fill: #fdf8ec; stroke: #1f1a14; stroke-width: 1.4; }
+/* The finished map is a sheet of paper, so it stays pale at night */
+.page { fill: #fbf8f0; stroke: color-mix(in srgb, var(--text) 35%, var(--bg)); stroke-width: 1; }
+.figure .at-pale { fill: var(--ink); }
+.figure .tiny { font-size: 8.5px; fill: #4c453b; }
+.rock-one { fill: #a9c79a; }
+.outline-pale { stroke: #8a6d3b; stroke-width: 2; }
+.thin-pale { stroke: #8d8576; stroke-width: 0.7; }
+.pale-line { stroke: #1f1a14; stroke-width: 1.8; }
+.inset-box { fill: #eee8d8; stroke: #8d8576; stroke-width: 1; }
+}

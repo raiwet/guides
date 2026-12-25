@@ -138,6 +138,7 @@ const Lessons = (function () {
 				{ explore: 'lines', start: { kind: 'hill' } },
 				{ text: '<b>In a valley, lines point upstream.</b> On a spur, they point down. They look alike, so check the numbers, or look for a creek.' },
 				{ text: 'For a slope, count the lines you cross. Lines × the step between them is how far up. Divide by how far along.' },
+				{ text: 'Scale, coordinates, compasses and making your own maps are in the <a href="/guides/maps/">Maps and GIS Guide</a>.' },
 			], check: { ask: 'Lines are 10 m apart in height. You cross 5 of them in 250 m. How steep is it?', choices: [['20%', true, '50 m up over 250.'], ['2%', false, 'Each line is 10 m, not 1.'], ['5%', false, '5 × 10 is 50 m. Then divide by 250.']] }, practice: ['shape', 'mapslope'], tool: 'slope' },
 			{ id: 'air', title: 'From the air', about: 'Photos, lidar and tricks of the light', parts: [
 				{ list: ['<b>Air photos:</b> two overlapping ones give you 3D. Good ones go back to the 1940s, so you can see what’s changed.', '<b>Lidar:</b> a laser from a plane. It sees between leaves to the bare ground, to within about 10 cm.', '<b>Satellites:</b> free pictures, every few days. Their colours show wet, dry, plants and some minerals.', '<b>Radar:</b> works through cloud and at night, and can measure ground moving by millimetres.'] },

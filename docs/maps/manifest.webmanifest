@@ -1,0 +1,29 @@
+{
+	"id": "/guides/maps/",
+	"name": "Maps and GIS Guide",
+	"short_name": "Maps and GIS",
+	"description": "How maps work and how to make one, from scratch: scale, coordinates, datums, projections, UTM, townships, compass and GPS, then GIS layers, files, tables, elevation, satellite pictures and good map design.",
+	"start_url": "/guides/maps/",
+	"scope": "/guides/maps/",
+	"display": "standalone",
+	"background_color": "#ffffff",
+	"theme_color": "#2f6b4f",
+	"icons": [
+		{
+			"src": "assets/png/icon.png",
+			"sizes": "192x192",
+			"type": "image/png"
+		},
+		{
+			"src": "assets/png/icon-512.png",
+			"sizes": "512x512",
+			"type": "image/png"
+		},
+		{
+			"src": "assets/png/icon-maskable.png",
+			"sizes": "512x512",
+			"type": "image/png",
+			"purpose": "maskable"
+		}
+	]
+}
