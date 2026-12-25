@@ -1,6 +1,6 @@
 // The reference facts about the past. To correct or add one, this is the place: the lessons, problems and tools all read it.
 // Years before the common era are minus numbers: -44 is 44 BCE. Old dates are rounded, and many are argued over. Nothing here
-// touches the page.
+// touches the page. What can be worked out about years and dates is in the guides' shared years.js.
 const Past = (function () {
 	// [year, name, place, kind]
 	const EVENTS = [
@@ -13,22 +13,5 @@ const Past = (function () {
 	// People in the world, in millions. Everything before 1900 or so is a rough estimate
 	const CROWDS = [[-10000, 4], [-5000, 19], [-3000, 45], [-1000, 110], [1, 230], [1000, 320], [1300, 430], [1400, 390], [1500, 500], [1600, 555], [1700, 600], [1800, 990], [1850, 1260], [1900, 1650], [1927, 2000], [1950, 2500], [1974, 4000], [2000, 6170], [2022, 8000]];
 
-	// ── What can be worked out ──
-	const year = at => at < 0 ? `${Draw.whole(-at)} BCE` : `${at} CE`, plain = at => at < 0 ? `${Draw.whole(-at)} BCE` : String(at);
-	// "44 BC", "-44", "1066", "ad 79" to a year, or null. There's no year 0
-	function readYear(words) { const [, front, digits, back] = String(words).trim().replace('\u2212', '-').replace(/,/g, '').match(/^(ad|ce|-)?\s*(\d{1,6})\s*(bce?|b\.c\.(?:e\.)?|ce|ad|a\.d\.|c\.e\.)?$/i) ?? []; if (!digits || Number(digits) === 0) return null; const before = front === '-' || /^b/i.test(back ?? ''); return before ? -Number(digits) : Number(digits); }
-	const line = at => at < 0 ? at + 1 : at;  // on a line with a zero, as astronomers count
-	const between = (a, b) => Math.abs(line(b) - line(a));
-	const nth = count => `${count}${[11, 12, 13].includes(count % 100) ? 'th' : ['th', 'st', 'nd', 'rd'][count % 10] ?? 'th'}`;
-	const century = at => `${nth(Math.ceil(Math.abs(at) / 100))} century${at < 0 ? ' BCE' : ''}`;
-
-	// Day numbers, for both calendars (Meeus). A year here is on the line with a zero
-	function dayNumber(year, month, day, isJulian) { const early = month < 3, y = year + 4800 - (early ? 1 : 0), m = month + (early ? 12 : 0) - 3; return day + Math.floor((153 * m + 2) / 5) + 365 * y + Math.floor(y / 4) + (isJulian ? -32083 : -Math.floor(y / 100) + Math.floor(y / 400) - 32045); }
-	function fromNumber(number, isJulian) { let c = 0, b = 0; if (isJulian) c = number + 32082; else { const a = number + 32044; b = Math.floor((4 * a + 3) / 146097); c = a - Math.floor(146097 * b / 4); } const d = Math.floor((4 * c + 3) / 1461), e = c - Math.floor(1461 * d / 4), m = Math.floor((5 * e + 2) / 153); return { year: 100 * b + d - 4800 + Math.floor(m / 10), month: m + 3 - 12 * Math.floor(m / 10), day: e - Math.floor((153 * m + 2) / 5) + 1 }; }
-	const weekday = number => ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'][((number % 7) + 7) % 7];
-
-	// Radiocarbon: how much is left after so many years, and how many years for so much left
-	const HALF = 5730, left = years => 0.5 ** (years / HALF), age = share => -HALF * Math.log2(share);
-
-	return { EVENTS, SPANS, CROWDS, year, plain, readYear, between, century, nth, line, dayNumber, fromNumber, weekday, HALF, left, age };
+	return { ...Years, EVENTS, SPANS, CROWDS };
 })();

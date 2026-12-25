@@ -63,6 +63,7 @@ const Lessons = (function () {
 				{ heading: 'Why do they fall?' },
 				{ text: 'There’s no single answer. They get too big to defend. The rich stop paying. Generals fight over the throne. The climate turns, or plague comes, and someone at the border notices. Most of them face all of that many times, and survive. Then once, they don’t.' },
 				{ text: 'And “fall” can mislead. When the last western emperor was sent home in 476, most people’s lives didn’t change that day. The eastern half went on for another <b>thousand years</b>.' },
+				{ text: 'Sumer, Egypt, the Indus, Greece, Rome, the Maya and more have a guide of their own: the <a href="/guides/ancient-civilizations/">Ancient Civilizations Guide</a>.' },
 			], check: { ask: 'What did Rome and Persia both do that helped them last?', choices: [['Let conquered people keep a lot of their own ways', true, 'It’s cheaper than fighting them forever. Rome even made many of them citizens.'], ['Treated everyone as equals', false, 'Far from it. Both had slaves, nobles and heavy taxes.'], ['Never lost a battle', false, 'Both lost plenty. They could afford to.']] }, practice: ['ancient'], tool: 'around' },
 			{ id: 'faiths', title: 'Beliefs that spread', about: 'Six faiths that shaped the world', parts: [
 				{ text: 'You can’t follow history without knowing a little about what people believed. These are a few of the many, in a line or two each. Every one has whole libraries, and many branches.' },

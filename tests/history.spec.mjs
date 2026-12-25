@@ -3,7 +3,7 @@ import { test, expect } from './.site/tests/kit/common.mjs';
 import { load, guideTests, tool, type, pick } from './.site/tests/kit/guide.mjs';
 
 const DOCS = '../docs/history';
-const made = await load(['past', 'figures', 'practice', 'explorers', 'lessons'], 'Past, Figures, Practice, Explorers, Lessons', DOCS), { Past } = made;
+const made = await load(['../../../assets/js/years', 'past', 'figures', 'practice', 'explorers', 'lessons'], 'Years, Past, Figures, Practice, Explorers, Lessons', DOCS), { Past } = made;
 const TOOLS = ['between', 'around', 'day', 'carbon', 'crowds'];
 guideTests({ name: 'History Guide', docs: DOCS, made, tools: TOOLS, examples: TOOLS });
 
@@ -37,12 +37,12 @@ test('the tools give the right answers, and say what’s wrong', async ({ page }
 	await tool(page, 'between');
 	await type(page, { 'between-one': '27 BCE', 'between-two': '14' }); await expect(result).toHaveText('40 years'); await type(page, { 'between-two': '' }); await expect(result).toContainText('years'); await type(page, { 'between-one': '0' }); await expect(answer).toContainText('no year 0');
 	await tool(page, 'around');
-	await type(page, { 'around-when': '1324' }); await expect(answer).toContainText('Mansa Musa'); await expect(answer).toContainText('Mali Empire'); await type(page, { 'around-when': '-3000' }); await expect(result).toHaveText('3,000 BCE'); await type(page, { 'around-when': '9999' }); await expect(answer).toContainText('hasn’t happened');
+	await type(page, { 'around-when': '1324' }); await expect(answer).toContainText('Mansa Musa'); await expect(answer).toContainText('Mali Empire'); await type(page, { 'around-when': '-3000' }); await expect(result).toHaveText('3000 BCE'); await type(page, { 'around-when': '9999' }); await expect(answer).toContainText('hasn’t happened');
 	await tool(page, 'day');
 	await type(page, { 'day-year': '1867', 'day-day': 1 }); await expect(result).toHaveText('Monday'); await page.selectOption('#box-day-month', '2'); await type(page, { 'day-day': 29 }); await expect(answer).toContainText('didn’t have that day');
 	await type(page, { 'day-year': '1917', 'day-day': 25 }); await page.selectOption('#box-day-month', '10'); await pick(page, 'day-style', 'old'); await expect(answer).toContainText('November 7, 1917'); await expect(answer).toContainText('13 days'); await type(page, { 'day-year': '44 BCE', 'day-day': 15 }); await page.selectOption('#box-day-month', '3'); await expect(answer).toContainText('March 15, 44 BCE');
 	await tool(page, 'carbon');
-	await type(page, { 'carbon-share': 50 }); await expect(result).toHaveText('About 5,730 years'); await pick(page, 'carbon-from', 'lab'); await type(page, { 'carbon-lab': 3340 }); await expect(result).toContainText('1,391 BCE'); await pick(page, 'carbon-from', 'age'); await type(page, { 'carbon-age': 11460 }); await expect(result).toHaveText('25% left');
+	await type(page, { 'carbon-share': 50 }); await expect(result).toHaveText('About 5,730 years'); await pick(page, 'carbon-from', 'lab'); await type(page, { 'carbon-lab': 3340 }); await expect(result).toContainText('1391 BCE'); await pick(page, 'carbon-from', 'age'); await type(page, { 'carbon-age': 11460 }); await expect(result).toHaveText('25% left');
 	await tool(page, 'crowds');
 	await type(page, { 'crowds-when': '1500' }); await expect(result).toHaveText('About 500 million'); await type(page, { 'crowds-when': '3000' }); await expect(answer).toContainText('to 2022');
 });

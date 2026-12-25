@@ -14,7 +14,7 @@ Live at **[raiwet.ca/guides/history](https://raiwet.ca/guides/history/)**.
 | --- | --- |
 | `docs/history/index.html` | The page, and the Guide |
 | `docs/history/assets/css/style.css` | This tool's own colours |
-| `docs/history/assets/js/past.js` | The events, empires and populations, and the sums for years, calendars and radiocarbon |
+| `docs/history/assets/js/past.js` | The events, empires and populations. The sums for years, calendars and radiocarbon are in `docs/assets/js/years.js`, shared with the Ancient Civilizations Guide |
 | `docs/history/assets/js/figures.js` | The drawings |
 | `docs/history/assets/js/practice.js` | The kinds of practice problem |
 | `docs/history/assets/js/explorers.js` | What you play with in the lessons |

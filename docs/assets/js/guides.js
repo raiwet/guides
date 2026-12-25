@@ -55,6 +55,7 @@ const guides = [
 	{ name: "Statistics", folder: "statistics", group: "science", text: "Learn statistics from scratch: fair samples, error bars, tests, lines through data, and assay checks. Tools to run the numbers on your own data." },
 
 	// People and ideas
+	{ name: "Ancient Civilizations", folder: "ancient-civilizations", group: "people", text: "Sumer, Egypt, Kush, the Indus, China, Persia, Greece, Rome, the Maya and more: how they lived, what they built, why they ended, and how we know. Tools for old dates, numbers and measures." },
 	{ name: "Canada", folder: "canada", group: "people", text: "Learn about Canada from scratch, practise it, and look things up: the land, the people, the history, and how it’s run." },
 	{ name: "Chess", folder: "chess", group: "people", text: "From how the pieces move to forks, mates, endings and openings. Fresh puzzles every time, a simple computer to play, and a way to replay any game." },
 	{ name: "Economics", folder: "economics", group: "people", text: "Prices, trade, inflation, jobs and interest, and what economists argue about, with each side’s best case. Tools for markets, loans and more." },
