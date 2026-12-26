@@ -3,9 +3,9 @@ import { test, expect } from './.site/tests/kit/common.mjs';
 import { load, guideTests, tool, type, pick } from './.site/tests/kit/guide.mjs';
 
 const DOCS = '../docs/igneous';
-const made = await load(['../../../assets/js/rocks', '../../../assets/js/heat', 'magma', 'igneous', 'figures', 'practice', 'explorers', 'lessons'], 'Heat, Magma, Igneous, Figures, Practice, Explorers, Lessons', DOCS), { Heat, Magma, Igneous } = made;
-const TOOLS = ['rocks', 'melting', 'cooling', 'fraction', 'mixing', 'zircon', 'mantle'];
-guideTests({ name: 'Igneous Guide', docs: DOCS, made, tools: TOOLS, examples: TOOLS.filter(name => name !== 'rocks') });
+const made = await load(['../../../assets/js/rocks', '../../../assets/js/heat', '../../../assets/js/cases', 'places', 'magma', 'igneous', 'sums', 'facts', 'figures', 'practice', 'explorers', 'lessons'], 'Heat, Places, Magma, Igneous, Sums, Facts, Figures, Practice, Explorers, Lessons', DOCS), { Heat, Places, Magma, Igneous, Sums, Facts } = made;
+const TOOLS = ['rocks', 'melting', 'cooling', 'fraction', 'mixing', 'zircon', 'mantle', 'melts', 'norm', 'granites', 'gas', 'settling', 'source', 'taking', 'isotopes', 'warmth', 'textures', 'cases', 'terms'];
+guideTests({ name: 'Igneous Guide', docs: DOCS, made, tools: TOOLS, examples: TOOLS.filter(name => !['rocks', 'textures', 'cases', 'terms'].includes(name)) });
 
 // Bowen, 1913 and 1915, as given in Winter's textbook: 60% anorthite starts to freeze at 1475 °C with crystals of 87%
 test('the melting diagrams match Bowen’s', () => {
@@ -47,4 +47,59 @@ test('the tools answer', async ({ page }) => {
 	await tool(page, 'fraction'); await type(page, { 'fraction-start': 100, 'fraction-likes': 0, 'fraction-frozen': 50 }); await expect(answer).toContainText('200 ppm');
 	await tool(page, 'mixing'); await pick(page, 'mixing-kind', 'share'); await type(page, { 'mixing-one': 73, 'mixing-two': 50, 'mixing-made': 80 }); await expect(answer).toContainText('Not a mix');
 	await tool(page, 'mantle'); await type(page, { 'mantle-MgO': 10, 'mantle-FeO': 10 }); await expect(answer).toContainText('66.4');
+});
+
+// The authors' own example: iron-free andesite with 2% water at 1000 °C, log viscosity 3.67 (Giordano, Russell and Dingwell's tutorial, 2008)
+test('viscosity matches the published example', () => {
+	const moles = { SiO2: 62.38, TiO2: 0.41, Al2O3: 11.79, FeO: 0.03, MnO: 0.02, MgO: 4.8, CaO: 9.73, Na2O: 3.41, K2O: 0.59, P2O5: 0.05 }, parts = Object.fromEntries(Object.entries(moles).map(([name, many]) => [name, many * Sums.WEIGHTS[name]])), water = 6.8 * Sums.WEIGHTS.H2O, total = Object.values(parts).reduce((a, b) => a + b, 0) + water;
+	expect(Math.log10(Sums.viscosity(parts, 1000, 100 * water / total))).toBeCloseTo(3.67, 1);
+	const { basalt, rhyolite } = Sums.TYPICAL; expect(Sums.density(basalt, 1200)).toBeGreaterThan(2600); expect(Sums.density(basalt, 1200)).toBeLessThan(2750); expect(Sums.density(rhyolite, 800)).toBeLessThan(2400);
+	for (const one of Object.values(Sums.TYPICAL)) if (one.name !== 'Komatiite') for (let water = 0.5; water <= 4; water += 0.5) expect(Sums.viscosity(one, one.heat, water)).toBeLessThan(Sums.viscosity(one, one.heat, water - 0.5));
+});
+
+// From pyrolite's CIPW_norm, which follows Verma and others (2003)
+test('the norm matches a published program', () => {
+	const near = (parts, wanted) => { const { minerals, all } = Sums.norm(parts); expect(Math.abs(all - 100)).toBeLessThan(0.02); for (const [id, share] of Object.entries(wanted)) expect(Math.abs((minerals.find(one => one.id === id)?.share ?? 0) - share), id).toBeLessThan(0.05); expect(minerals.length).toBe(Object.keys(wanted).length); };
+	near({ SiO2: 42, TiO2: 2.5, Al2O3: 13, Fe2O3: 4, FeO: 8, MnO: 0.2, MgO: 9, CaO: 12, Na2O: 4.5, K2O: 1.8, P2O5: 0.8 }, { An: 10.18, Or: 7.44, Ne: 21.09, Lc: 2.69, Ap: 1.9, Il: 4.86, Mt: 5.93, Di: 36.35, Ol: 9.56 });
+	const { basalt, rhyolite } = Sums.TYPICAL; near({ ...basalt, ...Sums.splitIron(basalt.FeO) }, { An: 28.5, Ab: 22.1, Or: 1.78, Ap: 0.47, Il: 3.05, Mt: 2.02, Di: 20.43, Hy: 16.2, Ol: 5.44 });
+	near({ ...rhyolite, ...Sums.splitIron(rhyolite.FeO) }, { Q: 31.36, An: 5.64, Ab: 31.36, Or: 27.23, Ap: 0.12, Il: 0.38, C: 0.17, Mt: 0.36, Hy: 3.38 });
+});
+
+test('by hand: gas, settling, melting, assimilation, isotopes, heat and granites', () => {
+	expect(Sums.holds('rhyolite', 200)).toBeCloseTo(100 * 4.11e-6 * Math.sqrt(2e8), 9); expect(Sums.holds('basalt', Sums.opens('basalt', 0.5))).toBeCloseTo(0.5, 9); expect(Sums.deep(Sums.megapascals(5))).toBeCloseTo(5, 9);
+	const at = Sums.shatters('rhyolite', 5, 800, 2300); expect(Sums.bubbles('rhyolite', 5, at, 800, 2300)).toBeCloseTo(0.75, 6);
+	expect(Sums.settles({ wide: 2, solid: 3300, melt: 2700, thick: 100 })).toBeCloseTo(2 * 9.81 * 600 * 1e-6 / 900, 12);
+	expect(Sums.batch(10, 0.1, 0.1)).toBeCloseTo(52.63, 2); expect(Sums.batch(10, 1, 0.3)).toBeCloseTo(10, 9); expect(Sums.escaping(10, 0.1, 1e-9)).toBeCloseTo(100, 3);
+	expect(Sums.taking({ first: 100, wall: 500, D: 2, r: 0, left: 0.5 })).toBeCloseTo(Magma.leaving(100, 2, 0.5), 9); expect(Sums.takingRatio({ first: 100, wall: 500, D: 2, r: 0, left: 0.5, ratio: 0.704, wallRatio: 0.72 })).toBeCloseTo(0.704, 9);
+	// Followed in small steps, it should come to the same place
+	let melt = 1, held = 400, strange = 400 * 0.7035; for (let i = 0; i < 200000 && melt > 0.6; i++) { const grown = 1e-5, now = held / melt, ratio = strange / held; held += grown * (0.3 * 250 - 1.3 * now); strange += grown * (0.3 * 250 * 0.725 - 1.3 * now * ratio); melt -= grown * 0.7; }
+	const given = { first: 400, wall: 250, D: 1.3, r: 0.3, left: 0.6, ratio: 0.7035, wallRatio: 0.725 }; expect(held / melt).toBeCloseTo(Sums.taking(given), 1); expect(strange / held).toBeCloseTo(Sums.takingRatio(given), 4);
+	expect(Sums.epsilon(0.51263, 0.196, 2000)).toBeCloseTo(0, 6); expect(Sums.modelAge(Sums.back(0.51315, 0.2137, 2700, Sums.DECAY.samarium) + 0.11 * (Math.exp(Sums.DECAY.samarium * 2700) - 1), 0.11)).toBeCloseTo(2700, 6);
+	expect(Sums.heatMade({ u: 4, th: 18, k: 3.5 })).toBeCloseTo(2.57, 2); expect(Sums.heatDown({ km: 4, made: 0, thick: 8, below: 30, spread: 3 })).toBeCloseTo(45, 9);
+	const { full, alkaline } = Sums.granite({ SiO2: 72, Al2O3: 10.196, CaO: 0, Na2O: 6.198, K2O: 0, FeO: 2, MgO: 1 }); expect(full).toBeCloseTo(1, 2); expect(alkaline).toBeCloseTo(1, 2);
+	const garnet = Sums.pattern('garnet', 0.02), spinel = Sums.pattern('spinel', 0.02); expect(garnet[0].times / garnet.at(-1).times).toBeGreaterThan(3 * spinel[0].times / spinel.at(-1).times);
+});
+
+test('names for lavas and dark rocks', () => {
+	for (const [silica, alkalis, name] of [[50, 3, 'Basalt'], [55, 4, 'Basaltic andesite'], [60, 5, 'Andesite'], [66, 6, 'Dacite'], [74, 8, 'Rhyolite'], [48, 6, 'Trachybasalt'], [58, 13, 'Phonolite'], [65, 12, 'Trachyte'], [43, 5, 'Tephrite or basanite'], [42, 12, 'Foidite']]) expect(Igneous.lavaName(silica, alkalis), `${silica}, ${alkalis}`).toBe(name);
+	for (const [name, ...minerals] of [['Anorthosite', 95, 3, 2], ['Dunite', 0, 5, 95], ['Peridotite', 0, 40, 60], ['Pyroxenite', 2, 97, 1], ['Gabbro or norite', 55, 43, 2], ['Troctolite', 60, 2, 38], ['Olivine gabbro', 50, 30, 20]]) expect(Igneous.darkName(...minerals), minerals.join()).toBe(name);
+});
+
+test('facts are complete', () => {
+	expect(new Set(Facts.TERMS.map(({ name }) => name)).size).toBe(Facts.TERMS.length); for (const { name, means, note } of Facts.TERMS) { expect(means.length, name).toBeGreaterThan(8); expect(note.length, name).toBeGreaterThan(5); }
+	for (const [id, { items }] of Object.entries(Facts.SETS)) { expect(items.length, id).toBeGreaterThan(3); for (const [name, words, steps] of items) { expect(words.length, name).toBeGreaterThan(5); expect(steps.length, name).toBeGreaterThan(1); } }
+	for (const list of Object.values(Facts.LINE)) expect(list.length).toBe(Facts.LINE.SiO2.length);
+	for (const { name, region } of Places.all) expect(['Saskatchewan', 'Canada', 'World'], name).toContain(region);
+});
+
+test('the newer tools answer', async ({ page }) => {
+	const answer = page.locator('#tool-answer');
+	await page.goto('./'); await tool(page, 'melts'); await page.selectOption('#box-melts-typical', 'basalt'); await type(page, { 'melts-water': 0, 'melts-crystals': 0 }); await expect(answer).toContainText('48 Pa·s'); await type(page, { 'melts-crystals': 70 }); await expect(answer).toContainText('Locked up');
+	await tool(page, 'norm'); await expect(answer).toContainText('A little short of silica'); await expect(answer).toContainText('Hypersthene');
+	await tool(page, 'granites'); await expect(answer).toContainText('52 to 80%'); await page.selectOption('#box-granites-typical', 'rhyolite'); await expect(answer).toContainText('Peraluminous');
+	await tool(page, 'gas'); await type(page, { 'gas-water': 5, 'gas-km': 3 }); await expect(answer).toContainText('Bubbles start at 5.8 km');
+	await tool(page, 'isotopes'); await type(page, { 'isotopes-now': 0.5115, 'isotopes-age': 1855, 'isotopes-parent': 5, 'isotopes-child': 27 }); await expect(answer).toContainText('Epsilon'); await pick(page, 'isotopes-kind', 'sr'); await type(page, { 'isotopes-now': 0.70, 'isotopes-age': 1855, 'isotopes-parent': 120, 'isotopes-child': 300 }); await expect(answer).toContainText('Impossible');
+	await tool(page, 'textures'); await page.selectOption('#box-textures-one', 'welded'); await expect(answer).toContainText('Eutaxitic');
+	await tool(page, 'cases'); await page.selectOption('#box-cases-region', 'Saskatchewan'); await expect(answer.locator('.case')).toHaveCount(6); await page.selectOption('#box-cases-region', ''); await page.fill('#box-cases-find', 'Tseax'); await expect(answer.locator('h3').first()).toHaveText('Tseax');
+	await tool(page, 'terms'); await page.fill('#box-terms-find', 'tuya'); await expect(answer).toContainText('under ice');
 });

@@ -4,7 +4,8 @@ For learning igneous rocks, practising them, and doing the sums.
 
 - **Learn:** short lessons, each with a question at the end, and most with something to play with
 - **Practice:** a new problem every time, with wrong answers that come from real mistakes
-- **Tools:** rocks to look up, mantle melting, cooling, crystals leaving, mixing, zircon heat and olivine
+- **Tools:** rocks and textures to look up, mantle melting, cooling, fractional crystallization, mixing, assimilation, zircon and olivine, viscosity and density, gas and depth, settling, trace elements, isotopes, the CIPW norm, granite chemistry, heat from granite, notable places and a glossary
+- **Covers:** 74 lessons, from melting to ore, with Saskatchewan, the rest of Canada and the world
 
 To name a rock, the [Rock Classifier](https://raiwet.ca/rock-classifier/) does it. This is about what the name means.
 
@@ -18,6 +19,9 @@ Live at **[raiwet.ca/guides/igneous](https://raiwet.ca/guides/igneous/)**.
 | `docs/igneous/assets/css/style.css` | This guide's own colours |
 | `docs/igneous/assets/js/igneous.js` | The rocks, textures, shapes, volcanoes and settings. To add or change one, start here |
 | `docs/igneous/assets/js/magma.js` | The sums: melting, freezing, trace elements, zircon and olivine |
+| `docs/igneous/assets/js/sums.js` | The newer sums: viscosity, density, gas, settling, trace elements, assimilation, isotopes, granites, heat and the norm |
+| `docs/igneous/assets/js/facts.js` | Sets of facts for the lessons, a line of lavas, and the glossary |
+| `docs/igneous/assets/js/places.js` | Places in Saskatchewan, Canada and the world, and what each teaches. `docs/assets/js/cases.js`, shared by the guides, turns them into lessons, problems and a tool |
 | `docs/igneous/assets/js/figures.js` | The drawings |
 | `docs/igneous/assets/js/practice.js` | The kinds of practice problem |
 | `docs/igneous/assets/js/explorers.js` | What you play with in the lessons |
@@ -40,7 +44,31 @@ The lessons, practice and tabs work the same way in every guide. That part is sh
 - **How runny:** round numbers from the middle of published ranges, which cover a hundred times or more.
 - **Saskatchewan:** the Wathaman Batholith's size and age (900 km, 1,865 to 1,850 million years) are from the Canadian Journal of Earth Sciences (1984) and MacHattie's Memorial University thesis (2001). Fort à la Corne's age is about 100 million years.
 
-What each rock looks like and where it forms are general geology, not from one source.
+### Added on 2026-12-25
+
+- **Viscosity:** [Giordano, Russell and Dingwell (2008)](https://www.eoas.ubc.ca/~krussell/VISCOSITY/grdViscosity.html), without fluorine. Tested against the example in their tutorial. Crystals follow Einstein and Roscoe's rule, up to 60%.
+- **Density:** Lange and Carmichael (1990), with Ochs and Lange (1999) for water, typed from memory. Compare them with the papers. They give 2,680 kg/m³ for basalt and 2,360 for rhyolite, as expected.
+- **Water in magma:** Wilson and Head (1981).
+- **Norm:** the usual CIPW rules. Tested against [pyrolite](https://pyrolite.readthedocs.io), a published program.
+- **Melting and rare earths:** Shaw's equations (1970). How each mineral divides the rare earths are middling values (from McKenzie and O'Nions, 1991, and others). Chondrite is McDonough and Sun (1995).
+- **Assimilation:** DePaolo (1981). **Granites:** Frost and others (2001). **Heat:** Rybach (1988). **Lava names:** Le Bas and others (1986).
+- **Isotopes:** rubidium's decay is Villa and others (2015), and samarium's the usual 6.54 × 10⁻⁶ a million years.
+- **Diamond:** the line between graphite and diamond is Kennedy and Kennedy (1976). The temperatures below continents are a simple model, not Hasterok's or Pollack's.
+- **Sketches, not data:** where crust melts, where feldspars unmix, how crystals start and grow, and the map of diopside, forsterite and anorthite (its valleys are right to within a few percent, and it leaves out spinel).
+- **Canada's volcanoes:** [Kelman and Wilson (2024)](https://doi.org/10.1139/cjes-2023-0074) for how threatening each is. [Le Moigne and others (2022)](https://doi.org/10.3389/feart.2022.910451) and Williams-Jones and others (2020) for Tseax. [Warwick and others (2022)](https://doi.org/10.1186/s13617-022-00114-1) for Mount Meager's last eruption, 2,360 years ago.
+- **Franklin:** [Pu and others (2022)](https://doi.org/10.1126/sciadv.adc9430). **Ontong Java:** [Davidson and others (2023)](https://doi.org/10.1126/science.ade8666).
+- **Fort à la Corne:** about 106 to 95 million years (Czas, University of Alberta, 2018).
+- **Mount Meager's wells:** [ThinkGeoEnergy](https://www.thinkgeoenergy.com/?p=48512).
+- **Kīlauea:** the U.S. Geological Survey, December 23, 2026 (58 episodes).
+- **Diamond mines:** Diavik stopped in March 2026, and Ekati was to close by mid-August (CTV News and National Jeweler, July 2026).
+
+What each rock looks like, where it forms, and most dates, sizes and discovery stories in the lessons and in `places.js` are general geology, not from one source.
+
+### Look up now and then
+
+- Whether Gahcho Kué is still running, whether the Ring of Fire has a mine, and whether anyone's drilling for power at Mount Meager.
+- Whether Kīlauea's fountains have stopped.
+- The oldest rock: a 2025 study dates part of Nuvvuagittuq, Quebec, at about 4.16 billion years. It's debated.
 
 ## What it keeps
 

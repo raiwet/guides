@@ -1,14 +1,16 @@
 <!DOCTYPE html>
 <!--
 	Igneous Guide: raiwet.ca/guides/igneous/
-	Learn igneous rocks: why rock melts, what grows as it cools, textures, shapes underground, volcanoes,
-	and where each kind forms. Practise it, look rocks up, and do the sums.
+	Learn igneous rocks: why rock melts, what grows as it cools, textures, names, chemistry, intrusions,
+	volcanoes, where each kind forms, Canada and the world, and what it's all used for. Practise it, look
+	rocks up, and do the sums.
 
 	Everything happens on your device. Nothing is sent, and the Content-Security-Policy below
 	stops the page from making data requests. Lessons done, scores and what's typed in are kept
 	on this device.
 
-	The rocks are in igneous.js and the sums in magma.js. The drawings are in figures.js, the
+	The rocks are in igneous.js, the sums in magma.js and sums.js, what's looked up in facts.js, and
+	real places in places.js. The drawings are in figures.js, the
 	lessons in lessons.js (and what you play with in them in explorers.js), the problems in
 	practice.js, and the tools in app.js. Drawing rock (rocks.js) and cooling sheets (heat.js)
 	are shared by the guides. The lessons, practice and tabs are the shared learn.js and learn-parts.js.
@@ -19,14 +21,14 @@
 		<meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; worker-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
 		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 		<title>Igneous Guide</title>
-		<meta name="description" content="Learn igneous rocks from scratch: why rock melts, what grows as it cools, textures, volcanoes, and what each rock says about where it formed.">
+		<meta name="description" content="Igneous rocks from first principles to working use: melting, phase diagrams, textures, geochemistry, intrusions, volcanoes, and Canada’s igneous rocks.">
 		<!-- How the link looks when shared (Teams, Outlook, Messages, LinkedIn…) -->
 		<meta property="og:type" content="website">
 		<meta property="og:site_name" content="Michael Raiwet">
 		<meta property="og:locale" content="en_CA">
 		<meta property="og:url" content="https://raiwet.ca/guides/igneous/">
 		<meta property="og:title" content="Igneous Guide">
-		<meta property="og:description" content="Learn igneous rocks from scratch: why rock melts, what grows as it cools, textures, volcanoes, and what each rock says about where it formed.">
+		<meta property="og:description" content="Igneous rocks from first principles to working use: melting, phase diagrams, textures, geochemistry, intrusions, volcanoes, and Canada’s igneous rocks.">
 		<meta property="og:image" content="https://raiwet.ca/guides/igneous/assets/png/share.png">
 		<meta property="og:image:width" content="1200">
 		<meta property="og:image:height" content="630">
@@ -97,11 +99,12 @@
 				<div class="dialog-body">
 					<section class="part">
 						<h3>How to use this</h3>
-						<p><b>Learn</b> starts from nothing and builds up. <b>Practice</b> makes a new problem every time, and tells you what a wrong answer likely mixed up. <b>Tools</b> looks up rocks and does the sums.</p>
+						<p><b>Learn</b> starts from nothing and builds up. <b>Practice</b> makes a new problem every time, and tells you what a wrong answer likely mixed up. <b>Tools</b> looks up rocks, textures, places and terms, and does the sums.</p>
+						<p>The lessons go in order, but each section stands alone. If you log core, start with <b>Textures and classification</b> and <b>Igneous rocks at work</b>. For Canada and the world, there’s a section of its own.</p>
 						<p>To name a rock from its minerals or chemistry, use the <a href="/rock-classifier/">Rock Classifier</a>. This guide is about what the name means.</p>
 					</section>
 					<section class="part">
-						<h3>Words you’ll see everywhere</h3>
+						<h3>Terms to know first</h3>
 						<ul>
 						<li><b>Magma:</b> melted rock underground. <b>Lava:</b> the same, on top</li>
 						<li><b>Felsic:</b> pale, with lots of silica. <b>Mafic:</b> dark, with less</li>
@@ -115,6 +118,11 @@
 						<ul>
 						<li><b>Melting:</b> a simple picture of dry mantle. Real mantle has a little water and varies.</li>
 						<li><b>Cooling:</b> heat moving through still rock. Water moving through cools things faster, and crystals growing slow it down. Take it as within two or three times.</li>
+						<li><b>Viscosity and density:</b> for the melt alone, good to two or three times and to about 2%. Crystals are allowed for roughly, and bubbles not at all.</li>
+						<li><b>Gas and depth:</b> water only, with none escaping. It’s for understanding, and isn’t a forecast.</li>
+						<li><b>CIPW norm:</b> exact, but it depends on how the iron is split, and on the rock being fresh.</li>
+						<li><b>Settling, melting, assimilation:</b> right for the simple case each describes. Real magma moves, and mixes.</li>
+						<li><b>Isotopes:</b> as good as the numbers you type. Altered rock can give nonsense for strontium.</li>
 						<li><b>Zircon thermometry:</b> good to about 30 to 50 °C, if the rock was all melt. If it picked up old zircons, it reads too hot.</li>
 						</ul>
 					</section>
@@ -126,7 +134,13 @@
 						<li><b>Zircon thermometry:</b> Watson and Harrison, 1983, and Boehnke and others, 2013</li>
 						<li><b>Olivine from magnesium:</b> Roeder and Emslie, 1970</li>
 						<li><b>Cooling:</b> Jaeger’s way of working it out</li>
-						<li><b>Names:</b> the IUGS triangle, simplified</li>
+						<li><b>Names:</b> the IUGS triangle, simplified, and the total alkali and silica diagram (Le Bas and others, 1986)</li>
+						<li><b>Viscosity:</b> Giordano, Russell and Dingwell, 2008. <b>Density:</b> Lange and Carmichael, 1990</li>
+						<li><b>Water in magma:</b> Wilson and Head, 1981</li>
+						<li><b>Assimilation:</b> DePaolo, 1981. <b>Granites:</b> Frost and others, 2001</li>
+						<li><b>Heat from granite:</b> Rybach, 1988. <b>Norm:</b> Cross, Iddings, Pirsson and Washington, 1902</li>
+						<li><b>Canada’s volcanoes:</b> Kelman and Wilson, 2024, and studies of Tseax and Mount Meager</li>
+						<li><b>Franklin eruptions:</b> Pu and others, 2022</li>
 						</ul>
 					</section>
 					<section class="part">
@@ -139,8 +153,12 @@
 		<script src="/projects/assets/js/2026-12-23/learn-parts.js"></script>  <!-- what the drawings, problems and tools share with other guides -->
 		<script src="../assets/js/rocks.js"></script>  <!-- drawing rock and beds, shared by the guides -->
 		<script src="../assets/js/heat.js"></script>  <!-- shared by the guides -->
+		<script src="../assets/js/cases.js"></script>  <!-- places that teach something, shared by the guides -->
+		<script src="assets/js/places.js"></script>  <!-- this guide's places -->
 		<script src="assets/js/magma.js"></script>
 		<script src="assets/js/igneous.js"></script>
+		<script src="assets/js/sums.js"></script>
+		<script src="assets/js/facts.js"></script>  <!-- what's looked up, and the glossary -->
 		<script src="assets/js/figures.js"></script>
 		<script src="assets/js/practice.js"></script>
 		<script src="assets/js/explorers.js"></script>

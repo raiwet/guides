@@ -9,6 +9,8 @@
 //   triangle    quartz, potassium feldspar and plagioclase, with a rock marked
 //   place       where magma is made
 //   pipe        a kimberlite pipe
+//   columns, pillows, deposits, swarm   lava and ash up close, and dykes on a map
+//   ternary     three minerals on one diagram     speckled   how much of a rock is dark
 const Figures = (function () {
 	const { clamp, path, line, text, rect, dot, svg, arrow, say, figures } = Draw, { rock, slab, edgeOf, keep, beds, column } = Rocks;
 	const dice = seed => () => (seed = seed * 48271 % 2147483647) / 2147483647;
@@ -32,7 +34,17 @@ const Figures = (function () {
 			packed: () => base('white') + (() => { let out = ''; for (let row = 0; row < 7; row++) for (let i = 0; i < 14; i++) { const x = 14 + i * 25 + (row % 2) * 12, y = 13 + row * 22.5, r = 12; if (x < 330) out += path([0, 1, 2, 3, 4, 5].map(k => [x + r * Math.cos(k * Math.PI / 3 + 0.3), y + r * 0.92 * Math.sin(k * Math.PI / 3 + 0.3)]), 'olive crystal-edge', true); } return out; })(),
 			needles: () => crystals(5, 99, box, ['dark']) + scatter(55, (x, y, r) => lath(x, y, 36, 6, r() * 3.1, 'white')),
 			blades: () => base('fine-base') + Array.from({ length: 9 }, (_, i) => { const x = 20 + i * 36, turn = 1.57 + (random() - 0.5) * 0.9; return [-7, 0, 7].map(shift => lath(x + shift, 82 + random() * 10, 138, 2.6, turn, 'olive')).join(''); }).join(''),
-		}[kind](), one = Igneous.TEXTURES.find(({ id }) => id === kind);
+			zoned: () => base('fine-base') + scatter(120, (x, y, r) => lath(2 + (x - 20) * 1.12, 2 + (y - 18) * 1.25, 6, 1.6, r() * 3.1, 'white')) + [[96, 80, 1], [236, 70, 0.8], [300, 126, 0.45]].map(([x, y, k]) => [[88, 62, 'white'], [72, 48, 'feldspar'], [54, 34, 'white'], [34, 20, 'feldspar'], [16, 9, 'quartz']].map(([a, b, look]) => path([[-a / 2, -b / 3], [-a / 3, -b / 2], [a / 3, -b / 2], [a / 2, -b / 3], [a / 2, b / 3], [a / 3, b / 2], [-a / 3, b / 2], [-a / 2, b / 3]].map(([p, q]) => [x + p * k, y + q * k]), `${look} crystal-edge`, true)).join('')).join(''),
+			graphic: () => base('feldspar') + Array.from({ length: 60 }, (_, i) => { const x = 14 + (i % 12) * 28 + (Math.floor(i / 12) % 2) * 12, y = 18 + Math.floor(i / 12) * 30, a = 7 + random() * 5; return path([[x - a, y - 6], [x + a * 0.6, y - 9], [x + a * 0.2, y - 2], [x + a, y + 5], [x - a * 0.3, y + 3]], 'quartz crystal-edge', true); }).join(''),
+			perthite: () => base('feldspar') + Array.from({ length: 26 }, (_, i) => { const y = 8 + i * 6 + random() * 2, x = random() * 60; let out = ''; for (let at = x; at < 330; at += 60 + random() * 60) out += lath(at, y, 34 + random() * 34, 2 + random() * 1.5, 0.12, 'white'); return out; }).join(''),
+			trachytic: () => base('fine-base') + scatter(210, (x, y, r) => lath(2 + (x - 20) * 1.12, 2 + (y - 18) * 1.25, 20, 3, 0.22 + (r() - 0.5) * 0.35, 'white')) + path([[150, 66], [172, 58], [194, 70], [190, 92], [164, 98], [148, 84]], 'dark crystal-edge', true),
+			spherulites: () => base('glass') + [[70, 60, 38], [170, 104, 44], [272, 58, 36], [306, 134, 22], [36, 136, 20]].map(([x, y, r]) => dot(x, y, 'feldspar crystal-edge', r) + Array.from({ length: 18 }, (_, i) => line(x, y, x + r * Math.cos(i * 0.349), y + r * Math.sin(i * 0.349), 'crystal-edge')).join('')).join(''),
+			amygdales: () => base('fine-base') + [[56, 50, 26, 17], [150, 100, 32, 20], [240, 48, 24, 15], [294, 116, 26, 17], [70, 126, 18, 12], [196, 30, 13, 9], [226, 140, 15, 10]].map(([x, y, a, b]) => [1, 0.72, 0.4].map((k, i) => `<ellipse cx="${x}" cy="${y}" rx="${(a * k).toFixed(1)}" ry="${(b * k).toFixed(1)}" class="${['olive', 'white', 'quartz'][i]} crystal-edge"/>`).join('')).join(''),
+			bands: () => Array.from({ length: 13 }, (_, i) => { const wave = t => 13 * Math.sin(t / 34 + i * 0.18) + 5 * Math.sin(t / 13), xs = Array.from({ length: 58 }, (_, j) => j * 6); return path([...xs.map(x => [x, i * 15 - 14 + wave(x)]), ...[...xs].reverse().map(x => [x, i * 15 + 1 + wave(x)])], `${['feldspar', 'white', 'quartz'][i % 3]} crystal-edge`, true); }).join(''),
+			welded: () => base('feldspar') + scatter(80, (x, y, r) => lath(2 + (x - 20) * 1.12, 2 + (y - 18) * 1.25, 12 + r() * 10, 1.4, (r() - 0.5) * 0.2, 'white')) + [[70, 40, 60], [190, 62, 76], [280, 34, 50], [110, 96, 80], [250, 112, 70], [60, 136, 56], [180, 140, 60]].map(([x, y, w]) => `<path d="M${x - w / 2} ${y}q${w / 8} -7 ${w / 2} -5q${w / 3} 0 ${w / 2} 5q-${w / 6} 6 -${w / 2} 5q-${w / 3} 1 -${w / 2} -5Z" class="glass crystal-edge"/>`).join('') + [[140, 34], [226, 88], [36, 88], [310, 76]].map(([x, y]) => lath(x, y, 14, 9, 0.4, 'quartz')).join(''),
+			eaten: () => base('fine-base') + scatter(140, (x, y, r) => lath(2 + (x - 20) * 1.12, 2 + (y - 18) * 1.25, 6, 1.6, r() * 3.1, 'white')) + '<path d="M70 40q34 -22 70 0q22 16 14 40q-6 12 -26 10q-12 -2 -12 -16q-2 -12 -12 -4q-6 10 6 22q4 14 -22 12q-34 -8 -36 -34q0 -20 18 -30Z" class="quartz crystal-edge"/><path d="M216 60q30 -20 60 -4q20 14 16 40q-10 26 -40 26q-10 -4 -8 -16q0 -14 -14 -8q-20 2 -24 -14q-4 -16 10 -24Z" class="quartz crystal-edge"/>',
+			corona: () => crystals(46, 1212, box, ['white', 'white', 'feldspar', 'dark']) + [[104, 78, 1], [240, 88, 0.85]].map(([x, y, k]) => [[46, 36, 'dark'], [33, 25, 'olive']].map(([a, b, look]) => path(Array.from({ length: 11 }, (_, i) => { const turn = i * Math.PI * 2 / 11, r = 0.9 + ((i * 7) % 5) * 0.05; return [x + a * k * r * Math.cos(turn), y + b * k * r * Math.sin(turn)]; }), `${look} crystal-edge`, true)).join('')).join(''),
+		}[kind](), one = [...Igneous.TEXTURES, ...Igneous.FINER].find(({ id }) => id === kind);
 		return svg(340, names ? 182 : 160, names ? `${one.word}: ${one.name}` : 'A rock, up close', `<svg x="0" y="0" width="340" height="160" viewBox="0 0 340 160">${inside}${rect(1.5, 1.5, 337, 157, 'frame')}</svg>` + (names ? text(170, 177, `${one.word}, up close`, 'strong') : ''));
 	}
 
@@ -96,5 +108,45 @@ const Figures = (function () {
 		return svg(340, 206, 'A kimberlite pipe, cut open: a wide crater, a carrot-shaped pipe, and a root of dykes', layers + path([[84, 48], [256, 48], [214, 84], [196, 160], [182, 204], [168, 204], [152, 160], [130, 84]], 'kimberlite rock-edge', true) + path([[84, 48], [256, 48], [214, 84], [130, 84]], 'crater rock-edge', true) + [[150, 104], [186, 122], [166, 140], [190, 96], [160, 64], [204, 62], [128, 60]].map(([x, y], i) => path([[x - 5, y], [x, y - 5], [x + 6, y - 1], [x + 3, y + 5], [x - 3, y + 4]], `${i % 2 ? 'rock-granite' : 'rock-lime'} rock-edge`, true)).join('') + line(0, 28, 340, 28, 'outline') + text(170, 44, 'till left by the ice', 'on-pale small') + text(170, 78, 'crater', 'on-pale-bold') + text(170, 118, 'pipe', 'on-pale-bold') + text(214, 196, 'root', 'on-pale-bold at-start') + text(4, 18, 'Today’s ground', 'small at-start'));
 	}
 
-	return { ...figures, beds, column, thin, order, freezing, loop, bodies, volcano, triangle, place, pipe };
+	// ── More drawings: columns in lava, pillows, ash beds, dyke swarms, a three-mineral map, and percent charts ──
+	function columns({ way = 'flow' }) {
+		const isFlow = way === 'flow', random = dice(31), cracks = [];
+		if (isFlow) { let x = 4; while (x < 336) { cracks.push([[x, 44], [x + random() * 3 - 1, 90], [x + random() * 4 - 2, 150]]); x += 17 + random() * 8; } } else { let y = 14; while (y < 196) { cracks.push([[118, y], [170, y + random() * 3 - 1.5], [222, y + random() * 4 - 2]]); y += 15 + random() * 7; } }
+		const shape = isFlow ? [[0, 40], [340, 40], [340, 154], [0, 154]] : [[116, 0], [224, 0], [224, 206], [116, 206]];
+		return svg(340, 206, isFlow ? 'A lava flow with upright columns' : 'A dyke with columns lying flat', (isFlow ? slab(0, 154, 340, 52, 'sand') + text(170, 26, 'cool air above', 'small') : slab(0, 0, 116, 206, 'granite') + slab(224, 0, 116, 206, 'granite')) + path(shape, 'rock-basalt rock-edge', true) + cracks.map(points => path(points, 'series ink thin-crack')).join('') + (isFlow ? arrow(300, 40, 300, 12, 'look-faint') + arrow(300, 154, 300, 188, 'ink') + text(170, 194, 'cool ground below', 'on-pale small') : arrow(116, 100, 66, 100, 'ink') + arrow(224, 100, 274, 100, 'ink') + text(58, 124, 'heat leaves', 'on-pale small') + text(282, 124, 'heat leaves', 'on-pale small')));
+	}
+	function pillows({ which = 'up', names = true }) {
+		const one = (x, y, wide, tall) => `<path d="M${x - wide} ${y}C${x - wide} ${y - tall * 1.25} ${x + wide} ${y - tall * 1.25} ${x + wide} ${y}C${x + wide} ${y + tall * 0.7} ${x + wide * 0.3} ${y + tall * 0.55} ${x} ${y + tall}C${x - wide * 0.3} ${y + tall * 0.55} ${x - wide} ${y + tall * 0.7} ${x - wide} ${y}Z" class="rock-basalt pillow-rim"/>`;
+		const rows = [[[56, 46, 48, 30], [168, 42, 56, 30], [284, 46, 50, 30]], [[112, 98, 50, 30], [226, 98, 54, 30], [330, 100, 40, 28], [8, 98, 42, 28]], [[56, 152, 50, 28], [168, 152, 54, 28], [284, 152, 50, 28]]].flat().map(at => one(...at)).join('');
+		const drawn = rect(0, 0, 340, 190, 'glassy') + rows;
+		return svg(340, 190, which === 'up' ? 'Pillow lava, the right way up' : 'Pillow lava, upside down', `<g${which === 'up' ? '' : ' transform="rotate(180 170 95)"'}>${drawn}</g>` + (names ? (which === 'up' ? text(168, 30, 'rounded top', 'on-pale small') + text(168, 86, 'keel', 'over strong') : text(172, 170, 'rounded top', 'on-pale small') + text(172, 114, 'keel', 'over strong')) : ''));
+	}
+	function deposits({ kind = 'fall' }) {
+		const ground = [[0, 96], [40, 86], [84, 60], [120, 58], [160, 100], [200, 138], [236, 138], [270, 104], [304, 84], [340, 80]], up = by => ground.map(([x, y], i) => [x, y - by(x, y, i)]).reverse(), fall = [...ground, ...up(() => 14)], flow = [...ground, [340, 80], [304, 84], [270, 102], [252, 104], [178, 104], [160, 98], [120, 57], [84, 59], [40, 85], [0, 95]], surge = [...ground, ...up((x, y) => 3 + Math.max(0, y - 70) * 0.16)];
+		return svg(340, 206, { fall: 'Ash fall: an even blanket over hill and valley', flow: 'Pyroclastic flow: fills the valley', surge: 'Surge: thin on hills, thicker in hollows, with sloping beds' }[kind], rock([...ground, [340, 206], [0, 206]], 'granite') + path({ fall, flow, surge }[kind], 'ash rock-edge', true)
+			+ (kind === 'surge' ? [186, 200, 214, 228].map(x => line(x, 134, x + 12, 128, 'ink series thin-crack')).join('') : '') + (kind === 'flow' ? [[196, 118], [214, 126], [230, 114], [210, 110], [244, 112]].map(([x, y]) => dot(x, y, 'white crystal-edge', 3)).join('') : '')
+			+ (kind === 'fall' ? [30, 90, 150, 210, 270, 320].map(x => arrow(x, 6, x, 34, 'look-faint')).join('') : arrow(16, 40, 76, 28, 'look-faint') + arrow(116, 30, 170, 62, 'look-faint')) + text(100, 90, 'hill', 'on-pale small') + text(218, 160, 'valley', 'on-pale small'));
+	}
+	function swarm({ kind = 'fan' }) {
+		const random = dice(812), all = [];
+		if (kind === 'fan') for (let i = 0; i < 19; i++) { const turn = (24 + i * 7.4 + random() * 4) * Math.PI / 180, from = 26 + random() * 26, to = 120 + random() * 90; all.push(line(170 + from * Math.cos(turn), 22 + from * Math.sin(turn), 170 + to * Math.cos(turn), 22 + to * Math.sin(turn) * 0.86, 'series dyke')); }
+		if (kind === 'parallel') for (let i = 0; i < 15; i++) { const x = 20 + i * 21 + random() * 8, y = 14 + random() * 50, long = 90 + random() * 60; all.push(line(x, y, x + 16, Math.min(192, y + long), 'series dyke')); }
+		if (kind === 'rings') { for (const r of [48, 70]) all.push(`<ellipse cx="170" cy="104" rx="${r * 1.3}" ry="${r}" class="series dyke fill-none"/>`); for (let i = 0; i < 10; i++) { const turn = i * 0.628 + 0.2; all.push(line(170 + 26 * Math.cos(turn), 104 + 22 * Math.sin(turn), 170 + (104 + random() * 40) * Math.cos(turn), 104 + (74 + random() * 18) * Math.sin(turn), 'series dyke')); } }
+		return svg(340, 204, { fan: 'Map of dykes fanning out from a plume centre', parallel: 'Map of parallel dykes', rings: 'Map of ring and radial dykes around a volcano' }[kind], rect(1, 1, 338, 202, 'rock-granite rock-edge', 8) + all.join('') + (kind === 'fan' ? dot(170, 22, 'lava rock-edge', 9) + text(188, 20, 'plume centre', 'on-pale small at-start') : kind === 'rings' ? dot(170, 104, 'lava rock-edge', 9) : ''));
+	}
+	// Diopside, forsterite and anorthite, seen from above. path is a melt's route, each point as [diopside, forsterite, anorthite]
+	const LOW = [49, 7.5, 43.5], VALLEYS = [[[58, 0, 42], LOW], [[88, 12, 0], LOW], [[0, 43, 57], LOW]];
+	function ternary({ path: route = [] }) {
+		const corners = [[34, 214], [306, 214], [170, 26]], at = ([d, f, a]) => [0, 1].map(i => (d * corners[0][i] + f * corners[1][i] + a * corners[2][i]) / (d + f + a)), spots = route.map(at);
+		return svg(340, 240, 'A map of melting temperature for diopside, forsterite and anorthite, with a melt’s path', path(corners, 'outline fill-faint', true) + VALLEYS.map(([one, two]) => line(...at(one), ...at(two), 'series look-main')).join('') + text(170, 16, 'Anorthite, 1,553 °C', 'strong') + text(4, 233, 'Diopside, 1,392 °C', 'strong at-start') + text(336, 233, 'Forsterite, 1,890 °C', 'strong at-end')
+			+ text(...at([22, 14, 64]), 'anorthite first', 'small over') + text(...at([22, 70, 8]), 'forsterite first', 'small over')
+			+ spots.slice(1).map((spot, i) => arrow(...spots[i], ...spot, 'look-second')).join('') + (spots.length ? dot(...spots[0], 'spot fill-second', 7) : '') + dot(...at(LOW), 'spot fill-main', 6));
+	}
+	// How much of a rock is dark: small dark grains over so much of the area
+	function speckled({ share }) {
+		const random = dice(9001), across = 34, down = 16, cells = Array.from({ length: across * down }, (_, i) => i), order = cells.map(i => [random(), i]).sort((a, b) => a[0] - b[0]).map(([, i]) => i), size = 10;
+		return svg(340, 160, `A rock with ${say(share)}% dark minerals`, rect(0, 0, 340, 160, 'white') + order.slice(0, Math.round(share / 100 * cells.length)).map(i => { const x = i % across * size, y = Math.floor(i / across) * size, j = () => random() * 2 - 1; return path([[x + j(), y + j()], [x + size + j(), y + j()], [x + size + j(), y + size + j()], [x + j(), y + size + j()]], 'dark', true); }).join('') + rect(1, 1, 338, 158, 'frame'));
+	}
+
+	return { ...figures, columns, pillows, deposits, swarm, ternary, speckled, beds, column, thin, order, freezing, loop, bodies, volcano, triangle, place, pipe };
 })();
