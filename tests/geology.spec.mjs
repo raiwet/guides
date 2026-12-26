@@ -3,9 +3,9 @@ import { test, expect } from './.site/tests/kit/common.mjs';
 import { load, guideTests, tool, type, pick } from './.site/tests/kit/guide.mjs';
 
 const DOCS = '../docs/geology';
-const made = await load(['../../../assets/js/rocks', '../../../assets/js/time', 'earth', 'saskatchewan', 'figures', 'practice', 'explorers', 'lessons'], 'Rocks, Time, Earth, Saskatchewan, Figures, Practice, Explorers, Lessons', DOCS), { Rocks, Time, Earth, Saskatchewan } = made;
-const TOOLS = ['time', 'date', 'layers', 'grain', 'plates', 'quake', 'flow'];
-guideTests({ name: 'Geology Guide', docs: DOCS, made, tools: TOOLS, examples: TOOLS.filter(name => name !== 'layers') });
+const made = await load(['../../../assets/js/rocks', '../../../assets/js/time', 'earth', 'saskatchewan', 'canada', 'events', 'sums', 'facts', 'figures', 'practice', 'explorers', 'lessons'], 'Rocks, Time, Earth, Saskatchewan, Canada, Events, Sums, Facts, Figures, Practice, Explorers, Lessons', DOCS), { Rocks, Time, Earth, Saskatchewan, Canada, Events, Sums, Facts } = made;
+const TOOLS = ['time', 'date', 'rate', 'layers', 'canada', 'events', 'rock', 'grain', 'plates', 'latitude', 'heat', 'float', 'quake', 'moment', 'chance', 'waves', 'eruption', 'slope', 'impact', 'thickness', 'flow', 'terms'];
+guideTests({ name: 'Geology Guide', docs: DOCS, made, tools: TOOLS, examples: TOOLS.filter(name => !['layers', 'canada', 'events', 'terms'].includes(name)) });
 
 test('time has no holes or overlaps, and every event is in order', () => {
 	for (const list of [Time.EONS, Time.ERAS, Time.PERIODS]) list.forEach(({ from, to, name }, i) => { expect(from, name).toBeGreaterThan(to); if (i) expect(from, name).toBe(list[i - 1].to); });
@@ -62,4 +62,46 @@ test('the tools give the right answers, and say what’s wrong', async ({ page }
 	await tool(page, 'flow');
 	await type(page, { 'flow-drop': 10, 'flow-along': 1000 }); await expect(answer).toContainText('a year');
 	await page.selectOption('#box-flow-ground', 'own'); await type(page, { 'flow-ease': 10, 'flow-pores': 25 }); await expect(result).toHaveText('40 cm a day');
+});
+
+test('by hand: heat, isostasy, magnitude, waves, chance, slopes and craters', () => {
+	expect(Sums.heatAt(3, 25, 5)).toBe(80); expect(Sums.depthOf(80, 25, 5)).toBe(3); expect(Sums.heatFlow(25, 2.6)).toBeCloseTo(65, 9);
+	expect(Sums.root(1, 2.8, 3.3)).toBeCloseTo(Earth.root(1), 9); expect(Sums.lowered(1, 2.8, 3.3)).toBeCloseTo(0.1515, 4);
+	expect(Sums.magnitude(Sums.ofMagnitude(7.8))).toBeCloseTo(7.8, 9); expect(Sums.magnitude(1.12e23)).toBeCloseTo(9.3, 1);  // Alaska 1964 to Sumatra 2004 are 9.1 to 9.3
+	expect(Sums.waveSpeed(4000) * 3.6).toBeCloseTo(713, 0); expect(Sums.shoaled(1, 1600, 100)).toBeCloseTo(2, 9);
+	expect(Sums.chance(50, 2475)).toBeCloseTo(0.02, 3); expect(Sums.chance(30, 100)).toBeCloseTo(0.259, 3);
+	expect(Sums.safety({ cohesion: 0, friction: 30, weight: 20, deep: 3, slope: 30, wet: 0 })).toBeCloseTo(1, 9); expect(Sums.safety({ cohesion: 0, friction: 30, weight: 19.62, deep: 3, slope: 30, wet: 1 })).toBeCloseTo(0.5, 9);
+	expect(Sums.tiltAt(45)).toBeCloseTo(63.43, 2); expect(Sums.latitudeOf(Sums.tiltAt(-32))).toBeCloseTo(-32, 9); expect(Sums.seaDepth(0)).toBe(2500);
+	expect([0, 1e-4, 0.05, 1, 10, 150, 2000].map(Sums.explosivity)).toEqual([0, 1, 3, 5, 6, 7, 8]);
+	const arizona = Sums.crater({ size: 50, density: 7800, speed: 12800 }), mexico = Sums.crater({ size: 14000, density: 3000, speed: 20000, angle: 60 });  // Meteor Crater, 1.2 km, and Chicxulub, 180
+	expect(arizona.isSimple).toBe(true); expect(arizona.wide).toBeGreaterThan(1000); expect(arizona.wide).toBeLessThan(2000); expect(mexico.wide).toBeGreaterThan(130e3); expect(mexico.wide).toBeLessThan(200e3);
+});
+
+test('what’s looked up is complete, and in order', () => {
+	expect(Canada.REGIONS.length).toBe(7); for (const { id, name, from, to } of Canada.REGIONS) { expect(from, name).toBeGreaterThan(to); expect(Canada.find(id).name).toBe(name); }
+	for (const { name, group, means, note } of Facts.TERMS) { expect(Facts.GROUPS, name).toContain(group); expect(means, name).not.toMatch(/\.$/); expect(note, name).toMatch(/[.?)”]$/); }
+	expect(new Set(Facts.TERMS.map(({ name }) => name)).size).toBe(Facts.TERMS.length);
+	for (const { list, id } of Events.KINDS) { const years = list.map(({ year }) => year); expect(years, id).toEqual([...years].sort((a, b) => a - b)); expect(list.some(({ isCanadian }) => isCanadian) && list.some(({ isCanadian }) => !isCanadian), id).toBe(true); }
+	for (const { name, size, note } of Events.ERUPTIONS) { expect(size, name).toBeLessThan(9); expect(note, name).toMatch(/[.]$/); }
+	for (const rock of Facts.ROCKS) { const seen = { grain: rock.grain[0], acid: rock.acid[0], hard: rock.hard === 'some' ? '' : rock.hard, colour: rock.colour[0], look: rock.look[0] }; expect(Facts.matches(seen).filter(({ wrong }) => !wrong.length).map(({ name }) => name), rock.name).toContain(rock.name); }
+});
+
+test('the newer tools give the right answers, and say what’s wrong', async ({ page }) => {
+	await page.goto('./');
+	const result = page.locator('#tool-answer .result').first(), answer = page.locator('#tool-answer');
+	await tool(page, 'rate'); await type(page, { 'rate-metres': 200, 'rate-years': 10 }); await expect(result).toHaveText('20 mm in 1,000 years');
+	await tool(page, 'canada'); await expect(result).toHaveText('Canadian Shield'); await page.selectOption('#box-canada-region', 'margin'); await expect(answer).toContainText('Hibernia'); await page.selectOption('#box-canada-kind', 'crater'); await expect(answer).toContainText('Viewfield');
+	await tool(page, 'events'); await expect(answer.locator('h3').first()).toHaveText('Venezuela, 2026'); await page.selectOption('#box-events-where', 'canada'); await page.selectOption('#box-events-order', 'size'); await expect(answer.locator('h3').first()).toHaveText('Cascadia, 1700'); await expect(answer).not.toContainText('Chile');
+	await tool(page, 'rock'); await page.selectOption('#box-rock-grain', 'coarse'); await page.selectOption('#box-rock-look', 'stripes'); await page.selectOption('#box-rock-acid', 'none'); await expect(result).toHaveText('Gneiss');
+	await tool(page, 'latitude'); await type(page, { 'latitude-tilt': 45 }); await expect(result).toHaveText('26.6° north'); await type(page, { 'latitude-tilt': '-45' }); await expect(result).toHaveText('26.6° south'); await type(page, { 'latitude-tilt': 95 }); await expect(answer).toContainText('−90 to 90°');
+	await tool(page, 'heat'); await type(page, { 'heat-rate': 35, 'heat-depth': '3,500' }); await expect(result).toHaveText('128 °C'); await type(page, { 'heat-depth': '', 'heat-want': 110 }); await expect(result).toHaveText('3,000 m');
+	await tool(page, 'float'); await type(page, { 'float-size': 4 }); await expect(result).toHaveText('22.4 km of root'); await page.selectOption('#box-float-kind', 'ice'); await type(page, { 'float-size': 3 }); await expect(result).toHaveText('Pressed down 834 m');
+	await tool(page, 'moment'); await type(page, { 'moment-long': 100, 'moment-deep': 15, 'moment-slip': 2 }); await expect(result).toHaveText('Magnitude 7.2');
+	await tool(page, 'chance'); await type(page, { 'chance-every': 500, 'chance-years': 50 }); await expect(result).toHaveText('9.52%');
+	await tool(page, 'waves'); await type(page, { 'waves-deep': 4000, 'waves-km': 7500 }); await expect(result).toHaveText('10.5 hours');
+	await tool(page, 'eruption'); await type(page, { 'eruption-volume': 10 }); await expect(result).toHaveText('VEI 6'); await expect(answer).toContainText('Pinatubo');
+	await tool(page, 'slope'); await type(page, { 'slope-angle': 9, 'slope-deep': 6, 'slope-wet': 80 }); await page.selectOption('#box-slope-soil', 'shale'); await expect(answer).toContainText('It fails');
+	await tool(page, 'impact'); await type(page, { 'impact-size': 100, 'impact-speed': 5 }); await expect(answer).toContainText('slower than 11');
+	await tool(page, 'thickness'); await type(page, { 'thickness-wide': 300, 'thickness-dip': 30 }); await expect(result).toHaveText('150 m thick'); await page.selectOption('#box-thickness-kind', 'section'); await type(page, { 'thickness-dip': 1, 'thickness-times': 50 }); await expect(result).toHaveText('Looks like 41.1°');
+	await tool(page, 'terms'); await page.fill('#box-terms-find', 'lahar'); await expect(answer.locator('h3').first()).toHaveText('Lahar');
 });

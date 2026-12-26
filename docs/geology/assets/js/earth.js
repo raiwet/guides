@@ -6,7 +6,7 @@ const Earth = (function () {
 	const SHELLS = [
 		{ name: 'Crust', to: 35, what: 'Light, solid rock. Some 35 km thick under continents, up to 70 under big mountains, and only 7 under oceans.' },
 		{ name: 'Upper mantle', to: 660, what: 'Dense, green rock, mostly olivine at the top. It’s solid, but it flows, about as fast as fingernails grow.' },
-		{ name: 'Lower mantle', to: 2891, what: 'The same stuff, squeezed into tighter crystals. This is more than half of the Earth.' },
+		{ name: 'Lower mantle', to: 2891, what: 'The same composition, squeezed into tighter crystals. This is more than half of the Earth.' },
 		{ name: 'Outer core', to: 5150, what: 'Liquid iron, with some nickel. Its churning makes the magnetic field.' },
 		{ name: 'Inner core', to: 6371, what: 'Iron again. It’s hotter than what’s around it, but the squeeze keeps it solid.' },
 	];
@@ -15,9 +15,9 @@ const Earth = (function () {
 
 	const EDGES = [
 		{ id: 'spreading', name: 'Spreading ridge', moves: 'pull apart', makes: 'New sea floor, of basalt. Hot mantle rises to fill the gap and partly melts.', where: 'Down the middle of the Atlantic', signs: 'Small, shallow earthquakes. Black smokers.' },
-		{ id: 'subduction', name: 'Sea floor under a continent', moves: 'come together', makes: 'The sea floor is heavier, so it sinks. Water squeezed out of it melts the mantle above, and volcanoes line the coast.', where: 'The Andes, and the coast of British Columbia', signs: 'The biggest earthquakes, getting deeper inland. Porphyry copper.' },
+		{ id: 'subduction', name: 'Sea floor under a continent', moves: 'come together', makes: 'The sea floor is heavier, so it sinks. Water squeezed out of it melts the mantle above, and volcanoes line the coast.', where: 'The Andes, Japan, and the coast of British Columbia', signs: 'The biggest earthquakes, getting deeper inland. Porphyry copper.' },
 		{ id: 'islands', name: 'Sea floor under sea floor', moves: 'come together', makes: 'The older, colder one sinks. The volcanoes come up as a curved row of islands.', where: 'The Mariana Islands, and the Aleutians', signs: 'A deep trench beside a row of volcanoes.' },
-		{ id: 'collision', name: 'Continent against continent', moves: 'come together', makes: 'Neither sinks, since both are light. The crust piles up into high mountains, with hardly any volcanoes.', where: 'The Himalayas. Northern Saskatchewan, 1.8 billion years ago', signs: 'Folds, thrust faults and gneiss.' },
+		{ id: 'collision', name: 'Continent against continent', moves: 'come together', makes: 'Neither sinks, since both are light. The crust piles up into high mountains, with hardly any volcanoes.', where: 'The Himalayas today. Northern Saskatchewan, 1.8 billion years ago', signs: 'Folds, thrust faults and gneiss.' },
 		{ id: 'sideways', name: 'Sliding past', moves: 'slide past each other', makes: 'Nothing is made and nothing is lost. The crust just breaks.', where: 'The San Andreas fault, and Haida Gwaii', signs: 'Shallow earthquakes, some big. No volcanoes.' },
 		{ id: 'hotspot', name: 'Hot spot (not an edge)', moves: 'drift over it', makes: 'Hot rock rises from deep down, in the middle of a plate. As the plate drifts over, it leaves a row of volcanoes that get older.', where: 'Hawaii and Yellowstone', signs: 'A line of dead volcanoes, oldest at the far end.' },
 	];
@@ -60,10 +60,10 @@ const Earth = (function () {
 
 	// What a rock turns into as it's heated under pressure: [up to °C, name]
 	const COOKED = {
-		mud: ['Shale', [[200, 'Shale', 'Not cooked yet.'], [330, 'Slate', 'Dull, and splits into flat sheets.'], [420, 'Phyllite', 'Silky shine, and wavy sheets.'], [620, 'Schist', 'Mica you can see, often with garnet.'], [700, 'Gneiss', 'Light and dark stripes.'], [900, 'Migmatite', 'It’s starting to melt, so it’s part gneiss and part granite.']]],
-		basalt: ['Basalt', [[200, 'Basalt', 'Not cooked yet.'], [280, 'Basalt with new minerals in its holes', 'Zeolites and chlorite fill the gaps.'], [500, 'Greenschist', 'Green, from chlorite, epidote and actinolite. This is what greenstone belts are made of.'], [750, 'Amphibolite', 'Black hornblende and pale plagioclase.'], [900, 'Granulite', 'Pyroxene again, with the water driven off.']]],
-		sand: ['Sandstone', [[200, 'Sandstone', 'Not cooked yet.'], [900, 'Quartzite', 'The grains have grown into each other. It breaks through them, not around them.']]],
-		lime: ['Limestone', [[200, 'Limestone', 'Not cooked yet.'], [900, 'Marble', 'The calcite has regrown as sparkly crystals. It still fizzes in acid.']]],
+		mud: ['Shale', [[200, 'Shale', 'Not metamorphosed yet.'], [330, 'Slate', 'Dull, and splits into flat sheets.'], [420, 'Phyllite', 'Silky shine, and wavy sheets.'], [620, 'Schist', 'Mica you can see, often with garnet.'], [700, 'Gneiss', 'Light and dark bands.'], [900, 'Migmatite', 'It’s starting to melt, so it’s part gneiss and part granite.']]],
+		basalt: ['Basalt', [[200, 'Basalt', 'Not metamorphosed yet.'], [280, 'Basalt with new minerals in its holes', 'Zeolites and chlorite fill the gaps.'], [500, 'Greenschist', 'Green, from chlorite, epidote and actinolite. This is what greenstone belts are made of.'], [750, 'Amphibolite', 'Black hornblende and pale plagioclase.'], [900, 'Granulite', 'Pyroxene again, with the water driven off.']]],
+		sand: ['Sandstone', [[200, 'Sandstone', 'Not metamorphosed yet.'], [900, 'Quartzite', 'The grains have grown into each other. It breaks through them, not around them.']]],
+		lime: ['Limestone', [[200, 'Limestone', 'Not metamorphosed yet.'], [900, 'Marble', 'The calcite has regrown as sparkly crystals. It still fizzes in acid.']]],
 	};
 	const cooked = (rock, heat) => { const [, name, what] = COOKED[rock][1].find(([to]) => heat < to); return { name, what }; };
 	const depthOf = (heat, gradient = 25) => Math.max(0, (heat - 10) / gradient);

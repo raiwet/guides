@@ -23,7 +23,7 @@ const guides = [
 	{ name: "Fossils", folder: "fossils", group: "earth", text: "How fossils form, how to tell what you’ve found, dating a bed by what’s in it, the great extinctions, and Saskatchewan’s own finds." },
 	{ name: "Geochemistry", folder: "geochemistry", group: "earth", text: "Geochemistry from an assay sheet to a drill target: labs, rocks, alteration, isotopes, soil, till and lakes, and 21 tools for your own numbers." },
 	{ name: "Geologic Time", folder: "geologic-time", group: "earth", text: "The whole time chart: the names and how to remember them, how the ages were worked out, and what was happening in Saskatchewan at any time." },
-	{ name: "Geology", folder: "geology", group: "earth", text: "Learn geology from scratch, practise it, and use it: plates, rocks, deep time, maps, and what’s under Saskatchewan. A good place to start." },
+	{ name: "Geology", folder: "geology", group: "earth", text: "Geology from the basics to working use: plates, rocks, time, maps, hazards and resources, with the geology of Saskatchewan, Canada and the world." },
 	{ name: "Geomorphology", folder: "geomorphology", group: "earth", text: "Learn why land looks the way it does, practise it, and use it: slopes, rivers, wind, coasts, ice, and reading maps and lidar." },
 	{ name: "Geophysics", folder: "geophysics", group: "earth", text: "Geophysics for exploration and well-site work: gravity, magnetics, electrical, EM, radiometric and seismic surveys, and well logs. Lessons, practice and working tools." },
 	{ name: "Glacial", folder: "glacial", group: "earth", text: "Teaches you to read glacial deposits: till, outwash, lake beds and more. What to look at, what each clue means, how to write it up, and cases to practise on." },

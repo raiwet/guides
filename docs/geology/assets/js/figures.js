@@ -14,6 +14,11 @@
 //   calendar    all of time as one bar, with one moment marked
 //   trap        where oil and gas get caught
 //   cycle       the rock cycle, with one path picked out
+//   across      Canada cut open from west to east, with one region picked out. Heights are stretched
+//   fault       a normal, reverse or strike-slip fault
+//   stripes     a fold on a map, and in the ground below it
+//   slope       a slope at its true angle, with water in its soil
+//   bowl        a simple or complex crater
 const Figures = (function () {
 	const { clamp, path, line, text, rect, dot, svg, arrow, say, figures } = Draw, { rock, slab, edgeOf, keep, shift, wavy, beds, column } = Rocks, { spans } = Time.figures;  // rocks.js, shared by the guides here
 
@@ -109,5 +114,36 @@ const Figures = (function () {
 		return svg(340, 204, `The rock cycle, from ${CYCLE[from][2]} to ${CYCLE[to][2]}`, WAYS.map(([a, b]) => { const [x1, y1] = CYCLE[a], [x2, y2] = CYCLE[b], long = Math.hypot((x2 - x1), (y2 - y1) * 2.2), gap = 52 / long, isPicked = a === from && b === to, side = a === 'sedimentary' && b === 'sediment' ? -9 : a === 'sediment' && b === 'sedimentary' ? 5 : 0; return arrow(x1 + (x2 - x1) * gap, y1 + (y2 - y1) * gap + side, x2 - (x2 - x1) * gap, y2 - (y2 - y1) * gap + side, isPicked ? 'look-second' : 'look-faint'); }).join('') + Object.entries(CYCLE).map(([id, [x, y, name]]) => rect(x - 50, y - 15, 100, 30, id === from || id === to ? 'fill-main' : 'fill-soft', 15) + text(x, y + 5, name, id === from || id === to ? 'on-colour' : 'strong')).join(''));
 	}
 
-	return { ...figures, inside, edge, block, beds, column, cutaway, gap, grains, seen, vees, spans, calendar, trap, cycle, WAYS };
+	// Where each region is on the drawing: from, to
+	const SPANS = { cordillera: [38, 104], platform: [104, 168], shield: [168, 232], lowlands: [232, 251], appalachians: [251, 298], margin: [298, 339] };
+	function across({ which = '' }) {
+		const at = SPANS[which], name = Canada.find(which)?.name ?? 'Canada', crust = [[34, 74], [104, 70], [168, 66], [180, 62], [192, 67], [206, 62], [220, 67], [232, 66], [252, 70], [298, 76], [324, 122], [316, 146], [240, 152], [160, 154], [110, 162], [84, 168], [46, 160]], west = [[40, 70], [47, 52], [53, 58], [60, 44], [66, 56], [66, 96], [44, 92]], middle = [[66, 56], [72, 52], [80, 58], [80, 98], [66, 96]], sheets = [[80, 58], [84, 40], [88, 50], [92, 38], [97, 52], [104, 64], [104, 90], [80, 98]];
+		return svg(340, 190, `Canada from the Pacific to the Atlantic, cut open. ${at ? `${name} is picked out` : 'The Arctic is north of this line'}`, slab(0, 150, 340, 38, 'mantle') + rect(0, 92, 340, 60, 'rock-mantle') + path([[0, 70], [40, 70], [36, 92], [0, 92]], 'rock-water', true) + path([[296, 70], [340, 70], [340, 104], [322, 84], [298, 74]], 'rock-water', true) + rock(crust, 'gneiss') + edgeOf(crust) + rock([[0, 92], [36, 92], [98, 152], [88, 162], [32, 104], [0, 104]], 'basalt') + rock(west, 'granite') + edgeOf(west) + rock(middle, 'basalt') + edgeOf(middle) + rock(sheets, 'lime') + edgeOf(sheets) + path([[84, 96], [90, 48]], 'series ink') + path([[93, 94], [98, 56]], 'series ink')
+			+ rock([[104, 78], [168, 64], [168, 66], [104, 96]], 'lime') + rock([[104, 64], [160, 64], [104, 78]], 'mud') + rock([[232, 64], [252, 64], [252, 76], [232, 68]], 'lime') + rock([[252, 66], [259, 56], [266, 62], [274, 52], [281, 62], [288, 57], [298, 72], [298, 104], [252, 100]], 'schist') + rock([[270, 76], [284, 76], [288, 102], [266, 102]], 'granite') + rock([[298, 74], [322, 84], [340, 104], [340, 130], [322, 124], [298, 88]], 'sand') + rock([[322, 128], [340, 130], [340, 142], [318, 142]], 'basalt')
+			+ text(136, 118, 'old crust', 'on-pale') + text(170, 178, 'mantle', 'on-pale') + text(4, 62, 'west', 'small at-start') + text(336, 62, 'east', 'small at-end') + (at ? line(at[0], 26, at[1], 26, 'series look-second') + line(at[0], 26, at[0], 34, 'series look-second') + line(at[1], 26, at[1], 34, 'series look-second') + text(clamp((at[0] + at[1]) / 2, 62, 268), 16, name, 'strong') : text(170, 16, 'The Arctic is north of this line', 'small')));
+	}
+
+	function fault({ kind }) {
+		if (kind === 'slip') return svg(340, 180, 'A strike-slip fault, from above. A dyke that crosses it is offset', slab(0, 0, 340, 90, 'sand') + slab(0, 90, 340, 90, 'sand') + slab(196, 0, 22, 90, 'granite') + slab(122, 90, 22, 90, 'granite') + line(0, 90, 340, 90, 'series ink') + arrow(234, 66, 300, 66, 'ink') + arrow(106, 118, 40, 118, 'ink') + text(60, 28, 'from above', 'on-pale') + text(260, 150, 'a dyke, offset', 'on-pale'));
+		const down = kind === 'normal' ? 30 : -30, tall = 190, steep = 0.6, line0 = 128, LAYERS = [[56, 24, 'sand'], [80, 28, 'mud'], [108, 28, 'lime'], [136, 100, 'granite']];
+		const part = (off, sign) => LAYERS.map(([y, high, look]) => { const shape = [[0, y + off], [340, y + off], [340, y + high + off], [0, y + high + off]], cut = keep(keep(shape, sign, -sign * steep, sign * line0), 0, -1, -tall); return cut.length > 2 ? rock(cut, look) + edgeOf(cut) : ''; }).join('');
+		return svg(340, tall, kind === 'normal' ? 'A normal fault. The right side, above the fault, has dropped' : 'A reverse fault. The right side, above the fault, has been pushed up', part(0, -1) + part(down, 1) + line(line0 + (56 + Math.min(0, down)) * steep, 56 + Math.min(0, down), line0 + tall * steep, tall, 'series ink') + (down > 0 ? arrow(290, 100, 290, 134, 'ink') + arrow(60, 24, 20, 24, 'look-main') + arrow(280, 24, 320, 24, 'look-main') : arrow(290, 134, 290, 100, 'ink') + arrow(20, 14, 60, 14, 'look-main') + arrow(320, 14, 280, 14, 'look-main')) + text(64, 160, 'footwall', 'on-pale') + text(286, 172, 'hanging wall', 'on-pale'));
+	}
+
+	function stripes({ kind }) {
+		const isArch = kind === 'anticline', at = (x, w) => 104 + (isArch ? 1 : -1) * 0.004 * ((x - 170) ** 2 - w ** 2), xs = Array.from({ length: 35 }, (_, i) => i * 10), under = w => isArch ? [...xs.map(x => [x, clamp(at(x, w), 104, 188)]), [340, 188], [0, 188]] : [...xs.filter(x => Math.abs(x - 170) < w).map(x => [x, clamp(at(x, w), 104, 188)]), [170 + w, 104], [170 - w, 104]], [outer, mid, inner] = isArch ? ['lime', 'mud', 'sand'] : ['sand', 'mud', 'lime'];
+		return svg(340, 192, isArch ? 'An anticline: the oldest rock is in the middle of the map' : 'A syncline: the youngest rock is in the middle of the map', slab(0, 0, 340, 84, outer) + slab(80, 0, 180, 84, mid) + slab(136, 0, 68, 84, inner) + [80, 136, 204, 260].map(x => line(x, 0, x, 84, 'rock-edge')).join('') + text(40, 46, isArch ? 'youngest' : 'oldest', 'on-pale small') + text(170, 46, isArch ? 'oldest' : 'youngest', 'on-pale small') + text(6, 98, 'The map above, and the ground below', 'small at-start') + slab(0, 104, 340, 84, outer) + rock(under(90), mid) + edgeOf(under(90)) + rock(under(34), inner) + edgeOf(under(34)) + line(0, 104, 340, 104, 'outline'));
+	}
+
+	function slope({ slope: angle, wet }) {
+		const rise = Math.tan(angle * Math.PI / 180), end = Math.min(312, 28 + 128 / rise), y = x => 168 - (x - 28) * rise, thick = 24, soil = [[28, y(28)], [end, y(end)], [end, y(end) + thick], [28, y(28) + thick]], water = [[28, y(28) + thick * (1 - wet)], [end, y(end) + thick * (1 - wet)], [end, y(end) + thick], [28, y(28) + thick]], mid = (28 + end) / 2, long = Math.hypot(1, rise);
+		return svg(340, 200, `A slope of ${angle} degrees, ${Math.round(wet * 100)} percent full of water`, rock([[28, y(28) + thick], [end, y(end) + thick], [end, 196], [28, 196]], 'gneiss') + rock(soil, 'till') + (wet ? path(water, 'rock-water', true) : '') + edgeOf(soil) + arrow(mid + 24 / long, y(mid + 24 / long) - 9, mid - 24 / long, y(mid - 24 / long) - 9, 'look-second') + text(20, 20, `${angle}°`, 'strong at-start') + text(20, 38, wet ? 'soil, partly full of water' : 'dry soil on rock', 'small at-start'));
+	}
+
+	function bowl({ isSimple }) {
+		const top = isSimple ? [[0, 60], [70, 60], [96, 46], [112, 62], [134, 104], [170, 122], [206, 104], [228, 62], [244, 46], [270, 60], [340, 60]] : [[0, 60], [28, 60], [44, 50], [62, 68], [82, 72], [100, 88], [142, 90], [156, 74], [170, 60], [184, 74], [198, 90], [240, 88], [258, 72], [278, 68], [296, 50], [312, 60], [340, 60]], fill = isSimple ? [[121, 80], [219, 80], [206, 104], [170, 122], [134, 104]] : [[92, 80], [152, 80], [142, 90], [100, 88]], ground = [...top, [340, 168], [0, 168]];
+		return svg(340, 170, isSimple ? 'A simple, bowl-shaped crater with a raised rim' : 'A complex crater: wide and shallow, with a peak in the middle', rock(ground, 'gneiss') + rock(fill, 'till') + (isSimple ? '' : rock(fill.map(([x, y]) => [340 - x, y]), 'till')) + edgeOf(top, 'outline', false) + text(170, isSimple ? 98 : 118, isSimple ? 'broken rock' : 'the floor bounced back', 'on-pale small') + text(170, 22, isSimple ? 'Simple' : 'Complex', 'strong') + text(isSimple ? 60 : 44, 36, 'rim', 'small'));
+	}
+
+	return { ...figures, across, fault, stripes, slope, bowl, inside, edge, block, beds, column, cutaway, gap, grains, seen, vees, spans, calendar, trap, cycle, WAYS };
 })();

@@ -1,14 +1,15 @@
 <!DOCTYPE html>
 <!--
 	Geology Guide: raiwet.ca/guides/geology/
-	Learn geology from the start: the Earth, its plates, rocks, time, maps and drill holes, and
-	what's under Saskatchewan. Practise it, and look things up.
+	Learn geology from the start: the Earth, its plates, rocks, time, maps, hazards and resources, and
+	the geology of Saskatchewan and Canada, with examples from around the world. Practise it, and look things up.
 
 	Everything happens on your device. Nothing is sent, and the Content-Security-Policy below
 	stops the page from making data requests. Lessons done, scores and what's typed in are kept
 	on this device.
 
-	The reference numbers are in time.js, earth.js and saskatchewan.js. The drawings are in
+	The reference numbers are in time.js, earth.js, saskatchewan.js, canada.js, events.js and facts.js, and
+	the newer maths in sums.js. The drawings are in
 	figures.js, the lessons in lessons.js (and what you play with in them in explorers.js), the
 	problems in practice.js, and the tools in app.js. The lessons, practice and tabs work the same
 	way in every guide: that's the shared learn.js and learn-parts.js.
@@ -19,14 +20,14 @@
 		<meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; worker-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
 		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 		<title>Geology Guide</title>
-		<meta name="description" content="Learn geology from scratch: the Earth, its plates, rocks and time, how to read a map and a drill hole, and what’s under Saskatchewan.">
+		<meta name="description" content="Geology from the basics to working use: plates, rocks, time, maps, hazards and resources, with the geology of Saskatchewan, Canada and the world.">
 		<!-- How the link looks when shared (Teams, Outlook, Messages, LinkedIn…) -->
 		<meta property="og:type" content="website">
 		<meta property="og:site_name" content="Michael Raiwet">
 		<meta property="og:locale" content="en_CA">
 		<meta property="og:url" content="https://raiwet.ca/guides/geology/">
 		<meta property="og:title" content="Geology Guide">
-		<meta property="og:description" content="Learn geology from scratch: the Earth, its plates, rocks and time, how to read a map and a drill hole, and what’s under Saskatchewan.">
+		<meta property="og:description" content="Geology from the basics to working use: plates, rocks, time, maps, hazards and resources, with the geology of Saskatchewan, Canada and the world.">
 		<meta property="og:image" content="https://raiwet.ca/guides/geology/assets/png/share.png">
 		<meta property="og:image:width" content="1200">
 		<meta property="og:image:height" content="630">
@@ -97,24 +98,30 @@
 				<div class="dialog-body">
 					<section class="part">
 						<h3>How to use this</h3>
-						<p><b>Learn</b> starts from nothing and builds up. <b>Practice</b> makes a new problem every time, and tells you what a wrong answer likely mixed up. <b>Tools</b> looks things up and does the sums.</p>
-						<p>This is the big picture. When you want more on one part, there’s a guide for it: Structure, Mineralogy, Geochemistry, Geophysics, Geomorphology, Glacial, Deposit and Commodity.</p>
+						<p><b>Learn</b> starts with the basics and builds up. <b>Practice</b> makes a new problem every time, and tells you what a wrong answer likely mixed up. <b>Tools</b> looks things up and does the calculations.</p>
+						<p>This is the overview, with Saskatchewan first, then Canada and the world. When you want more on one part, there’s a guide for it: Structure, Mineralogy, Igneous, Sedimentary, Metamorphic, Geochemistry, Geophysics, Geomorphology, Glacial, Hydrogeology, Deposit and others.</p>
 					</section>
 					<section class="part">
-						<h3>Words you’ll see everywhere</h3>
+						<h3>Common terms</h3>
 						<ul>
 						<li><b>Formation:</b> a layer of rock with a name, thick enough and different enough to map</li>
 						<li><b>Group:</b> a few formations together. <b>Member:</b> a named part of one</li>
 						<li><b>Outcrop:</b> rock you can see at the surface</li>
 						<li><b>Mafic:</b> dark, heavy and low in silica. <b>Felsic:</b> pale, light and high in it</li>
-						<li><b>Clastic:</b> made of broken bits, like sandstone</li>
+						<li><b>Clastic:</b> made of broken grains, like sandstone</li>
 						<li><b>Ma and Ga:</b> millions and billions of years ago</li>
 						</ul>
+						<p>The <b>Glossary</b>, under Tools, has about 100 more.</p>
+					</section>
+					<section class="part">
+						<h3>Typing numbers</h3>
+						<p>A comma can be for thousands (<b>1,830</b>) or a decimal (<b>9,8</b>).</p>
 					</section>
 					<section class="part">
 						<h3>What it leaves out</h3>
 						<p>The drawings are simple on purpose. Real rocks are messier, with pieces missing, and names change from place to place.</p>
 						<p>The ages of events are rounded, and some are still argued about. The heat inside the core could be off by 500 °C or more.</p>
+						<p>Deaths and older magnitudes are estimates. The hazard tools are for learning, not for deciding whether a place is safe. For that, use official maps, warnings and a qualified engineer.</p>
 					</section>
 					<section class="part">
 						<h3>Where it comes from</h3>
@@ -125,6 +132,13 @@
 						<li><b>Grain sizes:</b> the Wentworth scale</li>
 						<li><b>How easily water moves:</b> the middle of the ranges in Domenico and Schwartz’s groundwater textbook</li>
 						<li><b>The layers under Saskatchewan:</b> the usual order from the Saskatchewan and Manitoba geological surveys</li>
+						<li><b>Earthquakes:</b> Earthquakes Canada, the U.S. Geological Survey and NOAA</li>
+						<li><b>Volcanoes:</b> Natural Resources Canada, and the Smithsonian’s Global Volcanism Program</li>
+						<li><b>Landslides:</b> the Geological Survey of Canada’s maps of historical landslides</li>
+						<li><b>Impact craters:</b> the Earth Impact Database, and the Encyclopedia of Saskatchewan</li>
+						<li><b>Canada’s regions:</b> the Geological Survey of Canada, and the Canadian Encyclopedia</li>
+						<li><b>Fossil sites:</b> Parks Canada and UNESCO</li>
+						<li><b>Magnitude from a fault:</b> Hanks and Kanamori (1979). <b>Craters:</b> Collins, Melosh and Marcus (2005). <b>Depth of the sea floor:</b> Parsons and Sclater (1977). <b>Explosivity:</b> Newhall and Self (1982)</li>
 						<li><b>The Regina well:</b> the University of Regina’s 1979 geothermal well reports, by L.W. Vigrass</li>
 						</ul>
 					</section>
@@ -136,10 +150,15 @@
 			</dialog>
 		</main>
 		<script src="/projects/assets/js/2026-12-23/learn-parts.js"></script>  <!-- what the drawings, problems and tools share with other guides -->
+		<script src="../assets/js/amounts.js"></script>  <!-- reading numbers, shared by the guides -->
 		<script src="../assets/js/rocks.js"></script>  <!-- drawing rock and beds, shared by the guides -->
 		<script src="../assets/js/time.js"></script>  <!-- the time chart, shared by the guides -->
 		<script src="assets/js/earth.js"></script>
 		<script src="assets/js/saskatchewan.js"></script>
+		<script src="assets/js/canada.js"></script>  <!-- Canada's regions, craters and fossil sites -->
+		<script src="assets/js/events.js"></script>  <!-- earthquakes, eruptions, landslides and extinctions -->
+		<script src="assets/js/sums.js"></script>  <!-- heat, isostasy, faults, waves, slopes and craters -->
+		<script src="assets/js/facts.js"></script>  <!-- what's looked up, and the glossary -->
 		<script src="assets/js/figures.js"></script>
 		<script src="assets/js/practice.js"></script>
 		<script src="assets/js/explorers.js"></script>
