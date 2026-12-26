@@ -34,7 +34,7 @@ The lessons, practice and tabs work the same way in every guide. That part is sh
 
 - **Datums in Canada, and NATRF2022:** Natural Resources Canada, *Canadian Spatial Reference System modernization* (federal move planned for early 2027, and provinces by about 2030; 1 to 2 m of change).
 - **UTM:** Krüger's series, tested against PROJ. **Distances:** Vincenty's formula, tested against PROJ.
-- **NAD27 to NAD83 in Saskatchewan:** worked out with the three published shifts for NAD27 in Manitoba and Ontario (−10, 158, 187 m), so it's good to about 10 m.
+- **NAD27 to NAD83 in Saskatchewan:** Natural Resources Canada's NTv2 grid. In Regina, UTM numbers go up 223 m north and down 40 m east; across the province it's about 220 m north and 30 to 60 m east. The Coordinate Converter does it.
 - **Magnetic north:** World Magnetic Model 2025, by NOAA and the British Geological Survey. It's public domain. Tested against the pygeomag library.
 - **Townships:** the Dominion Land Survey's third system: road allowances of one chain (20.12 m) between every section going west, and every second one going north.
 - **Map sheets:** the National Topographic System.
