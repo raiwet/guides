@@ -23,8 +23,4 @@
 .glassy { fill: #6f7a6c; } .pillow-rim { stroke: #26221c; stroke-width: 4; }
 .ash { fill: #e9dcc6; } .dyke { stroke: #3a5a3a; stroke-width: 2.4; } .fill-none { fill: none; }
 
-/* Notable places (cases.js) */
-.case { padding: 0.9rem 0; border-top: 1px solid var(--pill-bg); }
-.case h3 { margin: 0; }
-.case p { margin: 0.3rem 0 0; }
 }

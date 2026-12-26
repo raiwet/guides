@@ -113,7 +113,7 @@
 			} },
 
 		terms: { name: 'Glossary', about: 'What it means, and why it matters. Search, or pick a subject.', fields: () => [box('terms-find', 'Look for', 'spread, ETF, margin…', 'search'), select('terms-group', 'Or pick a subject', [...GROUPS.map(name => [name, name]), ['all', 'All of them']])],
-			answer() { const wanted = text('terms-find').toLowerCase(), group = typed('terms-group', GROUPS[0]), all = TERMS.filter(one => (wanted || group === 'all' || one.group === group) && (!wanted || `${one.name} ${one.means} ${one.note}`.toLowerCase().includes(wanted))).sort((a, b) => (wanted ? b.name.toLowerCase().includes(wanted) - a.name.toLowerCase().includes(wanted) : 0) || a.name.localeCompare(b.name)); if (!all.length) return problem('That word isn’t here. Try a shorter piece of it.'); return [...(all.length === 1 ? [] : [note(`${all.length} words`)]), ...all.map(one => el('div', {}, sub(one.name), el('p', { textContent: `${one.means}.` }), note(one.note)))]; } },
+			answer() { const wanted = text('terms-find').toLowerCase(), group = typed('terms-group', GROUPS[0]), all = TERMS.filter(one => (wanted || group === 'all' || one.group === group) && (!wanted || `${one.name} ${one.means} ${one.note}`.toLowerCase().includes(wanted))).sort((a, b) => (wanted ? b.name.toLowerCase().includes(wanted) - a.name.toLowerCase().includes(wanted) : 0) || a.name.localeCompare(b.name)); if (!all.length) return problem('That word isn’t here. Try a shorter piece of it.'); return [...(all.length === 1 ? [] : [note(`${all.length} words`)]), ...all.map(one => el('div', { className: 'found-item' }, sub(one.name), el('p', { textContent: `${one.means}.` }), note(one.note)))]; } },
 	};
 	start(TOOLS);
 })();

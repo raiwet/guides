@@ -46,7 +46,7 @@
 			answer() {
 				const kind = typed('next-kind'), where = typed('next-where'), isFree = typed('next-free') === 'free', list = WORKS.filter(one => (!kind || one.kind === kind) && (!where || (where === 'here' ? ['Canada', 'Saskatchewan', 'Manitoba'].includes(one.where) : one.where === where)) && (!isFree || one.read));
 				if (!list.length) return problem('Nothing here fits all of that. Change one of them.');
-				return [result(`${list.length} to pick from`, 'Oldest first.'), ...list.map(one => el('div', {}, sub(one.name), el('p', { textContent: `${one.by}, ${year(one.at)}. ${one.kind}, ${one.where}. ${one.about}` }), ...(one.read ? [read(one.read)] : [])))];
+				return [result(`${list.length} to pick from`, 'Oldest first.'), ...list.map(one => el('div', { className: 'found-item' }, sub(one.name), el('p', { textContent: `${one.by}, ${year(one.at)}. ${one.kind}, ${one.where}. ${one.about}` }), ...(one.read ? [read(one.read)] : [])))];
 			} },
 	};
 

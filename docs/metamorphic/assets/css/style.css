@@ -20,8 +20,4 @@
 .flake { stroke: #5e5563; stroke-width: 3; stroke-linecap: round; } .inside-line { fill: none; stroke: #f3c9c4; stroke-width: 1.7; } .zone-box { fill: #ffffff; fill-opacity: 0.45; stroke: #3a332a; stroke-width: 2.6; } .loose { fill: #e2571e; fill-opacity: 0.3; stroke: none; }
 .magma { fill: #e2571e; } .magma-line { stroke: #e2571e; }
 
-/* Notable places (cases.js) */
-.case { padding: 0.9rem 0; border-top: 1px solid var(--pill-bg); }
-.case h3 { margin: 0; }
-.case p { margin: 0.3rem 0 0; }
 }

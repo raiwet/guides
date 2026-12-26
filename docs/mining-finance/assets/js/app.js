@@ -22,7 +22,7 @@
 			answer() {
 				const wanted = String(typed('terms-find')).trim().toLowerCase(), group = typed('terms-group', GROUPS[0]), list = TERMS.filter(one => (wanted || group === 'all' || one.group === group) && (!wanted || `${one.name} ${one.means} ${one.note}`.toLowerCase().includes(wanted))).sort((a, b) => (wanted ? b.name.toLowerCase().includes(wanted) - a.name.toLowerCase().includes(wanted) : 0) || a.name.localeCompare(b.name));
 				if (!list.length) return problem('That word isn’t here. Try a shorter piece of it.');
-				return [...(list.length === 1 ? [] : [note(`${list.length} words`)]), ...list.map(one => el('div', {}, sub(one.name), el('p', { textContent: `${one.means}.` }), note(one.note))), note(`Canadian rules, as of ${CHECKED}.`)];
+				return [...(list.length === 1 ? [] : [note(`${list.length} words`)]), ...list.map(one => el('div', { className: 'found-item' }, sub(one.name), el('p', { textContent: `${one.means}.` }), note(one.note))), note(`Canadian rules, as of ${CHECKED}.`)];
 			} },
 
 		ways: { name: 'Stages and funding', about: 'What each stage is about, and each way to raise money.', fields: () => [select('ways-stage', 'Stage', STAGES.map(({ id, name }) => [id, name]), 'early'), select('ways-way', 'A way to raise money', WAYS.map(({ id, name }) => [id, name]), 'placement')],

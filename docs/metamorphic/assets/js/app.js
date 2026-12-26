@@ -75,7 +75,7 @@
 			answer() {
 				const find = String(typed('reactions-find')).trim().toLowerCase(), system = typed('reactions-system') || 'Mudstone', all = Metamorphic.REACTIONS.filter(one => find ? `${one.from} ${one.to}`.toLowerCase().includes(find) : one.system === system).sort((a, b) => a.heat - b.heat);
 				if (!all.length) return problem('No reaction here has that. Try part of the name.');
-				return [el('div', { className: 'candidates' }, ...all.map(one => el('div', { className: 'candidate' }, el('h3', { textContent: `${one.from} → ${one.to}` }), el('p', { textContent: `About ${one.heat} °C${find ? `, in ${small(one.system)}` : ''}.` }), el('p', { className: 'muted', textContent: one.note })))), note('Simplified, and not balanced. Temperatures are rough middles, and move with pressure, chemistry and what’s in the fluid.')];
+				return [el('div', { className: 'candidates' }, ...all.map(one => el('div', { className: 'found-item' }, el('h3', { textContent: `${one.from} → ${one.to}` }), el('p', { textContent: `About ${one.heat} °C${find ? `, in ${small(one.system)}` : ''}.` }), el('p', { className: 'muted', textContent: one.note })))), note('Simplified, and not balanced. Temperatures are rough middles, and move with pressure, chemistry and what’s in the fluid.')];
 			} },
 
 		protolith: { name: 'Protolith from chemistry', about: 'What a metamorphic rock started as, from its analysis.', fields: () => [trio(box('protolith-SiO2', 'SiO₂, %', '62.8'), box('protolith-Al2O3', 'Al₂O₃, %', '18.9'), box('protolith-FeO', 'FeO, %', '6.5')), pair(box('protolith-MgO', 'MgO, %', '2.2'), box('protolith-CaO', 'CaO, %', '1.3')), pair(box('protolith-Na2O', 'Na₂O, %', '1.2'), box('protolith-K2O', 'K₂O, %', '3.7')), example('protolith', { 'protolith-SiO2': '62.8', 'protolith-Al2O3': '18.9', 'protolith-FeO': '6.5', 'protolith-MgO': '2.2', 'protolith-CaO': '1.3', 'protolith-Na2O': '1.2', 'protolith-K2O': '3.7' })],
@@ -160,7 +160,7 @@
 			answer() {
 				const find = String(typed('terms-find')).trim().toLowerCase(), group = typed('terms-group') || Facts.GROUPS[0], has = one => one.name.toLowerCase().includes(find), all = Facts.TERMS.filter(one => find ? `${one.name} ${one.means} ${one.note}`.toLowerCase().includes(find) : group === 'all' || one.group === group).sort((a, b) => (find ? has(b) - has(a) : 0) || a.name.localeCompare(b.name));
 				if (!all.length) return problem('No term here matches that. Try part of it, or pick a subject.');
-				return [el('div', { className: 'candidates' }, ...all.map(({ name, means, note: more }) => el('div', { className: 'candidate' }, el('h3', { textContent: name }), el('p', { textContent: `${means}.` }), el('p', { className: 'muted', textContent: more }))))];
+				return [el('div', { className: 'candidates' }, ...all.map(({ name, means, note: more }) => el('div', { className: 'found-item' }, el('h3', { textContent: name }), el('p', { textContent: `${means}.` }), el('p', { className: 'muted', textContent: more }))))];
 			} },
 	};
 

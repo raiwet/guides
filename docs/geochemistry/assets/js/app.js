@@ -343,7 +343,7 @@
 			answer() {
 				const wanted = typed('terms-find').trim().toLowerCase(), group = typed('terms-group') || Facts.GROUPS[0], all = Facts.TERMS.filter(one => (wanted || group === 'all' || one.group === group) && (!wanted || `${one.name} ${one.means} ${one.note}`.toLowerCase().includes(wanted))).sort((a, b) => (wanted ? b.name.toLowerCase().includes(wanted) - a.name.toLowerCase().includes(wanted) : 0) || a.name.localeCompare(b.name));
 				if (!all.length) return problem('That word isn’t here. Try a shorter piece of it.');
-				return [...(all.length === 1 ? [] : note(`${all.length} words`)), ...all.map(one => el('div', {}, el('h3', { textContent: one.name }), el('p', { textContent: `${one.means}.` }), ...note(one.note)))];
+				return [...(all.length === 1 ? [] : note(`${all.length} words`)), ...all.map(one => el('div', { className: 'found-item' }, el('h3', { textContent: one.name }), el('p', { textContent: `${one.means}.` }), ...note(one.note)))];
 			} },
 	};
 	function select(id, name, options, first = '') { const made = el('select', { id: `box-${id}`, onchange() { data.typed[id] = this.value; keep(); showAnswer(); } }, ...options.map(([value, textContent]) => el('option', { value, textContent }))); made.value = data.typed[id] ?? first; return el('div', {}, el('label', { htmlFor: `box-${id}`, textContent: name }), made); }

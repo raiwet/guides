@@ -120,8 +120,4 @@ main.tool { --ore: #e0a526; --ink: #1f1a14; --second: #1f7a8c; --third: #6a4a9c;
 .compare-line h4 { margin: 0 0 0.2rem; color: var(--brand); font-size: 0.95rem; }
 .compare-line .compare-pair { font-size: 0.95rem; }
 
-/* Notable places (cases.js) */
-.case { padding: 0.9rem 0; border-top: 1px solid var(--pill-bg); }
-.case h3 { margin: 0; }
-.case p { margin: 0.3rem 0 0; }
 }

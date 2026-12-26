@@ -17,8 +17,4 @@
 .petal { stroke-width: 0; } .drape { fill: none; stroke: #3f3a36; stroke-width: 1.9; } .crack { fill: none; stroke: #2f6f9e; stroke-width: 3.4; } .hole { fill: #3a332a; }
 .nothing { display: none; }  /* only its name shows */
 
-/* Notable places (cases.js) */
-.case { padding: 0.9rem 0; border-top: 1px solid var(--pill-bg); }
-.case h3 { margin: 0; }
-.case p { margin: 0.3rem 0 0; }
 }

@@ -80,7 +80,7 @@ test('facts are complete', () => {
 test('the newer tools answer', async ({ page }) => {
 	const answer = page.locator('#tool-answer'), tick = name => page.click(`#tool-fields label:has(input[value="${name}"])`);
 	await page.goto('./'); await tool(page, 'assemblage'); await tick('Garnet'); await tick('Staurolite'); await expect(answer).toContainText('530 to 660 °C'); await tick('Orthopyroxene'); await expect(answer).toContainText('don’t fit together'); await page.reload(); await expect(answer).toContainText('don’t fit together');
-	await tool(page, 'reactions'); await expect(answer.locator('.candidate')).toHaveCount(9); await page.fill('#box-reactions-find', 'wollastonite'); await expect(answer.locator('.candidate')).toHaveCount(1);
+	await tool(page, 'reactions'); await expect(answer.locator('.found-item')).toHaveCount(9); await page.fill('#box-reactions-find', 'wollastonite'); await expect(answer.locator('.found-item')).toHaveCount(1);
 	await tool(page, 'protolith'); await type(page, { 'protolith-SiO2': 50, 'protolith-Al2O3': 15, 'protolith-FeO': 10, 'protolith-MgO': 7.5, 'protolith-CaO': 11, 'protolith-Na2O': 2.7, 'protolith-K2O': 0.1 }); await expect(answer).toContainText('Basalt or gabbro');
 	await tool(page, 'trace'); await page.selectOption('#box-trace-kind', 'carbon'); await type(page, { 'trace-carbon': 0.2 }); await expect(answer).toContainText('About 550 °C'); await type(page, { 'trace-carbon': 0.9 }); await expect(answer).toContainText('Below about 330');
 	await tool(page, 'pressure'); await type(page, { 'pressure-garnet': 8, 'pressure-feldspar': 25, 'pressure-heat': 600 }); await expect(answer).toContainText('About 8.8 kilobars'); await expect(answer).toContainText('kyanite');

@@ -261,7 +261,7 @@
 			answer() {
 				const wanted = String(typed('terms-find')).trim().toLowerCase(), group = typed('terms-group', Facts.GROUPS[0]), all = Facts.TERMS.filter(one => (wanted || group === 'all' || one.group === group) && (!wanted || `${one.name} ${one.means} ${one.note}`.toLowerCase().includes(wanted))).sort((a, b) => (wanted ? b.name.toLowerCase().includes(wanted) - a.name.toLowerCase().includes(wanted) : 0) || a.name.localeCompare(b.name));
 				if (!all.length) return problem('That word isn’t here. Try a shorter piece of it.');
-				return [...(all.length === 1 ? [] : [note(`${all.length} words`)]), ...all.map(one => el('div', {}, el('h3', { textContent: one.name }), el('p', { textContent: `${one.means}.` }), note(one.note)))];
+				return [...(all.length === 1 ? [] : [note(`${all.length} words`)]), ...all.map(one => el('div', { className: 'found-item' }, el('h3', { textContent: one.name }), el('p', { textContent: `${one.means}.` }), note(one.note)))];
 			} },
 	};
 	let removed = [];
