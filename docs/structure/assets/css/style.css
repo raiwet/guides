@@ -139,4 +139,8 @@ main.tool { --rock: color-mix(in srgb, var(--brand) 14%, var(--bg)); }  /* --sec
 .net-list { margin: 0; padding: 0; list-style: none; }
 .net-list li { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.35rem 0; border-top: 1px solid var(--pill-bg); font-variant-numeric: tabular-nums; }
 
+/* Notable places (cases.js) */
+.case { padding: 0.9rem 0; border-top: 1px solid var(--pill-bg); }
+.case h3 { margin: 0; }
+.case p { margin: 0.3rem 0 0; }
 }

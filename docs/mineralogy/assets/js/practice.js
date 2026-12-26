@@ -275,6 +275,34 @@ const Practice = (function () {
 			['Why does talc in an ore worry a mill?', 'It floats along with the sulphides', [['It’s too hard', 'It’s the softest mineral.'], ['It’s heavy', 'It’s light.'], ['It’s explosive', 'It isn’t.']], 'It repels water naturally, so it dilutes the concentrate.'],
 			['A copper ore’s chalcopyrite has turned to malachite near surface. What changes?', 'It won’t float well, but acid dissolves it', [['It’s worth more', 'It usually costs more to recover both kinds.'], ['Nothing', 'Oxide and sulphide go to different plants.'], ['It becomes magnetic', 'It doesn’t.']], 'That’s why assays for acid-soluble copper are run beside the total.'] ]),
 		{ id: 'handle', name: 'Handling minerals safely', lesson: 'safety', make(random) { const list = Facts.HAZARDS.filter(({ name }) => name !== 'Acid bottle' && name !== 'Short-wave lamps'), one = anyOf(random, list), others = mixed(random, list.filter(other => other !== one)).slice(0, 3); return { ask: `What’s the main risk with ${lower(one.name)}?`, choices: words(random, one.risk, others.map(other => [other.risk, `That’s for ${lower(other.name)}.`])), worked: `${one.care}.` }; } },
+		// Canada and the world: half are about a place, from places.js, and half are these
+		...Places.problems({
+			localities: ['Mineral localities', [
+				['Why does Mont Saint-Hilaire have so many minerals?', 'Its magma was rich in elements that fit nowhere common', [['It’s the oldest rock in Canada', 'It’s about 125 million years old.'], ['It was hit by an asteroid', 'It’s an intrusion.'], ['Collectors brought them', 'They grew there.']], 'Many pockets, and many stages of cooling, helped too.'],
+				['What’s Tanco best known for?', 'Cesium, lithium and tantalum', [['Gold', 'That’s elsewhere.'], ['Diamonds', 'It’s a pegmatite.'], ['Coal', 'It’s igneous.']], 'It’s a very evolved pegmatite.'],
+				['How do very large crystals form?', 'Slowly, from few starting points', [['By freezing suddenly', 'That makes glass, or tiny crystals.'], ['Only under great pressure', 'Naica’s are only about 300 m down.'], ['By glueing small ones together', 'They grow layer by layer.']], 'Steady conditions keep new crystals from starting.'],
+			]],
+			named: ['Mineral names', [
+				['Which mineral was named for a lake in Saskatchewan?', 'Athabascaite', [['Labradorite', 'That’s for Labrador.'], ['Sperrylite', 'That’s for a chemist.'], ['Tremolite', 'That’s for a Swiss valley.']], 'It’s a copper selenide, from by Uranium City.'],
+				['What causes labradorite’s flash?', 'Thin layers inside it that split light', [['A coating of oil', 'It’s inside the crystal.'], ['Radioactivity', 'It isn’t.'], ['Gold flecks', 'There aren’t any.']], 'They formed as it cooled and separated into two feldspars.'],
+				['Who approves the name of a new mineral?', 'The International Mineralogical Association', [['Whoever finds it', 'They propose it.'], ['The government of the country', 'It isn’t their decision.'], ['The mine’s owner', 'Owning the ground gives no say in it.']], 'It checks the chemistry, structure and name.'],
+			]],
+			gems: ['Gemstones', [
+				['What’s jade’s special property?', 'Toughness, from interlocked fibres', [['Extreme hardness', 'It’s about 6 to 6.5.'], ['It glows', 'It doesn’t.'], ['Perfect cleavage', 'That would make it weak.']], 'That’s why it made good axes.'],
+				['What is ammolite?', 'Fossil ammonite shell', [['A kind of opal', 'It’s aragonite.'], ['A volcanic glass', 'That’s obsidian.'], ['Petrified wood', 'It’s shell.']], 'From the Bearpaw shale in southern Alberta.'],
+				['What colours ruby?', 'Traces of chromium', [['Iron alone', 'That gives yellow or green in corundum.'], ['Copper', 'That colours malachite and turquoise.'], ['Blood-red clay', 'Clay coats a stone, but doesn’t colour the crystal.']], 'The same mineral without it is clear, or another colour.'],
+			]],
+			healthminerals: ['Minerals and health', [
+				['What made foundations crumble near Trois-Rivières?', 'Pyrrhotite in the crushed rock', [['Too much salt on roads', 'It was inside the concrete.'], ['Earthquakes', 'They weren’t the cause.'], ['Termites', 'They don’t eat concrete.']], 'It oxidized, and the products swelled.'],
+				['Why was Libby’s vermiculite deadly?', 'It held asbestos fibres', [['Vermiculite is poisonous', 'By itself, it isn’t.'], ['It was radioactive', 'It wasn’t.'], ['It burned', 'It doesn’t.']], 'The amphibole came from the same rock.'],
+				['When is quartz dangerous?', 'As fine, fresh dust in the air', [['As beach sand', 'The grains are too large to breathe in deeply.'], ['As a crystal on a shelf', 'It’s harmless.'], ['When it’s wet', 'Water keeps the dust down.']], 'It scars the lungs: silicosis.'],
+			]],
+			extreme: ['Shock and space', [
+				['What do sets of thin parallel lines in quartz suggest?', 'An impact', [['Slow cooling', 'That doesn’t do it.'], ['A river', 'It rounds grains.'], ['A growth fault', 'The pressure is far too low.']], 'They’re called planar deformation features.'],
+				['What is a pallasite?', 'Olivine crystals in iron-nickel metal', [['A layered sandstone', 'It’s from space.'], ['A kind of volcanic ash', 'Ash is glass and broken crystals, with no metal.'], ['A Canadian feldspar', 'That’s labradorite.']], 'Springwater, Saskatchewan is one.'],
+				['Which test helps most with a suspected meteorite?', 'A magnet, and a look for a thin dark crust', [['Tasting it', 'That tells you nothing, and could harm you.'], ['A Geiger counter', 'Meteorites aren’t noticeably radioactive.'], ['Dropping it in acid', 'Most won’t react much.']], 'Then have a museum or university check it.'],
+			]],
+		}),
 		{ id: 'terms', name: 'Definitions', lesson: 'glossary', make(random) { const one = anyOf(random, Facts.TERMS), near = Facts.TERMS.filter(other => other !== one && other.group === one.group); return { ask: `What does “${one.name.charAt(0).toLowerCase() === one.name.charAt(0) || /^[A-Z]{2}|Bragg|Rietveld|Miller/.test(one.name) ? one.name : lower(one.name)}” mean?`, choices: words(random, one.means, mixed(random, near).slice(0, 3).map(other => [other.means, `That’s ${/^[A-Z]{2}|Bragg|Rietveld|Miller/.test(other.name) ? other.name : lower(other.name)}.`])), worked: one.note }; } },
 	];
 	return { KINDS };

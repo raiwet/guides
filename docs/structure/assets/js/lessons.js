@@ -495,6 +495,51 @@ const Lessons = (function () {
 				{ text: 'Some shoots don’t match any of them. Two directions that happen to agree aren’t proof, so say what would show you were wrong, and drill that. Aiming the hole is in the <a href="/guides/drill-planning/">Drill Planning and Targeting Guide</a>.' },
 			], check: { ask: 'A right-lateral fault has two bends: one steps right, one steps left. Which do you drill first?', choices: [['The one that steps right', true, 'Right-lateral, right step: it pulls open.'], ['The one that steps left', false, 'That one is squeezed.'], ['Either: bends are all the same', false, 'One opens and the other shuts, depending on the way it slid.']] }, practice: ['jog', 'meet'], tool: 'planes' },
 		] },
+		{ title: 'Canada and the world', lessons: [
+			{ id: 'rockies', title: 'Thrust belts', about: 'The Rockies, and others like them', parts: [
+				{ text: 'The Canadian Rockies are one of the best-known <b>thrust belts</b> in the world, because oil companies drilled and imaged them. Many of the rules for drawing balanced sections were worked out near Calgary.' },
+				{ explore: 'cases_rockies', start: { which: 'McConnell Thrust' } },
+				{ list: ['<b>The basement isn’t involved.</b> The sheets slid on weak shale, and the Shield carries on underneath, unbroken.', '<b>Thrusts step up</b> from weak beds to higher weak beds, and flatten again.', '<b>They get younger toward the plains.</b> Each new one carries the older ones on its back.', '<b>Shortening is 100 to 200 km</b> in the south, and less farther north.'] },
+				{ text: 'Go from Calgary to Banff on Highway 1 and you cross it all: flat plains, folded foothills, then one limestone sheet after another, all dipping west.' },
+			], check: { ask: 'In the Front Ranges, the same limestone makes ridge after ridge, always dipping west. Why?', choices: [['Thrusts have stacked it, over and over', true, 'Each ridge is the edge of another sheet.'], ['It’s one very thick limestone', false, 'The same fossils and beds repeat.'], ['It was laid down in ridges', false, 'It was laid down flat, on a sea floor.']] }, practice: ['cases-rockies'], tool: 'cases' },
+			{ id: 'strikeslip', title: 'Large strike-slip faults', about: 'From Haida Gwaii to New Zealand', parts: [
+				{ text: 'The largest sideways faults are plate boundaries, or were. Their slip is too big to see in one outcrop, so it’s found by <b>matching rocks across them</b>.' },
+				{ explore: 'cases_strikeslip', start: { which: 'Tintina Fault' } },
+				{ text: 'Yukon and B.C. have several, all <b>right-lateral</b>. So much of western Canada came from farther south. The Klondike’s goldfields are just southwest of the Tintina Fault. Slid back over 400 km, their neighbours would have been in quite different country.' },
+				{ heading: 'What to look for' },
+				{ list: ['<b>Something with two ends:</b> a rock belt, a fold, a river or a fence', '<b>Its age.</b> Slip can’t be older than what it cuts', '<b>Bends.</b> One way they open into basins, and the other they push up hills'] },
+				{ text: 'A rate comes from slip divided by time. The Alpine Fault’s is about 27 mm a year, and it breaks in large earthquakes roughly every 300 years. The last was in 1717.' },
+			], check: { ask: 'A stream crosses a fault, and jogs 90 m to the right. A layer in its bank is 3,000 years old, and is cut just as much. What’s the slowest it could be moving?', choices: [['About 30 mm a year', true, '90 m ÷ 3,000 years. If the layer’s offset began later, it’s faster.'], ['90 mm a year', false, 'That would be 270 m in 3,000 years.'], ['3 mm a year', false, 'That would be only 9 m.']] }, practice: ['cases-strikeslip'], tool: 'cases' },
+			{ id: 'goldfaults', title: 'Faults and gold camps', about: 'The Shield, and other old belts', parts: [
+				{ text: 'Most of Canada’s gold has come from the <b>Abitibi belt</b> of Ontario and Quebec. It lies along two huge faults. The same pattern repeats in Australia, West Africa, India, Brazil and Zimbabwe.' },
+				{ explore: 'cases_goldfaults', start: { which: 'Destor-Porcupine Fault' } },
+				{ text: '<b>The main fault is usually poor.</b> It’s the highway. Gold is in the smaller structures it feeds, often within 5 km.' },
+				{ list: ['<b>Bends and splits</b> in the main fault', '<b>Stiff bodies:</b> small intrusions, or sills, that crack while softer rock flows', '<b>Iron-rich or carbon-rich rock,</b> which makes gold drop out', '<b>Fold hinges,</b> where layers part'] },
+				{ text: 'In Saskatchewan, Seabee and Santoy follow the same rules, on a smaller scale and about 800 million years later.' },
+			], check: { ask: 'You’re exploring near a 200 km long fault with gold camps on it. Where do you start?', choices: [['At smaller structures beside it, near a bend', true, 'They had lower pressure, and caught the gold.'], ['In the middle of the main fault', false, 'It let the fluid straight through, and is often clay and schist.'], ['50 km away', false, 'Past the reach of most of the fluid.']] }, practice: ['cases-goldfaults'], tool: 'cases' },
+			{ id: 'foldworld', title: 'Famous folds', about: 'Nova Scotia, New Brunswick, Australia and Scotland', parts: [
+				{ text: 'Folds control where ore is, by opening gaps in their hinges and by moving soft rock into them.' },
+				{ explore: 'cases_foldworld', start: { which: 'The Ovens' } },
+				{ text: 'A <b>saddle reef</b> is a vein over the crest of a fold, like a saddle on a horse. They stack: if there’s one, there may be another below, at the next pair of slipping beds.' },
+				{ text: 'Fold hinges are lines, so the ore along them is long in one direction. Measure the <b>plunge</b>, from bedding and cleavage, and drill down it.' },
+				{ text: 'Older belts have been folded more than once. At Broken Hill, it took decades to agree which way was up.' },
+			], check: { ask: 'Quartz veins thicken over the crests of anticlines and die out on the limbs. What controls them?', choices: [['Gaps that opened in the hinges as beds slipped', true, 'So follow the hinge line down its plunge.'], ['A granite below', false, 'It might supply heat, but it wouldn’t follow the crests.'], ['Weathering', false, 'It would follow the surface, not the folds.']] }, practice: ['cases-foldworld'], tool: 'cases' },
+			{ id: 'riftworld', title: 'Rifts and stretched crust', about: 'Ottawa, Fundy and the Atlantic', parts: [
+				{ text: 'Rifts matter for two reasons. A successful one makes an ocean. A <b>failed</b> one leaves a deep, weak trough that’s reused for hundreds of millions of years.' },
+				{ explore: 'cases_riftworld', start: { which: 'Ottawa–Bonnechere Graben' } },
+				{ list: ['<b>Early:</b> many small faults, with rivers and lakes', '<b>Later:</b> a few big ones take over, and blocks tilt', '<b>After:</b> it cools and sinks, and flat sediment covers it all'] },
+				{ text: 'Under the Prairies, old rifts and faults in the Shield still show through. They helped decide where reefs grew, where salt dissolved, and where fluids moved.' },
+				{ text: 'Thrusts often slide back later as normal faults. When a rift gets squeezed, its normal faults can push back up instead. That’s <b>inversion</b>, and it makes good traps and good confusion.' },
+			], check: { ask: 'Beds are thicker on one side of a normal fault than the other. What does it mean?', choices: [['The fault was moving while they were laid down', true, 'The dropped side had room for more sediment.'], ['The fault came long after', false, 'Then thickness would match on both sides.'], ['It’s a thrust', false, 'Thickness doesn’t decide that. The way it moved does.']] }, practice: ['cases-riftworld'], tool: 'cases' },
+			{ id: 'failures', title: 'When structure causes disaster', about: 'Slides and dams', parts: [
+				{ text: 'Each of these had been looked at by engineers. What was missed was a <b>plane</b>: a joint, bed, fault or foliation, pointing the wrong way.' },
+				{ explore: 'cases_failures', start: { which: 'Malpasset Dam' } },
+				{ text: 'The questions are always the same.' },
+				{ list: ['<b>Is there a weak plane</b> that dips out of the slope, and more gently than the slope does?', '<b>Do two planes meet</b> in a line that points out of the slope? That makes a wedge', '<b>Where does water go?</b> Pressure behind a plane pushes it open', '<b>Has it moved before?</b>'] },
+				{ text: 'Malpasset led to rock mechanics becoming a subject of its own. Bingham shows how well it can go when people measure, believe the numbers and clear out in time.' },
+				{ text: '<b>These tools are for understanding.</b> Real slopes and dams need a geotechnical engineer.' },
+			], check: { ask: 'A pit wall slopes 50° to the east. Which plane worries you most?', choices: [['A clay-covered bed dipping 35° east', true, 'It dips the same way, more gently, so it comes out in the wall. And clay is slippery.'], ['A joint dipping 35° west', false, 'It dips into the wall, so nothing can slide on it.'], ['A bed dipping 70° east', false, 'It’s steeper than the wall, so it doesn’t come out.']] }, practice: ['cases-failures'], tool: 'cases' },
+		] },
 		{ title: 'Applications', lessons: [
 			{ id: 'map', title: 'Making a structure map', about: 'Symbols, notes and what to write down', parts: [
 				{ text: 'A good map lets someone else see the folds and faults without you there. The symbols do most of that.' },

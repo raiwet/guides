@@ -2,8 +2,8 @@
 import { test, expect } from './.site/tests/kit/common.mjs';
 import { load, guideTests, tab, tool, type } from './.site/tests/kit/guide.mjs';
 
-const DOCS = '../docs/deposit', TOOLS = ['deposits', 'commodities', 'which', 'compare', 'metal', 'kinds', 'near', 'alteration', 'textures', 'next', 'size', 'rank', 'written', 'blanket', 'brine', 'helium', 'diamonds', 'when', 'home', 'terms'];
-const made = await load(['deposits', 'sums', 'facts', 'sections', 'figures', 'practice', 'explorers', 'lessons'], 'Deposits, Sums, Facts, Sections, Figures, Practice, Explorers, Lessons', DOCS), { Deposits, Sums, Facts, Sections, Figures } = made;
+const DOCS = '../docs/deposit', TOOLS = ['deposits', 'commodities', 'which', 'compare', 'metal', 'kinds', 'near', 'alteration', 'textures', 'next', 'size', 'rank', 'written', 'blanket', 'brine', 'helium', 'diamonds', 'when', 'home', 'cases', 'terms'];
+const made = await load(['../../../assets/js/cases', 'places', 'deposits', 'sums', 'facts', 'sections', 'figures', 'practice', 'explorers', 'lessons'], 'Deposits, Sums, Facts, Sections, Figures, Practice, Explorers, Lessons', DOCS), { Deposits, Sums, Facts, Sections, Figures } = made;
 guideTests({ name: 'Deposit Guide', docs: DOCS, made, tools: TOOLS, examples: ['size', 'rank', 'blanket', 'brine', 'helium', 'diamonds'] });
 const { DEPOSITS, COMMODITIES } = Deposits;
 const names = (list, how = {}) => Deposits.match(list).slice(0, how.most ?? 1).map(({ deposit }) => deposit.id);
@@ -189,4 +189,12 @@ test('the number tools agree with sums done by hand', async ({ page }) => {
 	for (const mineral of ['Alunite', 'Spongy quartz']) await page.click(`label:has([value="${mineral}"])`);
 	await expect(result).toHaveText('Very acid clay');
 	await tool(page, 'terms'); await page.fill('#box-term-find', 'gossan'); await expect(answer.locator('h3').first()).toHaveText('Gossan');
+});
+
+test('notable places can be looked up', async ({ page }) => {
+	await page.goto('./'); await tool(page, 'cases');
+	const answer = page.locator('#tool-answer'); await expect(answer.locator('.case')).toHaveCount(32);
+	await page.selectOption('#box-cases-region', 'Canada'); await expect(answer.locator('.case')).toHaveCount(19);
+	await page.selectOption('#box-cases-region', ''); await page.fill('#box-cases-find', 'Sudbury'); await expect(answer.locator('h3').first()).toHaveText('Sudbury');
+	await page.fill('#box-cases-find', 'zzz'); await expect(answer).toContainText('No place here matches');
 });

@@ -192,6 +192,34 @@ const Practice = (function () {
 			['“Textbook alteration over 3 km.” What would you ask for?', 'A map of it, with the minerals and the assays', [['A bigger drill', 'You don’t know where to put it yet.'], ['Nothing: that’s ore', 'Alteration is a sign, and plenty of big ones are barren.'], ['The share price', 'It won’t tell you about the rock.']], 'Which minerals, where, and does anything get stronger toward a middle?'],
 			['“Similar to Voisey’s Bay.” They’ve found gabbro with 0.3% nickel, and no sulphur results. What’s missing?', 'Whether the nickel is in sulphide', [['The colour of the gabbro', 'It hardly matters.'], ['How old the claims are', 'It doesn’t change the rock.'], ['Nothing', 'That nickel could all be in olivine.']], 'Ask for sulphur, copper and cobalt beside it.'],
 			['“Grab samples up to 38 g/t gold.” What do you know?', 'One picked rock had that much', [['It averages 38 g/t', '“Up to” is the best one.'], ['It’s wide', 'A grab sample has no width.'], ['It’s a resource', 'Not even close.']], 'Ask how many they took, and what the middle one was.'] ]) },
+		// Canada and the world: half are about a place, from places.js, and half are these
+		...Places.problems({
+			shieldcamps: ['Shield mining camps', [
+				['What brought Sudbury’s and Cobalt’s ore to light?', 'Railway building', [['Airborne surveys', 'Those came 50 years later.'], ['Satellite images', 'Far later.'], ['Oil drilling', 'There’s no oil there.']], 'Cuts through rock gave people something to look at.'],
+				['What made Sudbury’s nickel deposits possible?', 'An impact that melted the crust', [['A volcano like Hawaii', 'The melt was from a crash.'], ['A river', 'Nickel sulphide doesn’t survive in rivers.'], ['Weathering in the tropics', 'That’s nickel laterite.']], 'Dense sulphide sank to the bottom of the melt.'],
+				['What do most Shield gold camps have nearby?', 'A very large fault', [['A coral reef', 'Not in rock that old.'], ['A salt bed', 'Rare in the Shield.'], ['A young volcano', 'None there is young.']], 'It’s the path the fluid took.'],
+			]],
+			westdeposits: ['Deposits of the West', [
+				['What is Highland Valley?', 'A porphyry copper mine', [['A gold placer', 'That’s the Klondike.'], ['A coal mine', 'That’s Elk Valley.'], ['A uranium mine', 'B.C. has none.']], 'Low grade, and very large.'],
+				['Why did the Klondike keep its placer gold?', 'Ice never covered it', [['The gold was heavier there', 'Gold weighs the same everywhere.'], ['People hid it', 'It was in the gravel.'], ['There are no rivers', 'Rivers made it.']], 'Ice elsewhere scraped old gravels away.'],
+				['What kind of deposit is Sullivan?', 'Layered zinc-lead from brine on a sea floor', [['A porphyry', 'It’s far older, and layered.'], ['A skarn', 'It isn’t beside a granite.'], ['A placer', 'It’s bedded sulphide.']], 'SEDEX, in a rift basin.'],
+			]],
+			eastdeposits: ['Eastern and northern ore', [
+				['Why can Mary River’s iron be mined so far north?', 'It’s rich enough to ship as it is', [['It’s next to a city', 'It’s remote.'], ['Robots do all of the work', 'People work there, flown in on shifts.'], ['The ice makes it free to ship', 'Ice makes shipping harder.']], 'There’s no mill to build or run.'],
+				['How did Voisey’s Bay’s magma form sulphide?', 'It took in sulphur from rock around it', [['It cooled in seawater', 'It stayed deep.'], ['Bacteria made it', 'It was over 1,000 °C.'], ['It mixed with rain', 'It cooled deep underground.']], 'Norilsk did much the same.'],
+				['Where are Canada’s diamond mines mostly?', 'The Slave craton, in the N.W.T.', [['The Rockies', 'The roots there are the wrong kind.'], ['Nova Scotia', 'It isn’t on an old craton.'], ['Vancouver Island', 'It’s young ocean crust.']], 'Diamonds need thick, cold, very old roots.'],
+			]],
+			giants: ['World-class deposits', [
+				['Which country supplies most of the world’s platinum?', 'South Africa', [['Canada', 'It’s a much smaller producer.'], ['Chile', 'It’s known for copper.'], ['Saudi Arabia', 'It’s known for oil.']], 'From the Bushveld.'],
+				['What did Olympic Dam show?', 'Giant deposits can hide under barren cover', [['Gold is always at the surface', 'It had no sign there.'], ['Only gravity is needed', 'Gravity, magnetics and geology were combined.'], ['Uranium needs granite at the surface', 'There’s none.']], 'It’s under about 300 m of flat, younger rock.'],
+				['Where does most cobalt come from?', 'The D.R. Congo', [['Canada', 'It has some, mostly from nickel ore.'], ['Australia', 'It’s a smaller producer.'], ['Norway', 'Very little.']], 'From the Central African Copperbelt.'],
+			]],
+			minefail: ['Mine disasters', [
+				['What was under Mount Polley’s dam?', 'A weak layer of glacial lake clay', [['A cave', 'There wasn’t one.'], ['An active fault', 'That wasn’t the cause.'], ['Permafrost', 'It isn’t that far north.']], 'It slid on that layer, and the dam sank and broke.'],
+				['Which way of raising a tailings dam is riskiest?', 'Upstream, over the tailings', [['Downstream, over solid ground', 'That’s the strongest.'], ['From solid rock fill', 'That’s sturdy.'], ['Not using a dam, by stacking dry', 'That’s among the safest.']], 'It rests on wet, loose material that can liquefy.'],
+				['What is the main danger to a potash mine?', 'Water getting in', [['Fire', 'Salt doesn’t burn.'], ['Methane', 'Mostly a coal mine’s danger, though pockets of gas do occur.'], ['Radiation', 'Potash is only slightly radioactive.']], 'It dissolves what’s holding the mine up.'],
+			]],
+		}),
 		{ id: 'terms', name: 'Definitions', lesson: 'talk', make: random => strip(which(random, Facts.TERMS, { ask: ({ name }) => `What does ${/^[A-Z]{3}/.test(name) ? name : `“${lower(name)}”`} mean?`, name: ({ means }) => means, why: ({ name }) => `That’s ${lower(name)}.`, worked: ({ note }) => note })) },
 		{ id: 'saidas', name: 'Terms', lesson: 'talk', make: random => strip(which(random, Facts.TERMS, { ask: ({ means }) => `What’s the word for this: ${lower(means)}?`, why: ({ means }) => `That’s: ${lower(means)}.`, worked: ({ note }) => note })) },
 	];

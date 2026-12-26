@@ -581,6 +581,45 @@ const Lessons = (function () {
 				{ text: 'Cuttings only survive in mud that’s <b>already full of salt</b>. In fresh mud, there’ll be nothing on the shaker, and a big hole down below. Pure sylvite is 63% K₂O, so a bed at 25% K₂O is about 40% sylvite.' },
 			], check: { ask: 'A cutting from the potash zone has no cleavage, tastes bitter, and goes wet in your hand. What is it?', choices: [['Carnallite', true, 'It pulls water out of the air.'], ['Sylvite', false, 'It’s bitter too, but breaks into cubes and stays dry.'], ['Halite', false, 'It’s plain salty, and breaks into cubes.'], ['Anhydrite', false, 'It has no taste.']] }, practice: ['salts', 'lookalike'], tool: 'contents' },
 		] },
+		{ title: 'Canada and the world', lessons: [
+			{ id: 'localities', title: 'Famous mineral localities', about: 'Mont Saint-Hilaire, Tanco and Naica', parts: [
+				{ text: 'A few places have hundreds of minerals, or giant crystals. Each had <b>unusual chemistry, plenty of time, or both</b>.' },
+				{ explore: 'cases_localities', start: { which: 'Mont Saint-Hilaire' } },
+				{ list: ['<b>Leftover magma:</b> elements that fit in no common mineral gather in the last melt. Mont Saint-Hilaire and Tanco', '<b>Steady conditions:</b> few crystals start, so those that do grow large. Naica', '<b>Deep weathering of mixed ore:</b> Tsumeb, and Broken Hill', '<b>Metamorphism of odd rock:</b> Franklin, and Bancroft'] },
+				{ text: 'Collecting is often allowed only with permission, or through a club. Parks and active mines are off limits. In a museum, the best Canadian collections are in Ottawa and Toronto.' },
+			], check: { ask: 'Why are Naica’s crystals so large?', choices: [['The water stayed just barely supersaturated for a very long time', true, 'Few new crystals started, so the old ones kept growing.'], ['They grew very fast', false, 'Fast growth makes many small ones.'], ['The cave was huge', false, 'Space helps, but it isn’t enough.']] }, practice: ['cases-localities'], tool: 'cases' },
+			{ id: 'named', title: 'Minerals named from Canada', about: 'Where a name comes from', parts: [
+				{ text: 'The place where a mineral was first described is its <b>type locality</b>. The pieces used are <b>type specimens</b>, kept in a museum so that anyone can check.' },
+				{ explore: 'cases_named', start: { which: 'Athabascaite' } },
+				{ text: 'Names come from places, people, chemistry or looks. A new one has to be approved by the International Mineralogical Association. You can’t name one after yourself.' },
+				{ text: 'Saskatchewan has several. The uranium veins at <b>Beaverlodge</b> gave athabascaite, nolanite, tyrrellite and jolliffeite. Tyrrellite is named for Joseph Tyrrell, who explored the north, and found the first dinosaur near Drumheller.' },
+				{ text: 'New ones are still being found, mostly tiny grains in odd rock, with an electron microprobe and X-rays.' },
+			], check: { ask: 'What is a type locality?', choices: [['The place a mineral was first described from', true, 'Its reference specimens came from there.'], ['The place with the best crystals', false, 'That’s often somewhere else.'], ['Where most of it’s mined', false, 'That can change every year.']] }, practice: ['cases-named'], tool: 'cases' },
+			{ id: 'gems', title: 'Gems of Canada and the world', about: 'Diamonds, jade, emerald and ruby', parts: [
+				{ text: 'A gem needs to be beautiful, hard or tough enough to wear, and rare. Most come down to <b>a trace element, or a trick of light</b>.' },
+				{ explore: 'cases_gems', start: { which: 'Cassiar jade' } },
+				{ list: ['<b>Chromium</b> makes ruby red and emerald green. The same element, in a different structure', '<b>Iron with titanium</b> makes sapphire blue', '<b>Thin layers</b> make the colours in ammolite, labradorite and opal'] },
+				{ text: '<b>Tough isn’t hard.</b> Nephrite jade is only about 6 to 6.5, but its felted fibres make it harder to break than steel. Diamond is the hardest, and a hammer will split it.' },
+				{ text: 'Canadian diamonds are tracked from mine to shop, after diamonds from other places paid for wars in the 1990s. An international scheme, the Kimberley Process, followed in 2003.' },
+			], check: { ask: 'Ruby and emerald both get their colour from chromium. Why aren’t they the same colour?', choices: [['The atoms around the chromium are arranged differently', true, 'That shifts which light it absorbs.'], ['Emerald has more of it', false, 'Amount changes the depth of colour, not which colour.'], ['One is dyed', false, 'Some are treated, but the colours are natural.']] }, practice: ['cases-gems'], tool: 'cases' },
+			{ id: 'healthminerals', title: 'Minerals and health', about: 'Asbestos, silica, pyrrhotite and radium', parts: [
+				{ text: 'Most minerals are harmless. A few have hurt a great many people, usually because the danger was <b>ignored, or not passed on</b>.' },
+				{ explore: 'cases_healthminerals', start: { which: 'Trois-Rivières' } },
+				{ text: '<b>Quartz is the most common danger.</b> A beach is safe. Freshly broken dust, too fine to see, isn’t. Drilling, cutting and blasting all make it. Water and a proper mask stop most of it.' },
+				{ text: '<b>Asbestos</b> was once called a miracle mineral. Canada was among the world’s largest producers for over a century, and it’s still in many older buildings. Leave it alone if it’s sound, and hire someone if it isn’t.' },
+				{ text: '<b>A quarry should be checked for sulphides.</b> Pyrrhotite reacts faster than pyrite. Connecticut, Massachusetts and Ireland have had the same kind of trouble with foundations and blocks.' },
+				{ text: 'For what each mineral can do, and how to handle it, use the <b>Handling and hazards</b> tool.' },
+			], check: { ask: 'You’re logging core of nearly pure quartzite, and cutting it with a saw. What’s the main risk?', choices: [['Fine quartz dust in your lungs', true, 'Keep it wet, and wear a fitted respirator.'], ['Radiation', false, 'Quartz isn’t radioactive.'], ['Poisoning through the skin', false, 'Quartz doesn’t dissolve or soak in.']] }, practice: ['cases-healthminerals'], tool: 'cases' },
+			{ id: 'extreme', title: 'Minerals from extremes', about: 'Impacts, meteorites and the oldest grains', parts: [
+				{ text: 'Some minerals record things no one could have survived: shock, space, and the first years of the planet.' },
+				{ explore: 'cases_extreme', start: { which: 'Springwater' } },
+				{ text: '<b>Shock</b> rearranges quartz. At 10 to 35 GPa, it gets sets of thin glassy layers, in planes at fixed angles. At more, it becomes coesite or stishovite, or melts.' },
+				{ text: '<b>Meteorites</b> are pieces of small worlds that formed 4.56 billion years ago. Some melted and separated into metal and rock, as the Earth did.' },
+				{ heading: 'Is it a meteorite?' },
+				{ list: ['<b>A thin, dark crust,</b> like burnt paint, on a stone that’s paler inside', '<b>Heavier than it looks,</b> and it nearly always attracts a magnet', '<b>No bubbles, no layers, and no quartz</b>'] },
+				{ text: 'Most suspected ones are slag, magnetite or basalt. The Prairies are good hunting ground, because there are few natural stones that look like them. A university or museum can confirm one. An export permit is needed to take one out of Canada.' },
+			], check: { ask: 'A black, heavy stone from a field attracts a magnet, but it’s full of round bubbles. What is it likely?', choices: [['Slag, or basalt', true, 'Meteorites almost never have bubbles.'], ['An iron meteorite', false, 'Those are solid metal.'], ['A pallasite', false, 'That has crystals of olivine in metal.']] }, practice: ['cases-extreme'], tool: 'cases' },
+		] },
 		{ title: 'Minerals at work', lessons: [
 			{ id: 'athabasca', title: 'Minerals of the Athabasca', about: 'Clays, dravite and uranium', parts: [
 				{ text: 'Around the basin’s uranium, the clues are mostly <b>clay and colour</b>. They spread much farther than the ore.' },

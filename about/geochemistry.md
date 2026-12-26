@@ -4,7 +4,7 @@ For learning geochemistry from the start, practising it, and doing the same sums
 
 - **Learn:** short lessons, each with something to play with and a question at the end
 - **Practice:** a new problem every time, with wrong answers that come from real mistakes
-- **Tools:** intercepts, units and minerals, whole rocks, spider plots, how many times normal, alteration, feldspar or mica, gains and losses, clays above uranium, sulphur isotopes, fluid inclusions, lab checks, background, levelling surveys, what travels together, stream samples, gold grains, metal equivalents, nickel tenor, potash and brine, and the words
+- **Tools:** intercepts, units and minerals, whole rocks, spider plots, how many times normal, alteration, feldspar or mica, gains and losses, clays above uranium, sulphur isotopes, fluid inclusions, lab checks, background, levelling surveys, what travels together, stream samples, gold grains, metal equivalents, nickel tenor, potash and brine, and the words. Notable places covers Saskatchewan, Canada and the world
 
 Live at **[raiwet.ca/guides/geochemistry](https://raiwet.ca/guides/geochemistry/)**.
 
@@ -17,6 +17,7 @@ Live at **[raiwet.ca/guides/geochemistry](https://raiwet.ca/guides/geochemistry/
 | `docs/geochemistry/assets/js/elements.js` | The reference numbers: atomic weights, minerals, rocks, element families, deposits |
 | `docs/geochemistry/assets/js/chemistry.js` | The maths, and reading what's pasted |
 | `docs/geochemistry/assets/js/sums.js` | More maths: counting atoms, clays, isotopes, salt, equivalents, levelling and patterns |
+| `docs/geochemistry/assets/js/places.js` | Places in Saskatchewan, Canada and the world, and what each teaches. `docs/assets/js/cases.js`, shared by the guides, turns them into lessons, problems and a tool |
 | `docs/geochemistry/assets/js/facts.js` | What’s looked up: ordinary rock, gold assays, old fluids, Saskatchewan, and the words |
 | `docs/geochemistry/assets/js/figures.js` | The drawings. The shared ones are in `learn-parts.js` |
 | `docs/geochemistry/assets/js/lessons.js` | The lessons, in order. To add or change one, start here |
@@ -49,6 +50,13 @@ The lessons, practice and tabs work the same way in every guide. That part is sh
 - **What dissolves in what:** the commercial labs' own notes on aqua regia, four-acid and fusion.
 
 The rules of thumb that aren't from one source are this tool's own: how steep counts as steep, and when a blank fails (five times the limit). Practice problems use made-up samples.
+
+### Canada and the world
+
+- **National surveys:** [Natural Resources Canada](https://bac-lac.wayback.archive-it.org/web/20061102121042/http://gsc.nrcan.gc.ca/geochem/ngr/index_e.php), as of 2006. More has been sampled since.
+- **Giant Mine:** the federal [remediation project](https://www.rcaanc-cirnac.gc.ca/eng/1100100027413). The cost ($4.38 billion) is the 2022 estimate: check it now and then.
+- **White Gold:** the Yukon Geological Survey, and Petroleum News's reports from 2008 to 2010. **Bre-X:** The Northern Miner, 1997, on Strathcona's report. **Oklo:** the [IAEA](https://iaea.org/node/51357) and Scientific American (Meshik, 2005).
+- **From general knowledge, not one source:** the rest, including Outokumpu, Escondida, Gubbio, the Huronian and the surveys of Europe, China and Australia.
 
 ## What it keeps
 

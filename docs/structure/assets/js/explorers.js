@@ -11,6 +11,7 @@ const Explorers = (function () {
 	const AZIMUTH = { id: 'trend', name: 'Hole’s azimuth', from: 0, to: 355, step: 5, show: three }, HOLE = { id: 'plunge', name: 'Hole’s dip', from: 30, to: 85, step: 5 };
 	const says = plane => plane.dip === 0 ? 'Flat. It has no strike, because every line on it is level.' : plane.dip === 90 ? `${three(plane.strike)}/90. Vertical, so it doesn’t dip to either side.` : `<b>${planeText(plane)}</b>. It strikes ${three(plane.strike)}, and dips ${plane.dip}° towards ${three(dipDirection(plane))} (${compass(dipDirection(plane))}).`;
 	return {
+		...Places.explorers,  // one for each lesson under Canada and the world (cases.js)
 		plane: { controls: [STRIKE, DIP], show: plane => ({ figures: [{ block: { planes: [plane] } }], words: says(plane) }) },
 		both: { controls: [STRIKE, DIP], show: plane => ({ figures: [{ net: { planes: [plane] } }, { block: { planes: [plane] } }], words: says(plane) }) },
 		line: { controls: [TREND, PLUNGE], show: line => ({ figures: [{ block: { line } }], words: line.plunge === 90 ? 'Straight down, so it has no trend.' : line.plunge === 0 ? `Level, along ${three(line.trend)}.` : `<b>${lineText(line)}</b>. It heads towards ${three(line.trend)} (${compass(line.trend)}), going down at ${line.plunge}°.` }) },

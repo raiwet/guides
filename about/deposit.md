@@ -17,6 +17,7 @@ Links to one page: `?deposit=unconformity` (an id, or part of a name) and `?comm
 | `docs/deposit/index.html` | The page, and the Guide |
 | `docs/deposit/assets/css/style.css` | This tool's own styles, and the colours of the rocks |
 | `docs/deposit/assets/js/deposits.js` | The deposits, commodities and clues. To add or change one, start here |
+| `docs/deposit/assets/js/places.js` | Places in Saskatchewan, Canada and the world, and what each teaches. `docs/assets/js/cases.js`, shared by the guides, turns them into lessons, problems and a tool |
 | `docs/deposit/assets/js/facts.js` | The kinds within a kind, alteration, textures, typical sizes, Saskatchewan's deposits and the words |
 | `docs/deposit/assets/js/sums.js` | The arithmetic |
 | `docs/deposit/assets/js/sections.js` | A sketch of each deposit, as a list of shapes |
@@ -48,6 +49,11 @@ The lessons, practice and tabs work the same way in every guide. That part is sh
 - **IOCG, laterite, brine and diamond grades** are general ranges from standard texts, not from one source.
 
 How far each sign reaches, when things formed, where dots sit on the map, and the advice on the next hole are rounded, general knowledge, and not from one source. The Report 36 figures are from 1984, and newer mines work on lower grades. The lists of clues, and how they're weighed in Identify a deposit, are this tool's own judgement. The sketches are simplified, not to scale, and not any one place.
+
+### Canada and the world
+
+- **Mount Polley, Mariana and Brumadinho:** the expert panel on Mount Polley (2015), and UNEP and UNDRR for Brazil.
+- **From general knowledge, not one source:** sizes, dates and discovery stories of the other deposits. They're the usual rounded figures. Which mines are open changes: check before relying on it.
 
 ## What it keeps
 

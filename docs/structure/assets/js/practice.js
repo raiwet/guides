@@ -443,6 +443,39 @@ const Practice = (function () {
 			['Your section needs a kind of fold that nobody’s ever found in the district. What now?', 'Look hard for a simpler idea first', [['Publish it', 'Not before you’ve tried to prove it wrong.'], ['Change the measurements', 'Never do that. Take new ones.'], ['Assume everyone else is wrong', 'It happens, but rarely. Check first.']], 'It could be right, but it needs better proof than an ordinary one would.'],
 		]) },
 		{ id: 'home', name: 'Around Saskatchewan', lesson: 'home', make: random => which(random, Facts.HOME, { ask: ({ what }) => `Which one is ${what}?`, why: ({ name, what }) => `${name}: ${what}.`, worked: ({ name, where, lesson }) => `${name}. ${where}. ${lesson}.` }) },
+		// Canada and the world: half are about a place, from places.js, and half are these
+		...Places.problems({
+			rockies: ['Thrust belts', [
+				['In a thrust belt like the Rockies, which thrusts are usually youngest?', 'The ones closest to the plains', [['The ones farthest west', 'They came first, and were carried along.'], ['They’re all one age', 'They formed over tens of millions of years.'], ['The steepest ones', 'Older ones get steepened, so it’s often the reverse.']], 'Each new thrust forms in front of, and below, the last.'],
+				['What is a klippe?', 'Part of a thrust sheet, cut off by erosion', [['A fold in soft shale', 'That’s simply a fold.'], ['A normal fault', 'It’s from thrusting.'], ['A lake behind a slide', 'It isn’t a landform of that kind.']], 'Chief Mountain, just south of Alberta, is a famous one.'],
+				['Why did the Rockies’ sheets slide so far without breaking up the Shield?', 'They moved on weak layers above it', [['The Shield ends at Calgary', 'It carries on beneath the mountains.'], ['They floated on water', 'Fluid pressure helped, but they slid on shale.'], ['They melted at the base', 'It was far too cool.']], 'That’s called thin-skinned thrusting.'],
+			]],
+			strikeslip: ['Large strike-slip faults', [
+				['Which way have western Canada’s big sideways faults moved?', 'Right-lateral', [['Left-lateral', 'That would have brought rock from the north.'], ['Straight down', 'Those are normal faults.'], ['They haven’t moved', 'The Queen Charlotte moves about 5 cm a year.']], 'The far side always moved to the right, so the west came north.'],
+				['How is 400 km of slip on an old fault worked out?', 'By matching rocks on each side', [['From grooves on its surface', 'They only show the last bit of slip.'], ['From one earthquake', 'The largest slip only tens of metres.'], ['With a compass', 'That gives the fault’s direction, not how far.']], 'Two matching belts, or plutons, give the distance.'],
+				['What forms where a right-lateral fault steps to the right?', 'A basin', [['A mountain range', 'That’s where it steps to the left.'], ['A volcano, always', 'Sometimes magma gets in, but not usually.'], ['A fold in salt', 'It doesn’t need salt.']], 'The step pulls open. The Dead Sea is one, on a left-lateral fault that steps left.'],
+			]],
+			goldfaults: ['Gold camp structures', [
+				['Two large faults cross the Abitibi. Where’s most of the gold?', 'In smaller structures near them', [['Inside the main faults', 'Those are mostly barren.'], ['Far from any fault', 'Fluid needed a way up.'], ['In the lakes', 'That’s only where it washes to, a few grains at a time.']], 'The main faults moved the fluid. The small ones trapped it.'],
+				['Why do veins favour a stiff sill inside soft schist?', 'It cracks while the schist flows', [['It’s heavier', 'Weight doesn’t matter.'], ['It holds more gold to begin with', 'The gold came in later.'], ['It’s always at the top', 'Position isn’t the reason.']], 'Cracks stay open in stiff rock.'],
+				['Conglomerate lies in a narrow band along a big old fault. Why is it interesting?', 'It filled a basin on the fault, late in its life', [['It’s a glacier’s till', 'It’s billions of years old, and in a fault-bounded band.'], ['It has fossils', 'There were none that large then.'], ['It’s softer to drill', 'It isn’t.']], 'Gold came at about the same time in many camps.'],
+			]],
+			foldworld: ['Fold-controlled ore', [
+				['What is a saddle reef?', 'A vein over the crest of a fold', [['A coral reef that was folded', 'The word reef is an old miners’ word for a vein.'], ['Ore in a flat bed', 'It’s curved over a hinge.'], ['A mountain pass', 'It’s a vein.']], 'Bendigo and Nova Scotia are known for them.'],
+				['Soft sulphide in tightly folded rock is often thickest where?', 'In the hinges', [['On the limbs', 'It’s squeezed out from there.'], ['At the surface', 'Depth isn’t what decides it.'], ['In the youngest bed', 'It depends on the fold, not the bed’s age.']], 'It flows from high to low pressure.'],
+				['At Siccar Point, what do upright beds under gently tilted ones prove?', 'A long time passed between them', [['An earthquake happened that year', 'It took mountains rising and wearing away.'], ['The rock was poured in place', 'They’re beds of sediment.'], ['The upper beds are older', 'They lie on top of worn edges.']], 'The lower beds had to be buried, folded, raised and worn flat first.'],
+			]],
+			riftworld: ['Rifts', [
+				['Why does the Ottawa Valley have small earthquakes?', 'Old rift faults are being squeezed today', [['A volcano is waking', 'There isn’t one.'], ['It’s a plate boundary', 'That’s 2,000 km or more away.'], ['Rivers wear it down', 'Erosion isn’t enough.']], 'Weak old faults move under stress from across the plate.'],
+				['What’s it called when a rift is squeezed later, and its faults push back up?', 'Inversion', [['Subduction', 'That’s one plate going under another.'], ['Exfoliation', 'That’s sheets peeling from an outcrop.'], ['Boudinage', 'That’s stretching of a stiff layer.']], 'It can turn a trough into an arch, and a trap.'],
+				['Which is a sign that a fault was active while sediment settled?', 'Beds thicken toward it', [['Beds are all the same thickness', 'Then it likely came after.'], ['It’s dead straight', 'Shape alone doesn’t say.'], ['It’s filled with quartz', 'That says fluid came through.']], 'They’re called growth faults.'],
+			]],
+			failures: ['Failures and planes', [
+				['What did the engineers miss at Malpasset?', 'A fault downstream that freed a wedge', [['The dam was too thick', 'It was unusually thin, but that wasn’t what failed.'], ['An earthquake', 'There wasn’t one.'], ['Too little cement', 'The concrete was sound.']], 'Water pressure lifted the wedge, and one side gave way.'],
+				['Which plane can a slope slide on?', 'One dipping out of it, more gently than the slope', [['One dipping into it', 'It’s held in place.'], ['One steeper than the slope', 'It never comes out at the surface.'], ['A vertical one', 'Those topple, or form the back of a slide.']], 'It has to come out in the face, and dip more than friction can hold.'],
+				['Why was nobody hurt at Bingham Canyon in 2013?', 'Movement was measured, and the pit was cleared', [['It was closed for good', 'It was working, and reopened.'], ['The slide was tiny', 'It was among the largest in North America’s records.'], ['It was slow', 'It ran faster than a car on a highway.']], 'Radar on the wall showed it speeding up.'],
+			]],
+		}),
 		{ id: 'words', name: 'What’s the word?', lesson: 'words', make(random) { const { group } = anyOf(random, Facts.TERMS), same = Facts.TERMS.filter(one => one.group === group), { item, ...made } = which(random, same, { ask: ({ means }) => `What’s the word for this? ${means}.`, why: ({ name, means }) => `${name}: ${means.replace(/^./, first => /^[A-Z][A-Z′0-9]/.test(means) ? first : first.toLowerCase())}.`, worked: ({ name, note }) => `${name}. ${note}` }); return made; } },
 	];
 	return { KINDS, planeText, lineText, compass, three, two };

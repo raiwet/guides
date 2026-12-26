@@ -374,6 +374,8 @@
 		hazards: { name: 'Handling and hazards', about: 'Which minerals need care, and what to do.', fields: () => [],
 			answer: () => [el('div', { className: 'candidates' }, ...Facts.HAZARDS.map(({ name, like, risk, care }) => el('div', { className: 'candidate' }, el('h3', { textContent: name }), el('p', { className: 'muted', textContent: `${like}.` }), el('p', { textContent: `${risk}.` }), el('p', {}, el('b', { textContent: 'What to do: ' }), `${care.charAt(0).toLowerCase()}${care.slice(1)}.`)))), note('Your site’s own rules come first.')] },
 
+		cases: Places.tool({ el, box, result, problem, typed, select }),
+
 		terms: { name: 'Glossary', about: 'Terms used in mineralogy, with a note on each.', fields: () => [box('terms-find', 'Look for', 'perthite, 2V, metamict…', 'search'), select('terms-group', 'Or pick a subject', [...Facts.GROUPS.map(name => [name, name]), ['all', 'All of them']])],
 			answer() {
 				const find = String(typed('terms-find')).trim().toLowerCase(), group = typed('terms-group') || Facts.GROUPS[0], has = one => one.name.toLowerCase().includes(find), all = Facts.TERMS.filter(one => find ? `${one.name} ${one.means} ${one.note}`.toLowerCase().includes(find) : group === 'all' || one.group === group).sort((a, b) => (find ? has(b) - has(a) : 0) || a.name.localeCompare(b.name));

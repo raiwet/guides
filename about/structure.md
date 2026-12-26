@@ -4,7 +4,7 @@ For learning structural geology from the start, practising it, and doing the sam
 
 - **Learn:** short lessons, each with something to play with and a question at the end
 - **Practice:** a new problem every time, with wrong answers that come from real mistakes
-- **Tools:** stereonet, converting a list, core angles, core with no line, planning a hole, two planes, describing a fold, apparent dip, rake, three points, on the ground, laying beds flat, how far a fault slid, beside a big fault, would it slip, Mohr's circle, shear zone, could it slide, and the words
+- **Tools:** stereonet, converting a list, core angles, core with no line, planning a hole, two planes, describing a fold, apparent dip, rake, three points, on the ground, laying beds flat, how far a fault slid, beside a big fault, would it slip, Mohr's circle, shear zone, could it slide, and the words. Notable places covers Saskatchewan, Canada and the world
 
 Live at **[raiwet.ca/guides/structure](https://raiwet.ca/guides/structure/)**.
 
@@ -16,6 +16,7 @@ Live at **[raiwet.ca/guides/structure](https://raiwet.ca/guides/structure/)**.
 | `docs/structure/assets/css/style.css` | This tool's own styles, and the drawings' colours |
 | `docs/assets/js/geometry.js` | The maths of planes, lines and core. Shared with the Drill Planning and Targeting Guide |
 | `docs/structure/assets/js/forces.js` | Stress, strain, friction, slip, and rock faces: the sums that aren't only about directions |
+| `docs/structure/assets/js/places.js` | Places in Saskatchewan, Canada and the world, and what each teaches. `docs/assets/js/cases.js`, shared by the guides, turns them into lessons, problems and a tool |
 | `docs/structure/assets/js/facts.js` | What's looked up: fold names, fault rocks, map symbols, Saskatchewan's structures, and the words |
 | `docs/structure/assets/js/figures.js` | The drawings: block, stereonet, core, drill hole, folds, faults, shear zones and more |
 | `docs/structure/assets/js/lessons.js` | The lessons, in order. To add or change one, start here |
@@ -62,6 +63,12 @@ Looked up on 2026-12-25, unless it says otherwise.
 - **Bendigo's saddle reefs, joints, boudins and the rest** are standard, from general knowledge.
 
 **Look up now and then:** declination (each January), and whether anything new has been published on Santoy.
+
+### Canada and the world
+
+- **Bingham Canyon, 2013:** the [Utah Geological Survey](https://geology.utah.gov/map-pub/survey-notes/bingham-canyon-manefay-landslides/), and Dave Petley's Landslide Blog. **Malpasset, 1959:** [Duffaut and Larouzée, 2018](https://doi.org/10.1144/qjegh2018-186).
+- **Offsets:** about 480 km on the Denali Fault (Waldien and others, 2021), and over 400 km on the Tintina Fault (Finley, University of Victoria).
+- **From general knowledge, not one source:** the other slip rates, thrust distances, dates and deaths. They're the usual rounded figures.
 
 ## What it keeps
 

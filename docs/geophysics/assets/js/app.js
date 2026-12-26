@@ -306,6 +306,8 @@
 				return [result(left ? `${all.length - left} of ${all.length} done` : 'All done', left ? '' : 'Keep a copy with the report.'), ...Facts.CHECKS.map(([when, list]) => el('div', {}, el('h3', { textContent: when }), ...list.map(text => el('label', { className: 'check' }, el('input', { type: 'checkbox', checked: done.includes(text), onchange() { const now = new Set(typed('checked', [])); if (this.checked) now.add(text); else now.delete(text); data.typed.checked = [...now]; keep(); showAnswer(); } }), ' ', el('span', { textContent: text }))))), el('div', { className: 'row' }, el('button', { type: 'button', textContent: 'Clear', onclick() { data.typed.checked = []; keep(); showAnswer(); } }))];
 			} },
 
+		cases: Places.tool({ el, box, result, problem, typed, select }),
+
 		terms: { name: 'Glossary', about: 'Terms used in geophysics, with a note on each.', fields: () => [box('terms-find', 'Look for', 'aliasing, skin depth, stack…', 'search'), select('terms-group', 'Or pick a subject', [...Facts.GROUPS.map(name => [name, name]), ['all', 'All of them']])],
 			answer() {
 				const find = String(typed('terms-find')).trim().toLowerCase(), group = typed('terms-group') || Facts.GROUPS[0], has = one => one.name.toLowerCase().includes(find), all = Facts.TERMS.filter(one => find ? `${one.name} ${one.means} ${one.note}`.toLowerCase().includes(find) : group === 'all' || one.group === group).sort((a, b) => (find ? has(b) - has(a) : 0) || a.name.localeCompare(b.name));

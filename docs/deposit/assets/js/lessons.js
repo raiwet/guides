@@ -473,6 +473,44 @@ const Lessons = (function () {
 				{ text: 'Most of this is found with <b>wells, logs and seismic</b>, not hammers. Old oil and gas wells already went through it. Their logs, core and tests are public, and the core is kept in Regina.' },
 			], check: { ask: 'You’re after lithium, potash and helium. What’s the cheapest first step for all three?', choices: [['Reading old well logs, core and tests', true, 'Thousands of holes already went through those layers.'], ['Drilling a new well', false, 'That’s the most expensive.'], ['Walking the fields', false, 'It’s all a kilometre or more down.'], ['Sampling soil', false, 'Nothing gets up through that much rock.']] }, practice: ['homewhere', 'name'], tool: 'home' },
 		] },
+		{ title: 'Canada and the world', lessons: [
+			{ id: 'shieldcamps', title: 'Mining camps of the Shield', about: 'Gold, nickel, zinc and silver, from Sudbury to Flin Flon', parts: [
+				{ text: 'Canada’s mining industry grew up on the Shield, and mostly by chance: railways cut through it, and people looked at the rock.' },
+				{ explore: 'cases_shieldcamps', start: { which: 'Timmins' } },
+				{ text: '<b>Camps cluster.</b> The same faults, volcanoes or magma made many deposits together. That’s why most new ore is found beside old mines, and why old camps are still explored with deeper holes.' },
+				{ text: '<b>People cluster too.</b> Money and prospectors from Cobalt’s silver went to Timmins, then Kirkland Lake, Noranda and Red Lake, in about 20 years.' },
+				{ text: 'Shield belts of the same age in Western Australia, Brazil, southern India and West Africa hold the same kinds of deposit. Saskatchewan’s are about 800 million years younger, but follow the same patterns.' },
+			], check: { ask: 'Why is it often better to explore near an old mine?', choices: [['Whatever concentrated the metal worked over a wide area', true, 'And there are roads, data and drill core.'], ['Old mines always leave ore behind', false, 'Some do. That isn’t the main reason.'], ['The rules are looser', false, 'They’re the same.']] }, practice: ['cases-shieldcamps'], tool: 'cases' },
+			{ id: 'westdeposits', title: 'Deposits of the West', about: 'British Columbia and Yukon', parts: [
+				{ text: 'The Cordillera’s ore is mostly <b>under 220 million years old</b>, and goes with the volcanoes and granites of island arcs. That’s why it has porphyry copper, as Chile and Indonesia do, and the Shield has hardly any.' },
+				{ explore: 'cases_westdeposits', start: { which: 'Highland Valley' } },
+				{ text: 'The <b>Golden Triangle</b>, inland from Stewart, has epithermal gold, porphyries and a sea floor deposit in one district. Shrinking glaciers are uncovering rock that nobody has seen before.' },
+				{ text: '<b>Sullivan</b> is the exception. It’s 1.47 billion years old, from a rift in the old continent, long before there was a coast there.' },
+				{ text: '<b>Yukon’s Klondike</b> wasn’t covered by ice, so its gold gravels survived. Placers in the rest of Canada mostly didn’t.' },
+			], check: { ask: 'Why does B.C. have large porphyry copper deposits, and Ontario almost none?', choices: [['B.C. is made of young volcanic arcs, not worn down too far', true, 'Porphyries form a few kilometres down, so in old rock they’ve usually been eroded.'], ['Ontario has no copper', false, 'It has plenty, in other kinds of deposit.'], ['B.C. is wetter', false, 'Climate didn’t make them.']] }, practice: ['cases-westdeposits'], tool: 'cases' },
+			{ id: 'eastdeposits', title: 'The East and the North', about: 'New Brunswick, Labrador and the Arctic', parts: [
+				{ text: 'The Atlantic provinces, Labrador and the territories have fewer mines, but some of the best examples of their kind.' },
+				{ explore: 'cases_eastdeposits', start: { which: 'Voisey’s Bay' } },
+				{ text: 'In the North, <b>distance decides</b>. A deposit needs a high grade, a high value or a port nearby. Diamonds can go out by plane. Mary River’s iron needs no mill. Many good zinc deposits still wait for a road.' },
+				{ text: 'Today’s mines there are built through agreements with Inuit and First Nations, who own or govern much of the land, and hold jobs, royalties and a say in how it’s done.' },
+				{ text: 'Bathurst has close relatives in <b>Spain and Portugal’s</b> Iberian Pyrite Belt and Tasmania. Labrador’s iron has them around Lake Superior, in Brazil and in Western Australia.' },
+			], check: { ask: 'Two zinc deposits have the same tonnes and grade. One’s in New Brunswick and one’s on an Arctic island. Which is more likely ore?', choices: [['The one in New Brunswick', true, 'Roads, power and a port cut the cost.'], ['The Arctic one', false, 'Only if something offsets the cost.'], ['They’re the same', false, 'The metal is. The profit isn’t.']] }, practice: ['cases-eastdeposits'], tool: 'cases' },
+			{ id: 'giants', title: 'World giants', about: 'Eight that set the standard', parts: [
+				{ text: 'A few deposits are so large that they supply much of the world, and their kinds are named after them.' },
+				{ explore: 'cases_giants', start: { which: 'Witwatersrand' } },
+				{ text: '<b>They’re not simply bigger.</b> Usually several things went right at once: a great deal of magma or fluid, a very good trap, and enough time. At Escondida it was a big porphyry, then the right climate, for millions of years.' },
+				{ text: '<b>Supply is concentrated.</b> Most platinum is from South Africa, most cobalt from the D.R. Congo, and most rare earths from China. That’s why governments list critical minerals. Canada’s part is potash, uranium and nickel.' },
+				{ text: 'No one has found another Witwatersrand. It may need air without oxygen, so that pyrite and uranium minerals could roll along in rivers. That ended about 2.4 billion years ago.' },
+			], check: { ask: 'Why aren’t there young gold-uranium conglomerates like the Witwatersrand’s?', choices: [['With oxygen in the air, uranium minerals dissolve in rivers', true, 'So they can’t settle as grains any more.'], ['There are no more rivers', false, 'There are plenty.'], ['Gold ran out', false, 'Placers still form today.']] }, practice: ['cases-giants'], tool: 'cases' },
+			{ id: 'minefail', title: 'When mines go wrong', about: 'Tailings, floods and explosions', parts: [
+				{ text: 'Every mine deals with geology it didn’t choose. Most disasters came from something known, or knowable, about the <b>ground or water</b>.' },
+				{ explore: 'cases_minefail', start: { which: 'Mount Polley' } },
+				{ text: '<b>Tailings</b> are ground rock left after the metal’s taken out. For most mines, they’re over 95% of what’s milled. Kept wet and loose, they can turn to liquid.' },
+				{ list: ['<b>Safest:</b> squeeze out the water and stack them dry, or put them back underground', '<b>Riskiest:</b> build the dam upward on top of the tailings themselves'] },
+				{ text: 'In Saskatchewan, the threat is <b>water from above</b>. Potash mines leave thick salt overhead, and the Athabasca’s mines freeze the ground.' },
+				{ text: '<b>If you’re the one logging the holes, write down the weak layer.</b> At Mount Polley, it was there to be found.' },
+			], check: { ask: 'You’re drilling the site for a tailings dam, and find 2 m of soft, layered clay under the till. What do you do?', choices: [['Report it clearly, and map how far it goes', true, 'A layer like that let Mount Polley’s dam slide.'], ['Leave it out, since it’s thin', false, 'A thin layer is enough.'], ['Assume the weight will strengthen it', false, 'It may, slowly, or it may fail first.']] }, practice: ['cases-minefail'], tool: 'cases' },
+		] },
 		{ title: 'Evaluation and targeting', lessons: [
 			{ id: 'worth', title: 'Grade, tonnage and value', about: 'Size, grade, and everything else', parts: [
 				{ text: 'Size times grade gives you the metal in the ground. A small rich one and a huge poor one can hold the same amount.' },

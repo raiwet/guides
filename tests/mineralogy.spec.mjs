@@ -2,9 +2,9 @@
 import { test, expect } from './.site/tests/kit/common.mjs';
 import { load, guideTests, tab, tool, type, pick } from './.site/tests/kit/guide.mjs';
 
-const DOCS = '../docs/mineralogy', TOOLS = ['slide', 'colours', 'stripes', 'analysis', 'xray', 'cell', 'classes', 'axes', 'contents', 'density', 'together', 'coordination', 'clay', 'zone', 'mode', 'assay', 'count', 'quantify', 'swir', 'thermometer', 'dose', 'indicator', 'methods', 'hazards', 'terms'];
-const made = await load(['minerals', 'structures', 'optics', 'crystals', 'formulas', 'sums', 'facts', 'figures', 'figures-structures', 'practice', 'explorers', 'lessons'], 'Minerals, Structures, Optics, Crystals, Formulas, Sums, Facts, Figures, Practice, Explorers, Lessons', DOCS), { Minerals, Structures, Optics, Crystals, Formulas, Sums, Facts } = made;
-guideTests({ name: 'Mineralogy Guide', docs: DOCS, made, tools: TOOLS, examples: TOOLS.filter(name => !['colours', 'classes', 'coordination', 'methods', 'hazards', 'terms'].includes(name)) });
+const DOCS = '../docs/mineralogy', TOOLS = ['slide', 'colours', 'stripes', 'analysis', 'xray', 'cell', 'classes', 'axes', 'contents', 'density', 'together', 'coordination', 'clay', 'zone', 'mode', 'assay', 'count', 'quantify', 'swir', 'thermometer', 'dose', 'indicator', 'methods', 'hazards', 'cases', 'terms'];
+const made = await load(['../../../assets/js/cases', 'places', 'minerals', 'structures', 'optics', 'crystals', 'formulas', 'sums', 'facts', 'figures', 'figures-structures', 'practice', 'explorers', 'lessons'], 'Minerals, Structures, Optics, Crystals, Formulas, Sums, Facts, Figures, Practice, Explorers, Lessons', DOCS), { Minerals, Structures, Optics, Crystals, Formulas, Sums, Facts } = made;
+guideTests({ name: 'Mineralogy Guide', docs: DOCS, made, tools: TOOLS, examples: TOOLS.filter(name => !['colours', 'classes', 'coordination', 'methods', 'hazards', 'cases', 'terms'].includes(name)) });
 const plain = made => JSON.parse(JSON.stringify(made));
 
 // ── Against published numbers ────────────────
@@ -303,4 +303,12 @@ test('the newer tools answer', async ({ page }) => {
 	await tool(page, 'thermometer'); await page.fill('#box-thermo-ppm', '10'); await expect(result).toHaveText('About 745°C'); await page.selectOption('#box-thermo-which', 'hornblende'); await page.fill('#box-thermo-al', '1.5'); await expect(result).toHaveText('About 3.2 kilobars');
 	await tool(page, 'dose'); await type(page, { 'dose-u': '3,000', 'dose-th': 0, 'dose-age': '1,830' }); await expect(result).toHaveText('Metamict');
 	await tool(page, 'terms'); await page.fill('#box-terms-find', 'perthite'); await expect(answer.locator('h3').first()).toHaveText('Perthite');
+});
+
+test('notable places can be looked up', async ({ page }) => {
+	await page.goto('./'); await tool(page, 'cases');
+	const answer = page.locator('#tool-answer'); await expect(answer.locator('.case')).toHaveCount(31);
+	await page.selectOption('#box-cases-region', 'Canada'); await expect(answer.locator('.case')).toHaveCount(16);
+	await page.selectOption('#box-cases-region', ''); await page.fill('#box-cases-find', 'Bancroft'); await expect(answer.locator('h3').first()).toHaveText('Bancroft');
+	await page.fill('#box-cases-find', 'zzz'); await expect(answer).toContainText('No place here matches');
 });

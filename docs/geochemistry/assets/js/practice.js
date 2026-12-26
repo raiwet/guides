@@ -390,6 +390,39 @@ const Practice = (function () {
 			['A soil grid over a target found nothing. What have you shown?', 'That this method, here, didn’t see it', [['There’s no ore', 'It could be under clay, or too deep.'], ['The target was silly', 'You don’t know that yet.'], ['Soil never works', 'It works in plenty of places.']], 'Ask if it could have worked: what cover, and how deep?'],
 			['Every sample from 14 June is high in molybdenum. What do you do?', 'Ask the lab about that batch', [['Stake that day’s ground', 'Check first if it’s even all in one place.'], ['Average it with May', 'That spreads the problem.'], ['Take them out', 'Not before you know why.']], 'And look at the blanks from that day.'],
 		]) },
+		// Canada and the world: half are about a place, from places.js, and half are these
+		...Places.problems({
+			tillworld: ['Tracing till', [
+				['Which way do you go to find the source of a boulder train?', 'Up-ice, to where it starts', [['Down-ice, to where it fades', 'That’s the far end.'], ['Downhill', 'Ice can carry rock uphill.'], ['To the largest boulder', 'Size alone doesn’t point the way.']], 'The trail begins at the source, and thins out from it.'],
+				['In northern Quebec’s Clay Belt, why not sample the soil?', 'It formed on lake clay, not on the till or rock', [['It’s frozen', 'There’s no permafrost that far south.'], ['It’s radioactive', 'It isn’t.'], ['There’s none', 'There is. It just isn’t connected to the bedrock.']], 'Drill through to the till at the base.'],
+				['Which country’s ore boulder of 1908 began modern boulder tracing?', 'Finland', [['Chile', 'Its deserts had no ice sheets.'], ['Australia', 'It had no recent ice sheets.'], ['Egypt', 'It was never glaciated in the ice ages.']], 'It led to Outokumpu.'],
+			]],
+			nationwide: ['National surveys', [
+				['Why are lakes used in the Shield, and streams in the mountains?', 'It’s what each landscape has', [['Lakes are cleaner', 'It isn’t about being clean.'], ['Mountains have no lakes', 'They have some, but streams are better there.'], ['The law says so', 'It’s a choice of method.']], 'Use whatever collects sediment from a known area.'],
+				['What’s the first thing to check before joining two surveys?', 'How each was sampled and analyzed', [['Which is newer', 'Newer isn’t always closer to right.'], ['The colours on the maps', 'Those are only a choice.'], ['Who paid for it', 'Useful to know, but not first.']], 'Different digestions and size fractions give different numbers.'],
+				['Why measure a country’s natural background?', 'To tell pollution, and ore, from what’s normal', [['To set the price of metals', 'Markets do that.'], ['To predict earthquakes', 'It can’t.'], ['To find who owns the land', 'That’s in land records.']], 'Some places are naturally high in arsenic or lead.'],
+			]],
+			soilsuccess: ['Soils and streams', [
+				['Why did soil work so well in central Yukon?', 'Ice never scraped it, so it sits on its source', [['The soil is very thick', 'It’s fairly thin.'], ['The gold is in the plants', 'It’s in the soil.'], ['It rains a lot', 'It’s quite dry.']], 'Elsewhere in Canada, soil is mostly on transported till.'],
+				['In steep, wet mountains, what do you sample first?', 'Stream sediment', [['Lake sediment', 'There are few lakes.'], ['Deep till', 'There’s little.'], ['Salt crusts', 'Those are for deserts.']], 'Each sample stands for everything upstream.'],
+				['Copper in desert soil is low over a rich deposit. Why?', 'Weathering carried it down', [['The assay was wrong', 'It’s common, and real.'], ['Copper evaporates', 'It doesn’t.'], ['Wind covered it', 'Sometimes, but leaching happens even without cover.']], 'It collects near the water table, as an enriched blanket.'],
+			]],
+			lavaworld: ['Old volcanic rocks', [
+				['What’s komatiite?', 'A very hot, magnesium-rich lava, almost all of it ancient', [['A silica-rich lava', 'That’s rhyolite.'], ['A glacial deposit', 'It’s volcanic.'], ['An iron ore', 'It can hold nickel, not iron ore.']], 'It’s named for the Komati River, in South Africa.'],
+				['Lava near nickel ore is missing platinum metals. Why?', 'Sulphide took them', [['They burned off', 'They don’t.'], ['They were never there', 'The nearby barren lava has them.'], ['Ice removed them', 'The lava is billions of years old.']], 'They go into sulphide far more than into lava.'],
+				['Which elements would you use on a badly altered old lava?', 'Titanium, zirconium and yttrium', [['Sodium and potassium', 'Those move the most.'], ['Silica alone', 'Alteration often adds or removes it.'], ['Copper and zinc', 'Those are what fluids carried.']], 'They hardly move, even when the rest does.'],
+			]],
+			contamination: ['Metals in water', [
+				['Why was roasting used at Giant Mine?', 'The gold was locked in arsenopyrite', [['To make arsenic to sell', 'Some was sold, but that wasn’t the aim.'], ['To dry the ore', 'It was to break down the sulphide.'], ['To heat the town', 'The heat was only used up in the roasting.']], 'It freed the gold, and gave off arsenic trioxide.'],
+				['What form of mercury builds up in fish?', 'Methylmercury', [['Liquid mercury', 'It’s poorly absorbed when swallowed.'], ['Cinnabar', 'It’s hardly soluble.'], ['Mercury vapour', 'That’s a danger in air.']], 'Microbes make it, in mud without oxygen.'],
+				['What stops acid drainage best?', 'Keeping air or water away from the pyrite', [['Adding more rock', 'Not unless it seals or neutralizes it.'], ['Waiting a year', 'It can last for centuries.'], ['Painting it', 'Not at this scale.']], 'Covers and flooding do it. Treatment only cleans what comes out.'],
+			]],
+			isotopeworld: ['Clues in small numbers', [
+				['What did the iridium at Gubbio suggest?', 'An asteroid had hit', [['A nearby gold mine', 'Iridium isn’t a sign of that.'], ['A lab mistake', 'They checked, and found it on other continents.'], ['A change in sea level', 'That wouldn’t bring iridium.']], 'It’s rare in the crust, and common in asteroids.'],
+				['Why can’t a natural reactor like Oklo start today?', 'Too little uranium-235 is left', [['There’s no uranium', 'There’s plenty.'], ['The ground’s too cold', 'Heat isn’t what starts it.'], ['Water is gone', 'It’s still there.']], 'It decays faster than uranium-238. Two billion years ago it was over 3%.'],
+				['What proved there was no gold deposit at Busang?', 'Independent holes beside the old ones', [['The share price fell', 'That followed.'], ['A satellite image', 'It can’t show grade.'], ['The company said so', 'It denied it at first.']], 'They found only traces.'],
+			]],
+		}),
 		{ id: 'words', name: 'What’s the word?', lesson: 'words', make(random) { const { group } = anyOf(random, Facts.TERMS), same = Facts.TERMS.filter(one => one.group === group), { item, ...made } = which(random, same, { ask: ({ means }) => `What’s the word for this? ${means}.`, why: ({ name, means }) => `${name}: ${means.replace(/^./, first => first.toLowerCase())}.`, worked: ({ name, note }) => `${name}. ${note}` }); return made; } },
 	];
 	return { KINDS, sub };

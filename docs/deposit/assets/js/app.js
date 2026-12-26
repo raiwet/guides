@@ -219,6 +219,8 @@
 		home: { name: 'Saskatchewan deposits', about: 'The province’s known deposits: where they are, what they are, and what’s going on there.', fields: () => [pick('home-name', 'Deposit', byName(Facts.HOME).map(({ name }) => [name, name]), 'McArthur River')],
 			answer() { const { name, where, what, now, deposit } = Facts.HOME.find(one => one.name === typed('home-name', 'McArthur River')) ?? Facts.HOME[0]; return [card(name, paragraph(find(deposit).name, 'family'), paragraph(`${capital(what)}.`), figure({ map: { spots: Facts.HOME, picked: name } }), paragraph('The dots are only roughly in place.', 'muted key-note'), facts([['Where', where], ['Now', now]]), row(toDeposit(find(deposit)))), note('Checked in December 2026. Mines open, close and change hands, so look up the latest.')]; } },
 
+		cases: Places.tool({ el, box, result, problem, typed: parts.typed, select: pick }),
+
 		terms: { name: 'Glossary', about: 'What the words about ore deposits mean, in plain language.', fields: () => [box('term-find', 'Look for', 'gossan, stockwork, manto…', 'search'), pick('term-group', 'Or pick a subject', [...Facts.GROUPS.map(name => [name, name]), ['all', 'All of them']])],
 			answer() {
 				const find = String(typed('term-find', '')).trim().toLowerCase(), group = typed('term-group') || Facts.GROUPS[0], all = Facts.TERMS.filter(one => find ? `${one.name} ${one.means} ${one.note}`.toLowerCase().includes(find) : group === 'all' || one.group === group).sort((a, b) => find ? b.name.toLowerCase().includes(find) - a.name.toLowerCase().includes(find) || a.name.localeCompare(b.name) : a.name.localeCompare(b.name));

@@ -74,4 +74,8 @@ main.tool { --ink: #1f1a14; --gamma: #2e8b3d; --density: #c03028; --neutron: #25
 .survey-score { padding: 0 0.6rem; border-radius: 12px; background: var(--pill-bg); font-size: 0.8rem; font-weight: 600; line-height: 24px; }
 .survey-weak h3 { color: var(--text-muted); }
 
+/* Notable places (cases.js) */
+.case { padding: 0.9rem 0; border-top: 1px solid var(--pill-bg); }
+.case h3 { margin: 0; }
+.case p { margin: 0.3rem 0 0; }
 }

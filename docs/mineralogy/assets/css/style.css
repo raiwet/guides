@@ -108,4 +108,8 @@
 .candidate-wrong { color: var(--second); }
 .paint { height: 64px; border-radius: 14px; }
 
+/* Notable places (cases.js) */
+.case { padding: 0.9rem 0; border-top: 1px solid var(--pill-bg); }
+.case h3 { margin: 0; }
+.case p { margin: 0.3rem 0 0; }
 }

@@ -15,6 +15,7 @@ const Explorers = (function () {
 	const along = (from, to, count, reads) => Array.from({ length: count + 1 }, (_, i) => from + (to - from) * i / count).map(x => [x, reads(x)]);
 
 	return {
+		...Places.explorers,  // one for each lesson under Canada and the world (cases.js)
 		contrast: { controls: [{ id: 'what', name: 'Property', options: Object.entries(PROPERTIES).map(([id, [name]]) => [id, name.replace('Magnetic susceptibility', 'Magnetism')]) }], show({ what }) {
 			return { figures: [{ ranges: { isLog: what !== 'density' && what !== 'velocity', unit: PROPERTIES[what][1], rows: COMPARED.map(rockOf).map(rock => ({ name: rock.name.replace(' or zinc', ''), from: rock[what][0], to: rock[what][1], picked: true })) } }], words: { density: 'Rock hardly varies: <b>most is between 2.5 and 3</b>. Massive sulphide and iron stand out, and so does salt, by being light.', magnetic: 'This one spans <b>a million times</b>. It’s nearly all down to how much magnetite or pyrrhotite there is.', resistivity: 'An even bigger spread. But look: <b>graphite and sulphide overlap</b>. That’s the classic trap.', velocity: 'Hard rock is fast, and soil is slow. <b>Ore hardly stands out</b>, so seismic is for layers.' }[what] };
 		} },

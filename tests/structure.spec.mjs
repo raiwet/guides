@@ -2,8 +2,8 @@
 import { test, expect } from './.site/tests/kit/common.mjs';
 import { load, guideTests, tab, tool, type } from './.site/tests/kit/guide.mjs';
 
-const DOCS = '../docs/structure', TOOLS = ['stereonet', 'convert', 'core', 'rings', 'plan', 'planes', 'limbs', 'apparent', 'rake', 'points', 'ground', 'untilt', 'slip', 'riedel', 'stress', 'mohr', 'shear', 'slope', 'terms'];
-const made = await load(['../../../assets/js/geometry', 'forces', 'facts', 'figures', 'practice', 'explorers', 'lessons'], 'Geometry, Forces, Facts, Figures, Practice, Explorers, Lessons', DOCS), { Geometry, Forces, Facts, Figures, Practice, Explorers } = made;
+const DOCS = '../docs/structure', TOOLS = ['stereonet', 'convert', 'core', 'rings', 'plan', 'planes', 'limbs', 'apparent', 'rake', 'points', 'ground', 'untilt', 'slip', 'riedel', 'stress', 'mohr', 'shear', 'slope', 'cases', 'terms'];
+const made = await load(['../../../assets/js/cases', 'places', '../../../assets/js/geometry', 'forces', 'facts', 'figures', 'practice', 'explorers', 'lessons'], 'Geometry, Forces, Facts, Figures, Practice, Explorers, Lessons', DOCS), { Geometry, Forces, Facts, Figures, Practice, Explorers } = made;
 guideTests({ name: 'Structure Guide', docs: DOCS, made, tools: TOOLS, examples: ['convert', 'rings', 'limbs', 'ground', 'untilt', 'slip', 'riedel', 'stress', 'mohr', 'shear', 'slope'] });
 const line = (trend, plunge) => ({ trend, plunge }), plane = (strike, dip) => ({ strike, dip });
 const apart = (a, b) => Geometry.angleBetween(Geometry.lineVector(a), Geometry.lineVector(b));
@@ -307,4 +307,12 @@ test('the newer tools answer', async ({ page }) => {
 	await tool(page, 'core'); await type(page, { 'hole-trend': 0, 'hole-plunge': 90, alpha: 45, beta: 0, gamma: 90 }); await says('The line on it points 00 → '); await tool(page, 'apparent'); await type(page, { 'bed-direction': 0, 'bed-dip': 20, section: 90, 'section-times': 10 }); await says('draw it at 75°');
 	await tool(page, 'stereonet'); await page.click('text=Paste a list'); await page.fill('#net-paste', '200 60\n205 63\n198 58\n210 61\n203 66'); await page.click('#net-paste-add'); await says('good to about 5° either way'); await pick('net-crowd', 'yes'); await expect(page.locator('.net-crowd').first()).toBeAttached();
 	await tool(page, 'points'); await type(page, { 'A-east': '512,000', 'A-north': '5,592,000', 'A-elevation': '400', 'B-east': '512,100', 'B-north': '5,592,000', 'B-elevation': '300', 'C-east': '512,000', 'C-north': '5,592,050', 'C-elevation': '400' }); await says('000/45 E');
+});
+
+test('notable places can be looked up', async ({ page }) => {
+	await page.goto('./'); await tool(page, 'cases');
+	const answer = page.locator('#tool-answer'); await expect(answer.locator('.case')).toHaveCount(35);
+	await page.selectOption('#box-cases-region', 'Canada'); await expect(answer.locator('.case')).toHaveCount(15);
+	await page.selectOption('#box-cases-region', ''); await page.fill('#box-cases-find', 'Lewis Thrust'); await expect(answer.locator('h3').first()).toHaveText('Lewis Thrust');
+	await page.fill('#box-cases-find', 'zzz'); await expect(answer).toContainText('No place here matches');
 });

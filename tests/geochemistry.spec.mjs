@@ -2,9 +2,9 @@
 import { test, expect } from './.site/tests/kit/common.mjs';
 import { load, guideTests, tab, tool, type, pick } from './.site/tests/kit/guide.mjs';
 
-const DOCS = '../docs/geochemistry', TOOLS = ['intercepts', 'convert', 'rock', 'pattern', 'enrich', 'alteration', 'molar', 'gains', 'clays', 'sulphur', 'salt', 'checks', 'background', 'level', 'together', 'catchment', 'grains', 'equivalent', 'tenor', 'brine', 'terms'];
-const made = await load(['elements', 'chemistry', 'sums', 'facts', 'figures', 'practice', 'explorers', 'lessons'], 'Elements, Chemistry, Sums, Facts, Figures, Practice, Explorers, Lessons', DOCS), { Elements, Chemistry, Sums, Facts, Figures, Practice, Explorers } = made;
-guideTests({ name: 'Geochemistry Guide', docs: DOCS, made, tools: TOOLS, examples: TOOLS.filter(name => name !== 'convert' && name !== 'terms') });
+const DOCS = '../docs/geochemistry', TOOLS = ['intercepts', 'convert', 'rock', 'pattern', 'enrich', 'alteration', 'molar', 'gains', 'clays', 'sulphur', 'salt', 'checks', 'background', 'level', 'together', 'catchment', 'grains', 'equivalent', 'tenor', 'brine', 'cases', 'terms'];
+const made = await load(['../../../assets/js/cases', 'places', 'elements', 'chemistry', 'sums', 'facts', 'figures', 'practice', 'explorers', 'lessons'], 'Elements, Chemistry, Sums, Facts, Figures, Practice, Explorers, Lessons', DOCS), { Elements, Chemistry, Sums, Facts, Figures, Practice, Explorers } = made;
+guideTests({ name: 'Geochemistry Guide', docs: DOCS, made, tools: TOOLS, examples: TOOLS.filter(name => !['convert', 'cases', 'terms'].includes(name)) });
 const plain = made => JSON.parse(JSON.stringify(made));
 const dice = seed => () => (seed = seed * 48271 % 2147483647) / 2147483647;
 
@@ -279,4 +279,12 @@ test('surveys: levelling, creeks, gold grains and gangs', async ({ page }) => {
 	await expect(answer).toContainText('The biggest pattern is');
 	await tool(page, 'terms'); await page.fill('#box-terms-find', 'tenor');
 	await expect(answer.locator('h3').first()).toHaveText('Tenor');
+});
+
+test('notable places can be looked up', async ({ page }) => {
+	await page.goto('./'); await tool(page, 'cases');
+	const answer = page.locator('#tool-answer'); await expect(answer.locator('.case')).toHaveCount(31);
+	await page.selectOption('#box-cases-region', 'Canada'); await expect(answer.locator('.case')).toHaveCount(12);
+	await page.selectOption('#box-cases-region', ''); await page.fill('#box-cases-find', 'Casa Berardi'); await expect(answer.locator('h3').first()).toHaveText('Casa Berardi');
+	await page.fill('#box-cases-find', 'zzz'); await expect(answer).toContainText('No place here matches');
 });

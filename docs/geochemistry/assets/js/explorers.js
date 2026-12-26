@@ -9,6 +9,7 @@ const Explorers = (function () {
 	const EVEN = [0.4, -1.2, 0.9, -0.1, 1.6, -0.6, -1.7, 0.2, 1.2, -0.4, 0.6, -0.9];
 
 	return {
+		...Places.explorers,  // one for each lesson under Canada and the world (cases.js)
 		units: { controls: [{ id: 'power', name: 'How much gold', from: -3, to: 4, step: 0.25, show: value => `${say(10 ** value)} ppm` }], show({ power }) {
 			const ppm = 10 ** power;
 			return { figures: [{ scale: { power } }], words: `<b>${say(ppm)} ppm</b> is ${say(ppm)} g/t, ${say(ppm * 1000)} ppb, or ${say(ppm / 1e4)}%. In a tonne of rock, that’s ${ppm >= 1000 ? `${say(ppm / 1000)} kg` : `${say(ppm)} g`}.` };

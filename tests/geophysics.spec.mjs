@@ -2,9 +2,9 @@
 import { test, expect } from './.site/tests/kit/common.mjs';
 import { load, guideTests, tab, tool, type, pick } from './.site/tests/kit/guide.mjs';
 
-const DOCS = '../docs/geophysics', TOOLS = ['choose', 'body', 'rocks', 'seismic', 'logs', 'lag', 'gravity', 'profile', 'lines', 'array', 'emdepth', 'conductor', 'radar', 'ratios', 'probe', 'refraction', 'stiffness', 'avo', 'water', 'imagedip', 'tools', 'province', 'checklist', 'terms'];
-const made = await load(['properties', 'physics', 'sums', 'facts', 'figures', 'practice', 'explorers', 'lessons'], 'Properties, Physics, Sums, Facts, Figures, Practice, Explorers, Lessons', DOCS), { Properties, Physics, Sums, Facts } = made;
-guideTests({ name: 'Geophysics Guide', docs: DOCS, made, tools: TOOLS, examples: TOOLS.filter(name => !['rocks', 'tools', 'province', 'checklist', 'terms'].includes(name)) });
+const DOCS = '../docs/geophysics', TOOLS = ['choose', 'body', 'rocks', 'seismic', 'logs', 'lag', 'gravity', 'profile', 'lines', 'array', 'emdepth', 'conductor', 'radar', 'ratios', 'probe', 'refraction', 'stiffness', 'avo', 'water', 'imagedip', 'tools', 'province', 'checklist', 'cases', 'terms'];
+const made = await load(['../../../assets/js/cases', 'places', 'properties', 'physics', 'sums', 'facts', 'figures', 'practice', 'explorers', 'lessons'], 'Properties, Physics, Sums, Facts, Figures, Practice, Explorers, Lessons', DOCS), { Properties, Physics, Sums, Facts } = made;
+guideTests({ name: 'Geophysics Guide', docs: DOCS, made, tools: TOOLS, examples: TOOLS.filter(name => !['rocks', 'tools', 'province', 'checklist', 'cases', 'terms'].includes(name)) });
 
 // ── Against published numbers ────────────────
 // Schlumberger's and Crain's tables, the Kansas Geological Survey, and the Saskatchewan Geological Survey
@@ -181,4 +181,12 @@ test('the newer tools answer', async ({ page }) => {
 	await tool(page, 'probe'); await type(page, { 'probe-rows': '1 200000\n2 200000', 'probe-dead': 4, 'probe-factor': '20,000' }); await expect(answer).toContainText('nearly blind');
 	await tool(page, 'checklist'); await page.locator('#tool-answer input').first().check(); await expect(result).toContainText('1 of'); await page.reload(); await expect(result).toContainText('1 of');
 	await tool(page, 'terms'); await page.fill('#box-terms-find', 'skin depth'); await expect(answer.locator('h3').first()).toHaveText('Skin depth');
+});
+
+test('notable places can be looked up', async ({ page }) => {
+	await page.goto('./'); await tool(page, 'cases');
+	const answer = page.locator('#tool-answer'); await expect(answer.locator('.case')).toHaveCount(26);
+	await page.selectOption('#box-cases-region', 'Canada'); await expect(answer.locator('.case')).toHaveCount(9);
+	await page.selectOption('#box-cases-region', ''); await page.fill('#box-cases-find', 'Lalor'); await expect(answer.locator('h3').first()).toHaveText('Lalor');
+	await page.fill('#box-cases-find', 'zzz'); await expect(answer).toContainText('No place here matches');
 });

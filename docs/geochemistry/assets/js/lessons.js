@@ -526,6 +526,52 @@ const Lessons = (function () {
 				{ text: 'Lay it over the geology and the glacial map. Most anomalies are a rock type you already knew about. The one that isn’t is yours.' },
 			], check: { ask: 'One huge number makes the rest of the map all one colour. What’s the fix?', choices: [['Colour by percentiles', true, 'Then the top few stand out, however big they are.'], ['Delete the big one', false, 'It might be the best sample you’ll ever take.'], ['Use more colours', false, 'They’d all still be used up by the one.'], ['Contour it', false, 'You’d get one bull’s-eye.']] }, practice: ['mapping'] },
 		] },
+		{ title: 'Canada and the world', lessons: [
+			{ id: 'tillworld', title: 'Tracing glacial till', about: 'Finland, Quebec and the diamond rush', parts: [
+				{ text: 'Canada, Finland and Sweden wrote the methods for finding ore under ice-laid cover, because they had to. The idea is simple: ice carries a trail, and you walk it backward.' },
+				{ explore: 'cases_tillworld', start: { which: 'Lac de Gras' } },
+				{ text: 'The diamond trail in the N.W.T. began with samples spread over a huge area. Chuck Fipke and Stewart Blusson narrowed it with <b>better and better grains</b>: garnets with more chromium and less calcium, and with fresher surfaces. The first mine, Ekati, opened in 1998.' },
+				{ heading: 'What changes from place to place' },
+				{ list: ['<b>The ice moved more than once.</b> Under southern Quebec and Ontario, flow turned as the ice shrank, so trails fan out or bend', '<b>Clay over till:</b> in the Clay Belt, soil on top tells you nothing', '<b>No ice at all:</b> central Yukon, most of Australia, Africa and South America. The rules there are for deep weathering'] },
+			], check: { ask: 'Garnet grains from kimberlite get more numerous and less worn as you go northeast. Ice came from the northeast. What next?', choices: [['Keep going until they suddenly stop', true, 'The source is at the up-ice end of the trail.'], ['Drill where they’re most worn', false, 'Worn grains have travelled farthest.'], ['Search to the southwest', false, 'That’s where the ice was going.']] }, practice: ['cases-tillworld'], tool: 'cases' },
+			{ id: 'nationwide', title: 'National surveys', about: 'How whole countries were mapped by chemistry', parts: [
+				{ text: 'Governments sample wide and thin, so that companies and health agencies can look closer. Canada’s began in 1973, and it’s free to download.' },
+				{ explore: 'cases_nationwide', start: { which: 'Canada’s lake and stream survey' } },
+				{ list: ['<b>Lakes in the Shield,</b> where there are thousands and streams are sluggish', '<b>Streams in the mountains,</b> where each one drains a known area', '<b>Till in the Prairies and north,</b> where there’s neither'] },
+				{ text: 'The best thing about them is what was <b>kept</b>. Samples from the 1970s, analyzed for a dozen elements then, have been run again for 50 or more. Lithium and rare earths were in those jars all along.' },
+				{ text: 'Different countries used different methods, so don’t join their numbers without levelling.' },
+			], check: { ask: 'Why can 1970s lake samples help look for lithium today?', choices: [['They were stored, and can be analyzed again', true, 'The sediment hasn’t changed. The instruments have.'], ['Lithium was measured then', false, 'It mostly wasn’t.'], ['Lakes were cleaner', false, 'That isn’t why. Lithium there is natural.']] }, practice: ['cases-nationwide'], tool: 'cases' },
+			{ id: 'soilsuccess', title: 'Soils and streams that found mines', about: 'Yukon, B.C., Nevada and Chile', parts: [
+				{ text: 'The same sample means different things in different landscapes. Ask first: <b>was there ice, how deep is the weathering, and how steep is it?</b>' },
+				{ explore: 'cases_soilsuccess', start: { which: 'White Gold' } },
+				{ text: 'Yukon’s White Gold district had been walked for a century by people looking for the source of the Klondike’s placers. With 2 or 3% outcrop, rocks weren’t enough. <b>Systematic soil sampling</b> on ridges found it in the 2000s, and set off the largest staking rush there in a century.' },
+				{ text: 'In the desert, copper is leached from the top and dropped lower down. So a poor surface can mean a rich blanket. What’s left behind, such as molybdenum, or the kind of rust, gives it away.' },
+				{ text: 'In the tropics, rain takes nearly everything but iron, aluminium and gold. Gold can even look richer at the surface than it is below.' },
+			], check: { ask: 'Soil over a porphyry in Chile’s desert has little copper, but red-brown hematite and some molybdenum. What might it mean?', choices: [['Copper was leached down, and may be enriched below', true, 'Molybdenum stays, and that colour of rust comes from copper sulphides.'], ['There’s no copper', false, 'There may have been, and it moved down.'], ['It’s glacial till', false, 'There were no ice sheets there.']] }, practice: ['cases-soilsuccess'], tool: 'cases' },
+			{ id: 'lavaworld', title: 'Reading old volcanoes', about: 'Noranda, Kidd Creek and Barberton', parts: [
+				{ text: 'Volcanic rocks a few billion years old have lost their shapes, but not their <b>immobile elements</b>. Titanium, zirconium, yttrium, niobium and the rare earths still show where they formed.' },
+				{ explore: 'cases_lavaworld', start: { which: 'Noranda' } },
+				{ text: 'Work in the Abitibi in the 1980s and 90s showed that rhyolites could be sorted by how deep they melted. Shallow, hot ones, with <b>flat rare earth patterns</b>, go with most of the big zinc-copper deposits. The scheme was then used worldwide.' },
+				{ text: 'It doesn’t work everywhere. In younger belts, such as New Brunswick’s Bathurst, large deposits sit with the “wrong” rhyolites. <b>Test a rule on your own belt</b> before trusting it.' },
+				{ text: 'Komatiites, the hottest lavas known, are nearly all over 2.5 billion years old. The mantle has cooled since.' },
+			], check: { ask: 'Two rhyolites in an old belt: one has a steep rare earth pattern, one is flat with high yttrium. Which is better for zinc and copper, by the Abitibi’s rules?', choices: [['The flat one', true, 'It melted at shallow depth, with much heat nearby.'], ['The steep one', false, 'It melted deep, where garnet held back yttrium.'], ['Neither can tell you', false, 'It’s a guide, but a useful one in belts of this age.']] }, practice: ['cases-lavaworld'], tool: 'cases' },
+			{ id: 'contamination', title: 'Geochemistry and health', about: 'Arsenic, mercury and lead', parts: [
+				{ text: 'The chemistry that finds ore also explains some of the worst cases of poisoned water. The questions are the same: <b>what’s in it, what form is it in, and what makes it move?</b>' },
+				{ explore: 'cases_contamination', start: { which: 'Giant Mine' } },
+				{ list: ['<b>Arsenic</b> moves when oxygen runs out, and also when pyrite rusts. In southern Saskatchewan it’s in some wells for the first reason', '<b>Mercury</b> is worst once microbes add carbon to it', '<b>Lead</b> depends on the acidity and minerals in the water', '<b>Uranium</b> moves in water with oxygen and carbonate'] },
+				{ text: 'At Giant, the plan is to freeze the ground around the dust and keep it frozen, until someone finds something permanent. The cleanup is now put at over $4 billion.' },
+				{ text: '<b>Form matters more than amount.</b> The arsenic in arsenopyrite was fairly safe. Roasting made a white powder that dissolves in water.' },
+			], check: { ask: 'Deep wells in a delta have high arsenic and iron, and no oxygen. What released the arsenic?', choices: [['Iron coatings dissolved once the oxygen was gone', true, 'The arsenic had been stuck to them.'], ['A gold mine upstream', false, 'It’s natural, and widespread, in deltas like this.'], ['Chlorine in the water', false, 'There isn’t any in groundwater to speak of.']] }, practice: ['cases-contamination'], tool: 'cases' },
+			{ id: 'isotopeworld', title: 'Discoveries from small numbers', about: 'Oklo, the asteroid and Bre-X', parts: [
+				{ text: 'Some of the largest ideas in geology came from a number that was slightly wrong.' },
+				{ explore: 'cases_isotopeworld', start: { which: 'Oklo' } },
+				{ text: 'At Oklo, the misfit was 0.003%. Someone checked it, instead of rounding it off.' },
+				{ heading: 'Bre-X' },
+				{ text: 'In the mid-1990s, a Calgary company reported one of the largest gold finds ever, at Busang in Indonesia. <b>There was no gold deposit.</b> The clues were there: coarse, rounded grains, no quartz to go with them, whole core crushed with only short pieces kept, and second assays that didn’t repeat. When an independent firm drilled beside the old holes in 1997, it found only traces. Investors lost billions.' },
+				{ text: 'Canada’s rules on reporting, <b>NI 43-101</b>, followed in 2001. The <a href="/guides/qaqc/">QA/QC Guide</a> and the <a href="/guides/reporting/">Reporting Guide</a> cover what’s done now.' },
+				{ text: '<b>A strange number is a question.</b> It’s most often a mistake. Now and then, it’s the most important thing on the sheet.' },
+			], check: { ask: 'Which should have raised a question earliest at Busang?', choices: [['Gold grains that looked like river gold', true, 'Gold in fresh rock isn’t rounded by water.'], ['It was in a jungle', false, 'So are many real deposits.'], ['The company was small', false, 'Small companies make many discoveries.']] }, practice: ['cases-isotopeworld'], tool: 'cases' },
+		] },
 		{ title: 'Saskatchewan and interpretation', lessons: [
 			{ id: 'sandstone', title: 'Sandstone above uranium', about: 'How the Athabasca gives itself away', parts: [
 				{ text: 'The richest uranium in the world sits at the bottom of the Athabasca Basin, under up to 800 m or more of sandstone that’s nearly all quartz. That’s a gift. <b>In such clean rock, anything that came through shows.</b>' },

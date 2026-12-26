@@ -255,6 +255,8 @@
 				const could = rows.filter(row => row[1] === 'Could').length;
 				return [result(could ? 'It could move' : 'Not by these joints', could ? 'By direction alone. How strong, how long and how wet the joints are decides the rest.' : 'That’s not the same as safe. Other joints, water, blasting and frost can all bring rock down.'), table(['How', 'Could it?', 'Why'], rows), figure({ net: { planes: drawn, lines: joints.every(Boolean) && Geometry.intersection(...joints) ? [Geometry.intersection(...joints)] : [] } }), note('Never use this to decide whether a face is safe to work under. That takes a geotechnical engineer.')];
 			} },
+		cases: Places.tool({ el, box, result, problem, typed, select }),
+
 		terms: { name: 'Glossary', about: 'What it means, and why it matters. Search, or pick a subject.', fields: () => [box('terms-find', 'Look for', 'pitch, dextral, boudin…', 'search'), select('terms-group', 'Or pick a subject', [...Facts.GROUPS.map(name => [name, name]), ['all', 'All of them']])],
 			answer() {
 				const wanted = String(typed('terms-find')).trim().toLowerCase(), group = typed('terms-group', Facts.GROUPS[0]), all = Facts.TERMS.filter(one => (wanted || group === 'all' || one.group === group) && (!wanted || `${one.name} ${one.means} ${one.note}`.toLowerCase().includes(wanted))).sort((a, b) => (wanted ? b.name.toLowerCase().includes(wanted) - a.name.toLowerCase().includes(wanted) : 0) || a.name.localeCompare(b.name));

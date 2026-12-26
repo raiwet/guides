@@ -12,6 +12,7 @@ const Explorers = (function () {
 	const SEEN = ['quartz', 'microcline', 'plagioclase', 'biotite', 'muscovite', 'hornblende', 'augite', 'orthopyroxene', 'olivine', 'garnet', 'calcite', 'epidote', 'chlorite', 'kyanite', 'titanite', 'opaque'];
 
 	return {
+		...Places.explorers,  // one for each lesson under Canada and the world (cases.js)
 		twins: { controls: [pick('which', 'Formula', Object.entries(TWINS).map(([id, [recipe]]) => [id, recipe]))], show({ which }) {
 			const [, one, other, words] = TWINS[which], rows = [one, other].map(handOf);
 			return { figures: [{ bars: { unit: ' g/cm³', most: 5.5, rows: rows.map(({ name, density }) => ({ name, value: middle(density) })) } }, { bars: { unit: ' hard', most: 10, rows: rows.map(({ name, hardness }) => ({ name, value: middle(hardness), look: 'bar-second' })) } }], words: `<b>${one} and ${other.toLowerCase()}.</b> ${words}` };

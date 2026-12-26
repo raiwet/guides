@@ -4,7 +4,7 @@ For learning mineralogy from the start, practising it, and using it for real wor
 
 - **Learn:** short lessons, each with something to play with and a question at the end
 - **Practice:** a new problem every time, with wrong answers that come from real mistakes
-- **Tools:** identifying a grain in thin section, interference colours, plagioclase, analyses to formulas, X-ray lines, clays, infrared features, cells, classes and zones, 2V, density, percentages and grades, point counts, thermometers, radiation damage, mantle garnets, choosing a method, hazards and a glossary
+- **Tools:** identifying a grain in thin section, interference colours, plagioclase, analyses to formulas, X-ray lines, clays, infrared features, cells, classes and zones, 2V, density, percentages and grades, point counts, thermometers, radiation damage, mantle garnets, choosing a method, hazards and a glossary. Notable places covers Saskatchewan, Canada and the world
 
 Live at **[raiwet.ca/guides/mineralogy](https://raiwet.ca/guides/mineralogy/)**.
 
@@ -22,6 +22,7 @@ For naming a mineral in the hand, there's the [Mineral Identifier](https://raiwe
 | `docs/mineralogy/assets/js/crystals.js` | Crystals from the size of their cells: angles, spacings, X-ray angles, density, and the faces each class makes |
 | `docs/mineralogy/assets/js/formulas.js` | Formulas, analyses, and weighing in water |
 | `docs/mineralogy/assets/js/sums.js` | The newer maths: how ions fit, zones, thermometers, radiation damage, mantle garnets, amounts |
+| `docs/mineralogy/assets/js/places.js` | Places in Saskatchewan, Canada and the world, and what each teaches. `docs/assets/js/cases.js`, shared by the guides, turns them into lessons, problems and a tool |
 | `docs/mineralogy/assets/js/facts.js` | What's looked up: ions, causes of colour, fluorescence, infrared features, lab methods, hazards, ore minerals and the glossary |
 | `docs/mineralogy/assets/js/figures.js` | The drawings, including the made-up thin sections |
 | `docs/mineralogy/assets/js/figures-structures.js` | The drawings of how crystals are built, X-ray patterns and triangles |
@@ -62,6 +63,12 @@ The lessons, practice and tabs work the same way in every guide. That part is sh
 - **A drying sea:** calcite at half, gypsum at 20%, halite at 10%, potash at 5%. Books vary by a few percent.
 
 What goes with what, what turns into what, and how a grain is ranked (`rankSlides` in `app.js`) are this tool's own rules of thumb.
+
+### Canada and the world
+
+- **Mont Saint-Hilaire:** the [IUGS](https://iugs-geoheritage.org/?p=10785), with 445 minerals, 73 of them first found there. The count grows.
+- **Athabascaite and Saskatchewan's other new minerals:** Mindat, and Canadian Rockhound (1999). **Pyrrhotite in concrete:** Duchesne and others, RILEM Technical Letters, and the U.S. Geological Survey.
+- **From general knowledge, not one source:** the rest, including dates, sizes and deaths. They're the usual rounded figures.
 
 ## What it keeps
 

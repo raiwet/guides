@@ -475,6 +475,43 @@ const Lessons = (function () {
 				{ text: 'Resistivity can’t tell salty sand from clay, because both are conductive. A test hole with a resistivity and gamma log can: <b>low gamma with low resistivity is salty sand</b>.' },
 			], check: { ask: 'A resistivity survey finds a conductive zone where a buried sand channel was expected. Give up?', choices: [['No: it may be sand with salty water', true, 'Test it with a hole or a gamma log.'], ['Yes: sand is always resistive', false, 'Not if its water is salty.'], ['No: it’s certainly fresh water', false, 'Fresh water would be resistive.']] }, practice: ['southern'], tool: 'choose' },
 		] },
+		{ title: 'Canada and the world', lessons: [
+			{ id: 'discoveries', title: 'Discoveries made with geophysics', about: 'Kidd Creek, Lalor and Olympic Dam', parts: [
+				{ text: 'Canada has been a leader in mining geophysics since the 1950s, for a simple reason: most of the Shield is covered by water, clay and till. Airborne EM was largely developed here.' },
+				{ explore: 'cases_discoveries', start: { which: 'Kidd Creek' } },
+				{ text: '<b>None of these was a lucky guess.</b> Each survey was aimed at rock that geologists already thought was right, and suited the target: EM for connected sulphides, IP for scattered ones, magnetics for kimberlite.' },
+				{ text: '<b>Persistence matters as much.</b> At Kidd, there were many anomalies, and one of the strongest was suspected of being graphite. At Olympic Dam, it took nine more holes over a year to show how good it was.' },
+				{ text: 'In Saskatchewan, the target is usually the graphite, not the ore. A hole that explains the conductor, and finds no uranium, may still have been a good test of the wrong spot.' },
+			], check: { ask: 'You have 200 EM conductors in a greenstone belt. What’s the best way to choose which to drill?', choices: [['Rank them by geology, shape, conductance and other data', true, 'Most will be graphite or barren pyrrhotite.'], ['Drill the strongest first', false, 'Graphite is often the strongest.'], ['Drill them all', false, 'Few budgets could.']] }, practice: ['cases-discoveries'], tool: 'cases' },
+			{ id: 'nationalmaps', title: 'Mapping whole countries', about: 'Aeromagnetics, deep seismic and satellites', parts: [
+				{ text: 'Some of the most useful geophysics is paid for by the public, and free to use. It shows where a company’s detailed survey might be worth it.' },
+				{ explore: 'cases_nationalmaps', start: { which: 'Canada’s aeromagnetic map' } },
+				{ text: '<b>Lithoprobe</b> imaged Canada’s crust in cross-section. Its lines across Saskatchewan and Manitoba showed that the Trans-Hudson’s island arcs were thrust over a hidden continent. In B.C., it followed the Juan de Fuca Plate going down under Vancouver Island.' },
+				{ text: '<b>Satellites</b> now measure gravity, magnetics and ground movement everywhere. They’re coarse, tens to hundreds of km for gravity, but they never miss a spot.' },
+				{ text: 'Before you plan anything, download what’s there. In Canada it’s in the national geophysical data repository, and in the provinces’ own.' },
+			], check: { ask: 'Why does a mining company care about government magnetics flown 800 m apart?', choices: [['It shows belts and faults, to choose where to look closer', true, 'It’s free, and covers everything.'], ['It finds small ore bodies', false, 'Lines that far apart would miss most of them.'], ['It replaces drilling', false, 'Nothing does.']] }, practice: ['cases-nationalmaps'], tool: 'cases' },
+			{ id: 'energy', title: 'Oil, gas and stored carbon', about: 'Leduc, Weyburn and the North Sea', parts: [
+				{ text: 'Oil paid for most of the progress in seismic. It’s now also used to watch what’s been put back underground.' },
+				{ explore: 'cases_energy', start: { which: 'Leduc' } },
+				{ text: 'A reef is hard to see. It’s limestone or dolomite inside other rock, so it often shows only by what it does to the beds above: they <b>drape</b> over it, since shale around it squeezed down more. That was the clue at Leduc, and still is.' },
+				{ text: '<b>Time-lapse, or 4D, seismic</b> repeats the same survey and subtracts. It needs the change in the rock to be larger than the noise between surveys. Gas makes a large change. Water replacing oil makes a small one.' },
+				{ text: 'At <b>Weyburn</b>, carbon dioxide has been injected since 2000, and at <b>Sleipner</b> since 1996. Both have shown that it can be followed for years.' },
+			], check: { ask: 'Beds over a buried reef arch gently upward. Nothing pushed them. Why?', choices: [['Shale around the reef compacted more than the reef did', true, 'So the beds drape over it.'], ['The reef kept growing', false, 'It died before the beds were laid down.'], ['Oil lifted them', false, 'It floats on water, but doesn’t lift rock.']] }, practice: ['cases-energy'], tool: 'cases' },
+			{ id: 'hazards', title: 'Geophysics for hazards', about: 'Impacts, tsunamis and earthquakes', parts: [
+				{ text: 'The same waves and fields find ore, warn of a tsunami, and catch a nuclear test.' },
+				{ explore: 'cases_hazards', start: { which: 'Chicxulub' } },
+				{ text: '<b>Chicxulub</b> is a lesson in listening. A geophysicist saw the ring in 1978, and it was presented at a conference in 1981. The people looking for the crater were at another meeting. It took a Canadian student, Alan Hildebrand, and others to join the two, in 1991.' },
+				{ text: '<b>A bomb and an earthquake look different.</b> A blast pushes outward every way at once, so its first motion is up everywhere, with strong P waves for its S waves. A fault pushes in some directions and pulls in others.' },
+				{ text: '<b>InSAR</b> compares satellite radar pictures, and sees the ground move by millimetres to centimetres. It watches volcanoes, mines, sinking cities and Turtle Mountain, above the Frank Slide.' },
+			], check: { ask: 'An event has strong P waves, weak S waves, and first motion up at every station. What’s likely?', choices: [['An explosion', true, 'It pushes out in all directions.'], ['A strike-slip earthquake', false, 'Some stations would see a pull first.'], ['A deep earthquake', false, 'Depth doesn’t make every first motion up.']] }, practice: ['cases-hazards'], tool: 'cases' },
+			{ id: 'groundwork', title: 'Ice, water and what’s buried', about: 'Permafrost, aquifers and a pharaoh’s tomb', parts: [
+				{ text: 'Near the surface, geophysics saves digging. It’s used for roads, pipelines, wells, glaciers, archaeology and old landfills.' },
+				{ explore: 'cases_groundwork', start: { which: 'Mackenzie Delta' } },
+				{ list: ['<b>Radar</b> loves dry sand and cold ice, and dies in clay and salty ground. On much of the Prairies, it sees a metre or less', '<b>Resistivity and EM</b> tell ice from thawed ground, sand from clay, and fresh water from salty', '<b>Magnetics</b> finds steel, brick, hearths and fired clay', '<b>Seismic refraction</b> gives depth to bedrock'] },
+				{ text: '<b>Every method shows a difference, not an object.</b> Radar over a disturbed patch says that the soil was dug or changed. What’s in it takes other evidence, and sometimes careful digging. Say what was measured, and how sure you are.' },
+				{ text: 'A surprising result deserves a second survey, by someone else.' },
+			], check: { ask: 'You need to find a buried sand aquifer in Prairie clay. Why not use radar?', choices: [['Clay soaks up the signal within a metre or so', true, 'EM or resistivity works better there.'], ['Sand is invisible to radar', false, 'Dry sand is ideal for it.'], ['Radar needs metal', false, 'It responds to any change in electrical properties.']] }, practice: ['cases-groundwork'], tool: 'cases' },
+		] },
 		{ title: 'Planning and interpretation', lessons: [
 			{ id: 'choose', title: 'Choosing a survey', about: 'Matching the method to the target', parts: [
 				{ text: 'Money goes further when each survey answers a question the last one raised. The usual order: <b>fly the cheap ones over everything, then walk the expensive ones over the best spots</b>.' },

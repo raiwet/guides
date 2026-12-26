@@ -16,6 +16,7 @@ const Explorers = (function () {
 	const home = which => { const { name, what, where, now } = Facts.HOME.find(({ name }) => name === which); return { figures: [{ map: { spots: Facts.HOME, picked: which } }], words: `<b>${name}:</b> ${what}. ${where}. ${now}.` }; };
 	const million = years => years.toLocaleString('en-CA');
 	return {
+		...Places.explorers,  // one for each lesson under Canada and the world (cases.js)
 		enriched: { controls: [{ id: 'metal', name: 'Metal', options: Object.keys(MINED).map(id => [id, commodityOf(id).name]) }], show({ metal }) {
 			const times = id => MINED[id] / commodityOf(id).crust, { name, crust } = commodityOf(metal), write = ppm => ppm >= 1000 ? `${say(ppm / 1e4)}%` : `${say(ppm)} ppm`;
 			return { figures: [{ enriched: { rows: Object.keys(MINED).map(id => ({ name: commodityOf(id).name, times: times(id) })), picked: name } }], words: `Ordinary rock has about ${write(crust)} ${name.toLowerCase()}. A mine might need ${write(MINED[metal])}. Something has to make it <b>${say(Number(times(metal).toPrecision(2)))} times richer</b>.` };

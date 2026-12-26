@@ -4,7 +4,7 @@ For learning geophysics from the start, practising it, and doing the same sums f
 
 - **Learn:** short lessons, each with something to play with and a question at the end
 - **Practice:** a new problem every time, with wrong answers that come from real mistakes
-- **Tools:** survey selection, gravity reduction, residuals, electrode arrays, EM, radar, radiometrics, uranium probes, seismic, well logs, lag and more
+- **Tools:** survey selection, gravity reduction, residuals, electrode arrays, EM, radar, radiometrics, uranium probes, seismic, well logs, lag and more. Notable places covers Saskatchewan, Canada and the world
 
 Live at **[raiwet.ca/guides/geophysics](https://raiwet.ca/guides/geophysics/)**.
 
@@ -17,6 +17,7 @@ Live at **[raiwet.ca/guides/geophysics](https://raiwet.ca/guides/geophysics/)**.
 | `docs/geophysics/assets/js/properties.js` | The reference numbers: rocks, log readings, surveys and targets |
 | `docs/geophysics/assets/js/physics.js` | The maths |
 | `docs/geophysics/assets/js/sums.js` | The newer maths: corrections, profiles, arrays, EM, radar, refraction, AVO |
+| `docs/geophysics/assets/js/places.js` | Places in Saskatchewan, Canada and the world, and what each teaches. `docs/assets/js/cases.js`, shared by the guides, turns them into lessons, problems and a tool |
 | `docs/geophysics/assets/js/facts.js` | Arrays, filters, EM systems, logging tools, Saskatchewan's surveys, the checklist and the glossary |
 | `docs/geophysics/assets/js/figures.js` | The drawings, with the made-up magnetic map and logs |
 | `docs/geophysics/assets/js/lessons.js` | The lessons, in order. To add or change one, start here |
@@ -48,6 +49,12 @@ The lessons, practice and tabs work the same way in every guide. That part is sh
 - **What resistivity a wet rock reads in the drawings:** Archie, with water at 0.05 ohm-metres.
 
 Which survey suits which target, how deep each sees, how much the chargeability of each rock is, how the EM curves fade, and how a rock is named from its logs (`guessRock` in `app.js`) are this tool's own simplifications.
+
+### Canada and the world
+
+- **Kidd Creek:** The Northern Miner and the Canadian Mining Hall of Fame. **Lalor:** Hudbay's [case study](https://www.dmec.ca/s/43Case-Studies-Lalor.pdf), and a CGG paper for its depth. **Olympic Dam:** [Esdale and others](https://publish.csiro.au/EX/ASEGSpec12_13). Its cover is given as 260 to 350 m.
+- **Chicxulub:** Glen Penfield's own account in the AAPG Explorer, and Hildebrand and others (1991). **Lithoprobe:** [Clowes, 2015](https://releve.erudit.org/fr/revues/geocan/2015-v42-n1-geocan01772/1029226ar), and GSA Today, 2011.
+- **From general knowledge, not one source:** the rest.
 
 ## What it keeps
 

@@ -224,6 +224,34 @@ const Practice = (function () {
 			['A report’s maps show ten targets, all rated high priority. What’s missing?', 'A real ranking, with reasons', [['More colours', 'They wouldn’t help you choose.'], ['An eleventh target', 'There are too many already.'], ['Nothing', 'If all ten are first, none is.']], 'Ask what would make each one fail, and what it costs to test.'],
 			['A colour map runs from blue at −2 nT to red at +2 nT, and looks dramatic. What do you check?', 'The scale against the noise', [['The paper size', 'It makes no difference.'], ['Who chose the colours', 'The range matters more.'], ['Nothing: red is ore', 'Red is only the top of the scale.']], 'Software stretches colour to fill whatever range there is, even if it’s only noise.'],
 			['Which should you make sure is delivered, besides the report?', 'The raw data, with its units and coordinates explained', [['Only a PDF of the maps', 'Nobody can reprocess a picture.'], ['The aircraft’s maintenance log', 'Interesting, but not needed.'], ['The software licence', 'Not usually yours to have.']], 'Methods improve. Good raw data can be used for decades.'] ]),
+		// Canada and the world: half are about a place, from places.js, and half are these
+		...Places.problems({
+			discoveries: ['Geophysical discoveries', [
+				['Which method suits scattered sulphide, as in a porphyry?', 'Induced polarization', [['Airborne EM', 'The grains aren’t connected, so it’s a poor conductor.'], ['Radiometrics', 'It sees potassium alteration, but only at the surface.'], ['Radar', 'It doesn’t reach deep enough.']], 'IP responds to the surfaces of many small grains.'],
+				['What made Lalor possible to find?', 'EM that reached deeper', [['A richer outcrop', 'It doesn’t reach the surface.'], ['Gravity from space', 'It’s far too coarse.'], ['A lake survey', 'Not at 570 m.']], 'A large loop, and readings at late times.'],
+				['How were Fort à la Corne’s kimberlites found?', 'Magnetics', [['Outcrop', 'They’re under about 100 m of cover.'], ['Seismic refraction', 'It wasn’t how.'], ['Someone saw diamonds', 'Not until the core was processed.']], 'Kimberlite often holds magnetite, and Cretaceous shale has little.'],
+			]],
+			nationalmaps: ['National surveys', [
+				['What did Lithoprobe find under Saskatchewan?', 'A hidden, very old piece of continent', [['A volcano', 'There isn’t one.'], ['An underground ocean', 'The crust there is solid rock.'], ['The edge of the Pacific Plate', 'That’s in B.C.']], 'It’s called the Sask craton.'],
+				['What does GRACE measure from orbit?', 'Small changes in gravity', [['Heat', 'Other satellites do.'], ['Colour', 'It carries no camera for that.'], ['Magnetism', 'That’s Swarm.']], 'Loss of ice and groundwater shows as less gravity.'],
+				['Why does the Shield show up on magnetic maps of the Prairies?', 'Sedimentary rock over it is hardly magnetic', [['The sediment is thin everywhere', 'It’s over 3 km in places.'], ['Planes fly low there', 'Height helps, but isn’t why.'], ['It’s made of iron ore', 'Most isn’t. A little magnetite is enough.']], 'The signal comes through, but smoother.'],
+			]],
+			energy: ['Energy and storage', [
+				['What does 4D seismic mean?', 'The same 3D survey, repeated over time', [['Seismic with four trucks', 'The fourth dimension is time.'], ['Seismic in four provinces', 'Place has nothing to do with it.'], ['Four kinds of wave', 'It’s about repeating.']], 'It shows what changed in the reservoir.'],
+				['Why does injected carbon dioxide show up on seismic?', 'It slows P waves in the pores', [['It’s heavier than rock', 'It’s far lighter.'], ['It’s radioactive', 'It isn’t.'], ['It freezes the sand', 'It doesn’t.']], 'Even a small amount of gas changes the speed a lot.'],
+				['What did the 1947 Leduc well find?', 'A Devonian reef full of oil', [['Oil sands', 'Those are in the north, and Cretaceous.'], ['A salt dome', 'It’s a reef.'], ['Cambrian sandstone', 'It’s deeper.']], 'Its seismic high was small, and it was drilled anyway.'],
+			]],
+			hazards: ['Hazards and monitoring', [
+				['How does earthquake early warning work?', 'Fast P waves are caught before the damaging S waves arrive', [['It predicts them days ahead', 'Nobody can do that.'], ['It measures cloud patterns', 'It doesn’t.'], ['Animals are tracked', 'No reliable link has been shown.']], 'It gives seconds, and more with distance.'],
+				['What was Chicxulub’s ring first seen in?', 'Magnetic data from an oil survey', [['A photograph from the Moon', 'It’s buried.'], ['A drill hole for water', 'Wells were there, but the ring was seen in magnetics.'], ['Old maps by the Maya', 'Sinkholes do trace its edge, but nobody knew why.']], 'Old gravity maps then matched it.'],
+				['Why put the Yellowknife seismic array on the Shield?', 'It’s very quiet, solid rock', [['It’s near North Korea', 'It’s across the Pacific.'], ['It’s warm', 'It isn’t.'], ['It has many earthquakes', 'It has few.']], 'Little noise means tiny signals can be seen.'],
+			]],
+			groundwork: ['Near-surface surveys', [
+				['Which ground suits radar best?', 'Dry sand, or cold ice', [['Wet clay', 'It soaks up the signal.'], ['Salty soil', 'That’s the worst.'], ['Seawater', 'Radar can’t get through it.']], 'Low conductivity lets the waves travel.'],
+				['Radar shows a disturbed patch in the soil. What can you say?', 'The ground there is different', [['It’s a grave', 'It might be, but radar can’t say so.'], ['It’s an old pipe', 'A pipe gives a clear curve, and it still needs checking.'], ['It’s gold', 'Radar can’t identify a metal in soil.']], 'Finding out what it is takes other evidence.'],
+				['How does frozen ground differ from thawed, to resistivity?', 'It’s much more resistive', [['It’s more conductive', 'Ice hardly conducts.'], ['It’s the same', 'The difference is large.'], ['It’s magnetic', 'Ice isn’t.']], 'Current needs liquid water with ions.'],
+			]],
+		}),
 		{ id: 'terms', name: 'Definitions', lesson: 'glossary', make: random => strip(which(random, Facts.TERMS, { ask: ({ name }) => `What does “${name}” mean?`, name: ({ means }) => means, why: ({ name }) => `That’s: ${name}.`, worked: ({ note }) => note })) },
 		{ id: 'saidas', name: 'Terms', lesson: 'glossary', make: random => strip(which(random, Facts.TERMS, { ask: ({ means }) => `Which term means this: ${lower(means)}?`, why: ({ means }) => `That’s: ${lower(means)}.`, worked: ({ note }) => note })) },
 	];

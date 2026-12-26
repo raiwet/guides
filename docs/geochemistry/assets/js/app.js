@@ -337,6 +337,8 @@
 				return [...out, ...note('Lithium × 5.323 is lithium carbonate, which is how companies report it (LCE). Sylvite is K₂O × 1.583.')];
 			} },
 
+		cases: Places.tool({ el, box, result, problem, typed, select }),
+
 		terms: { name: 'Glossary', about: 'What it means, and why it matters. Search, or pick a subject.', fields: () => [box('terms-find', 'Look for', 'isocon, tenor, humus…', 'search'), select('terms-group', 'Or pick a subject', [...Facts.GROUPS.map(name => [name, name]), ['all', 'All of them']], Facts.GROUPS[0])],
 			answer() {
 				const wanted = typed('terms-find').trim().toLowerCase(), group = typed('terms-group') || Facts.GROUPS[0], all = Facts.TERMS.filter(one => (wanted || group === 'all' || one.group === group) && (!wanted || `${one.name} ${one.means} ${one.note}`.toLowerCase().includes(wanted))).sort((a, b) => (wanted ? b.name.toLowerCase().includes(wanted) - a.name.toLowerCase().includes(wanted) : 0) || a.name.localeCompare(b.name));
