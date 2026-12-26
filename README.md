@@ -72,7 +72,7 @@ Live at **[raiwet.ca/guides](https://raiwet.ca/guides/)**, served by GitHub Page
 | `docs/assets/js/taxes.js` | Income tax, CPP and EI for one person in Saskatchewan. Its rates change every January. Shared by the Personal Finance and Small Business Guides |
 | `docs/assets/js/heat.js` | How a dyke or sill cools, and heats what’s beside it. Shared by the Igneous and Metamorphic Guides |
 | `docs/assets/js/time.js`, `docs/assets/css/time.css` | The time chart: every age, its colours, and its drawings. Shared by the Geology, Geologic Time, Fossils and Dinosaurs Guides, and Mineral Systems uses its ages. When the world’s chart changes, change it here |
-| `docs/assets/js/cases.js` | Real places that teach something: turns a guide’s list of them into drawings, problems and the Notable places tool. Shared by the Deposit, Geochemistry, Geophysics, Igneous, Mineralogy and Structure Guides, whose lists are in their own `places.js` |
+| `docs/assets/js/cases.js` | Real places that teach something: turns a guide’s list of them into drawings, problems and the Notable places tool. Shared by the Deposit, Geochemistry, Geophysics, Igneous, Mineralogy, Sedimentary and Structure Guides, whose lists are in their own `places.js` |
 | `docs/assets/js/years.js` | Years BCE and CE, old and new calendars, radiocarbon, and timelines. Shared by the Ancient Civilizations and History Guides |
 | `docs/<guide>/` | One guide: its page, styles, scripts and icons. The folder's name is its address |
 | `about/<guide>.md` | What each of its files is for, and where its facts and numbers come from |

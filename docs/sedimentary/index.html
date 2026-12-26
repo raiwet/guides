@@ -1,17 +1,19 @@
 <!DOCTYPE html>
 <!--
 	Sedimentary Guide: raiwet.ca/guides/sedimentary/
-	Learn sedimentary rocks: how sand, mud, limestone and salt are laid down, what the marks in
-	them mean, where they formed, and what burial does. Practise it, look things up, and do the sums.
+	Learn sedimentary rocks: weathering, transport, structures, sandstone, mudstone, limestone, salt,
+	depositional environments, burial, basins, and Canada and the world. Practise it, look things up,
+	and do the sums.
 
 	Everything happens on your device. Nothing is sent, and the Content-Security-Policy below
 	stops the page from making data requests. Lessons done, scores and what's typed in are kept
 	on this device.
 
-	The marks, burrows and places are in sediments.js and the sums in grains.js. The drawings are
+	The structures, burrows and environments are in sediments.js, the sums in grains.js and sums.js,
+	the facts and glossary in facts.js, and real places in places.js. The drawings are
 	in figures.js, the lessons in lessons.js (and what you play with in them in explorers.js), the
-	problems in practice.js, and the tools in app.js. Drawing rock and beds (rocks.js) is shared by
-	the guides. The lessons, practice and tabs are the shared learn.js and learn-parts.js.
+	problems in practice.js, and the tools in app.js. Drawing rock and beds (rocks.js) and
+	real places (cases.js) are shared by the guides. The lessons, practice and tabs are the shared learn.js and learn-parts.js.
 -->
 <html lang="en">
 	<head>
@@ -19,14 +21,14 @@
 		<meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; worker-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
 		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 		<title>Sedimentary Guide</title>
-		<meta name="description" content="Learn sedimentary rocks from scratch: how sand, mud, limestone and salt are laid down, what their marks mean, and what burial does to them.">
+		<meta name="description" content="Sedimentary rocks from first principles to working use: weathering, structures, sandstone, limestone, salt, environments, burial, basins, and Canada’s sedimentary rocks.">
 		<!-- How the link looks when shared (Teams, Outlook, Messages, LinkedIn…) -->
 		<meta property="og:type" content="website">
 		<meta property="og:site_name" content="Michael Raiwet">
 		<meta property="og:locale" content="en_CA">
 		<meta property="og:url" content="https://raiwet.ca/guides/sedimentary/">
 		<meta property="og:title" content="Sedimentary Guide">
-		<meta property="og:description" content="Learn sedimentary rocks from scratch: how sand, mud, limestone and salt are laid down, what their marks mean, and what burial does to them.">
+		<meta property="og:description" content="Sedimentary rocks from first principles to working use: weathering, structures, sandstone, limestone, salt, environments, burial, basins, and Canada’s sedimentary rocks.">
 		<meta property="og:image" content="https://raiwet.ca/guides/sedimentary/assets/png/share.png">
 		<meta property="og:image:width" content="1200">
 		<meta property="og:image:height" content="630">
@@ -97,16 +99,17 @@
 				<div class="dialog-body">
 					<section class="part">
 						<h3>How to use this</h3>
-						<p><b>Learn</b> starts from nothing and builds up. <b>Practice</b> makes a new problem every time, and tells you what a wrong answer likely mixed up. <b>Tools</b> looks things up and does the sums.</p>
+						<p><b>Learn</b> starts from nothing and builds up. <b>Practice</b> makes a new problem every time, and tells you what a wrong answer likely mixed up. <b>Tools</b> looks up structures, burrows, environments, places and terms, and does the sums.</p>
+						<p>The lessons go in order, but each section stands alone. If you log core, start with <b>Sedimentary structures</b> and <b>Sedimentary rocks at work</b>. For Canada and the world, there’s a section of its own.</p>
 						<p>To name a sandstone or limestone, use the <a href="/rock-classifier/">Rock Classifier</a>. For how beds stack up as the sea comes and goes, see the <a href="/guides/sequence-stratigraphy/">Sequence Stratigraphy Guide</a>.</p>
 					</section>
 					<section class="part">
-						<h3>Words you’ll see everywhere</h3>
+						<h3>Terms to know first</h3>
 						<ul>
 						<li><b>Bed:</b> one layer, over 1 cm thick. Thinner ones are <b>laminae</b></li>
 						<li><b>Facies:</b> rock with a look that says where it formed</li>
 						<li><b>Porosity:</b> how much of a rock is holes. <b>Permeability:</b> how easily things flow through</li>
-						<li><b>Cement:</b> minerals that grew between grains and glued them</li>
+						<li><b>Cement:</b> minerals that grew between grains and bound them</li>
 						<li><b>Phi:</b> a size scale. Each step up is half as big. 1 mm is 0, and 0.25 mm is 2</li>
 						</ul>
 					</section>
@@ -116,6 +119,12 @@
 						<li><b>Depositional environment</b> weighs clues the way this guide’s author would. Two or three beds together tell you far more than one.</li>
 						<li><b>What the bed does:</b> for water about a third of a metre deep. Deeper water needs more speed.</li>
 						<li><b>Burial:</b> averages for whole basins. A real sand can be off by 10% either way.</li>
+						<li><b>Settling and transport:</b> for loose, natural grains in clean water. Mud clumps and sticks, and mixed sizes shelter each other.</li>
+						<li><b>Dune height and depth:</b> the depth is good to about two times either way.</li>
+						<li><b>Permeability:</b> a first guess, good to about ten times either way. Clay can cut it far more.</li>
+						<li><b>Rank and maturity:</b> goes by the hottest the rock has been, over millions of years. Good to about 20 to 30 °C.</li>
+						<li><b>Tectonic subsidence:</b> one layer on crust with no strength. Real studies do every layer.</li>
+						<li><b>Zircon ages:</b> only as good as the dates. The limit it gives is the oldest the sand can be, not its age.</li>
 						</ul>
 					</section>
 					<section class="part">
@@ -127,6 +136,12 @@
 						<li><b>Burial:</b> Sclater and Christie, 1980</li>
 						<li><b>Where sand came from:</b> the idea of Dickinson and Suczek, 1979</li>
 						<li><b>Evaporites:</b> the usual figures for 1,000 m of sea water</li>
+						<li><b>Settling:</b> Ferguson and Church, 2004. <b>Moving grains:</b> Shields’ curve, as fitted by Soulsby, 1997</li>
+						<li><b>Dunes from cross-beds:</b> Leclair and Bridge, 2001</li>
+						<li><b>Weathering index:</b> Nesbitt and Young, 1982</li>
+						<li><b>Permeability:</b> Krumbein and Monk, 1943, with Kozeny and Carman’s rule for porosity</li>
+						<li><b>Reflectance and heat:</b> Barker and Pawlewicz, 1994</li>
+						<li><b>Tectonic subsidence:</b> Steckler and Watts, 1978</li>
 						</ul>
 					</section>
 					<section class="part">
@@ -138,8 +153,12 @@
 		</main>
 		<script src="/projects/assets/js/2026-12-23/learn-parts.js"></script>  <!-- what the drawings, problems and tools share with other guides -->
 		<script src="../assets/js/rocks.js"></script>  <!-- drawing rock and beds, shared by the guides -->
+		<script src="../assets/js/cases.js"></script>  <!-- places that teach something, shared by the guides -->
+		<script src="assets/js/places.js"></script>  <!-- this guide's places -->
 		<script src="assets/js/grains.js"></script>
+		<script src="assets/js/sums.js"></script>
 		<script src="assets/js/sediments.js"></script>
+		<script src="assets/js/facts.js"></script>  <!-- what's looked up, and the glossary -->
 		<script src="assets/js/figures.js"></script>
 		<script src="assets/js/practice.js"></script>
 		<script src="assets/js/explorers.js"></script>

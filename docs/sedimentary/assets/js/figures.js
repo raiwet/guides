@@ -2,11 +2,14 @@
 //   graph, bars…   from the shared Draw. beds is from the guides' Rocks
 //   sign        a mark in a rock face: cross-beds, ripples and so on
 //   burrow      a trace fossil
-//   triangle    quartz, feldspar and rock bits, with a sand marked
+//   triangle    quartz, feldspar and rock fragments, with a sand marked
 //   lime        limestone up close, by how it's packed
 //   coast       land to deep sea, cut open, with one place picked out
 //   packing     sand grains, with how much room is left between, and what fills it
 //   drying      a sea drying up, and what's on its floor
+//   round       a grain losing its corners. rose: directions as petals. bundles: tides in cross-beds
+//   bouma       a turbidite's five parts. walther: a coast building out. holes: kinds of pores
+//   churn       how burrowed a bed is. logshape: gamma against depth
 const Figures = (function () {
 	const { clamp, path, line, text, rect, dot, svg, arrow, say, figures } = Draw, { rock, slab, edgeOf, keep, beds, column } = Rocks;
 	const dice = seed => () => (seed = seed * 48271 % 2147483647) / 2147483647, xs = (from, to, step = 4) => Array.from({ length: Math.round((to - from) / step) + 1 }, (_, i) => from + i * step);
@@ -49,10 +52,10 @@ const Figures = (function () {
 		return svg(340, names ? 172 : 152, names ? `${one.name}: ${one.look}` : 'Marks left by an animal', `<svg x="0" y="1" width="340" height="150" viewBox="0 0 340 150">${base}${parts}</svg>` + rect(1, 1, 338, 150, 'frame') + (names ? text(170, 167, one.name, 'strong') : ''));
 	}
 
-	function triangle({ quartz, feldspar, rock: bits, sources = false }) {
-		const all = quartz + feldspar + bits, top = [170, 24], left = [34, 208], right = [306, 208], at = (q, f, r) => [(q * top[0] + f * left[0] + r * right[0]) / 100, (q * top[1] + f * left[1] + r * right[1]) / 100], mix = (q, share) => at(q, (100 - q) * (1 - share), (100 - q) * share), [x, y] = at(100 * quartz / all, 100 * feldspar / all, 100 * bits / all);
-		return svg(340, 232, `A triangle of quartz, feldspar and rock bits, with a sand at ${say(quartz)}, ${say(feldspar)} and ${say(bits)}`, path([top, left, right], 'outline fill-faint', true) + (sources ? Sediments.SOURCES.map(({ name, mix: [q, f, r] }) => { const [a, b] = at(q, f, r); return dot(a, b, 'spot fill-main', 6) + text(a + (r > 20 ? 10 : f > 20 ? -10 : 12), b + 4, name.split(',')[0], `over small ${f > 20 && r < 20 ? 'at-end' : 'at-start'}`); }).join('') : [95, 75].map(q => line(...mix(q, 0), ...mix(q, 1), 'axis')).join('') + line(...mix(75, 0.5), ...mix(95, 0.5), 'axis') + [0.25, 0.5, 0.75].map(share => line(...mix(0, share), ...mix(75, share), 'axis')).join(''))
-			+ text(170, 14, 'Quartz', 'strong') + text(4, 226, 'Feldspar', 'strong at-start') + text(336, 226, 'Rock bits', 'strong at-end') + dot(x, y, 'spot fill-second', 8));
+	function triangle({ quartz, feldspar, rock: pieces, sources = false }) {
+		const all = quartz + feldspar + pieces, top = [170, 24], left = [34, 208], right = [306, 208], at = (q, f, r) => [(q * top[0] + f * left[0] + r * right[0]) / 100, (q * top[1] + f * left[1] + r * right[1]) / 100], mix = (q, share) => at(q, (100 - q) * (1 - share), (100 - q) * share), [x, y] = at(100 * quartz / all, 100 * feldspar / all, 100 * pieces / all);
+		return svg(340, 232, `A triangle of quartz, feldspar and rock fragments, with a sand at ${say(quartz)}, ${say(feldspar)} and ${say(pieces)}`, path([top, left, right], 'outline fill-faint', true) + (sources ? Sediments.SOURCES.map(({ name, mix: [q, f, r] }) => { const [a, b] = at(q, f, r); return dot(a, b, 'spot fill-main', 6) + text(a + (r > 20 ? 10 : f > 20 ? -10 : 12), b + 4, name.split(',')[0], `over small ${f > 20 && r < 20 ? 'at-end' : 'at-start'}`); }).join('') : [95, 75].map(q => line(...mix(q, 0), ...mix(q, 1), 'axis')).join('') + line(...mix(75, 0.5), ...mix(95, 0.5), 'axis') + [0.25, 0.5, 0.75].map(share => line(...mix(0, share), ...mix(75, share), 'axis')).join(''))
+			+ text(170, 14, 'Quartz', 'strong') + text(4, 226, 'Feldspar', 'strong at-start') + text(336, 226, 'Rock fragments', 'strong at-end') + dot(x, y, 'spot fill-second', 8));
 	}
 
 	function lime({ kind, names = true }) {
@@ -87,5 +90,61 @@ const Figures = (function () {
 		return svg(340, 200, `A sea with ${say(left)}% of its water left. On its floor: ${DRYING.filter((_, i) => made[i] > 0.02).map(({ name }) => name).join(', ') || 'nothing yet'}`, path([[0, 118], ...bowl.map(x => [x, floor(x)]), [340, 118], [340, 200], [0, 200]], 'rock-silt', true) + water + layers + sky + text(300, 30, `${say(left)}% left`, 'strong'));
 	}
 
-	return { ...figures, beds, column, sign, burrow, triangle, lime, coast, packing, drying };
+	// ── More drawings ──
+	// One grain, less and less angular. wear is 0 to 5
+	function round({ wear }) {
+		const NAMES = ['Very angular', 'Angular', 'Sub-angular', 'Sub-rounded', 'Rounded', 'Well rounded'], one = (cx, cy, wide, tall, seed) => { const random = dice(seed), many = 9, raw = Array.from({ length: many }, (_, i) => { const turn = i / many * Math.PI * 2, r = 0.72 + random() * 0.42; return [cx + wide * r * Math.cos(turn), cy + tall * r * Math.sin(turn)]; }); let points = raw;
+			for (let k = 0; k < wear; k++) points = points.flatMap((a, i) => { const b = points[(i + 1) % points.length], t = 0.12 + wear * 0.028; return [[a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t], [a[0] + (b[0] - a[0]) * (1 - t), a[1] + (b[1] - a[1]) * (1 - t)]]; }); return path(points, 'shell-grain rock-edge', true); };
+		return svg(340, 176, `Two grains, ${NAMES[wear].toLowerCase()}: one close to a ball, and one long`, one(96, 74, 60, 58, 733) + one(246, 74, 76, 34, 4211) + text(96, 156, 'more spherical', 'small') + text(246, 156, 'less spherical', 'small') + text(170, 173, NAMES[wear], 'strong'));
+	}
+	// Directions as petals: rows of counts, clockwise from north
+	function rose({ petals, mean, label = 'Directions' }) {
+		const most = Math.max(...petals, 1), wide = 360 / petals.length, at = (turn, r) => [170 + r * Math.sin(turn * Math.PI / 180), 112 - r * Math.cos(turn * Math.PI / 180)];
+		return svg(340, 226, `${label}, as a rose diagram${mean === undefined ? '' : `, with an average of ${say(mean)} degrees`}`, [1, 0.5].map(t => `<circle cx="170" cy="112" r="${88 * t}" class="grid fill-none"/>`).join('') + [0, 90].map(turn => line(...at(turn, 88), ...at(turn + 180, 88), 'grid')).join('')
+			+ petals.map((many, i) => { if (!many) return ''; const r = 88 * Math.sqrt(many / most), from = i * wide - wide / 2, arc = Array.from({ length: 9 }, (_, k) => at(from + wide * k / 8, r)); return path([[170, 112], ...arc], 'fill-main petal', true); }).join('') + (mean === undefined ? '' : arrow(170, 112, ...at(mean, 100), 'look-second')) + [['N', 0], ['E', 90], ['S', 180], ['W', 270]].map(([name, turn]) => { const [x, y] = at(turn, 102); return text(x, y + 4, name, 'strong'); }).join(''));
+	}
+	// Tidal bundles in one long set: thick near springs, thin near neaps
+	function bundles({ kind = 'spring' }) {
+		const top = 26, low = 120, out = []; let x = -60, i = 0;
+		while (x < 400) { const wide = kind === 'spring' ? 13 + 8 * Math.cos(i * Math.PI * 2 / 14) : kind === 'river' ? 15 : 9 + ((i * 7) % 5) * 5; out.push(x); x += wide; i++; }
+		const slant = (at, look) => { const points = Array.from({ length: 13 }, (_, k) => { const t = k / 12; return [at + 62 * t + 26 * t ** 3, top + (low - top) * (1 - (1 - t) ** 1.4)]; }).filter(([a]) => a >= 0 && a <= 340); return points.length > 1 ? path(points, look) : ''; };
+		return svg(340, 160, { spring: 'Cross-beds with paired mud drapes, thick and thin in turn', river: 'Even cross-beds with no mud', storm: 'Uneven cross-beds with no pattern' }[kind], slab(0, 0, 340, top, 'mud') + slab(0, top, 340, low - top, 'sand') + out.map(at => kind === 'spring' ? slant(at, 'drape') + slant(at + 3.4, 'drape') : slant(at, 'layer')).join('') + slab(0, low, 340, 24, 'mud') + line(0, top, 340, top, 'rock-edge') + line(0, low, 340, low, 'rock-edge') + (kind === 'spring' ? text(86, 157, 'spring', 'small') + text(180, 157, 'neap', 'small') + text(276, 157, 'spring', 'small') : ''));
+	}
+	// The five parts of a turbidite, one picked out
+	function bouma({ part = 'a' }) {
+		const PARTS = [['e', 'Mud', 26, 'mud'], ['d', 'Flat silt', 20, 'silt'], ['c', 'Ripples', 30, 'sand'], ['b', 'Flat sand', 34, 'sand'], ['a', 'Graded or massive', 62, 'sand']]; let y = 4; const random = dice(77);
+		return svg(340, 184, `A complete turbidite: ${[...PARTS].reverse().map(([id, name]) => `${id.toUpperCase()}, ${name.toLowerCase()}`).join('; ')}`, PARTS.map(([id, name, tall, kind]) => { const top = y; y += tall; const marks = id === 'a' ? Array.from({ length: 150 }, () => { const t = random(), r = 0.8 + 4 * t ** 2; return dot(12 + random() * 158, top + 4 + t * (tall - 9), 'grain', r); }).join('') : id === 'b' ? xs(top + 6, top + tall - 4, 6).map(at => line(8, at, 176, at, 'layer')).join('') : id === 'c' ? xs(8, 160, 24).map(at => path([[at, top + tall - 4], [at + 14, top + 7], [at + 24, top + tall - 6]], 'layer') + line(at + 6, top + 20, at + 15, top + tall - 5, 'layer')).join('') : id === 'd' ? xs(top + 5, top + tall - 3, 4).map(at => line(8, at, 176, at, 'layer')).join('') : ''; return slab(6, top, 172, tall, kind) + marks + edgeOf([[6, top], [178, top], [178, top + tall], [6, top + tall]]) + (id === part ? rect(3, top - 1, 178, tall + 2, 'picked', 3) : '') + text(192, top + tall / 2 + 4, `${id.toUpperCase()}  ${name}`, `at-start${id === part ? ' strong' : ' small'}`); }).join(''));
+	}
+	// Places side by side, moving out over each other. moved is how far, 0 to 8
+	function walther({ moved }) {
+		const LOOK = [['coal', 'swamp'], ['sand', 'beach'], ['silt', 'shallows'], ['mud', 'deep mud']], left = 10, right = 330, tall = 15, start = 60, rows = Array.from({ length: moved + 1 }, (_, i) => i), base = 186;
+		const edge = (row, i) => clamp(start + row * 19 + i * 62, left, right);
+		return svg(340, 206, `A coast building out over deeper water, after ${moved} steps. A hole through it meets ${LOOK.filter((_, i) => rows.some(row => { const [a, b] = [i ? edge(row, i - 1) : left, i === 3 ? right : edge(row, i)]; return a <= 214 && b > 214; })).map(([, name]) => name).reverse().join(', then ')}`, rows.map(row => { const y = base - (row + 1) * tall; return LOOK.map(([kind], i) => { const from = i ? edge(row, i - 1) : left, to = i === 3 ? right : edge(row, i); return to - from > 1 ? slab(from, y, to - from, tall, kind) : ''; }).join(''); }).join('') + edgeOf([[left, base], [right, base], [right, base - rows.length * tall], [left, base - rows.length * tall]])
+			+ rect(210, base - rows.length * tall - 8, 8, rows.length * tall + 8, 'hole') + text(214, base - rows.length * tall - 14, 'hole', 'strong') + LOOK.map(([, name], i) => { const from = i ? edge(moved, i - 1) : left, to = i === 3 ? right : edge(moved, i), x = (from + to) / 2; return to - from > 30 && Math.abs(x - 214) > 34 ? text(x, base - rows.length * tall - 5, name, 'small') : ''; }).join('') + text(left, 203, 'land', 'small at-start') + text(right, 203, 'sea', 'small at-end'));
+	}
+	// Pores of different kinds, among grains or in lime
+	function holes({ kind }) {
+		const frame = inside => svg(340, 152, { between: 'Pores between sand grains', within: 'Pores where feldspar dissolved', moldic: 'Pores shaped like shells, not joined', vugs: 'Large, uneven pores', cracks: 'Cracks through tight rock', crystals: 'Pores between dolomite crystals', tiny: 'Pores in shale, too small to see here' }[kind], `<svg x="0" y="1" width="340" height="150" viewBox="0 0 340 150">${inside}</svg>` + rect(1, 1, 338, 150, 'frame')), grid = draw => Array.from({ length: 5 }, (_, row) => Array.from({ length: 12 }, (_, i) => draw(i * 32 + (row % 2) * 16 - 4, row * 32 + 12, row * 12 + i)).join('')).join(''), random = dice(191);
+		return frame({
+			between: () => rect(0, 0, 340, 150, 'pore') + grid((x, y) => dot(x, y, 'shell-grain rock-edge', 16.4)),
+			within: () => rect(0, 0, 340, 150, 'clear-cement') + grid((x, y, i) => dot(x, y, 'shell-grain rock-edge', 16.4) + (i % 4 === 1 ? [[-6, -5, 5], [4, 3, 6], [-3, 7, 4], [7, -6, 3.4]].map(([a, b, r]) => dot(x + a, y + b, 'pore', r)).join('') : '')),
+			moldic: () => rect(0, 0, 340, 150, 'lime-mud') + [[50, 40, 0.3], [130, 96, 1.2], [210, 38, 2.4], [286, 92, 0.6], [66, 116, 2.1], [218, 122, 0.1], [140, 30, 1.7], [306, 34, 1]].map(([x, y, turn]) => `<path d="M${x - 20} ${y + 6}A20 20 0 0 1 ${x + 20} ${y + 6}Q${x} ${y - 6} ${x - 20} ${y + 6}Z" class="pore rock-edge" transform="rotate(${(turn * 57).toFixed(0)} ${x} ${y})"/>`).join(''),
+			vugs: () => rect(0, 0, 340, 150, 'rock-dolomite') + [[70, 60, 34], [180, 96, 42], [280, 48, 30], [120, 124, 18], [240, 128, 14]].map(([x, y, r]) => path(Array.from({ length: 11 }, (_, i) => { const turn = i / 11 * Math.PI * 2, far = r * (0.62 + random() * 0.55); return [x + far * Math.cos(turn), y + far * 0.72 * Math.sin(turn)]; }), 'pore rock-edge', true)).join(''),
+			cracks: () => rect(0, 0, 340, 150, 'rock-silt') + [[[40, 0], [60, 60], [52, 100], [74, 150]], [[150, 0], [162, 40], [150, 90], [172, 150]], [[262, 0], [250, 50], [274, 110], [266, 150]], [[0, 84], [80, 78], [180, 92], [340, 80]]].map(points => path(points, 'crack')).join(''),
+			crystals: () => rect(0, 0, 340, 150, 'pore') + Array.from({ length: 13 * 8 }, (_, i) => { const x = i % 13 * 27 + (Math.floor(i / 13) % 2) * 13.5, y = Math.floor(i / 13) * 21, r = 9.6 + random() * 3.4; return path([[x - r, y], [x, y - r], [x + r, y], [x, y + r]], 'rock-dolomite rock-edge', true); }).join(''),
+			tiny: () => rect(0, 0, 340, 150, 'rock-mud') + Array.from({ length: 150 }, () => { const x = random() * 330, y = random() * 146; return line(x, y, x + 14 + random() * 14, y + 1, 'layer'); }).join('') + Array.from({ length: 60 }, () => dot(random() * 336, random() * 148, 'pore', 1.1)).join(''),
+		}[kind]());
+	}
+	// How churned up a bed is, 0 to 6
+	function churn({ grade }) {
+		const random = dice(613), keepOf = [1, 0.96, 0.8, 0.55, 0.32, 0.1, 0][grade], many = [0, 3, 10, 22, 36, 52, 74][grade];
+		return svg(340, 152, `Bedding ${grade === 0 ? 'untouched' : grade === 6 ? 'completely destroyed' : 'partly destroyed'} by burrows: grade ${grade}`, `<svg x="0" y="1" width="340" height="150" viewBox="0 0 340 150">${rect(0, 0, 340, 150, 'rock-silt')}${xs(8, 146, 8).map(y => { let out = ''; for (let x = 0; x < 340; x += 17) if (random() < keepOf) out += line(x, y, x + 17, y, 'layer-dark'); return out; }).join('')}${Array.from({ length: many }, () => { const x = 10 + random() * 320, y = 8 + random() * 134, turn = random() * 3.1, long = 8 + random() * 18; return line(x, y, clamp(x + long * Math.cos(turn), 4, 336), clamp(y + long * Math.sin(turn), 4, 146), 'tube'); }).join('')}</svg>` + rect(1, 1, 338, 150, 'frame'));
+	}
+	// Gamma against depth, for the usual shapes
+	function logshape({ kind }) {
+		const random = dice(29), rule = { funnel: t => 0.85 - 0.65 * t, bell: t => 0.18 + 0.66 * t, block: () => 0.2, saw: t => 0.2 + 0.6 * ((t * 4) % 1 < 0.5 ? 0.1 : 0.85), bow: t => 0.8 - 0.6 * Math.sin(t * Math.PI) }[kind], points = Array.from({ length: 64 }, (_, i) => { const y = 14 + i * 2.6, isIn = y > 40 && y < 152, t = (152 - y) / 112, value = isIn ? rule(t) : 0.86; return [40 + 150 * clamp(value + (random() - 0.5) * 0.09, 0.05, 0.98), y]; });
+		return svg(340, 196, { funnel: 'A funnel-shaped gamma curve', bell: 'A bell-shaped gamma curve', block: 'A block-shaped gamma curve', saw: 'A jagged gamma curve', bow: 'A bow-shaped gamma curve' }[kind], rect(40, 10, 150, 172, 'fill-faint') + path([[40, 40], ...points.filter(([, y]) => y > 40 && y < 152), [40, 152]], 'fill-soft', true) + path(points, 'series look-main') + rect(40, 10, 150, 172, 'frame') + text(40, 194, 'low: clean', 'small at-start') + text(190, 194, 'high: muddy', 'small at-end') + text(206, 34, 'mud', 'at-start') + text(206, 100, 'the sand', 'strong at-start') + text(206, 172, 'mud', 'at-start') + arrow(312, 160, 312, 30, 'look-faint') + text(312, 178, 'up', 'small'));
+	}
+
+	return { ...figures, beds, column, sign, burrow, triangle, lime, coast, packing, drying, round, rose, bundles, bouma, walther, holes, churn, logshape };
 })();
