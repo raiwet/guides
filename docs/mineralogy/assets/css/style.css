@@ -4,21 +4,11 @@
 :where(html) { --brand: #9c2f5c; }
 @media (prefers-color-scheme: dark) { :where(html) { --brand: #f2a3c3; } }
 
-main.tool { --ink: #1f1a14; }
-
-/* The drawings */
-.figure path { fill: none; stroke-linejoin: round; stroke-linecap: round; }
-.figure text { fill: var(--text-muted); font-size: 12px; text-anchor: middle; }
+/* The drawings. What they share with other guides is in learn-parts.css */
 .figure .axis-left { text-anchor: end; }
-.figure .bar-name { fill: var(--text); font-size: 13px; }
-.figure .bar-value { fill: var(--text); font-size: 13px; font-weight: 700; text-anchor: start; }
-.figure .at-start { text-anchor: start; }
-.figure .at-end { text-anchor: end; }
 .figure .measure-name { fill: var(--second); stroke: var(--bg); stroke-width: 3.5; paint-order: stroke; font-weight: 700; }
 .figure .view-name { fill: var(--text); font-size: 19px; }
 .ground { stroke: var(--text); stroke-width: 2; }
-.marker { stroke: var(--second); stroke-width: 2; stroke-dasharray: 5 4; }
-.spot { fill: var(--second); stroke: var(--bg); stroke-width: 2.5; }
 .known { fill: color-mix(in srgb, var(--brand) 50%, var(--bg)); }
 .bar { fill: var(--brand); }
 .bar.bar-second { fill: var(--second); }
@@ -107,6 +97,10 @@ main.tool { --ink: #1f1a14; }
 .plate-arrow { stroke: #fff; stroke-width: 2.6; filter: drop-shadow(0 0 1.5px #000); }
 
 /* Tools */
+.facts { margin: 1rem 0 0; }
+.facts div { display: grid; grid-template-columns: 7rem minmax(0, 1fr); gap: 0.8rem; padding: 0.55rem 0; border-top: 1px solid var(--pill-bg); }
+.facts dt { font-weight: 600; }
+.facts dd { margin: 0; }
 .candidate { padding: 0.9rem 0; border-top: 1px solid var(--pill-bg); }
 .candidate h3 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.1rem 0.7rem; margin: 0; }
 .candidate p { margin: 0.3rem 0 0; }

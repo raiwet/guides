@@ -1,15 +1,11 @@
 // The Mineralogy Guide's tests
-import fs from 'node:fs/promises';
-import vm from 'node:vm';
-import { test, expect, toolTests } from './.site/tests/kit/common.mjs';
+import { test, expect } from './.site/tests/kit/common.mjs';
+import { load, guideTests, tab, tool, type, pick } from './.site/tests/kit/guide.mjs';
 
-toolTests({ name: 'Mineralogy Guide', docs: '../docs/mineralogy' });
-
-const script = name => fs.readFile(`../docs/mineralogy/assets/js/${name}.js`, 'utf8');
-const NAMES = ['minerals', 'structures', 'optics', 'crystals', 'formulas', 'figures', 'figures-structures', 'practice', 'explorers', 'lessons'];
-const { Minerals, Structures, Optics, Crystals, Formulas, Figures, Practice, Explorers, Lessons } = vm.runInNewContext(`${(await Promise.all(NAMES.map(script))).join('\n')}; ({ Minerals, Structures, Optics, Crystals, Formulas, Figures, Practice, Explorers, Lessons })`);
+const DOCS = '../docs/mineralogy', TOOLS = ['slide', 'colours', 'stripes', 'analysis', 'xray', 'cell', 'classes', 'axes', 'contents', 'density', 'together', 'coordination', 'clay', 'zone', 'mode', 'assay', 'count', 'quantify', 'swir', 'thermometer', 'dose', 'indicator', 'methods', 'hazards', 'terms'];
+const made = await load(['minerals', 'structures', 'optics', 'crystals', 'formulas', 'sums', 'facts', 'figures', 'figures-structures', 'practice', 'explorers', 'lessons'], 'Minerals, Structures, Optics, Crystals, Formulas, Sums, Facts, Figures, Practice, Explorers, Lessons', DOCS), { Minerals, Structures, Optics, Crystals, Formulas, Sums, Facts } = made;
+guideTests({ name: 'Mineralogy Guide', docs: DOCS, made, tools: TOOLS, examples: TOOLS.filter(name => !['colours', 'classes', 'coordination', 'methods', 'hazards', 'terms'].includes(name)) });
 const plain = made => JSON.parse(JSON.stringify(made));
-const dice = seed => () => (seed = seed * 48271 % 2147483647) / 2147483647;
 
 // ── Against published numbers ────────────────
 // The angles textbooks give between cleavages, from the size of each mineral's cell
@@ -65,13 +61,13 @@ test('plagioclase, and heat and pressure, match the published values', () => {
 // ── Formulas ─────────────────────────────────
 test('formulas are read, and weighed', () => {
 	const share = (text, name) => { const { elements, oxides } = Formulas.contents(text); return [...elements, ...oxides].find(one => one.name === name).percent; };
-	for (const [text, name, wanted] of [['CuFeS2', 'Cu', 34.63], ['PbS', 'Pb', 86.60], ['LiAlSi2O6', 'Li2O', 8.03], ['KAlSi3O8', 'K2O', 16.92], ['KMgCl3\u00b76H2O', 'K', 14.07], ['CaSO\u2084\u00b72H\u2082O', 'H', 2.34], ['CaMg(CO3)2', 'MgO', 21.86], ['Mg2SiO4', 'MgO', 57.29]]) expect(share(text, name), text).toBeCloseTo(wanted, 1);
+	for (const [text, name, wanted] of [['CuFeS2', 'Cu', 34.63], ['PbS', 'Pb', 86.60], ['LiAlSi2O6', 'Li2O', 8.03], ['KAlSi3O8', 'K2O', 16.92], ['KMgCl3·6H2O', 'K', 14.07], ['CaSO₄·2H₂O', 'H', 2.34], ['CaMg(CO3)2', 'MgO', 21.86], ['Mg2SiO4', 'MgO', 57.29]]) expect(share(text, name), text).toBeCloseTo(wanted, 1);
 	expect(share('KCl', 'K') * 1.20459).toBeCloseTo(63.17, 1);  // what pure sylvite grades, as K2O
 	expect(plain(Formulas.atoms('(Mg,Fe)2SiO4'))).toEqual({ Mg: 1, Fe: 1, Si: 1, O: 4 }); expect(plain(Formulas.atoms('Ca2(Al,Fe)3(SiO4)3(OH)'))).toEqual({ Ca: 2, Al: 1.5, Fe: 1.5, Si: 3, O: 13, H: 1 });
 	for (const bad of ['', 'Xx2', 'cu', 'Cu(', '(Cu', 'Cu)', 'Cu-S', '2']) expect(Formulas.atoms(bad), bad).toBe(null);
 });
 
-test('a pure mineral\u2019s oxides give back its formula and its name', () => {
+test('a pure mineral’s oxides give back its formula and its name', () => {
 	const oxides = text => Object.fromEntries(Formulas.contents(text).oxides.map(({ name, percent }) => [name, percent]));
 	for (const [text, id, name] of [['NaAlSi3O8', 'feldspar', 'Albite'], ['KAlSi3O8', 'feldspar', 'K-feldspar'], ['CaAl2Si2O8', 'feldspar', 'Anorthite'], ['Mg2SiO4', 'olivine', 'Forsterite'], ['CaMgSi2O6', 'pyroxene', 'Diopside'], ['MgSiO3', 'pyroxene', 'Orthopyroxene'], ['NaAlSi2O6', 'pyroxene', 'Jadeite'], ['NaFeSi2O6', 'pyroxene', 'Aegirine'], ['Fe3Al2Si3O12', 'garnet', 'Almandine'], ['Ca3Fe2Si3O12', 'garnet', 'Andradite'], ['KAl3Si3O12H2', 'mica', 'Muscovite'], ['KMg3AlSi3O12H2', 'mica', 'Phlogopite'], ['Ca2Mg5Si8O24H2', 'amphibole', 'Tremolite'], ['NaCa2Mg4Al3Si6O24H2', 'amphibole', 'Hornblende'], ['Na2Mg3Al2Si8O24H2', 'amphibole', 'Glaucophane'], ['Ca2Al2FeSi3O13H', 'epidote', 'Epidote'], ['FeCr2O4', 'spinel', 'Chromite'], ['Fe3O4', 'spinel', 'Magnetite']]) { const made = Formulas.work(oxides(text), id); expect(made.name, text).toBe(name); expect(made.isGood, `${text} ${JSON.stringify(made.checks)}`).toBe(true); }
 	// Magnetite and andradite: iron given as FeO, and split by the charges
@@ -129,54 +125,57 @@ test('the reference data holds together', () => {
 	for (const [all, , name] of GROUPS) for (const [one, other] of CLASHES) expect(all.includes(one) && all.includes(other), `${name}: ${one} and ${other}`).toBe(false);
 });
 
-// ── The lessons and problems ─────────────────
-test('every problem has one right answer, different wrong ones, and a reason for each', () => {
-	const random = dice(5);
-	for (const kind of Practice.KINDS) {
-		expect(Lessons.find(kind.lesson)?.practice.includes(kind.id), kind.id).toBe(true);
-		for (let i = 0; i < 200; i++) {
-			const { ask, choices, worked, figure, after } = kind.make(random);
-			expect(choices.filter(({ right }) => right).length, kind.id).toBe(1);
-			expect(choices.length, kind.id).toBeGreaterThan(2);
-			expect(new Set(choices.map(({ text }) => text)).size, `${kind.id}: ${ask}`).toBe(choices.length);
-			for (const { right, why } of choices) if (!right) expect(why.length, kind.id).toBeGreaterThan(10);
-			for (const drawing of [figure, after].filter(Boolean)) { const [name] = Object.keys(drawing); expect(Figures[name](drawing[name])).not.toMatch(/NaN|undefined|Infinity/); }
-			expect(ask + worked + JSON.stringify(choices)).not.toMatch(/NaN|undefined|null/);
-		}
-	}
+test('thermometers, barometers and radiation damage give the published answers', () => {
+	// Ferry and Watson: 10 ppm is about 746 degrees with quartz and rutile. There and back again
+	expect(Sums.zircon(10)).toBeCloseTo(745.7, 0); for (const heat of [650, 800, 950]) expect(Sums.zircon(Sums.zirconTitanium(heat, 1, 0.6), 1, 0.6)).toBeCloseTo(heat, 6);
+	expect(Sums.zircon(10, 1, 0.5)).toBeGreaterThan(Sums.zircon(10));
+	// Henry and others, by hand: ((ln 0.3 + 2.3594 + 1.7283 × 0.125) / 4.6482e-9)^(1/3)
+	expect(Sums.biotite(0.3, 0.5)).toBeCloseTo(665.7, 0); expect(Sums.biotite(0.01, 0)).toBe(null);
+	// Ferry and Spear's own line at 2.07 kbar: ln KD = -2109/T + 0.782
+	for (const heat of [600, 700, 800]) { const spread = Math.exp(-2109 / (heat + 273.15) + 0.782); expect(Math.abs(Sums.garnetBiotite(spread, 1, 2.07) - heat), heat).toBeLessThan(6); }
+	expect(Sums.hornblende(1.5)).toBeCloseTo(3.235, 3); expect(Sums.hornblendeOld(1.5)).toBeCloseTo(4.13, 6);
+	// By hand: 1,000 ppm uranium for a billion years is about 3.8e18, a little of it from 235
+	const dose = Sums.dose(1000, 0, 1000); expect(dose).toBeGreaterThan(3.4e18); expect(dose).toBeLessThan(3.8e18);
+	expect([1e18, 5e18, 9e18].map(Sums.damage)).toEqual([1, 2, 3]);
 });
 
-test('every lesson is complete, and what you play with never breaks', () => {
-	for (const { id, parts, check } of Lessons.LIST) {
-		expect(check.choices.filter(([, right]) => right).length, id).toBe(1);
-		for (const { explore, start } of parts.filter(part => part.explore)) {
-			const { controls, show } = Explorers[explore], ends = controls.map(({ options, from, to, step }) => options ? options.map(([value]) => value) : [from, from + Math.floor((to - from) / step / 2) * step, to]);
-			const every = ends.reduce((all, list, i) => all.flatMap(values => list.map(value => ({ ...values, [controls[i].id]: value }))), [start]);
-			for (const values of every) {
-				const { figures, words } = show(values);
-				expect(words, `${id} ${JSON.stringify(values)}`).not.toMatch(/NaN|undefined|Infinity/);
-				for (const drawing of figures) { const [name] = Object.keys(drawing); expect(Figures[name](drawing[name]), `${id} ${JSON.stringify(values)}`).not.toMatch(/NaN|undefined|Infinity/); }
-			}
-		}
-	}
+test('mantle garnets are sorted as Grütter and others say', () => {
+	const kind = (Cr2O3, CaO, MgO, FeO, TiO2 = 0.05) => Sums.garnet({ Cr2O3, CaO, MgO, FeO, TiO2 }).kind;
+	expect(kind(8, 4, 22, 7)).toBe('G10'); expect(kind(4, 5, 20, 8)).toBe('G9'); expect(kind(4, 7.5, 19, 8)).toBe('G12'); expect(kind(1.5, 4.8, 20, 9.5, 0.9)).toBe('G1'); expect(kind(6, 5.5, 20, 8, 0.8)).toBe('G11');
+	expect(kind(0.1, 9, 12, 15)).toBe('G3'); expect(kind(0.3, 4, 15, 15)).toBe('G4'); expect(kind(0, 1, 4, 33)).toBe('G0');
+	// The two ways of finding the intercept meet at the line
+	expect(Sums.garnet({ Cr2O3: 6, CaO: 4.875, MgO: 20, FeO: 8 }).intercept).toBeCloseTo(3.375, 9); expect(Sums.garnet({ Cr2O3: 10, CaO: 4, MgO: 22, FeO: 7, MnO: 0.3 }).isDiamond).toBe(true);
+});
+
+test('by hand: ions, zones and amounts', () => {
+	expect([0.2, 0.3, 0.53, 0.9, 1.2].map(ratio => Sums.neighbours(ratio).count)).toEqual([3, 4, 6, 8, 12]); expect(Sums.bond(4, 4)).toBe(1);
+	expect(plain(Sums.zone([1, 0, 0], [0, 1, 0]))).toEqual([0, 0, 1]); expect(plain(Sums.zone([1, 1, 0], [1, 1, 1]))).toEqual([1, -1, 0]); expect(Sums.zone([1, 0, 0], [2, 0, 0])).toBe(null); expect(Sums.isInZone([1, 1, 0], [0, 0, 1])).toBe(true);
+	// A tenth galena in quartz, by volume, is 24% by weight
+	const { density, weights, grade } = Sums.rock([{ volume: 10, density: 7.5, share: 0.866 }, { volume: 90, density: 2.65 }]); expect(density).toBeCloseTo(3.135, 6); expect(weights[0]).toBeCloseTo(23.92, 1); expect(grade).toBeCloseTo(20.7, 1);
+	expect(Sums.countError(20, 400)).toBeCloseTo(4, 9); expect(Sums.pointsFor(20, 2)).toBe(1600); expect(plain(Sums.byPeaks([{ height: 340, ratio: 3.4 }, { height: 200, ratio: 2 }]))).toEqual([50, 50]); expect(Sums.freed(100, 50)).toBeCloseTo(0.125, 9);
+	const { found, left } = Sums.sulphides({ Cu: 3.463, S: 3.494 + 5.345 }, [{ metal: 'Cu', mineral: 'Chalcopyrite', share: 0.3463, sulphur: 0.3494 }], { mineral: 'Pyrite', sulphur: 0.5345 }); expect(found[0].percent).toBeCloseTo(10, 6); expect(found[1].percent).toBeCloseTo(10, 6); expect(left).toBeCloseTo(5.345, 6);
+	for (const [id, { spacing }] of Object.entries(Structures.SHEETS)) expect(Sums.clay(spacing, Structures.SHEETS)[0].off, id).toBe(0);
+});
+
+test('the facts agree with the formulas, and are filled in once each', () => {
+	const share = (formula, name) => Formulas.contents(formula).elements.find(one => one.name === name).percent / 100;
+	for (const [name, formula] of [['Chalcopyrite', 'CuFeS2'], ['Bornite', 'Cu5FeS4'], ['Chalcocite', 'Cu2S'], ['Sphalerite', 'ZnS'], ['Galena', 'PbS'], ['Molybdenite', 'MoS2'], ['Pyrite', 'FeS2'], ['Uraninite', 'UO2'], ['Scheelite', 'CaWO4'], ['Spodumene', 'LiAlSi2O6'], ['Magnetite', 'Fe3O4']]) { const one = Facts.ore(name); expect(one.share, name).toBeCloseTo(share(formula, one.metal), 2); if (one.sulphur) expect(one.sulphur, name).toBeCloseTo(share(formula, 'S'), 2); }
+	expect(Facts.ore('Pentlandite').share).toBeCloseTo(share('Fe4.5Ni4.5S8', 'Ni'), 2);
+	for (const { name, group, means, note } of Facts.TERMS) { expect(Facts.GROUPS, name).toContain(group); expect(means, name).not.toMatch(/\.$/); expect(note, name).toMatch(/[.?)”]$/); }
+	expect(new Set(Facts.TERMS.map(({ name }) => name)).size).toBe(Facts.TERMS.length);
+	for (const name of Object.keys(Facts.RATIOS)) expect(Structures.POWDERS.some(one => one.name === name), name).toBe(true);
 });
 
 // ── The page ─────────────────────────────────
-const tab = (page, name) => page.click(`label:has([name="view"][value="${name}"])`);
-const tool = async (page, name) => { await tab(page, 'tools'); await page.selectOption('#tool-names', name); };
-const type = async (page, values) => { for (const [id, value] of Object.entries(values)) await page.fill(`#box-${id}`, String(value)); };
-const pick = (page, id, value) => page.click(`label:has([name="pick-${id}"][value="${value}"])`);
-const TOOLS = ['slide', 'colours', 'stripes', 'analysis', 'xray', 'cell', 'classes', 'axes', 'contents', 'density', 'together'], WITH_EXAMPLES = TOOLS.filter(name => name !== 'colours' && name !== 'classes');
-
-test('a lesson: play, check yourself, and it\u2019s remembered', async ({ page }) => {
+test('a lesson: play, check yourself, and it’s remembered', async ({ page }) => {
 	await page.goto('./');
-	await page.locator('.lesson-row', { hasText: 'Silicates: the seven families' }).click();
+	await page.locator('.lesson-row', { hasText: 'Silicate structures' }).click();
 	await page.locator('.explorer label', { hasText: 'Single chains' }).click();
 	await expect(page.locator('.explorer-words')).toContainText('1 : 3');
 	await page.locator('#lesson .answer-choice', { hasText: 'In single chains' }).click();
 	await expect(page.locator('#lesson .answer')).toContainText('Yes.');
 	await page.reload();
-	await expect(page.locator('.lesson-title')).toHaveText('Silicates: the seven families');
+	await expect(page.locator('.lesson-title')).toHaveText('Silicate structures');
 	await page.click('text=All lessons');
 	await expect(page.locator('.lesson-done')).toHaveCount(1);
 });
@@ -189,7 +188,7 @@ test('practice keeps score, and explains', async ({ page }) => {
 	await expect(page.locator('#problem .answer')).toContainText('=');
 	await expect(page.locator('#practice-kind option:checked')).toHaveText(/\([01] of 1\)/);
 	await page.click('text=Read the lesson');
-	await expect(page.locator('.lesson-title')).toHaveText('Weight');
+	await expect(page.locator('.lesson-title')).toHaveText('Density');
 });
 
 test('naming a grain finds each common mineral from what it shows', async ({ page }) => {
@@ -235,24 +234,24 @@ test('analysis, formulas, density and what goes together', async ({ page }) => {
 	const result = page.locator('#tool-answer .result').first(), answer = page.locator('#tool-answer');
 	await tool(page, 'analysis');
 	await page.fill('#box-analysis-rows', 'SiO2 40.8\nFeOT: 9,8\nMgO\t49.4 %\nTotal 100\n<img src=x>');
-	await expect(result).toHaveText('Forsterite'); await expect(answer).toContainText('Couldn\u2019t read: <img src=x>'); await expect(answer.locator('img')).toHaveCount(0);
+	await expect(result).toHaveText('Forsterite'); await expect(answer).toContainText('Couldn’t read: <img src=x>'); await expect(answer.locator('img')).toHaveCount(0);
 	await page.selectOption('#box-analysis-kind', 'garnet');
-	await expect(result).toHaveText('It doesn\u2019t fit'); await expect(answer).toContainText('It fits olivine');
+	await expect(result).toHaveText('It doesn’t fit'); await expect(answer).toContainText('It fits olivine');
 	for (const [id, name] of [['garnet', 'Almandine'], ['feldspar', 'Labradorite']]) { await page.selectOption('#box-analysis-kind', id); await page.click('#tool-fields .example'); await expect(result).toHaveText(name); }
 	await tool(page, 'contents');
 	await page.fill('#box-contents-formula', 'KCl');
 	await expect(answer).toContainText('63.2%');
 	await page.fill('#box-contents-formula', 'hello');
-	await expect(answer).toContainText('can\u2019t be read');
+	await expect(answer).toContainText('can’t be read');
 	await tool(page, 'density');
 	await type(page, { 'heft-dry': 450, 'heft-wet': 350 });
-	await expect(result).toHaveText('4.50 g/cm\u00b3'); await expect(answer.locator('a').first()).toHaveText('Barite');
+	await expect(result).toHaveText('4.50 g/cm³'); await expect(answer.locator('a').first()).toHaveText('Barite');
 	await page.fill('#box-heft-wet', '500');
 	await expect(answer).toContainText('less in water');
 	await tool(page, 'together');
 	const tap = name => page.locator('#tool-fields label', { has: page.locator(`[value="${name}"]`) }).click();
 	await tap('Quartz'); await tap('Nepheline');
-	await expect(result).toHaveText('Two of those don\u2019t belong together');
+	await expect(result).toHaveText('Two of those don’t belong together');
 	await tap('Nepheline'); await tap('Garnet'); await tap('Staurolite');
 	await expect(result).toContainText('Mudstone');
 	await page.reload();
@@ -271,13 +270,13 @@ test('X-ray lines, cells, classes and 2V', async ({ page }) => {
 	await page.fill('#box-xray-rows', '3.035\n2.285\n2.095\n1.913');
 	await expect(result).toHaveText('Calcite');
 	await page.fill('#box-xray-rows', '<img src=x>');
-	await expect(answer).toContainText('Row 1 can\u2019t be right'); await expect(answer.locator('img')).toHaveCount(0);
+	await expect(answer).toContainText('Row 1 can’t be right'); await expect(answer.locator('img')).toHaveCount(0);
 	await tool(page, 'cell');
 	await page.selectOption('#box-cell-mineral', 'Calcite');
 	await type(page, { 'cell-one': '1 0 -1 4', 'cell-other': '0 -1 1 4', 'cell-formula': 'CaCO3', 'cell-many': 6 });
-	await expect(result).toHaveText('3.036 \u00c5 apart'); await expect(answer).toContainText('105.1\u00b0 corner'); await expect(answer).toContainText('2.71 g/cm\u00b3');
+	await expect(result).toHaveText('3.036 Å apart'); await expect(answer).toContainText('105.1° corner'); await expect(answer).toContainText('2.71 g/cm³');
 	await page.fill('#box-cell-one', '104');
-	await expect(result).toHaveText('3.036 \u00c5 apart');
+	await expect(result).toHaveText('3.036 Å apart');
 	await page.fill('#box-cell-one', 'x');
 	await expect(answer).toContainText('three whole numbers');
 	await tool(page, 'classes');
@@ -290,21 +289,18 @@ test('X-ray lines, cells, classes and 2V', async ({ page }) => {
 	await expect(result).toHaveText('Uniaxial positive');
 });
 
-test('every example works', async ({ page }) => {
+test('the newer tools answer', async ({ page }) => {
 	await page.goto('./');
-	for (const name of WITH_EXAMPLES) { await tool(page, name); await page.locator('#tool-fields .example').first().click(); await expect(page.locator('#tool-answer .result').first(), name).toBeVisible(); }
-});
-
-test('on a phone, nothing is wider than the screen', async ({ page }) => {
-	await page.setViewportSize({ width: 360, height: 740 });
-	await page.goto('./');
-	const wide = () => page.evaluate(() => document.documentElement.scrollWidth);
-	for (const { title } of Lessons.LIST) {
-		await page.locator('.lesson-row', { has: page.locator(`b:text-is("${title}")`) }).click();
-		expect(await wide(), title).toBeLessThanOrEqual(360);
-		await page.click('text=All lessons');
-	}
-	await tab(page, 'practice');
-	for (const { id } of Practice.KINDS) { await page.selectOption('#practice-kind', id); await page.locator('#problem .answer-choice').first().click(); expect(await wide(), id).toBeLessThanOrEqual(360); }
-	for (const name of TOOLS) { await tool(page, name); if (WITH_EXAMPLES.includes(name)) await page.locator('#tool-fields .example').first().click(); expect(await wide(), name).toBeLessThanOrEqual(360); }
+	const result = page.locator('#tool-answer .result').first(), answer = page.locator('#tool-answer');
+	await tool(page, 'coordination'); await expect(result).toContainText('6 oxygens'); await expect(answer).toContainText('swap freely');
+	await tool(page, 'clay'); await type(page, { 'clay-air': 15, 'clay-glycol': 17, 'clay-baked': 10 }); await expect(result).toHaveText('Smectite');
+	await type(page, { 'clay-air': 7.2, 'clay-glycol': '', 'clay-baked': '' }); await expect(result).toContainText('Kaolinite or Serpentine');
+	await tool(page, 'zone'); await type(page, { 'zone-one': '1 1 0', 'zone-other': '1 -1 0', 'zone-third': '001' }); await expect(result).toHaveText('[001]'); await expect(answer).toContainText('isn’t in this zone');
+	await tool(page, 'mode'); await page.fill('#box-mode-rows', 'Galena 10\nQuartz 90'); await expect(result).toHaveText('20.7% lead'); await page.fill('#box-mode-rows', '<img src=x> 5'); await expect(answer).toContainText('Couldn’t use'); await expect(answer.locator('img')).toHaveCount(0);
+	await tool(page, 'assay'); await type(page, { 'assay-cu': 3.463, 'assay-s': 8.839 }); await expect(result).toHaveText('20% sulphide, by weight'); await page.fill('#box-assay-s', '1'); await expect(answer).toContainText('isn’t enough sulphur');
+	await tool(page, 'quantify'); await page.fill('#box-quantify-rows', 'Quartz 340\nCalcite 200'); await expect(result).toContainText('About 50%'); await page.fill('#box-quantify-rows', 'Albite 200'); await expect(answer).toContainText('no ratio here');
+	await tool(page, 'swir'); for (const [rows, name] of [['2207 2165 1413 1398', 'Kaolinite'], ['1383 1415 2178 2206', 'Dickite'], ['2170 1480 1760', 'Alunite'], ['2340 2250', 'Chlorite']]) { await page.fill('#box-swir-rows', rows); await expect(result, name).toContainText(name); }
+	await tool(page, 'thermometer'); await page.fill('#box-thermo-ppm', '10'); await expect(result).toHaveText('About 745°C'); await page.selectOption('#box-thermo-which', 'hornblende'); await page.fill('#box-thermo-al', '1.5'); await expect(result).toHaveText('About 3.2 kilobars');
+	await tool(page, 'dose'); await type(page, { 'dose-u': '3,000', 'dose-th': 0, 'dose-age': '1,830' }); await expect(result).toHaveText('Metamict');
+	await tool(page, 'terms'); await page.fill('#box-terms-find', 'perthite'); await expect(answer.locator('h3').first()).toHaveText('Perthite');
 });

@@ -11,19 +11,12 @@
 //   phases     kyanite, andalusite and sillimanite, by heat and pressure
 //   sea        a drying sea, and what it leaves
 //   change     what a mineral turns into
+// graph, rows (named bars across the whole width), flow and cells are the shared ones, from learn-parts.js
 const Figures = (function () {
 	const { SLIDES, slideOf, ROCKS, BREAKS, CRYSTALS, TOOLS, handOf, CHANGES, SALTS } = Minerals;
-	const radians = degrees => degrees * Math.PI / 180, fixed = value => (Math.abs(value) < 0.05 ? 0 : value).toFixed(1);
-	const safe = words => String(words).replace(/[&<>"]/g, sign => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[sign]);
+	const { fixed, safe, line, text, rect, dot, svg, clamp, say } = Draw, radians = degrees => degrees * Math.PI / 180;
 	const shape = (points, closed) => `M${points.map(([x, y]) => `${fixed(x)} ${fixed(y)}`).join('L')}${closed ? 'Z' : ''}`;
-	const path = (points, name, closed, more = '') => `<path d="${shape(points, closed)}" class="${name}"${more}/>`;
-	const line = (x1, y1, x2, y2, name) => path([[x1, y1], [x2, y2]], name);
-	const text = (x, y, words, name = '') => `<text x="${fixed(x)}" y="${fixed(y)}" class="${name}">${safe(words)}</text>`;
-	const rect = (x, y, wide, tall, name, round = 0) => `<rect x="${fixed(x)}" y="${fixed(y)}" width="${fixed(Math.max(0, wide))}" height="${fixed(Math.max(0, tall))}" rx="${round}" class="${name}"/>`;
-	const dot = (x, y, name, size = 5) => `<circle cx="${fixed(x)}" cy="${fixed(y)}" r="${fixed(size)}" class="${name}"/>`;
-	const svg = (wide, tall, label, inside) => `<svg viewBox="0 0 ${wide} ${tall}" role="img" aria-label="${safe(label)}">${inside}</svg>`;
-	const clamp = (value, low, high) => Math.min(high, Math.max(low, value));
-	const say = value => { if (value === 0) return '0'; const rounded = Number(value.toPrecision(3)), size = Math.floor(Math.log10(Math.abs(rounded))); return (size >= 3 ? rounded.toLocaleString('en-CA') : rounded.toFixed(Math.max(0, 2 - size)).replace(/(\.\d*?)0+$/, '$1').replace(/\.$/, '')).replace('-', '\u2212'); };
+	const path = (points, name, closed, more = '') => `<path d="${shape(points, closed)}" class="${name}"${more}/>`;  // like Draw's, with room for a style
 	// The same scatter every time, from a number
 	const dice = seed => () => (seed = seed * 48271 % 2147483647) / 2147483647;
 
@@ -81,8 +74,8 @@ const Figures = (function () {
 
 	// ── A crystal, seen from a little above and turned ──
 	// form is one from structures.js, in place of a system
-	function crystal({ which, form, turn = 25, tip = 18, size = 190 }) {
-		const name = form ? Structures.FORMS[form][0] : `${CRYSTALS[which].name} crystal`, faces = form ? Crystals.formed(Structures.formOf(form)) : Crystals.solid(CRYSTALS[which]), [ct, st, cp, sp] = [Math.cos(radians(turn)), Math.sin(radians(turn)), Math.cos(radians(tip)), Math.sin(radians(tip))];
+	function crystal({ which, form, made, name: called, turn = 25, tip = 18, size = 190 }) {  // made is { cell, faces }, for any other
+		const name = made ? called : form ? Structures.FORMS[form][0] : `${CRYSTALS[which].name} crystal`, faces = made ? Crystals.solid(made) : form ? Crystals.formed(Structures.formOf(form)) : Crystals.solid(CRYSTALS[which]), [ct, st, cp, sp] = [Math.cos(radians(turn)), Math.sin(radians(turn)), Math.cos(radians(tip)), Math.sin(radians(tip))];
 		// Turn about the upright, then tip towards you. Gives across, up, and towards you
 		const see = ([x, y, z]) => { const across = y * ct + x * st, near = x * ct - y * st; return [across, z * cp - near * sp, near * cp + z * sp]; };
 		const most = Math.max(...faces.flatMap(({ corners }) => corners.map(point => Math.hypot(...point)))), scale = size / 2 / most, spot = point => { const [x, y] = see(point); return [size * 0.75 + x * scale, size / 2 + 5 - y * scale]; };
@@ -101,7 +94,7 @@ const Figures = (function () {
 		const wide = 340, left = 34, top = 8, tall = 170, most = 2400, columns = 100, X = value => left + value / most * (wide - left - 6), Y = value => top + (1 - value / 50) * tall, late = Optics.retardation(split, thick), end = Math.min(50, most / (split * 1000));
 		return svg(wide, 226, `Retardation ${Math.round(late)} nanometres: ${Optics.nth(late)}-order ${Optics.nameOf(late)}`, Array.from({ length: columns }, (_, i) => `<rect x="${fixed(X(i * most / columns))}" y="${top}" width="${fixed((wide - left - 6) / columns + 0.5)}" height="${tall}" fill="${Optics.css(Optics.colour((i + 0.5) * most / columns))}"/>`).join('')
 			+ [1, 2, 3, 4].map(i => line(X(i * 551), top, X(i * 551), top + tall, 'order-line') + text(X((i - 0.5) * 551), top + tall + 16, ['1st order', '2nd', '3rd', '4th'][i - 1], 'axis-name')).join('') + [10, 30, 50].map(value => text(left - 6, Y(value) + (value === 50 ? 9 : 4), value, 'axis-left')).join('')
-			+ path([[X(0), Y(0)], [X(split * end * 1000), Y(end)]], 'chart-line') + line(left, Y(thick), wide - 6, Y(thick), 'chart-line') + (late <= most ? dot(X(late), Y(thick), 'spot', 7) : '') + text(left + (wide - left) / 2, 220, 'Colour across, thickness (\u00b5m) up', 'axis-name'));
+			+ path([[X(0), Y(0)], [X(split * end * 1000), Y(end)]], 'chart-line') + line(left, Y(thick), wide - 6, Y(thick), 'chart-line') + (late <= most ? dot(X(late), Y(thick), 'spot', 7) : '') + text(left + (wide - left) / 2, 220, 'Colour across, thickness (µm) up', 'axis-name'));
 	}
 
 	// ── Down the microscope ──────────────────────
@@ -169,7 +162,7 @@ const Figures = (function () {
 		const wide = 340, tall = 260, left = 38, X = value => left + (value - 200) / 700 * (wide - left - 10), Y = value => 10 + value / 12 * (tall - 60), { cold, hot, low } = Optics.LINES, clip = points => points.map(([x, y]) => [X(clamp(x, 200, 900)), Y(y)]);
 		const field = (points, name) => path(clip(points), `field field-${name}`, true);
 		return svg(wide, tall, `Temperature across, pressure down. ${degrees} degrees and ${kilobars} kilobars`, field([[200, 0.125], Optics.MEET, hot[1], [200, 12]], 'kyanite') + field([[200, 0], [200, 0.125], Optics.MEET, low[1]], 'andalusite') + field([Optics.MEET, low[1], [900, 0], [900, 11.5], hot[1]], 'sillimanite') + [cold, hot, low].map(points => path(clip(points), 'ground')).join('')
-			+ (names ? text(X(360), Y(7), 'Kyanite', 'field-name') + text(X(480), Y(1.6), 'Andalusite', 'field-name') + text(X(780), Y(5), 'Sillimanite', 'field-name') : '') + [300, 500, 700, 900].map(value => text(X(value) - (value === 900 ? 8 : 0), tall - 30, value, 'axis-name')).join('') + [0, 4, 8, 12].map(value => text(left - 6, Y(value) + (value ? 4 : 9), value, 'axis-left')).join('') + text(wide / 2 + 10, tall - 10, '\u00b0C across, kilobars down', 'axis-name') + dot(X(degrees), Y(kilobars), 'spot', 8));
+			+ (names ? text(X(360), Y(7), 'Kyanite', 'field-name') + text(X(480), Y(1.6), 'Andalusite', 'field-name') + text(X(780), Y(5), 'Sillimanite', 'field-name') : '') + [300, 500, 700, 900].map(value => text(X(value) - (value === 900 ? 8 : 0), tall - 30, value, 'axis-name')).join('') + [0, 4, 8, 12].map(value => text(left - 6, Y(value) + (value ? 4 : 9), value, 'axis-left')).join('') + text(wide / 2 + 10, tall - 10, '°C across, kilobars down', 'axis-name') + dot(X(degrees), Y(kilobars), 'spot fill-second', 8));
 	}
 
 	// ── A drying sea ─────────────────────────────
@@ -187,5 +180,5 @@ const Figures = (function () {
 	}
 
 	const parts = { fixed, safe, shape, path, line, text, rect, dot, svg, clamp, say, radians, cut };
-	return { parts, bars, frames, breaks, ladder, crystal, edge, chart, view, cone, phases, sea, change, say };
+	return { ...Draw.figures, rows: Draw.figures.bars, parts, bars, frames, breaks, ladder, crystal, edge, chart, view, cone, phases, sea, change, say };
 })();

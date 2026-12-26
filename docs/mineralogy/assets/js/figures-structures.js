@@ -1,5 +1,6 @@
 // More drawings: how crystals are built, X-ray patterns, triangles, and light in a crystal. They join the ones in figures.js.
 //   net        a crystal class: where every face goes that must come with one face, on a stereonet
+//   stereo     where a crystal's faces point, on a stereogram, with the ones in a zone picked out
 //   lattice    one cell, with a dot for every point
 //   plane      a plane through a cell, from its indices
 //   pattern    an X-ray pattern
@@ -16,6 +17,19 @@ Object.assign(Figures, (function () {
 		const place = ([x, y, z]) => { const out = Math.SQRT2 * Math.sin(Math.acos(clamp(Math.abs(z), 0, 1)) / 2) * size, flat = Math.hypot(x, y) || 1; return [middle + x / flat * out, middle - y / flat * out]; };
 		return svg(wide, wide, `Class ${symbol}: ${all.length} faces that must come together`, `<circle cx="${middle}" cy="${middle}" r="${size}" class="net-edge"/>` + [0, 45, 90, 135].map(at => line(middle - size * Math.cos(radians(at)), middle - size * Math.sin(radians(at)), middle + size * Math.cos(radians(at)), middle + size * Math.sin(radians(at)), 'net-line')).join('')
 			+ all.filter(([, , z]) => z < 0).map(point => dot(...place(point), 'net-under', 8.5)).join('') + all.filter(([, , z]) => z >= 0).map(point => dot(...place(point), 'net-over', 4.8)).join(''));
+	}
+
+	// faces: [{ index, picked }]. Each is a dot where the line square to it leaves the upper half. circle is a zone's direction
+	function stereo({ cell, faces, circle }) {
+		const wide = 300, middle = 150, size = 122, flat = ([x, y, z]) => { const out = size * Math.tan(Math.acos(clamp(z, -1, 1)) / 2), long = Math.hypot(x, y) || 1; return [middle + y / long * out, middle + x / long * out]; };
+		const spots = faces.map(({ index, picked }) => { const way = Crystals.facing(cell, index), up = way[2] < -1e-9 ? way.map(value => -value) : way; return { at: flat(up), name: Structures.indexed(index), picked, isUnder: way[2] < -1e-9 }; }).filter(({ isUnder }) => !isUnder);
+		let arc = '';
+		if (circle) {
+			const [a, b, c] = Crystals.edges(cell), axis = [0, 1, 2].map(i => circle[0] * a[i] + circle[1] * b[i] + circle[2] * c[i]), long = Math.hypot(...axis), [x, y, z] = axis.map(value => value / long), one = Math.hypot(x, y) > 1e-6 ? [-y / Math.hypot(x, y), x / Math.hypot(x, y), 0] : [1, 0, 0], other = [y * one[2] - z * one[1], z * one[0] - x * one[2], x * one[1] - y * one[0]], sign = other[2] < 0 ? -1 : 1;
+			arc = path(Array.from({ length: 61 }, (_, i) => { const turn = Math.PI * i / 60 * (Math.abs(other[2]) < 1e-6 ? 2 : 1); return flat(one.map((value, j) => value * Math.cos(turn) + sign * other[j] * Math.sin(turn))); }), 'series look-second');
+		}
+		return svg(wide, wide, `A stereogram of ${spots.length} faces: ${spots.map(({ name }) => name).join(', ')}`, `<circle cx="${middle}" cy="${middle}" r="${size}" class="net-edge"/>` + line(middle - size, middle, middle + size, middle, 'net-line') + line(middle, middle - size, middle, middle + size, 'net-line') + arc
+			+ spots.map(({ at: [x, y], name, picked }) => dot(x, y, picked ? 'spot fill-second' : 'spot fill-main', 6) + text(clamp(x, 16, wide - 16), y > 40 ? y - 10 : y + 20, name, `over${picked ? ' marker-name' : ''}`)).join(''));
 	}
 
 	// Corners of a cell, turned and seen from a little above
@@ -46,7 +60,7 @@ Object.assign(Figures, (function () {
 	function pattern({ lines, from = 5, to = 65, marks = [] }) {
 		const wide = 340, tall = 212, floor = 168, X = value => 12 + (value - from) / (to - from) * (wide - 24), peak = lines.filter(([angle]) => angle && angle > from && angle < to), high = Math.max(1, ...peak.map(([, strong]) => strong)), points = [];
 		for (let i = 0; i <= 660; i++) { const at = from + (to - from) * i / 660, height = peak.reduce((sum, [angle, strong]) => sum + strong / (1 + ((at - angle) / 0.13) ** 2) ** 1.6, 0) / high * 138; points.push([X(at), floor - 3 - Math.min(146, height) - Math.abs(Math.sin(i * 1.9) + Math.sin(i * 0.7)) * 0.7]); }
-		return svg(wide, tall, `An X-ray pattern with peaks at ${peak.map(([angle]) => angle.toFixed(1)).join(', ')} degrees`, [10, 20, 30, 40, 50, 60].filter(value => value > from && value < to).map(value => line(X(value), floor, X(value), floor + 5, 'ground') + text(X(value), floor + 18, value, 'axis-name')).join('') + marks.map(([angle, name]) => line(X(angle), 14, X(angle), floor, 'marker') + text(clamp(X(angle), 30, wide - 30), 11, name, 'measure-name')).join('') + line(12, floor, wide - 12, floor, 'ground') + path(points, 'trace') + text(wide / 2, tall - 1, '2\u03b8, degrees', 'axis-name'));
+		return svg(wide, tall, `An X-ray pattern with peaks at ${peak.map(([angle]) => angle.toFixed(1)).join(', ')} degrees`, [10, 20, 30, 40, 50, 60].filter(value => value > from && value < to).map(value => line(X(value), floor, X(value), floor + 5, 'ground') + text(X(value), floor + 18, value, 'axis-name')).join('') + marks.map(([angle, name]) => line(X(angle), 14, X(angle), floor, 'marker') + text(clamp(X(angle), 30, wide - 30), 11, name, 'measure-name')).join('') + line(12, floor, wide - 12, floor, 'ground') + path(points, 'trace') + text(wide / 2, tall - 1, '2θ, degrees', 'axis-name'));
 	}
 
 	function sheets({ which, swollen = 0 }) {
@@ -59,7 +73,7 @@ Object.assign(Figures, (function () {
 			y += gap;
 		}
 		const thick = swollen ? spacing[1] : spacing[0];
-		return svg(wide, 224, `${name}, from the side. One repeat is ${thick} angstroms`, drawn + line(264, 14, 264, 14 + one, 'measure') + line(258, 14, 270, 14, 'measure') + line(258, 14 + one, 270, 14 + one, 'measure') + text(274, 14 + one / 2 + 5, `${thick} \u00c5`, 'measure-name at-start'));
+		return svg(wide, 224, `${name}, from the side. One repeat is ${thick} angstroms`, drawn + line(264, 14, 264, 14 + one, 'measure') + line(258, 14, 270, 14, 'measure') + line(258, 14 + one, 270, 14 + one, 'measure') + text(274, 14 + one / 2 + 5, `${thick} Å`, 'measure-name at-start'));
 	}
 
 	// dots: [{ share: [top, left, right], name }]
@@ -69,7 +83,7 @@ Object.assign(Figures, (function () {
 		const edge = isHalf ? [at([50, 50, 0]), at([50, 0, 50]), at([0, 0, 100]), at([0, 100, 0])] : [at([100, 0, 0]), at([0, 0, 100]), at([0, 100, 0])], across = (a, b, name = 'field-line') => line(...at(a), ...at(b), name);
 		const lines = isHalf ? across([45, 55, 0], [45, 0, 55]) + across([20, 80, 0], [20, 0, 80]) + across([5, 95, 0], [5, 0, 95]) : ticks.map(([value]) => { const [x, y] = at([0, 100 - value, value]); return line(x, y, x - 4 + value * 0.05, y - 16, 'field-line'); }).join('') + path([at([10, 90, 0]), at([10, 70, 20]), at([4, 0, 96])], 'field-line') + path([at([37, 63, 0]), at([90, 5, 5]), at([95, 0, 5])], 'field-line') + path([at([10, 90, 0]), at([30, 66, 4])], 'cell-hidden');
 		const drop = isHalf ? at([50, 50, 0])[1] - 26 : 0, view = isHalf ? 300 - drop : 300;
-		return `<svg viewBox="0 ${fixed(drop)} ${wide} ${fixed(view)}" role="img" aria-label="A triangle of ${corners.join(', ').toLowerCase()}">${path(edge, 'triangle-edge', true)}${lines}${names ? fields.map(([name, ...share]) => { const [x, y] = at(share); return text(x, y + 4, name, 'triangle-name'); }).join('') : ''}${dots.map(({ share, name }) => { const [x, y] = at(share); return dot(x, y, 'spot', 8) + (name ? text(x, y - 13, name, 'measure-name') : ''); }).join('')}${names ? isHalf ? text(left + side / 2, floor + 18, 'Orthopyroxene', 'triangle-name') + text(left + side / 2, at([50, 25, 25])[1] - 8, 'Diopside to hedenbergite', 'triangle-name') : text(left + side / 2, floor + 18, 'Plagioclase', 'triangle-name') + text(at([60, 40, 0])[0] - 8, at([60, 40, 0])[1], 'K-feldspar', 'triangle-name at-end') : ''}${text(left - 6, floor + 20, short[1], 'corner-name')}${text(left + side + 6, floor + 20, short[2], 'corner-name')}${isHalf ? '' : text(left + side / 2, floor - rise - 9, short[0], 'corner-name')}</svg>`;
+		return `<svg viewBox="0 ${fixed(drop)} ${wide} ${fixed(view)}" role="img" aria-label="A triangle of ${corners.join(', ').toLowerCase()}">${path(edge, 'triangle-edge', true)}${lines}${names ? fields.map(([name, ...share]) => { const [x, y] = at(share); return text(x, y + 4, name, 'triangle-name'); }).join('') : ''}${dots.map(({ share, name }) => { const [x, y] = at(share); return dot(x, y, 'spot fill-second', 8) + (name ? text(x, y - 13, name, 'measure-name') : ''); }).join('')}${names ? isHalf ? text(left + side / 2, floor + 18, 'Orthopyroxene', 'triangle-name') + text(left + side / 2, at([50, 25, 25])[1] - 8, 'Diopside to hedenbergite', 'triangle-name') : text(left + side / 2, floor + 18, 'Plagioclase', 'triangle-name') + text(at([60, 40, 0])[0] - 8, at([60, 40, 0])[1], 'K-feldspar', 'triangle-name at-end') : ''}${text(left - 6, floor + 20, short[1], 'corner-name')}${text(left + side + 6, floor + 20, short[2], 'corner-name')}${isHalf ? '' : text(left + side / 2, floor - rise - 9, short[0], 'corner-name')}</svg>`;
 	}
 
 	// The slice of the indicatrix across the way you're looking, stretched so you can see it
@@ -84,5 +98,5 @@ Object.assign(Figures, (function () {
 		return svg(wide, 204, `Two long grains, ${isIn ? 'with the plate in' : 'crossed'}`, `<rect x="6" y="6" width="328" height="172" rx="12" style="fill:${paint(up)}"/>` + one(92, -45, isIn ? up + sign * late : late) + one(248, 45, isIn ? up - sign * late : late) + (isIn ? line(296, 40, 322, 14, 'plate-arrow') + path([[311, 14], [322, 14], [322, 25]], 'plate-arrow') : '') + text(92, 197, 'Up to the right', 'axis-name') + text(248, 197, 'Up to the left', 'axis-name'));
 	}
 
-	return { net, lattice, plane, pattern, sheets, triangle, oval, plate };
+	return { net, stereo, lattice, plane, pattern, sheets, triangle, oval, plate };
 })());

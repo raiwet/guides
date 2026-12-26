@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
 	Mineralogy Guide: raiwet.ca/guides/mineralogy/
-	Learn mineralogy from the start, practise it, and use it for real work: naming a grain in thin
+	Learn mineralogy from the start, practise it, and use it for real work: identifying a grain in thin
 	section, interference colours, plagioclase, 2V, X-ray lines, crystal cells and classes, analyses
 	to formulas, density, and which minerals go together.
 
@@ -10,7 +10,7 @@
 	on this device.
 
 	The reference data is in minerals.js and structures.js, and the maths in optics.js, crystals.js
-	and formulas.js. The drawings are in figures.js and figures-structures.js, the lessons in lessons.js (and what you play with in them in
+	formulas.js and sums.js. What's looked up, and the glossary, are in facts.js. The drawings are in figures.js and figures-structures.js, the lessons in lessons.js (and what you play with in them in
 	explorers.js), the problems in practice.js, and the tools in app.js. The lessons, practice and
 	tabs work the same way in every guide: that's the shared learn.js.
 -->
@@ -20,14 +20,14 @@
 		<meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; worker-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
 		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 		<title>Mineralogy Guide</title>
-		<meta name="description" content="Learn mineralogy, crystallography and optical mineralogy from scratch, practise them, and use them: silicates and clays, X-ray lines, thin sections and formulas.">
+		<meta name="description" content="Mineralogy, crystallography and optical mineralogy, from the basics to working use: silicates, ore minerals, thin sections, X-rays, infrared and formulas.">
 		<!-- How the link looks when shared (Teams, Outlook, Messages, LinkedIn…) -->
 		<meta property="og:type" content="website">
 		<meta property="og:site_name" content="Michael Raiwet">
 		<meta property="og:locale" content="en_CA">
 		<meta property="og:url" content="https://raiwet.ca/guides/mineralogy/">
 		<meta property="og:title" content="Mineralogy Guide">
-		<meta property="og:description" content="Learn mineralogy, crystallography and optical mineralogy from scratch, practise them, and use them: silicates and clays, X-ray lines, thin sections and formulas.">
+		<meta property="og:description" content="Mineralogy, crystallography and optical mineralogy, from the basics to working use: silicates, ore minerals, thin sections, X-rays, infrared and formulas.">
 		<meta property="og:image" content="https://raiwet.ca/guides/mineralogy/assets/png/share.png">
 		<meta property="og:image:width" content="1200">
 		<meta property="og:image:height" content="630">
@@ -43,6 +43,7 @@
 		<link rel="stylesheet" href="/projects/assets/css/2026-12-23/tool.css">
 		<link rel="stylesheet" href="/projects/assets/css/2026-12-23/popup.css">
 		<link rel="stylesheet" href="/projects/assets/css/2026-12-23/learn.css">  <!-- lessons, practice and tools -->
+		<link rel="stylesheet" href="/projects/assets/css/2026-12-23/learn-parts.css">  <!-- the drawings, shared with other guides -->
 		<script defer src="/projects/assets/js/2026-12-23/popup.js"></script>  <!-- the Guide pop-up -->
 		<link rel="stylesheet" href="assets/css/style.css">
 		<script src="/projects/assets/js/2026-12-23/store.js"></script>  <!-- a second copy of what's saved on this device -->
@@ -96,9 +97,9 @@
 				<div class="dialog-body">
 					<section class="part">
 						<h3>How to use this</h3>
-						<p><b>Learn</b> starts from nothing and builds up. <b>Practice</b> makes a new problem every time, and tells you what a wrong answer likely mixed up. <b>Tools</b> is for your own rocks.</p>
+						<p><b>Learn</b> starts with the basics and builds up to laboratory methods and working use. <b>Practice</b> makes a new problem every time, and tells you what a wrong answer likely mixed up. <b>Tools</b> is for your own rocks.</p>
 						<p>A mix of problems gives you more of what you get wrong. Little and often works better than a long session.</p>
-						<p>For naming a mineral in your hand, use the <a href="/mineral-identifier/">Mineral Identifier</a>. This guide teaches you why its questions work.</p>
+						<p>To identify a mineral in your hand, use the <a href="/mineral-identifier/">Mineral Identifier</a>. This guide teaches you why its questions work.</p>
 					</section>
 					<section class="part">
 						<h3>The microscope drawings</h3>
@@ -117,7 +118,7 @@
 					</section>
 					<section class="part">
 						<h3>Analysis to formula</h3>
-						<p>Paste oxides, one on each row, like <b>SiO2 40.8</b>. Iron can be FeO or Fe2O3. For garnet, pyroxene and spinel, it works out how much of the iron has three plus, from the charges.</p>
+						<p>Paste oxides, one on each row, like <b>SiO2 40.8</b>. Iron can be FeO or Fe2O3. For garnet, pyroxene and spinel, it estimates how much of the iron is ferric (Fe³⁺), from the charges.</p>
 						<p>If the metals don’t fit the mineral you picked, it says so, and lists what they do fit.</p>
 					</section>
 					<section class="part">
@@ -129,11 +130,21 @@
 							<li><b>X-ray lines:</b> worked out from each mineral’s published cell, with typical strengths</li>
 							<li><b>Clay spacings:</b> the U.S. Geological Survey’s clay chart (Open-File Report 01-041)</li>
 							<li><b>2V from three indices:</b> the exact formula in Wright (1951)</li>
-							<li><b>Iron with three plus:</b> Droop (1987)</li>
+							<li><b>Ferric iron:</b> Droop (1987)</li>
+							<li><b>Sizes of ions:</b> Shannon (1976)</li>
+							<li><b>Thermometers and barometers:</b> Ferry and Watson (2007), Henry and others (2005), Ferry and Spear (1978), Mutch and others (2016) and Schmidt (1992)</li>
+							<li><b>Radiation damage:</b> Murakami and others (1991)</li>
+							<li><b>Mantle garnets:</b> Grütter and others (2004)</li>
+							<li><b>Percent from X-ray peaks:</b> Chung (1974), with typical reference ratios</li>
+							<li><b>Asbestos:</b> Canada’s occupational health rules</li>
 							<li><b>Hardness and density:</b> the same as the Mineral Identifier</li>
 							<li><b>A drying sea:</b> the usual textbook order, after Usiglio</li>
 						</ul>
-						<p>What goes with what, and how grains are ranked, are this tool’s own rules of thumb.</p>
+						<p>What goes with what, how grains are ranked, and how infrared dips are matched are this tool’s own rules of thumb.</p>
+					</section>
+					<section class="part">
+						<h3>Typing numbers</h3>
+						<p>A comma can be for thousands (<b>1,830</b>) or a decimal (<b>9,8</b>). Tools that take a list want one item on each line, like <b>Quartz 60</b>.</p>
 					</section>
 					<section class="part">
 						<h3>What it can’t do</h3>
@@ -146,11 +157,15 @@
 				</div>
 			</dialog>
 		</main>
+		<script src="/projects/assets/js/2026-12-23/learn-parts.js"></script>  <!-- what the drawings, problems and tools share with other guides -->
+		<script src="../assets/js/amounts.js"></script>  <!-- shared by the guides -->
 		<script src="assets/js/minerals.js"></script>  <!-- the reference data -->
 		<script src="assets/js/structures.js"></script>  <!-- how crystals are built: silicates, lattices, classes, X-ray lines -->
 		<script src="assets/js/optics.js"></script>  <!-- light through a slice, and heat and pressure -->
 		<script src="assets/js/crystals.js"></script>  <!-- crystals from their cells -->
 		<script src="assets/js/formulas.js"></script>  <!-- formulas and analyses -->
+		<script src="assets/js/sums.js"></script>  <!-- ions, zones, thermometers, radiation damage, amounts -->
+		<script src="assets/js/facts.js"></script>  <!-- what's looked up, and the glossary -->
 		<script src="assets/js/figures.js"></script>
 		<script src="assets/js/figures-structures.js"></script>
 		<script src="assets/js/practice.js"></script>

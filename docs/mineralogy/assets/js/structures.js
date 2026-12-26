@@ -6,7 +6,7 @@ const Structures = (function () {
 	const FAMILIES = {
 		single: ['Islands', 'Nesosilicates', 'Greek for island', '1 : 4', ['Olivine', 'Garnet', 'Zircon', 'Kyanite', 'Andalusite', 'Sillimanite', 'Topaz', 'Staurolite', 'Titanite']],
 		pair: ['Pairs', 'Sorosilicates', 'Greek for heap', '2 : 7', ['Epidote', 'Hemimorphite']],
-		ring: ['Rings', 'Cyclosilicates', 'Greek for circle', '1 : 3, as Si\u2086O\u2081\u2088', ['Beryl', 'Tourmaline', 'Cordierite']],
+		ring: ['Rings', 'Cyclosilicates', 'Greek for circle', '1 : 3, as Si₆O₁₈', ['Beryl', 'Tourmaline', 'Cordierite']],
 		chain: ['Single chains', 'Inosilicates', 'Greek for thread', '1 : 3', ['Augite', 'Diopside', 'Orthopyroxene', 'Spodumene', 'Wollastonite', 'Rhodonite']],
 		double: ['Double chains', 'Inosilicates', 'Greek for thread', '4 : 11', ['Hornblende', 'Actinolite', 'Tremolite', 'Glaucophane']],
 		sheet: ['Sheets', 'Phyllosilicates', 'Greek for leaf', '2 : 5', ['Muscovite', 'Biotite', 'Chlorite', 'Talc', 'Kaolinite', 'Serpentine', 'Smectite', 'Illite', 'Lepidolite', 'Prehnite']],
@@ -15,11 +15,11 @@ const Structures = (function () {
 
 	// What each family is like
 	const BUILT = {
-		single: 'Each pyramid stands by itself, held by metals between them. <b>No weak direction, so no good cleavage</b>, and dense.',
+		single: 'Each tetrahedron stands by itself, held by metals between them. <b>No weak direction, so no good cleavage</b>, and dense.',
 		pair: 'Two share one corner, like an hourglass. A small family. Epidote has pairs and islands both.',
 		ring: 'Six in a ring, stacked into columns with a <b>channel down the middle</b>. Long, six- or three-sided crystals, and poor cleavage.',
-		chain: 'Each shares two corners. Chains break beside each other: <b>two cleavages, near 90\u00b0</b>.',
-		double: 'Chains joined in pairs are wider, so they break at a flatter angle: <b>56 and 124\u00b0</b>.',
+		chain: 'Each shares two corners. Chains break beside each other: <b>two cleavages, near 90°</b>.',
+		double: 'Chains joined in pairs are wider, so they break at a flatter angle: <b>56 and 124°</b>.',
 		sheet: 'Each shares three corners. Sheets are strong, but barely held together: <b>one perfect cleavage</b>.',
 		frame: 'Every corner is shared, in every direction. <b>Hard, light, and slow to weather.</b>',
 	};
@@ -30,23 +30,23 @@ const Structures = (function () {
 		sulphide: ['Sulphides', 'Metal with sulphur, S', 'Pyrite, chalcopyrite, galena, sphalerite, pyrrhotite', 'Metallic, heavy, and a dark streak. Most ore is here.'],
 		oxide: ['Oxides and hydroxides', 'Metal with oxygen, O, or OH', 'Magnetite, hematite, chromite, uraninite, goethite', 'Hard and dense, with a coloured streak.'],
 		halide: ['Halides', 'Metal with Cl or F', 'Halite, sylvite, carnallite, fluorite', 'Soft and light. Most dissolve in water.'],
-		carbonate: ['Carbonates', 'CO\u2083, a flat triangle', 'Calcite, dolomite, siderite, magnesite, malachite', 'Fizz in acid, some only as powder. Bright, pearly colours when crossed.'],
-		sulphate: ['Sulphates', 'SO\u2084, a pyramid like silica\u2019s', 'Gypsum, anhydrite, barite, celestine, alunite', 'Pale, fairly soft, and no fizz.'],
-		phosphate: ['Phosphates and their kin', 'PO\u2084, or AsO\u2084 or VO\u2084', 'Apatite, monazite, autunite, carnotite', 'Where most rare earths, and the bright uranium minerals, are found.'],
-		tungstate: ['Tungstates and molybdates', 'WO\u2084 or MoO\u2084', 'Scheelite, wolframite', 'Very heavy. Scheelite glows blue-white under short-wave light.'],
+		carbonate: ['Carbonates', 'CO₃, a flat triangle', 'Calcite, dolomite, siderite, magnesite, malachite', 'Fizz in acid, some only as powder. Bright, pearly colours when crossed.'],
+		sulphate: ['Sulphates', 'SO₄, a tetrahedron like silica’s', 'Gypsum, anhydrite, barite, celestine, alunite', 'Pale, fairly soft, and no fizz.'],
+		phosphate: ['Phosphates and their kin', 'PO₄, or AsO₄ or VO₄', 'Apatite, monazite, autunite, carnotite', 'Where most rare earths, and the bright uranium minerals, are found.'],
+		tungstate: ['Tungstates and molybdates', 'WO₄ or MoO₄', 'Scheelite, wolframite', 'Very heavy. Scheelite glows blue-white under short-wave light.'],
 	};
 
 	// ── Sheets, from the side. T is a silica sheet, O an octahedral one, and the rest is what's between ──
-	//   spacing   how thick one repeat is, in \u00c5: [as found, with glycol, heated to 550]
+	//   spacing   how thick one repeat is, in Å: [as found, with glycol, heated to 550]
 	const SHEETS = {
-		kaolinite: { name: 'Kaolinite', type: '1:1', stack: ['T', 'O'], between: '', spacing: [7.2, 7.2, 0], words: 'One silica sheet and one aluminium sheet, held to the next by hydrogen. <b>Weak, so it\u2019s soft. No room for water, so it doesn\u2019t swell.</b> China clay.' },
-		serpentine: { name: 'Serpentine', type: '1:1', stack: ['T', 'O'], between: '', spacing: [7.3, 7.3, 7.3], words: 'Like kaolinite, but with magnesium. The two sheets don\u2019t quite match in size, so they <b>curl</b>. Rolled up tight, that\u2019s chrysotile asbestos.' },
-		talc: { name: 'Talc, pyrophyllite', type: '2:1', stack: ['T', 'O', 'T'], between: '', spacing: [9.3, 9.3, 9.3], words: 'A sandwich with no charge, so <b>nothing at all holds the layers together</b>. That\u2019s why it\u2019s the softest mineral there is, and feels soapy.' },
-		mica: { name: 'Mica', type: '2:1', stack: ['T', 'O', 'T'], between: 'K', spacing: [10, 10, 10], words: 'Swap one silicon in four for aluminium, and the sandwich gets a charge. <b>Potassium sits between and holds it together</b>, so it\u2019s springy, not soapy.' },
-		illite: { name: 'Illite', type: '2:1', stack: ['T', 'O', 'T'], between: 'some K', spacing: [10, 10, 10], words: 'Clay-sized mica that\u2019s lost some of its potassium. The commonest clay in shale. <b>Doesn\u2019t swell.</b>' },
+		kaolinite: { name: 'Kaolinite', type: '1:1', stack: ['T', 'O'], between: '', spacing: [7.2, 7.2, 0], words: 'One silica sheet and one aluminium sheet, held to the next by hydrogen. <b>Weak, so it’s soft. No room for water, so it doesn’t swell.</b> China clay.' },
+		serpentine: { name: 'Serpentine', type: '1:1', stack: ['T', 'O'], between: '', spacing: [7.3, 7.3, 7.3], words: 'Like kaolinite, but with magnesium. The two sheets don’t quite match in size, so they <b>curl</b>. Rolled up tight, that’s chrysotile asbestos.' },
+		talc: { name: 'Talc, pyrophyllite', type: '2:1', stack: ['T', 'O', 'T'], between: '', spacing: [9.3, 9.3, 9.3], words: 'A sandwich with no charge, so <b>nothing at all holds the layers together</b>. That’s why it’s the softest mineral there is, and feels soapy.' },
+		mica: { name: 'Mica', type: '2:1', stack: ['T', 'O', 'T'], between: 'K', spacing: [10, 10, 10], words: 'Swap one silicon in four for aluminium, and the sandwich gets a charge. <b>Potassium sits between and holds it together</b>, so it’s springy, not soapy.' },
+		illite: { name: 'Illite', type: '2:1', stack: ['T', 'O', 'T'], between: 'some K', spacing: [10, 10, 10], words: 'Clay-sized mica that’s lost some of its potassium. The commonest clay in shale. <b>Doesn’t swell.</b>' },
 		smectite: { name: 'Smectite', type: '2:1', stack: ['T', 'O', 'T'], between: 'water', spacing: [15, 17, 10], words: 'Only a little charge, so <b>water gets in and pushes the layers apart</b>. This is what swells in a drill hole, and what bentonite mud is made of.' },
 		vermiculite: { name: 'Vermiculite', type: '2:1', stack: ['T', 'O', 'T'], between: 'Mg, water', spacing: [14.4, 14.4, 10], words: 'Weathered biotite, with water and magnesium where the potassium was. <b>Heat it fast and it puffs up</b> like an accordion.' },
-		chlorite: { name: 'Chlorite', type: '2:1:1', stack: ['T', 'O', 'T'], between: 'O', spacing: [14.2, 14.2, 14], words: 'A mica sandwich with a <b>whole extra octahedral sheet</b> between, in place of potassium. It bends, but doesn\u2019t spring back.' },
+		chlorite: { name: 'Chlorite', type: '2:1:1', stack: ['T', 'O', 'T'], between: 'O', spacing: [14.2, 14.2, 14], words: 'A mica sandwich with a <b>whole extra octahedral sheet</b> between, in place of potassium. It bends, but doesn’t spring back.' },
 	};
 
 	// ── The 14 lattices: [name, system, cell, centring, a mineral with it] ──
@@ -67,11 +67,11 @@ const Structures = (function () {
 		['222', 'Orthorhombic', '2 x2', 'Epsomite'], ['mm2', 'Orthorhombic', '2 mx', 'Hemimorphite'], ['mmm', 'Orthorhombic', '2 x2 i', 'Olivine, barite, andalusite, topaz'],
 		['4', 'Tetragonal', '4', 'Rare'], ['-4', 'Tetragonal', '-4', 'Rare'], ['4/m', 'Tetragonal', '4 mz', 'Scheelite'], ['422', 'Tetragonal', '4 x2', 'Cristobalite'], ['4mm', 'Tetragonal', '4 mx', 'Diaboleite'], ['-42m', 'Tetragonal', '-4 x2', 'Chalcopyrite'], ['4/mmm', 'Tetragonal', '4 mz mx', 'Zircon, rutile, cassiterite'],
 		['3', 'Trigonal', '3', 'Rare'], ['-3', 'Trigonal', '3 i', 'Dolomite, ilmenite'], ['32', 'Trigonal', '3 x2', 'Quartz, cinnabar'], ['3m', 'Trigonal', '3 mx', 'Tourmaline'], ['-3m', 'Trigonal', '3 mx i', 'Calcite, corundum, hematite'],
-		['6', 'Hexagonal', '6', 'Nepheline'], ['-6', 'Hexagonal', '3 mz', 'Rare'], ['6/m', 'Hexagonal', '6 mz', 'Apatite'], ['622', 'Hexagonal', '6 x2', 'Quartz above 573\u00b0C'], ['6mm', 'Hexagonal', '6 mx', 'Wurtzite, greenockite'], ['-6m2', 'Hexagonal', '3 mz mx', 'Benitoite'], ['6/mmm', 'Hexagonal', '6 mz mx', 'Beryl, molybdenite'],
+		['6', 'Hexagonal', '6', 'Nepheline'], ['-6', 'Hexagonal', '3 mz', 'Rare'], ['6/m', 'Hexagonal', '6 mz', 'Apatite'], ['622', 'Hexagonal', '6 x2', 'Quartz above 573°C'], ['6mm', 'Hexagonal', '6 mx', 'Wurtzite, greenockite'], ['-6m2', 'Hexagonal', '3 mz mx', 'Benitoite'], ['6/mmm', 'Hexagonal', '6 mz mx', 'Beryl, molybdenite'],
 		['23', 'Cubic', '2 d3', 'Ullmannite'], ['m-3', 'Cubic', '2 d3 i', 'Pyrite'], ['432', 'Cubic', '4 d3', 'Maghemite'], ['-43m', 'Cubic', '-4 d3', 'Sphalerite, tetrahedrite'], ['m-3m', 'Cubic', '4 d3 i', 'Halite, galena, garnet, fluorite, magnetite'],
 	].map(([symbol, system, made, like]) => ({ symbol, system, made: made ? made.split(' ') : [], like }));
 	// Books put a bar over the number. Fonts put it in the wrong place, so here it's a minus in front, as databases do it
-	const written = symbol => symbol.replace(/-/g, '\u2212'), indexed = list => list.some(value => value < 0) ? list.map(value => String(value).replace('-', '\u2212')).join(' ') : list.join('');
+	const written = symbol => symbol.replace(/-/g, '−'), indexed = list => list.some(value => value < 0) ? list.map(value => String(value).replace('-', '−')).join(' ') : list.join('');
 
 	// ── Forms: the faces that go together: [name, class, one face, how many it should have, minerals] ──
 	const FORMS = {
@@ -80,9 +80,9 @@ const Structures = (function () {
 		rhombohedron: ['Rhombohedron', '-3m', [1, 0, 4], 6, 'Calcite, dolomite, siderite'], scalenohedron: ['Scalenohedron', '-3m', [2, 1, 4], 12, 'Calcite (dogtooth spar)'],
 	};
 	// Twins with names: [law, mineral, what it looks like]
-	const TWINS = [['Albite', 'Plagioclase', 'Fine parallel stripes, over and over'], ['Carlsbad', 'Orthoclase', 'Two halves, side by side, grown through each other'], ['Tartan (albite with pericline)', 'Microcline', 'Two sets of stripes, crossing'], ['Spinel', 'Spinel, magnetite, diamond', 'A flat triangle, with notches at the corners'], ['Swallowtail', 'Gypsum', 'A fishtail or arrowhead'], ['Iron cross', 'Pyrite', 'Two pyritohedra through each other'], ['Staurolite', 'Staurolite', 'A cross, at 90 or 60\u00b0'], ['Japan', 'Quartz', 'Two flat crystals joined at 84.5\u00b0, like a heart or a V'], ['Sixling', 'Aragonite', 'Three crystals pretending to be hexagonal'], ['Elbow', 'Rutile, cassiterite', 'A bent knee']];
+	const TWINS = [['Albite', 'Plagioclase', 'Fine parallel stripes, over and over'], ['Carlsbad', 'Orthoclase', 'Two halves, side by side, grown through each other'], ['Tartan (albite with pericline)', 'Microcline', 'Two sets of stripes, crossing'], ['Spinel', 'Spinel, magnetite, diamond', 'A flat triangle, with notches at the corners'], ['Swallowtail', 'Gypsum', 'A fishtail or arrowhead'], ['Iron cross', 'Pyrite', 'Two pyritohedra through each other'], ['Staurolite', 'Staurolite', 'A cross, at 90 or 60°'], ['Japan', 'Quartz', 'Two flat crystals joined at 84.5°, like a heart or a V'], ['Sixling', 'Aragonite', 'Three crystals pretending to be hexagonal'], ['Elbow', 'Rutile, cassiterite', 'A bent knee']];
 
-	// ── X-ray patterns: the cell in \u00c5, and its main lines as [h, k, l, how strong out of 100] ──
+	// ── X-ray patterns: the cell in Å, and its main lines as [h, k, l, how strong out of 100] ──
 	const powder = (name, cell, lines, more = {}) => ({ name, cell, lines, ...more }), cube = a => [a, a, a, 90, 90, 90], six = (a, c) => [a, a, c, 90, 90, 120], square = (a, c) => [a, a, c, 90, 90, 90], box = (a, b, c) => [a, b, c, 90, 90, 90];
 	const POWDERS = [
 		powder('Quartz', six(4.9134, 5.4052), [[1, 0, 1, 100], [1, 0, 0, 20], [1, 1, 2, 13], [1, 1, 0, 8], [2, 1, 1, 9], [1, 0, 2, 8], [2, 0, 3, 7]]),
@@ -118,7 +118,7 @@ const Structures = (function () {
 		powder('Muscovite', [5.19, 9.03, 20.05, 90, 95.77, 90], [[0, 0, 6, 100], [0, 0, 2, 95], [0, 0, 4, 45], [1, 1, 0, 55]], { isClay: true }),
 		powder('Kaolinite', [5.155, 8.945, 7.405, 91.7, 104.86, 89.82], [[0, 0, 1, 100], [0, 0, 2, 80], [0, 2, 0, 35]], { isClay: true }),
 		powder('Chlorite', [5.35, 9.267, 14.27, 90, 96.35, 90], [[0, 0, 2, 100], [0, 0, 1, 60], [0, 0, 4, 60], [0, 0, 3, 50]], { isClay: true }),
-		powder('Smectite', [5.17, 8.94, 15, 90, 90, 90], [[0, 0, 1, 100], [0, 2, 0, 60], [0, 0, 3, 20]], { isClay: true, note: 'Moves with water: 12 to 15 \u00c5, and 17 with glycol' }),
+		powder('Smectite', [5.17, 8.94, 15, 90, 90, 90], [[0, 0, 1, 100], [0, 2, 0, 60], [0, 0, 3, 20]], { isClay: true, note: 'Moves with water: 12 to 15 Å, and 17 with glycol' }),
 		powder('Talc', [5.287, 9.158, 18.95, 90, 99.3, 90], [[0, 0, 2, 100], [0, 0, 6, 40], [0, 2, 0, 45]], { isClay: true }),
 	];
 

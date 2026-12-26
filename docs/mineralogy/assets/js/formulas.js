@@ -4,13 +4,13 @@ const Formulas = (function () {
 	const WEIGHTS = { H: 1.008, Li: 6.94, Be: 9.0122, B: 10.81, C: 12.011, N: 14.007, O: 15.999, F: 18.998, Na: 22.99, Mg: 24.305, Al: 26.982, Si: 28.085, P: 30.974, S: 32.06, Cl: 35.45, K: 39.098, Ca: 40.078, Sc: 44.956, Ti: 47.867, V: 50.942, Cr: 51.996, Mn: 54.938, Fe: 55.845, Co: 58.933, Ni: 58.693, Cu: 63.546, Zn: 65.38, Ga: 69.723, Ge: 72.63, As: 74.922, Se: 78.971, Br: 79.904, Rb: 85.468, Sr: 87.62, Y: 88.906, Zr: 91.224, Nb: 92.906, Mo: 95.95, Ru: 101.07, Rh: 102.91, Pd: 106.42, Ag: 107.87, Cd: 112.41, In: 114.82, Sn: 118.71, Sb: 121.76, Te: 127.6, I: 126.9, Cs: 132.91, Ba: 137.33, La: 138.91, Ce: 140.12, Pr: 140.91, Nd: 144.24, Hf: 178.49, Ta: 180.95, W: 183.84, Re: 186.21, Os: 190.23, Ir: 192.22, Pt: 195.08, Au: 196.97, Hg: 200.59, Tl: 204.38, Pb: 207.2, Bi: 208.98, Th: 232.04, U: 238.03 };
 	const OXIDES = { Si: 'SiO2', Ti: 'TiO2', Al: 'Al2O3', Fe: 'FeO', Mn: 'MnO', Mg: 'MgO', Ca: 'CaO', Na: 'Na2O', K: 'K2O', Cr: 'Cr2O3', V: 'V2O3', Ni: 'NiO', Zn: 'ZnO', Ba: 'BaO', Li: 'Li2O', P: 'P2O5', H: 'H2O', C: 'CO2', S: 'SO3', Be: 'BeO', B: 'B2O3' };
 
-	const plain = text => String(text).trim().replace(/[\u2080-\u2089]/g, sign => sign.codePointAt(0) - 0x2080).replace(/\s+/g, '').replace(/[\u2022\u22c5*]/g, '\u00b7').replace(/\[/g, '(').replace(/\]/g, ')');
+	const plain = text => String(text).trim().replace(/[₀-₉]/g, sign => sign.codePointAt(0) - 0x2080).replace(/\s+/g, '').replace(/[•⋅*]/g, '·').replace(/\[/g, '(').replace(/\]/g, ')');
 	// { K: 1, Mg: 1, Cl: 3, H: 12, O: 6 } from KMgCl3·6H2O. Null if it can't be read. Elements that share a place, like (Mg,Fe), split it evenly
 	function atoms(text) {
 		const formula = plain(text);
 		if (!formula) return null;
 		const total = {};
-		for (const part of formula.split('\u00b7')) {
+		for (const part of formula.split('·')) {
 			const [, many, rest] = part.match(/^(\d*\.?\d*)(.*)$/), found = group(rest);
 			if (!found) return null;
 			for (const [element, count] of Object.entries(found)) total[element] = (total[element] || 0) + count * (many === '' ? 1 : Number(many));
@@ -61,12 +61,12 @@ const Formulas = (function () {
 		feldspar: { name: 'Feldspar', oxygens: 8, metals: 5, isFerric: true, checks: atom => [['Si + Al', atom.Si + atom.Al, 4, 0.05], ['Na + Ca + K', atom.Na + atom.Ca + atom.K, 1, 0.05]] },
 		olivine: { name: 'Olivine', oxygens: 4, metals: 3, checks: atom => [['Si', atom.Si, 1, 0.02], ['Mg + Fe + Mn + Ni + Ca', atom.Mg + atom.Fe + atom.Mn + atom.Ni + atom.Ca, 2, 0.04]] },
 		pyroxene: { name: 'Pyroxene', oxygens: 6, metals: 4, hasRust: true, checks: atom => [['Si', atom.Si, 2, 0.03, 1.7], ['K', atom.K, 0, 0.03]] },
-		garnet: { name: 'Garnet', oxygens: 12, metals: 8, hasRust: true, checks: atom => [['Si', atom.Si, 3, 0.06], ['Al + Cr + Fe\u00b3\u207a + Ti', atom.Al + atom.Cr + atom.Fe3 + atom.Ti, 2, 0.08], ['Fe + Mg + Mn + Ca', atom.Fe + atom.Mg + atom.Mn + atom.Ca, 3, 0.08]] },
+		garnet: { name: 'Garnet', oxygens: 12, metals: 8, hasRust: true, checks: atom => [['Si', atom.Si, 3, 0.06], ['Al + Cr + Fe³⁺ + Ti', atom.Al + atom.Cr + atom.Fe3 + atom.Ti, 2, 0.08], ['Fe + Mg + Mn + Ca', atom.Fe + atom.Mg + atom.Mn + atom.Ca, 3, 0.08]] },
 		mica: { name: 'Mica', oxygens: 11, checks: atom => [['Si + Al', atom.Si + atom.Al, 4, 2.2, 3.7], ['K + Na + Ca', atom.K + atom.Na + atom.Ca, 1, 0.15]] },
 		amphibole: { name: 'Amphibole', oxygens: 23, checks: atom => [['Si', atom.Si, 8, 0.1, 5.7], ['All the metals', atom.total, 15.5, 0.6]] },
 		chlorite: { name: 'Chlorite', oxygens: 14, checks: atom => [['All the metals', atom.total, 10, 0.25], ['K + Na + Ca', atom.K + atom.Na + atom.Ca, 0, 0.08]] },
-		epidote: { name: 'Epidote', oxygens: 12.5, isFerric: true, checks: atom => [['Si', atom.Si, 3, 0.08], ['Al + Fe\u00b3\u207a', atom.Al + atom.Fe3, 3, 0.1], ['Ca', atom.Ca, 2, 0.1]] },
-		spinel: { name: 'Spinel, magnetite or chromite', oxygens: 4, metals: 3, hasRust: true, checks: atom => [['Si', atom.Si, 0, 0.03], ['Al + Cr + Fe\u00b3\u207a', atom.Al + atom.Cr + atom.Fe3 + 2 * atom.Ti, 2, 0.06]] },
+		epidote: { name: 'Epidote', oxygens: 12.5, isFerric: true, checks: atom => [['Si', atom.Si, 3, 0.08], ['Al + Fe³⁺', atom.Al + atom.Fe3, 3, 0.1], ['Ca', atom.Ca, 2, 0.1]] },
+		spinel: { name: 'Spinel, magnetite or chromite', oxygens: 4, metals: 3, hasRust: true, checks: atom => [['Si', atom.Si, 0, 0.03], ['Al + Cr + Fe³⁺', atom.Al + atom.Cr + atom.Fe3 + 2 * atom.Ti, 2, 0.06]] },
 	};
 	// oxides: { SiO2: 37.3, … } in percent by weight. Gives the metals for that many oxygens
 	function work(oxides, id) {
