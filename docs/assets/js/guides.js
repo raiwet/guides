@@ -23,6 +23,7 @@ const guides = [
 	{ name: "Fossils", folder: "fossils", group: "earth", text: "How fossils form, how to tell what you’ve found, dating a bed by what’s in it, the great extinctions, and Saskatchewan’s own finds." },
 	{ name: "Geochemistry", folder: "geochemistry", group: "earth", text: "Geochemistry from an assay sheet to a drill target: labs, rocks, alteration, isotopes, soil, till and lakes, and 22 tools for your own numbers." },
 	{ name: "Geologic Time", folder: "geologic-time", group: "earth", text: "The whole time chart: the names and how to remember them, how the ages were worked out, and what was happening in Saskatchewan at any time." },
+	{ name: "Geologic Units", folder: "geologic-units", group: "earth", text: "Formation, lithodeme, domain, terrane, province, craton: what each word means, and how they fit together. With a name reader, and real places with every name they have." },
 	{ name: "Geology", folder: "geology", group: "earth", text: "Geology from the basics to working use: plates, rocks, time, maps, hazards and resources, with the geology of Saskatchewan, Canada and the world." },
 	{ name: "Geomorphology", folder: "geomorphology", group: "earth", text: "Learn why land looks the way it does, practise it, and use it: slopes, rivers, wind, coasts, ice, and reading maps and lidar." },
 	{ name: "Geophysics", folder: "geophysics", group: "earth", text: "Geophysics for exploration and well-site work: gravity, magnetics, electrical, EM, radiometric and seismic surveys, and well logs. Lessons, practice and working tools." },

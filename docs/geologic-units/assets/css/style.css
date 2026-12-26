@@ -1,0 +1,19 @@
+/* The tool's own colours. look.js swaps in the site's when you come from raiwet.ca. The drawings' colours are in learn-parts.css. */
+@layer tool {  /* after the shared layers, before states (see tool.css) */
+
+:where(html) { --brand: #35607a; }
+@media (prefers-color-scheme: dark) { :where(html) { --brand: #9cc7e0; } }
+
+/* The ground in the main drawing keeps its colours at night, so its words are on-pale */
+.unit { stroke: #3b3733; stroke-width: 1.2; }
+.unit-1 { fill: #f3dc9b; }
+.unit-2 { fill: #c9dcb0; }
+.unit-3 { fill: #b5d3e6; }
+.unit-4 { fill: #e6bccb; }
+.unit-5 { fill: #d3c7e6; }
+.unit-6 { fill: #f0b98d; }
+.unit-7 { fill: #b9c9c3; }
+.unit-quiet { fill: #eceae6; stroke: #a9a49d; }
+.figure path.shear { fill: none; stroke: #3b3733; stroke-width: 3; }
+
+}

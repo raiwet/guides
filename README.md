@@ -25,6 +25,7 @@ Live at **[raiwet.ca/guides](https://raiwet.ca/guides/)**, served by GitHub Page
 | [Fossils Guide](https://raiwet.ca/guides/fossils/) | [about/fossils.md](about/fossils.md) |
 | [Geochemistry Guide](https://raiwet.ca/guides/geochemistry/) | [about/geochemistry.md](about/geochemistry.md) |
 | [Geologic Time Guide](https://raiwet.ca/guides/geologic-time/) | [about/geologic-time.md](about/geologic-time.md) |
+| [Geologic Units Guide](https://raiwet.ca/guides/geologic-units/) | [about/geologic-units.md](about/geologic-units.md) |
 | [Geology Guide](https://raiwet.ca/guides/geology/) | [about/geology.md](about/geology.md) |
 | [Geomorphology Guide](https://raiwet.ca/guides/geomorphology/) | [about/geomorphology.md](about/geomorphology.md) |
 | [Geophysics Guide](https://raiwet.ca/guides/geophysics/) | [about/geophysics.md](about/geophysics.md) |
