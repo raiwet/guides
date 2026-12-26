@@ -27,6 +27,12 @@ Live at **[raiwet.ca/guides/weather](https://raiwet.ca/guides/weather/)**.
 The lessons, practice and tabs work the same way in every guide. That part is shared, on the main site:
 `learn.js` and `learn.css`, with `learn-parts.js` and `learn-parts.css`. Big typed numbers are read by `docs/assets/js/amounts.js`.
 
+## Before relying on it
+
+- **It has no live forecast or alerts.** Use Environment Canada's. Your site's own safety plan comes before anything here.
+- **The frost, window, storm and wind-load tools are rough.**
+- **Anything that isn't listed under its sources** was written from general knowledge, and wasn't checked one by one.
+
 ## Where it comes from
 
 Looked up in December 2026:

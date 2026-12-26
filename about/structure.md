@@ -26,6 +26,10 @@ Live at **[raiwet.ca/guides/structure](https://raiwet.ca/guides/structure/)**.
 
 The lessons, practice and tabs work the same way in every guide. That part is shared: `learn.js` and `learn-parts.js`, with their styles, on the main site. The drawings of blocks, nets and core are this guide's own.
 
+## Before relying on it
+
+- **Never use it to decide whether a face is safe to stand under,** or whether it's safe to pump something down a well.
+
 ## How it's checked
 
 - **Core angles** follow Holcombe's *Oriented core procedures* and Marjoribanks: beta is clockwise, looking down the hole, from the bottom of the core to the down-hole end of the ellipse. They match the worked example in the structr package for R (hole 225/45, alpha 60, beta 320 gives 70/025), Marjoribanks' example (54/094, read off a net by hand, to within a degree), and his rules for beta 0 and 180.

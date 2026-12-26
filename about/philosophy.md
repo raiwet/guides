@@ -24,6 +24,10 @@ Live at **[raiwet.ca/guides/philosophy](https://raiwet.ca/guides/philosophy/)**.
 The lessons, practice and tabs work the same way in every guide. That part is shared, on the main site:
 `learn.js` and `learn.css`, with `learn-parts.js` and `learn-parts.css` for graphs, problems and the pieces tools are built from.
 
+## Before relying on it
+
+- **The Dilemma tool can't make your choice,** and it isn't legal, medical or counselling advice.
+
 ## Where it comes from
 
 - **Ideas, dates and books:** as they're usually taught. Most of this was written from general knowledge, and not looked up one by one, so check anything you mean to rely on. The *Stanford Encyclopedia of Philosophy* (free online) is the place to do it. Ideas are paraphrased, and only a few well-known phrases are quoted.

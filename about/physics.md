@@ -25,6 +25,11 @@ Live at **[raiwet.ca/guides/physics](https://raiwet.ca/guides/physics/)**.
 The lessons, practice and tabs work the same way in every guide. That part is shared, on the main site:
 `learn.js` and `learn.css`, with `learn-parts.js` and `learn-parts.css` for graphs, problems and the pieces tools are built from.
 
+## Before relying on it
+
+- **The tools leave things out** (air, bending, heat lost). They're for learning, not for designing anything.
+- **Anything that isn't listed under its sources** was written from general knowledge, and wasn't checked one by one.
+
 ## Where the numbers come from
 
 - **Constants:** the speed of light, Planck's constant and the electron's charge are the exact values that define the SI. Gravity is 9.81 m/s².

@@ -25,6 +25,10 @@ Live at **[raiwet.ca/guides/literature](https://raiwet.ca/guides/literature/)**.
 The lessons, practice and tabs work the same way in every guide. That part is shared, on the main site:
 `learn.js` and `learn.css`, with `learn-parts.js` and `learn-parts.css`. 
 
+## Before relying on it
+
+- **Anything that isn't listed under its sources** was written from general knowledge, and wasn't checked one by one.
+
 ## Where it comes from
 
 - **Quotes:** only from works first published before 1929, and short. Anything newer is described, not quoted. Keep it that way when adding to it.

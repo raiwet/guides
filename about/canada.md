@@ -24,6 +24,10 @@ Live at **[raiwet.ca/guides/canada](https://raiwet.ca/guides/canada/)**.
 The lessons, practice and tabs work the same way in every guide. That part is shared, on the main site:
 `learn.js` and `learn.css`, with `learn-parts.js` and `learn-parts.css` for graphs, problems and the pieces tools are built from.
 
+## Before relying on it
+
+- **It isn't legal advice,** or an official guide for the citizenship test.
+
 ## Where the facts come from
 
 Looked up in December 2026: population, area, the 2025 election, the Governor General, the clock changes, Alberta's vote, languages in Nunavut, the Indigenous population, and trade. The rest was written from general knowledge, and the sources named here are where to check it.

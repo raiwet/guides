@@ -27,6 +27,10 @@ Live at **[raiwet.ca/guides/geochemistry](https://raiwet.ca/guides/geochemistry/
 
 The lessons, practice and tabs work the same way in every guide. That part is shared: `learn.js`, `learn-parts.js` and their styles, on the main site.
 
+## Before relying on it
+
+- **It's for learning and quick checks.** Numbers that go into a public report need a qualified person to stand behind them.
+
 ## Where the numbers come from
 
 - **Atomic weights:** IUPAC's standard ones, abridged.

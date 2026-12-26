@@ -25,6 +25,12 @@ Live at **[raiwet.ca/guides/reporting](https://raiwet.ca/guides/reporting/)**.
 The lessons, practice and tabs work the same way in every guide. That part is shared, on the main site:
 `learn.js` and `learn.css`, with `learn-parts.js` and `learn-parts.css`. Big typed numbers are read by `docs/assets/js/amounts.js`, shared by the guides here.
 
+## Before relying on it
+
+- **It isn't legal advice.** For anything real, read the rule, and ask the company's lawyer.
+- **The draft checker only looks for words.** A clean result doesn't mean a release follows the rules.
+- **Anything that isn't listed under its sources** was written from general knowledge, and wasn't checked one by one.
+
 ## Where it comes from
 
 - **What can be said, and technical reports:** NI 43-101 (unofficial consolidation to June 9, 2023), its companion policy, and Form 43-101F1 (June 30, 2011). Read on the Ontario Securities Commission's site.

@@ -27,6 +27,11 @@ Live at **[raiwet.ca/guides/environmental-science](https://raiwet.ca/guides/envi
 The lessons, practice and tabs work the same way in every guide. That part is shared, on the main site:
 `learn.js` and `learn.css`, with `learn-parts.js` and `learn-parts.css`. Big typed numbers are read by `docs/assets/js/amounts.js`, shared by the guides here.
 
+## Before relying on it
+
+- **It isn't health, legal or engineering advice.** It's for learning and first checks.
+- **The acid rock tool is a first sort,** and a real risk assessment or contaminated site report needs someone qualified.
+
 ## Where it comes from
 
 All looked up in December 2026.

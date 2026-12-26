@@ -31,6 +31,11 @@ Live at **[raiwet.ca/guides/metamorphic](https://raiwet.ca/guides/metamorphic/)*
 The lessons, practice and tabs work the same way in every guide. That part is shared, on the main site:
 `learn.js` and `learn.css`, with `learn-parts.js` and `learn-parts.css`. Rock and beds are drawn by `docs/assets/js/rocks.js`, shared by the guides here.
 
+## Before relying on it
+
+- **Its asbestos and rock strength notes don't say what's safe.** Real cases need an engineer or a hygienist.
+- **The assemblage tool uses rough ranges for ordinary rock.**
+
 ## Where it comes from
 
 - **Andalusite, kyanite and sillimanite:** Holdaway (1971), who has them meet at about 500 °C and 3.8 kilobars. Later work puts it at 4 to 4.5 kilobars and up to 550 °C. The edges are drawn straight.

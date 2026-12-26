@@ -26,6 +26,10 @@ Live at **[raiwet.ca/guides/maps](https://raiwet.ca/guides/maps/)**.
 The lessons, practice and tabs work the same way in every guide. That part is shared, on the main site:
 `learn.js` and `learn.css`, with `learn-parts.js` and `learn-parts.css`. 
 
+## Before relying on it
+
+- **Never use it for staking or a legal survey.**
+
 ## Where it comes from
 
 - **Datums in Canada, and NATRF2022:** Natural Resources Canada, *Canadian Spatial Reference System modernization* (federal move planned for early 2027, and provinces by about 2030; 1 to 2 m of change).

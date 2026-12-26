@@ -31,6 +31,10 @@ Live at **[raiwet.ca/guides/sedimentary](https://raiwet.ca/guides/sedimentary/)*
 The lessons, practice and tabs work the same way in every guide. That part is shared, on the main site:
 `learn.js` and `learn.css`, with `learn-parts.js` and `learn-parts.css`. Rock and beds are drawn by `docs/assets/js/rocks.js`, shared by the guides here.
 
+## Before relying on it
+
+- **The environment and source tools give a best guess** from a few clues. Real calls need the whole sequence.
+
 ## Where it comes from
 
 - **Grain statistics:** Folk and Ward (1957), with their words for sorting. What goes through the finest sieve is taken as silt, down to phi 8.

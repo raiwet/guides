@@ -25,6 +25,11 @@ Live at **[raiwet.ca/guides/fossils](https://raiwet.ca/guides/fossils/)**.
 The lessons, practice and tabs work the same way in every guide. That part is shared, on the main site:
 `learn.js` and `learn.css`, with `learn-parts.js` and `learn-parts.css`. The time chart is `docs/assets/js/time.js` and `docs/assets/css/time.css`, shared by the guides here.
 
+## Before relying on it
+
+- **Its notes on the law aren't legal advice.** Rules differ by province, by who owns the land and by the kind of fossil. Ask before collecting.
+- **Anything that isn't listed under its sources** was written from general knowledge, and wasn't checked one by one.
+
 ## Where it comes from
 
 - **Ranges:** rounded, from standard references. The first and last known ones move as more are found.

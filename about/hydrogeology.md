@@ -25,6 +25,11 @@ Live at **[raiwet.ca/guides/hydrogeology](https://raiwet.ca/guides/hydrogeology/
 The lessons, practice and tabs work the same way in every guide. That part is shared, on the main site:
 `learn.js` and `learn.css`, with `learn-parts.js` and `learn-parts.css`. Rock symbols come from `docs/assets/js/rocks.js`, shared by the guides here.
 
+## Before relying on it
+
+- **It never says water is safe to drink.** That takes a lab, and HealthLine or a public health officer.
+- **The tools assume ideal ground,** which no real aquifer is. They're for learning and rough checks.
+
 ## Where it comes from
 
 - **Saskatchewan's wells, setback distances, tests and drinking water limits:** Water Security Agency, *Saskatchewan Guide to Private Well and Water Management*, June 2025.

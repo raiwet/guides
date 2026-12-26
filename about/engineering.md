@@ -25,6 +25,11 @@ Live at **[raiwet.ca/guides/engineering](https://raiwet.ca/guides/engineering/)*
 The lessons, practice and tabs work the same way in every guide. That part is shared, on the main site:
 `learn.js` and `learn.css`, with `learn-parts.js` and `learn-parts.css` for graphs, problems and the pieces tools are built from.
 
+## Before relying on it
+
+- **Never build from it.** The tools are for learning and rough checks. A real design also covers codes, connections, sideways loads, wear, fire, and what happens if one part fails.
+- **Anything people could be hurt by needs a professional engineer.**
+
 ## Where it comes from
 
 - **The sums** are standard: beams by simple statics and Euler and Bernoulli's bending, columns by Euler with a limit at yield, pipes by Darcy and Weisbach with Swamee and Jain's friction factor, footings by Terzaghi. The tests check them against published cases and by adding up small pieces.

@@ -27,6 +27,10 @@ Live at **[raiwet.ca/guides/markets](https://raiwet.ca/guides/markets/)**.
 The lessons, practice and tabs work the same way in every guide. That part is shared, on the main site:
 `learn.js` and `learn.css`, with `learn-parts.js` and `learn-parts.css`. Big typed numbers are read by `docs/assets/js/amounts.js`, and money coming in and going out is drawn by `docs/assets/js/dollars.js`. Both are shared by the guides here.
 
+## Before relying on it
+
+- **It isn't advice, and nobody licensed wrote it.** It has no live prices, and the companies in its examples are made up.
+
 ## Where it comes from
 
 All looked up in December 2026.

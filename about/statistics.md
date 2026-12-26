@@ -24,6 +24,11 @@ Live at **[raiwet.ca/guides/statistics](https://raiwet.ca/guides/statistics/)**.
 The lessons, practice and tabs work the same way in every guide. That part is shared, on the main site:
 `learn.js` and `learn.css`, with `learn-parts.js` and `learn-parts.css`. 
 
+## Before relying on it
+
+- **It can't tell if a test suits your data,** or if the sample was fair. A small p-value doesn't make a result big or useful.
+- **Anything that isn't listed under its sources** was written from general knowledge, and wasn't checked one by one.
+
 ## Where it comes from
 
 - **Distributions:** the normal, t, chi-squared, binomial and Poisson are worked out from their formulas (Lanczos's gamma, and continued fractions for the incomplete gamma and beta). The tests check them against printed tables.

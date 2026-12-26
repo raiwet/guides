@@ -27,6 +27,11 @@ Live at **[raiwet.ca/guides/mineral-systems](https://raiwet.ca/guides/mineral-sy
 The lessons, practice and tabs work the same way in every guide. That part is shared, on the main site:
 `learn.js` and `learn.css`, with `learn-parts.js` and `learn-parts.css`. Big typed numbers are read by `docs/assets/js/amounts.js`, and the time chart is `docs/assets/js/time.js`.
 
+## Before relying on it
+
+- **It isn't advice on what to stake, buy or drill.**
+- **Anything that isn't listed under its sources** was written from general knowledge, and wasn't checked one by one.
+
 ## Where it comes from
 
 Looked up in December 2026:

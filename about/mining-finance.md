@@ -25,6 +25,11 @@ Live at **[raiwet.ca/guides/mining-finance](https://raiwet.ca/guides/mining-fina
 The lessons, practice and tabs work the same way in every guide. That part is shared, on the main site:
 `learn.js` and `learn.css`, with `learn-parts.js` and `learn-parts.css`. 
 
+## Before relying on it
+
+- **It isn't legal, tax or investment advice,** and doesn't say if any deal is good. Before you sign, buy, sell or publish anything, ask a securities lawyer, an accountant or the exchange.
+- **Anything that isn't listed under its sources** was written from general knowledge, and wasn't checked one by one.
+
 ## Where it comes from
 
 - **Selling shares without a prospectus:** National Instrument 45-106. Accredited investors, and family, friends and business associates.

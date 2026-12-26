@@ -25,6 +25,12 @@ Live at **[raiwet.ca/guides/small-business](https://raiwet.ca/guides/small-busin
 The lessons, practice and tabs work the same way in every guide. That part is shared, on the main site:
 `learn.js` and `learn.css`, with `learn-parts.js` and `learn-parts.css`. What the money guides draw with is in `docs/assets/js/dollars.js`, shared with Mining Finance.
 
+## Before relying on it
+
+- **It isn't tax, legal or investment advice.** An hour with an accountant before incorporating, and with a lawyer before signing something big, is money well spent.
+- **Corporate tax rates are 2026's,** with no change announced for 2027.
+- **Anything that isn't listed under its sources** was written from general knowledge, and wasn't checked one by one.
+
 ## Where it comes from
 
 - **Income tax:** federal and Saskatchewan brackets and basic amounts for 2027, from the CRA's indexation tables. The tests check the combined rates against TaxTips.ca's 2027 table.

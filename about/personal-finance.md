@@ -25,6 +25,10 @@ Live at **[raiwet.ca/guides/personal-finance](https://raiwet.ca/guides/personal-
 The lessons, practice and tabs work the same way in every guide. That part is shared, on the main site:
 `learn.js` and `learn.css`, with `learn-parts.js` and `learn-parts.css`. What the money guides draw with is in `docs/assets/js/dollars.js`, and income tax is in `docs/assets/js/taxes.js`.
 
+## Before relying on it
+
+- **It isn't financial, tax or legal advice.** It doesn't know your situation, and it never says what to buy. For big or lasting decisions, talk to someone qualified.
+
 ## Where it comes from
 
 - **Income tax:** federal and Saskatchewan brackets and basic amounts for 2027, from the CRA, in the shared `docs/assets/js/taxes.js`.

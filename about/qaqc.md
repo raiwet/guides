@@ -25,6 +25,12 @@ Live at **[raiwet.ca/guides/qaqc](https://raiwet.ca/guides/qaqc/)**.
 The lessons, practice and tabs work the same way in every guide. That part is shared, on the main site:
 `learn.js` and `learn.css`, with `learn-parts.js` and `learn-parts.css`. 
 
+## Before relying on it
+
+- **Your company's written rules come first,** and should be set before results come in.
+- **The sample size tool is for comparing plans.** Gold's part of it is a rough guess.
+- **The write-up is a draft.** A qualified person has to check it, and own it.
+
 ## Where it comes from
 
 - **What a program should have:** CIM, *Mineral Exploration Best Practice Guidelines*, November 23, 2018.

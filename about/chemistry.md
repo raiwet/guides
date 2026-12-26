@@ -25,6 +25,11 @@ Live at **[raiwet.ca/guides/chemistry](https://raiwet.ca/guides/chemistry/)**.
 The lessons, practice and tabs work the same way in every guide. That part is shared, on the main site:
 `learn.js` and `learn.css`, with `learn-parts.js` and `learn-parts.css` for graphs, problems and the pieces tools are built from.
 
+## Before relying on it
+
+- **It's for learning, not a lab manual.** Follow a chemical's safety data sheet, and don't try a reaction because it balances here.
+- **Anything that isn't listed under its sources** was written from general knowledge, and wasn't checked one by one.
+
 ## Where the numbers come from
 
 - **Masses and electronegativity:** IUPAC standard atomic weights, and the Pauling scale as the CRC Handbook lists it (some tables differ: gold is 2.4 here and 2.54 in others). Taken from the [mendeleev](https://github.com/lmmentel/mendeleev) package (1.4.0). The masses are checked against the separate `periodictable` package. Elements with no stable form show the mass of one isotope.

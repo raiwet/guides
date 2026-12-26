@@ -33,6 +33,10 @@ For naming a mineral in the hand, there's the [Mineral Identifier](https://raiwe
 
 The lessons, practice and tabs work the same way in every guide. That part is shared: `learn.js` and `learn.css`, on the main site.
 
+## Before relying on it
+
+- **A tool's best match isn't an identification.** Several minerals share the same properties, and asbestos in particular needs a lab.
+
 ## Where the numbers come from
 
 - **Under the microscope** (refractive index, birefringence, 2V, sign, extinction): ATHENA OpticMin, by Perroud, Schmidt and Süssenberger, University of Geneva. Zircon, halite and sylvite are standard handbook values. A few drawings use a more typical birefringence than the most it can be (`usual`).

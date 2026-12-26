@@ -27,6 +27,11 @@ Live at **[raiwet.ca/guides/geophysics](https://raiwet.ca/guides/geophysics/)**.
 
 The lessons, practice and tabs work the same way in every guide. That part is shared: `learn.js` and `learn.css`, on the main site.
 
+## Before relying on it
+
+- **The logs and curves in the lessons and problems are made up** from what each rock normally reads. Real ones are rougher, and thin beds never reach their full reading.
+- **A response isn't a rock.** Several can give the same one.
+
 ## Where the numbers come from
 
 - **Log readings of minerals:** Schlumberger's tables (halite 2.03, sylvite 1.86, anhydrite 2.98), sonic from Crain's Petrophysical Handbook, photoelectric factors from the Kansas Geological Survey, gamma ranges from the AAPG Wiki. Sylvite (500 API) and carnallite (about 200 to 220 API, 1.57, neutron 65) follow Alger and Crider's values, as used by the Saskatchewan Geological Survey (2009). Shale, coal, and the neutron shifts for sandstone (-4) and dolomite (+4) are typical values.

@@ -28,6 +28,11 @@ Live at **[raiwet.ca/guides/commodity](https://raiwet.ca/guides/commodity/)**.
 The lessons, practice and tabs work the same way in every guide. That part is shared, on the main site:
 `learn.js` and `learn.css`, with `learn-parts.js` and `learn-parts.css` for graphs, problems and the pieces tools are built from.
 
+## Before relying on it
+
+- **It isn't advice on what to buy or sell,** and it leaves out taxes, currency and plenty else.
+- **Anything that isn't listed under its sources** was written from general knowledge, and wasn't checked one by one.
+
 ## Where the numbers come from
 
 - **Who mines what:** [USGS Mineral Commodity Summaries 2026](https://doi.org/10.3133/mcs2026), 2025 estimates. A share is the country's number ÷ the world's, rounded. A new one comes out every February.

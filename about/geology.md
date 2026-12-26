@@ -30,6 +30,10 @@ Live at **[raiwet.ca/guides/geology](https://raiwet.ca/guides/geology/)**.
 The lessons, practice and tabs work the same way in every guide. That part is shared, on the main site:
 `learn.js` and `learn.css`, with `learn-parts.js` and `learn-parts.css` for graphs, problems and the pieces tools are built from.
 
+## Before relying on it
+
+- **The hazard tools don't say whether a place is safe.** Use official maps, warnings and a qualified engineer.
+
 ## Where the numbers come from
 
 - **Geological time:** the International Commission on Stratigraphy's chart, 2024/12. The 2026/06 chart changed three ages inside the Triassic and Permian, and none used here. [stratigraphy.org/chart](https://stratigraphy.org/chart)

@@ -20,6 +20,11 @@ Live at **[raiwet.ca/guides/glacial](https://raiwet.ca/guides/glacial/)**.
 | `docs/glacial/assets/js/app.js` | The page itself |
 | `docs/glacial/assets/svg/icon.svg`, `docs/glacial/assets/png/icon.png` | Its icon (the PNG is for home screens) |
 
+## Before relying on it
+
+- **It gives the best match, not an answer.** Geologists disagree on some of the clues, and one exposure is rarely enough.
+- **Anything that isn't listed under its sources** was written from general knowledge, and wasn't checked one by one.
+
 ## Where the clues come from
 
 - **Facies codes:** Eyles, Eyles and Miall (1983), *Sedimentology*. The endings and the 10% line for "stratified" are as listed in Vancouver Island University's glacial till notes. The laminated and pavement letters are from AntarcticGlaciers.org.

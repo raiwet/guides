@@ -24,6 +24,11 @@ Live at **[raiwet.ca/guides/indigenous-history](https://raiwet.ca/guides/indigen
 The lessons, practice and tabs work the same way in every guide. That part is shared, on the main site:
 `learn.js` and `learn.css`, with `learn-parts.js` and `learn-parts.css` for graphs, problems and the pieces tools are built from.
 
+## Before relying on it
+
+- **No Indigenous person or community wrote it.** A correction from one comes before anything in it.
+- **It isn't legal advice.**
+
 ## Where it comes from
 
 **Looked up December 2026:**

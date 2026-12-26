@@ -25,6 +25,10 @@ Live at **[raiwet.ca/guides/economics](https://raiwet.ca/guides/economics/)**.
 The lessons, practice and tabs work the same way in every guide. That part is shared, on the main site:
 `learn.js` and `learn.css`, with `learn-parts.js` and `learn-parts.css` for graphs, problems and the pieces tools are built from.
 
+## Before relying on it
+
+- **It isn't advice.** For your own money, talk to someone qualified who has to act in your interest.
+
 ## Where it comes from
 
 - **Looked up December 2026, in `facts.js`:** the Bank of Canada's rate (2.75%, December 9, 2026), inflation (2.4% in the year to November 2026, 3.1% in October), unemployment (6.4% in November 2026) and growth (2.2% a year in the third quarter of 2026), from the Bank of Canada, Statistics Canada, and news reports of their releases.

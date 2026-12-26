@@ -24,6 +24,10 @@ Live at **[raiwet.ca/guides/geologic-time](https://raiwet.ca/guides/geologic-tim
 The lessons, practice and tabs work the same way in every guide. That part is shared, on the main site:
 `learn.js` and `learn.css`, with `learn-parts.js` and `learn-parts.css`. The time chart, its ages and its colours are `docs/assets/js/time.js` and `docs/assets/css/time.css`, shared by the guides here.
 
+## Before relying on it
+
+- **Anything that isn't listed under its sources** was written from general knowledge, and wasn't checked one by one.
+
 ## Where it comes from
 
 - **Ages:** the International Commission on Stratigraphy's chart, 2026/06. From 2024/12, it changed the bases of the Olenekian, Anisian and Wuchiapingian. To update it, change `time.js`: every guide that uses it follows.

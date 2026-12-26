@@ -25,6 +25,12 @@ Live at **[raiwet.ca/guides/well-site](https://raiwet.ca/guides/well-site/)**.
 The lessons, practice and tabs work the same way in every guide. That part is shared, on the main site:
 `learn.js` and `learn.css`, with `learn-parts.js` and `learn-parts.css`. Rock symbols are in `docs/assets/js/rocks.js`, shared with other guides.
 
+## Before relying on it
+
+- **The pressure tool is for understanding only.** Never use it to run a well: that's the driller's and the engineer's job.
+- **It doesn't replace safety courses,** the company's program, or the directive itself.
+- **Anything that isn't listed under its sources** was written from general knowledge, and wasn't checked one by one.
+
 ## Where it comes from
 
 - **Describing samples:** the usual order and shorthand, from R.G. Swanson's *Sample Examination Manual* (AAPG, 1981). Companies differ in small ways.

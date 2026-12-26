@@ -29,6 +29,11 @@ Live at **[raiwet.ca/guides/astronomy](https://raiwet.ca/guides/astronomy/)**.
 The lessons, practice and tabs work the same way in every guide. That part is shared, on the main site:
 `learn.js` and `learn.css`, with `learn-parts.js` and `learn-parts.css`. Big typed numbers are read by `docs/assets/js/amounts.js`.
 
+## Before relying on it
+
+- **Never look at the Sun** without glasses marked ISO 12312-2, or through anything without a filter made for the front of it.
+- **The edge of a total eclipse could be off by some kilometres.** Use official maps to pick where to stand.
+
 ## Where it comes from
 
 Looked up in December 2026:

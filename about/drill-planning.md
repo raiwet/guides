@@ -25,6 +25,12 @@ Live at **[raiwet.ca/guides/drill-planning](https://raiwet.ca/guides/drill-plann
 The lessons, practice and tabs work the same way in every guide. That part is shared, on the main site:
 `learn.js` and `learn.css`, with `learn-parts.js` and `learn-parts.css`. Planes, lines and core angles come from `docs/assets/js/geometry.js`, shared with the Structure Guide, and big numbers are read by `docs/assets/js/amounts.js`.
 
+## Before relying on it
+
+- **It's for learning and first sketches.** Rules here are a summary: read the rule itself, and ask the ministry, before staking, applying or drilling.
+- **A real hole won't follow the path drawn.** Survey it.
+- **Anything that isn't listed under its sources** was written from general knowledge, and wasn't checked one by one.
+
 ## Where it comes from
 
 - **Permits, distance from water, pads, sumps, sealing holes, core storage:** Mineral Exploration Guidelines for Saskatchewan. The copy on the province's site is from 2012.

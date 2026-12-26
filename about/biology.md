@@ -25,6 +25,11 @@ Live at **[raiwet.ca/guides/biology](https://raiwet.ca/guides/biology/)**.
 The lessons, practice and tabs work the same way in every guide. That part is shared, on the main site:
 `learn.js` and `learn.css`, with `learn-parts.js` and `learn-parts.css` for graphs, problems and the pieces tools are built from.
 
+## Before relying on it
+
+- **It isn't medical advice,** and can't say anything about your own genes or health.
+- **Anything that isn't listed under its sources** was written from general knowledge, and wasn't checked one by one.
+
 ## Where the facts come from
 
 - **When each line split from ours:** rounded from [TimeTree](https://timetree.org), which gathers published estimates. The oldest are the least certain.

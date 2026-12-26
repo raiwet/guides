@@ -31,6 +31,10 @@ Live at **[raiwet.ca/guides/igneous](https://raiwet.ca/guides/igneous/)**.
 The lessons, practice and tabs work the same way in every guide. That part is shared, on the main site:
 `learn.js` and `learn.css`, with `learn-parts.js` and `learn-parts.css`. Rock and beds are drawn by `docs/assets/js/rocks.js`, shared by the guides here.
 
+## Before relying on it
+
+- **The cooling tool is heat moving through still rock.** Moving water cools things faster, and crystals growing slow it down.
+
 ## Where it comes from
 
 - **Dry mantle melting:** the solidus of Hirschmann (2000), 1120.7 + 132.9P − 5.104P², with P in gigapascals. Mantle rising without losing heat is taken to cool 18 °C for each gigapascal, and 10% more of it to melt for each. Both are middling values.

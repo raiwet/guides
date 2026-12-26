@@ -25,6 +25,11 @@ Live at **[raiwet.ca/guides/geomorphology](https://raiwet.ca/guides/geomorpholog
 The lessons, practice and tabs work the same way in every guide. That part is shared, on the main site:
 `learn.js` and `learn.css`, with `learn-parts.js` and `learn-parts.css` for graphs, problems and the pieces tools are built from.
 
+## Before relying on it
+
+- **The slope, river and flood tools are for learning.** If a slope is moving or cracking, stay off it and call a geotechnical engineer.
+- **Anything that isn't listed under its sources** was written from general knowledge, and wasn't checked one by one.
+
 ## Where the numbers come from
 
 - **What it takes to move a grain:** critical shear stress from [USGS SIR 2008-5093, table 7](https://pubs.usgs.gov/sir/2008/5093/table7.html), after Julien (1998). Between the sizes listed, it's a straight line on log scales.

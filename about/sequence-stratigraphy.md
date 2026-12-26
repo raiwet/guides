@@ -25,6 +25,11 @@ Live at **[raiwet.ca/guides/sequence-stratigraphy](https://raiwet.ca/guides/sequ
 The lessons, practice and tabs work the same way in every guide. That part is shared, on the main site:
 `learn.js` and `learn.css`, with `learn-parts.js` and `learn-parts.css`. Rock and beds are drawn by `docs/assets/js/rocks.js`, shared by the guides here.
 
+## Before relying on it
+
+- **The coast is a simple model, for learning.** Don't match it to a real basin.
+- **Anything that isn't listed under its sources** was written from general knowledge, and wasn't checked one by one.
+
 ## Where it comes from
 
 - **Tracts and surfaces:** the scheme in Catuneanu and others (2009), *Towards the standardization of sequence stratigraphy*, with four tracts, simplified.

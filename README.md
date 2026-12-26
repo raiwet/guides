@@ -59,6 +59,20 @@ Live at **[raiwet.ca/guides](https://raiwet.ca/guides/)**, served by GitHub Page
 | [Web Development Guide](https://raiwet.ca/guides/web-development/) | [about/web-development.md](about/web-development.md) |
 | [Well-Site Guide](https://raiwet.ca/guides/well-site/) | [about/well-site.md](about/well-site.md) |
 
+## Before relying on one
+
+These go for every guide. What's particular to one is in its `about` file, with its sources and what to look up again.
+
+- **They're for learning.** None of them is advice, and none replaces the rule, the course or the professional for the job.
+- **Claude wrote them, with Michael, in December 2026.** No review by an outside expert is recorded yet. Mistakes are likely somewhere in this much writing.
+- **Not everything was looked up.** Each `about` file says what was, and when. The rest is general knowledge that wasn't checked one by one, and a few numbers are marked as typed from memory.
+- **Many sources were read as abstracts or summaries,** not in full.
+- **Facts that change carry a date.** Prices, limits, laws, tax rates, records and which mines are running go out of date without anything here noticing.
+- **The tests check the sums, not the facts.** They compare the maths with published examples, and make sure each problem has one right answer. They can't tell if a sentence is true.
+- **Drawings are simplified.** Ones called sketches show the right shape with rough numbers.
+
+Found a mistake? Fix it in the guide, and note it in its `about` file.
+
 ## Files
 
 | Folder or file | What it is |
@@ -84,7 +98,7 @@ Each guide works offline and can be installed by itself.
 ## Adding a guide
 
 1. Copy the folder of the guide most like it, and change its name, address, colours and icons.
-2. Add its line to `docs/assets/js/guides.js`, its notes to `about/`, and its tests to `tests/`.
+2. Add its line to `docs/assets/js/guides.js`, its notes to `about/` (with its sources, and a "Before relying on it" list), and its tests to `tests/`.
 3. Run the tests. `front.spec.mjs` says if any of those is missing.
 
 ## What's saved

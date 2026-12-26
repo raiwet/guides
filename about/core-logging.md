@@ -25,6 +25,12 @@ Live at **[raiwet.ca/guides/core-logging](https://raiwet.ca/guides/core-logging/
 The lessons, practice and tabs work the same way in every guide. That part is shared, on the main site:
 `learn.js` and `learn.css`, with `learn-parts.js` and `learn-parts.css`. Rock symbols come from `docs/assets/js/rocks.js`, shared by the guides here.
 
+## Before relying on it
+
+- **It doesn't say what's safe.** An engineer decides what's safe to stand under, and a radiation plan needs more than the dose tool, which counts gamma from outside only.
+- **Grade by eye reads high.** An assay is the answer.
+- **The drilling time tool is a rough guess.**
+
 ## Where it comes from
 
 - **Good practice for logging, sampling and checking the lab:** CIM Mineral Exploration Best Practice Guidelines, November 2018. It gives no numbers, so how many checks and what lengths are common practice.

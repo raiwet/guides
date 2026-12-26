@@ -29,6 +29,10 @@ Links to one page: `?deposit=unconformity` (an id, or part of a name) and `?comm
 
 The lessons, practice and tabs work the same way in every guide. That part is shared: `learn.js`, `learn-parts.js` and their styles, on the main site. Minerals link to the Mineral Identifier by name, so use the names it has.
 
+## Before relying on it
+
+- **It can't say if there's ore.** The clues, their weights and the advice on where to drill next are its own judgement.
+
 ## Where it comes from
 
 - **Sizes, grades, settings and guides for most types:** *Canadian Mineral Deposit Types: A Geological Synopsis*, Geological Survey of Canada, Economic Geology Report 36 (1984).

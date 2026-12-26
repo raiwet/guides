@@ -25,6 +25,12 @@ Live at **[raiwet.ca/guides/resource-estimation](https://raiwet.ca/guides/resour
 The lessons, practice and tabs work the same way in every guide. That part is shared, on the main site:
 `learn.js` and `learn.css`, with `learn-parts.js` and `learn-parts.css`. Big numbers are read by `docs/assets/js/amounts.js`, shared by the guides here.
 
+## Before relying on it
+
+- **It can't make a resource.** That takes 3D work, geology and a qualified person.
+- **The kriging is on a flat map with one spherical variogram,** drill spacing uses a common yardstick, and the grade-tonnage curve assumes a lognormal spread.
+- **Anything that isn't listed under its sources** was written from general knowledge, and wasn't checked one by one.
+
 ## Where it comes from
 
 - **Resources and reserves:** CIM Definition Standards, May 10, 2014, which NI 43-101 points to.

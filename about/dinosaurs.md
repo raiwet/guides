@@ -25,6 +25,10 @@ Live at **[raiwet.ca/guides/dinosaurs](https://raiwet.ca/guides/dinosaurs/)**.
 The lessons, practice and tabs work the same way in every guide. That part is shared, on the main site:
 `learn.js` and `learn.css`, with `learn-parts.js` and `learn-parts.css`. The time chart is `docs/assets/js/time.js` and `docs/assets/css/time.css`, shared by the guides here.
 
+## Before relying on it
+
+- **Anything that isn't listed under its sources** was written from general knowledge, and wasn't checked one by one.
+
 ## Where it comes from
 
 - **Sizes and dates:** rounded, for big adults, from standard references and recent papers. Estimates differ, often by a third for weight.

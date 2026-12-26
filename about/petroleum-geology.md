@@ -25,6 +25,11 @@ Live at **[raiwet.ca/guides/petroleum-geology](https://raiwet.ca/guides/petroleu
 The lessons, practice and tabs work the same way in every guide. That part is shared, on the main site:
 `learn.js` and `learn.css`, with `learn-parts.js` and `learn-parts.css` for graphs, problems and the pieces tools are built from.
 
+## Before relying on it
+
+- **The oil-in-place tool gives a rough size, not a reserve.** In Canada, those are worked out by qualified evaluators, by set rules.
+- **Read the directive itself** before filing anything.
+
 ## Where it comes from
 
 - **Filing cuttings, core, tops and logs:** Saskatchewan Directive PNG013, *Well Data Submission Requirements*, June 2026. Looked up December 2026.
