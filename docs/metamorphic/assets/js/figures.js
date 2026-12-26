@@ -1,12 +1,14 @@
 // The drawings, as SVG. Nothing here touches the page. Colours are classes: learn-parts.css, the guides' rocks.css, and style.css.
 //   graph, bars…   from the shared Draw
-//   facies      the map of heat and pressure, with a spot, a path, or how fast it warms going down
+//   facies      the map of temperature and pressure, with a spot, a path, or how fast it warms going down
 //   aluminium   where andalusite, kyanite and sillimanite belong
 //   close       what a rock looks like up close
 //   zones       bands of minerals around the hottest part, on a map
 //   rim         baked rock around a pluton, cut open
 //   garnet      a garnet cut through, with its rings
 //   belt        a sinking plate and an arc, cut open, with one place picked out
+//   flakes      mica, turned by a push. timing: a crystal against the foliation. mosaic: grains growing
+//   slope       a road cut, with foliation dipping toward it
 const Figures = (function () {
 	const { clamp, path, line, text, rect, dot, svg, arrow, say, whole, figures } = Draw, { rock, slab, edgeOf, keep } = Rocks;
 	const dice = seed => () => (seed = seed * 48271 % 2147483647) / 2147483647, curve = (rule, from, to, count = 60) => Array.from({ length: count + 1 }, (_, i) => { const x = from + (to - from) * i / count; return [x, rule(x)]; });
@@ -18,19 +20,19 @@ const Figures = (function () {
 	const area = edges => edges.reduce((shape, [a, b, c]) => shape.length ? keep(shape, a, b, c) : shape, [[100, 0], [1000, 0], [1000, 18], [100, 18]]);
 	const SHAPES = { ...Object.fromEntries(Object.entries(AT).map(([id, edges]) => [id, area(id === 'burial' ? [...edges, [1, -5 * Heating.KM, 10]] : [...edges, ...SHALLOW])])), blueschist: area([[-0.014, 1, 5 - 0.014 * 150], [-1, -14, -560 - 14 * 12], [1, -5 * Heating.KM, 10], [1, 0, 150]]), eclogite: area([[-0.0125, 1, 10.9 - 0.0125 * 573], [1, 14, 560 + 14 * 12], [1, -5 * Heating.KM, 10]]), hornfels: [[400, 0], [1000, 0], [1000, 2], [400, 2]] };
 	const NAMES = { zeolite: [185, 1.4, 'Zeol.'], prehnite: [260, 3.6, 'P-P'], greenschist: [402, 4.6, 'Greenschist'], amphibolite: [600, 6.6, 'Amphibolite'], granulite: [835, 8, 'Granulite'], blueschist: [368, 10.9, 'Blueschist'], eclogite: [690, 14.8, 'Eclogite'], hornfels: [700, 1.2, 'Hornfels'] };
-	function facies({ heat, squeeze, route = [], each = 0, names = true, melt = false, mark = '' }) {
+	function facies({ heat, squeeze, route = [], each = 0, names = true, melt = false, mark = '', zone }) {
 		const has = heat !== undefined, ticks = [200, 400, 600, 800, 1000], down = [0, 5, 10, 15];
 		const inView = points => points.filter(([a, b]) => a >= 100 && a <= 1000 && b >= 0 && b <= 18).map(([a, b]) => [X(a), Y(b)]), warm = each ? inView(curve(km => Heating.warmth(km, each), 0, 66, 130).map(([km, at]) => [at, Heating.pressure(km)])) : [];
-		return svg(340, 268, `A map of heat and pressure${has ? `, with a spot at ${whole(heat)} degrees and ${say(squeeze)} kilobars` : ''}`, rect(X(100), Y(0), X(1000) - X(100), Y(18) - Y(0), 'facies-none') + Object.entries(SHAPES).filter(([, shape]) => shape.length > 2).map(([id, shape]) => path(shape.map(([a, b]) => [X(a), Y(b)]), `facies-${id} facies-edge`, true)).join('')
+		return svg(340, 268, `A map of temperature and pressure${has ? `, with a spot at ${whole(heat)} degrees and ${say(squeeze)} kilobars` : ''}`, rect(X(100), Y(0), X(1000) - X(100), Y(18) - Y(0), 'facies-none') + Object.entries(SHAPES).filter(([, shape]) => shape.length > 2).map(([id, shape]) => path(shape.map(([a, b]) => [X(a), Y(b)]), `facies-${id} facies-edge`, true)).join('')
 			+ ticks.map(tick => text(Math.min(X(tick), 322), 14, String(tick), 'small')).join('') + down.map(tick => text(28, Y(tick) + 4, String(tick), 'small at-end')).join('') + text(X(100), 14, '°C', 'small at-start') + text(2, 264, 'kilobars down', 'small at-start') + text(334, 264, 'about 3.6 km each', 'small at-end')
-			+ (names ? Object.values(NAMES).map(([a, b, name]) => text(X(a), Y(b) + 4, name, 'on-pale small')).join('') + text(X(170), Y(15), 'none', 'on-pale small') : '')
-			+ (melt ? path(inView(curve(at => at, 0.6, 18, 60).map(([at]) => [Heating.melts(at), at])), 'series melt-line') : '') + (warm.length > 1 ? path(warm, 'series ink dashed') : '')
-			+ (route.length > 1 ? route.slice(1).map(([a, b], i) => arrow(X(route[i][0]), Y(route[i][1]), X(a), Y(b), 'ink')).join('') : '') + (has ? dot(X(heat), Y(squeeze), 'spot fill-second', 8) + (mark ? text(X(heat) + (heat > 650 ? -13 : 13), Y(squeeze) - 9, mark, `on-pale over-pale ${heat > 650 ? 'at-end' : 'at-start'}`) : '') : ''));
+			+ (melt ? path(inView(curve(at => at, 0.6, 18, 60).map(([at]) => [Heating.melts(at), at])), 'series melt-line') : '') + (zone ? zoneBox(zone) : '')
+			+ (warm.length > 1 ? path(warm, 'series ink dashed') : '')
+			+ (route.length > 1 ? route.slice(1).map(([a, b], i) => arrow(X(route[i][0]), Y(route[i][1]), X(a), Y(b), 'ink')).join('') : '') + (names ? Object.values(NAMES).map(([a, b, name]) => text(X(a), Y(b) + 4, name, 'on-pale over-pale small')).join('') + text(X(170), Y(15), 'none', 'on-pale over-pale small') : '') + (has ? dot(X(heat), Y(squeeze), 'spot fill-second', 8) + (mark ? text(X(heat) + (heat > 650 ? -13 : 13), Y(squeeze) - 9, mark, `on-pale over-pale ${heat > 650 ? 'at-end' : 'at-start'}`) : '') : ''));
 	}
 
 	function aluminium({ heat, squeeze, names = true }) {
 		const x = at => 40 + (at - 300) / 550 * 290, y = at => 22 + at / 10 * 184, { ALUMINIUM } = Heating, one = curve(ALUMINIUM.kyaniteAndalusite, 300, 500), two = curve(ALUMINIUM.kyaniteSillimanite, 500, 810), three = curve(ALUMINIUM.andalusiteSillimanite, 500, 770), at = points => points.map(([a, b]) => [x(a), y(clamp(b, 0, 10))]);
-		return svg(340, 226, `Andalusite, kyanite and sillimanite by heat and pressure${heat === undefined ? '' : `, with a spot at ${whole(heat)} degrees and ${say(squeeze)} kilobars`}`, path([...at(one), ...at(three), [x(300), y(0)]], 'mineral-andalusite', true) + path([...at(three), [x(850), y(0)], [x(850), y(10)], ...at(two).reverse()], 'mineral-sillimanite', true) + path([[x(300), y(10)], ...at(one), ...at(two)], 'mineral-kyanite', true) + [one, two, three].map(points => path(at(points), 'series ink')).join('')
+		return svg(340, 226, `Andalusite, kyanite and sillimanite by temperature and pressure${heat === undefined ? '' : `, with a spot at ${whole(heat)} degrees and ${say(squeeze)} kilobars`}`, path([...at(one), ...at(three), [x(300), y(0)]], 'mineral-andalusite', true) + path([...at(three), [x(850), y(0)], [x(850), y(10)], ...at(two).reverse()], 'mineral-sillimanite', true) + path([[x(300), y(10)], ...at(one), ...at(two)], 'mineral-kyanite', true) + [one, two, three].map(points => path(at(points), 'series ink')).join('')
 			+ [300, 400, 500, 600, 700, 800].map(tick => text(x(tick), 14, String(tick), 'small')).join('') + [0, 2, 4, 6, 8, 10].map(tick => text(34, y(tick) + 4, String(tick), 'small at-end')).join('') + text(334, 221, '°C across, kilobars down', 'small at-end') + (names ? text(x(385), y(1.4), 'Andalusite', 'on-pale') + text(x(420), y(6.6), 'Kyanite', 'on-pale') + text(x(730), y(4), 'Sillimanite', 'on-pale') : '') + (heat === undefined ? '' : dot(x(heat), y(squeeze), 'spot fill-second', 8)));
 	}
 
@@ -76,5 +78,31 @@ const Figures = (function () {
 		return svg(340, 200, `A sinking plate, a volcano and a mountain belt, cut open${picked ? `, with this marked: ${Metamorphic.PLACES.find(({ id }) => id === picked).name}` : ''}`, path([[0, 58], [340, 58], [340, 200], [0, 200]], 'rock-mantle', true) + path([[0, 46], [106, 46], [106, 62], [0, 62]], 'rock-water', true) + rock([[0, 62], [92, 62], [216, 184], [196, 198], [82, 80], [0, 80]], 'basalt') + rock([[98, 64], [120, 50], [190, 46], [250, 44], [276, 24], [296, 14], [316, 26], [340, 34], [340, 164], [300, 170], [256, 120], [140, 96]], 'granite') + path([[210, 46], [222, 26], [228, 26], [240, 46]], 'rock-basalt grain-edge', true) + path([[214, 78], [226, 60], [240, 66], [246, 84], [228, 92]], 'magma', true) + line(226, 62, 225, 28, 'series magma-line') + (picked ? dot(x, y, 'spot fill-second', 9) : ''));
 	}
 
-	return { ...figures, facies, aluminium, close, zones, rim, garnet, belt };
+	// ── More drawings ──
+	// A box, on the map of temperature and pressure: where a set of minerals could be
+	const zoneBox = ({ heat: [a, b], squeeze: [c, d] }) => rect(X(clamp(a, 100, 1000)), Y(clamp(c, 0, 18)), Math.max(4, X(clamp(b, 100, 1000)) - X(clamp(a, 100, 1000))), Math.max(4, Y(clamp(d, 0, 18)) - Y(clamp(c, 0, 18))), 'zone-box', 3);
+	// Flakes, turned by a push from top and bottom. side is 0 to 100
+	function flakes({ side }) {
+		const random = dice(4177), far = side / 100;
+		return svg(340, 176, side < 15 ? 'Mica flakes pointing every way' : side < 60 ? 'Mica flakes starting to line up' : 'Mica flakes lined up, across the push', `<svg x="30" y="${(13 + far * 22).toFixed(1)}" width="280" height="${(150 - far * 44).toFixed(1)}" viewBox="0 0 280 ${(150 - far * 44).toFixed(1)}">${rect(0, 0, 280, 150, 'schist-pale')}${Array.from({ length: 130 }, () => { const x = random() * 280, y = random() * (150 - far * 44), turn = (random() - 0.5) * Math.PI * (1 - far * 0.93), long = 8 + random() * 9 + far * 5; return line(x - long * Math.cos(turn), y - long * Math.sin(turn), x + long * Math.cos(turn), y + long * Math.sin(turn), 'flake'); }).join('')}</svg>` + rect(30, 13 + far * 22, 280, 150 - far * 44, 'frame')
+			+ (side ? [80, 170, 260].map(x => arrow(x, 2, x, 9 + far * 20, 'look-second') + arrow(x, 175, x, 167 - far * 20, 'look-second')).join('') : ''));
+	}
+	// A big crystal against the foliation
+	function timing({ when }) {
+		const box = 150, cx = 170, cy = 75, r = 40, around = y => x => y + (y < cy ? -1 : 1) * r * 1.02 * Math.exp(-(((x - cx) / (r * 1.5)) ** 2)) * Math.exp(-Math.abs(y - cy) / (r * 1.5)), flat = y => () => y, ys = Array.from({ length: 19 }, (_, i) => 4 + i * 8), big = path([0, 1, 2, 3, 4, 5].map(i => [cx + r * Math.cos(i * Math.PI / 3 + 0.26), cy + r * Math.sin(i * Math.PI / 3 + 0.26)]), 'garnet grain-edge', true);
+		const inside = when === 'during' ? [-24, -14, -5, 5, 14, 24].map(d => { const points = Array.from({ length: 25 }, (_, i) => { const t = -1 + i / 12, room = Math.sqrt(Math.max(0, 1 - (d / r) ** 2)) * r * 0.86; return [cx + t * room, cy + d + 17 * Math.sin(t * Math.PI) * (1 - Math.abs(d) / 60)]; }).filter(([x, y]) => (x - cx) ** 2 + (y - cy) ** 2 < (r * 0.84) ** 2); return path(points, 'inside-line'); }).join('') : when === 'after' ? ys.filter(y => Math.abs(y - cy) < r * 0.82).map(y => { const room = Math.sqrt((r * 0.86) ** 2 - (y - cy) ** 2); return line(cx - room, y, cx + room, y, 'inside-line'); }).join('') : '';
+		return svg(340, 152, { before: 'Foliation wrapping around a crystal', during: 'A crystal with S-shaped lines inside, joining the foliation', after: 'Straight foliation running through a crystal' }[when], `<svg x="0" y="1" width="340" height="150" viewBox="0 0 340 150">${rect(0, 0, 340, box, 'schist-pale')}${ys.map((y, i) => path(curve(when === 'after' ? flat(y) : when === 'during' ? x => around(y)(x) * 0.62 + y * 0.38 : around(y), 0, 340, 85), i % 2 ? 'mica-line' : 'mica-line-pale')).join('')}${big}${inside}</svg>` + rect(1, 1, 338, 150, 'frame'));
+	}
+	// Even grains, growing. hot is 1 to 5
+	function mosaic({ hot }) {
+		const roll = dice(9241), count = [330, 170, 84, 40, 20][hot - 1], spots = Array.from({ length: count }, () => [roll() * 340, roll() * 150]), looks = ['marble-one', 'marble-two', 'marble-three'];
+		return svg(340, 152, `Grains of marble, ${['very fine', 'fine', 'medium', 'coarse', 'very coarse'][hot - 1]}`, `<svg x="0" y="1" width="340" height="150" viewBox="0 0 340 150">${spots.map(([x, y]) => { let shape = [[0, 0], [340, 0], [340, 150], [0, 150]]; for (const [a, b] of spots) if ((a !== x || b !== y) && Math.abs(a - x) < 130 && Math.abs(b - y) < 130) { shape = keep(shape, x - a, y - b, (x * x + y * y - a * a - b * b) / 2); if (shape.length < 3) break; } return shape.length > 2 ? path(shape, `${looks[Math.floor(roll() * 3)]} grain-edge`, true) : ''; }).join('')}</svg>` + rect(1, 1, 338, 150, 'frame'));
+	}
+	// A slope with foliation dipping out of it
+	function slope({ dip, cut = 60 }) {
+		const toe = [120, 150], top = [120 + 120 / Math.tan(cut * Math.PI / 180), 30], ground = [[0, 150], toe, top, [340, 30], [340, 190], [0, 190]], turn = Math.tan(dip * Math.PI / 180), lines = Array.from({ length: 36 }, (_, i) => -160 + i * 17).map(at => { const points = curve(x => at + 150 - turn * (x - 120), 0, 340, 170); const runs = [[]]; for (const [x, y] of points) if (y < 188 && y > (x < toe[0] ? 150 : x < top[0] ? 150 - (x - 120) * Math.tan(cut * Math.PI / 180) : 30)) runs.at(-1).push([x, y]); else if (runs.at(-1).length) runs.push([]); return runs.filter(run => run.length > 1).map(run => path(run, 'mica-line')).join(''); }).join('');  // in the rock, never across the air
+		return svg(340, 192, `A ${cut} degree cut, with foliation dipping ${dip} degrees toward it`, path(ground, 'schist-pale', true) + (dip < cut && dip > 5 ? path(120 / turn + 120 > 340 ? [toe, top, [340, 30], [340, 150 - turn * 220]] : [toe, top, [120 + 120 / turn, 30]], 'loose', true) : '') + lines + path([[0, 150], toe, top, [340, 30]], 'series ink') + text(50, 142, 'road', 'small'));
+	}
+
+	return { ...figures, facies, aluminium, close, zones, rim, garnet, belt, flakes, timing, mosaic, slope };
 })();

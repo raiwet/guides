@@ -1,18 +1,18 @@
 <!DOCTYPE html>
 <!--
 	Metamorphic Guide: raiwet.ca/guides/metamorphic/
-	Learn metamorphic rocks: what heat and pressure do, how to read slate, schist and gneiss, and
-	what minerals say about how deep and hot a rock has been. Practise it, look minerals up, and do
-	the sums.
+	Learn metamorphic rocks: how heat, pressure and fluid change rock, textures, protoliths, facies,
+	temperature and pressure from minerals, dating, tectonic settings, and Canada and the world.
+	Practise it, look things up, and do the sums.
 
 	Everything happens on your device. Nothing is sent, and the Content-Security-Policy below
 	stops the page from making data requests. Lessons done, scores and what's typed in are kept
 	on this device.
 
-	What rocks become, the minerals and the textures are in metamorphic.js, and the sums in
-	heating.js. The drawings are in figures.js, the lessons in lessons.js (and what you play with in
+	What rocks become, the minerals, the textures and the reactions are in metamorphic.js, the sums
+	in heating.js and sums.js, the facts and glossary in facts.js, and real places in places.js. The drawings are in figures.js, the lessons in lessons.js (and what you play with in
 	them in explorers.js), the problems in practice.js, and the tools in app.js. Drawing rock
-	(rocks.js) and heat beside magma (heat.js) are shared by the guides. The lessons, practice and
+	(rocks.js), heat beside magma (heat.js) and real places (cases.js) are shared by the guides. The lessons, practice and
 	tabs are the shared learn.js and learn-parts.js.
 -->
 <html lang="en">
@@ -21,14 +21,14 @@
 		<meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; worker-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
 		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 		<title>Metamorphic Guide</title>
-		<meta name="description" content="Learn metamorphic rocks from scratch: what heat and pressure do, how to read slate, schist and gneiss, and what minerals say about how deep a rock has been.">
+		<meta name="description" content="Metamorphic rocks from first principles to working use: textures, protoliths, facies, temperature and pressure from minerals, dating, tectonic settings, and Canada’s Shield.">
 		<!-- How the link looks when shared (Teams, Outlook, Messages, LinkedIn…) -->
 		<meta property="og:type" content="website">
 		<meta property="og:site_name" content="Michael Raiwet">
 		<meta property="og:locale" content="en_CA">
 		<meta property="og:url" content="https://raiwet.ca/guides/metamorphic/">
 		<meta property="og:title" content="Metamorphic Guide">
-		<meta property="og:description" content="Learn metamorphic rocks from scratch: what heat and pressure do, how to read slate, schist and gneiss, and what minerals say about how deep a rock has been.">
+		<meta property="og:description" content="Metamorphic rocks from first principles to working use: textures, protoliths, facies, temperature and pressure from minerals, dating, tectonic settings, and Canada’s Shield.">
 		<meta property="og:image" content="https://raiwet.ca/guides/metamorphic/assets/png/share.png">
 		<meta property="og:image:width" content="1200">
 		<meta property="og:image:height" content="630">
@@ -99,15 +99,16 @@
 				<div class="dialog-body">
 					<section class="part">
 						<h3>How to use this</h3>
-						<p><b>Learn</b> starts from nothing and builds up. <b>Practice</b> makes a new problem every time, and tells you what a wrong answer likely mixed up. <b>Tools</b> looks things up and does the sums.</p>
+						<p><b>Learn</b> starts from nothing and builds up. <b>Practice</b> makes a new problem every time, and tells you what a wrong answer likely mixed up. <b>Tools</b> looks up minerals, reactions, places and terms, and does the sums.</p>
+						<p>The lessons go in order, but each section stands alone. If you log core, start with <b>Textures and fabrics</b> and <b>Metamorphic rocks at work</b>. For Canada and the world, there’s a section of its own.</p>
 						<p>To name a rock from its minerals, use the <a href="/rock-classifier/">Rock Classifier</a>. For folds and faults, see the <a href="/guides/structure/">Structure Guide</a>.</p>
 					</section>
 					<section class="part">
-						<h3>Words you’ll see everywhere</h3>
+						<h3>Terms to know first</h3>
 						<ul>
 						<li><b>Protolith:</b> what the rock was before</li>
 						<li><b>Grade:</b> how hot it got. Low is slate, high is gneiss</li>
-						<li><b>Facies:</b> a range of heat and pressure, named for a rock that forms there</li>
+						<li><b>Facies:</b> a range of temperature and pressure, named for a rock that forms there</li>
 						<li><b>Foliation:</b> flat minerals lined up, so the rock splits or has bands</li>
 						<li><b>Kilobar:</b> a thousand times the air’s pressure. About 3.6 km of rock</li>
 						</ul>
@@ -118,6 +119,13 @@
 						<li><b>Facies:</b> the edges are straight here. In real rock they’re wide, and they shift with what’s in it.</li>
 						<li><b>Contact metamorphism:</b> plain heat flow, with no water moving. Real baked zones are often wider.</li>
 						<li><b>Garnet thermometry:</b> about 50 °C either way at best. Garnets can also change as they cool, so use the middle or the least changed part.</li>
+						<li><b>Mineral assemblage:</b> rough ranges for ordinary rock. A phase diagram for your own rock is far better.</li>
+						<li><b>Protolith from chemistry:</b> simple limits. It fails for altered, melted or mixed rock.</li>
+						<li><b>Single-mineral thermometry:</b> 25 to 50 °C either way, and only if the right minerals sit beside it.</li>
+						<li><b>Garnet–plagioclase barometry:</b> about 1.5 kilobars either way, or 5 km. It can read a little high.</li>
+						<li><b>Closure temperature and cooling:</b> good to 30 to 50 °C. Damaged or altered crystals leak sooner.</li>
+						<li><b>Water released:</b> round numbers, to show what’s possible. It can’t tell you where gold is.</li>
+						<li><b>Slopes and asbestos:</b> for understanding only. Real ones need an engineer or a hygienist.</li>
 						</ul>
 					</section>
 					<section class="part">
@@ -128,6 +136,10 @@
 						<li><b>Mineral bands in mud:</b> George Barrow, who mapped them in Scotland in the 1890s</li>
 						<li><b>The facies map:</b> simplified from the usual textbook one</li>
 						<li><b>Heat beside magma:</b> Jaeger’s way of working it out</li>
+						<li><b>Titanium in biotite:</b> Henry, Guidotti and Thomson, 2005. <b>Zirconium in rutile:</b> Tomkins, Powell and Ellis, 2007</li>
+						<li><b>Titanium in zircon:</b> Ferry and Watson, 2007. <b>Order of graphite:</b> Beyssac and others, 2002</li>
+						<li><b>Garnet and plagioclase:</b> Koziol and Newton, 1988</li>
+						<li><b>Closure temperature:</b> Dodson, 1973, with Harrison, 1981, for hornblende</li>
 						</ul>
 					</section>
 					<section class="part">
@@ -140,8 +152,12 @@
 		<script src="/projects/assets/js/2026-12-23/learn-parts.js"></script>  <!-- what the drawings, problems and tools share with other guides -->
 		<script src="../assets/js/rocks.js"></script>  <!-- drawing rock and beds, shared by the guides -->
 		<script src="../assets/js/heat.js"></script>  <!-- shared by the guides -->
+		<script src="../assets/js/cases.js"></script>  <!-- places that teach something, shared by the guides -->
+		<script src="assets/js/places.js"></script>  <!-- this guide's places -->
 		<script src="assets/js/heating.js"></script>
+		<script src="assets/js/sums.js"></script>
 		<script src="assets/js/metamorphic.js"></script>
+		<script src="assets/js/facts.js"></script>  <!-- what's looked up, and the glossary -->
 		<script src="assets/js/figures.js"></script>
 		<script src="assets/js/practice.js"></script>
 		<script src="assets/js/explorers.js"></script>

@@ -17,5 +17,11 @@
 .zone-0 { fill: #cfe3b4; } .zone-1 { fill: #e3dba2; } .zone-2 { fill: #efc994; } .zone-3 { fill: #ecb08a; } .zone-4 { fill: #b9cfee; } .zone-5 { fill: #e99a9a; } .zone-picked { stroke: #3a332a; stroke-width: 3.4; }
 .baked-low { fill: #e9c77c; opacity: 0.75; } .baked-high { fill: #e39a5c; opacity: 0.8; }
 .ring-0 { fill: #7d2b2b; } .ring-1 { fill: #a63d3a; } .ring-2 { fill: #c9635c; } .ring-3 { fill: #e39a92; }
+.flake { stroke: #5e5563; stroke-width: 3; stroke-linecap: round; } .inside-line { fill: none; stroke: #f3c9c4; stroke-width: 1.7; } .zone-box { fill: #ffffff; fill-opacity: 0.45; stroke: #3a332a; stroke-width: 2.6; } .loose { fill: #e2571e; fill-opacity: 0.3; stroke: none; }
 .magma { fill: #e2571e; } .magma-line { stroke: #e2571e; }
+
+/* Notable places (cases.js) */
+.case { padding: 0.9rem 0; border-top: 1px solid var(--pill-bg); }
+.case h3 { margin: 0; }
+.case p { margin: 0.3rem 0 0; }
 }
