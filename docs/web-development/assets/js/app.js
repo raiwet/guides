@@ -49,7 +49,7 @@
 	function runIt() {
 		if (!playing) return; run++; playing.lines.replaceChildren(); playing.wrong = false; playing.state.textContent = 'Running…';
 		const html = String(typed('play-html')).replace(/<script(?=[\s>])/gi, '<script nonce="play"'), css = String(typed('play-css')).replace(/<\/style/gi, ''), js = Web.guard(String(typed('play-js'))).replace(/<\/script/gi, '<\\/script');
-		const before = `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><style>html{color-scheme:light;background:#fff}${LOOK}\n${css}</style><script nonce="play">${RUNNER.replace('RUN,', `${run},`)}<\/script></head><body>${html}\n<script type="module" nonce="play">\n`; playing.above = before.split('\n').length - 1; playing.frame.srcdoc = `${before}${js}\n<\/script></body></html>`;
+		const before = `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="connect-src 'none'"><meta name="viewport" content="width=device-width, initial-scale=1"><style>html{color-scheme:light;background:#fff}${LOOK}\n${css}</style><script nonce="play">${RUNNER.replace('RUN,', `${run},`)}<\/script></head><body>${html}\n<script type="module" nonce="play">\n`; playing.above = before.split('\n').length - 1; playing.frame.srcdoc = `${before}${js}\n<\/script></body></html>`;
 	}
 	const typing = field => { field.querySelector('textarea').oninput = function () { data.typed[this.id.slice(4)] = this.value; keep(); clearTimeout(later); later = setTimeout(runIt, 500); }; return field; };
 

@@ -57,4 +57,4 @@ Sums checked against known answers: Pakal's death, 9.12.11.5.18 is 6 Etz'nab' 11
 
 ## What it keeps
 
-Lessons done, scores and what you type are kept on the device (localStorage, `ancient-civilizations-guide`), and never sent.
+Lessons done, scores and what you type are kept on the device (localStorage, `ancient-civilizations-guide`). Lessons done and scores also go to your own Google Sheet, if you connect one. What you type is never sent.

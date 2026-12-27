@@ -75,4 +75,4 @@ Most dates, sizes and stories in the lessons and in `places.js` are general geol
 
 ## What it keeps
 
-Lessons done, scores and what you type are kept on the device (localStorage, `sedimentary-guide`), and never sent.
+Lessons done, scores and what you type are kept on the device (localStorage, `sedimentary-guide`). Lessons done and scores also go to your own Google Sheet, if you connect one. What you type is never sent.

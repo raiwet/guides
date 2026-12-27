@@ -4,9 +4,10 @@
 	Learn about the first cities and empires, from Sumer to the Maya: how they lived, what they made, why they ended, and how we know.
 	Read their numbers and calendars, plan a pyramid, measure the Earth, and see who was around when.
 
-	Everything happens on your device. Nothing is sent, and the Content-Security-Policy below
-	stops the page from making data requests. Lessons done, scores and what's typed in are kept
-	on this device.
+	Everything happens on your device. Nothing is sent unless you connect a Google Sheet, and the
+	Content-Security-Policy below only lets the page reach that. Lessons done, scores and what's typed
+	in are kept on this device. Lessons done and scores go to the Sheet, and nothing that's typed
+	(progress.js).
 
 	The sums are in reckon.js, the civilizations, events, writing, places and words are in realms.js, the drawings in figures.js,
 	the lessons in lessons.js (and what you play with in them in explorers.js), the problems in practice.js, and the tools in
@@ -16,7 +17,7 @@
 <html lang="en">
 	<head>
 		<meta charset="utf-8">
-		<meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; worker-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+		<meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; worker-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; form-action 'none'; base-uri 'none'">
 		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 		<title>Ancient Civilizations Guide</title>
 		<meta name="description" content="Sumer, Egypt, the Indus, China, Persia, Greece, Rome, Kush, the Maya and more, from nothing. Lessons, practice, and tools for old dates, numbers and measures.">
@@ -38,19 +39,20 @@
 		<link rel="apple-touch-icon" href="assets/png/icon.png">
 		<link rel="manifest" href="manifest.webmanifest">  <!-- installable as an app -->
 		<meta name="theme-color" content="#9a4632">
-		<link rel="stylesheet" href="/projects/assets/css/2026-12-23/scroll.css">
-		<link rel="stylesheet" href="/projects/assets/css/2026-12-23/tool.css">
-		<link rel="stylesheet" href="/projects/assets/css/2026-12-23/popup.css">
+		<link rel="stylesheet" href="/projects/assets/css/2026-12-25-2/scroll.css">
+		<link rel="stylesheet" href="/projects/assets/css/2026-12-25-2/tool.css">
+		<link rel="stylesheet" href="/projects/assets/css/2026-12-25-2/popup.css">
 		<link rel="stylesheet" href="/projects/assets/css/2026-12-23/learn.css">  <!-- lessons, practice and tools -->
 		<link rel="stylesheet" href="/projects/assets/css/2026-12-23/learn-parts.css">  <!-- their drawings -->
-		<script defer src="/projects/assets/js/2026-12-23/popup.js"></script>  <!-- the Guide pop-up -->
+		<script defer src="/projects/assets/js/2026-12-25-2/popup.js"></script>  <!-- the Guide pop-up -->
 		<link rel="stylesheet" href="assets/css/style.css">
-		<script src="/projects/assets/js/2026-12-23/store.js"></script>  <!-- a second copy of what's saved on this device -->
-		<script src="/projects/assets/js/2026-12-23/look.js"></script>  <!-- the site's look, when opened from raiwet.ca -->
-		<script src="/projects/assets/js/2026-12-23/remember.js" data-remember="view"></script>  <!-- after a refresh: the same tab, and the same place on the page -->
-		<script src="/projects/assets/js/2026-12-23/pin.js" defer></script>  <!-- the tabs stay at the top while scrolling -->
-		<script src="/projects/assets/js/2026-12-23/guide.js" defer></script>  <!-- the Guide: contents on the left, topics on the right -->
-		<script src="/projects/assets/js/2026-12-23/install.js" defer></script>  <!-- works offline, and can be installed -->
+		<script src="/projects/assets/js/2026-12-25-2/store.js"></script>  <!-- a second copy of what's saved on this device -->
+		<script src="/projects/assets/js/2026-12-25-2/look.js"></script>  <!-- the site's look, when opened from raiwet.ca -->
+		<script src="/projects/assets/js/2026-12-25-2/remember.js" data-remember="view"></script>  <!-- after a refresh: the same tab, and the same place on the page -->
+		<script src="/projects/assets/js/2026-12-25-2/pin.js" defer></script>  <!-- the tabs stay at the top while scrolling -->
+		<script src="/projects/assets/js/2026-12-25-2/copy.js" defer></script>  <!-- copy buttons in Settings -->
+		<script src="/projects/assets/js/2026-12-25-2/guide.js" defer></script>  <!-- the Guide: contents on the left, topics on the right -->
+		<script src="/projects/assets/js/2026-12-25-2/install.js" defer></script>  <!-- works offline, and can be installed -->
 	</head>
 	<body>
 		<nav class="nav" id="site-nav" data-logo></nav>
@@ -133,7 +135,8 @@
 					</section>
 					<section class="part">
 						<h3>Privacy</h3>
-						<p>Everything happens on your device. The lessons you’ve done, your scores and what you type in the tools are kept here until you clear them, and nothing’s sent anywhere.</p>
+						<p>Everything happens on your device. The lessons you’ve done, your scores and what you type in the tools are kept here until you clear them.</p>
+						<p>If you connect your own Google Sheet or a file in Settings, the lessons you’ve done and your practice scores go there too. What you type or paste never does.</p>
 					</section>
 				</div>
 			</dialog>
@@ -147,6 +150,9 @@
 		<script src="assets/js/practice.js"></script>
 		<script src="assets/js/explorers.js"></script>
 		<script src="assets/js/lessons.js"></script>
+		<script src="/projects/assets/js/2026-12-25-2/sync.js"></script>  <!-- saving to a Google Sheet, or a file -->
+		<script src="/projects/assets/js/2026-12-25-2/tracker.js"></script>  <!-- messages, and connecting the Sheet -->
+		<script src="../assets/js/progress.js"></script>  <!-- progress on every device: Settings, and what's synced. Shared by the guides -->
 		<script src="/projects/assets/js/2026-12-23/learn.js"></script>  <!-- the lessons, practice and tabs, shared with the other guides -->
 		<script src="assets/js/app.js"></script>
 	</body>

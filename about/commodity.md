@@ -48,4 +48,4 @@ Prices in lessons and problems are made up. So is the market in the price lesson
 
 ## What it keeps
 
-Lessons done, scores and what you type are kept on the device (localStorage, `commodity-guide`), and never sent.
+Lessons done, scores and what you type are kept on the device (localStorage, `commodity-guide`). Lessons done and scores also go to your own Google Sheet, if you connect one. What you type is never sent.

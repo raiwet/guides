@@ -41,4 +41,4 @@ The friction coefficients in the tool are rough guides. The shape of the hill in
 
 ## What it keeps
 
-Lessons done, scores and what you type are kept on the device (localStorage, `physics-guide`), and never sent.
+Lessons done, scores and what you type are kept on the device (localStorage, `physics-guide`). Lessons done and scores also go to your own Google Sheet, if you connect one. What you type is never sent.

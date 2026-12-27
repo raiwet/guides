@@ -82,6 +82,7 @@ Found a mistake? Fix it in the guide, and note it in its `about` file.
 | `docs/assets/js/guides.js` | What's on that list. Add a new guide here |
 | `docs/assets/js/rocks.js`, `docs/assets/css/rocks.css` | Draws rock and beds the way geologists do. Shared by the Drilling and Core Logging, Geology, Hydrogeology, Igneous, Sedimentary, Metamorphic, Petroleum Geology, Sequence Stratigraphy and Well-Site Guides |
 | `docs/assets/js/amounts.js` | Reads big typed numbers, where a comma is for thousands. Shared by the Ancient Civilizations, Astronomy, Drill Planning, Hydrogeology, Maps and GIS, Mineral Systems, Personal Finance, QA/QC, Reporting, Resource Estimation, Small Business, Stocks, Trading and Markets, Weather and Climate, Web Development and Well-Site Guides |
+| `docs/assets/js/progress.js` | Lessons done and scores, the same on every device through one Google Sheet. Adds Settings and the setup steps to every guide but Glacial, which has no lessons |
 | `docs/assets/js/geometry.js` | The maths of planes, lines and core. Shared by the Structure and Drill Planning Guides |
 | `docs/assets/js/dollars.js`, `docs/assets/css/dollars.css` | Draws money: who has what share, and what’s added and taken off. Shared by the Markets, Mining Finance, Personal Finance and Small Business Guides |
 | `docs/assets/js/taxes.js` | Income tax, CPP and EI for one person in Saskatchewan. Its rates change every January. Shared by the Personal Finance and Small Business Guides |
@@ -93,6 +94,7 @@ Found a mistake? Fix it in the guide, and note it in its `about` file.
 | `about/<guide>.md` | What each of its files is for, and where its facts and numbers come from |
 | `tests/<guide>.spec.mjs` | Its tests |
 | `tests/front.spec.mjs` | Tests for the list, and for links between guides |
+| `tests/progress.spec.mjs` | Tests for syncing: two devices, two guides at once, offline, and a Sheet that's lost |
 
 Each guide works offline and can be installed by itself.
 
@@ -104,7 +106,22 @@ Each guide works offline and can be installed by itself.
 
 ## What's saved
 
-Lessons done, scores and what's typed in are kept on the device, and never sent. Each guide saves under its own name, like `geology-guide` or `cs-guide`. **Don't rename those**, or everyone's progress is lost. The odd ones are from when each guide had a repo of its own.
+Lessons done, scores and what's typed in are kept on the device. Each guide saves under its own name, like `geology-guide` or `cs-guide`. **Don't rename those**, or everyone's progress is lost. The odd ones are from when each guide had a repo of its own.
+
+### Syncing between devices
+
+Connect a Google Sheet in any guide's Settings, and every guide in that browser uses it (`docs/assets/js/progress.js`). Lessons done and scores go to it. What's typed and which lesson is open don't. The saving itself is the trackers' shared `sync.js` and `tracker.js`.
+
+- **Nothing's lost by syncing.** A lesson done on any device is done on all of them. Each device writes only its own scores, and the total is all of them added up.
+- **A row's ID** is the guide's saved name, `lesson` or `practice`, and the lesson's or problem's ID (then the device, for scores). Never rename any of those.
+- **The connection link** opens the list of guides, which hands it to the Geology Guide. Any guide can take it.
+
+Before relying on it:
+
+- **There's no way to undo a lesson.** A row deleted in the Sheet comes back from the next device to sync.
+- **A guide on an iPhone's Home Screen has its own storage,** so each one has to be connected by itself.
+- **A device that's been cleared counts as a new one.** Its old scores stay in the total, as another device's.
+- **It's been tested with a stand-in for Google Sheets,** not a real one, and not on a real iPhone.
 
 ## Tests
 

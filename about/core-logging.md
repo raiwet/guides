@@ -49,4 +49,4 @@ The lessons, practice and tabs work the same way in every guide. That part is sh
 
 ## What it keeps
 
-Lessons done, scores and what you type are kept on the device (localStorage, `core-logging-guide`), and never sent.
+Lessons done, scores and what you type are kept on the device (localStorage, `core-logging-guide`). Lessons done and scores also go to your own Google Sheet, if you connect one. What you type is never sent.

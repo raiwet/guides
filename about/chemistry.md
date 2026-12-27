@@ -41,4 +41,4 @@ The reaction in the lesson on speed is made up, with a hill of 100 kJ/mol, or 75
 
 ## What it keeps
 
-Lessons done, scores and what you type are kept on the device (localStorage, `chemistry-guide`), and never sent.
+Lessons done, scores and what you type are kept on the device (localStorage, `chemistry-guide`). Lessons done and scores also go to your own Google Sheet, if you connect one. What you type is never sent.

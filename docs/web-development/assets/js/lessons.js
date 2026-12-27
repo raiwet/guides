@@ -288,6 +288,7 @@ const Lessons = (function () {
 				{ heading: 'What’s in the folder' },
 				{ list: ['<b>index.html</b>: the page. Boxes, buttons, and the Guide', '<b>entries.js</b>: what an entry is, how it becomes a row, and streaks. It never touches the page, so it can be tested', '<b>app.js</b>: joins the two. When this is pressed, do that', '<b>tracker.js</b>, <b>sync.js</b> and the rest: shared by every tracker'] },
 				{ text: 'The Sheet’s end is a small script <b>in your own Google account</b>. The page sends it rows. It checks a key, and writes them down. Nobody in between ever has your data.' },
+				{ text: 'The guides work the same way, with one Sheet for all of them. They’re all at raiwet.ca, so they share what this browser keeps. Connect one, and the rest find the address and key already there.' },
 				{ text: 'Every entry has an <b>ID</b> that never changes, and the time it was last changed. With those two, two devices can always work out who’s right.' },
 			], check: { ask: 'Why does it save on the device before the Sheet?', choices: [['It’s instant, and works with no signal', true, 'The slow part happens later, and can fail without losing anything.'], ['The Sheet’s smaller', false, 'It’s much bigger. It’s just far away.'], ['So Google can’t see it', false, 'It gets there. It’s your own Sheet.']] }, practice: ['sync'], tool: 'json' },
 			{ id: 'offline', title: 'With no signal', about: 'Service workers, and the Home Screen', parts: [

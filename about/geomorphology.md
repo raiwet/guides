@@ -44,4 +44,4 @@ The heights, rivers and hills in the drawings are made up.
 
 ## What it keeps
 
-Lessons done, scores and what you type are kept on the device (localStorage, `geomorphology-guide`), and never sent.
+Lessons done, scores and what you type are kept on the device (localStorage, `geomorphology-guide`). Lessons done and scores also go to your own Google Sheet, if you connect one. What you type is never sent.

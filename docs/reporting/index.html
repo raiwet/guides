@@ -5,9 +5,10 @@
 	technical reports, news releases, what companies file each year, assessment reports for the province, and
 	the papers for permits. Practise it, check a draft, and work out what's due and when.
 
-	Everything happens on your device. Nothing is sent, and the Content-Security-Policy below
-	stops the page from making data requests. Lessons done, scores and what's typed in are kept
-	on this device.
+	Everything happens on your device. Nothing is sent unless you connect a Google Sheet, and the
+	Content-Security-Policy below only lets the page reach that. Lessons done, scores and what's typed
+	in are kept on this device. Lessons done and scores go to the Sheet, and nothing that's typed
+	(progress.js).
 
 	What each rule asks for and the words are in papers.js, the sums and the draft checker in filing.js, the
 	drawings in figures.js, the lessons in lessons.js (and what you play with in them in explorers.js), the
@@ -17,7 +18,7 @@
 <html lang="en">
 	<head>
 		<meta charset="utf-8">
-		<meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; worker-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+		<meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; worker-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; form-action 'none'; base-uri 'none'">
 		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 		<title>Reporting Guide</title>
 		<meta name="description" content="Reporting for geologists in Canada: NI 43-101, qualified persons, technical reports, news releases, what companies file, assessment reports, permits, and writing that people can trust.">
@@ -39,19 +40,20 @@
 		<link rel="apple-touch-icon" href="assets/png/icon.png">
 		<link rel="manifest" href="manifest.webmanifest">  <!-- installable as an app -->
 		<meta name="theme-color" content="#2c5f63">
-		<link rel="stylesheet" href="/projects/assets/css/2026-12-23/scroll.css">
-		<link rel="stylesheet" href="/projects/assets/css/2026-12-23/tool.css">
-		<link rel="stylesheet" href="/projects/assets/css/2026-12-23/popup.css">
+		<link rel="stylesheet" href="/projects/assets/css/2026-12-25-2/scroll.css">
+		<link rel="stylesheet" href="/projects/assets/css/2026-12-25-2/tool.css">
+		<link rel="stylesheet" href="/projects/assets/css/2026-12-25-2/popup.css">
 		<link rel="stylesheet" href="/projects/assets/css/2026-12-23/learn.css">  <!-- lessons, practice and tools -->
 		<link rel="stylesheet" href="/projects/assets/css/2026-12-23/learn-parts.css">  <!-- their drawings -->
-		<script defer src="/projects/assets/js/2026-12-23/popup.js"></script>  <!-- the Guide pop-up -->
+		<script defer src="/projects/assets/js/2026-12-25-2/popup.js"></script>  <!-- the Guide pop-up -->
 		<link rel="stylesheet" href="assets/css/style.css">
-		<script src="/projects/assets/js/2026-12-23/store.js"></script>  <!-- a second copy of what's saved on this device -->
-		<script src="/projects/assets/js/2026-12-23/look.js"></script>  <!-- the site's look, when opened from raiwet.ca -->
-		<script src="/projects/assets/js/2026-12-23/remember.js" data-remember="view"></script>  <!-- after a refresh: the same tab, and the same place on the page -->
-		<script src="/projects/assets/js/2026-12-23/pin.js" defer></script>  <!-- the tabs stay at the top while scrolling -->
-		<script src="/projects/assets/js/2026-12-23/guide.js" defer></script>  <!-- the Guide: contents on the left, topics on the right -->
-		<script src="/projects/assets/js/2026-12-23/install.js" defer></script>  <!-- works offline, and can be installed -->
+		<script src="/projects/assets/js/2026-12-25-2/store.js"></script>  <!-- a second copy of what's saved on this device -->
+		<script src="/projects/assets/js/2026-12-25-2/look.js"></script>  <!-- the site's look, when opened from raiwet.ca -->
+		<script src="/projects/assets/js/2026-12-25-2/remember.js" data-remember="view"></script>  <!-- after a refresh: the same tab, and the same place on the page -->
+		<script src="/projects/assets/js/2026-12-25-2/pin.js" defer></script>  <!-- the tabs stay at the top while scrolling -->
+		<script src="/projects/assets/js/2026-12-25-2/copy.js" defer></script>  <!-- copy buttons in Settings -->
+		<script src="/projects/assets/js/2026-12-25-2/guide.js" defer></script>  <!-- the Guide: contents on the left, topics on the right -->
+		<script src="/projects/assets/js/2026-12-25-2/install.js" defer></script>  <!-- works offline, and can be installed -->
 	</head>
 	<body>
 		<nav class="nav" id="site-nav" data-logo></nav>
@@ -141,6 +143,7 @@
 					<section class="part">
 						<h3>Privacy</h3>
 						<p>Everything happens on your device. A draft you paste stays here. That matters: news that isn’t public yet shouldn’t go into websites that send it somewhere. The lessons you’ve done, your scores and what you type are kept on this device until you clear them.</p>
+						<p>If you connect your own Google Sheet or a file in Settings, the lessons you’ve done and your practice scores go there too. What you type or paste never does.</p>
 					</section>
 				</div>
 			</dialog>
@@ -153,6 +156,9 @@
 		<script src="assets/js/practice.js"></script>
 		<script src="assets/js/explorers.js"></script>
 		<script src="assets/js/lessons.js"></script>
+		<script src="/projects/assets/js/2026-12-25-2/sync.js"></script>  <!-- saving to a Google Sheet, or a file -->
+		<script src="/projects/assets/js/2026-12-25-2/tracker.js"></script>  <!-- messages, and connecting the Sheet -->
+		<script src="../assets/js/progress.js"></script>  <!-- progress on every device: Settings, and what's synced. Shared by the guides -->
 		<script src="/projects/assets/js/2026-12-23/learn.js"></script>  <!-- the lessons, practice and tabs, shared with the other guides -->
 		<script src="assets/js/app.js"></script>
 	</body>

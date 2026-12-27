@@ -61,4 +61,4 @@ How far each sign reaches, when things formed, where dots sit on the map, and th
 
 ## What it keeps
 
-Lessons done, scores and what you pick are kept on the device (localStorage, `deposit-guide`), and never sent.
+Lessons done, scores and what you pick are kept on the device (localStorage, `deposit-guide`). Lessons done and scores also go to your own Google Sheet, if you connect one. What you type is never sent.

@@ -32,4 +32,4 @@ Everything is standard school and first-year math. Derivatives are found with al
 
 ## What it keeps
 
-Lessons done, scores and what you type are kept on the device (localStorage, `math-guide`), and never sent.
+Lessons done, scores and what you type are kept on the device (localStorage, `math-guide`). Lessons done and scores also go to your own Google Sheet, if you connect one. What you type is never sent.

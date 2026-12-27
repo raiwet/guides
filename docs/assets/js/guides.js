@@ -78,6 +78,11 @@ const guides = [
 // ── Nothing below needs editing ──────────────────────────────
 
 (function () {
+	// A connection link from the Sheet's Connect tab lands here. Any guide can connect them all (progress.js), so one of them takes it
+	const connect = () => { if (location.hash.startsWith('#connect=')) location.replace(`geology/${location.hash}`); };
+	connect();
+	addEventListener('hashchange', connect);
+
 	const el = (tag, props = {}, ...inside) => { const made = Object.assign(document.createElement(tag), props); made.append(...inside); return made; };
 	const list = document.getElementById('guides');
 	for (const { id, title } of groups) {
