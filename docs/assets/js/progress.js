@@ -122,6 +122,7 @@ const GuideProgress = (function () {
 			if (mine && mine.tried > tried) { if (!waiting.has(ID)) send(ID); continue; }  // counts only go up
 			if (!waiting.has(ID) || !mine || tried > mine.tried) kept.practice[ID] = { guide: String(Guide), problem: String(Problem), right, tried, device: String(Device) };
 		}
+		if (open) note(open.key, open.data, open.names);
 		for (const id of everyRow()) if (!there.has(id) && !waiting.has(id)) send(id);
 		if (open) takeIn();
 	}
@@ -187,11 +188,22 @@ const GuideProgress = (function () {
 	const settings = connectionSettings({ syncer, ...connection, syncing: 'Your progress in every guide is syncing', staying: 'Your progress stays here' });
 	button.addEventListener('click', () => { syncer.show(); settings.fill(); popup.showModal(); });
 	$('nudge-close').addEventListener('click', () => { catchUp(kept); kept.nudged = true; keep(); });
-	addEventListener('saved-elsewhere', () => { if (open) takeIn(); });
 
 	// A few answers in a row go together
 	let soon;
-	const syncSoon = () => { clearTimeout(soon); soon = setTimeout(syncer.run, 2000); };
+	const syncSoon = () => { clearTimeout(soon); soon = setTimeout(() => { noteOpen(); syncer.run(); }, 2000); };
+	// Two guides open at once can both save at the same moment, and one's note then replaces the other's. Each guide still
+	// has its own progress under its own name, so whenever the other one saves, this one checks that what it has is noted
+	function noteOpen() {
+		if (!open || !syncer.connected()) return false;
+		catchUp(kept);
+		const waiting = JSON.stringify(kept.queue);
+		note(open.key, open.data, open.names);
+		if (JSON.stringify(kept.queue) === waiting) return false;
+		keep();
+		return true;
+	}
+	addEventListener('saved-elsewhere', () => { if (open) takeIn(); if (noteOpen()) syncSoon(); });
 
 	return {
 		// learn.js calls this as a guide opens. changed() shows what came from another device
@@ -207,7 +219,7 @@ const GuideProgress = (function () {
 				elsewhere: id => open.elsewhere[id] || { right: 0, tried: 0 },  // what other devices got right and tried
 				// after a lesson's done, or a problem's answered
 				noticed() {
-					if (syncer.connected()) { catchUp(kept); note(key, data, open.names); keep(); syncSoon(); }
+					if (noteOpen()) syncSoon();
 					syncer.show();
 				},
 			};

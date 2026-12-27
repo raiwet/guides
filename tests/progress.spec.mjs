@@ -78,7 +78,14 @@ test('a device whose storage was cleared gets everything back', async ({ page })
 test('two guides open at once don’t undo each other', async ({ page }) => {
 	await page.goto('./geology/'); await connect(page, await sheet.key()); const second = await page.context().newPage(); await second.goto('./igneous/'); await synced(second);
 	await finishLesson(page, 0); await finishLesson(second, 0); await finishLesson(page, 1); await finishLesson(second, 1);
-	await expect.poll(async () => (await rows('Guide lessons')).length, { timeout: 15000 }).toBe(4); expect(Object.keys((await stored(second, 'guides-progress')).lessons)).toHaveLength(4);
+	await expect.poll(async () => (await rows('Guide lessons')).map(({ ID }) => ID.split('/')[0]).sort(), { timeout: 15000 }).toEqual(['geology-guide', 'geology-guide', 'igneous-guide', 'igneous-guide']); await expect.poll(async () => Object.keys((await stored(second, 'guides-progress')).lessons).length).toBe(4);
+});
+
+test('if two guides save at the same moment, neither’s progress is dropped', async ({ page }) => {
+	await page.goto('./geology/'); await connect(page, await sheet.key()); const second = await page.context().newPage(); await second.goto('./igneous/'); await synced(second);
+	// The second guide saves from what it read before the first one's lesson was noted
+	const before = await second.evaluate(() => localStorage.getItem('guides-progress')); await finishLesson(page, 0); await second.evaluate(text => localStorage.setItem('guides-progress', text), before);
+	await expect.poll(async () => (await rows('Guide lessons')).length, { timeout: 15000 }).toBe(1); await expect.poll(async () => Object.keys((await stored(page, 'guides-progress')).lessons).length).toBe(1);
 });
 
 test('the connection link opens in a guide, asks first, and connects them all', async ({ page }) => {
