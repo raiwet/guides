@@ -119,3 +119,36 @@ test('on a phone, Settings and the steps fit the screen', async ({ page }) => {
 	await page.setViewportSize({ width: 360, height: 740 }); await page.goto('./geology/'); const fits = id => page.locator(`#${id} .dialog-body`).evaluate(body => body.scrollWidth <= body.clientWidth);
 	await page.click('#open-settings'); expect(await fits('settings')).toBe(true); await page.click('#settings [data-open-guide]'); expect(await fits('guide')).toBe(true); expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
 });
+
+const untick = (page, at) => page.locator('.lessons li').nth(at).locator('.lesson-tick').click();
+test('tapping a lesson’s tick marks it not done, on every device, and it can be undone', async ({ page, device }) => {
+	const other = await device(), key = await sheet.key(); for (const one of [page, other]) { await one.goto('./geology/'); await connect(one, key); }
+	await finishLesson(page, 0); await finishLesson(page, 1); await expect.poll(async () => (await rows('Guide lessons')).length, { timeout: 10000 }).toBe(2); await other.reload(); await expect(other.locator(DONE)).toHaveCount(2);
+	const { width, height } = await page.locator('.lesson-tick span').first().boundingBox(); expect([width, height]).toEqual([28, 28]);  // a circle
+	await untick(page, 0); await expect(page.locator(DONE)).toHaveCount(1); await expect(page.locator('#toast-text')).toContainText('is marked not done.');
+	await page.click('#toast-undo'); await expect(page.locator(DONE)).toHaveCount(2); await untick(page, 0);
+	await expect.poll(async () => (await rows('Guide lessons')).map(({ Done }) => Done).sort(), { timeout: 10000 }).toEqual(['No', 'Yes']);
+	await other.reload(); await expect(other.locator(DONE)).toHaveCount(1); await synced(other); await page.reload(); await synced(page); await expect(page.locator(DONE)).toHaveCount(1);
+	// Another guide's page passes it on without changing it back
+	await other.goto('./igneous/'); await synced(other); await other.goto('./geology/'); await synced(other); await expect(other.locator(DONE)).toHaveCount(1);
+	// Done again on the other device
+	await finishLesson(other, 0); await expect.poll(async () => (await rows('Guide lessons')).filter(({ Done }) => Done === 'Yes').length, { timeout: 10000 }).toBe(2); await page.reload(); await expect(page.locator(DONE)).toHaveCount(2);
+});
+
+test('marked not done while another guide is the one that syncs, it stays not done', async ({ page, device }) => {
+	const other = await device(), key = await sheet.key(); for (const one of [page, other]) { await one.goto('./geology/'); await connect(one, key); }
+	await finishLesson(page, 0); await expect.poll(async () => (await rows('Guide lessons')).length, { timeout: 10000 }).toBe(1); await other.reload(); await expect(other.locator(DONE)).toHaveCount(1);
+	await untick(page, 0); await expect.poll(async () => (await rows('Guide lessons'))[0].Done, { timeout: 10000 }).toBe('No');
+	await other.goto('./igneous/'); await synced(other); await other.reload(); await synced(other); expect((await rows('Guide lessons'))[0].Done).toBe('No'); await other.goto('./geology/'); await expect(other.locator(DONE)).toHaveCount(0);
+});
+
+test('marked not done before a Sheet’s connected, the newest change wins', async ({ page, device }) => {
+	const other = await device(), key = await sheet.key(); await other.goto('./geology/'); await connect(other, key); await finishLesson(other, 0); await expect.poll(async () => (await rows('Guide lessons')).length, { timeout: 10000 }).toBe(1);
+	await page.goto('./geology/'); await finishLesson(page, 0); await untick(page, 0); await page.reload(); await expect(page.locator(DONE)).toHaveCount(0);
+	await connect(page, key); await expect(page.locator(DONE)).toHaveCount(0); await expect.poll(async () => (await rows('Guide lessons'))[0].Done).toBe('No'); await other.reload(); await expect(other.locator(DONE)).toHaveCount(0);
+});
+
+test('rows from before lessons could be marked not done still count as done', async ({ page }) => {
+	const key = await sheet.key(); await page.request.post('http://localhost:8171/', { data: JSON.stringify({ key, ops: [{ action: 'save', table: 'Guide lessons', headers: ['ID', 'Guide', 'Lesson', 'Changed'], formats: ['@', '@', '@', '@'], rows: [['geology-guide/lesson/heat', 'Geology', 'Heat', '2026-12-27T16:00:00.000Z']] }], pull: [] }) });
+	await page.goto('./geology/'); await connect(page, key); await expect(page.locator(DONE)).toHaveCount(1); await untick(page, 1); await expect.poll(async () => (await rows('Guide lessons'))[0].Done, { timeout: 10000 }).toBe('No'); await expect(page.locator(DONE)).toHaveCount(0);
+});

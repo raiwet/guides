@@ -112,13 +112,13 @@ Lessons done, scores and what's typed in are kept on the device. Each guide save
 
 Connect a Google Sheet in any guide's Settings, and every guide in that browser uses it (`docs/assets/js/progress.js`). Lessons done and scores go to it. What's typed and which lesson is open don't. The saving itself is the trackers' shared `sync.js` and `tracker.js`.
 
-- **Nothing's lost by syncing.** A lesson done on any device is done on all of them. Each device writes only its own scores, and the total is all of them added up.
+- **Nothing's lost by syncing.** A lesson done on any device is done on all of them. If it's marked not done (the tick beside it in the list), the newest change wins. Each device writes only its own scores, and the total is all of them added up.
 - **A row's ID** is the guide's saved name, `lesson` or `practice`, and the lesson's or problem's ID (then the device, for scores). Never rename any of those.
 - **The connection link** opens the list of guides, which hands it to the Geology Guide. Any guide can take it.
 
 Before relying on it:
 
-- **There's no way to undo a lesson.** A row deleted in the Sheet comes back from the next device to sync.
+- **Deleting a lesson's row in the Sheet doesn't undo it.** It comes back from the next device to sync. Tap its tick in the guide instead.
 - **A guide on an iPhone's Home Screen has its own storage,** so each one has to be connected by itself.
 - **A device that's been cleared counts as a new one.** Its old scores stay in the total, as another device's.
 - **It's been tested with a stand-in for Google Sheets,** not a real one, and not on a real iPhone.

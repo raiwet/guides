@@ -5,12 +5,12 @@
 // needs: the Settings button and pop-up, the line that says how syncing is going, and the steps in the Guide.
 //
 // What goes to the Sheet:
-//   Guide lessons     a row for each lesson done
+//   Guide lessons     a row for each lesson that's been done, and whether it still is (Done is Yes or No, and blank means Yes)
 //   Guide practice    a row for each kind of problem, for each device, with how many were right and tried
 // What's typed in the tools isn't sent, and neither is which lesson is open.
 //
 // Nothing can be lost by syncing:
-//   A lesson that's done on any device is done on all of them, and is never undone.
+//   A lesson that's done on any device is done on all of them. If it's marked not done, the newest change wins.
 //   A device only ever writes its own practice rows, so two can't overwrite each other. The total is all of them added up.
 //   What's here and not in the Sheet is sent again, so a row deleted in the Sheet comes back.
 //
@@ -68,7 +68,7 @@ const GuideProgress = (function () {
 		<p><b>On your other devices</b>, open the Sheet there (the Google Sheets app works), go to the <b>Connect</b> tab and tap the link. Once is enough for every guide in that browser.</p>
 		<p><b>If you added a guide to an iPhone’s Home Screen</b>, it keeps its own separate copy, so connect it there too. Copy the link instead of tapping it, open the guide from the Home Screen, paste the link into <b>Script address</b> in Settings, and tap <b>Save</b>. Do that once for each guide you’ve added.</p>
 		<p><b>What’s synced:</b> lessons done and practice scores. Scores from all your devices are added together. What you type in the tools, and which lesson is open, stay on each device.</p>
-		<p><b>A lesson stays done.</b> If you delete its row in the Sheet, the next device to sync puts it back.</p>
+		<p><b>To mark a lesson not done,</b> tap the tick beside it in the list of lessons. It changes on your other devices too. Deleting its row in the Sheet doesn’t work: the next device to sync puts it back.</p>
 		<p><b>Keep the link and the Sheet to yourself.</b> The link has your key in it, and so does the Connect tab. Anyone with either can read and change what’s in the Sheet.</p>
 		<p><b>If something’s not right:</b></p>
 		<ul>
@@ -91,7 +91,8 @@ const GuideProgress = (function () {
 	if (privacy) privacy.closest('.part').before(setup); else topics.append(setup);
 
 	// ── What's kept on this device ───────────────
-	// lessons: { [row ID]: { guide, lesson } }. practice: { [row ID]: { guide, problem, right, tried, device } }, every device's
+	// lessons: { [row ID]: { guide, lesson, done, at } }, at being when that last changed ('' if it was before this kept track).
+	// practice: { [row ID]: { guide, problem, right, tried, device } }, every device's
 	const { data: kept, keep } = saved(KEY, { device: '', lessons: {}, practice: {}, queue: [], lastSync: 0, nudged: false });
 	addEventListener('storage', event => { if (event.key === KEY) dispatchEvent(new CustomEvent('store-changed', { detail: KEY })); });  // another tab saved
 	if (!kept.device) { kept.device = newId().slice(0, 8); keep(); }
@@ -101,28 +102,34 @@ const GuideProgress = (function () {
 	const nameFrom = key => ({ 'cs-guide': 'Computer Science', 'qaqc-guide': 'QA/QC' })[key] || key.replace(/-guide$/, '').split('-').map(word => word[0].toUpperCase() + word.slice(1)).join(' ');
 
 	// ── As rows, and back ────────────────────────
-	const LESSON_COLUMNS = [['ID', '@'], ['Guide', '@'], ['Lesson', '@']], PRACTICE_COLUMNS = [['ID', '@'], ['Guide', '@'], ['Problem', '@'], ['Right', '0'], ['Tried', '0'], ['Device', '@']];
+	const LESSON_COLUMNS = [['ID', '@'], ['Guide', '@'], ['Lesson', '@'], ['Done', '@']], PRACTICE_COLUMNS = [['ID', '@'], ['Guide', '@'], ['Problem', '@'], ['Right', '0'], ['Tried', '0'], ['Device', '@']];
 	const records = ({ headers = [], rows = [] } = {}) => rows.map(cells => Object.fromEntries(headers.map((name, i) => [name, cells[i]]))).filter(({ ID }) => /^[\w-]+\/(lesson|practice)\/[\w-]+/.test(ID));
 	const toOps = ({ id }) => {
-		if (kept.lessons[id]) { const { guide, lesson } = kept.lessons[id]; return saveRows(LESSONS, LESSON_COLUMNS, [[id, guide, lesson]]); }
+		if (kept.lessons[id]) { const { guide, lesson, done } = kept.lessons[id]; return saveRows(LESSONS, LESSON_COLUMNS, [[id, guide, lesson, done === false ? 'No' : 'Yes']]); }
 		if (kept.practice[id]) { const { guide, problem, right, tried, device } = kept.practice[id]; return saveRows(PRACTICE, PRACTICE_COLUMNS, [[id, guide, problem, right, tried, device]]); }
 	};
 	const everyRow = () => [...Object.keys(kept.lessons), ...Object.keys(kept.practice)];
 	// moved: if another device has already said the same, there's nothing to tell the person
-	// unsure: with no time, so it never replaces a row that has a proper title with one that only has an ID
-	const send = (id, unsure) => syncer.queue({ type: 'save', id, moved: true, ...(unsure ? { at: '' } : {}) }, true);
+	// A lesson goes with the time it was marked, so the newest wins. With no time, it never replaces a row that's there.
+	// unsure: the same for practice, so a row with a proper title isn't replaced by one that only has an ID
+	const send = (id, unsure) => syncer.queue({ type: 'save', id, moved: true, ...(kept.lessons[id] ? { at: kept.lessons[id].at || '' } : unsure ? { at: '' } : {}) }, true);
 
 	// What came back is added to what's here, never instead of it. What the Sheet doesn't have yet is sent
 	function apply(tables) {
 		const there = new Set(), waiting = new Set(kept.queue.map(({ id }) => id));
-		for (const { ID, Guide, Lesson } of records(tables[LESSONS])) { there.add(ID); if (!waiting.has(ID)) kept.lessons[ID] = { guide: String(Guide), lesson: String(Lesson) }; }
+		for (const { ID, Guide, Lesson, Done, Changed } of records(tables[LESSONS])) {
+			const at = String(Changed ?? ''), mine = kept.lessons[ID];
+			there.add(ID);
+			if (mine && (mine.at || '') > at) { if (!waiting.has(ID)) send(ID); continue; }  // marked here since
+			kept.lessons[ID] = { guide: String(Guide), lesson: String(Lesson), done: !/^(no|false)$/i.test(String(Done ?? '').trim()), at };
+		}
 		for (const { ID, Guide, Problem, Right, Tried, Device } of records(tables[PRACTICE])) {
 			const right = Number(Right) || 0, tried = Number(Tried) || 0, mine = kept.practice[ID];
 			there.add(ID);
 			if (mine && mine.tried > tried) { if (!waiting.has(ID)) send(ID); continue; }  // counts only go up
 			if (!waiting.has(ID) || !mine || tried > mine.tried) kept.practice[ID] = { guide: String(Guide), problem: String(Problem), right, tried, device: String(Device) };
 		}
-		if (open) note(open.key, open.data, open.names);
+		if (open) { markAgain(); note(open.key, open.data, open.names); }
 		for (const id of everyRow()) if (!there.has(id) && !waiting.has(id)) send(id);
 		if (open) takeIn();
 	}
@@ -133,13 +140,26 @@ const GuideProgress = (function () {
 		const guide = names ? names.guide : nameFrom(key);
 		for (const id of Object.keys(done)) {
 			const row = lessonRow(key, id), was = kept.lessons[row], lesson = names && names.lessons[id] || (was ? was.lesson : id);
-			if (done[id] && (!was || (names && (was.lesson !== lesson || was.guide !== guide)))) { kept.lessons[row] = { guide, lesson }; send(row, !names); }
+			// Whether it's done is only taken from the guide if there's nothing here yet: what's here has a time, and may be newer
+			if (was ? names && (was.lesson !== lesson || was.guide !== guide) : done[id]) { kept.lessons[row] = { done: true, at: '', ...was, guide, lesson }; send(row); }
 		}
 		for (const [id, count] of Object.entries(tried)) {
 			const row = practiceRow(key, id), was = kept.practice[row], problem = names && names.problems[id] || (was ? was.problem : id);
 			if (count && count.tried > 0 && (!was || count.tried > was.tried || (names && (was.problem !== problem || was.guide !== guide)))) { kept.practice[row] = { guide, problem, right: Math.max(count.right, was ? was.right : 0), tried: Math.max(count.tried, was ? was.tried : 0), device: DEVICE }; send(row, !names); }
 		}
 	}
+	// Marks a lesson done or not done, now or at the time given
+	function mark(id, done, at) {
+		const row = lessonRow(open.key, id), was = kept.lessons[row];
+		if (was && (at ? (was.at || '') >= at : (was.done !== false) === done)) return;
+		if (!was && !done) return;
+		at ||= new Date(Math.max(Date.now(), was && was.at ? Date.parse(was.at) + 1 : 0)).toISOString();  // newer than what it replaces, even if this device's clock is slow
+		open.marked[id] = { done, at };
+		kept.lessons[row] = { guide: open.names.guide, lesson: open.names.lessons[id] || id, done, at };
+		send(row);
+	}
+	// Anything marked since the page opened that another tab's save has replaced
+	const markAgain = () => { for (const [id, { done, at }] of Object.entries(open.marked)) mark(id, done, at); };
 	// Every guide used on this device, so connecting in one brings them all along
 	function gather() {
 		catchUp(kept);
@@ -155,7 +175,7 @@ const GuideProgress = (function () {
 	let open = null;
 	function takeIn() {
 		const { key, data, changed } = open, elsewhere = {}, before = JSON.stringify([data.done, data.tried, open.elsewhere]);
-		for (const row of Object.keys(kept.lessons)) if (row.startsWith(`${key}/lesson/`)) data.done[row.slice(key.length + 8)] = true;
+		for (const [row, { done }] of Object.entries(kept.lessons)) if (row.startsWith(`${key}/lesson/`)) { const id = row.slice(key.length + 8); if (Boolean(data.done[id]) !== (done !== false)) data.done[id] = done !== false; }
 		for (const [row, { right, tried }] of Object.entries(kept.practice)) {
 			if (!row.startsWith(`${key}/practice/`)) continue;
 			const [, , id, device] = row.split('/');
@@ -194,32 +214,35 @@ const GuideProgress = (function () {
 	const syncSoon = () => { clearTimeout(soon); soon = setTimeout(() => { noteOpen(); syncer.run(); }, 2000); };
 	// Two guides open at once can both save at the same moment, and one's note then replaces the other's. Each guide still
 	// has its own progress under its own name, so whenever the other one saves, this one checks that what it has is noted
-	function noteOpen() {
-		if (!open || !syncer.connected()) return false;
+	// It's noted with no Sheet connected too, so that once one is, the newest change wins
+	function noteOpen(id) {
+		if (!open) return false;
 		catchUp(kept);
 		const waiting = JSON.stringify(kept.queue);
+		markAgain();
+		if (id) mark(id, Boolean(open.data.done[id]));
 		note(open.key, open.data, open.names);
 		if (JSON.stringify(kept.queue) === waiting) return false;
 		keep();
 		return true;
 	}
-	addEventListener('saved-elsewhere', () => { if (open) takeIn(); if (noteOpen()) syncSoon(); });
+	addEventListener('saved-elsewhere', () => { if (!open) return; const isNew = noteOpen(); takeIn(); if (isNew) syncSoon(); });
 
 	return {
 		// learn.js calls this as a guide opens. changed() shows what came from another device
 		follow({ key, data, keep, guide, lessons, problems, changed }) {
-			open = { key, data, keep, names: { guide, lessons, problems }, elsewhere: {} };
+			open = { key, data, keep, names: { guide, lessons, problems }, elsewhere: {}, marked: {} };
 			takeIn();
 			open.changed = changed;
 			keepSyncing(syncer, () => kept.lastSync || 0);
-			if (syncer.connected()) gather();
+			if (syncer.connected()) gather(); else noteOpen();
 			syncer.show();
 			syncer.run();
 			return {
 				elsewhere: id => open.elsewhere[id] || { right: 0, tried: 0 },  // what other devices got right and tried
-				// after a lesson's done, or a problem's answered
-				noticed() {
-					if (noteOpen()) syncSoon();
+				// after a problem's answered, or a lesson's marked done or not done (its ID)
+				noticed(id) {
+					if (noteOpen(id)) syncSoon();
 					syncer.show();
 				},
 			};
