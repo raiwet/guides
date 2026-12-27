@@ -21,6 +21,16 @@ test('each guide has its own address, tests and notes', () => {
 	}
 });
 
+test('a guide says the same about itself as the list does', async ({ page }) => {
+	// Lessons start with this text (learn.js reads it from the guide's description), so change both together
+	await page.goto('./');
+	for (const [folder, text] of await page.locator('#guides .project').evaluateAll(all => all.map(one => [one.querySelector('a').href.split('/').at(-2), one.querySelector('p').textContent]))) {
+		const said = [...fs.readFileSync(`../docs/${folder}/index.html`, 'utf8').matchAll(/(?:name="description"|property="og:description") content="([^"]*)"/g)].map(([, words]) => words);
+		expect(said, folder).toEqual([text, text]);
+	}
+	await page.goto('./igneous/'); await expect(page.locator('#lesson-list > p').first()).toHaveText(await page.evaluate(() => document.querySelector('meta[name="description"]').content));
+});
+
 test('links between guides go somewhere', () => {
 	for (const name of FOLDERS) for (const file of ['index.html', ...fs.readdirSync(`../docs/${name}/assets/js`).map(script => `assets/js/${script}`)]) {
 		const text = fs.readFileSync(`../docs/${name}/${file}`, 'utf8');
