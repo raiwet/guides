@@ -120,7 +120,7 @@ const Wellsite = (function () {
 		['specks', 'Second White Specks', 'mud', 'Dark grey shale with tiny white dots that fizz. High gamma', 'The dots are bits of plankton. An easy first check on the way down. Saskatchewan’s rules for sample spacing in horizontal wells start at its top'],
 		['viking', 'Viking', 'sand', 'Fine sand and shale, mixed. Gamma falls, and there may be gas', 'A producer around Kindersley. Often thin, so don’t blink'],
 		['mannville', 'Mannville', 'sand', 'Much more sand, some coal. Faster drilling, and gas from the coal', 'Changes from one well to the next. Don’t expect its sands to match'],
-		['watrous', 'Watrous red beds', 'silt', 'Red silt and shale, with anhydrite above it', 'You can’t miss red. The big gap is just under it'],
+		['watrous', 'Watrous red beds', 'silt', 'Red silt and shale, with anhydrite above it', 'You can’t miss red. The big unconformity is just under it'],
 		['madison', 'Madison limestones', 'lime', 'Pale limestone and dolomite, with anhydrite. Low gamma', 'The Midale, Frobisher, Alida and Tilston are all in here. Which one’s first depends on how much was worn away'],
 		['bakken', 'Bakken', 'mud', 'Black shale, then silt or sand, then black shale again. The gamma goes off the scale in the shales', 'The clearest marker there is. The middle, between the shales, is the target'],
 		['torquay', 'Torquay (Three Forks)', 'dolomite', 'Red, green and tan dolomite and shale', 'If you meant to stay in the Bakken and see green, you’re too low'],
