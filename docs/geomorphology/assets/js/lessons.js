@@ -6,49 +6,149 @@
 //   practice, tool       the kinds of problem, and the tool, that go with it
 const Lessons = (function () {
 	const PARTS = [
-		{ title: 'Landscape processes', lessons: [
-			{ id: 'rise', title: 'Up and down', about: 'Land is a tug of war', parts: [
-				{ text: '<b>Geomorphology</b> is why land looks the way it does. It comes down to a tug of war. Forces inside the Earth push land <b>up</b>. Rain, rivers, ice and wind wear it <b>down</b>.' },
+		{ title: 'Foundations', lessons: [
+			{ id: 'ideas', title: 'How geomorphology began', about: 'From stories to measurements', parts: [
+				{ text: 'People used to explain valleys as cracks opened by disasters. In the 1780s <b>James Hutton</b> argued the opposite: ordinary rivers could carve them, given enough time. That idea started geology, and geomorphology with it.' },
+				{ explore: 'set_ideas', start: { which: 'Grove Karl Gilbert, 1877' } },
+				{ text: 'Two ways of thinking run through all of it. One is <b>history</b>: what happened here, and in what order? The other is <b>process</b>: what moves material today, and how fast? You need both.' },
+				{ text: 'Neither slow change nor sudden change wins every time. The Shield wore down over a billion years. The Qu’Appelle Valley was mostly cut within a few thousand, and parts of it far faster.' },
+			], check: { ask: 'Why did Davis’s cycle of youth, maturity and old age fall out of favour?', choices: [['Land seldom rises once and then sits still', true, 'Uplift, climate and sea level keep changing, so land keeps adjusting.'], ['Rivers don’t erode', false, 'They do. His timing was the weak point.'], ['He thought land was only thousands of years old', false, 'He knew it was ancient.']] }, practice: ['ideas'], tool: 'terms' },
+			{ id: 'rise', title: 'Uplift and erosion', about: 'The balance that sets how high land is', parts: [
+				{ text: '<b>Geomorphology</b> is the study of why land looks the way it does. It comes down to a balance. Forces inside the Earth push land <b>up</b>. Rain, rivers, ice and wind wear it <b>down</b>.' },
 				{ explore: 'rising', start: { rise: 4, stop: 20 } },
-				{ text: 'So the height of a place tells you who’s winning. The Himalayas are high because they’re still being pushed. The Shield is low because nothing’s pushed it for a billion years.' },
+				{ text: 'So the height of a place tells you which is ahead. The Himalayas are high because they’re still being pushed. The Shield is low because nothing’s pushed it for a billion years.' },
 				{ heading: 'Three steps' },
 				{ list: ['<b>Weathering</b> breaks rock where it stands.', '<b>Erosion</b> carries the bits away.', '<b>Deposition</b> drops them somewhere else.'] },
-				{ text: '<b>1 mm a year is 1 km in a million years.</b> That’s how slow things add up. But most of the work gets done on a few bad days: the big flood, the big storm, the one landslide.' },
+				{ text: '<b>1 mm a year is 1 km in a million years.</b> That’s how slow things add up. But that’s an average. Much of the work gets done on a few days: the big flood, the big storm, the one landslide.' },
 			], check: { ask: 'Two ranges are equally tall. One stopped rising long ago, and one is still going up. Which wears down faster right now?', choices: [['The same, or close to it', true, 'Wear depends mostly on how high and steep it is, not on whether it’s rising.'], ['The one still rising', false, 'Rising doesn’t wear it. Being high and steep does, and they match.'], ['The old one', false, 'Being old doesn’t wear it any faster.']] }, practice: ['rate'] },
-			{ id: 'weather', title: 'Rock falls apart', about: 'Cracking, rotting and soil', parts: [
-				{ text: 'There are two ways to break rock. <b>Cracking</b> makes smaller bits of the same thing. <b>Rotting</b> turns it into something else.' },
+			{ id: 'lifting', title: 'Isostasy and rebound', about: 'Why worn mountains stay high', parts: [
+				{ text: 'The crust floats on the denser mantle, much like ice on water. Take weight off the top, and it <b>rises</b>. That balance is called <b>isostasy</b>.' },
+				{ explore: 'buoyant', start: { worn: 3 } },
+				{ text: 'So wearing 1 km off a range lowers it by only about <b>170 m</b> on average. To remove a mountain range, you have to wear away its deep root too. That’s why old ranges like the Appalachians are still hills.' },
+				{ text: 'If rivers cut deep valleys and leave the peaks alone, the peaks can even <b>go up</b>, since the whole block rises.' },
+				{ heading: 'Ice is a weight too' },
+				{ text: 'Three kilometres of ice pressed Canada down by hundreds of metres. It’s still coming back up, by about a centimetre a year around Hudson Bay. The <a href="/guides/geology/">Geology Guide</a> has more on floating crust.' },
+			], check: { ask: 'Erosion strips an even 600 m from a plateau. Roughly how much lower does it end up?', choices: [['100 m', true, 'About five sixths comes back up.'], ['600 m', false, 'That’s with no rebound.'], ['500 m', false, 'That’s how much it rebounds.']] }, practice: ['lifting'] },
+			{ id: 'events', title: 'Magnitude and frequency', about: 'Which events do the most work', parts: [
+				{ text: 'Small events are common, and big ones are rare. So which shapes the land? Multiply <b>how much an event does</b> by <b>how often it comes</b>.' },
+				{ explore: 'work', start: { limit: 20 } },
+				{ text: 'For many rivers the winner is in the middle: the flow that <b>just fills the banks</b>, every year or two. Weaker flows can’t move much, and huge ones are too rare.' },
+				{ text: 'But some land is ruled by the rare ones. Steep mountains, deserts and hard bedrock need a big push before anything moves. There, <b>one storm can do a thousand years’ work</b>.' },
+				{ list: ['<b>Rates depend on how long you watch.</b> Ten calm years miss the flood, and ten bad ones exaggerate it', '<b>Scars last different times.</b> A sandbar heals in a month, and a landslide scar in centuries'] },
+			], check: { ask: 'A gravel river’s stones only move in floods. A mud-bed river moves mud every day. In which do rare floods matter more?', choices: [['The gravel river', true, 'A high threshold gives the work to big events.'], ['The mud river', false, 'Ordinary days already do much of its work.'], ['They’re the same', false, 'What it takes to start moving is very different.']] }, practice: ['events'], tool: 'record' },
+			{ id: 'thresholds', title: 'Equilibrium and thresholds', about: 'Why land changes in jumps', parts: [
+				{ text: 'A river can keep the same shape for centuries while every grain in it moves on. What arrives equals what leaves. That’s <b>equilibrium</b>.' },
+				{ text: 'Push it a little, and it adjusts and settles. This is <b>negative feedback</b>: a hole in the bed slows the water, which drops sand and fills the hole.' },
+				{ text: 'But some systems have a <b>threshold</b>. Nothing much seems to happen until a limit is passed, and then a lot does.' },
+				{ explore: 'set_thresholds', start: { which: 'A valley fills, then gullies' } },
+				{ text: 'So <b>a sudden change doesn’t prove a sudden cause</b>. A slope can fail in a rainstorm no bigger than fifty before it, because it had been weakening all along.' },
+			], check: { ask: 'A valley cuts a gully in a year with ordinary weather. What’s a fair explanation?', choices: [['Its floor had slowly become too steep', true, 'It crossed a limit of its own making.'], ['There must have been a hidden earthquake', false, 'Possible, but nothing here needs one.'], ['Gullies form for no reason', false, 'There’s a cause. It built up slowly.']] }, practice: ['thresholds'] },
+			{ id: 'climates', title: 'Climate and landforms', about: 'The same rock in different weather', parts: [
+				{ text: 'Climate decides how much water, frost and plant cover there is, so it decides <b>which processes lead</b>. The same granite makes a smooth red hill in Brazil and a pile of sharp blocks in Yukon.' },
+				{ explore: 'set_climates', start: { which: 'Half dry, like the Prairies' } },
+				{ text: 'You might expect the wettest places to wash away fastest. But rain also grows plants, which <b>hold the soil</b>. So half-dry land, with rain but thin cover, can lose more soil than forest.' },
+				{ text: 'Climate keeps changing too. Many shapes you see were made by <b>a climate that’s gone</b>. In Canada, that’s nearly always the ice age.' },
+			], check: { ask: 'You find rounded, deeply rotted granite in a cool, dry place. What could that mean?', choices: [['It rotted in a warmer, wetter past', true, 'It’s a relict of an older climate.'], ['Cold rots granite fastest', false, 'Chemical weathering is slow in the cold.'], ['It isn’t granite', false, 'It could well be. Look at the climate first.']] }, practice: ['climates'] },
+		] },
+		{ title: 'Weathering and soils', lessons: [
+			{ id: 'weather', title: 'Weathering', about: 'Cracking, dissolving and turning to clay', parts: [
+				{ text: 'There are two ways to break rock. <b>Physical weathering</b> cracks it into smaller bits of the same thing. <b>Chemical weathering</b> turns it into something else.' },
 				{ explore: 'climate', start: { heat: 2, rain: 400 } },
 				{ list: ['<b>Frost:</b> water swells 9% when it freezes, and wedges cracks open.', '<b>Unloading:</b> rock from deep down swells once the weight’s gone, and peels in sheets.', '<b>Dissolving:</b> limestone, gypsum and salt go into water.', '<b>Turning to clay:</b> feldspar does this. Quartz doesn’t, so it’s left as sand.', '<b>Rusting:</b> anything with iron. Sulphide ore rusts into a red cap called <b>gossan</b>, which prospectors look for.'] },
 				{ heading: 'Soil' },
-				{ text: '<b>Soil</b> is rotted rock and dead plants. On the Prairies, grass built a black top layer over thousands of years. Below it is a paler layer where clay and lime collect, and then plain till or lake clay. A centimetre takes a century or more to make.' },
-			], check: { ask: 'Why is beach sand mostly quartz?', choices: [['Quartz hardly rots, so it’s what’s left', true, 'Feldspar turned to clay and washed away.'], ['Quartz is the most common mineral', false, 'Feldspar is. It just doesn’t last.'], ['The sea makes quartz', false, 'It came from rock on land.']] }, practice: ['weather'] },
+				{ text: '<b>Soil</b> is weathered rock and dead plants. On the Prairies, grass built a black top layer over thousands of years. Below it is a paler layer where clay and lime collect, and then plain till or lake clay. A centimetre takes a century or more to make.' },
+			], check: { ask: 'Why is beach sand mostly quartz?', choices: [['Quartz hardly weathers, so it’s what’s left', true, 'Feldspar turned to clay and washed away.'], ['Quartz is the most common mineral', false, 'Feldspar is. It just doesn’t last.'], ['The sea makes quartz', false, 'It came from rock on land.']] }, practice: ['weather'] },
+			{ id: 'regolith', title: 'Regolith and saprolite', about: 'Everything on top of solid rock', parts: [
+				{ text: '<b>Regolith</b> is all the loose stuff over bedrock, whether it rotted there or was carried in. Telling those two apart matters, above all if you’re <b>sampling it to find ore</b>.' },
+				{ explore: 'set_regolith', start: { which: 'Saprolite' } },
+				{ heading: 'How fast it’s made' },
+				{ explore: 'mantle', start: { deep: 0.4 } },
+				{ text: 'Thin soil lets water, roots and frost reach the rock. Thick soil protects it. So soil settles at the depth where it’s <b>made as fast as it’s lost</b>. If it’s lost faster than about a tenth of a millimetre a year, most slopes end up as bare rock.' },
+				{ text: 'Ice scraped nearly all of Canada’s old regolith away. Patches survive in Yukon and in a few sheltered places.' },
+			], check: { ask: 'A pit shows soft clay, but quartz veins still cross it in straight lines. What is it?', choices: [['Saprolite', true, 'The rock rotted without moving.'], ['Till', false, 'Ice would have broken and mixed the veins.'], ['Alluvium', false, 'A river would have sorted it into layers.']] }, practice: ['regolith'] },
+			{ id: 'soils', title: 'Soil horizons and orders', about: 'What a soil pit tells you', parts: [
+				{ text: 'Give loose ground plants, water and time, and it sorts itself into <b>horizons</b>. <b>A</b> on top has dead plants in it. <b>B</b> gets what’s washed down. <b>C</b> has hardly changed.' },
+				{ explore: 'profiles', start: { kind: 'black' } },
+				{ text: 'Five things decide which soil you get: <b>climate, living things, the slope, the parent material and time</b>.' },
+				{ text: 'Going north from the U.S. border, it gets cooler and moister. So soils go from <b>brown, to dark brown, to black</b>, and then to grey forest soils. The colour is how much plant matter has built up.' },
+				{ text: 'Soils are clocks too. A strong B horizon takes thousands of years, so terraces and fans can be put in <b>order of age</b> by their soils. And an old soil buried under dune sand marks <b>a time when the dunes stood still</b>.' },
+			], check: { ask: 'Why are the darkest prairie soils in a belt north of the driest area?', choices: [['There’s enough moisture for more grass, but not for forest', true, 'More roots rot into more black matter.'], ['The rock there is darker', false, 'Most of it is till, much the same as farther south.'], ['Fires burned only there', false, 'Fire swept all the grassland.']] }, practice: ['soils'] },
+			{ id: 'catenas', title: 'Soils along a slope', about: 'Catenas, water and the wet foot', parts: [
+				{ text: 'Walk down one hill and the soil changes, though the material and the weather don’t. What changes is <b>water and what it carries</b>. The set of linked soils is a <b>catena</b>.' },
+				{ explore: 'hillparts', start: { kind: 'parts' } },
+				{ list: ['<b>Crest and shoulder:</b> dry, thin and pale, worn by the plough', '<b>Back slope:</b> material passes through', '<b>Foot and toe:</b> thick, dark and moist, since soil collects there', '<b>Low spot:</b> wet, grey and blotchy, or white with salt'] },
+				{ text: 'Seen from above, slopes that curve outward <b>spread</b> water, and hollows <b>gather</b> it. Computers use this: the area draining to a spot, divided by its slope, gives a map of likely wet ground.' },
+			], check: { ask: 'Knolls in a ploughed field are pale, and the low ground is dark. Why?', choices: [['Topsoil has moved off the knolls and collected below', true, 'The plough itself moves soil downhill.'], ['Knolls get more sun, which bleaches soil', false, 'What you see is subsoil, laid bare.'], ['The low ground is a different age', false, 'It’s the same till, with soil added on top.']] }, practice: ['catenas'] },
+			{ id: 'washing', title: 'Soil erosion by water', about: 'Splash, sheets, rills and gullies', parts: [
+				{ text: 'It starts with <b>splash</b>. A big raindrop hits at about 9 m/s and throws grains aside. Then a thin sheet of water carries them off. Where it gathers, it cuts <b>rills</b>, and then <b>gullies</b>.' },
+				{ explore: 'washing', start: { share: 6, cover: 'fallow' } },
+				{ text: 'This comes from the <b>Universal Soil Loss Equation</b>: rain × soil × slope length and steepness × cover × care. <b>Cover</b> matters most, and it’s the one you can change.' },
+				{ text: 'Soil forms at well under a tonne on a hectare in most years. Losing 5 or 10 tonnes looks like nothing: it’s less than a millimetre. But it doesn’t come back within your lifetime.' },
+				{ text: 'The equation gives a long-term average for sheets and rills. It leaves out gullies, wind and snowmelt over frozen ground, which matter on the Prairies.' },
+			], check: { ask: 'Which would cut soil loss the most on a bare, gently sloping field?', choices: [['Leaving stubble and straw on it', true, 'Cover can cut losses by ten times.'], ['Making the field half as long', false, 'That helps, but only by a third or less.'], ['Adding a bit of sand', false, 'It changes little, and you’d need a great deal.']] }, practice: ['washing'], tool: 'wash' },
 		] },
 		{ title: 'Slopes', lessons: [
-			{ id: 'slopes', title: 'How steep is it?', about: 'Degrees, percent, and what they feel like', parts: [
+			{ id: 'slopes', title: 'Slope angle and repose', about: 'Degrees, percent, and what they feel like', parts: [
 				{ text: 'A slope can be in <b>degrees</b> or <b>percent</b>. Percent is how far up for every 100 along. They aren’t the same: <b>45° is 100%</b>.' },
 				{ explore: 'steep', start: { angle: 10 } },
 				{ text: 'For gentle slopes, percent is a bit under twice the degrees. So 5° is about 9%.' },
 				{ heading: 'Why piles look alike' },
 				{ text: 'Pour out dry sand, and it slides until it rests at about <b>32 to 34°</b>. That’s its <b>angle of repose</b>. Broken rock piles a bit steeper, at 35 to 38°. Wet clay can hold itself upright for a while, then fail at 10° over the years.' },
 			], check: { ask: 'A sign says 8% grade. How far do you drop in 1 km?', choices: [['80 m', true, '8 m for every 100.'], ['8 m', false, 'That’s in 100 m.'], ['141 m', false, 'That’s for 8 degrees.']] }, practice: ['percent'], tool: 'slope' },
-			{ id: 'slides', title: 'Landslides', about: 'Five ways for a hill to come down', parts: [
+			{ id: 'hillslopes', title: 'Hillslope form', about: 'Why crests are round and feet are hollow', parts: [
+				{ text: 'Hills covered in soil tend to have a <b>rounded top</b> and a <b>hollow foot</b>. Two different processes make them.' },
+				{ list: ['<b>Creep</b> moves more soil where it’s steeper. A crest has to get steadily steeper to pass on all the soil from above, so it rounds', '<b>Flowing water</b> gets stronger as it gathers. Farther down, it can carry its load on a gentler slope, so the foot hollows'] },
+				{ explore: 'smoothing', start: { years: 5 } },
+				{ text: 'This is <b>diffusion</b>, the same maths as heat spreading. Sharp edges fade fast, and gentle shapes last. So a sharp edge in loose ground is <b>young</b>, and how blunt it has become can date it.' },
+				{ text: 'On bare rock, soil can’t set the shape. Cracks and rock strength do, and cliffs wear back while keeping about the same steepness.' },
+			], check: { ask: 'Two steps in loose gravel are both 3 m high. One is steep and one is a gentle ramp. Which is older?', choices: [['The gentle ramp', true, 'Creep has had longer to spread it out.'], ['The steep one', false, 'Loose ground can’t stay sharp for long.'], ['You can’t tell anything', false, 'With the same height and material, you can.']] }, practice: ['hillslopes'], tool: 'scarp' },
+			{ id: 'slides', title: 'Types of landslide', about: 'Falls, slides, slumps, flows and creep', parts: [
 				{ explore: 'falling', start: { kind: 'slump' } },
 				{ text: 'Tell them apart by asking two things. <b>What shape is the break</b>, flat or curved? And <b>did it move as a block, or run like a liquid?</b>' },
 				{ heading: 'Signs of trouble' },
 				{ list: ['Cracks along the top of a slope, curving like a smile', 'Steps in the grass, or a bulge at the bottom', 'Trees tipped back into the hill', 'Doors that start to stick, or pipes that keep breaking', 'New wet spots or springs'] },
 				{ text: 'In southern Saskatchewan the usual culprit is <b>Bearpaw shale</b>. It’s soft, swells when wet, and has old slip surfaces in it with almost no grip. Most of the Qu’Appelle and South Saskatchewan valley sides have slid at some time. <b>A slope that’s slid before is much easier to set off again.</b>' },
 			], check: { ask: 'A hillside has a curved step at the top, and the trees on it lean back into the hill. What is it?', choices: [['A slump', true, 'The curved break tips the block backward.'], ['A fall', false, 'That leaves a pile of loose rock.'], ['Creep', false, 'That bends trunks slowly downhill, with no big step.']] }, practice: ['slidekind'] },
-			{ id: 'safety', title: 'Why slopes let go', about: 'Grip, pull, and water', parts: [
-				{ text: 'Gravity pulls a layer of ground down the slope. Friction and stickiness hold it. Divide one by the other and you get the <b>safety factor</b>. Above 1 it holds. Below 1 it goes.' },
+			{ id: 'safety', title: 'Slope stability', about: 'Strength, pull and water pressure', parts: [
+				{ text: 'Gravity pulls a layer of ground down the slope. Friction and <b>cohesion</b> (how well it sticks together) hold it. Divide one by the other and you get the <b>safety factor</b>. Above 1 it holds. Below 1 it goes.' },
 				{ explore: 'holding', start: { soil: 'sand', angle: 22, wet: 0 } },
-				{ text: '<b>Water is what does it.</b> Not by being slippery: it fills the gaps and pushes the grains apart, so they press together less. For sand, being full of water takes away about half its grip.' },
+				{ text: '<b>Water is what does it.</b> It isn’t that it’s slippery. It fills the gaps and pushes the grains apart, so they press together less. For sand, being full of water takes away about half its grip.' },
 				{ heading: 'What people do that starts slides' },
 				{ list: ['<b>Cut the bottom</b> of a slope for a road or yard. That’s what was holding it up.', '<b>Pile things on top.</b>', '<b>Add water,</b> from ditches, lawns, septic fields or leaking pipes.', '<b>Clear the trees.</b> Roots hold, and leaves drink.'] },
 				{ text: 'So the usual fix is to <b>drain it</b>, and put weight at the foot.' },
 			], check: { ask: 'After a wet week, a slope that’s stood for years slides. Why?', choices: [['Water pressure took some of its grip', true, 'The grains press together less.'], ['Water made it slippery, like soap', false, 'Mostly not. It’s the pressure in the gaps.'], ['It got steeper', false, 'Nothing changed its shape.']] }, practice: ['safety'], tool: 'stable' },
+			{ id: 'debris', title: 'Debris flows', about: 'Fast slurries in steep creeks', parts: [
+				{ text: 'A <b>debris flow</b> is mud, rock, logs and water, moving together like wet concrete. It can go 20 to 50 km/h, float boulders the size of cars, and arrive with almost no warning.' },
+				{ text: 'It needs three things: a <b>steep channel</b> (over about 15 to 25°), <b>loose material</b>, and <b>a lot of water at once</b>.' },
+				{ explore: 'bursts', start: { hours: 3 } },
+				{ text: 'The line is a well-known guess at the least rain that has set them off somewhere in the world. A given valley may need far more. <b>Burned slopes need far less</b>, since fire leaves the ground bare and can make it shed water.' },
+				{ text: 'Flows stop where it flattens, and that’s the <b>fan</b>, the only level ground in many mountain valleys. So that’s where people build. Look for big, loose boulders, ridges beside the channel, and trees with mud up one side.' },
+			], check: { ask: 'Which site at the foot of a mountain creek worries you most?', choices: [['A fan with house-sized boulders scattered on it', true, 'Only a debris flow puts those there.'], ['A terrace 20 m above the creek', false, 'It’s well out of reach, if the slope behind it is sound.'], ['A flat gravel plain far down the valley', false, 'Floods can reach it, but debris flows mostly stop sooner.']] }, practice: ['debris'] },
+			{ id: 'rockfalls', title: 'Rockfall and rock avalanches', about: 'How far falling rock can go', parts: [
+				{ text: 'Rock breaks along what’s already there: <b>joints, beds and faults</b>. Three questions tell you most of it. Which way do the cracks dip? Do they reach daylight on the face? Is there water in them?' },
+				{ list: ['<b>Slide:</b> a crack dips out of the slope, but less steeply than the face', '<b>Wedge:</b> two cracks cross, and their line points out of the slope', '<b>Topple:</b> columns lean out and fall forward'] },
+				{ explore: 'roll', start: { high: 60, angle: 32 } },
+				{ text: 'Single rocks rarely pass a line drawn down at about <b>27 to 32°</b> from the top of the cliff. That’s a rough first check, not a safe line.' },
+				{ text: 'Over about a million cubic metres, rock behaves differently. It shatters, spreads out and runs <b>much farther than friction should allow</b>. The biggest have dropped 1 for every 5 or even 10 along.' },
+				{ text: 'The <a href="/guides/structure/">Structure Guide</a> shows how to measure cracks and plot them to see which can slide.' },
+			], check: { ask: 'Beds dip 40° out of a 60° road cut. What kind of failure should you check first?', choices: [['Sliding along the beds', true, 'They come out in the face, and they’re steep enough to slide.'], ['Toppling', false, 'That needs steep cracks dipping into the slope.'], ['None. The rock is solid', false, 'It’s solid between the beds, not along them.']] }, practice: ['rockfalls'] },
+			{ id: 'quickclay', title: 'Sensitive clay and earthflows', about: 'Ground that turns to liquid', parts: [
+				{ text: 'Along the St. Lawrence and Ottawa valleys, flat farmland has collapsed within minutes. The cause is <b>Leda clay</b>, laid down in the Champlain Sea when ice had pressed the land below sea level.' },
+				{ explore: 'set_sensitive', start: { which: 'Rinsed by fresh water' } },
+				{ text: 'Undisturbed, it can hold up a house. Stirred, it <b>pours</b>. A slide can start at a river bank and eat back for hundreds of metres, one slice after another, across nearly flat ground.' },
+				{ text: 'Norway, Sweden and Alaska have it too. Look for <b>bowl-shaped scars</b> with narrow mouths on river banks. Many are thousands of years old, and new slides often start inside them.' },
+				{ text: 'Prairie <b>earthflows</b> are different and slower. Weathered shale takes up water and creeps down in long tongues, for years.' },
+			], check: { ask: 'Why does marine clay become sensitive after it’s been lifted onto land?', choices: [['Fresh water rinses out its salt', true, 'The loose structure stays, but the bonds weaken.'], ['Sunlight dries it out', false, 'Only the top crust dries.'], ['It turns into shale', false, 'That takes deep burial.']] }, practice: ['quickclay'] },
+			{ id: 'triggers', title: 'Landslide triggers and fixes', about: 'What sets a slope off, and what holds it', parts: [
+				{ text: 'Keep <b>cause</b> and <b>trigger</b> apart. Causes build up for ages: weak rock, a steep slope, a river at the foot. A trigger is just the last push.' },
+				{ explore: 'set_triggers', start: { which: 'Snowmelt' } },
+				{ heading: 'Ways to deal with one' },
+				{ list: ['<b>Avoid it.</b> By far the cheapest', '<b>Drain it.</b> Ditches on top, and drains bored in from the side', '<b>Change its shape.</b> Take weight off the top, or add rock at the foot', '<b>Hold it.</b> Walls, piles, anchors and bolts, for smaller ones', '<b>Catch it.</b> Nets, ditches and sheds along roads', '<b>Watch it.</b> Survey points, radar and tilt gauges, with a plan for when it speeds up'] },
+				{ text: 'Many slopes <b>speed up before they fail</b>. At Blatten, Switzerland, in 2025, monitoring let people leave more than a week ahead.' },
+			], check: { ask: 'A slope slides during a wet spring, after a road was cut into its foot years before. What’s the trigger?', choices: [['The wet spring', true, 'It was the last push. The road cut was a cause.'], ['The road cut', false, 'It weakened the slope, but the slope stood for years after.'], ['Gravity', false, 'It’s always there, so it can’t explain the timing.']] }, practice: ['triggers'], tool: 'cases' },
 		] },
 		{ title: 'Rivers', lessons: [
-			{ id: 'basins', title: 'Streams and what feeds them', about: 'Basins, order and patterns', parts: [
+			{ id: 'basins', title: 'Drainage basins and patterns', about: 'What feeds a stream, and what its pattern shows', parts: [
 				{ text: 'A <b>drainage basin</b> is all the land that sheds water to one river. The line between two is a <b>divide</b>. Rain on the north side of the Cypress Hills heads for Hudson Bay, and on the south side for the Gulf of Mexico.' },
 				{ explore: 'joins', start: { order: 3 } },
 				{ text: 'Parts of the Prairies drain to nowhere at all. Water runs into sloughs and salt lakes, and leaves only by drying up.' },
@@ -56,43 +156,122 @@ const Lessons = (function () {
 				{ explore: 'patterns', start: { kind: 'rectangular' } },
 				{ text: 'Streams find the weak spots. So their pattern is a free <b>map of what’s underneath</b>.' },
 			], check: { ask: 'A third-order stream is joined by a first-order one. What’s it now?', choices: [['Third', true, 'Only two of the same order make it go up.'], ['Fourth', false, 'That takes another third-order stream.'], ['Second', false, 'It never goes down.']] }, practice: ['order', 'pattern'] },
-			{ id: 'carry', title: 'What water can carry', about: 'Why sand moves first', parts: [
-				{ text: 'Rivers move their load three ways: <b>dissolved</b>, <b>hanging</b> in the water (mud), and <b>rolling and bouncing</b> along the bed (sand and gravel).' },
+			{ id: 'runoff', title: 'Runoff and hydrographs', about: 'From rain to a rising river', parts: [
+				{ text: 'Rain that lands can evaporate, soak in or run off. Water runs off when rain falls <b>faster than the ground can take it</b>, or when the ground is <b>already full</b>. On the Prairies there’s a third way: <b>the ground is frozen</b>.' },
+				{ explore: 'surge', start: { hard: 20 } },
+				{ text: 'The graph is a <b>hydrograph</b>. Paving land makes the peak <b>higher and earlier</b>. So do ditches and clear-cuts. Lakes, sloughs and forest floor spread it out.' },
+				{ text: 'For a small basin, a quick guess at the peak is <b>share that runs off × rain in mm/h × hectares ÷ 360</b>. It’s called the rational method, and it’s how many culverts are sized.' },
+				{ text: 'Between storms a river still flows. That’s <b>baseflow</b>, from groundwater. A steady river is fed from below.' },
+			], check: { ask: 'The same storm falls on two equal basins. One river peaks low, a day later. What might that basin have?', choices: [['Lots of lakes and wetlands', true, 'They store water and let it out slowly.'], ['Lots of pavement', false, 'That gives a high, early peak.'], ['Steep, bare rock', false, 'Water would run straight off.']] }, practice: ['runoff'], tool: 'storm' },
+			{ id: 'carry', title: 'Sediment transport', about: 'Why sand moves first', parts: [
+				{ text: 'Rivers move their load three ways: <b>dissolved load</b>, <b>suspended load</b> (mud held up in the water) and <b>bed load</b> (sand and gravel that roll and hop along the bottom).' },
 				{ explore: 'current', start: { size: 4, speed: 4 } },
 				{ text: 'Above the upper line, the water picks a grain up. Below the lower one, it drops it. In between, it can carry but not lift.' },
 				{ text: '<b>Sand goes first.</b> Gravel is heavy, and mud sticks together. This is why mud stays muddy all the way to a lake, and why rivers sort their load so well.' },
 				{ text: 'Heavy grains like gold act like much bigger grains of sand. They drop where water slows: <b>inside bends, behind boulders, and in cracks in the bed</b>.' },
 			], check: { ask: 'Why does clay reach the middle of a lake, and gravel doesn’t?', choices: [['Clay barely settles, even in slow water', true, 'It can hang there for weeks.'], ['Clay is easier to pick up', false, 'It’s harder than sand. But once it’s up, it stays up.'], ['Gravel dissolves', false, 'It just drops where the river slows.']] }, practice: ['lift'], tool: 'grains' },
-			{ id: 'rivers', title: 'The shapes of rivers', about: 'Loops, braids and deltas', parts: [
-				{ explore: 'shapes', start: { kind: 'meandering' } },
-				{ text: 'In a bend, water swings to the outside, cuts the bank and digs deep. On the inside it’s slow, and drops sand. So the bend grows. <b>Never build on the outside of a bend.</b>' },
-				{ heading: 'What a river leaves' },
-				{ list: ['<b>Floodplain:</b> the flat land it covers when it’s high. It’s part of the river.', '<b>Terrace:</b> an old floodplain, left as a step when the river cut down.', '<b>Fan:</b> a cone of gravel where a steep creek reaches flat ground.', '<b>Levee:</b> a low bank along the edge, from mud dropped first.'] },
-				{ text: 'If a valley is far too big for its river, the river didn’t cut it. On the Prairies, a flood from a melting ice sheet did.' },
-			], check: { ask: 'A river has many channels, splitting around bars of gravel. What does that suggest?', choices: [['It has more gravel than it can carry', true, 'So it keeps dropping it and going around.'], ['It’s very old', false, 'Age doesn’t decide it.'], ['It’s very deep', false, 'Braided rivers are wide and shallow.']] }, practice: ['river', 'bend'] },
-			{ id: 'flow', title: 'How much water', about: 'Speed, amount and push', parts: [
+			{ id: 'flow', title: 'Discharge and velocity', about: 'Speed, amount and push', parts: [
 				{ text: 'The amount of water is <b>width × depth × speed</b>, in cubic metres a second. In a pinch, time a stick over 10 m, and take about 85% of its speed, since the top goes fastest.' },
 				{ text: 'How fast it goes depends on <b>depth, steepness and roughness</b>. That’s Manning’s formula.' },
 				{ explore: 'flowing', start: { deep: 1, slope: 2, bed: 'clean' } },
 				{ text: 'The <b>drag on the bed</b> is water’s weight × depth × slope. It’s what moves stones. For gravel, it takes a bit under <b>1 pascal for each millimetre</b>.' },
 				{ text: 'It works backward too. Measure the biggest stones a flood left, and you can guess how deep it was, even if it was 12,000 years ago.' },
 			], check: { ask: 'A river gets twice as deep in a flood. What happens to its push on the bed?', choices: [['It doubles', true, 'Drag is weight × depth × slope.'], ['It stays the same', false, 'More water on top means more drag.'], ['It halves', false, 'Other way.']] }, practice: ['amount', 'mover'], tool: 'river' },
-			{ id: 'floods', title: 'Floods', about: 'What “1 in 100” means', parts: [
+			{ id: 'rivers', title: 'Channel patterns', about: 'Meandering, braided, straight and deltas', parts: [
+				{ explore: 'shapes', start: { kind: 'meandering' } },
+				{ text: 'In a bend, water swings to the outside, cuts the bank and digs deep. On the inside it’s slow, and drops sand. So the bend grows. <b>Never build on the outside of a bend.</b>' },
+				{ heading: 'What a river leaves' },
+				{ list: ['<b>Floodplain:</b> the flat land it covers when it’s high. It’s part of the river.', '<b>Terrace:</b> an old floodplain, left as a step when the river cut down.', '<b>Fan:</b> a cone of gravel where a steep creek reaches flat ground.', '<b>Levee:</b> a low bank along the edge, from mud dropped first.'] },
+				{ text: 'If a valley is far too big for its river, the river didn’t cut it. On the Prairies, a flood from a melting ice sheet did.' },
+			], check: { ask: 'A river has many channels, splitting around bars of gravel. What does that suggest?', choices: [['It has more gravel than it can carry', true, 'So it keeps dropping it and going around.'], ['It’s very old', false, 'Age doesn’t decide it.'], ['It’s very deep', false, 'Braided rivers are wide and shallow.']] }, practice: ['river', 'bend'] },
+			{ id: 'meanders', title: 'Meanders and channel size', about: 'Rivers scale like living things', parts: [
+				{ text: 'Rivers of all sizes look much alike from the air, because their parts <b>grow together</b>. A river’s bends are about 10 to 14 times as long as it is wide. That holds for a trickle on a beach and for the Mississippi.' },
+				{ explore: 'bendsize', start: { wide: 40 } },
+				{ text: 'Going downstream, flow increases, and a river gets <b>wider fastest, deeper next, and only slightly quicker</b>. Big rivers look lazy, but they move about as fast as mountain creeks on average.' },
+				{ text: 'You can run it backward. Old bends on a floodplain, much bigger than today’s, mean the river <b>once carried far more water</b>. Old channel sand in a core can give a river’s width the same way.' },
+				{ text: 'Bends move because the outside bank wears away while the bar inside grows. Clear the willows off a bank, and it can go many times faster.' },
+			], check: { ask: 'An old loop on a floodplain is three times as long as the river’s bends today. What does it suggest?', choices: [['The river once carried much more water', true, 'Roughly nine times, since bend length goes with the root of flow.'], ['The river was slower', false, 'Bend size follows how much water there is.'], ['The valley was wider', false, 'Bends follow the river’s size, not the valley’s.']] }, practice: ['meanders'], tool: 'bends' },
+			{ id: 'profiles', title: 'Long profiles and knickpoints', about: 'How a river tells its history', parts: [
+				{ text: 'Plot a river’s height from source to mouth, and you usually get a <b>smooth, hollow curve</b>: steep at the top, and gentle lower down. As flow grows, it needs less slope to do its work.' },
+				{ explore: 'step', start: { gone: 30 } },
+				{ text: 'Drop the river’s mouth, or raise the land, and a <b>steep step</b> forms at the bottom. It works its way <b>upstream</b>. This is a <b>knickpoint</b>. Below it the river has adjusted, and above it nothing has changed yet.' },
+				{ list: ['A step that <b>moves</b> records a change in base level or uplift', 'A step that <b>stays</b> sits on hard rock or an active fault', 'Steps at the same height on many side streams share <b>one cause</b>'] },
+				{ text: 'So by comparing slope with drainage area on a computer, you can map <b>where land has risen lately</b>, without seeing a single fault. Niagara Falls is a knickpoint that has moved 11 km since the ice left.' },
+			], check: { ask: 'All the side streams along a valley have a waterfall at about the same height. What’s the likely cause?', choices: [['The main valley was cut down, and they haven’t caught up', true, 'Each one is passing the change upstream.'], ['Each one crosses its own fault', false, 'Matching heights would be a big coincidence.'], ['People built them', false, 'Not at the same height on every stream.']] }, practice: ['profiles'] },
+			{ id: 'terraces', title: 'River terraces', about: 'Old floodplains, left as steps', parts: [
+				{ explore: 'steps', start: { step: 3 } },
+				{ text: 'A terrace is a floodplain the river has <b>left behind by cutting down</b>. The highest is usually the oldest.' },
+				{ list: ['<b>Matching heights on both sides:</b> it stopped cutting for a while, then started again', '<b>Different heights:</b> it kept cutting as it swung from side to side', '<b>Thick gravel under the step:</b> the valley filled first', '<b>Thin gravel on flat rock:</b> the river planed the rock off'] },
+				{ text: 'What makes a river cut or fill? <b>Less or more sediment, more or less water, uplift, or a change in base level.</b> As ice melted, rivers were loaded with gravel and filled their valleys. When the supply ended, they cut down.' },
+				{ text: 'Date the terraces, measure their heights, and you get <b>how fast the river cut</b>. Terraces are also dry, level and full of gravel, so towns, roads, pits and ancient camps are on them.' },
+			], check: { ask: 'A terrace 40 m above a river is 20,000 years old. How fast has the river cut down, on average?', choices: [['2 mm a year', true, '40,000 mm in 20,000 years.'], ['0.5 mm a year', false, 'That’s years ÷ height, upside down.'], ['20 mm a year', false, 'Check the zeros: 40 m is 40,000 mm.']] }, practice: ['terraces'], tool: 'exposure' },
+			{ id: 'fans', title: 'Fans and deltas', about: 'Where rivers let go of their load', parts: [
+				{ text: 'A river drops its load when it <b>spreads out or slows down</b>. On land that makes a <b>fan</b>. In water it makes a <b>delta</b>.' },
+				{ explore: 'set_fans', start: { which: 'River delta' } },
+				{ text: 'Both grow by <b>jumping</b>. The channel builds itself up until it sits higher than the ground beside it. Then it breaks out and takes a new way down. That jump is an <b>avulsion</b>, and it’s the main hazard of living on one.' },
+				{ text: 'The Saskatchewan River did it in the 1870s near Cumberland House, and is still filling the marsh it broke into.' },
+				{ text: 'Deltas sink under their own weight. With no new mud, because of dams or levees, <b>the sea moves in</b>. Hundreds of millions of people live on them.' },
+			], check: { ask: 'Why does a channel on a fan or delta suddenly move?', choices: [['It has built itself higher than the land beside it', true, 'Water finds the steeper way down.'], ['The wind pushes it', false, 'Wind can’t move a river.'], ['It runs out of water', false, 'Jumps come during floods.']] }, practice: ['fans'] },
+			{ id: 'floods', title: 'Flood frequency', about: 'What “1 in 100” means', parts: [
 				{ text: 'A “1-in-100-year flood” is one with a <b>1% chance every year</b>. It doesn’t mean once a century, and it doesn’t mean you’re safe after one.' },
 				{ explore: 'odds', start: { every: 100, years: 30 } },
 				{ text: 'Over a 30-year mortgage, that’s about one chance in four.' },
 				{ text: 'These numbers come from records that are often only 50 to 100 years long, so the rare ones are guesses. And if the climate or the land upstream changes, old records mislead.' },
 				{ text: 'On the Prairies, the big ones usually come from <b>snow melting fast on frozen ground</b>, with nowhere to soak in. Heavy summer rain does the rest.' },
 			], check: { ask: 'There was a 1-in-100-year flood last year. What’s the chance of another this year?', choices: [['1%', true, 'Same as every year. The river doesn’t remember.'], ['Close to zero', false, 'It isn’t on a schedule.'], ['Higher than 1%', false, 'Not from this alone.']] }, practice: ['flood'], tool: 'floods' },
+			{ id: 'jams', title: 'River ice and ice jams', about: 'Floods without much water', parts: [
+				{ text: 'In Canada, many of the <b>highest water levels come from ice</b>, not from the biggest flows. A jam can raise the river by several metres within an hour.' },
+				{ explore: 'set_jams', start: { which: 'Break-up jam' } },
+				{ text: 'Rivers that run <b>north</b> are the worst. The south end thaws first and sends water and ice into a stretch that’s still frozen. The Red, the Athabasca at Fort McMurray and the Mackenzie all do this.' },
+				{ text: 'So flood records based on <b>flow</b> can miss the danger. Ask for <b>levels</b> too, and look for scars on trees.' },
+				{ text: 'Ice jams aren’t all bad. The lakes of the Peace–Athabasca Delta need them to fill up now and then.' },
+			], check: { ask: 'Why do north-flowing rivers get bad ice jams?', choices: [['They thaw at the upstream end first', true, 'Water and broken ice meet solid ice.'], ['The Earth’s spin pushes water north', false, 'Spin has almost no effect on this.'], ['They have more snow', false, 'Not necessarily. It’s the order of thawing.']] }, practice: ['jams'] },
+			{ id: 'dams', title: 'Dams and changed rivers', about: 'What happens upstream and down', parts: [
+				{ text: 'A river carries <b>water and sediment</b> together. A dam separates them. Everything else follows from that.' },
+				{ explore: 'set_dams', start: { which: 'Just downstream' } },
+				{ text: 'Below Gardiner Dam, the South Saskatchewan has <b>cut into its bed</b>, and trees have grown over sandbars that floods used to clear.' },
+				{ text: 'Straightening a river does something similar. Same drop over a shorter length is <b>steeper</b>, so it cuts down, and the cut spreads upstream into every side creek.' },
+				{ text: 'The best repairs give back what was lost: <b>room, gravel, wood and small floods</b>. When the two Elwha River dams in Washington came out in 2011 to 2014, the river rebuilt its beach and delta within a few years.' },
+			], check: { ask: 'Why does the bed often drop just below a new dam?', choices: [['The water comes out with no sediment, so it picks up more', true, 'It has spare power.'], ['The dam squeezes the ground down', false, 'Not enough to matter downstream.'], ['More water flows than before', false, 'Usually it’s about the same, but steadier.']] }, practice: ['dams'] },
+			{ id: 'prairie', title: 'Prairie drainage', about: 'Land that keeps its own water', parts: [
+				{ text: 'The Prairies are young. Ice left only 10,000 to 17,000 years ago, and rivers <b>haven’t had time to connect it all</b>. Huge areas drain to sloughs and salty lakes, not to a river.' },
+				{ explore: 'set_prairie', start: { which: 'Fill and spill' } },
+				{ text: 'Mapmakers call this <b>non-contributing area</b>. It doesn’t mean never. In a wet enough year sloughs overflow into each other, and suddenly <b>far more land feeds the river</b>. That’s why prairie rivers can go from a trickle to a flood.' },
+				{ text: 'The <b>Quill Lakes</b> have no outlet. After 2004 they rose about 7 m in little over a decade, and flooded farmland, roads and nearly a railway.' },
+				{ text: 'Spring decides most of it: how much snow, how wet the soil was in fall, and how fast it melts. More on groundwater and sloughs is in the <a href="/guides/hydrogeology/">Hydrogeology Guide</a>.' },
+			], check: { ask: 'Why can a prairie river flood badly in one year and barely rise in the next, with only a bit less snow?', choices: [['Sloughs have to fill before they spill', true, 'Past that point, much more land drains to the river.'], ['The river’s bed changes height', false, 'Not by enough. Think about where water waits.'], ['The gauge must be broken', false, 'The jump is real. It’s how this land drains.']] }, practice: ['prairie'], tool: 'record' },
 		] },
-		{ title: 'Wind and waves', lessons: [
+		{ title: 'Wind and deserts', lessons: [
 			{ id: 'wind', title: 'Wind and dunes', about: 'Reading old winds from sand', parts: [
 				{ text: 'Wind can only move <b>sand and dust</b>. Sand bounces along, close to the ground. Dust goes up and may cross an ocean. That’s why wind sorts so well.' },
 				{ explore: 'dunes', start: { kind: 'barchan' } },
 				{ text: 'Sand rolls up the gentle side of a dune and slides down the steep one, at about 33°. So the dune walks downwind. <b>The steep side faces away from the wind.</b>' },
 				{ text: '<b>Barchan or parabolic?</b> They both look like a U, but point opposite ways. If plants are holding the arms, it’s parabolic, and the arms point into the wind.' },
-				{ text: 'Most dunes on the Prairies are asleep under grass. Drought, overgrazing or tires can wake them. In the far north, the <b>Athabasca Sand Dunes</b> are still wide awake.' },
+				{ text: 'Most dunes on the Prairies are held still by grass. Drought, overgrazing or tires can set them moving. In the far north, the <b>Athabasca Sand Dunes</b> are still active.' },
 			], check: { ask: 'A grassed-over, U-shaped dune in the Great Sand Hills opens to the west. Where did the wind come from?', choices: [['The west', true, 'Its arms are held by plants, so they point into the wind.'], ['The east', false, 'That’s for a bare barchan.'], ['The north', false, 'The U would open north.']] }, practice: ['wind', 'dune'] },
+			{ id: 'dunesawake', title: 'Active and stable dunes', about: 'What wakes a dune, and what stops it', parts: [
+				{ text: 'A dune needs <b>loose sand, wind and no plants</b>. On the Prairies there’s sand and there’s wind. It’s the grass that decides.' },
+				{ explore: 'waking', start: { windy: 25, wet: 0.4 } },
+				{ text: 'This is a <b>mobility index</b>: how often it’s windy enough to move sand, divided by how much of the plants’ thirst rain can meet. It’s a rough guide, since fire, grazing and old bare patches matter too.' },
+				{ text: 'Dating by light shows the Great Sand Hills were <b>widely active from about 1800</b>, following drought, and took about 80 years to settle. They’ve been going back to sleep since. Prairie dunes a few thousand years ago were busier still.' },
+				{ text: 'Waking is quick and settling is slow. So one bad stretch of years can leave dunes on the move for <b>generations</b>.' },
+			], check: { ask: 'A dune field was calm for centuries, then woke in a ten-year drought. Rain returns. What’s likely?', choices: [['It stays partly active for decades', true, 'Plants take a long time to win back moving sand.'], ['It stops at once', false, 'Moving sand buries seedlings.'], ['It never stops', false, 'With enough rain, plants do win.']] }, practice: ['dunesawake'] },
+			{ id: 'dust', title: 'Loess and dust', about: 'Silt that crosses continents', parts: [
+				{ text: 'Sand hops, but <b>dust flies</b>. Silt finer than about 0.05 mm can stay up for days. Where it settles and builds up, it’s called <b>loess</b>.' },
+				{ explore: 'set_dust', start: { which: 'Mississippi Valley loess' } },
+				{ text: 'Loess gets <b>thinner and finer away from its source</b>. So its thickness maps the old wind, and which river or desert fed it.' },
+				{ text: 'It has no stones and no layers, and it stands in <b>upright banks</b> when dry. Add water and it can collapse, so it’s poor to build on. It’s some of the best farmland on Earth, and some of the easiest to lose.' },
+				{ text: 'If you’re sampling soil for metals, remember that the top 20 or 30 cm may be <b>dust from somewhere else</b>.' },
+			], check: { ask: 'Loess is 20 m thick beside a river and 2 m thick 50 km to the east. What does it tell you?', choices: [['West wind blew it off the river’s floodplain', true, 'It thins away from its source.'], ['The river floods 50 km out', false, 'Floods leave layers, and don’t climb hills.'], ['Rain washed it all to the river', false, 'Then it would sit in the valley, not on the uplands.']] }, practice: ['dust'] },
+			{ id: 'deserts', title: 'Desert landforms', about: 'Mostly made by water', parts: [
+				{ text: 'Only about a <b>fifth</b> of the world’s deserts is sand. Most is bare rock and gravel. And though it hardly ever rains, <b>water does most of the shaping</b>: with few plants and little soil, a rare storm runs straight off.' },
+				{ explore: 'set_deserts', start: { which: 'Desert pavement' } },
+				{ text: 'Go down from a desert mountain and you usually cross them in order: <b>cliff, rock ramp, fans, then a flat salty floor</b>.' },
+				{ text: 'Deserts form under dry, sinking air near 30° from the equator, behind mountains, far from the sea, beside cold currents, or at the poles. The largest cold one is <b>Antarctica</b>.' },
+				{ text: 'You can see small versions here: badlands, stony hilltops with wind-cut pebbles, and white salt flats around the drier lakes.' },
+			], check: { ask: 'What carves most of the shape of a rocky desert?', choices: [['Rare floods', true, 'Few, but strong, with little to slow them.'], ['Constant wind', false, 'It works mostly on sand and soft rock.'], ['Heat alone', false, 'It helps to crack rock, but doesn’t carry it off.']] }, practice: ['deserts'] },
+		] },
+		{ title: 'Coasts and lakes', lessons: [
 			{ id: 'coasts', title: 'Waves and shores', about: 'How beaches move', parts: [
 				{ text: 'In a wave, the water goes around in circles and ends up about where it started. Only the shape travels. Going down, the circles shrink, until at <b>half a wavelength</b> there’s nothing.' },
 				{ explore: 'waves', start: { seconds: 8 } },
@@ -101,16 +280,82 @@ const Lessons = (function () {
 				{ text: 'Waves mostly come in at an angle, so <b>sand travels along the shore</b>. Build a wall sticking out, and sand piles up on one side while the beach past it starves.' },
 				{ text: 'Big lakes work the same way. Lake Diefenbaker’s banks are being cut back because the reservoir put waves against soft slopes that had never met any.' },
 			], check: { ask: 'A wall is built out from a beach, and sand piles up on its north side. Which way is sand moving?', choices: [['South', true, 'It came from the north, and got stopped.'], ['North', false, 'Then it would pile up on the south side.'], ['Straight out to sea', false, 'It’s being caught from the side.']] }, practice: ['wave', 'coast'], tool: 'waves' },
+			{ id: 'beaches', title: 'Beaches', about: 'Why some are steep and others flat', parts: [
+				{ text: 'A beach is <b>sand on the move that hasn’t left yet</b>. Waves push it up and drag it back, and its shape adjusts within hours.' },
+				{ explore: 'slope', start: { mm: 0.3 } },
+				{ text: '<b>Coarse beaches are steep.</b> Water sinks into gravel instead of running back, so it leaves its load high up. On fine, packed sand, the backwash is strong and flattens the slope.' },
+				{ list: ['<b>Calm weather</b> moves sand up onto the beach and builds a flat step, the <b>berm</b>', '<b>Storms</b> take it off and park it in a bar under water, where it makes the waves break sooner', 'Then the calm brings it back'] },
+				{ text: 'So a thin winter beach isn’t always being lost. <b>Compare the same season</b>, over many years.' },
+			], check: { ask: 'After a big storm, a beach is narrow and steep-edged. Where’s most of its sand?', choices: [['In a bar just offshore', true, 'It usually comes back in calmer weather.'], ['Dissolved in the sea', false, 'Quartz hardly dissolves.'], ['Blown inland', false, 'A little, but waves moved most of it.']] }, practice: ['beaches'] },
+			{ id: 'drift', title: 'Longshore drift', about: 'A river of sand along the shore', parts: [
+				{ text: 'When waves come in at an angle, they push water and sand <b>along the shore</b>. On open coasts this can add up to hundreds of thousands of cubic metres a year.' },
+				{ explore: 'drifts', start: { high: 1, angle: 8 } },
+				{ text: 'Think of it as a <b>budget</b>. Sand comes in from rivers and cliffs. It goes out to dunes, deep canyons and the next beach. A beach shrinks when it <b>spends more than it earns</b>.' },
+				{ list: ['<b>Groynes and jetties</b> trap sand on one side and starve the other', '<b>Sea walls</b> save what’s behind them, but reflect waves, and the beach in front shrinks', '<b>Adding sand</b> works for some years, then has to be done again', '<b>Moving back</b> is the only one that lasts'] },
+				{ text: 'Protect a cliff that feeds a beach, and <b>the beach down the coast loses its supply</b>.' },
+			], check: { ask: 'A town armours its crumbling bluff with rock. Beaches farther along start to shrink. Why?', choices: [['The bluff was their source of sand', true, 'The budget lost its income.'], ['The rock heats the water', false, 'Not enough to notice.'], ['Waves got bigger everywhere', false, 'Nothing changed out at sea.']] }, practice: ['drift'], tool: 'drift' },
+			{ id: 'marshes', title: 'Estuaries, tides and marshes', about: 'Quiet shores that trap mud', parts: [
+				{ text: 'Where waves can’t reach, <b>tides</b> run things. They bring in mud, drop it as they turn, and leave wide flats cut by winding creeks.' },
+				{ explore: 'tide', start: { tide: 2 } },
+				{ text: 'Plants sort themselves by <b>how often they’re flooded</b>. So a marsh is levelled to the tide almost like a spirit level, and old marsh peat in a core shows <b>where the sea used to stand</b>.' },
+				{ text: 'A marsh can grow upward with a rising sea, by trapping mud and piling up roots. A few millimetres a year is fine for most. Faster, or with a sea wall behind it, and <b>it drowns</b>.' },
+				{ text: 'Marshes also soften storm waves and store carbon. In the Bay of Fundy, Acadian farmers walled off salt marsh from the 1600s on. Some of those walls are now being opened again on purpose.' },
+			], check: { ask: 'Why is old salt-marsh peat such a good record of past sea level?', choices: [['Marsh plants live within a narrow range of the tide', true, 'So the peat’s height gives the sea’s height.'], ['Peat floats on the sea', false, 'It builds up in place, on the mud.'], ['It’s always the same age', false, 'It’s many ages, which is what makes a record.']] }, practice: ['marshes'] },
+			{ id: 'sealevel', title: 'Coasts and sea-level change', about: 'Drowned shores and lifted ones', parts: [
+				{ text: 'Twenty thousand years ago the sea stood about <b>120 to 130 m lower</b>. It climbed until about 7,000 years ago, then nearly stopped. Most of the world’s beaches, deltas and marshes date from after that.' },
+				{ explore: 'set_coasts', start: { which: 'Drowned valleys' } },
+				{ text: 'What a coast feels is the sea’s change <b>and its own</b>. Hudson Bay is rising out of the water. The Mississippi delta is sinking into it.' },
+				{ heading: 'How far in does the sea come?' },
+				{ explore: 'drowned', start: { rise: 0.5, wide: 500 } },
+				{ text: 'On a sandy shore the loss is far more than simple flooding, because the whole beach has to <b>rebuild itself higher</b>. This rule of thumb is <b>Bruun’s</b>. It ignores sand moving along the shore, so many researchers use it only as a first guess.' },
+			], check: { ask: 'Old beaches climb like stairs up a hillside by Hudson Bay. What happened?', choices: [['The land rose after the ice melted', true, 'It’s still rising.'], ['The sea was 200 m higher worldwide', false, 'It was lower, not higher.'], ['Storms threw gravel that high', false, 'Not hundreds of metres.']] }, practice: ['sealevel'] },
+			{ id: 'lakeshores', title: 'Lakes and reservoirs', about: 'Smaller waves, bigger swings', parts: [
+				{ text: 'Lakes have waves, drift, spits and bluffs like the sea, with three differences: <b>short waves, no real tide, and a level that wanders</b> over seasons and decades.' },
+				{ explore: 'set_lakeshores', start: { which: 'Lake Diefenbaker' } },
+				{ text: 'Wave size depends on wind speed, how long it blows, and <b>fetch</b>, the open water it crosses. So on a long, narrow lake the ends get hit hardest.' },
+				{ text: 'If you’re looking at a lot by a reservoir, ask for the <b>highest planned level</b>, how fast the bank has moved, and what it’s made of. Sand and clay banks can lose metres in one storm.' },
+				{ text: 'Lakes don’t last. Rivers fill them from one end, and cut their outlets down at the other. Most of Canada’s are only as old as the ice’s leaving.' },
+			], check: { ask: 'Why do reservoir banks often slide when the water is lowered quickly?', choices: [['Water stays inside the bank, with nothing pushing back', true, 'High pressure inside, and no support outside.'], ['The bank dries and gets lighter', false, 'Drying takes far longer than the drop.'], ['Waves get stronger', false, 'Not because the level dropped.']] }, practice: ['lakeshores'], tool: 'waves' },
 		] },
-		{ title: 'Ice and cold', lessons: [
-			{ id: 'ice', title: 'What ice leaves behind', about: 'The land most of Canada lives on', parts: [
+		{ title: 'Glaciers and frozen ground', lessons: [
+			{ id: 'ice', title: 'Glacial landforms', about: 'The land most of Canada lives on', parts: [
 				{ text: 'Ice sheets up to 3 km thick covered nearly all of Canada, and left only about 10,000 years ago in the north. Nearly every hill, lake and field on the Prairies is their doing.' },
 				{ explore: 'left', start: { kind: 'drumlin' } },
 				{ heading: 'Which way did it go?' },
 				{ list: ['<b>Scratches</b> on bedrock show the line, but not which end.', '<b>Smooth side, broken side</b> on bedrock: it came from the smooth side.', '<b>Drumlins:</b> it came from the blunt, steep end.', '<b>Boulders</b> of a rock you know: it came from where that rock is.'] },
 				{ text: 'If you’re looking for ore, this is how you follow bits in the till back to where they came from. The <a href="/guides/glacial/">Glacial Guide</a> covers till, gravel and lake clay, and how to tell them apart.' },
 			], check: { ask: 'A bump of bare granite is smooth on its north side and broken on its south. Where did the ice come from?', choices: [['The north', true, 'It ground the side it climbed, and plucked the far side.'], ['The south', false, 'That’s the side it broke blocks off.'], ['You can’t tell', false, 'You can: the smooth side faced the ice.']] }, practice: ['iceform', 'iceway'] },
-			{ id: 'frozen', title: 'Frozen ground', about: 'Permafrost, and what happens when it goes', parts: [
+			{ id: 'moving', title: 'How glaciers move', about: 'Budgets, sliding and flow', parts: [
+				{ text: 'A glacier is a <b>conveyor belt</b>. Snow piles up in its high part, turns to ice, flows down and melts lower. Where gain and loss match is the <b>equilibrium line</b>.' },
+				{ text: 'If it gains more than it loses, its front moves ahead. If it loses more, the front backs up. But <b>the ice itself always flows forward</b>, even in a glacier that’s shrinking.' },
+				{ explore: 'glides', start: { thick: 150, angle: 6 } },
+				{ text: 'Ice bends and creeps under its own weight, once it’s about <b>50 m thick</b>. Above that depth it’s brittle, so crevasses rarely go much deeper. Double the thickness, and creep goes up by <b>16 times</b>.' },
+				{ text: 'If there’s water at the bed, it <b>slides</b> as well, and only sliding ice carves rock. Ice frozen to its bed protects the land, which is why some very old hilltops survived the ice age.' },
+				{ text: 'In a <b>surge</b>, trapped water lifts the ice and it races ahead for a year or two. Several in Yukon do this every few decades.' },
+			], check: { ask: 'A glacier’s front has backed up 1 km since 1950. Which way does its ice flow?', choices: [['Still downhill, toward the front', true, 'It melts there faster than it arrives.'], ['Backward, uphill', false, 'Ice never flows back up. Only the edge retreats.'], ['It has stopped', false, 'Only very thin, dead ice stops.']] }, practice: ['moving'], tool: 'glacier' },
+			{ id: 'carving', title: 'Glacial erosion', about: 'From scratches to fiords', parts: [
+				{ text: 'Clean ice is softer than most rock. It carves with <b>tools</b>: stones frozen into its base. It grinds with them, and it <b>plucks</b> blocks by freezing onto cracked rock and pulling.' },
+				{ explore: 'set_carving', start: { which: 'Trough' } },
+				{ text: 'The fine powder is <b>rock flour</b>. It makes meltwater milky, and gives lakes like Louise and Peyto their colour.' },
+				{ text: 'Unlike rivers, ice can dig <b>below sea level and uphill</b>. So it leaves deep basins that turn into lakes and fiords.' },
+				{ text: 'Scratches of two ages can cross on one outcrop. Work out <b>which came last</b>, since the final flow is often not the one that moved most of the till. The <a href="/guides/glacial/">Glacial Guide</a> covers the sediment.' },
+			], check: { ask: 'A side valley ends in a waterfall, high on the wall of a main valley. Why?', choices: [['A bigger glacier dug the main valley deeper', true, 'It’s a hanging valley.'], ['The side stream is stronger', false, 'A strong stream would cut down to match.'], ['The main valley rose', false, 'Then the side valley would rise with it.']] }, practice: ['carving'] },
+			{ id: 'sheets', title: 'The last ice sheets', about: 'How Canada came out from under', parts: [
+				{ text: 'Nearly all of Canada was under ice about 20,000 years ago. The <b>Laurentide Ice Sheet</b> spread from around Hudson Bay, and the <b>Cordilleran</b> from the western mountains. They met near the foothills.' },
+				{ explore: 'set_sheets', start: { which: 'About 13,000 years ago' } },
+				{ text: 'As its edge backed off to the northeast, <b>the land sloped toward the ice</b>. Meltwater couldn’t drain away, so it pooled in lakes along the edge, and spilled from one to the next.' },
+				{ text: 'Inside the ice sheet were <b>ice streams</b>, tens of km wide, that moved many times faster than the rest. They left sets of long, straight ridges across the Prairies that you can follow in satellite heights.' },
+				{ text: 'Dates like these are still being refined. Older ones came from radiocarbon on scarce wood and bone. Newer ones use light in sand and cosmic rays in boulders.' },
+			], check: { ask: 'Why did big lakes form along the southern edge of the melting ice sheet?', choices: [['The land sloped toward the ice, so water was trapped', true, 'The ice was the dam.'], ['It rained more there', false, 'Meltwater was enough.'], ['Rivers from the south flooded', false, 'They added some, but the dam is what mattered.']] }, practice: ['sheets'] },
+			{ id: 'outbursts', title: 'Spillways and megafloods', about: 'When a lake breaks out', parts: [
+				{ text: 'A lake held by ice has a poor dam. Water can <b>lift the ice, melt a tunnel</b>, or pour over the top. Then the lake can empty in days.' },
+				{ explore: 'bursting', start: { lake: 3 } },
+				{ text: 'These curves are fitted to real glacier lakes, mostly far smaller than the ice-age ones. A tunnel starts small and grows, so its peak is lower. A breach at the edge is <b>worse for the same lake</b>.' },
+				{ text: 'When <b>Glacial Lake Regina</b> broke out down the Souris, estimates of the lake’s volume run around 70 km³, with peak flows from hundreds of thousands to about a million cubic metres a second. The Amazon carries about 0.2 million.' },
+				{ list: ['<b>Trench-shaped valley</b>, 1 to 4 km wide, with a tiny stream', '<b>Scoured uplands</b> with streamlined hills beside it', '<b>Boulders and giant bars</b> of gravel', 'It <b>starts and ends at old lake beds</b>'] },
+				{ text: 'It still happens. Glacier lakes in Iceland, B.C., Alaska and the Himalayas let go every year, and warming is making more of them.' },
+			], check: { ask: 'What’s the best evidence that a wide valley was cut by one lake’s outburst?', choices: [['It runs from one old lake bed to the next, and is far too big for its stream', true, 'With scoured land and boulder bars beside it.'], ['It has a river in it', false, 'Most valleys do.'], ['It’s in Canada', false, 'Plenty of our valleys were cut slowly.']] }, practice: ['outbursts'], tool: 'burst' },
+			{ id: 'frozen', title: 'Permafrost', about: 'Permafrost, and what happens when it goes', parts: [
 				{ text: '<b>Permafrost</b> is ground that stays below zero for at least two years. It’s under about 40% of Canada, including a bit of Saskatchewan’s far north.' },
 				{ explore: 'frost', start: { mean: -5 } },
 				{ text: 'The top thaws each summer, and the water can’t drain. So the tundra is boggy even where it hardly rains.' },
@@ -118,21 +363,64 @@ const Lessons = (function () {
 				{ text: '<b>Take off the moss, and it thaws.</b> Ground that’s half ice then turns to soup, and slumps. Roads up north are built on thick gravel to keep it frozen.' },
 				{ text: 'You don’t need permafrost for frost to matter. Silty ground <b>heaves</b> each winter, which is why roads get bumpy and stones come up in fields.' },
 			], check: { ask: 'Why do people leave the moss on when they build on permafrost?', choices: [['It keeps the ground cold in summer', true, 'It’s insulation.'], ['It keeps the ground warm', false, 'You want it to stay frozen.'], ['It soaks up rain', false, 'It does, but that isn’t why.']] }, practice: ['frozen'] },
+			{ id: 'patterned', title: 'Patterned ground', about: 'Circles, nets, stripes and lobes', parts: [
+				{ text: 'Cold ground makes shapes so regular they look planned. They come from <b>freezing, cracking and slow churning</b>, year after year.' },
+				{ explore: 'patterned', start: { kind: 'wedges' } },
+				{ text: 'Fine soil holds more water, so it heaves more. Stones get shouldered aside until they line up in rings. <b>On a slope, rings stretch into stripes.</b>' },
+				{ text: 'Shapes left behind in warm places tell of <b>old cold</b>. Ice wedges that melted and filled with sand show up as nets in crops and gravel pits. They need long winters with averages near −6 °C or colder.' },
+				{ text: 'Mars has polygon nets much like the Arctic’s, one of the clues to ice just under its surface.' },
+			], check: { ask: 'You see long, parallel lines of stones running straight down a gentle Arctic slope. What made them?', choices: [['Frost sorting, stretched by creep downhill', true, 'On flat ground they’d be circles.'], ['Old stone walls', false, 'People don’t build them every metre or two.'], ['Rivers', false, 'There’s no channel, and the stones aren’t rounded.']] }, practice: ['patterned'] },
+			{ id: 'thaw', title: 'Thermokarst and thaw slumps', about: 'When the ice in the ground melts', parts: [
+				{ text: 'Some frozen ground is <b>more ice than soil</b>. When it thaws, the water leaves and the ground drops. The result is pits, ponds and slumps: <b>thermokarst</b>.' },
+				{ explore: 'thawing', start: { deep: 4, share: 30 } },
+				{ text: 'A <b>thaw slump</b> starts when a river or wave bares a wall of ice. It melts back several metres each summer, sheds mud, and keeps the wall bare. The biggest grow for decades.' },
+				{ text: 'Around the Mackenzie Delta and Peel Plateau, some of that ice is <b>left over from the ice sheet itself</b>, buried under till. Slumps there have dumped so much mud that they’ve buried streams.' },
+				{ list: ['Leaning trees: “<b>drunken forest</b>”', 'New round ponds, or lakes that suddenly drain', 'Cracked, wavy roads and tilting buildings', 'Muddy rivers in a dry summer'] },
+				{ text: 'Frozen ground also holds about twice as much carbon as the air. As it thaws, microbes turn some of it into carbon dioxide and methane.' },
+			], check: { ask: 'Two sites thaw to the same depth. One drops 2 m, and the other barely moves. What’s the difference?', choices: [['How much extra ice was in the ground', true, 'Ice-poor gravel or bedrock hardly settles.'], ['How cold the winter was', false, 'Both thawed to the same depth.'], ['The colour of the soil', false, 'It affects how fast it warms, not how far it drops.']] }, practice: ['thaw'] },
 		] },
-		{ title: 'Bedrock control', lessons: [
-			{ id: 'sink', title: 'Rock that dissolves', about: 'Caves, sinkholes and salt', parts: [
-				{ text: 'Limestone, gypsum and salt dissolve. Water widens the cracks until rivers run underground. This kind of land is called <b>karst</b>.' },
-				{ explore: 'dissolve', start: { rock: 'lime' } },
-				{ text: 'Signs of it: <b>round hollows, streams that vanish, big springs, and hardly any rivers on top</b>.' },
-				{ text: 'Under Saskatchewan, it’s the <b>salt</b> that goes. The Prairie Evaporite is a kilometre or more down, but where water has reached it, everything above has sagged or dropped. Potash miners map those spots carefully, since that’s where water could get in.' },
-			], check: { ask: 'Why are there so few streams on top of karst?', choices: [['The water goes down cracks and runs underground', true, 'It comes out again at springs.'], ['It never rains there', false, 'It needs rain to form.'], ['The rock soaks it up like a sponge', false, 'It goes through cracks and caves, not the rock itself.']] } },
-			{ id: 'bench', title: 'Hard beds and soft beds', about: 'Mesas, cuestas and hogbacks', parts: [
+		{ title: 'Bedrock and structure', lessons: [
+			{ id: 'bench', title: 'Mesas, cuestas and hogbacks', about: 'Mesas, cuestas and hogbacks', parts: [
 				{ text: 'Soft rock wears away, and hard rock is left standing. So hills often show you <b>where the hard beds are, and which way they dip</b>.' },
 				{ explore: 'beds', start: { dip: 10 } },
 				{ text: 'Straight valleys and notches in ridges are worth a second look too. Broken rock wears fast, so <b>a fault often shows up as a valley</b>, a line of lakes, or a straight creek.' },
 			], check: { ask: 'A long ridge slopes gently west and drops steeply on its east side. Which way do the beds dip?', choices: [['Gently west', true, 'The gentle side follows the bed.'], ['Steeply east', false, 'The steep side cuts across the beds.'], ['They’re flat', false, 'Then it would have a flat top.']] }, practice: ['bench'] },
+			{ id: 'faults', title: 'Faults and mountain fronts', about: 'Movement you can see in the land', parts: [
+				{ text: 'An earthquake that breaks the surface leaves a step: a <b>fault scarp</b>. In loose ground it slumps to about 35° within years, then fades over thousands.' },
+				{ explore: 'faulted', start: { kind: 'fresh' } },
+				{ text: 'How active is a mountain front? If it’s <b>straight, with triangular ends on its spurs and narrow valleys</b>, it’s still moving. If it’s ragged and the valleys are wide where they come out, it has been quiet for a long time.' },
+				{ text: '<b>Offset ÷ age = slip rate.</b> At Wallace Creek in California, 130 m in 3,700 years gives about 35 mm a year.' },
+				{ text: 'In Canada, look on <b>Vancouver Island and Haida Gwaii, in the St. Elias Mountains and along the St. Lawrence</b>. Lidar has shown scarps under forest that nobody knew about. Check that a step isn’t a terrace, an old shoreline or a slide.' },
+			], check: { ask: 'Every creek crossing a line jogs 40 m to the right. What is it?', choices: [['A strike-slip fault', true, 'It has carried one side past the other.'], ['A hard bed', false, 'That would make waterfalls, not matching jogs.'], ['Chance', false, 'One might be. Every one isn’t.']] }, practice: ['faults'], tool: 'scarp' },
+			{ id: 'volcanoes', title: 'Volcanic landforms', about: 'Built by what comes out', parts: [
+				{ text: 'A volcano’s shape mostly depends on <b>how runny its lava is</b> and how much gas it holds.' },
+				{ explore: 'cones', start: { kind: 'strato' } },
+				{ text: 'Old lava turns land <b>upside down</b>. It fills a valley, then outlasts the soft hills around it. Millions of years later the valley floor is the ridge.' },
+				{ text: 'Canada’s youngest volcanoes are in <b>B.C. and Yukon</b>. The Nass Valley was buried by lava in the 1700s, and Nisga’a history records about 2,000 deaths. Tuya Butte gave its name to <b>volcanoes that grew under ice</b>.' },
+				{ text: 'Volcanoes come apart easily. They’re steep, wet, and rotted by hot water, so they make some of the largest landslides and mudflows (<b>lahars</b>). How magma works is in the <a href="/guides/igneous/">Igneous Guide</a>.' },
+			], check: { ask: 'A flat-topped, steep-sided mountain has pillow lava at the bottom and ordinary flows on top. What is it?', choices: [['A volcano that grew up through an ice sheet', true, 'It’s a tuya: under water first, then in the open.'], ['A mesa of sandstone', false, 'Mesas are layered sediment, not pillows.'], ['A shield volcano', false, 'Shields are wide and gentle.']] }, practice: ['volcanoes'] },
+			{ id: 'sink', title: 'Karst and salt collapse', about: 'Caves, sinkholes and sagging ground', parts: [
+				{ text: 'Limestone, gypsum and salt dissolve. Water widens the cracks until rivers run underground. This kind of land is called <b>karst</b>.' },
+				{ explore: 'dissolve', start: { rock: 'lime' } },
+				{ text: 'Signs of it: <b>round hollows, streams that vanish, big springs, and hardly any rivers on top</b>.' },
+				{ text: 'Under Saskatchewan, it’s the <b>salt</b> that goes. The Prairie Evaporite is a kilometre or more down, but where water has reached it, everything above has sagged or dropped. Potash miners map those spots carefully, since that’s where water could get in.' },
+			], check: { ask: 'Why are there so few streams on top of karst?', choices: [['The water goes down cracks and runs underground', true, 'It comes out again at springs.'], ['It never rains there', false, 'It needs rain to form.'], ['The rock soaks it up like a sponge', false, 'It goes through cracks and caves, not the rock itself.']] }, practice: ['karst'] },
+			{ id: 'craters', title: 'Impact craters', about: 'And round things that aren’t', parts: [
+				{ text: 'A rock from space hits at least <b>11 km a second</b>. It doesn’t so much dig a hole as set off an explosion. That’s why craters are round, whatever the angle.' },
+				{ explore: 'set_craters', start: { which: 'Collapse' } },
+				{ text: 'Only about <b>200</b> are proven on Earth, and about 30 of them are in Canada, because old Shield rock has kept them. Saskatchewan has several: <b>Deep Bay</b> on Reindeer Lake, <b>Gow Lake</b>, and <b>Carswell</b>, 39 km across, with uranium along its broken rock.' },
+				{ text: 'Craters can be worth money. Sudbury’s nickel sits in one, and buried ones in the Williston Basin, like <b>Viewfield</b>, hold oil in their shattered rock.' },
+				{ text: 'Proof is <b>shocked quartz, shatter cones or meteorite metal</b>. A round shape is only a reason to look.' },
+			], check: { ask: 'A round lake turns up on satellite photos. What would prove it’s an impact crater?', choices: [['Quartz with shock lamellae', true, 'Nothing else in nature makes that pressure in an instant.'], ['It’s perfectly round', false, 'Sinkholes and volcanoes can be too.'], ['It’s very deep', false, 'So are many glacial lakes.']] }, practice: ['craters'] },
+			{ id: 'planets', title: 'Landforms on other worlds', about: 'Same rules, different settings', parts: [
+				{ text: 'Gravity, fluids and heat work the same way everywhere. Change the numbers, and you get <b>familiar shapes in strange places</b>.' },
+				{ explore: 'set_planets', start: { which: 'Mars' } },
+				{ text: 'The main clock is <b>counting craters</b>. More of them means an older surface. It’s been checked against Moon rocks that Apollo brought back and labs dated.' },
+				{ text: 'The method has a trap called <b>equifinality</b>: different processes can end in the same shape. A channel on Mars could be from water, lava or wind. So scientists look for several clues together, as you should on Earth.' },
+				{ text: 'It works both ways. Channels in the Scabland of Washington helped people recognize giant floods on Mars. The <a href="/guides/astronomy/">Astronomy Guide</a> covers the planets themselves.' },
+			], check: { ask: 'One plain on the Moon has far fewer craters than its neighbour. What does that mean?', choices: [['It’s younger', true, 'Lava covered it later, and restarted the count.'], ['Fewer rocks fall there', false, 'They fall nearly evenly across it.'], ['It’s harder rock', false, 'Impacts mark any rock.']] }, practice: ['planets'] },
 		] },
-		{ title: 'Interpreting landforms', lessons: [
+		{ title: 'Reading and dating land', lessons: [
 			{ id: 'contours', title: 'Contour lines', about: 'Seeing hills on a flat map', parts: [
 				{ text: 'Each contour line joins places at <b>one height</b>. Walk along one and you never go up or down. Close together is steep, and far apart is gentle.' },
 				{ explore: 'lines', start: { kind: 'hill' } },
@@ -140,23 +428,108 @@ const Lessons = (function () {
 				{ text: 'For a slope, count the lines you cross. Lines × the step between them is how far up. Divide by how far along.' },
 				{ text: 'Scale, coordinates, compasses and making your own maps are in the <a href="/guides/maps/">Maps and GIS Guide</a>.' },
 			], check: { ask: 'Lines are 10 m apart in height. You cross 5 of them in 250 m. How steep is it?', choices: [['20%', true, '50 m up over 250.'], ['2%', false, 'Each line is 10 m, not 1.'], ['5%', false, '5 × 10 is 50 m. Then divide by 250.']] }, practice: ['shape', 'mapslope'], tool: 'slope' },
-			{ id: 'air', title: 'From the air', about: 'Photos, lidar and tricks of the light', parts: [
+			{ id: 'air', title: 'Air photos, lidar and radar', about: 'Photos, lidar and tricks of the light', parts: [
 				{ list: ['<b>Air photos:</b> two overlapping ones give you 3D. Good ones go back to the 1940s, so you can see what’s changed.', '<b>Lidar:</b> a laser from a plane. It sees between leaves to the bare ground, to within about 10 cm.', '<b>Satellites:</b> free pictures, every few days. Their colours show wet, dry, plants and some minerals.', '<b>Radar:</b> works through cloud and at night, and can measure ground moving by millimetres.'] },
 				{ text: 'Heights can be drawn as if the sun were shining across them. That’s called a <b>hillshade</b>. You choose where the sun is, and it matters.' },
 				{ explore: 'sun', start: { kind: 'drumlins', light: 315 } },
 				{ heading: 'What to look for' },
 				{ list: ['<b>Shape and height</b> first, then what’s <b>around</b> it', '<b>Lines:</b> faults, dykes, ice flow. Then check it isn’t a fence or a pipeline', '<b>Colour and plants:</b> aspen on dry gravel, spruce on wet clay, bare patches on salty or metal-rich ground', '<b>Patterns that repeat:</b> dunes, drumlins, old shorelines'] },
 				{ text: 'Free lidar and air photos for much of Canada are online, from the federal and provincial governments.' },
-			], check: { ask: 'You see no drumlins in a hillshade, but you expected some. What should you do?', choices: [['Turn the light, and look again', true, 'Light along a ridge hides it.'], ['Decide there aren’t any', false, 'Not from one light direction.'], ['Make the light brighter', false, 'It’s the direction that matters.']] } },
-			{ id: 'saskatchewan', title: 'Around Saskatchewan', about: 'It isn’t flat', parts: [
+			], check: { ask: 'You see no drumlins in a hillshade, but you expected some. What should you do?', choices: [['Turn the light, and look again', true, 'Light along a ridge hides it.'], ['Decide there aren’t any', false, 'Not from one light direction.'], ['Make the light brighter', false, 'It’s the direction that matters.']] }, practice: ['remote'] },
+			{ id: 'grids', title: 'Elevation models', about: 'What a grid of heights can and can’t show', parts: [
+				{ text: 'A <b>digital elevation model</b>, or DEM, is a grid with one height in each square. From it, a computer can work out slope, direction, curvature, hillshade and where water would run.' },
+				{ explore: 'squares', start: { cell: 10 } },
+				{ text: '<b>Small things vanish, and steep things look gentler</b>, when squares are big. As a rule, a landform should be at least 5 to 10 squares across before you try to map it.' },
+				{ list: ['<b>Surface model:</b> includes trees and roofs', '<b>Terrain model:</b> bare ground, the one you want', '<b>Coarse global data:</b> 30 m squares. Fine for valleys', '<b>Lidar:</b> 1 m squares or less. Fine for scarps and old channels'] },
+				{ text: 'Try a few views: light from several directions, slope, and height above a smoothed surface, which makes low ridges stand out on flat land. Then <b>go and look</b>. Getting data and working with it is in the <a href="/guides/maps/">Maps and GIS Guide</a>.' },
+			], check: { ask: 'You want to map fault scarps 1 to 2 m high under forest. What do you need?', choices: [['Bare-earth lidar with squares of about 1 m', true, 'It sees through trees, and it’s fine enough.'], ['A 30 m global model', false, 'Each scarp would be averaged away.'], ['A satellite photo', false, 'It shows treetops.']] }, practice: ['grids'] },
+			{ id: 'change', title: 'Measuring landscape change', about: 'Comparing two surveys', parts: [
+				{ text: 'Survey the same ground twice, take one from the other, and you can see <b>what was lost and what was gained</b>. It works with lidar, drones, sonar and old air photos.' },
+				{ explore: 'twice', start: { first: 10, second: 10, moved: 20 } },
+				{ text: 'Every survey has errors, and they <b>add up when you subtract</b>. Changes smaller than about twice the combined error could be nothing. Mark them as “can’t tell”, not as zero.' },
+				{ list: ['<b>Check on ground that can’t have moved</b>, like pavement or bedrock. It should come out as zero', '<b>Radar (InSAR)</b> sees millimetres, but only along its line of sight, and it loses track in thick bush or fast slides', '<b>Stakes, GPS and tilt gauges</b> are cheap, and read all year', '<b>Repeat photos</b> from the same spot can show a century at a glance'] },
+			], check: { ask: 'Two surveys, each good to 10 cm, show the ground 12 cm lower. What can you say?', choices: [['It’s too small to be sure', true, 'Together they need a change of about 28 cm.'], ['It dropped 12 cm for certain', false, 'Errors alone could give that.'], ['Nothing changed at all', false, 'You can’t say that either.']] }, practice: ['change'], tool: 'change' },
+			{ id: 'dates', title: 'Dating landforms', about: 'Which clock to use', parts: [
+				{ text: 'First, put things <b>in order</b>. A younger feature cuts or covers an older one. Then find something to put a number on it.' },
+				{ explore: 'set_dates', start: { which: 'Luminescence' } },
+				{ text: 'Always ask <b>what exactly the date is of</b>. Charcoal in river gravel dates a fire. The gravel is that age <b>or younger</b>, since old charcoal can be washed in.' },
+				{ list: ['Date something <b>under</b> the landform: it’s the most it can be', 'Date something <b>on top</b>: it’s the least it can be', 'Both together <b>bracket</b> it', 'Two methods that agree are worth more than ten dates from one'] },
+				{ text: 'How radioactive clocks work is in the <a href="/guides/geologic-time/">Geologic Time Guide</a>.' },
+			], check: { ask: 'Peat under a slide is 3,000 years old, and peat growing on top of it is 1,200. When did it slide?', choices: [['Between 3,000 and 1,200 years ago', true, 'One date is a maximum, and the other a minimum.'], ['3,000 years ago exactly', false, 'It could have come long after that peat grew.'], ['1,200 years ago exactly', false, 'Peat may have taken a while to start.']] }, practice: ['dates'] },
+			{ id: 'exposure', title: 'Exposure dating', about: 'Counting atoms made by cosmic rays', parts: [
+				{ text: 'Cosmic rays hit quartz in the top couple of metres of rock and turn a few oxygen atoms into <b>beryllium-10</b>. At sea level it’s only about <b>4 atoms a year in each gram</b>. More of them means the rock has been bare for longer.' },
+				{ explore: 'exposed', start: { years: 15, wear: 0 } },
+				{ text: 'It’s how glacial boulders, fault scarps, landslides and terraces are dated. <b>Higher up, it’s made faster</b>, because there’s less air in the way: more than double at 1,000 m.' },
+				{ list: ['<b>Too old:</b> the rock was already near the surface before', '<b>Too young:</b> it was buried by snow or soil, rolled over, or wore away', 'So take <b>several boulders</b>, and look for the group that agrees'] },
+				{ text: 'Turn it around and river sand gives a <b>wear rate for the whole basin</b>. Fewer atoms means the rock came up through the last two metres quickly.' },
+			], check: { ask: 'Five boulders on a moraine give 14.1, 14.4, 13.9, 14.2 and 31 thousand years. What’s your best guess?', choices: [['About 14,000, and one with an earlier history', true, 'The odd one brought old atoms with it.'], ['17,500, the average', false, 'One outlier shouldn’t drag the rest.'], ['31,000, since it’s the oldest', false, 'Then four others would all have to be wrong in the same way.']] }, practice: ['exposure'], tool: 'exposure' },
+		] },
+		{ title: 'Canada and the world', lessons: [
+			{ id: 'saskatchewan', title: 'How Saskatchewan was shaped', about: 'Ice first, then lakes, spillways and wind', parts: [
 				{ explore: 'tour', start: { stop: 1 } },
 				{ text: 'Put it together and there’s an order to it. The ice sheet scraped the north and dumped on the south. Its meltwater made <b>lakes</b> (now flat, rich farmland), then <b>spillways</b> as those lakes broke out, then left <b>sand</b> for the wind.' },
 			], check: { ask: 'Why is the land around Regina so flat?', choices: [['It was the bottom of a lake', true, 'Glacial Lake Regina, held in by ice. Its clay is what makes gumbo.'], ['Ice ground it flat', false, 'Ice leaves bumps. Still water leaves flat.'], ['Rivers wore it flat', false, 'There’s hardly a river on it.']] }, practice: ['made'], tool: 'find' },
-			{ id: 'use', title: 'What it’s good for', about: 'Finding gravel, water, ore and trouble', parts: [
+			{ id: 'saskland', title: 'Saskatchewan places', about: 'Ice, salt, sand and one asteroid', parts: [
+				{ text: 'Almost every kind of process has left something in Saskatchewan. Flip through, and for each one try to say <b>what made it</b> before you read on.' },
+				{ explore: 'cases_saskland', start: { which: 'Cypress Hills' } },
+				{ text: 'Two of them are both round and both full of water. One is from <b>salt dissolving</b>, and the other from <b>an impact</b>. Shape alone couldn’t have told you.' },
+			], check: { ask: 'Which of these was not made by ice or its meltwater?', choices: [['Deep Bay', true, 'It’s an impact crater, about 100 million years old.'], ['The Regina Plain', false, 'It’s the bed of a glacial lake.'], ['The Dirt Hills', false, 'Ice shoved them up.']] }, practice: ['cases-saskland'], tool: 'cases' },
+			{ id: 'canland', title: 'Canadian places', about: 'From pingos to hoodoos', parts: [
+				{ text: 'Canada has the longest coastline of any country, more lakes than the rest of the world put together by some counts, and about half its land has some <b>permafrost</b>. Nearly all of it has been under ice.' },
+				{ explore: 'cases_canland', start: { which: 'Niagara Falls' } },
+				{ text: 'Notice how often there are <b>two causes in turn</b>: ice dug it, then the land rose. An asteroid broke it, then ice cleaned it out.' },
+			], check: { ask: 'Why is Western Brook Pond in Newfoundland fresh water, though ice dug it as a fiord?', choices: [['The land rose and cut it off from the sea', true, 'Rain and streams have since rinsed out the salt.'], ['Fiords are always fresh', false, 'Most are arms of the sea.'], ['It was never near the sea', false, 'It’s only a few kilometres from it.']] }, practice: ['cases-canland'], tool: 'cases' },
+			{ id: 'worldland', title: 'World landscapes', about: 'The textbook examples', parts: [
+				{ text: 'These are the places the ideas came from, or where they’re clearest.' },
+				{ explore: 'cases_worldland', start: { which: 'Channeled Scabland' } },
+				{ text: 'The Scabland story is worth knowing. <b>Harlen Bretz</b> read the ground carefully, and said a giant flood had made it. Others objected for decades that nothing like that happens. The evidence was on his side. He got geology’s highest medal at 96.' },
+			], check: { ask: 'What do the Dry Valleys of Antarctica show?', choices: [['Without liquid water, land hardly changes', true, 'Some surfaces are millions of years old.'], ['Cold makes land wear fastest', false, 'It’s among the slowest places known.'], ['Wind can’t move sand there', false, 'It’s very windy, but that does little to hard rock.']] }, practice: ['cases-worldland'], tool: 'cases' },
+			{ id: 'hazardland', title: 'Landslides and floods to learn from', about: 'What each one taught', parts: [
+				{ text: 'Safety rules for slopes and rivers were mostly written after days like these.' },
+				{ explore: 'cases_hazardland', start: { which: 'Vajont' } },
+				{ text: 'The same lessons keep coming up: <b>old slides move again, water is nearly always involved, run-out is farther than people expect</b>, and there were usually signs.' },
+			], check: { ask: 'What do Vajont and Tracy Arm have in common?', choices: [['Rock fell into water and made a huge wave', true, 'The water did the damage, far from the slide.'], ['Both dams broke', false, 'Vajont’s dam held, and Tracy Arm had none.'], ['Both were set off by quakes', false, 'One had a rising reservoir, and the other a shrinking glacier.']] }, practice: ['cases-hazardland'], tool: 'cases' },
+		] },
+		{ title: 'Applications', lessons: [
+			{ id: 'use', title: 'Practical uses of landforms', about: 'Finding gravel, water, ore and hazards', parts: [
 				{ list: ['<b>Gravel and sand:</b> eskers, outwash, terraces, beaches', '<b>Water:</b> outwash, buried valleys, fans', '<b>A dry road or camp:</b> eskers, terraces, moraines', '<b>Ore:</b> follow ice flow back from bits in till, and gossans and straight valleys on bedrock', '<b>Placer gold:</b> inside bends, old terraces, and gravel on bedrock', '<b>Trouble:</b> old slumps, fans, the outside of bends, permafrost, sinkholes, floodplains'] },
 				{ text: 'Before a field season, make a <b>terrain map</b>: go over the lidar and photos, mark what each shape is, and mark where you’d expect bare rock, thin till, and swamp. It tells you where soil samples will mean something, and where they won’t.' },
 				{ text: '<b>Lake clay hides everything.</b> It came from far away in water, so a soil sample on it says nothing about the rock below. Till is the better bet.' },
-			], check: { ask: 'You want soil samples that tell you about the bedrock below. Where do you take them?', choices: [['On thin till', true, 'It’s ground up from rock nearby, just up-ice.'], ['On thick lake clay', false, 'It settled out of water, from who knows where.'], ['On a dune', false, 'Wind sorted it and brought it in.']] } },
+			], check: { ask: 'You want soil samples that tell you about the bedrock below. Where do you take them?', choices: [['On thin till', true, 'It’s ground up from rock nearby, just up-ice.'], ['On thick lake clay', false, 'It settled out of water, from who knows where.'], ['On a dune', false, 'Wind sorted it and brought it in.']] }, practice: ['uses'], tool: 'find' },
+			{ id: 'prospecting', title: 'Drift prospecting', about: 'Following fragments back up-ice', parts: [
+				{ text: 'Ice crossing an ore body smears bits of it down-ice in the till. Find the bits, follow them back, and you find the source. It has led to <b>diamonds in the Northwest Territories, uranium in the Athabasca Basin</b> and many gold deposits.' },
+				{ explore: 'trails', start: { half: 300, limit: 20 } },
+				{ text: 'The signal fades fast at first and then has a long, faint tail. So the tail is what you’re likely to hit first, and <b>the head, where it suddenly stops up-ice, is where to drill</b>.' },
+				{ list: ['<b>Get the ice direction</b>, and every change in it. Trails can be fan-shaped or bent', '<b>Sample till</b>, below the weathered soil. Not lake clay, outwash or dune sand', '<b>Look at gold grains.</b> Crisp ones haven’t gone far. Rounded, folded ones have', '<b>Mind the depth.</b> In thick till a trail rises gradually, and comes to surface well down-ice'] },
+				{ text: 'The <a href="/guides/geochemistry/">Geochemistry</a> and <a href="/guides/glacial/">Glacial</a> guides cover sampling and telling till from the rest.' },
+			], check: { ask: 'Ice flowed southwest. Copper in till is high in the southwest, higher to the northeast, then drops to nothing. Where’s the source?', choices: [['Near where it drops to nothing, in the northeast', true, 'Till from farther up-ice never crossed it.'], ['At the southwest end', false, 'That’s the faint tail.'], ['In the exact middle', false, 'Trails start at the source and fade one way.']] }, practice: ['prospecting'] },
+			{ id: 'placers', title: 'Placers', about: 'Heavy minerals, sorted by water', parts: [
+				{ text: 'Gold is about <b>7 times denser than quartz</b>. Tin ore, magnetite, garnet, zircon and diamond are dense too. Moving water leaves them behind, and <b>concentrates</b> them.' },
+				{ explore: 'set_placers', start: { which: 'On bedrock' } },
+				{ text: 'You need a <b>source</b>, enough <b>time</b> to sort, and then to be <b>left alone</b>. The Klondike is rich partly because ice never reached it, so millions of years of sorted gravel stayed put.' },
+				{ text: 'Where ice did pass, look at gravel older than the ice, buried channels, and meltwater rivers that sorted the till again.' },
+				{ text: 'Panning <b>dark, heavy sand</b> from creeks is still a good way to explore. What’s in it depends on every rock upstream. Check who holds the mineral rights first.' },
+			], check: { ask: 'Where in thick river gravel is the coarsest gold usually found?', choices: [['At the bottom, on bedrock', true, 'It works down each time the bed moves.'], ['Spread evenly', false, 'Water sorts by weight.'], ['On the surface', false, 'Only fine flakes, after a flood.']] }, practice: ['placers'] },
+			{ id: 'hazards', title: 'Hazard mapping and siting', about: 'Reading a site before you build or camp', parts: [
+				{ text: 'The best guide to what can happen at a site is <b>what has already happened there</b>. Landforms are the record.' },
+				{ explore: 'set_hazards', start: { which: 'A fan with a house on it' } },
+				{ text: '<b>Hazard</b> is what could happen, how big and how often. <b>Risk</b> adds who or what is in the way. An avalanche path in empty country is a hazard with little risk.' },
+				{ list: ['Look at lidar and <b>the oldest air photos you can find</b>', 'Walk it. Look <b>up-slope and upstream</b>, not only at the site', 'Ask people who’ve lived there longest, Indigenous communities above all', 'Write down what you couldn’t see', 'For anything that matters, <b>get a professional’s report</b>'] },
+				{ text: 'The same goes for a drill camp. Keep off fans, out from under cliffs, back from cut banks, and above the last flood’s line of sticks.' },
+			], check: { ask: 'Two valleys have the same rockfall rate. One has a highway in it. What differs?', choices: [['The risk', true, 'There are people and property in the way.'], ['The hazard', false, 'It’s the same: same size, same rate.'], ['Nothing', false, 'One can kill someone.']] }, practice: ['hazards'] },
+			{ id: 'people', title: 'People as a force', about: 'How much we move', parts: [
+				{ text: 'By most counts, people now move <b>more earth than all the world’s rivers</b>. Some call this time the <b>Anthropocene</b>. In 2024 geologists voted not to make it an official epoch, but the word is widely used.' },
+				{ explore: 'set_people', start: { which: 'Moving earth' } },
+				{ text: 'Some of it is ancient. Rice terraces, Dutch dykes and the mounds of Cahokia are landforms too. Bison wallows and beaver dams remind you that <b>other animals do it as well</b>.' },
+				{ text: 'When you see an odd shape, add “someone made it” to your list. Old gravel pits, borrow pits, railway grades and drained sloughs fool people all the time.' },
+				{ text: 'Mine sites are now often reshaped to <b>look and drain like natural slopes</b>, with hollows and winding creeks, because those hold up better than flat benches. See the <a href="/guides/environmental-science/">Environmental Science Guide</a>.' },
+			], check: { ask: 'Why do some mines rebuild waste piles as natural-looking hills?', choices: [['Those shapes drain and resist erosion better', true, 'They’re already close to balance.'], ['It’s always cheaper to build', false, 'Often it costs more at first.'], ['Straight slopes are banned', false, 'They’re common. They just tend to gully.']] }, practice: ['people'] },
+			{ id: 'glossary', title: 'Terminology', about: 'The main terms, by subject', parts: [
+				{ text: 'Geomorphology borrows words from everywhere: <b>esker</b> from Irish, <b>drumlin</b> from Irish too, <b>pingo</b> from Inuvialuktun, <b>karst</b> from Slovenia, <b>loess</b> from German, and <b>coulee</b> from French.' },
+				{ list: ['Words for <b>shape</b>: ridge, bench, hollow', 'Words for <b>material</b>: till, gravel, loess', 'Words for <b>process</b>: creep, sliding, saltation', 'Words for <b>origin</b>: moraine, terrace, delta'] },
+				{ text: 'In field notes, <b>start with shape and material</b>, which anyone can check. Add the origin after, and say how sure you are. “Winding gravel ridge, 8 m high, likely an esker” is better than “esker”.' },
+				{ text: 'The <b>Glossary</b> tool has over a hundred terms, and you can search it.' },
+			], check: { ask: 'Which note will still be useful if your interpretation turns out wrong?', choices: [['“Flat-topped sandy bench, 12 m above the river, probably a terrace”', true, 'The description stands by itself.'], ['“Terrace”', false, 'If that’s wrong, nothing is left.'], ['“Interesting landform here”', false, 'It doesn’t say what you saw.']] }, practice: ['glossary'], tool: 'terms' },
 		] },
 	];
 	const LIST = PARTS.flatMap(({ lessons }) => lessons);

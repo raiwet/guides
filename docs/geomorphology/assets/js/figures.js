@@ -12,6 +12,14 @@
 //   contours   a contour map, with the ground cut open under it
 //   shade      a hill lit from one side
 //   karst      limestone being dissolved
+//   soil       a soil, cut down through its layers
+//   hill       the parts of a slope, or how water and soil move on it
+//   terraces   a valley cut in steps
+//   volcano    kinds of volcano, from the side
+//   fault      ground offset by a fault
+//   frost      patterns in frozen ground, from above
+//   marsh      a salt marsh, cut across, with the tide
+//   sampled    ground as a computer sees it, in squares of some size
 const Figures = (function () {
 	const { clamp, path, line, text, rect, dot, svg, arrow, say, figures } = Draw;
 	const curve = (points, name, closed) => { let d = `M${points[0].map(value => value.toFixed(1)).join(' ')}`; for (let i = 0; i < points.length - 1; i++) { const at = j => points[clamp(j, 0, points.length - 1)], [a, b, c, e] = [at(i - 1), at(i), at(i + 1), at(i + 2)]; d += `C${[b[0] + (c[0] - a[0]) / 6, b[1] + (c[1] - a[1]) / 6, c[0] - (e[0] - b[0]) / 6, c[1] - (e[1] - b[1]) / 6, c[0], c[1]].map(value => value.toFixed(1)).join(' ')}`; } return `<path d="${d}${closed ? 'Z' : ''}" class="${name}"/>`; };
@@ -152,5 +160,80 @@ const Figures = (function () {
 		return svg(340, 200, 'Limestone with a sinkhole, a cave and a spring', `<path d="M0 60H120C130 60 134 92 146 92C158 92 160 60 172 60H262L300 130H340V200H0Z" class="lime"/><path d="M0 60H120C122 60 124 62 126 66H0ZM166 66C168 62 170 60 172 60H262L266 66Z" class="soil"/><path d="M40 60V104M80 60V120M146 92V126M210 60V124M240 60V116" class="crack"/><path d="M30 124C70 112 90 134 130 128C180 118 230 140 304 134L302 146C240 154 190 140 140 148C100 154 60 142 30 146Z" class="cave"/><path d="M36 143C70 139 100 151 140 145C190 137 240 151 302 142" class="cave-stream"/><path d="M302 142C320 146 330 150 340 152" class="stream" stroke-width="4"/>` + text(146, 52, 'sinkhole', 'strong') + text(166, 172, 'cave, with a stream', 'on-pale') + text(312, 122, 'spring', 'strong'));
 	}
 
-	return { ...figures, ramp, slide, network, pattern, channel, dune, coast, ice, bench, contours, shade, karst, GROUND };
+	const SOILS = {
+		brown: [['A', 12, 'soil-brown', 'brown, thin'], ['B', 26, 'soil-tan', 'blocky'], ['Cca', 26, 'soil-pale', 'lime'], ['C', 40, 'till', 'till']],
+		black: [['A', 34, 'soil-black', 'black, thick'], ['B', 26, 'soil-tan', 'blocky'], ['Cca', 24, 'soil-pale', 'lime'], ['C', 30, 'till', 'till']],
+		gray: [['LFH', 8, 'soil-black', 'leaves, needles'], ['Ae', 20, 'soil-ash', 'pale, leached'], ['Bt', 40, 'soil-clay', 'clay gathers'], ['C', 46, 'till', 'till']],
+		podzol: [['LFH', 10, 'soil-black', 'needles'], ['Ae', 18, 'soil-ash', 'ash-white sand'], ['Bf', 34, 'soil-rust', 'rusty, iron'], ['C', 52, 'sand', 'sand']],
+		cold: [['Om', 26, 'soil-black', 'peat'], ['B', 26, 'soil-clay', 'churned'], ['Cz', 62, 'ice', 'frozen all year']],
+		salty: [['A', 14, 'soil-brown', 'thin'], ['Bnt', 34, 'soil-clay', 'hard columns'], ['Csa', 26, 'soil-pale', 'salts'], ['C', 40, 'till', 'till']],
+		tropic: [['A', 10, 'soil-brown', 'thin'], ['Bo', 62, 'soil-rust', 'red, deep'], ['Cr', 42, 'soil-clay', 'rotted rock']],
+	};
+	function soil({ kind }) {
+		const parts = SOILS[kind]; let y = 22;
+		return svg(340, 214, `A soil, from the top down: ${parts.map(([name, , , words]) => `${name}, ${words}`).join('; ')}`, `<path d="M70 22${Array.from({ length: 13 }, (_, i) => `M${78 + i * 9} 22L${76 + i * 9 + (i % 3) * 2} ${11 + i % 4}`).join('')}" class="blade"/>` + parts.map(([name, tall, look, words]) => { const high = tall * 1.6, top = y; y += high; return rect(70, top, 124, high, `${look} soil-edge`) + text(58, top + high / 2 + 4, name, 'strong at-end') + text(206, top + high / 2 + 4, words, 'at-start'); }).join(''));
+	}
+
+	function hill({ kind }) {
+		const top = 'M0 34C50 30 96 34 130 56C176 88 196 132 250 152C284 162 312 166 340 168', ground = `<path d="${top}V200H0Z" class="soft"/>`, parts = {
+			parts: () => ground + `<path d="${top}" class="crest"/>` + [[52, 22, 'crest'], [142, 46, 'shoulder'], [214, 92, 'back slope'], [262, 136, 'foot slope'], [312, 154, 'toe']].map(([x, y, words]) => text(x, y, words, 'strong')).join(''),
+			water: () => ground + `<path d="M0 128C90 128 190 144 252 153L340 169V200H0Z" class="water"/><path d="${top}" class="crest"/>` + arrow(60, 44, 60, 112, 'ink-dark') + arrow(110, 136, 178, 146, 'ink-dark') + arrow(168, 78, 200, 116, 'look-second') + text(72, 84, 'soaks in', 'on-pale at-start') + text(216, 90, 'runs off', 'strong at-start') + text(96, 180, 'groundwater', 'on-pale') + text(292, 150, 'wet foot', 'strong'),
+			plan: () => rect(0, 0, 340, 200, 'land', 8) + [30, 62, 94, 126, 158].map((y, i) => `<path d="M0 ${y}C40 ${y - 26} 70 ${y - 26} 110 ${y}S190 ${y + 34} 224 ${y + 4}S300 ${y - 26} 340 ${y}" class="contour${i === 2 ? ' contour-main' : ''}"/>`).join('') + arrow(66, 24, 40, 150, 'look-second') + arrow(76, 24, 104, 150, 'look-second') + arrow(130, 28, 162, 160, 'ink-dark') + arrow(216, 28, 178, 160, 'ink-dark') + text(66, 188, 'spreads: dry nose', 'on-pale small') + text(196, 188, 'gathers: wet hollow', 'on-pale small'),
+		}[kind];
+		return svg(340, 202, { parts: 'The parts of a slope, from its crest to its toe', water: 'Water soaking in, running off, and coming out at the foot', plan: 'A slope from above. Water spreads from the noses and gathers in the hollows' }[kind], parts());
+	}
+
+	// step 1: a filled valley. 2: the river cuts down. 3: it widens. 4: it cuts again
+	function terraces({ step }) {
+		const floor = [84, 124, 124, 158][step - 1], left = [[0, 40], [40, 44], [70, 84]], right = [[270, 84], [300, 44], [340, 40]], cut = step === 1 ? [[70, 84], [270, 84]] : step === 2 ? [[70, 84], [140, 84], [148, 124], [192, 124], [200, 84], [270, 84]] : step === 3 ? [[70, 84], [106, 84], [114, 124], [226, 124], [234, 84], [270, 84]] : [[70, 84], [106, 84], [114, 124], [148, 124], [154, 158], [190, 158], [196, 124], [226, 124], [234, 84], [270, 84]];
+		return svg(340, 206, ['A valley filled with gravel', 'The river cuts down, and leaves steps', 'It swings from side to side, and makes a new floor', 'It cuts down again, so there are two sets of steps'][step - 1], path([[0, 40], [40, 44], [84, 176], [256, 176], [300, 44], [340, 40], [340, 200], [0, 200]], 'soft', true) + path([...left.slice(2), ...cut.slice(1, -1), ...right.slice(0, 1), [256, 176], [84, 176]], 'gravel', true) + path([...left, ...cut.slice(1, -1), ...right], 'crest') + rect([110, 152, 150, 158][step - 1], floor - 8, [50, 36, 40, 28][step - 1], 8, 'water') + (step > 1 ? text(88, 76, 'older', 'small strong') + text(254, 76, 'older', 'small strong') : '') + (step > 3 ? text(132, 116, 'newer', 'small strong') + text(212, 116, 'newer', 'small strong') : ''));
+	}
+
+	function volcano({ kind }) {
+		const parts = {
+			shield: () => `<path d="M0 150C70 142 120 112 170 108C220 112 270 142 340 150V190H0Z" class="lava"/><path d="M162 108H178L176 190H164Z" class="magma"/>` + text(170, 94, 'gentle, wide', 'strong') + text(250, 178, 'thin, runny flows', 'on-pale'),
+			strato: () => `<path d="M30 160C90 150 130 90 158 36H182C210 90 250 150 310 160V190H30Z" class="ash"/><path d="M58 152C104 136 138 88 162 44M282 152C236 136 202 88 178 44M96 158C124 138 146 100 166 60M244 158C216 138 194 100 174 60" class="flowline"/><path d="M164 36H176L180 190H160Z" class="magma"/>` + text(170, 24, 'steep, layered', 'strong') + text(262, 184, 'ash and lava', 'on-pale'),
+			cinder: () => `<path d="M80 160L148 76C156 86 184 86 192 76L260 160V190H80Z" class="ash"/>${stones([[120, 146, 4], [140, 122, 4], [204, 128, 4], [226, 150, 4], [170, 130, 4], [156, 154, 4], [190, 160, 4]])}<path d="M166 84H174L176 190H164Z" class="magma"/>` + text(170, 62, 'loose, at 30 to 35°', 'strong'),
+			caldera: () => `<path d="M10 150C60 140 90 96 112 72L120 128H220L228 72C250 96 280 140 330 150V190H10Z" class="ash"/><path d="M119 116H221L220 128H120Z" class="water"/><path d="M150 128C156 112 184 112 190 128Z" class="lava"/>` + text(170, 60, 'the top fell in', 'strong') + text(170, 158, 'emptied magma chamber below', 'on-pale small'),
+			neck: () => `<path d="M0 166H340V190H0Z" class="soft"/><path d="M146 166L152 52C160 40 180 42 186 54L194 166Z" class="lava"/><path d="M196 164L300 150L304 158L198 170ZM144 164L40 156L38 162L144 170Z" class="lava"/>` + text(170, 34, 'only the pipe is left', 'strong') + text(284, 142, 'dyke', 'strong'),
+			table: () => `<path d="M0 160H340V190H0Z" class="soft"/><path d="M70 160C84 130 96 96 108 90H232C244 96 256 130 270 160Z" class="ash"/><path d="M104 74H236L232 92H108Z" class="lava"/>` + text(170, 60, 'flat lava cap', 'strong') + text(170, 132, 'broken glass and pillows', 'on-pale') + text(170, 180, 'made under an ice sheet', 'on-pale small'),
+		}[kind];
+		return svg(340, 192, { shield: 'A shield volcano', strato: 'A stratovolcano', cinder: 'A cinder cone', caldera: 'A caldera', neck: 'A volcanic neck with dykes', table: 'A tuya: a volcano that grew under ice' }[kind], parts());
+	}
+
+	function fault({ kind }) {
+		const parts = {
+			fresh: () => path([[0, 70], [170, 78], [176, 122], [340, 130], [340, 200], [0, 200]], 'gravel', true) + line(170, 78, 190, 200, 'break') + text(236, 92, 'a steep, bare face', 'strong'),
+			old: () => `<path d="M0 70L120 76C160 82 186 116 226 124L340 130V200H0Z" class="gravel"/>` + line(178, 104, 194, 200, 'break') + text(246, 92, 'worn down to a ramp', 'strong'),
+			sideways: () => rect(0, 0, 340, 200, 'land', 8) + line(0, 100, 340, 100, 'break') + curve([[80, 0], [86, 50], [92, 100]], 'stream stream-big') + curve([[92, 100], [140, 102], [190, 102]], 'stream stream-big') + curve([[190, 102], [196, 150], [204, 200]], 'stream stream-big') + arrow(270, 84, 214, 84, 'ink-dark') + arrow(270, 118, 326, 118, 'ink-dark') + text(262, 60, 'a creek bent', 'on-pale') + text(262, 172, 'the same way each time', 'on-pale small'),
+			front: () => path([[0, 150], [40, 146], [70, 50], [340, 30], [340, 200], [0, 200]], 'rock', true) + [[60, 118], [150, 100], [240, 88]].map(([x, y]) => path([[x, y + 60], [x + 34, y - 26], [x + 70, y + 54]], 'soft', true)).join('') + line(0, 164, 340, 146, 'break') + path([[0, 166], [340, 148], [340, 200], [0, 200]], 'gravel', true) + text(170, 22, 'faceted spurs along a straight front', 'strong'),
+			blocks: () => path([[0, 120], [60, 124], [70, 60], [150, 54], [160, 130], [230, 126], [240, 50], [340, 44], [340, 200], [0, 200]], 'rock', true) + path([[0, 112], [61, 116], [60, 124], [0, 120]], 'sand', true) + path([[159, 118], [231, 114], [230, 126], [160, 130]], 'sand', true) + [[60, 124, 40, 200], [150, 54, 172, 200], [240, 50, 218, 200]].map(points => line(...points, 'break')).join('') + text(110, 44, 'range', 'strong') + text(194, 106, 'basin', 'strong') + text(290, 34, 'range', 'strong'),
+		}[kind];
+		return svg(340, 202, { fresh: 'A fresh fault scarp', old: 'An old fault scarp, worn to a ramp', sideways: 'A creek offset by a strike-slip fault, from above', front: 'A straight mountain front with triangular facets', blocks: 'Fault blocks: ranges and basins' }[kind], parts());
+	}
+
+	function frost({ kind }) {
+		const ring = (x, y, r, sides, turnBy) => Array.from({ length: sides }, (_, i) => [x + r * Math.cos(i / sides * 2 * Math.PI + turnBy), y + r * 0.86 * Math.sin(i / sides * 2 * Math.PI + turnBy)]), parts = {
+			wedges: () => rect(0, 0, 340, 200, 'land', 8) + [[56, 46], [140, 38], [224, 48], [300, 40], [38, 118], [112, 112], [190, 120], [268, 112], [76, 176], [154, 182], [234, 178], [312, 172]].map(([x, y], i) => path(ring(x, y, 40, 6, i * 0.35), i % 3 ? 'land wedge' : 'water wedge', true)).join(''),
+			circles: () => rect(0, 0, 340, 200, 'land', 8) + [[62, 56], [152, 44], [246, 60], [40, 142], [122, 136], [210, 146], [298, 136]].map(([x, y]) => dot(x, y, 'soil', 26) + stones(Array.from({ length: 15 }, (_, i) => [x + 31 * Math.cos(i / 15 * 6.283), y + 31 * Math.sin(i / 15 * 6.283), 5]))).join(''),
+			stripes: () => path([[0, 0], [340, 0], [340, 200], [0, 200]], 'soil', true) + [30, 86, 142, 198, 254, 310].map(x => stones(Array.from({ length: 13 }, (_, i) => [x + 5 * Math.sin(i * 1.7), 8 + i * 15.6, 7]))).join('') + arrow(58, 30, 58, 90, 'ink-dark') + text(58, 108, 'down', 'on-pale small'),
+			lobes: () => path([[0, 0], [340, 0], [340, 200], [0, 200]], 'land', true) + [[60, 60, 46], [168, 48, 54], [276, 66, 48], [110, 128, 52], [222, 134, 50]].map(([x, y, r]) => `<path d="M${x - r} ${y - 40}V${y}C${x - r} ${y + 34} ${x + r} ${y + 34} ${x + r} ${y}V${y - 40}" class="soil soil-edge"/>`).join('') + arrow(24, 120, 24, 180, 'ink-dark') + text(40, 192, 'downhill', 'on-pale at-start small'),
+			thaw: () => rect(0, 0, 340, 200, 'land', 8) + `<path d="M0 0H340V46C300 60 290 92 262 96C230 100 226 60 186 62C146 64 142 104 104 100C66 96 60 58 0 60Z" class="land"/><path d="M0 60C60 58 66 96 104 100C142 104 146 64 186 62C226 60 230 100 262 96C290 92 300 60 340 46V72C304 84 292 114 262 118C226 122 226 84 186 86C150 88 146 126 104 122C62 118 58 82 0 84Z" class="ice"/><path d="M0 84C58 82 62 118 104 122C146 126 150 88 186 86C226 84 226 122 262 118C292 114 304 84 340 72V200H0Z" class="soil"/>` + text(170, 36, 'tundra', 'on-pale') + text(170, 162, 'mud flowing away', 'on-pale') + text(314, 66, 'ice', 'on-pale small'),
+		}[kind];
+		return svg(340, 202, { wedges: 'Ice-wedge polygons from above', circles: 'Sorted circles from above', stripes: 'Stone stripes running downhill', lobes: 'Lobes of wet soil creeping downhill', thaw: 'A thaw slump: a cliff of ground ice, with mud flowing from it' }[kind], parts());
+	}
+
+	function marsh({ tide }) {
+		const y = 118 - tide * 12;
+		return svg(340, 200, `A salt marsh cut across, with the tide ${say(tide)} metres above its middle`, rect(0, 0, 340, 200, 'sky') + (y < 196 ? rect(0, y, 340, 200 - y, 'water') : '') + `<path d="M0 70L60 78L70 92L150 98L156 132L176 134L182 100L236 106C262 118 290 142 340 158V200H0Z" class="soil"/>` + [84, 100, 116, 132, 196, 212, 228].map(x => line(x, 98, x + 3, 84, 'blade')).join('') + [16, 30, 44].map(x => line(x, 74, x + 2, 52, 'blade')).join('') + line(0, y, 340, y, 'series look-main') + text(4, 44, 'high marsh', 'strong at-start') + text(112, 74, 'low marsh', 'strong') + text(166, 156, 'creek', 'on-pale') + text(290, 184, 'mud flat', 'on-pale'));
+	}
+
+	// The same ridge as squares so many metres wide
+	function sampled({ cell }) {
+		const real = x => 12 + 16 * Math.exp(-(((x - 90) / 14) ** 2)) + 9 * Math.exp(-(((x - 150) / 5) ** 2)) + 3 * Math.sin(x / 26) + 6 * Math.exp(-(((x - 38) / 9) ** 2)), X = x => 10 + x / 200 * 320, Y = y => 160 - y * 3.6, blocks = [];
+		for (let from = 0; from < 200; from += cell) { const to = Math.min(200, from + cell), points = Array.from({ length: 12 }, (_, i) => real(from + (to - from) * (i + 0.5) / 12)), mean = points.reduce((a, b) => a + b, 0) / 12; blocks.push(rect(X(from), Y(mean), X(to) - X(from), 172 - Y(mean), 'soft soil-edge')); }
+		return svg(340, 196, `Ground averaged over squares ${say(cell)} metres wide`, blocks.join('') + path(Array.from({ length: 201 }, (_, x) => [X(x), Y(real(x))]), 'series look-second') + text(330, 190, '200 m across. The line is the real ground', 'small at-end'));
+	}
+
+	return { ...figures, soil, hill, terraces, volcano, fault, frost, marsh, sampled, ramp, slide, network, pattern, channel, dune, coast, ice, bench, contours, shade, karst, GROUND };
 })();

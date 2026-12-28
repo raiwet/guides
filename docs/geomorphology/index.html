@@ -9,10 +9,11 @@
 	in are kept on this device. Lessons done and scores go to the Sheet, and nothing that's typed
 	(progress.js).
 
-	The numbers and rules are in land.js, and the landforms in landforms.js. The drawings are in
+	The first numbers and rules are in land.js, the newer sums in sums.js, the landforms in
+	landforms.js, the facts and glossary in facts.js, and real places in places.js. The drawings are in
 	figures.js, the lessons in lessons.js (and what you play with in them in explorers.js), the
-	problems in practice.js, and the tools in app.js. The lessons, practice and tabs work the same
-	way in every guide: that's the shared learn.js and learn-parts.js.
+	problems in practice.js, and the tools in app.js. Real places (cases.js) are shared by the guides.
+	The lessons, practice and tabs are the shared learn.js and learn-parts.js.
 -->
 <html lang="en">
 	<head>
@@ -20,14 +21,14 @@
 		<meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; worker-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; form-action 'none'; base-uri 'none'">
 		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 		<title>Geomorphology Guide</title>
-		<meta name="description" content="Learn why land looks the way it does, practise it, and use it: slopes, rivers, wind, coasts, ice, and reading maps and lidar.">
+		<meta name="description" content="Why land looks the way it does, and what’s changing it: weathering, slopes, rivers, wind, coasts, glaciers, frozen ground, faults and craters, with lidar, dating and hazards.">
 		<!-- How the link looks when shared (Teams, Outlook, Messages, LinkedIn…) -->
 		<meta property="og:type" content="website">
 		<meta property="og:site_name" content="Michael Raiwet">
 		<meta property="og:locale" content="en_CA">
 		<meta property="og:url" content="https://raiwet.ca/guides/geomorphology/">
 		<meta property="og:title" content="Geomorphology Guide">
-		<meta property="og:description" content="Learn why land looks the way it does, practise it, and use it: slopes, rivers, wind, coasts, ice, and reading maps and lidar.">
+		<meta property="og:description" content="Why land looks the way it does, and what’s changing it: weathering, slopes, rivers, wind, coasts, glaciers, frozen ground, faults and craters, with lidar, dating and hazards.">
 		<meta property="og:image" content="https://raiwet.ca/guides/geomorphology/assets/png/share.png">
 		<meta property="og:image:width" content="1200">
 		<meta property="og:image:height" content="630">
@@ -98,8 +99,8 @@
 				<div class="dialog-body">
 					<section class="part">
 						<h3>How to use this</h3>
-						<p><b>Learn</b> starts from nothing and builds up. <b>Practice</b> makes a new problem every time, and tells you what a wrong answer likely mixed up. <b>Tools</b> looks up landforms and does the sums.</p>
-						<p>For what’s in glacial deposits and how to tell them apart, see the Glacial Guide. For the rock underneath, see the Geology Guide.</p>
+						<p><b>Learn</b> starts from nothing and builds up. <b>Practice</b> makes a new problem every time, and tells you what a wrong answer likely mixed up. <b>Tools</b> looks up landforms, places and terms, and does the sums: slopes, rivers, floods from a record, soil loss, beaches, glaciers, and ages.</p>
+						<p>For what’s in glacial deposits and how to tell them apart, see the <a href="/guides/glacial/">Glacial Guide</a>. For the rock underneath, see the <a href="/guides/geology/">Geology Guide</a>.</p>
 					</section>
 					<section class="part">
 						<h3>Words you’ll see everywhere</h3>
@@ -117,6 +118,15 @@
 						<p>If a slope is moving or cracking, stay off it and call a geotechnical engineer. For flood maps, ask your municipality or the Water Security Agency.</p>
 					</section>
 					<section class="part">
+						<h3>Before you rely on a tool</h3>
+						<ul>
+						<li><b>Flood frequency</b> fits one curve to your record. A short record, a changed river or ice jams can make it very wrong.</li>
+						<li><b>Soil loss, longshore drift and glacial lake floods</b> are fits to measurements elsewhere. They can be off by several times.</li>
+						<li><b>Exposure age and scarp age</b> are first estimates. The age is only as good as the wear or creep rate you give it.</li>
+						<li><b>Ice-age dates</b> are rounded, and still being refined.</li>
+						</ul>
+					</section>
+					<section class="part">
 						<h3>Where it comes from</h3>
 						<ul>
 						<li><b>What it takes to move a grain:</b> U.S. Geological Survey report 2008-5093, from Julien</li>
@@ -124,6 +134,12 @@
 						<li><b>How rough rivers are:</b> Manning’s n, from the usual engineering tables</li>
 						<li><b>Slope strengths:</b> rough middles of textbook ranges</li>
 						<li><b>The speed that lifts and drops grains:</b> a simple version of Hjulström’s chart</li>
+						<li><b>Soil loss:</b> the Revised Universal Soil Loss Equation, as used in Canada (RUSLEFAC)</li>
+						<li><b>Bends:</b> Williams, 1986, and Dury, 1965. <b>Floods from ice-dammed lakes:</b> Walder and Costa, 1996</li>
+						<li><b>Rain and debris flows:</b> Caine, 1980. <b>Retreating beaches:</b> Bruun, 1962</li>
+						<li><b>Exposure ages:</b> about 4 atoms of beryllium-10 a gram a year at sea level (Borchers and others, 2016)</li>
+						<li><b>Glacial Lake Regina and its spillway:</b> Kehew, Lord and others. <b>Dunes:</b> Wolfe and others, 2001</li>
+						<li><b>Landslides:</b> government surveys and published studies of each one</li>
 						</ul>
 					</section>
 					<section class="part">
@@ -135,8 +151,12 @@
 			</dialog>
 		</main>
 		<script src="/projects/assets/js/2026-12-23/learn-parts.js"></script>  <!-- what the drawings, problems and tools share with other guides -->
+		<script src="../assets/js/cases.js"></script>  <!-- real places, shared by the guides -->
 		<script src="assets/js/land.js"></script>
 		<script src="assets/js/landforms.js"></script>
+		<script src="assets/js/sums.js"></script>
+		<script src="assets/js/facts.js"></script>
+		<script src="assets/js/places.js"></script>
 		<script src="assets/js/figures.js"></script>
 		<script src="assets/js/practice.js"></script>
 		<script src="assets/js/explorers.js"></script>
