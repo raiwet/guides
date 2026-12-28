@@ -7,125 +7,470 @@
 const Lessons = (function () {
 	const PARTS = [
 		{ title: 'Concepts', lessons: [
-			{ id: 'idea', title: 'What it’s for', about: 'Sorting rock by time, not by type', parts: [
+			{ id: 'idea', title: 'What sequence stratigraphy is', about: 'Sorting rock by time, not by type', parts: [
 				{ text: 'Walk out from a beach today and you cross sand, then silt, then mud. All three are forming <b>right now</b>. In rock, though, people draw lines around “the sandstone” as if it were one moment. It isn’t. It’s a beach that moved.' },
 				{ text: '<b>Sequence stratigraphy</b> sorts rock by <b>what formed together</b>. It looks for surfaces made at about one moment, and treats what’s between them as a package.' },
 				{ explore: 'settings', start: { kind: 'wave' } },
 				{ text: 'Do that, and you can <b>guess what’s between two holes</b>, and beyond them. It’s used most for oil and gas, but it works for coal, groundwater, uranium in sandstone and storing carbon dioxide too.' },
 				{ text: 'It looks hard mostly because of its words. The idea is simple: <b>the sea comes in and goes out, and leaves a pattern</b>.' },
-			], check: { ask: 'What does one of the thin lines in the drawing follow?', choices: [['One moment in time, from land to deep water', true, 'It’s the ground’s shape at that moment.'], ['One kind of rock', false, 'It crosses land, beach and mud.'], ['One height above the sea', false, 'It slopes down into deep water.']] }, practice: ['coast'], tool: 'build' },
-			{ id: 'room', title: 'Room for sediment', about: 'The sum behind everything', parts: [
+			], check: { ask: 'What does one of the thin lines in the drawing follow?', choices: [['One moment in time, from land to deep water', true, 'It’s the ground’s shape at that moment.'], ['One kind of rock', false, 'It crosses land, beach and mud.'], ['One height above the sea', false, 'It slopes down into deep water.']] }, practice: ['idea'], tool: 'build' },
+			{ id: 'facies', title: 'Facies and Walther’s law', about: 'Why settings stack in order', parts: [
+				{ text: 'A <b>facies</b> is a body of rock with a certain look, made in a certain setting: beach sand, bay mud, reef. Settings sit side by side. When the coast moves, one slides over the next.' },
+				{ text: 'So, with no gap, <b>what sits on top of what in a core was once side by side on the ground</b>. That’s <b>Walther’s law</b>.' },
+				{ explore: 'settings', start: { kind: 'still' } },
+				{ text: 'The useful part is when it’s <b>broken</b>. River sand right on deep-sea mud can’t have been side by side. Beach and shelf are missing between them, so you’ve found a <b>surface</b>.' },
+				{ list: ['Mud, silt, sand, coal: nothing skipped. The coast built out', 'Mud, then river sand: something was cut away', 'Beach sand, then deep mud: the sea came in quickly'] },
+			], check: { ask: 'Core shows sea mud, then right on it, river gravel. What does Walther’s law tell you?', choices: [['Something’s missing between them', true, 'Shelf and beach lie between those settings.'], ['Rivers flowed on the sea floor', false, 'They can’t. The order gives it away.'], ['The core is upside down', false, 'Possible, but check way-up signs first.']] }, practice: ['facies'], tool: 'surfaces' },
+			{ id: 'diachronous', title: 'Rock units and time', about: 'Why a sandstone isn’t one age', parts: [
+				{ text: 'A beach moves out at anything from a few metres to tens of metres a year. So the sand it leaves is <b>younger the farther out you go</b>. A bed like that is <b>diachronous</b>.' },
+				{ explore: 'moving', start: { km: 10, apart: 100 } },
+				{ text: 'Geologists keep several kinds of unit, because each answers a different question.' },
+				{ explore: 'set_units', start: { which: 'Lithostratigraphic' } },
+				{ text: 'A formation’s name on a log is about <b>rock</b>. A sequence is about <b>what formed together</b>. The two lines often cross.' },
+			], check: { ask: 'The top of the Viking sand is traced for 200 km. Is that line one moment in time?', choices: [['No, the sand gets younger one way', true, 'It’s the edge of a rock type, not a time line.'], ['Yes, it’s one formation', false, 'A formation is defined by rock, not by age.'], ['Yes, if the sand is thick', false, 'Thickness doesn’t change that.']] }, practice: ['diachronous'], tool: 'build' },
+			{ id: 'room', title: 'Accommodation', about: 'The balance behind everything', parts: [
 				{ text: 'Sediment can only pile up to about <b>sea level</b>. Above that, it washes away. So there has to be <b>room</b>, which geologists call <b>accommodation</b>.' },
 				{ text: 'Room is made two ways: <b>the sea rises, or the floor sinks</b>. Sediment uses it up. The coast goes whichever way the sum comes out.' },
 				{ explore: 'room', start: { rise: 20, sink: 20, pile: 60 } },
 				{ list: ['<b>Sediment wins:</b> the coast moves out. A <b>regression</b>', '<b>Room wins:</b> the coast backs up. A <b>transgression</b>', '<b>Room is lost:</b> the coast is forced out and down. A <b>forced regression</b>'] },
 				{ text: 'What matters is the sea next to <b>that spot’s own floor</b>: <b>relative</b> sea level. One coast can be drowning while another is building out, on the same day.' },
 			], check: { ask: 'The sea rises slowly, and a big river dumps lots of sand. What does the coast do?', choices: [['Moves out', true, 'There’s more sand than room.'], ['Backs up, because the sea is rising', false, 'Only if the sand can’t keep up.'], ['Stays put', false, 'Only if they match.']] }, practice: ['coast', 'room'], tool: 'room' },
+			{ id: 'relative', title: 'Relative sea level', about: 'The sea, the floor and the depth', parts: [
+				{ text: 'Three things get mixed up. Keep them apart:' },
+				{ list: ['<b>Eustatic sea level:</b> the whole ocean’s height, measured from the Earth’s centre', '<b>Relative sea level:</b> the sea’s height above the floor <b>at one spot</b>. It counts sinking', '<b>Water depth:</b> what’s left after sediment has filled in some of it'] },
+				{ text: 'So water can get <b>shallower while the sea rises</b>, if sediment piles up faster. And a fall in the world’s sea level may never be felt where the floor sinks quickly.' },
+				{ explore: 'relative', start: { up: 20, years: 1, sink: 50 } },
+				{ text: 'That’s why one place has a worn surface, and another, the same age, has none.' },
+			], check: { ask: 'The ocean falls at 30 m in a million years, and the floor sinks at 50. What happens to relative sea level?', choices: [['It rises, at 20 m in a million years', true, 'The floor drops faster than the sea.'], ['It falls at 30', false, 'That leaves out the floor.'], ['It falls at 80', false, 'Sinking makes room. It doesn’t take it away.']] }, practice: ['relative'], tool: 'relative' },
+			{ id: 'supply', title: 'Sediment supply', about: 'The other half of the balance', parts: [
+				{ text: 'It’s easy to think of only the sea. But the same rise gives a <b>regression at a river’s mouth</b> and a <b>transgression down the coast</b>, because one gets sand and the other doesn’t.' },
+				{ explore: 'supply', start: { supply: 1.8 } },
+				{ text: 'People write it as <b>A/S</b>: accommodation over supply. Over 1, the coast backs up. Between 0 and 1, it builds out. Below 0, it’s forced out.' },
+				{ explore: 'set_supplies', start: { which: 'Mountains rise' } },
+				{ text: 'You often can’t tell a drop in supply from a rise in the sea by looking at one spot. That’s why a tract is named for <b>how beds stack</b>, not for what the sea did.' },
+			], check: { ask: 'At one coast, a tract is transgressive. At the same moment, 100 km away, a delta builds out. How?', choices: [['The delta gets far more sediment', true, 'Same sea, different supply.'], ['One of them must be dated wrong', false, 'It’s common. Look at the Gulf of Mexico now.'], ['The sea is tilted', false, 'Not by enough to matter here.']] }, practice: ['supply'], tool: 'build' },
+			{ id: 'profile', title: 'Base level and rivers', about: 'When rivers cut, and when they fill', parts: [
+				{ text: 'A river works toward a slope where it <b>neither cuts nor fills</b>: its <b>equilibrium profile</b>. It meets the sea at the coast. Below that line, sediment stays. Above it, it’s taken away.' },
+				{ text: 'If the sea falls, does the river cut down? <b>Not always.</b> It depends on the slope of the sea floor that’s laid bare.' },
+				{ explore: 'profile', start: { shelf: 1.2, river: 0.4 } },
+				{ list: ['<b>Shelf steeper than the river:</b> it cuts. A valley works its way inland', '<b>Shelf gentler:</b> it just grows longer', '<b>Past the shelf’s edge:</b> it’s nearly always steeper, so big falls cut deep valleys'] },
+				{ text: 'Far inland, <b>climate and mountains</b> matter more than the sea. Its effect may die out within tens to a few hundred kilometres of the coast.' },
+			], check: { ask: 'The sea falls across a shelf flatter than the river. What’s likely?', choices: [['The river grows longer, with little cutting', true, 'It has no steeper slope to speed it up.'], ['It cuts a deep valley at once', false, 'It would need a steeper shelf.'], ['It flows backward', false, 'It still goes downhill to the sea.']] }, practice: ['profile'], tool: 'room' },
+			{ id: 'history', title: 'How the idea developed', about: 'From Walther to today', parts: [
+				{ text: 'The pieces are old. What changed in the 1970s was <b>seismic</b>, which let people see whole edges of continents at once.' },
+				{ explore: 'set_history', start: { which: 'Johannes Walther, 1894' } },
+				{ text: 'The first version leaned heavily on worldwide sea level. Many geologists objected: basins sink and rivers change, too. Today’s version <b>describes the pattern first</b>, and asks about causes after.' },
+			], check: { ask: 'What did Exxon’s group see in seismic that made it so useful?', choices: [['Reflections follow time lines, more than rock types', true, 'So the shapes show old sea floors.'], ['Oil shows up as black lines', false, 'It doesn’t, on ordinary seismic.'], ['Every basin is the same', false, 'That was the claim that drew the most argument.']] }, practice: ['history'], tool: 'terms' },
 		] },
-		{ title: 'Sequences and tracts', lessons: [
-			{ id: 'stacks', title: 'Small packages, and how they stack', about: 'Parasequences', parts: [
+		{ title: 'Tracts and surfaces', lessons: [
+			{ id: 'stacks', title: 'Parasequences and stacking patterns', about: 'The smallest packages, and what a row of them says', parts: [
 				{ text: 'The smallest package is a coast building out once, then being flooded. It gets <b>shallower going up</b>: mud, then silt, then beach sand. Then a sharp jump back to mud. That’s a <b>parasequence</b>, usually a few metres to tens of metres thick.' },
 				{ text: 'One tells you little. How a <b>row of them stacks up</b> tells you a lot.' },
 				{ explore: 'stacks', start: { kind: 'out' } },
 				{ text: 'In one hole, compare the <b>tops</b>. Sandier each time means building out. Muddier each time means stepping back.' },
 			], check: { ask: 'Going up a hole, each small cycle has less sand at its top. What was the coast doing?', choices: [['Backing up', true, 'Each one reached less far out.'], ['Building out', false, 'Then each would have more sand.'], ['Staying put', false, 'Then they’d all look alike.']] }, practice: ['stack'], tool: 'build' },
-			{ id: 'tracts', title: 'Four parts to each cycle', about: 'Systems tracts', parts: [
+			{ id: 'path', title: 'Shoreline trajectory', about: 'The path a coast takes', parts: [
+				{ text: 'Join up the coasts in a cross-section, oldest to youngest, and you get a line. That’s the <b>shoreline trajectory</b>. It says how room and sediment compared, without having to guess at the sea.' },
+				{ explore: 'path', start: { out: 20, up: 20 } },
+				{ list: ['<b>Out and up:</b> normal regression. Lowstand or highstand', '<b>Out and down:</b> forced regression. Falling stage', '<b>In and up:</b> transgression'] },
+				{ text: 'The steeper it climbs, the <b>thicker and narrower</b> the sand, with coastal plain mud between. The flatter it runs, the <b>thinner and wider</b>.' },
+			], check: { ask: 'A line through old beaches goes seaward and downward. What was happening?', choices: [['Relative sea level was falling', true, 'A coast can’t get lower any other way.'], ['The sea was rising slowly', false, 'Then it would climb.'], ['The coast was backing up', false, 'That would go toward land.']] }, practice: ['path'], tool: 'build' },
+			{ id: 'tracts', title: 'Systems tracts', about: 'The four parts of a cycle', parts: [
 				{ text: 'Let the sea go down and up once. Everything that formed in one part of that cycle, from land to deep water, is a <b>systems tract</b>.' },
 				{ explore: 'build', start: { step: 18 } },
 				{ list: ['<b>Falling stage:</b> the sea drops. Beaches step down and out', '<b>Lowstand:</b> it’s low, and just starting to rise. Sand piles up far out', '<b>Transgressive:</b> it rises fast. The coast backs up', '<b>Highstand:</b> it’s high, and slowing. The coast builds out again'] },
 				{ text: 'You <b>don’t need to know what the sea did</b> to use these. Go by how the packages stack: down, out, back, out. The sea is just the usual reason.' },
 				{ explore: 'pieces', start: { tract: 'rise' } },
 			], check: { ask: 'The packages step back toward the land, one after another. Which tract is it?', choices: [['Transgressive', true, 'Room is being made faster than it’s filled.'], ['Highstand', false, 'There the coast builds out.'], ['Falling stage', false, 'There it steps down and out.']] }, practice: ['tract', 'when', 'order'], tool: 'build' },
-			{ id: 'surfaces', title: 'The surfaces between', about: 'What to look for, and what each one means', parts: [
+			{ id: 'falling', title: 'Falling-stage systems tract', about: 'Forced regression', parts: [
+				{ text: 'As relative sea level drops, the coast is <b>pushed out and down</b>, however little sediment there is. This tract is easy to miss, and often gets lumped in with its neighbours.' },
+				{ explore: 'amount', start: { sea: 16 } },
+				{ explore: 'set_fallparts', start: { which: 'Detached shorefaces' } },
+				{ heading: 'How to know it' },
+				{ list: ['A beach with a <b>sharp base</b>, and no silt leading up to it', 'Each one <b>lower</b> than the last, against a marker above', '<b>No coastal plain</b> on top: just roots, or a lag', 'Beaches <b>far out</b>, alone in mud'] },
+			], check: { ask: 'Beach sand sits sharply on sea mud, with no silt between, and it’s lower than the beach behind it. What tract?', choices: [['Falling stage', true, 'Sharp base, and a step down.'], ['Transgressive', false, 'Those step back, toward land.'], ['Highstand', false, 'Those build out with a gradual base.']] }, practice: ['falling'], tool: 'hang' },
+			{ id: 'lowstand', title: 'Lowstand systems tract', about: 'The sea at its lowest, just turning', parts: [
+				{ text: 'The fall is over and the sea <b>begins to rise slowly</b>. Sediment still wins, so the coast still builds out. But now it builds <b>up</b> as well.' },
+				{ explore: 'pieces', start: { tract: 'low' } },
+				{ explore: 'set_lowparts', start: { which: 'Lowstand delta' } },
+				{ text: 'It’s bounded below by the <b>sequence boundary</b> and its correlative conformity, and above by the <b>maximum regressive surface</b>. On a wide, shallow shelf like the old Prairie sea, there may be no shelf edge at all, and the lowstand is only a thin beach far out.' },
+			], check: { ask: 'How does a lowstand coast differ from a falling-stage one?', choices: [['It climbs as it builds out', true, 'The sea has started to rise.'], ['It steps back toward land', false, 'That’s transgression.'], ['It has no sand', false, 'It has some of the thickest.']] }, practice: ['lowstand'], tool: 'build' },
+			{ id: 'transgressive', title: 'Transgressive systems tract', about: 'The sea coming in', parts: [
+				{ text: 'Now room is made <b>faster than sediment fills it</b>. The coast backs up, a step at a time. It’s often the <b>thinnest</b> tract, and the most varied.' },
+				{ explore: 'set_riseparts', start: { which: 'Transgressive lag' } },
+				{ text: 'What’s kept depends on how fast the sea came. If it’s <b>slow</b>, waves plane off nearly the whole coast and leave a lag. If it’s <b>fast</b>, beaches can be drowned whole.' },
+				{ list: ['<b>Base:</b> the maximum regressive surface, often merged with a ravinement', '<b>Top:</b> the maximum flooding surface', '<b>Going up:</b> deeper water, and usually finer beds'] },
+			], check: { ask: 'Why is the transgressive tract often just a few centimetres of pebbles and shells?', choices: [['Waves planed off the old coast as they came in', true, 'Only the heavy pieces were left.'], ['No sediment existed yet', false, 'It did. It was trapped in valleys and bays.'], ['Rivers washed it away', false, 'The coast was under water by then.']] }, practice: ['transgressive'], tool: 'surfaces' },
+			{ id: 'highstand', title: 'Highstand systems tract', about: 'Up, then out, then gone', parts: [
+				{ text: 'The rise is <b>slowing</b>, and sediment catches up. The coast turns around and builds out again. We’re in one now: most of today’s deltas began about <b>8,000 to 6,500 years ago</b>, when the rise slowed.' },
+				{ explore: 'set_highparts', start: { which: 'Early highstand' } },
+				{ text: 'Sands get <b>wider and flatter</b> as room runs out. Then the next fall wears off the top. In the middle of a continent, that can take nearly all of it.' },
+			], check: { ask: 'Why did deltas around the world start growing at about the same time, some 7,000 years ago?', choices: [['The sea’s rise slowed, so sediment could win', true, 'Before that, river mouths were being drowned.'], ['Rivers first appeared then', false, 'They’re as old as rain on land.'], ['The sea began to fall', false, 'Not the world’s. It slowed.']] }, practice: ['highstand'], tool: 'build' },
+			{ id: 'surfaces', title: 'Key surfaces', about: 'What to look for, and what each one means', parts: [
 				{ text: 'The packages are only as good as their edges. There are about six kinds, and <b>each forms at its own point in the cycle</b>.' },
 				{ explore: 'surfaces', start: { id: 'boundary' } },
 				{ text: 'Two do most of the work:' },
 				{ list: ['The <b>sequence boundary</b>, where land was worn while the sea was down. Things are missing here', 'The <b>maximum flooding surface</b>, from when the sea was farthest in. It’s the easiest to follow'] },
 				{ text: 'Often two or three merge into one. Where the ground was high, waves can plane off the old land surface, so <b>pebbles, a gap and sea mud</b> all sit on one line. Write down what you see, then sort out which it is.' },
 			], check: { ask: 'Which surface is best for lining up holes far apart?', choices: [['The maximum flooding surface', true, 'It’s wide, nearly flat, and nearly one moment.'], ['The base of the river sand', false, 'It goes up and down along valleys.'], ['The top of the sand', false, 'It’s a different age in each hole.']] }, practice: ['surface', 'moment'], tool: 'surfaces' },
-			{ id: 'time', title: 'Drawing time', about: 'Charts that show what’s missing', parts: [
+			{ id: 'ravinement', title: 'Erosion surfaces', about: 'Ravinements, incision and more', parts: [
+				{ text: 'Not every sharp surface is a sequence boundary. Several things cut into sediment, and each means something else.' },
+				{ explore: 'set_ravines', start: { which: 'Wave ravinement' } },
+				{ text: 'The test is <b>what’s below, what’s above, and which way it gets younger</b>:' },
+				{ list: ['<b>Land on sea beds:</b> the sea went out. Sequence boundary', '<b>Sea mud on beach or land:</b> the sea came in. Ravinement', '<b>Beach on sea mud, sharply:</b> the sea was falling. Regressive erosion'] },
+				{ text: 'When a ravinement cuts right down to the old land surface, one line is <b>both</b>. In the middle of a continent, that’s the usual case.' },
+			], check: { ask: 'Sea mud, on a layer of shark teeth, on rooted soil. What cut the surface?', choices: [['Waves, as the sea came in', true, 'A wave ravinement, merged with the older land surface.'], ['A river', false, 'You’d see river sand above, not sea mud.'], ['Waves, as the sea fell', false, 'Then beach sand would be on top.']] }, practice: ['ravinement'], tool: 'surfaces' },
+			{ id: 'condensed', title: 'Condensed sections', about: 'A lot of time in a little rock', parts: [
+				{ text: 'When the coast is farthest away, hardly any mud reaches the shelf. A few centimetres may hold <b>a hundred thousand years or more</b>. Everything else that falls, like shells, ash and plankton, isn’t diluted.' },
+				{ explore: 'mudpace', start: { speed: 5 } },
+				{ explore: 'set_condensed', start: { which: 'High gamma ray' } },
+				{ text: 'That makes it the best place for <b>fossils and dates</b>, and usually for <b>source rock</b>. But it can look like a gap. If fossil zones are all there but squashed together, it’s condensed. If one is missing, time is missing.' },
+			], check: { ask: 'Three ammonite zones lie within 20 cm of shale. Elsewhere they span 60 m. What is it?', choices: [['A condensed section', true, 'The time’s all there, in very little mud.'], ['An unconformity', false, 'Then a zone would be missing.'], ['A slump', false, 'That would mix them up.']] }, practice: ['condensed'], tool: 'rates' },
+			{ id: 'burrows', title: 'Trace fossils at surfaces', about: 'Firm mud, hard floors and brackish bays', parts: [
+				{ text: 'Animals burrow differently in soup, in firm mud and in rock. So burrows can show that a <b>sea floor was buried, squeezed, and laid bare again</b>.' },
+				{ explore: 'set_ichno', start: { which: 'Glossifungites' } },
+				{ text: 'In core, look for burrows with <b>sharp, unsquashed walls</b>, filled with coarser sand than the mud around them. The mud must have been firm to hold them open.' },
+				{ text: 'Western Canada is where much of this was worked out, in Viking and Mannville core, by George Pemberton, James MacEachern and others.' },
+			], check: { ask: 'Sharp-walled burrows full of coarse sand go down into dark shale. What had happened to the shale?', choices: [['It had been buried, then uncovered', true, 'That made it firm enough to hold open burrows.'], ['It was still soup', false, 'Soft mud would close up and blur them.'], ['It was solid rock', false, 'Then they’d be borings, cut straight through shells and grains.']] }, practice: ['burrows'], tool: 'surfaces' },
+			{ id: 'time', title: 'Wheeler diagrams', about: 'Cross-sections with time going up', parts: [
 				{ text: 'A cross-section shows <b>how thick</b> things are. It hides how much time is missing, because a gap has no thickness. So geologists also draw the same thing with <b>time going up the page</b>. It’s called a <b>Wheeler diagram</b>.' },
 				{ explore: 'time', start: { by: 'rock' } },
 				{ list: ['<b>Blank:</b> nothing kept. Either nothing settled, or it was worn off', '<b>Widest blank near the land:</b> the sequence boundary', '<b>Thin in rock but long in time:</b> the deep mud around the flooding surface'] },
 				{ text: 'That last one is a <b>condensed section</b>. A few centimetres can hold a million years. Watch for it in core: black shale, phosphate, piles of tiny fossils, high uranium.' },
 			], check: { ask: 'On a time chart, where is the blank part widest?', choices: [['Near the land', true, 'It was out of the water longest.'], ['In deep water', false, 'Mud kept on settling there.'], ['It’s the same all over', false, 'It narrows seaward, until it’s gone.']] }, practice: ['chart'], tool: 'build' },
+			{ id: 'hierarchy', title: 'Orders and hierarchy', about: 'Cycles within cycles', parts: [
+				{ text: 'Sea level moves on many beats at once. So small sequences stack up inside larger ones, and a small highstand can sit in a large transgression.' },
+				{ explore: 'nested', start: { small: 15, large: 30 } },
+				{ list: ['<b>Second order:</b> about 3 to 50 million years. Sloss’s are near the long end', '<b>Third order:</b> about 0.5 to 3 million', '<b>Fourth and fifth:</b> tens to hundreds of thousands. Many paced by the orbit'] },
+				{ text: 'People draw those lines in different places, and there may be <b>no natural breaks</b> between them. Safer: name the largest cycle you can see “first” in your own study, then number down. And always say how many years you mean.' },
+			], check: { ask: 'On the falling side of a big cycle, what do the small ones look like?', choices: [['Deep falls and weak rises', true, 'The big fall adds to each small one.'], ['No falls at all', false, 'That’s on the rising side.'], ['Exactly the same as elsewhere', false, 'The big cycle changes them all.']] }, practice: ['hierarchy'], tool: 'beats' },
+			{ id: 'names', title: 'Sequence models compared', about: 'Same rock, different names', parts: [
+				{ text: 'Everyone sees the same surfaces. They argue about <b>which one should start a new sequence</b>.' },
+				{ list: ['<b>Exxon’s way</b> (Vail, Posamentier, Van Wagoner): at the worn land surface, and its match out at sea. The most common', '<b>Galloway’s way:</b> at the maximum flooding surface. The easiest to find', '<b>Transgressive–regressive</b> (Embry, of the Geological Survey of Canada): at the land surface, and where the coast turned around'] },
+				{ explore: 'set_models', start: { which: 'Depositional sequence' } },
+				{ text: 'Some have three tracts, and put the falling stage in with the highstand or the lowstand. In 2009, 28 authors who use different ones agreed to <b>name the surfaces first</b>, and let people pick where to start. This guide does that.' },
+				{ text: 'So when you read a report, <b>check which way it uses</b>. A “lowstand” in one may be a “falling stage” in another. If you write one, say which you used, and mark the surfaces.' },
+			], check: { ask: 'Two reports draw sequences at different places in the same well. What’s the first thing to check?', choices: [['Which surface each one starts a sequence at', true, 'They may agree on everything but that.'], ['Which is newer', false, 'Neither has to be wrong.'], ['Whether the well was logged twice', false, 'That’s rarely it.']] }, practice: ['names', 'moment'], tool: 'surfaces' },
 		] },
-		{ title: 'Recognition in data', lessons: [
-			{ id: 'logs', title: 'Reading it from logs', about: 'Funnels, bells and boxes', parts: [
-				{ text: 'The <b>gamma ray</b> log goes left for clean sand and right for mud. So its shape shows how things changed going up.' },
-				{ explore: 'shapes', start: { kind: 'funnel' } },
-				{ text: 'A row of funnels is a row of parasequences. Watch whether the <b>left ends</b> reach farther each time, or less far.' },
-				{ list: ['<b>Highest gamma ray in a thick shale:</b> likely a maximum flooding surface', '<b>Funnel cut off by a box with a sharp base:</b> maybe a sequence boundary', '<b>Funnel with no gradual base:</b> maybe a falling-stage beach'] },
-				{ text: 'Shapes only hint. A delta, a beach and a deep-sea fan can all make a funnel. <b>Get core</b> for at least one hole. And feldspar, mica or uranium can make clean sand look muddy.' },
-			], check: { ask: 'A log shows three funnels, each reaching farther left than the one below. What is it?', choices: [['A coast building out', true, 'Each cycle ends sandier.'], ['A coast backing up', false, 'Then each would reach less far.'], ['One river', false, 'That’s more like a bell or a box.']] }, practice: ['log'], tool: 'build' },
-			{ id: 'drill', title: 'Drill it yourself', about: 'What each hole sees, and doesn’t', parts: [
-				{ text: 'Here’s the same coast. Move the hole, and see how different the story looks.' },
-				{ explore: 'drill', start: { at: 50 } },
-				{ list: ['<b>Near land:</b> most of the time is missing, and what’s left is land on land', '<b>In the middle:</b> the best place. Beaches, mud and sharp jumps', '<b>Far out:</b> mud on mud. It’s all there, but you can hardly see the edges'] },
-				{ text: 'So nobody works from one hole. You <b>find the surfaces where they’re clear</b>, then follow them to where they aren’t.' },
-			], check: { ask: 'Why is it hard to find a sequence boundary in deep water?', choices: [['Nothing was worn away there', true, 'It’s mud on mud. The surface is real, but it hardly shows.'], ['There’s no rock there', false, 'There’s plenty. It’s mud.'], ['The sea never changed there', false, 'It did. The bottom was too deep to notice.']] }, practice: ['log', 'chart'], tool: 'build' },
-			{ id: 'matching', title: 'Matching holes', about: 'The most useful skill here', parts: [
-				{ text: 'It’s tempting to join sand to sand. Often it’s <b>wrong</b>. Beach sands lie like shingles on a roof, each sloping out and ending in mud. Join their tops, and you cross from one to the next without knowing it.' },
-				{ heading: 'A way that works' },
-				{ list: ['<b>Hang the logs</b> on a bentonite or a maximum flooding surface, so it’s flat', '<b>Mark the flooding surfaces</b> in each one. Match those first', '<b>Mark sharp-based sands</b> next. They may cut down through what you’ve matched', '<b>Then</b> fill in the sand between', '<b>Test it:</b> fossils, burrows, pressures, and what each well pumps'] },
-				{ text: 'If two wells in “the same sand” have different pressures, they aren’t in the same sand.' },
-			], check: { ask: 'What should you match first between two logs?', choices: [['Flooding surfaces and ash beds', true, 'They’re the closest thing to one moment.'], ['The thickest sands', false, 'They may be different shingles.'], ['The deepest beds', false, 'Depth changes with folding and sinking.']] }, practice: ['match'], tool: 'surfaces' },
-			{ id: 'seismic', title: 'Seeing it on seismic', about: 'How beds end', parts: [
-				{ text: 'This whole way of thinking came from <b>seismic</b>: sound bounced off layers under the sea floor. The bounces follow <b>bedding</b>, which is close to lines of time.' },
-				{ explore: 'ends', start: { kind: 'onlap' } },
-				{ text: 'Look at <b>where the lines stop</b>, not at the lines themselves. Lots of ends along one line means it’s a surface.' },
-				{ list: ['<b>Onlap</b> above and <b>truncation</b> below: a sequence boundary', '<b>Downlap</b> onto a line: a maximum flooding surface'] },
-				{ text: 'Seismic can miss anything thinner than about 10 to 20 m, so a bed that seems to end may only have got too thin to see.' },
-			], check: { ask: 'Sloping beds end down onto a flat surface. What is that surface likely?', choices: [['A maximum flooding surface', true, 'A coast built out over it afterward.'], ['A sequence boundary', false, 'Look for onlap above, and cut-off beds below.'], ['A fault', false, 'A fault breaks beds. It doesn’t gather their ends like this.']] }, practice: ['ends'], tool: 'surfaces' },
-		] },
-		{ title: 'Special cases', lessons: [
-			{ id: 'valleys', title: 'Valleys cut and filled', about: 'Where the best sand hides', parts: [
+		{ title: 'Rivers, coasts and deep water', lessons: [
+			{ id: 'rivers', title: 'River and floodplain sequences', about: 'Sequences with no sea in sight', parts: [
+				{ text: 'On land there are no flooding surfaces to pick. Instead, look at <b>how close together the channels are</b>. A river always moves about. What changes is how much mud piles up before it comes back.' },
+				{ explore: 'stacked', start: { pace: 0.2 } },
+				{ explore: 'set_fluvial', start: { which: 'Low room' } },
+				{ text: 'Be careful: a <b>wetter climate or a steeper land</b> does the same thing. Tides reaching inland, coals and strong soils help to tie river beds to the coast.' },
+			], check: { ask: 'Going up, a river section changes from a sheet of sand to thin sands alone in mud, with coal. What changed?', choices: [['Room was being made faster', true, 'Mud buried each channel before the next came by.'], ['The river stopped', false, 'There are still channels.'], ['The sea fell', false, 'That would bring channels closer together.']] }, practice: ['rivers'], tool: 'room' },
+			{ id: 'valleys', title: 'Incised valleys', about: 'Cut as the sea falls, filled as it rises', parts: [
 				{ text: 'When the sea drops far enough, rivers <b>cut down</b> into what used to be sea floor. When it comes back, those valleys fill first.' },
 				{ explore: 'valley', start: { step: 3 } },
 				{ text: 'So you get river sand, sealed in mud, in a long narrow strip. The hole beside it misses completely. The valley’s edge is a <b>sequence boundary</b>, and so is the thin old soil on the ground between valleys.' },
+				{ explore: 'hit', start: { wide: 1, apart: 1.6 } },
 				{ text: 'On the Prairies, the <b>Viking and Mannville</b> have several of these. Many hold oil or gas.' },
 			], check: { ask: 'One well has 20 m of clean sand. Another, 1 km away, has none, only an old soil at that level. What’s likely?', choices: [['A filled valley, with one well in it and one beside it', true, 'The soil and the valley’s base are the same surface.'], ['A log error', false, 'A soil in the second one makes sense of it.'], ['A beach', false, 'Beaches are wider, and they thin out gently.']] }, practice: ['valley'], tool: 'surfaces' },
-			{ id: 'lime', title: 'When it’s limestone', about: 'Reefs make their own rules', parts: [
+			{ id: 'estuaries', title: 'Valley fills and estuaries', about: 'Three parts, and which to drill', parts: [
+				{ text: 'As the sea floods a valley it becomes an <b>estuary</b>, with rivers bringing sand at one end and waves and tides at the other. The middle gets mud.' },
+				{ explore: 'parts', start: { part: 'mouth' } },
+				{ text: 'As the sea keeps rising, all three move <b>up the valley</b>. So one well can go through river sand, bay-head delta, bay mud, then tidal sand, and sea shale on top.' },
+				{ list: ['<b>Sand runs along the valley</b>, across the old coast', '<b>Middle mud</b> can cut the sand in two', '<b>Tide-dominated</b> ones, like the Bay of Fundy’s, have sand bars down the middle instead'] },
+			], check: { ask: 'A well in a valley fill has only bay mud. Where should the next one go?', choices: [['Up or down the valley', true, 'Sand is at each end of the estuary.'], ['Off to the side of the valley', false, 'That’s older beach or shelf.'], ['Nowhere. There’s no sand', false, 'One well has only seen the middle.']] }, practice: ['estuaries'], tool: 'cases' },
+			{ id: 'deltas', title: 'Deltas and switching lobes', about: 'Cycles without a change in the sea', parts: [
+				{ text: 'A delta builds out until its path to the sea is long and flat. Then the river breaks through somewhere shorter. The old lobe <b>sinks, and the sea covers it</b>.' },
+				{ explore: 'switching', start: { step: 2 } },
+				{ text: 'The Mississippi has done this about <b>every 1,000 to 2,000 years</b>. In rock, each lobe is a <b>parasequence</b>, with a flooding surface on top, just like one made by the sea.' },
+				{ text: 'The difference is <b>how far it goes</b>. A switch floods one lobe. A rise in the sea floods the whole coast.' },
+			], check: { ask: 'A flooding surface covers one delta lobe and can’t be found 40 km away. What’s the simplest cause?', choices: [['The river switched', true, 'Only that lobe lost its sediment.'], ['An ice sheet melted', false, 'That would flood every coast.'], ['The whole basin sank', false, 'Then it would be found everywhere.']] }, practice: ['deltas'], tool: 'spectrum' },
+			{ id: 'shorefaces', title: 'Shorefaces and parasequences', about: 'Reading one cycle, bed by bed', parts: [
+				{ text: 'A parasequence at a sandy coast has a set order, from mud below the storms to roots behind the beach. Learn it, and you can say <b>how far out</b> each foot of core was.' },
+				{ explore: 'set_shores', start: { which: 'Offshore' } },
+				{ text: 'Trace one parasequence out to sea, and it loses its parts <b>from the top down</b>: first the beach, then the upper shoreface, until it’s only slightly siltier mud. The flooding surface goes on, but it’s mud on mud.' },
+				{ text: 'The beach (foreshore) is within a metre or two of sea level. Two of them, in two parasequences, show <b>how much room was made</b> between.' },
+			], check: { ask: 'A core has offshore mud, storm beds, lower shoreface sand, then mud again. Where is this well?', choices: [['Farther out than the beach got', true, 'The cycle has no upper shoreface or beach.'], ['On the old land', false, 'You’d see roots, coal or beach.'], ['In a river', false, 'Nothing here was made by a river.']] }, practice: ['shorefaces'], tool: 'picker' },
+			{ id: 'coals', title: 'Coal and ancient soils', about: 'Water tables that follow the sea', parts: [
+				{ text: 'Peat needs its water table to <b>rise just as fast as it grows</b>: about a millimetre a year or so. Too slow and it rots. Too fast and it drowns. So thick coal marks a certain part of the cycle.' },
+				{ explore: 'set_coals', start: { which: 'Early in the rise' } },
+				{ text: '<b>Soils</b> are the opposite: they form when nothing piles up. The longer the wait, the stronger the soil. On ground between valleys, the sequence boundary is often just <b>a well-developed soil</b>.' },
+				{ text: 'A coal traced toward the sea often passes into a <b>flooding surface</b>. That’s a neat way to carry a time line onto land.' },
+			], check: { ask: 'Where do the thickest, widest coals usually form?', choices: [['Behind the coast, as the sea rises', true, 'The water table climbs along with the peat.'], ['On bare ground, as the sea falls', false, 'The water table drops, and peat rots.'], ['In deep water', false, 'Peat grows from plants rooted in a swamp.']] }, practice: ['coals'], tool: 'surfaces' },
+			{ id: 'margins', title: 'Shelf edges and deep water', about: 'When sand gets past the shelf', parts: [
+				{ text: 'Where a shelf drops off into deep water, what the sea does decides <b>whether sand can get there</b>.' },
+				{ explore: 'edge', start: { stage: 'low' } },
+				{ text: 'That’s the usual story: <b>fans at lowstand</b>. But not always:' },
+				{ list: ['A <b>narrow shelf</b> or a <b>huge river</b> can feed deep water at any time. The Congo does it today', 'A canyon that cuts right to the beach catches sand moving along the shore, as in California', '<b>Limestone</b> sends most out at highstand'] },
+				{ text: 'The slopes left behind are <b>clinoforms</b>. Their height is roughly how deep the water was.' },
+			], check: { ask: 'Why do most deep-sea sands form when the sea is low?', choices: [['Rivers reach the shelf’s edge', true, 'Sand goes straight down the slope.'], ['Deep water dries up', false, 'It’s still kilometres deep.'], ['Rain falls on the sea floor', false, 'It’s under the sea the whole time.']] }, practice: ['margins'], tool: 'clinoform' },
+			{ id: 'fans', title: 'Deep-sea fans', about: 'Slumps, channels, lobes and drapes', parts: [
+				{ text: 'Through one cycle, the deep floor tends to get a set order: <b>slumps, then sandy lobes, then channels with mud banks, then mud</b>.' },
+				{ explore: 'set_fans', start: { which: 'Lobe' } },
+				{ text: 'Sequence boundaries are hard to pick here, since nothing was bare. People use the <b>base of the first slump or sand</b>, and the <b>condensed mud</b> between fans, which has the fossils.' },
+				{ text: 'Fans have their own switches, too. Lobes and channels move by themselves, so not every change up a core is from the sea.' },
+			], check: { ask: 'What’s the best marker between two deep-sea fans?', choices: [['The condensed mud on top of the lower one', true, 'It’s wide, slow, and full of dateable fossils.'], ['The coarsest sand', false, 'It’s only where one channel ran.'], ['A soil', false, 'It was never dry land.']] }, practice: ['fans'], tool: 'terms' },
+			{ id: 'lakes', title: 'Lake sequences', about: 'Fast, sharp and driven by climate', parts: [
+				{ text: 'A lake’s level depends on <b>rain, rivers and drying</b>, not on the ocean. It can go up or down by 100 m in a few thousand years, far faster than most seas.' },
+				{ explore: 'set_lakes', start: { which: 'Balanced' } },
+				{ text: 'One big difference: when a lake rises it’s often because <b>rivers are bringing more water, and more sediment</b>. So high water and lots of sand can come together. At the sea, those two aren’t linked.' },
+				{ text: 'Lakes can keep the orbit’s beat very clearly. The Newark Basin’s ran for more than 20 million years.' },
+			], check: { ask: 'Why can a lake’s cycles be so much sharper than the sea’s?', choices: [['It’s small, so climate can move it a long way, fast', true, 'The ocean is far too big for that.'], ['Lakes have tides', false, 'Hardly any.'], ['Lakes sink faster', false, 'Some do, but that isn’t why.']] }, practice: ['lakes'], tool: 'spectrum' },
+		] },
+		{ title: 'Limestone and salt', lessons: [
+			{ id: 'lime', title: 'Carbonate sequences', about: 'Why limestone does the opposite of sand', parts: [
 				{ text: 'Sand is brought in from the land. <b>Limestone is made on the spot</b>, by living things in sunlit water. So it acts differently.' },
 				{ list: ['<b>Keeps up:</b> reefs grow as fast as the sea rises. They go straight up', '<b>Catches up:</b> the sea gets ahead, then growth fills in. It gets shallower upward', '<b>Gives up:</b> it drowns. Black shale covers it'] },
 				{ text: 'Most is made when the sea is <b>high</b> and the shelf is covered. When it’s low, the shelf is bare and rain eats <b>caves</b> in it. Sandy coasts are nearly the reverse.' },
 				{ heading: 'And salt' },
 				{ text: 'If the sea drops until a basin is nearly cut off, it dries, and <b>salt fills it fast</b>. That’s the Prairie Evaporite: Winnipegosis reefs grew while the sea was high, then salt filled the space between them once it was cut off.' },
 			], check: { ask: 'The sea drops below the top of a limestone shelf. What happens on it?', choices: [['Rain dissolves holes in it', true, 'Growth stops, and caves and soils form.'], ['It grows faster', false, 'It’s out of the water.'], ['Rivers cut deep valleys full of sand', false, 'Less likely. Rain soaks in, and there’s often little sand around.']] }, practice: ['lime'] },
-			{ id: 'cycles', title: 'What makes the sea go up and down', about: 'Slow, fast, and in between', parts: [
+			{ id: 'platforms', title: 'Reefs and carbonate platforms', about: 'Keeping up, catching up and giving up', parts: [
+				{ text: 'Limestone is made where it lies, in the top <b>10 to 20 m</b> of water mostly. So what a platform does depends on a race between the sea and living things.' },
+				{ explore: 'growth', start: { kind: 'keep' } },
+				{ explore: 'race', start: { rise: 6, grow: 4 } },
+				{ text: 'Healthy reefs can grow <b>several millimetres a year</b>, over 100 times faster than most basins sink. So drowning needs something more: a very quick rise, mud, cold, or too many nutrients.' },
+				{ explore: 'set_shelves', start: { which: 'Rimmed shelf' } },
+			], check: { ask: 'Reefs can outgrow almost any slow rise. So what does a drowned platform suggest?', choices: [['Something hurt the reef, or the rise was very fast', true, 'Look for mud, cooling, nutrients or a sudden jump.'], ['The sea rose slowly', false, 'It would have kept up.'], ['The sea fell', false, 'Then it would be bare, with caves.']] }, practice: ['platforms'], tool: 'cases' },
+			{ id: 'peritidal', title: 'Shallowing-upward limestone cycles', about: 'Metres thick, and hundreds of them', parts: [
+				{ text: 'Flat limestone platforms are built of small cycles, <b>1 to 10 m thick</b>, one on another. Each fills its own space to the top of the tide, then waits to be flooded.' },
+				{ explore: 'set_peritidal', start: { which: 'Subtidal' } },
+				{ text: 'What makes them? The orbit, probably, when there was ice. Tidal flats building out and choking themselves, perhaps, when there wasn’t. A <b>Fischer plot</b> shows whether they thicken and thin in a pattern: thicker cycles mean room was growing.' },
+				{ text: 'Under southern Saskatchewan, the <b>Duperow, Birdbear and Mission Canyon</b> are full of them.' },
+			], check: { ask: 'On a Fischer plot, the line climbs through 15 cycles. What does it mean?', choices: [['Cycles were thicker than average, so room was growing', true, 'A sign of a longer rise underneath.'], ['The sea was falling', false, 'Then cycles would thin.'], ['The rock is tilted', false, 'It uses only thickness.']] }, practice: ['peritidal'], tool: 'fischer' },
+			{ id: 'brines', title: 'Evaporite sequences', about: 'Salt fills space that’s already there', parts: [
+				{ text: 'Sand and limestone wait for room. Salt doesn’t: it can fill a deep basin <b>at centimetres a year</b>, thousands of times faster than the floor sinks. So most thick salt fills a hole made earlier.' },
+				{ explore: 'drying', start: { salt: 200 } },
+				{ explore: 'set_brines', start: { which: 'Nearly cut off' } },
+				{ text: 'In sequence terms, salt usually sits <b>at the lowstand, or early in the rise</b>, lapping onto the sides of highstand reefs. The top of the reefs, bare at the time, may have holes and salt plugs.' },
+			], check: { ask: 'Salt laps up against the sides of a reef. Which came first?', choices: [['The reef', true, 'It grew when the sea was open. Salt filled in around it.'], ['The salt', false, 'Reefs can’t live in brine.'], ['Both grew together', false, 'Reef animals die at that saltiness.']] }, practice: ['brines'], tool: 'cases' },
+			{ id: 'mixing', title: 'Mixed sand and limestone', about: 'Reciprocal sedimentation', parts: [
+				{ text: 'Mud and sand smother reefs. So where both could form, they often <b>take turns</b>: limestone when the sea’s high, sand when it’s low.' },
+				{ explore: 'set_mixing', start: { which: 'High sea' } },
+				{ text: 'On logs this can fool you. A <b>clean gamma ray</b> could be either one. Use density, neutron or photoelectric logs, or a drop of acid on cuttings.' },
+				{ text: 'And sand between two limestones isn’t a beach building out. It may be wind-blown or river sand that crossed the bare platform: <b>a lowstand</b>.' },
+			], check: { ask: 'A thin sandstone lies between two thick shelf limestones. When was it likely laid down?', choices: [['When the sea was low', true, 'Sand crossed the shelf while limestone wasn’t growing.'], ['When the sea was highest', false, 'Then sand is trapped near land.'], ['Long after both', false, 'It lies between them, so it’s between in age.']] }, practice: ['mixing'], tool: 'surfaces' },
+		] },
+		{ title: 'Causes', lessons: [
+			{ id: 'cycles', title: 'Causes of sea-level change', about: 'Slow, fast, and in between', parts: [
 				{ list: ['<b>Tens of millions of years:</b> continents drift, and ridges swell and push water out', '<b>A few million:</b> basins sink faster or slower', '<b>Tens to hundreds of thousands:</b> ice sheets grow and melt. The sea was about 120 m lower 20,000 years ago', '<b>Any time:</b> a delta switches sides, and the old one sinks. No change in the sea needed'] },
 				{ heading: 'The orbit’s beat' },
 				{ text: 'The Earth wobbles, tilts and changes the shape of its orbit on a schedule. That nudges the climate, which moves ice and water. So some cycles have a <b>steady beat</b>.' },
 				{ explore: 'beats', start: { metres: 5, rate: 50 } },
 				{ text: 'These sizes are called <b>orders</b>: first is the longest, and fifth the shortest. People don’t agree on exactly where the lines are, so say how long you mean.' },
 			], check: { ask: 'Cycles are 4 m thick, and the beds built up at 40 m in a million years. How long is each?', choices: [['About 100,000 years', true, '4 ÷ 40 is a tenth of a million.'], ['About 10,000 years', false, 'Check the zeros: 0.1 million.'], ['About 160 million years', false, 'Divide. Don’t multiply.']] }, practice: ['lasts'], tool: 'beats' },
-			{ id: 'names', title: 'Why the books disagree', about: 'Same rock, different names', parts: [
-				{ text: 'Everyone sees the same surfaces. They argue about <b>which one should start a new sequence</b>.' },
-				{ list: ['<b>Exxon’s way</b> (Vail, Posamentier, Van Wagoner): at the worn land surface, and its match out at sea. The most common', '<b>Galloway’s way:</b> at the maximum flooding surface. The easiest to find', '<b>Transgressive–regressive</b> (Embry, of the Geological Survey of Canada): at the land surface, and where the coast turned around'] },
-				{ text: 'Some have three tracts, and put the falling stage in with the highstand or the lowstand. In 2009, a big group of them agreed to <b>name the surfaces first</b>, and let people pick where to start. This guide does that.' },
-				{ text: 'So when you read a report, <b>check which way it uses</b>. A “lowstand” in one may be a “falling stage” in another. If you write one, say which you used, and mark the surfaces.' },
-			], check: { ask: 'Two reports draw sequences at different places in the same well. What’s the first thing to check?', choices: [['Which surface each one starts a sequence at', true, 'They may agree on everything but that.'], ['Which is newer', false, 'Neither has to be wrong.'], ['Whether the well was logged twice', false, 'That’s rarely it.']] }, practice: ['surface', 'moment'], tool: 'surfaces' },
+			{ id: 'orbits', title: 'Orbital cycles', about: 'Tilt, wobble and shape', parts: [
+				{ text: 'The Sun, Moon and planets tug on the Earth, so its orbit and tilt change on a <b>schedule we can work out</b>. It shifts sunlight between seasons, and climate follows.' },
+				{ explore: 'orbit', start: { which: 'all' } },
+				{ text: 'The long orbit beat, <b>405,000 years</b>, is set mostly by Jupiter and Venus, and has stayed steady for hundreds of millions of years. Tilt and wobble were <b>quicker</b> long ago, as the Moon was closer.' },
+				{ heading: 'Finding them in rock' },
+				{ list: ['Take an even set of readings: gamma ray, colour, magnetism', 'Look for beats with the right <b>ratios</b>: about 5 wobbles to a short orbit swing, and 4 of those to a long one', '<b>One beat proves nothing.</b> Three, in the right ratios, is a case', 'Best with an ash date above and below'] },
+				{ text: 'The tool finds beats in a log you paste, and tries them against the orbit’s.' },
+			], check: { ask: 'Beds come in bundles of five, and bundles in groups of four. Why is that worth a look?', choices: [['It matches the wobble and the two beats of the orbit’s shape', true, 'About 20, 100 and 405 thousand years.'], ['Five is a common number of beds', false, 'It isn’t. Chance gives no fixed number.'], ['It proves an ice age', false, 'The beat can show in lakes and warm seas too.']] }, practice: ['orbits'], tool: 'spectrum' },
+			{ id: 'ice', title: 'Ice and sea level', about: 'The fast way to move the ocean', parts: [
+				{ text: 'Only ice can move the whole ocean <b>100 m in 10,000 years</b>. At the last maximum, about 20,000 years ago, some 52 million km³ more ice lay on land than today, and the sea stood about 130 m lower.' },
+				{ explore: 'icesheet', start: { cube: 30 } },
+				{ list: ['<b>Icehouse times</b> (Late Ordovician, Carboniferous to Permian, the last 34 million years): large, quick swings. Sharp boundaries, deep valleys, and tracts cut short', '<b>Greenhouse times</b> (Cambrian, most of the Devonian, the Cretaceous): small swings. Thick, complete, gentle cycles'] },
+				{ text: 'The puzzle is the <b>Cretaceous</b>. Falls of tens of metres seem real, in a world with little sign of ice. Small ice sheets in Antarctica are the favourite idea. Storing water in the ground can explain only a few metres.' },
+			], check: { ask: 'Carboniferous coal cycles have deep valleys and sharp surfaces. Why?', choices: [['Ice sheets were growing and melting', true, 'Large, fast swings of the sea.'], ['The Earth had no ice then', false, 'It had huge sheets over the southern lands.'], ['Coal digs valleys', false, 'Rivers dig them, when the sea drops.']] }, practice: ['ice'], tool: 'beats' },
+			{ id: 'rebound', title: 'Rebound after ice', about: 'One ocean, different sea levels', parts: [
+				{ text: 'Ice kilometres thick pressed the crust down by hundreds of metres. It’s <b>still rising</b> around Hudson Bay, by about a centimetre a year. So relative sea level there has been falling for 8,000 years, while elsewhere it rose.' },
+				{ explore: 'spring', start: { years: 4 } },
+				{ text: 'So even in the last 10,000 years, there’s <b>no single sea-level curve</b>. Ice sheets also pull the sea toward them by gravity, and let it go as they melt.' },
+				{ text: 'It works with sediment and mountains too, more slowly. Each is a reason why a surface in one basin needn’t match one in another.' },
+			], check: { ask: 'Old beaches climb the hills around Hudson Bay, youngest at the bottom. What do they show?', choices: [['The land rose faster than the sea', true, 'A forced regression, going on now.'], ['The ocean used to be 200 m higher', false, 'The world’s ocean was lower, not higher.'], ['Giant storms', false, 'They’re too regular, and in order of age.']] }, practice: ['rebound'], tool: 'relative' },
+			{ id: 'tectonics', title: 'Tectonics and accommodation', about: 'Room made by mountains, rifts and cooling', parts: [
+				{ text: 'Sinking makes most of the room in the long run. It isn’t steady, and it isn’t the same everywhere.' },
+				{ explore: 'set_tectonic', start: { which: 'Mountain load' } },
+				{ text: 'Beside mountains the timing can be <b>backward from what you’d guess</b>. When thrusting is most active, the basin sinks quickly and fills with <b>mud</b>. Gravel spreads far only when it <b>quietens</b>.' },
+				{ text: 'A boundary caused by tectonics usually has <b>tilted or folded beds</b> under it, and dies out in one direction. One caused by the sea should be found in other basins, at the same time.' },
+			], check: { ask: 'A sheet of gravel spreads 300 km from old mountains. What does the usual idea say was going on?', choices: [['Thrusting had quietened, and the land was rebounding', true, 'With no fresh room near the mountains, gravel moves on out.'], ['The basin was sinking its fastest', false, 'Then gravel would be trapped beside the mountains.'], ['The sea was at its highest', false, 'That would bring mud.']] }, practice: ['tectonics'], tool: 'relative' },
+			{ id: 'seacurves', title: 'Global sea-level curves', about: 'What they show, and the arguments', parts: [
+				{ text: 'If worldwide falls mark every basin at once, a master curve could <b>date rock by its surfaces</b>. That was the dream of 1977. It’s been argued about ever since.' },
+				{ explore: 'set_seacurves', start: { which: 'Vail and others, 1977' } },
+				{ heading: 'The trouble' },
+				{ list: ['Curves have over 100 cycles since the Triassic. Fossils often can’t date a surface to better than half a million to a million years', 'So <b>almost any surface matches something</b>', 'Every basin also has its own sinking and supply'] },
+				{ text: 'So: <b>don’t date a surface by matching it to the curve</b>. Date it with fossils or ash first. Then see if it lines up.' },
+			], check: { ask: 'Someone dates a sequence boundary only by picking the nearest one on a global chart. What’s wrong?', choices: [['It assumes what it sets out to show', true, 'With so many on the chart, one is always close.'], ['Global charts have no dates', false, 'They have plenty. That’s the trouble.'], ['Nothing. That’s what it’s for', false, 'It was the early hope, but it’s circular.']] }, practice: ['seacurves'], tool: 'big' },
+			{ id: 'inside', title: 'Autogenic cycles', about: 'Changes that come from within', parts: [
+				{ text: 'Rivers, deltas and tidal flats change by themselves, with the sea, climate and floor all steady. Such cycles are <b>autogenic</b>. Those with an outside cause are <b>allogenic</b>.' },
+				{ explore: 'set_inside', start: { which: 'Delta switching' } },
+				{ text: 'In a sandbox-sized basin at the University of Minnesota, with a steady sea and steady sand, coasts <b>still</b> made packages. So assume that small, local cycles came from inside, until they can be matched over a wide area.' },
+			], check: { ask: 'With a steady rise and a steady river, what happens to a delta in the end?', choices: [['It backs up, though nothing changed', true, 'It gets too large for the river to keep feeding.'], ['It grows forever', false, 'Each metre of rise takes more sand than the last.'], ['It freezes in place', false, 'It can hold for a while, but not for good.']] }, practice: ['inside'], tool: 'spectrum' },
 		] },
-		{ title: 'Applications', lessons: [
-			{ id: 'oil', title: 'Source, sand and seal', about: 'Where each one tends to be', parts: [
-				{ list: ['<b>Source rock:</b> near the maximum flooding surface, where hardly any mud settled', '<b>Reservoir:</b> lowstand sand in valleys and at the shelf’s edge, falling-stage beaches, highstand beaches and deltas', '<b>Seal:</b> transgressive mud', '<b>Coal:</b> behind the coast, while it backs up'] },
-				{ explore: 'pieces', start: { tract: 'low' } },
-				{ text: 'The best part is that it gives you <b>traps with no fold or fault</b>. Sand pinches out in mud, or fills a valley. Those don’t show on a structure map, so others may have driven past them.' },
-				{ text: 'It’s for more than oil. <b>Aquifers</b> are the same sands. For <b>carbon dioxide</b> storage, the seal matters most. And if <b>steam or water</b> isn’t going where it should, there’s often a flooding surface in the way.' },
-			], check: { ask: 'You need a wide, reliable seal. Which part do you look for?', choices: [['Transgressive mud', true, 'It covers everything at once.'], ['Falling-stage sand', false, 'That’s a reservoir.'], ['The valley’s fill', false, 'Its mud is patchy.']] }, practice: ['oil'], tool: 'build' },
-			{ id: 'big', title: 'The continent’s big six', about: 'Sloss’s sequences, under your feet', parts: [
-				{ text: 'In 1963, Laurence Sloss showed that all of North America’s middle has <b>six giant packages</b>, with great worn surfaces between. He named them after Native American peoples and places. This was before “sequence stratigraphy” had a name.' },
+		{ title: 'Recognition in data', lessons: [
+			{ id: 'core', title: 'Sequence stratigraphy in core', about: 'What to look for, and write down', parts: [
+				{ text: 'Core is the only place you can really <b>see a surface</b>. Most are a few millimetres thick, and easy to cut or lose. Look before the core is slabbed and boxed, and mark each one.' },
+				{ explore: 'set_coresigns', start: { which: 'A sharp base' } },
+				{ heading: 'A good note' },
+				{ list: ['<b>Depth</b>, to the centimetre, and whether it’s sharp, worn, burrowed or gradual', '<b>What’s below, and what’s above</b>: setting, not only rock type', '<b>What’s on it</b>: pebbles, shells, phosphate, roots', 'Then your guess at which surface it is, <b>marked as a guess</b>'] },
+			], check: { ask: 'You find a sharp contact in core. What should you write first?', choices: [['What’s below, above and on it', true, 'Others can check what you saw, even if your guess is wrong.'], ['“Sequence boundary”', false, 'That’s a conclusion. Give the evidence first.'], ['Only the depth', false, 'Needed, but it can’t say which surface it is.']] }, practice: ['core'], tool: 'surfaces' },
+			{ id: 'logs', title: 'Well logs', about: 'Funnels, bells and boxes', parts: [
+				{ text: 'The <b>gamma ray</b> log goes left for clean sand and right for mud. So its shape shows how things changed going up.' },
+				{ explore: 'shapes', start: { kind: 'funnel' } },
+				{ text: 'A row of funnels is a row of parasequences. Watch whether the <b>left ends</b> reach farther each time, or less far.' },
+				{ list: ['<b>Highest gamma ray in a thick shale:</b> likely a maximum flooding surface', '<b>Funnel cut off by a box with a sharp base:</b> maybe a sequence boundary', '<b>Funnel with no gradual base:</b> maybe a falling-stage beach'] },
+				{ text: 'Shapes only hint. A delta, a beach and a deep-sea fan can all make a funnel. <b>Get core</b> for at least one hole. And feldspar, mica or uranium can make clean sand look muddy.' },
+			], check: { ask: 'A log shows three funnels, each reaching farther left than the one below. What is it?', choices: [['A coast building out', true, 'Each cycle ends sandier.'], ['A coast backing up', false, 'Then each would reach less far.'], ['One river', false, 'That’s more like a bell or a box.']] }, practice: ['log'], tool: 'build' },
+			{ id: 'drill', title: 'What one well shows', about: 'And what it can’t', parts: [
+				{ text: 'Here’s the same coast. Move the hole, and see how different the story looks.' },
+				{ explore: 'drill', start: { at: 50 } },
+				{ list: ['<b>Near land:</b> most of the time is missing, and what’s left is land on land', '<b>In the middle:</b> the best place. Beaches, mud and sharp jumps', '<b>Far out:</b> mud on mud. It’s all there, but you can hardly see the edges'] },
+				{ text: 'So nobody works from one hole. You <b>find the surfaces where they’re clear</b>, then follow them to where they aren’t.' },
+			], check: { ask: 'Why is it hard to find a sequence boundary in deep water?', choices: [['Nothing was worn away there', true, 'It’s mud on mud. The surface is real, but it hardly shows.'], ['There’s no rock there', false, 'There’s plenty. It’s mud.'], ['The sea never changed there', false, 'It did. The bottom was too deep to notice.']] }, practice: ['log', 'chart'], tool: 'build' },
+			{ id: 'seismic', title: 'Stratal terminations on seismic', about: 'How reflections end', parts: [
+				{ text: 'This whole way of thinking came from <b>seismic</b>: sound reflected from layers under the sea floor. The reflections follow <b>bedding</b>, which is close to lines of time.' },
+				{ explore: 'ends', start: { kind: 'onlap' } },
+				{ text: 'Look at <b>where the lines stop</b>, not at the lines themselves. Lots of ends along one line means it’s a surface.' },
+				{ list: ['<b>Onlap</b> above and <b>truncation</b> below: a sequence boundary', '<b>Downlap</b> onto a line: a maximum flooding surface'] },
+				{ text: 'Seismic can miss anything thinner than about 10 to 20 m, so a bed that seems to end may only have got too thin to see.' },
+			], check: { ask: 'Sloping beds end down onto a flat surface. What is that surface likely?', choices: [['A maximum flooding surface', true, 'A coast built out over it afterward.'], ['A sequence boundary', false, 'Look for onlap above, and cut-off beds below.'], ['A fault', false, 'A fault breaks beds. It doesn’t gather their ends like this.']] }, practice: ['ends'], tool: 'surfaces' },
+			{ id: 'echoes', title: 'Seismic geometry and resolution', about: 'Clinoforms, seismic facies and what’s too thin', parts: [
+				{ text: 'Between surfaces, the <b>look of the reflections</b> says something about the setting. This is <b>seismic facies</b>.' },
+				{ explore: 'set_echoes', start: { which: 'Sigmoid clinoforms' } },
+				{ text: 'The height of a clinoform, from its rollover to its toe, is about the <b>depth of the water</b> it built into, once you allow for squeezing. Tens of metres is a delta on a shelf. Hundreds is the edge of a shelf.' },
+				{ explore: 'resolve', start: { beat: 40, speed: 3000 } },
+				{ text: 'So “the beds onlap” can mean “<b>the beds got too thin to see</b>”. Always tie the line to a well.' },
+			], check: { ask: 'Clinoforms are 400 m high. What were they?', choices: [['A shelf edge building into deep water', true, 'Their height is close to the water’s depth.'], ['A beach', false, 'A beach face is only metres high.'], ['River dunes', false, 'Those are centimetres to a few metres.']] }, practice: ['echoes'], tool: 'clinoform' },
+			{ id: 'dating', title: 'Dating sequences', about: 'Fossils, ash, magnetism and isotopes', parts: [
+				{ text: 'Surfaces look alike. To know that two are the <b>same</b> one, you need a date.' },
+				{ explore: 'set_dating', start: { which: 'Volcanic ash' } },
+				{ text: 'Fossils aren’t spread evenly. They <b>bunch up at flooding surfaces</b>, where mud was slow. A species may seem to vanish at a sequence boundary only because the right setting did. So don’t mistake a change of setting for a change of time.' },
+				{ explore: 'gap', start: { lost: 12 } },
+				{ text: 'Plotting shared markers from two sections against each other is <b>graphic correlation</b>. A flat step means one has a gap. The tool does it from a list you paste.' },
+			], check: { ask: 'A deep-water fossil disappears right at a sequence boundary. Did it die out?', choices: [['Not necessarily. The deep water left', true, 'Check whether it comes back above.'], ['Yes, that’s what a boundary means', false, 'A boundary is about the coast, not about extinction.'], ['No, fossils never die out', false, 'They do, but you’d need more than this.']] }, practice: ['dating'], tool: 'shaw' },
+			{ id: 'isotopes', title: 'Chemistry and isotopes', about: 'Matching beds with no fossils', parts: [
+				{ text: 'Seawater mixes in about <b>a thousand years</b>. So when its chemistry changes, it changes everywhere, and shells and limestone keep a record.' },
+				{ explore: 'set_isotopes', start: { which: 'Carbon' } },
+				{ text: 'Handheld X-ray (<b>XRF</b>) on core or cuttings gives elements in seconds. In black shale that all looks the same, <b>zirconium against aluminum</b> can show cycles you’d never see by eye.' },
+				{ text: 'Watch for overprints: rain soaking into a bare platform makes its limestone <b>lighter</b> in both carbon and oxygen. That’s a problem for dating, and a <b>good sign of a sequence boundary</b>.' },
+			], check: { ask: 'Zirconium against aluminum rises steadily up through black shale. What’s likely?', choices: [['More silt, so the coast was getting closer', true, 'Zircon grains travel with silt and fine sand.'], ['More plankton', false, 'That would show in carbon and trace metals.'], ['The shale is getting older', false, 'Going up, it’s getting younger.']] }, practice: ['isotopes'], tool: 'rates' },
+			{ id: 'matching', title: 'Correlating wells', about: 'Joining what formed together', parts: [
+				{ text: 'It’s tempting to join sand to sand. Often it’s <b>wrong</b>. Beach sands lie like shingles on a roof, each sloping out and ending in mud. Join their tops, and you cross from one to the next without knowing it.' },
+				{ heading: 'A way that works' },
+				{ list: ['<b>Hang the logs</b> on a bentonite or a maximum flooding surface, so it’s flat', '<b>Mark the flooding surfaces</b> in each one. Match those first', '<b>Mark sharp-based sands</b> next. They may cut down through what you’ve matched', '<b>Then</b> fill in the sand between', '<b>Test it:</b> fossils, burrows, pressures, and what each well pumps'] },
+				{ text: 'If two wells in “the same sand” have different pressures, they aren’t in the same sand.' },
+			], check: { ask: 'What should you match first between two logs?', choices: [['Flooding surfaces and ash beds', true, 'They’re the closest thing to one moment.'], ['The thickest sands', false, 'They may be different shingles.'], ['The deepest beds', false, 'Depth changes with folding and sinking.']] }, practice: ['match'], tool: 'surfaces' },
+			{ id: 'datums', title: 'Choosing a datum', about: 'What you hang wells on changes the story', parts: [
+				{ text: 'To compare wells, you draw one surface <b>flat</b> and hang everything from it. Pick badly, and you’ll draw something that never existed.' },
+				{ explore: 'hang', start: { by: 'flood' } },
+				{ list: ['<b>Best:</b> an ash bed, or a maximum flooding surface, close above or below', '<b>Not so good:</b> the top of a sand. It climbs or drops through time', '<b>Never:</b> a sequence boundary with valleys. It had hills on it', '<b>Sea level today:</b> only for where oil or water has gone'] },
+				{ text: 'No surface was truly flat. A flooding surface dips toward deep water by a metre or less in each kilometre. Over 100 km, that’s worth remembering.' },
+			], check: { ask: 'You hang wells on a sequence boundary, and the flooding surface above it bulges up over one well. What’s likely?', choices: [['There’s a valley in the boundary there', true, 'You flattened a hole, so what’s above got pushed up.'], ['A hill formed on the sea floor', false, 'Check the datum first.'], ['A fault', false, 'Possible, but a valley explains it more simply.']] }, practice: ['datums'], tool: 'hang' },
+			{ id: 'maps', title: 'Mapping by sequence', about: 'Better maps from thinner slices', parts: [
+				{ text: 'A net-sand map of a whole formation adds up <b>beaches, valleys and deltas of different ages</b>. The shapes blur into nonsense. Map one tract at a time, and they come out sharp.' },
+				{ explore: 'set_maps', start: { which: 'Net sand in one tract' } },
+				{ heading: 'A way to work' },
+				{ list: ['Core and logs in the best wells: find surfaces', 'Tie them in a grid of cross-sections that <b>close in a loop</b>', 'Name the stacking, then the tracts', 'Map each tract: thickness, net sand, and edges', 'Predict one thing, and <b>check it</b> with a well you left out'] },
+			], check: { ask: 'Why check that your cross-sections close in a loop?', choices: [['If you come back at a different depth, a pick is wrong somewhere', true, 'It’s the best test of correlation there is.'], ['It makes a neater map', false, 'It’s about catching mistakes.'], ['Wells are drilled in circles', false, 'They’re drilled where people want them.']] }, practice: ['maps'], tool: 'hang' },
+		] },
+		{ title: 'Basins and formations', lessons: [
+			{ id: 'basins', title: 'Sequences in different basins', about: 'Why the textbook picture doesn’t always fit', parts: [
+				{ text: 'The usual drawing has a shelf, an edge and a deep basin that sinks <b>faster toward the sea</b>. That’s an ocean margin. Most of Canada’s oil and gas is in basins that worked differently.' },
+				{ explore: 'sag', start: { kind: 'foreland' } },
+				{ list: ['<b>Beside mountains:</b> no shelf edge. A gentle ramp, so a small fall moves the coast 100 km or more', '<b>Mid-continent:</b> thin and wide, with surfaces merged into one', '<b>Rifts:</b> steep and local, with lakes and fans'] },
+				{ text: 'On a ramp, lowstand beaches sit <b>stranded far out in shale</b>, with nothing between them and the last coast. The Cardium and Viking are the classic cases.' },
+			], check: { ask: 'Why can a small fall move the Prairie sea’s coast so far?', choices: [['The floor was very gentle', true, 'At 0.3 m in a kilometre, 30 m of fall is 100 km.'], ['It was a very deep sea', false, 'It was mostly under 200 m.'], ['It had no waves', false, 'It had storms, and they left their marks.']] }, practice: ['basins'], tool: 'relative' },
+			{ id: 'big', title: 'Sloss’s cratonic sequences', about: 'Six packages across North America', parts: [
+				{ text: 'Starting in 1949, and in full in 1963, Laurence Sloss showed that all of North America’s middle has <b>six giant packages</b>, with great worn surfaces between. He named them after Native American peoples and places. This was before “sequence stratigraphy” had a name.' },
 				{ explore: 'big', start: { name: 'Kaskaskia' } },
 				{ text: 'Saskatchewan has rock from all of them, though the Absaroka is nearly gone. The surface where it should be is the one that <b>traps oil at Weyburn and Steelman</b>.' },
 				{ text: 'If you’re on a well in the southeast, you drill back through them: <b>Tejas, Zuni, Kaskaskia, Tippecanoe, Sauk</b>, then the Shield.' },
 			], check: { ask: 'In southeast Saskatchewan, red beds sit on worn Mississippian limestone. What’s mostly missing between?', choices: [['The Absaroka', true, 'It was land here for over 100 million years.'], ['The Zuni', false, 'That’s above: Jurassic and Cretaceous.'], ['The Tippecanoe', false, 'That’s far below: Ordovician and Silurian.']] }, practice: ['sloss'], tool: 'big' },
-			{ id: 'viking', title: 'A real one: the Viking', about: 'Thin sands with a complicated life', parts: [
+			{ id: 'devonian', title: 'Devonian of Saskatchewan', about: 'Reefs, salt and brining-upward cycles', parts: [
+				{ text: 'For about 25 million years, a warm shallow sea reached down from the northwest. Each time its way in was open, <b>limestone</b> grew. Each time it was choked, <b>salt</b> came.' },
+				{ explore: 'set_devonian', start: { which: 'Prairie Evaporite' } },
+				{ text: 'The whole of it is part of Sloss’s <b>Kaskaskia</b>, with sequences of a few million years inside, and metre-scale cycles inside those.' },
+				{ text: 'Later, <b>dissolving salt</b> made its own room. Where the salt went, beds above sagged, and whatever was being laid down at that moment is <b>extra thick</b>. That dates when it dissolved.' },
+			], check: { ask: 'One Cretaceous unit is 40 m thicker over a spot where the Prairie salt is missing. When did the salt go?', choices: [['While that unit was being laid down', true, 'The sag made extra room just then.'], ['Before the salt formed', false, 'It can’t dissolve before it’s there.'], ['Yesterday', false, 'Then every bed would sag, with none of them thicker.']] }, practice: ['devonian'], tool: 'fischer' },
+			{ id: 'bakken', title: 'Bakken Formation', about: 'Two black shales, and an argument', parts: [
+				{ text: 'The Bakken is thin, <b>usually under 30 m in Saskatchewan</b>, and crosses the Devonian–Mississippian boundary, about 359 million years ago. Below it is an unconformity at the basin’s edges.' },
+				{ explore: 'set_bakken', start: { which: 'Lower shale' } },
+				{ text: 'The black shales are easy: <b>high water, slow mud, no oxygen</b>. The middle member isn’t. It’s been read as a lowstand shoreface, a falling-stage one, an estuary, and a transgressive then highstand set.' },
+				{ text: 'That’s a good lesson. <b>The rock is the same in every version.</b> The surfaces within the middle member, and how far each is matched, are what differ. For drilling, use the layers. For predicting, know whose tracts you’re using.' },
+			], check: { ask: 'Papers disagree on which tract the middle Bakken is. What do they agree on?', choices: [['The beds, and most of the surfaces', true, 'They differ on what the surfaces mean.'], ['Nothing at all', false, 'The rock itself isn’t in dispute.'], ['That it’s a river deposit', false, 'It’s marine to nearshore, with sea fossils and burrows.']] }, practice: ['bakken'], tool: 'cases' },
+			{ id: 'mannville', title: 'Mannville Group', about: 'Valleys, flooding surfaces and heavy oil', parts: [
+				{ text: 'The Mannville fills an old landscape, then builds one coast on another. It holds <b>most of Saskatchewan’s heavy oil</b>, around Lloydminster and Kindersley.' },
+				{ explore: 'set_mannville', start: { which: 'Lloydminster to Sparky' } },
+				{ text: 'Two shapes of sand matter. <b>Sheets</b> along the old coast, a few metres thick, are at the tops of parasequences. <b>Valley and channel fills</b>, up to 30 m or so, cut across them.' },
+				{ text: 'With wells every few hundred metres, the hard part isn’t finding sand. It’s telling <b>which sand you’re in</b>. Coals and flooding shales between the cycles are the markers.' },
+			], check: { ask: 'One Lloydminster well has 25 m of clean sand where its neighbours have three thin cycles with coal. What’s it in?', choices: [['A channel or valley that cut through the cycles', true, 'The coals are missing because they were cut out.'], ['A thicker beach', false, 'Beaches don’t remove three coals.'], ['The Bakken', false, 'That’s far below.']] }, practice: ['mannville'], tool: 'picker' },
+			{ id: 'viking', title: 'Viking Formation', about: 'Thin sands with a complicated history', parts: [
 				{ text: 'The <b>Viking</b> is about 100 to 106 million years old. It sits between two sea shales, the <b>Joli Fou</b> below and the <b>Westgate</b> above, and it’s only tens of metres thick. It has made oil and gas since the 1920s.' },
 				{ text: 'For years people drew it as one sand sheet. Then, in the 1980s and 90s, core showed <b>worn surfaces</b> all through it, with pebbles and sharp burrows on them.' },
 				{ list: ['<b>Coarsening-up muddy sands:</b> a coast building out', '<b>Sharp-based sands and pebbles, far out in mud:</b> the sea fell, and beaches formed way out', '<b>Filled valleys</b> with estuary sand: Crystal, in Alberta, is the famous one', '<b>Pebble layers under mud:</b> waves planing the sea floor as the sea came back'] },
 				{ text: 'Around <b>Dodsland and Kindersley</b>, the oil is in thin, muddy, burrowed sands. They were too tight to bother with, until horizontal wells and fracturing. The surfaces show which layer to stay in.' },
 				{ text: 'If you sit one of these wells, look for the <b>bentonites</b>. They’re thin, soft and pale, they glow under UV, and they’re the best markers you’ll have.' },
-			], check: { ask: 'In Viking core, a layer of black pebbles sits between burrowed sand and sea mud. What is it, likely?', choices: [['Where waves planed the sea floor as the sea came in', true, 'A ravinement. It’s what was too heavy to move.'], ['A river bed', false, 'Then you’d expect more sand above it, not sea mud.'], ['A volcanic ash', false, 'That’s soft, pale clay.']] }, practice: ['surface', 'match'], tool: 'surfaces' },
+			], check: { ask: 'In Viking core, a layer of black pebbles sits between burrowed sand and sea mud. What is it, likely?', choices: [['Where waves planed the sea floor as the sea came in', true, 'A ravinement. It’s what was too heavy to move.'], ['A river bed', false, 'Then you’d expect more sand above it, not sea mud.'], ['A volcanic ash', false, 'That’s soft, pale clay.']] }, practice: ['viking', 'surface'], tool: 'surfaces' },
+			{ id: 'seaway', title: 'Late Cretaceous coasts', about: 'Belly River, Bearpaw and the last sea', parts: [
+				{ text: 'For 30 million years an <b>inland sea</b> joined the Arctic and the Gulf of Mexico. Rivers from the young Rockies pushed its west coast out, and the sea pushed back.' },
+				{ explore: 'set_seaway', start: { which: 'Belly River, or Judith River' } },
+				{ text: 'You can see this one <b>without drilling</b>: along the South Saskatchewan River, in the Cypress Hills and in the Big Muddy.' },
+				{ text: 'The base of the Bearpaw gets <b>younger to the west</b>, as the sea took over a million years to cross. On a map it’s one line. In time it isn’t. The bentonites in it are.' },
+			], check: { ask: 'Why is the base of the Bearpaw Shale older in Saskatchewan than in southern Alberta?', choices: [['The sea came from the east, and took time to get there', true, 'The contact follows the coast as it backed up.'], ['Alberta’s rock formed first', false, 'It’s younger there.'], ['The shale slid west', false, 'It’s where it was laid down.']] }, practice: ['seaway'], tool: 'shaw' },
+		] },
+		{ title: 'Canada and the world', lessons: [
+			{ id: 'saskseq', title: 'Saskatchewan examples', about: 'Six to know', parts: [
+				{ text: 'Each of these is a pattern you’ll meet again elsewhere.' },
+				{ explore: 'cases_saskseq', start: { which: 'Winnipegosis reefs and the Prairie salt' } },
+			], check: { ask: 'At Weyburn, what traps the oil at the top of the tilted limestone?', choices: [['A great unconformity, with tight beds on it', true, 'Red beds and altered rock seal the cut-off ends.'], ['A salt dome', false, 'There’s none there.'], ['A volcano', false, 'There’s no volcanic rock in it.']] }, practice: ['cases-saskseq'], tool: 'cases' },
+			{ id: 'canseq', title: 'Canadian examples', about: 'From the Arctic to the Bay of Fundy', parts: [
+				{ text: 'A good share of the ideas in this guide were <b>worked out in Canada</b>, on rock with thousands of wells and free, public logs and core.' },
+				{ explore: 'cases_canseq', start: { which: 'Dunvegan Formation' } },
+			], check: { ask: 'What did mapping thousands of logs at Pembina show about gravel far out in shale?', choices: [['It was a beach, made when the sea was low', true, 'It lies against steps cut by waves.'], ['It fell from icebergs', false, 'There’s far too much, all in lines.'], ['It was a river bed on the sea floor', false, 'Rivers stop at the coast.']] }, practice: ['cases-canseq'], tool: 'cases' },
+			{ id: 'worldseq', title: 'Classic outcrops and margins', about: 'Where the ideas were tested', parts: [
+				{ text: 'These are the places in the textbooks. Several can be seen well in free satellite pictures and virtual field trips.' },
+				{ explore: 'cases_worldseq', start: { which: 'Book Cliffs' } },
+			], check: { ask: 'Why were wells drilled through New Jersey’s clinoforms?', choices: [['To date the surfaces and test them against ice records', true, 'It’s the best check on whether falls were worldwide.'], ['To find gold', false, 'It was for science.'], ['To store water', false, 'Not the aim, though some fresh water was found.']] }, practice: ['cases-worldseq'], tool: 'cases' },
+			{ id: 'eventseq', title: 'Sea-level events', about: 'Floods, falls and rebounds', parts: [
+				{ text: 'The last 20,000 years are the best-known sequence of all. Older events show how strange it can get.' },
+				{ explore: 'cases_eventseq', start: { which: 'End of the last ice age' } },
+				{ text: 'The sea is rising again now, by about <b>4 to 5 mm a year</b>, and speeding up. On a coast that’s sinking or short of sand, that’s a transgression. The <a href="/guides/environmental-science/">Environmental Science Guide</a> covers why.' },
+			], check: { ask: 'Why does a flooding surface made by Meltwater Pulse 1A look like an instant in rock?', choices: [['About 500 years is far too short to see', true, 'Rock can rarely tell a century from a thousand years.'], ['It happened in one day', false, 'It took centuries.'], ['Nobody was there', false, 'People were, but that isn’t why.']] }, practice: ['cases-eventseq'], tool: 'cases' },
+		] },
+		{ title: 'Applications', lessons: [
+			{ id: 'oil', title: 'Petroleum systems', about: 'Source, reservoir and seal in each tract', parts: [
+				{ list: ['<b>Source rock:</b> near the maximum flooding surface, where hardly any mud settled', '<b>Reservoir:</b> lowstand sand in valleys and at the shelf’s edge, falling-stage beaches, highstand beaches and deltas', '<b>Seal:</b> transgressive mud', '<b>Coal:</b> behind the coast, while it backs up'] },
+				{ explore: 'pieces', start: { tract: 'low' } },
+				{ text: 'The best part is that it gives you <b>traps with no fold or fault</b>. Sand pinches out in mud, or fills a valley. Those don’t show on a structure map, so others may have driven past them.' },
+				{ text: 'It’s for more than oil. <b>Aquifers</b> are the same sands. For <b>carbon dioxide</b> storage, the seal matters most. And if <b>steam or water</b> isn’t going where it should, there’s often a flooding surface in the way.' },
+			], check: { ask: 'You need a wide, reliable seal. Which part do you look for?', choices: [['Transgressive mud', true, 'It covers everything at once.'], ['Falling-stage sand', false, 'That’s a reservoir.'], ['The valley’s fill', false, 'Its mud is patchy.']] }, practice: ['oil'], tool: 'build' },
+			{ id: 'baffles', title: 'Reservoir compartments', about: 'Thin shales that decide how oil flows', parts: [
+				{ text: 'A pool that looks like one sand on a map can be <b>several, sealed from each other</b>. What separates them is nearly always a surface from this guide.' },
+				{ explore: 'set_baffles', start: { which: 'Flooding-surface shale' } },
+				{ text: 'Test it with <b>pressures, fluid levels, oil chemistry and tracers</b>. If two wells don’t feel each other, look for a surface between.' },
+				{ text: 'It matters most for <b>waterfloods, steam and carbon dioxide</b>, which are pushed from one well to another. A half-metre of shale can stop steam from rising.' },
+			], check: { ask: 'Water is injected at one well, but a neighbour in “the same sand” never responds. What do you check for?', choices: [['A shale on a flooding surface or clinoform between them', true, 'They may be in different shingles.'], ['Whether oil is flammable', false, 'It is, but it doesn’t affect flow.'], ['The colour of the sand', false, 'Colour doesn’t stop water.']] }, practice: ['baffles'], tool: 'hang' },
+			{ id: 'shales', title: 'Sequences in shale', about: 'Where it’s rich, and where it breaks', parts: [
+				{ text: 'Shale isn’t all the same. Its organic matter and its brittleness both follow the cycle.' },
+				{ list: ['<b>Transgressive, to maximum flooding:</b> richest in organic matter. Often more <b>silica</b> from plankton, so it’s brittle too', '<b>Highstand:</b> more clay from rivers. Leaner, and softer', '<b>Falling and lowstand:</b> silt and sand streaks. Lean, but fluids can move'] },
+				{ explore: 'mudpace', start: { speed: 12 } },
+				{ text: 'So a good landing zone is often <b>just below or above a maximum flooding surface</b>: rich and brittle, but clear of the very soft, ash-filled part.' },
+				{ text: 'How to pick surfaces in shale: gamma ray split into uranium, thorium and potassium, plus XRF. <b>Uranium</b> marks organic matter. <b>Thorium against uranium</b> drops at the flooding surface.' },
+			], check: { ask: 'In a thick shale, where would you expect the most organic matter?', choices: [['Around the maximum flooding surface', true, 'Slow mud, and often little oxygen.'], ['In the silty lowstand part', false, 'It’s diluted, and had more oxygen.'], ['Evenly all through', false, 'It nearly always varies.']] }, practice: ['shales'], tool: 'picker' },
+			{ id: 'waters', title: 'Aquifers and seals', about: 'The same method, for water', parts: [
+				{ text: 'Water uses the same sands and is stopped by the same shales. A <b>sequence map is a map of plumbing</b>.' },
+				{ explore: 'set_waters', start: { which: 'Lowstand valley fill' } },
+				{ text: 'It also helps to predict <b>how contamination would move</b>: along a sand’s clinoforms, down through a valley’s edge, or not at all through a flooding shale. The <a href="/guides/hydrogeology/">Hydrogeology Guide</a> has the sums.' },
+				{ text: 'Uranium in sandstone works this way too. In the <b>western U.S., Kazakhstan and Texas</b>, ore sits where oxygen-rich water in a channel or beach sand met carbon, just as in the rock beside a lowstand valley.' },
+			], check: { ask: 'Two water wells, both 80 m deep, have very different water. One is in a valley fill and one beside it. Why?', choices: [['The valley’s edge separates two aquifers', true, 'They’re different sands, filled from different places.'], ['Deeper water is always worse', false, 'They’re equally deep.'], ['One pump is newer', false, 'A pump doesn’t change the chemistry that much.']] }, practice: ['waters'], tool: 'surfaces' },
+			{ id: 'stores', title: 'Storage, helium and lithium', about: 'Finding a container, not only a fluid', parts: [
+				{ text: 'Storing something underground needs a <b>reservoir and a reliable lid</b>. Sequence stratigraphy is good at finding wide lids: major flooding shales and salt.' },
+				{ explore: 'set_stores', start: { which: 'Carbon dioxide' } },
+				{ text: 'The first thing to check is whether the lid is <b>cut by a valley</b>. A sequence boundary above can remove it over a strip a kilometre wide that a grid of wells may miss.' },
+				{ explore: 'hit', start: { wide: 1, apart: 3.2 } },
+			], check: { ask: 'What’s the biggest risk to a wide flooding shale used as a seal?', choices: [['A later valley cut right through it', true, 'Sand in the valley would let fluid out.'], ['It’s too wide', false, 'Wide is what you want.'], ['It’s too old', false, 'Age alone doesn’t matter.']] }, practice: ['stores'], tool: 'surfaces' },
+			{ id: 'welltops', title: 'At the well site', about: 'Using surfaces while drilling', parts: [
+				{ text: 'You’ll be calling tops as they drill. The best ones are <b>flooding surfaces and ash beds</b>: they’re sharp on gamma ray, and at nearly the same spacing from well to well.' },
+				{ explore: 'set_welltops', start: { which: 'Joli Fou' } },
+				{ heading: 'Predicting the next top' },
+				{ list: ['Take the last <b>two</b> good markers, and compare their spacing with nearby wells', 'If it’s thick here, expect the next to be deep. Update it at each marker', 'If a top <b>doesn’t come in</b>, think of a valley that cut it out, a fault, or a salt collapse', 'Steering a horizontal: know the <b>shale above and below</b>, and which looks different'] },
+				{ text: 'Don’t use the top of a sand as your main marker. It moves. The <a href="/guides/well-site/">Well-Site Guide</a> has the rest of the job.' },
+			], check: { ask: 'You’re due for the top of a sand, but a marker coal just above it never appeared. What might it mean?', choices: [['A channel cut it out, so the sand may be thick and come early', true, 'Get ready. It could be a valley fill.'], ['The bit is dull', false, 'That slows drilling. It doesn’t remove coal.'], ['You’re in the wrong province', false, 'Check your spacing first.']] }, practice: ['welltops'], tool: 'cases' },
+			{ id: 'writing', title: 'Writing it up', about: 'So the next person can use it', parts: [
+				{ text: 'The most common trouble with sequence reports is that <b>nobody can tell what was seen from what was guessed</b>. A good one keeps them apart.' },
+				{ list: ['<b>Say which method</b>, and cite it. “Four tracts, after Catuneanu and others, 2009”', '<b>Define each surface</b> once: how you picked it, in core and on logs', '<b>Name surfaces with numbers</b> (SB1, MFS2) or by letters, not by age, until they’re dated', 'Show a <b>type well</b>, with everything marked', 'Say what the <b>datum</b> is on every section', 'Give another reading where there’s a fair one', '<b>Say what would prove you wrong</b>, and where to drill for it'] },
+				{ text: 'Keep the formation names. A sequence framework <b>sits beside</b> them. Regulators, databases and drillers use the formation tops.' },
+			], check: { ask: 'A cross-section has no datum written on it. Why is that a problem?', choices: [['Nobody can tell if its shapes are real', true, 'Hang it on something else, and the shapes change.'], ['It can’t be printed', false, 'It can. It just can’t be trusted.'], ['It’s against the law', false, 'It’s only bad practice.']] }, practice: ['writing'], tool: 'terms' },
+			{ id: 'glossary', title: 'Terminology', about: 'The words, and what they’re for', parts: [
+				{ text: 'This subject is known for its words. There are about eighty in the <b>Glossary</b> tool. These are the ones to have cold:' },
+				{ list: ['<b>Accommodation, relative sea level, A/S</b>', '<b>Transgression, normal and forced regression</b>', '<b>Parasequence</b>, and how they stack', '<b>Four tracts:</b> FSST, LST, TST, HST', '<b>Three surfaces:</b> sequence boundary (SB), maximum flooding (MFS), maximum regressive (MRS)', '<b>Onlap, downlap, truncation</b>'] },
+				{ explore: 'surfaces', start: { id: 'flood' } },
+				{ text: 'Older reports use some that have faded: <b>type 1 and type 2</b> boundaries, <b>shelf-margin</b> tract, <b>early lowstand</b>. Those last two mostly cover what’s now lowstand and falling stage.' },
+			], check: { ask: 'An old report has an “early lowstand” with beaches stepping down and out. What would this guide call it?', choices: [['Falling stage', true, 'Same beds, newer name.'], ['Transgressive', false, 'Those step back toward land.'], ['Highstand', false, 'Those build out and climb.']] }, practice: ['glossary'], tool: 'terms' },
 		] },
 	];
 	const LIST = PARTS.flatMap(({ lessons }) => lessons);

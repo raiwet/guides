@@ -40,49 +40,426 @@ const Practice = (function () {
 		['The best seal over a reservoir is likely from which part?', 'The transgressive mud above it', [['The lowstand', 'That’s mostly sand.'], ['The falling stage', 'Sand again.'], ['The land part of the highstand', 'That’s patchy: sand, mud and coal.']], 'The sea floods everything, and mud settles over a huge area.'],
 	];
 
+	const bank = (id, name, lesson, list) => ({ id, name, lesson, make: random => asked(random, list) });
+
 	const KINDS = [
-		{ id: 'coast', name: 'Which way does it go?', lesson: 'room', make: random => asked(random, COAST) },
-		{ id: 'room', name: 'Is there room?', lesson: 'room', make(random) {
+		{ id: 'coast', name: 'Which way the coast moves', lesson: 'room', make: random => asked(random, COAST) },
+		{ id: 'room', name: 'Accommodation', lesson: 'room', make(random) {
 			const rise = between(random, -60, 60, 10), sink = between(random, 10, 50, 10), room = rise + sink;
 			if (!room || !rise) return this.make(random);
 			return { ask: `The sea ${rise > 0 ? 'rises' : 'falls'} ${Math.abs(rise)} m in a million years, and the floor sinks ${sink} m. How much room for sediment does that make?`, choices: numbers(random, room, [[rise - sink, 'Sinking makes room, so add it.'], [-room, 'Check the sign.'], [rise, 'You left out the sinking.'], [Math.abs(rise) + sink, 'The sea fell, so take that away.'], [sink, 'You left out the sea.']], value => `${say(value)} m${value < 0 ? ' (it loses room)' : ''}`, 0.05), worked: `${say(rise)} + ${sink} = ${say(room)} m. ${room > 0 ? 'So that much could pile up before it’s above water.' : 'It’s below zero, so some of what’s there gets worn away.'}` };
 		} },
-		{ id: 'tract', name: 'Which tract?', lesson: 'tracts', make: random => named(random, TRACTS, { given: ({ look }, isAsk) => isAsk ? `Which tract? ${look}` : look, why: ({ look }) => `There you’d expect: ${small(look)}`, worked: ({ name, sea, coast, good }) => `${name}. Sea level there: ${small(sea)}. The coast: ${small(coast)}. ${good}` }) },
-		{ id: 'when', name: 'What’s the sea doing?', lesson: 'tracts', make(random) {
+		{ id: 'tract', name: 'Identify the tract', lesson: 'tracts', make: random => named(random, TRACTS, { given: ({ look }, isAsk) => isAsk ? `Which tract? ${look}` : look, why: ({ look }) => `There you’d expect: ${small(look)}`, worked: ({ name, sea, coast, good }) => `${name}. Sea level there: ${small(sea)}. The coast: ${small(coast)}. ${good}` }) },
+		{ id: 'when', name: 'Tracts from rates', lesson: 'tracts', make(random) {
 			const rise = anyOf(random, [-50, -40, 5, 10, 60, 80]), sink = 20, pile = 40, room = rise + sink, after = anyOf(random, [true, false]), right = room < 0 ? TRACTS[0] : room > pile ? TRACTS[2] : after ? TRACTS[1] : TRACTS[3];
 			return { ask: `At a coast, room is ${room < 0 ? 'lost' : 'made'} at ${Math.abs(room)} m in a million years, and sediment could fill ${pile}.${room >= 0 && room <= pile ? after ? ' The sea has just stopped falling.' : ' The sea has been rising fast, and it’s slowing down.' : ''} Which tract is forming?`, choices: words(random, right.name, TRACTS.filter(other => other !== right).map(({ name, sea, coast }) => [name, `Then the sea would be: ${small(sea)}. The coast: ${small(coast)}.`])), worked: `${room < 0 ? 'Room is being lost, so the coast is forced out and down.' : room > pile ? 'Room is made faster than it’s filled, so the coast backs up.' : 'There’s more sediment than room, so the coast builds out while the sea rises.'} ${right.name}.` };
 		} },
-		{ id: 'order', name: 'What comes next?', lesson: 'tracts', make(random) {
+		{ id: 'order', name: 'Order of the tracts', lesson: 'tracts', make(random) {
 			const i = between(random, 0, 3), one = TRACTS[i], next = TRACTS[(i + 1) % 4];
 			return { ask: `The ${small(one.name)} tract has just finished. Which comes next?`, choices: words(random, next.name, TRACTS.filter(other => other !== next).map(other => [other.name, other === one ? 'That’s the one that finished.' : 'Not yet. Follow the sea: falling, just rising, rising fast, slowing.'])), worked: `The order: ${TRACTS.map(({ name }) => small(name)).join(', ')}, and around again. One may be missing at any spot.`, after: { level: { made: Margin.run({}) } } };
 		} },
-		{ id: 'stack', name: 'How are they stacked?', lesson: 'stacks', make: random => named(random, STACKS, { ask: 'Five small cycles, one after another. How are they stacked?', drawn: ({ id }, names) => ({ stack: { kind: id, names } }), given: ({ look, means }, isAsk) => isAsk ? `${means} What’s that pattern called?` : look, why: ({ look }) => `That one: ${small(look)}`, worked: ({ name, plain, means, look }) => `${name}: it ${small(plain)}. ${means} ${look}` }) },
-		{ id: 'log', name: 'Read the log', lesson: 'logs', make(random) {
+		{ id: 'stack', name: 'Stacking patterns', lesson: 'stacks', make: random => named(random, STACKS, { ask: 'Five small cycles, one after another. How are they stacked?', drawn: ({ id }, names) => ({ stack: { kind: id, names } }), given: ({ look, means }, isAsk) => isAsk ? `${means} What’s that pattern called?` : look, why: ({ look }) => `That one: ${small(look)}`, worked: ({ name, plain, means, look }) => `${name}: it ${small(plain)}. ${means} ${look}` }) },
+		{ id: 'log', name: 'Gamma-ray shapes', lesson: 'logs', make(random) {
 			const one = anyOf(random, SHAPES), wrong = mixed(random, SHAPES.filter(other => other !== one));
 			return random() < 0.7 ? { ask: 'This is a gamma log. Left is clean, and right is muddy. What does the middle part suggest?', figure: { shape: { kind: one.id, names: false } }, choices: words(random, one.means, wrong.map(({ name, look, means }) => [means, `That’s a ${small(name)}: ${small(look)}.`])), worked: `${one.name}. ${one.look}.` } : { ask: `${one.look}. What’s that log shape called?`, choices: words(random, one.name, wrong.map(({ name, look }) => [name, `That one: ${small(look)}.`])), worked: one.means, after: { shape: { kind: one.id } } };
 		} },
-		{ id: 'surface', name: 'Name that surface', lesson: 'surfaces', make: random => named(random, SURFACES, { given: ({ look }, isAsk) => isAsk ? `Which surface? ${look}` : look, why: ({ look }) => `There you’d expect: ${small(look)}`, worked: ({ name, when, what, trace }) => `${name}. ${when}. ${what} ${trace}` }) },
-		{ id: 'moment', name: 'When did it form?', lesson: 'surfaces', make(random) {
+		{ id: 'surface', name: 'Identify the surface', lesson: 'surfaces', make: random => named(random, SURFACES, { given: ({ look }, isAsk) => isAsk ? `Which surface? ${look}` : look, why: ({ look }) => `There you’d expect: ${small(look)}`, worked: ({ name, when, what, trace }) => `${name}. ${when}. ${what} ${trace}` }) },
+		{ id: 'moment', name: 'When surfaces form', lesson: 'surfaces', make(random) {
 			const list = SURFACES.filter(({ id }) => !['small', 'conformity'].includes(id)), one = anyOf(random, list);
 			return { ask: `When does a ${small(one.name)} form?`, choices: words(random, one.when, mixed(random, list.filter(({ when }) => when !== one.when)).map(({ when, name }) => [when, `That’s for a ${small(name)}.`])), worked: `${one.what} On a log: ${small(one.log)}.` };
 		} },
-		{ id: 'ends', name: 'How do the beds end?', lesson: 'seismic', make: random => named(random, ENDS, { ask: 'Look at the thick line. How do the beds end against it?', drawn: ({ id }, names) => ({ ends: { kind: id, names } }), given: ({ look, means }, isAsk) => isAsk ? `${means} How would the beds end?` : `${look}.`, why: ({ look }) => `That one: ${small(look)}.`, worked: ({ name, means, on }) => `${name}. ${means} Look for it: ${small(on)}.` }) },
-		{ id: 'valley', name: 'Old valleys', lesson: 'valleys', make: random => asked(random, VALLEYS) },
-		{ id: 'lime', name: 'Limestone does it differently', lesson: 'lime', make: random => asked(random, LIMES) },
-		{ id: 'match', name: 'Matching holes', lesson: 'matching', make: random => asked(random, MATCH) },
-		{ id: 'chart', name: 'Reading a time chart', lesson: 'time', make(random) {
+		{ id: 'ends', name: 'Stratal terminations', lesson: 'seismic', make: random => named(random, ENDS, { ask: 'Look at the thick line. How do the beds end against it?', drawn: ({ id }, names) => ({ ends: { kind: id, names } }), given: ({ look, means }, isAsk) => isAsk ? `${means} How would the beds end?` : `${look}.`, why: ({ look }) => `That one: ${small(look)}.`, worked: ({ name, means, on }) => `${name}. ${means} Look for it: ${small(on)}.` }) },
+		{ id: 'valley', name: 'Incised valleys', lesson: 'valleys', make: random => asked(random, VALLEYS) },
+		{ id: 'lime', name: 'Carbonate sequences', lesson: 'lime', make: random => asked(random, LIMES) },
+		{ id: 'match', name: 'Correlating wells', lesson: 'matching', make: random => asked(random, MATCH) },
+		{ id: 'chart', name: 'Wheeler diagrams', lesson: 'time', make(random) {
 			const made = Margin.run({ cycles: 1, sea: 16 }), at = anyOf(random, [30, 60, 105]), RIGHT = { 30: ['Land, then nothing kept for a long time, then land', 'near the land'], 60: ['Beach and sea, then nothing kept, then land and sea again', 'in the middle'], 105: ['Mud, all the way through', 'in deep water'] };
 			return { ask: 'Time goes up the page, and blank means nothing was kept. What would a hole at the marked spot find, from the bottom up?', figure: { chart: { made, at } }, choices: words(random, RIGHT[at][0], [...Object.entries(RIGHT).filter(([spot]) => Number(spot) !== at).map(([, [what, where]]) => [what, `That’s ${where}.`]), ['Sand, all the way through', 'Follow the marked line up. It crosses more than one colour, or only mud.']]), worked: `Follow the line up from the bottom. The blank part is the sequence boundary: ${at === 105 ? 'out here there isn’t one, so the record is complete' : 'the more time is missing, the closer you are to land'}.`, after: { slice: { made, at } } };
 		} },
-		{ id: 'lasts', name: 'How long did it take?', lesson: 'cycles', make(random) {
+		{ id: 'lasts', name: 'Cycle duration', lesson: 'cycles', make(random) {
 			const metres = anyOf(random, [2, 4, 5, 8, 10, 20]), rate = anyOf(random, [20, 40, 50, 100]), right = Margin.lasts(metres, rate);
 			return { ask: `A cycle is ${metres} m thick. Beds here built up at ${rate} m in a million years. How long did it take?`, choices: numbers(random, right, [[metres * rate, 'Divide. Don’t multiply.'], [rate / metres * 1000, 'Upside down: thickness ÷ rate.'], [right / 10, 'Check the zeros.'], [right * 10, 'Check the zeros.'], [right * 2, 'Thickness ÷ rate.']], value => `${whole(value)},000 years`.replace(/^(\d+),(\d{3}),000 years$/, (_, a, b) => `${a}.${b.replace(/0+$/, '') || '0'} million years`).replace('.0 million', ' million')), worked: `${metres} ÷ ${rate} = ${say(metres / rate)} million years. ${[...Margin.BEATS].some(({ years }) => Math.abs(Math.log(right / years)) < 0.15) ? 'That’s close to one of the orbit’s beats.' : 'Check it against the orbit’s beats: about 20, 41, 100 and 405 thousand years.'}` };
 		} },
-		{ id: 'sloss', name: 'The big sequences', lesson: 'big', make(random) {
+		{ id: 'sloss', name: 'Cratonic sequences', lesson: 'big', make(random) {
 			const one = anyOf(random, SLOSS), wrong = mixed(random, SLOSS.filter(other => other !== one));
 			return random() < 0.5 ? { ask: `Which big sequence has these, in Saskatchewan? ${one.here}.`, choices: words(random, one.name, wrong.map(({ name, from, to, here }) => [name, `That’s ${from} to ${to || 'today'}${to ? ' million years ago' : ''}. Here: ${here}.`])), worked: `${one.name}, about ${one.from} to ${one.to || 0} million years ago. ${one.story}`, after: { sloss: { picked: one.name } } } : { ask: `${one.story} Which sequence is that?`, choices: words(random, one.name, wrong.map(({ name, story }) => [name, story])), worked: `About ${one.from} to ${one.to || 0} million years ago. Here: ${one.here}.`, after: { sloss: { picked: one.name } } };
 		} },
-		{ id: 'oil', name: 'Finding the good parts', lesson: 'oil', make: random => asked(random, OIL) },
+		{ id: 'oil', name: 'Petroleum systems', lesson: 'oil', make: random => asked(random, OIL) },
+		// The newer ones. bank(id, name in the list, lesson, questions)
+		bank('idea', 'What it’s for', 'idea', [
+			['What does sequence stratigraphy sort rock by?', 'What formed together', [['Colour', 'Useful in the field, but not the basis'], ['Hardness', 'That says little about time'], ['How valuable it is', 'That comes later']], 'It looks for surfaces made at about one moment, and groups what’s between them.'],
+			['Why is it useful between two wells?', 'It predicts what settings lie between them', [['It replaces drilling', 'You still have to check with a well'], ['It shows the oil directly', 'It shows where sand and seals should be'], ['It makes logs unnecessary', 'It depends on them']], 'Knowing how a coast moved lets you guess at the part you can’t see.'],
+			['Which of these is a time line in rock?', 'A bed of volcanic ash', [['The top of a sandstone', 'It’s usually a different age in each place'], ['The edge of a reef', 'It grew over a long time'], ['The base of a valley fill', 'It was cut and filled over a long time']], 'Ash falls everywhere in days.'],
+			['Which has sequence stratigraphy been used for, besides oil?', 'Coal, water, uranium and carbon storage', [['Only oil and gas', 'It’s used for much more'], ['Dating lava flows', 'That needs isotopes'], ['Finding gold in quartz veins', 'Those cut across beds, and don’t follow them']], 'Anything held in sedimentary layers can use it.'],
+		]),
+		bank('facies', 'Facies and Walther’s law', 'facies', [
+			['What does Walther’s law say?', 'Settings once side by side end up stacked, if there’s no gap', [['Older rock is always below', 'That’s superposition'], ['All beds start flat', 'That’s original horizontality'], ['Fossils succeed each other in order', 'That’s faunal succession']], 'From Johannes Walther, in 1894.'],
+			['Going up a core: deep mud, then coal. What does it suggest?', 'Beach and shelf are missing, so there’s a surface', [['Coal forms in deep water', 'It forms in swamps on land'], ['The coast built out slowly', 'Then you’d pass through silt and sand'], ['Nothing unusual', 'Two whole settings were skipped']], 'Those two were never side by side.'],
+			['Mud, silt, fine sand, then beach sand, with gradual changes. What happened?', 'The coast built out over this spot', [['The coast backed up', 'Then it would get deeper going up'], ['A river cut a valley', 'That would have a sharp base'], ['Nothing changed', 'The setting changed all the way up']], 'It’s the usual makings of a parasequence.'],
+			['Where is Walther’s law no use?', 'Across an unconformity', [['In limestone', 'It works there too'], ['In shale', 'It works there as well'], ['In thin beds', 'Thickness doesn’t matter']], 'If something is missing, neighbours in the core needn’t have been neighbours on the ground.'],
+		]),
+		{ id: 'diachronous', name: 'Rock units and time', lesson: 'diachronous', make(random) {
+			if (random() < 0.4) { const apart = anyOf(random, [40, 60, 100, 150]), pace = anyOf(random, [5, 10, 20]), right = apart / pace * 1000; return { ask: `A beach built out at ${pace} km in 1,000 years. How much younger is its sand ${apart} km farther out?`, choices: numbers(random, right, [[apart * pace * 1000, 'Divide. Don’t multiply'], [right / 10, 'Check the zeros'], [right * 10, 'Check the zeros'], [pace / apart * 100000, 'Upside down: distance ÷ speed']], value => `${whole(value)} years`), worked: `${apart} ÷ ${pace} = ${say(apart / pace)} thousand years.` }; }
+			return asked(random, [
+				['What does “diachronous” mean?', 'A different age in different places', [['Two colours', 'It’s about time'], ['Very old', 'Any age can be'], ['Formed twice', 'It formed once, but not all at once']], 'Most edges between rock types are.'],
+				['Which kind of unit is a formation?', 'One defined by what the rock is', [['One defined by age', 'That’s a stage or a system'], ['One defined by fossils', 'That’s a biozone'], ['One defined by magnetism', 'That’s a polarity zone']], 'So its top can be many ages.'],
+				['An alloformation is defined by what?', 'The surfaces above and below it', [['The fossils in it', 'That’s a biozone'], ['Its colour', 'That may help, but doesn’t define it'], ['Its age in years', 'It needn’t be dated']], 'It makes no claim about what caused them.'],
+				['Why don’t formation tops and time lines match?', 'The coast moved while the beds formed', [['Geologists make mistakes', 'They do, but this is real'], ['Rock flows with time', 'Not enough to matter here'], ['Formations have no age', 'They do, just not one age']], 'Each setting slid sideways through time.'],
+			]);
+		} },
+		{ id: 'relative', name: 'Relative sea level', lesson: 'relative', make(random) {
+			const sea = anyOf(random, [-60, -40, -30, -20, 20, 40]), sink = between(random, 10, 70, 10), change = sea + sink;
+			if (!change || random() < 0.35) return asked(random, [
+				['The sea rises, but the water at one spot gets shallower. How?', 'Sediment piled up faster than the sea rose', [['The sea really fell', 'It rose. Depth depends on the floor, too'], ['Water flowed away', 'It’s the ocean. It stays level'], ['It can’t happen', 'It happens at every growing delta']], 'Water depth = relative sea level, less what has piled up.'],
+				['What’s eustatic sea level?', 'The height of the whole ocean', [['The depth at one spot', 'That’s water depth'], ['The height against one coast’s floor', 'That’s relative sea level'], ['The height of the highest tide', 'Tides are far too short']], 'Measured from the Earth’s centre, in principle.'],
+				['A fall in the ocean isn’t seen at all in one basin. Why?', 'Its floor was sinking faster than the sea fell', [['The basin had no water', 'Then it would have no sea beds at all'], ['The fall was a rumour', 'It can be real elsewhere'], ['Rock can’t record a fall', 'It does, where the floor sinks slowly']], 'Relative sea level kept rising there.'],
+				['Which matters for whether sediment has room?', 'Relative sea level', [['The world’s average sea level alone', 'It leaves out the floor'], ['Air pressure', 'It moves the sea by centimetres'], ['How salty it is', 'That matters for evaporites, not for room']], 'It counts the sea and the floor together.'],
+			]);
+			return { ask: `The ocean ${sea > 0 ? 'rises' : 'falls'} ${Math.abs(sea)} m in a million years. The floor sinks ${sink} m. What does relative sea level do?`, choices: numbers(random, change, [[sea, 'That leaves out the floor'], [-change, 'Check the sign'], [sea - sink, 'Sinking adds to the sea’s height over the floor'], [sink, 'That leaves out the sea']], value => `${value > 0 ? 'Rises' : 'Falls'} ${whole(Math.abs(value))} m`, 0.05), worked: `${say(sea)} + ${sink} = ${say(change)} m.` };
+		} },
+		bank('supply', 'Sediment supply', 'supply', [
+			['A/S is 0.5 at a coast. What does the coast do?', 'Builds out', [['Backs up', 'That needs more than 1'], ['Is forced out and down', 'That needs less than 0'], ['Stays put', 'That’s at 1']], 'There’s twice as much sediment as room.'],
+			['A dam cuts off a river’s sand. What’s likely at its delta?', 'It backs up', [['It builds out faster', 'It has lost its sand'], ['It turns to limestone', 'Not from a dam'], ['Nothing', 'The Nile and Colorado deltas both shrank']], 'No change in the sea is needed.'],
+			['Why does a rising sea starve the shelf of sand?', 'River mouths flood and trap it', [['Sand dissolves', 'It doesn’t, in seawater'], ['Rivers stop flowing', 'They keep flowing'], ['Waves carry it all inland', 'They move a little, not most of it']], 'Estuaries fill first.'],
+			['One tract changes from highstand to transgressive along a coast. What’s a good reason?', 'One part gets more sediment', [['Time runs differently', 'It’s the same moment'], ['Sea level is different by metres', 'Along one coast it’s nearly the same'], ['One was logged wrong', 'It’s common, and real']], 'That’s why tracts are named by stacking.'],
+		]),
+		bank('profile', 'Base level and rivers', 'profile', [
+			['When does a falling sea make a river cut down?', 'When the land laid bare is steeper than the river', [['Always', 'A gentle shelf may not make it cut'], ['When it rains', 'That matters, but it isn’t the main thing here'], ['Never', 'It does, on a steep enough shelf']], 'The cut then works its way upstream.'],
+			['What’s an equilibrium profile?', 'The slope where a river neither cuts nor fills', [['The river’s width', 'It’s a slope'], ['A flat line at sea level', 'It slopes up inland'], ['The shape of its valley’s sides', 'It runs along the river, not across it']], 'It meets the sea at the coast.'],
+			['Far inland, what usually controls whether rivers cut or fill?', 'Climate and mountains', [['The tides', 'They don’t reach far inland'], ['The sea’s height', 'Its effect fades inland'], ['Waves', 'There are none on a river to speak of']], 'So inland surfaces needn’t match coastal ones.'],
+			['Above the equilibrium profile, what happens to sediment?', 'It’s worn away', [['It’s kept forever', 'That’s below the line'], ['It turns to coal', 'That needs a wet swamp'], ['It floats', 'It’s far denser than water']], 'Rock is kept only below base level.'],
+		]),
+		bank('history', 'History of the idea', 'history', [
+			['Who named the great packages across North America?', 'Laurence Sloss', [['Peter Vail', 'He led Exxon’s seismic work, in the 1970s'], ['Johannes Walther', 'He gave us Walther’s law'], ['Harry Wheeler', 'He drew charts of time']], 'Sauk, Tippecanoe, Kaskaskia, Absaroka, Zuni and Tejas.'],
+			['What new tool made sequence stratigraphy take off in the 1970s?', 'Good seismic lines', [['The microscope', 'Much older'], ['Satellites', 'They see the surface'], ['Radiocarbon dating', 'It only reaches back 50,000 years']], 'They showed whole edges of continents at once.'],
+			['What did the 2009 paper by Catuneanu and others settle?', 'A shared set of names for surfaces and tracts', [['The exact height of ancient seas', 'That’s still argued over'], ['Which model is right', 'It leaves that choice open'], ['The age of the Earth', 'That was settled in the 1950s']], 'Name the surfaces first. Then pick where to start a sequence.'],
+			['Barrell said most of time leaves no rock. Why?', 'Rock is kept only while base level rises', [['Rock evaporates', 'It’s worn away, or never laid down'], ['There was no sediment', 'There nearly always is'], ['Time stopped', 'Only the record did']], 'He wrote that in 1917.'],
+		]),
+		{ id: 'path', name: 'Shoreline trajectory', lesson: 'path', make(random) {
+			const [out, up, right] = anyOf(random, [[30, 0, 'Straight out, with no new room'], [20, 40, 'Out and up: normal regression'], [-25, 40, 'In and up: transgression'], [30, -30, 'Out and down: forced regression']]), WHY = { 'Straight out, with no new room': 'Then the line would be flat', 'Out and up: normal regression': 'Then it would climb toward the sea', 'In and up: transgression': 'Then it would climb toward land', 'Out and down: forced regression': 'Then it would drop toward the sea' };
+			return { ask: 'The heavy line joins old beaches, oldest at the bottom or the land side. Land is on the left. What did the coast do?', figure: { trajectory: { out, up } }, choices: words(random, right, Object.entries(WHY).filter(([name]) => name !== right)), worked: `${right}. ${up < 0 ? 'Relative sea level fell.' : out < 0 ? 'Room was made faster than it was filled.' : up ? 'Sediment won, though the sea was rising.' : 'There was nowhere to build but out.'}` };
+		} },
+		bank('falling', 'Falling-stage tract', 'falling', [
+			['What’s the best sign of a falling-stage beach?', 'A sharp base on sea mud', [['A gradual base', 'That’s a normal regression'], ['Coal on top', 'Falling-stage beaches rarely have coastal plain'], ['Limestone', 'That’s a different system']], 'Waves scraped the floor just ahead of it.'],
+			['Beaches lie apart in mud, each lower and farther out. Why the gaps?', 'The sea dropped faster than sand could fill in', [['Storms buried parts', 'They’d leave thin beds, not gaps'], ['The mud came first', 'It’s older, but that doesn’t explain the gaps'], ['Rivers cut them apart', 'Possible, but look for valleys']], 'They’re called detached.'],
+			['Which surface is being made on land during the falling stage?', 'The sequence boundary', [['The maximum flooding surface', 'That’s when the sea is highest inland'], ['A ravinement', 'That’s as the sea comes in'], ['A hardground', 'That’s on a sea floor']], 'Rivers cut and soils form.'],
+			['Why were falling-stage beaches missed for so long?', 'They’re thin and far out in shale', [['They have no fossils', 'Many have plenty'], ['They’re the thickest sands', 'They’re usually thin'], ['They only form in lakes', 'They form at any coast']], 'Early models had no separate tract for them.'],
+		]),
+		bank('lowstand', 'Lowstand tract', 'lowstand', [
+			['What’s relative sea level doing in a lowstand tract?', 'Starting to rise, slowly', [['Falling fast', 'That’s the falling stage'], ['Rising at its fastest', 'That’s transgressive'], ['Standing at its highest', 'That’s highstand']], 'Sediment still wins, so the coast builds out and up.'],
+			['What’s the top of a lowstand tract?', 'The maximum regressive surface', [['The maximum flooding surface', 'That’s the top of the transgressive tract'], ['The sequence boundary', 'That’s its base'], ['A soil', 'Only on land, and more often at the base']], 'It’s where the coast turned around.'],
+			['Where’s the first sand in a valley fill likely from?', 'Rivers, as the sea begins to rise', [['Wind', 'Rarely enough'], ['The deep sea', 'It’s the wrong direction'], ['Glaciers', 'Not usually']], 'They can’t carry it all through any more.'],
+			['Why is a lowstand sand on the slope often a good trap?', 'Mud above and landward of it', [['It’s near the surface', 'It can be very deep'], ['It has faults', 'It needs none'], ['It’s full of salt', 'That would plug it']], 'The next rise buries it.'],
+		]),
+		bank('transgressive', 'Transgressive tract', 'transgressive', [
+			['Going up through a transgressive tract, what happens to the water?', 'It gets deeper', [['It gets shallower', 'That’s a regression'], ['It dries up', 'The sea is coming in'], ['Nothing changes', 'It’s the most changeable tract']], 'So beds usually get finer upward.'],
+			['Which is most likely to survive a slow transgression?', 'A thin lag, and what’s in the valleys', [['The whole beach', 'Waves plane it off'], ['Dunes behind the beach', 'They’re the first to go'], ['Everything', 'Slow means more time to erode']], 'Low ground is out of the waves’ reach.'],
+			['A bed of oysters, then shark teeth, then black shale. Which tract?', 'Transgressive', [['Falling stage', 'It’s getting deeper, not shallower'], ['Highstand', 'That gets shallower upward'], ['Lowstand', 'That does too']], 'From bay, to waves, to deep mud.'],
+			['What’s a healing wedge?', 'Mud and sand that fill low spots offshore as the coast retreats', [['A repaired fault', 'It’s sediment'], ['A cemented crack', 'That’s a vein'], ['A new beach', 'It’s out on the shelf or slope']], 'It’s made of what waves took from the coast.'],
+		]),
+		bank('highstand', 'Highstand tract', 'highstand', [
+			['How do highstand beaches change going up?', 'From stacking up, to spreading out', [['From spreading out, to stacking up', 'That’s a lowstand’s order'], ['They step back', 'That’s transgressive'], ['They step down', 'That’s falling stage']], 'Room runs out as the rise slows.'],
+			['Why are highstands often incomplete?', 'The next fall wears off the top', [['They’re too young', 'Age isn’t the reason'], ['They dissolve', 'Sand doesn’t'], ['They never had a top', 'They did, and it was worn off']], 'The sequence boundary cuts into them.'],
+			['What do highstand clinoforms end down onto?', 'The maximum flooding surface', [['The sequence boundary above', 'That’s their top'], ['The Shield', 'Only by chance'], ['A coal', 'They end in deep water']], 'That’s downlap.'],
+			['Which tract are today’s big deltas in?', 'Highstand', [['Lowstand', 'That was about 20,000 years ago'], ['Falling stage', 'That was before it'], ['None. They’re too new', 'They’re forming one now']], 'Though many are now backing up, as sea level rises and rivers are dammed.'],
+		]),
+		bank('ravinement', 'Erosion surfaces', 'ravinement', [
+			['River sand sits sharply on beach sand. What cut it?', 'A river, probably as the sea fell', [['Waves, as the sea came in', 'Then sea mud would be on top'], ['Tides', 'Only if there’s tidal sand above'], ['Nothing', 'A sharp base means something did']], 'Check how deep it cuts, to tell a valley from a channel.'],
+			['About how deep do waves cut as a coast backs up?', '5 to 15 m or so', [['A centimetre', 'They move metres of sand'], ['500 m', 'Waves can’t reach that deep'], ['They don’t cut', 'They plane the whole coast']], 'Down to about where ordinary waves reach.'],
+			['Which way does a wave ravinement get younger?', 'Toward the land', [['Toward the sea', 'The coast was moving inland'], ['It’s one age everywhere', 'It’s made step by step'], ['Downward', 'It’s one surface']], 'It follows the coast as it backs up.'],
+			['A tidal ravinement is found where?', 'In a filled valley', [['All over the shelf', 'That’s a wave ravinement'], ['On a mountain', 'No tides there'], ['On the deep sea floor', 'It’s made by tidal channels near the coast']], 'Tidal channels move about and cut the estuary’s mud.'],
+		]),
+		{ id: 'condensed', name: 'Condensed sections', lesson: 'condensed', make(random) {
+			if (random() < 0.4) { const metres = anyOf(random, [0.2, 0.5, 1, 2]), speed = anyOf(random, [2, 4, 5, 10]), right = Sums.spent(metres, speed); return { ask: `${say(metres)} m of shale built up at ${speed} m in a million years. How long did it take?`, choices: numbers(random, right, [[right / 10, 'Check the zeros'], [right * 10, 'Check the zeros'], [speed / metres * 100000, 'Upside down: thickness ÷ rate'], [metres * speed * 1e6, 'Divide. Don’t multiply']], value => value >= 1e6 ? `${say(value / 1e6)} million years` : `${whole(value)} years`), worked: `${say(metres)} ÷ ${speed} = ${say(metres / speed)} million years.` }; }
+			return asked(random, [
+				['Why are fossils so thick in a condensed section?', 'There’s hardly any mud to spread them apart', [['Animals died all at once', 'They built up slowly'], ['Currents swept them into a pile', 'That can happen, but it isn’t this'], ['The mud is full of holes', 'That has nothing to do with it']], 'They rained down at the usual speed.'],
+				['Green grains of glauconite are common on a surface. What do they say?', 'The sea floor sat there for a long time', [['It was a river bed', 'Glauconite is marine'], ['A volcano erupted', 'That leaves ash'], ['It’s copper', 'It’s an iron-rich mica']], 'They grow over thousands of years, unburied.'],
+				['How do you tell a condensed section from a gap?', 'All the fossil zones are there, but thin', [['By its colour', 'Both can be black'], ['By its smell', 'It doesn’t tell time'], ['You can’t', 'Fossils and dates can']], 'If a zone’s missing, so is time.'],
+				['Where in a sequence is the main condensed section?', 'Around the maximum flooding surface', [['At the base of a valley fill', 'That’s built quickly'], ['In the beach', 'Sand piles up fast there'], ['On the coastal plain', 'That gets plenty of mud']], 'The coast, and its mud, are farthest away.'],
+			]);
+		} },
+		bank('burrows', 'Trace fossils at surfaces', 'burrows', [
+			['What’s a Glossifungites surface?', 'Firm mud with open burrows filled from above', [['Soft mud with blurred burrows', 'Firm is the point'], ['Bored rock', 'That’s Trypanites'], ['Bored wood', 'That’s Teredolites']], 'The mud was buried, then laid bare.'],
+			['Few kinds of burrow, all small, but lots of them. Which setting?', 'Brackish water, as in an estuary', [['Open sea', 'That has many kinds'], ['Desert', 'It would have very few of any'], ['Deep sea', 'It has its own varied set']], 'Good for spotting a valley fill.'],
+			['Clam borings go straight through shells and pebbles alike. What was the floor?', 'Solid rock', [['Soup', 'It wouldn’t hold a shape'], ['Firm mud', 'Then they’d go around the pebbles'], ['Loose sand', 'They’d push grains aside']], 'A hardground: a long wait.'],
+			['Shipworm borings in a coal seam’s top. What happened?', 'The sea came in over the swamp', [['The coal burned', 'That leaves ash and clinker'], ['A river cut it', 'Shipworms live in the sea'], ['It formed in the sea', 'Coal comes from land plants']], 'Called Teredolites.'],
+		]),
+		bank('hierarchy', 'Orders and hierarchy', 'hierarchy', [
+			['Small worn surfaces are strongest during which part of a larger cycle?', 'Its fall', [['Its rise', 'The rise cancels small falls'], ['Its highest point', 'They start to strengthen just after'], ['It makes no difference', 'It makes a large one']], 'The two falls add up.'],
+			['What does “third order” usually mean?', 'About half a million to 3 million years', [['Three metres thick', 'Orders are about time'], ['The third from the bottom', 'It’s a size, not a place'], ['Three billion years', 'Far too long']], 'Give the years as well, since people differ.'],
+			['Which are Sloss’s sequences, by length?', 'Tens of millions of years or more', [['Thousands of years', 'Far too short'], ['Days', 'That’s a storm bed'], ['About 100,000 years', 'That’s an orbit beat']], 'They’re among the largest there are.'],
+			['What’s a safe way to number cycles in one study?', 'Call the largest you can see “first”, and count down', [['By colour', 'It says nothing about size'], ['By price', 'Not a geological idea'], ['Number them all “fifth”', 'Then you can’t tell them apart']], 'It avoids claiming more than you know.'],
+		]),
+		bank('names', 'Sequence models', 'names', [
+			['Which model starts a sequence at the maximum flooding surface?', 'Galloway’s genetic sequences', [['Exxon’s depositional sequences', 'They start at the unconformity'], ['Embry’s transgressive–regressive ones', 'They start at the unconformity too'], ['Sloss’s', 'His edges are great unconformities']], 'It’s the easiest surface to pick on logs.'],
+			['Which model has only two tracts?', 'Transgressive–regressive', [['Four-tract depositional', 'It has four'], ['Genetic', 'It uses three or more'], ['None has two', 'One of them does']], 'Ashton Embry worked it out in the Arctic islands.'],
+			['Two reports split one well differently. What probably still agrees?', 'The surfaces they saw', [['The names of the sequences', 'Those depend on the model'], ['The number of sequences', 'That can differ too'], ['The authors', 'They’re two reports']], 'So compare surfaces, not sequences.'],
+			['Some older models had no falling-stage tract. Where did its beds go?', 'Into the highstand or lowstand', [['Into the transgressive tract', 'They step the other way'], ['They were called limestone', 'It’s about position, not rock type'], ['They were left out of the rock', 'The rock is still there']], 'Often as “early lowstand”.'],
+		]),
+		bank('rivers', 'River sequences', 'rivers', [
+			['Channels are cut into each other in a wide sheet. What does it suggest?', 'Little room was being made', [['Lots of room', 'Then mud would separate them'], ['A deep sea', 'They’re river channels'], ['One giant flood', 'Channels moved many times']], 'The river kept coming back over the same ground.'],
+			['What’s the best sign of maximum flooding in river beds?', 'Tidal features far inland', [['Red soils', 'Those need dry ground'], ['Coarser gravel', 'That’s more like a fall'], ['Large dunes', 'They can form at any time']], 'Mud drapes and paired layers show the tide reached there.'],
+			['Besides the sea, what can change how channels stack?', 'Climate, and how steep the land is', [['The phase of the Moon', 'Too quick to matter'], ['The colour of the sand', 'Not a cause'], ['Nothing', 'Several things can']], 'So tie river beds to the coast before blaming the sea.'],
+			['Thin channel sands lie alone in mud, with coal. How well would they connect?', 'Poorly', [['Very well', 'That’s for a sheet'], ['Perfectly', 'Mud lies between them'], ['It doesn’t matter', 'It decides how a field drains']], 'Each may be its own small pool.'],
+		]),
+		bank('estuaries', 'Estuaries', 'estuaries', [
+			['Where in an estuary does the mud settle?', 'In the middle', [['At the mouth', 'Waves and tides bring sand there'], ['At its head', 'The river drops sand there'], ['Nowhere', 'Most estuaries have plenty']], 'Neither river nor waves are strong there.'],
+			['As the sea rises, which way do the parts of an estuary move?', 'Up the valley', [['Out to sea', 'That’s as it falls, or fills'], ['Sideways', 'The valley’s sides hold them'], ['They stay put', 'They follow the coast']], 'So they end up on top of one another.'],
+			['Mud in a valley fill looks like sea shale on a log. How do you tell?', 'Small, few kinds of burrow in core', [['Its depth', 'They can be at the same depth'], ['Its age', 'They can be nearly the same'], ['Its weight', 'Too alike to help']], 'Brackish water keeps most animals out.'],
+			['What makes the Bay of Fundy’s sand run down the middle in bars?', 'Very strong tides', [['Large waves', 'It’s sheltered from most'], ['Glaciers', 'They’ve gone'], ['Rivers alone', 'They’re small next to its tides']], 'It has the highest tides in the world.'],
+		]),
+		bank('deltas', 'Switching deltas', 'deltas', [
+			['How often has the Mississippi switched lobes?', 'About every 1,000 to 2,000 years', [['Every year', 'Far too often'], ['Every million years', 'Its whole delta plain is only about 7,500 years old'], ['Never', 'Half a dozen old lobes are known']], 'It’s now held in place by dams and banks.'],
+			['Why does an abandoned lobe go under water?', 'Its mud squeezes and it sinks, with no new sediment', [['The sea rises just there', 'The sea is level'], ['It washes away in a day', 'It takes centuries'], ['It dissolves', 'Sand and mud don’t']], 'That’s a flooding surface made with no change in the ocean.'],
+			['How do you tell a switch from a rise in the sea?', 'By how far the flooding surface goes', [['By its colour', 'Both can be the same'], ['By its thickness', 'Both can be thin'], ['By how deep it is now', 'That says nothing about cause']], 'A switch covers one lobe.'],
+			['What makes a river break out to a new course?', 'A shorter, steeper way to the sea', [['A full moon', 'It has almost no effect on this'], ['Fresh water weighing less', 'Not the cause'], ['Waves at its mouth', 'They shape the coast, not the river’s course']], 'The old way has grown long and flat.'],
+		]),
+		bank('shorefaces', 'Shoreface parts', 'shorefaces', [
+			['Hummocky sand and burrowed mud, in turn. Which part?', 'Offshore transition', [['Beach', 'That has flat, gently dipping sand'], ['Upper shoreface', 'That has cross-beds and little mud'], ['Backshore', 'That has roots and dunes']], 'Storms reach it, but ordinary waves don’t.'],
+			['Which part shows sea level to within a metre or two?', 'Foreshore', [['Offshore', 'It’s tens of metres down'], ['Lower shoreface', 'Several metres down'], ['Offshore transition', 'Deeper again']], 'It’s where waves swash.'],
+			['Trace a parasequence out to sea. What goes first?', 'The beach, at its top', [['The mud at its base', 'That goes on the farthest'], ['The flooding surface', 'It carries on, mud on mud'], ['Everything at once', 'It loses its parts in order']], 'From the top down.'],
+			['Clean, cross-bedded sand with few burrows, just under the beach. Which part?', 'Upper shoreface', [['Offshore', 'That’s mud'], ['Lagoon', 'That’s mud with a few small burrows'], ['Lower shoreface', 'That’s finer, with more burrows']], 'Waves break there and keep the sand moving.'],
+		]),
+		bank('coals', 'Coal and soils', 'coals', [
+			['What does peat need to build a thick seam?', 'A water table that rises as fast as it grows', [['A falling water table', 'Then it rots'], ['Deep sea water', 'Then it drowns'], ['Lots of mud', 'That makes it high in ash']], 'About a millimetre a year or so.'],
+			['A coal has sea mud on top, and lots of sulphur. Why?', 'The sea flooded the swamp', [['A volcano erupted', 'Seawater is the usual source'], ['It burned', 'That would leave ash'], ['It’s very young', 'Age doesn’t add sulphur']], 'Sulphate in seawater ends up as pyrite.'],
+			['What does a very strong ancient soil mean?', 'Nothing piled up for a long time', [['Sediment came fast', 'Then soils are weak'], ['It was under water', 'Soils form in air'], ['It’s a coal', 'That’s a different thing']], 'Between valleys, it can be the sequence boundary itself.'],
+			['Followed toward the sea, a coal often passes into what?', 'A flooding surface', [['A granite', 'Not a sedimentary neighbour'], ['A desert', 'Wrong direction, and wrong climate'], ['A deep-sea fan', 'Far beyond']], 'The same rise drowned the coast and raised the water table.'],
+		]),
+		bank('margins', 'Shelf edges', 'margins', [
+			['When can a deep-sea fan grow while the sea is high?', 'Where the shelf is narrow, or a canyon reaches the coast', [['Never', 'The Congo’s does now'], ['Only in lakes', 'It happens in the sea too'], ['When it’s cold', 'That isn’t what matters']], 'Sand only needs a way across the shelf.'],
+			['Clinoforms are about 50 m high. What are they probably?', 'A delta on a shelf', [['The edge of a shelf', 'Those are hundreds of metres'], ['River dunes', 'Those are a few metres at most'], ['A mountain front', 'They’re gentle sea-floor slopes']], 'Height is close to water depth.'],
+			['As the sea falls and the coast nears the edge, what usually goes down first?', 'Slumps and muddy flows', [['Clean beach sand', 'That comes a bit later'], ['Coral reefs', 'Not on a muddy slope'], ['Nothing', 'The slope is being overloaded']], 'Then sand, once rivers reach the edge.'],
+			['What covers a fan when the sea rises?', 'Slow, fine mud', [['Gravel', 'It’s trapped at the coast'], ['Coal', 'It’s under deep water'], ['Dune sand', 'That’s on land']], 'It makes the seal, and a condensed section.'],
+		]),
+		bank('fans', 'Deep-sea fans', 'fans', [
+			['Which part of a fan has the widest, best-connected sand?', 'Lobes', [['Levees', 'They’re mostly thin-bedded mud and silt'], ['Slumps', 'Those are jumbled mud'], ['The drape', 'That’s mud']], 'Flows leave the channel and spread out.'],
+			['On seismic, a gull-wing shape is what?', 'A channel with its levees', [['A reef', 'That’s a mound'], ['A fault', 'That offsets beds'], ['A salt dome', 'That pushes beds up']], 'Mud spilled over both sides as flows went by.'],
+			['Which are the best beds for matching fans?', 'Condensed muds between them', [['Channel sands', 'They’re narrow'], ['Slumps', 'They’re local, and mixed up'], ['The thickest sands', 'They change from place to place']], 'They’re wide, and full of fossils.'],
+			['Why is it hard to pick a sequence boundary on the deep floor?', 'Nothing was bare land there', [['There’s no rock', 'There’s plenty'], ['It’s always sand', 'Most of it is mud'], ['It’s too young', 'Any age has the same trouble']], 'Its match there is a conformity.'],
+		]),
+		bank('lakes', 'Lake sequences', 'lakes', [
+			['What mostly controls a lake’s level?', 'Climate: water in, less water out', [['The ocean', 'Most lakes aren’t joined to it'], ['The tides', 'They’re tiny in lakes'], ['Ice in Antarctica', 'Only through the ocean']], 'So lake cycles needn’t match sea cycles.'],
+			['Which kind of lake makes the best oil shale?', 'Balanced', [['Overfilled', 'Too much mud from rivers'], ['A dry one', 'Plants and algae rot'], ['Any', 'They differ a lot']], 'It’s deep and layered often enough, with little mud.'],
+			['How is sediment tied to lake level, unlike at the sea?', 'High water often comes with more sediment', [['It never changes', 'It changes with the rivers'], ['High water always means no sediment', 'That’s closer to the sea’s way'], ['Lakes have no sediment', 'They can have lots']], 'The same rivers bring both.'],
+			['Beds of the Newark Basin record what?', 'The Earth’s wobble, through lakes filling and drying', [['Waves on an ocean', 'It was a lake basin'], ['Lava every 20,000 years', 'There’s lava, but only a few flows'], ['Daily tides', 'Far too short']], 'For more than 20 million years.'],
+		]),
+		{ id: 'platforms', name: 'Reefs and platforms', lesson: 'platforms', make(random) {
+			const KINDS = { keep: ['It kept up', 'It would go straight up, shallow all the way'], catch: ['It caught up', 'It would step in and up, deeper then shallower'], give: ['It drowned', 'It would be buried in shale'], bare: ['It was left bare', 'It would have holes, and the sea would be below its top'], shed: ['It spilled over its sides', 'It would build outward, down both sides'] };
+			if (random() < 0.5) { const kind = anyOf(random, Object.keys(KINDS)); return { ask: 'What did this limestone platform do?', figure: { platform: { kind } }, choices: words(random, KINDS[kind][0], mixed(random, Object.entries(KINDS).filter(([other]) => other !== kind)).map(([, one]) => one)), worked: `${KINDS[kind][0]}.` }; }
+			return asked(random, [
+				['How deep is most limestone made?', 'In the top 10 to 20 m of water', [['Below 1,000 m', 'Too dark, and shells begin to dissolve deeper still'], ['On dry land', 'Only a little, in soils and springs'], ['Any depth equally', 'Light matters']], 'Most of it comes from living things that need light.'],
+				['A reef can grow 5 mm a year, and the sea rises 2. What does it do?', 'Keeps up', [['Drowns', 'It can outgrow the rise'], ['Dies in the air', 'It stops at sea level'], ['Sinks', 'It’s growing faster than that']], 'It stays right near the surface.'],
+				['Which shape has a lagoon behind a reef or sand barrier?', 'A rimmed shelf', [['A ramp', 'It has no edge'], ['A drowned platform', 'It’s dead and buried'], ['A deep-sea fan', 'That’s sand and mud from land']], 'The rim keeps up and shelters what’s behind.'],
+				['What can kill a reef besides a fast rise?', 'Mud, cold or too many nutrients', [['Clear, warm water', 'It thrives in that'], ['Sunlight', 'It needs it'], ['Gentle waves', 'They bring food']], 'So a drowning isn’t always from sea level.'],
+			]);
+		} },
+		bank('peritidal', 'Limestone cycles', 'peritidal', [
+			['What’s at the top of a dry-climate tidal-flat cycle?', 'Dolomite and anhydrite', [['Deep-water shale', 'That’s far below any tide'], ['River gravel', 'Not on a lime flat'], ['Living reef', 'It’s above the tide']], 'It bakes, and salts grow in the mud.'],
+			['Wavy microbial layers and mud cracks. Which part?', 'Between the tides', [['Deep water', 'It never dries there'], ['The lag', 'That’s broken chips at the base'], ['Under the sea all the time', 'Then there’d be no cracks']], 'It’s wet, then dry, each day.'],
+			['On a Fischer plot, the line falls. What does it mean?', 'Cycles are thinner than average', [['Cycles are missing', 'It can’t show that'], ['The rock is folded', 'It uses only thickness'], ['Cycles are thicker', 'Then it would climb']], 'Room was shrinking.'],
+			['Which Saskatchewan unit has up to about 27 cycles that end in anhydrite?', 'Duperow', [['Viking', 'That’s sand and shale'], ['Deadwood', 'That’s mostly Cambrian sand'], ['Ravenscrag', 'That’s river beds and coal']], 'Each gets saltier upward.'],
+		]),
+		{ id: 'brines', name: 'Evaporite sequences', lesson: 'brines', make(random) {
+			if (random() < 0.35) { const salt = anyOf(random, [20, 50, 100, 150]), right = Math.round(Sums.dried(salt) / 100) * 100; return { ask: `Drying 100 m of seawater leaves about 1.3 m of rock salt. How much seawater makes ${salt} m of salt?`, choices: numbers(random, right, [[salt * 1.3, 'Upside down: it takes much more water than salt'], [right / 10, 'Check the zeros'], [right * 10, 'Check the zeros'], [salt * 100, 'You left out the 1.3']], value => `About ${whole(value)} m`), worked: `${salt} ÷ 1.3 × 100 = about ${whole(right)} m. No sea is dried in one go for thick salt: water keeps flowing in.` }; }
+			return asked(random, [
+				['Why can salt be so thick, so fast?', 'It fills a hole that was already deep', [['The floor sinks as fast as salt forms', 'Floors sink far slower'], ['Salt expands', 'It doesn’t'], ['It falls from the sky', 'It grows from brine']], 'Sand and limestone usually have to wait for room.'],
+				['In what order do they come out as seawater dries?', 'Limestone, gypsum, rock salt, potash', [['Potash, rock salt, gypsum, limestone', 'That’s backward'], ['Rock salt first', 'Gypsum comes out well before it'], ['All at once', 'Each needs a different strength']], 'The last needs over 60 times the usual strength.'],
+				['What cut off the Elk Point Sea?', 'A barrier of reefs to the northwest', [['The Rockies', 'They came 200 million years later'], ['An ice sheet', 'It was near the equator'], ['A dam of lava', 'There’s none there']], 'Water could seep in, but not flow back out.'],
+				['Salt laps onto the sides of reefs. When did the reefs grow?', 'Before, when the sea was open', [['After the salt', 'They’d sit on top of it'], ['In the brine', 'Reef animals would die'], ['Millions of years later', 'Then salt couldn’t lap onto them']], 'Highstand limestone, then lowstand salt.'],
+			]);
+		} },
+		bank('mixing', 'Mixed systems', 'mixing', [
+			['What’s reciprocal sedimentation?', 'Sand and limestone taking turns as the sea falls and rises', [['Two rivers meeting', 'It’s about the sea'], ['Beds that repeat by folding', 'That’s structure'], ['Mud turning to sand', 'It doesn’t']], 'Best known in the Guadalupe Mountains.'],
+			['Why does limestone stop when sand and mud arrive?', 'They smother and shade what makes it', [['Sand dissolves it', 'It doesn’t'], ['Limestone is heavier', 'That isn’t why'], ['It turns to sandstone', 'Lime can’t become quartz grains']], 'Living things need clear water and light.'],
+			['A clean gamma ray, but which rock? What settles it?', 'Photoelectric and density logs, or acid on cuttings', [['The gamma ray again', 'Both are clean'], ['The colour of the mud', 'It says little'], ['How deep it is', 'Either can be at any depth']], 'Sandstone reads near 1.8 on photoelectric, and limestone near 5.'],
+			['When does sand reach a deep basin beside a limestone shelf?', 'When the shelf is bare', [['When the shelf is under water', 'Then it’s trapped near land'], ['During a reef’s best growth', 'Limestone wins then'], ['Never', 'The Delaware Basin has thick sand']], 'Wind and rivers carry it straight across.'],
+		]),
+		{ id: 'orbits', name: 'Orbital cycles', lesson: 'orbits', make(random) {
+			if (random() < 0.4) { const beat = anyOf(random, [[405, 'long orbit beat'], [100, 'short orbit beat'], [41, 'tilt'], [20, 'wobble']]), rate = anyOf(random, [10, 20, 40, 50]), right = beat[0] * rate / 1000; return { ask: `Beds built up at ${rate} m in a million years. How thick is one cycle of the ${beat[1]}, ${beat[0]},000 years?`, choices: numbers(random, right, [[right * 10, 'Check the zeros'], [right / 10, 'Check the zeros'], [beat[0] / rate, 'Multiply time by rate'], [right * 2, 'That’s two cycles']], value => `${say(value)} m`), worked: `${beat[0] / 1000} million years × ${rate} = ${say(right)} m.` }; }
+			return asked(random, [
+				['Which orbit beat is steadiest through the deep past?', '405,000 years', [['23,000 years', 'It was shorter long ago'], ['41,000 years', 'It was shorter too'], ['11 years', 'That’s sunspots']], 'Mostly from Jupiter and Venus.'],
+				['Why were tilt and wobble quicker 400 million years ago?', 'The Moon was closer, and days were shorter', [['The Sun was larger', 'It was slightly dimmer, and that isn’t why'], ['There was no ocean', 'There was'], ['The Earth had two moons', 'It has only had the one']], 'The Moon has been drifting away ever since.'],
+				['One beat in a log matches 100,000 years. Is it the orbit?', 'Not proven. Look for others in the right ratios', [['Yes, for certain', 'One match is easily chance'], ['No, it can’t be', 'It might be'], ['Only in ice ages', 'It can show in warm times too']], 'Two or three together make a case.'],
+				['What does the wobble change?', 'Which season has the Earth nearest the Sun', [['The length of the day', 'That’s from the tides'], ['How far we are on average', 'That hardly changes'], ['The Sun’s brightness', 'It’s about the Earth, not the Sun']], 'Its strength depends on how oval the orbit is.'],
+			]);
+		} },
+		{ id: 'ice', name: 'Ice and sea level', lesson: 'ice', make(random) {
+			if (random() < 0.4) { const cube = anyOf(random, [10, 20, 30, 40, 50]), right = cube * 2.5; return { ask: `Each million km³ of ice on land is worth about 2.5 m of sea level. An ice sheet of ${cube} million km³ grows. What does the sea do?`, choices: numbers(random, -right, [[right, 'Growing ice takes water out'], [-cube, 'Multiply by 2.5'], [-right / 10, 'Check the zeros'], [-cube / 2.5, 'Multiply. Don’t divide']], value => `${value < 0 ? 'Falls' : 'Rises'} ${say(Math.abs(value))} m`, 0.05), worked: `${cube} × 2.5 = ${say(right)} m, and it falls.` }; }
+			return asked(random, [
+				['Which can move the ocean 100 m in 10,000 years?', 'Ice sheets', [['Continents drifting', 'That takes tens of millions of years'], ['Water stored in the ground', 'Only a few metres'], ['Warming water swelling', 'About ten metres at most']], 'Nothing else is fast and large enough.'],
+				['How much lower was the sea about 20,000 years ago?', 'About 130 m', [['About 10 m', 'Far too little'], ['About 1,000 m', 'There isn’t that much ice'], ['It was higher', 'Ice sheets were at their largest']], 'It left shelves bare around the world.'],
+				['Which time was an icehouse?', 'Late Carboniferous', [['Middle Cretaceous', 'Among the warmest times'], ['Late Cambrian', 'A warm time'], ['Eocene’s start', 'Very warm']], 'Its coal cycles come from ice over the southern continents.'],
+				['What do greenhouse-time sequences usually look like?', 'Thick, gentle and complete', [['Full of deep valleys', 'That’s an icehouse'], ['All glacial till', 'There was little ice'], ['They don’t exist', 'They’re common in the Cretaceous']], 'Sea level swung less, and more slowly.'],
+			]);
+		} },
+		bank('rebound', 'Rebound after ice', 'rebound', [
+			['Hudson Bay’s relative sea level is doing what now?', 'Falling, because the land is rising', [['Rising fast', 'The land outpaces the ocean there'], ['Holding still', 'It’s moving about a centimetre a year'], ['Falling, because the ocean is', 'The ocean is rising']], 'Ice left about 8,000 years ago, and the crust is still coming up.'],
+			['Why isn’t there one sea-level curve for the last 10,000 years?', 'The land moved by different amounts in different places', [['No one was measuring', 'Old beaches and reefs record it'], ['The ocean has steps in it', 'It’s smooth, more or less'], ['Clocks were wrong', 'Radiocarbon dates them']], 'Relative sea level is local.'],
+			['A melting ice sheet also changes sea level near it by what?', 'Losing its pull of gravity on the sea', [['Its colour', 'That affects warmth, not height'], ['Its saltiness', 'Meltwater is fresh, but that’s a small effect'], ['Its height alone', 'It’s the mass that pulls']], 'So the sea falls close by, and rises more far away.'],
+			['Old beaches step down toward today’s shore. Which is the oldest?', 'The highest', [['The lowest', 'That’s the newest'], ['The middle one', 'They’re in order'], ['They’re all the same age', 'Each was the shore in its turn']], 'The land has carried them up.'],
+		]),
+		bank('tectonics', 'Tectonics', 'tectonics', [
+			['Beside growing mountains, where is room made fastest?', 'Right next to them', [['On the far side', 'It’s slowest there'], ['Everywhere equally', 'The load is on one side'], ['On the peaks', 'They’re being worn down']], 'The load bends the plate down there.'],
+			['Beds under a boundary are tilted, and it fades out one way. What caused it?', 'Tectonics, most likely', [['A worldwide fall in the sea', 'It would be found much more widely, with flat beds'], ['A storm', 'Far too small'], ['A delta switching', 'It wouldn’t tilt beds']], 'Tilting is the giveaway.'],
+			['After a rift, how does sinking change?', 'It’s fast, then slower and slower', [['It speeds up forever', 'Cooling slows with time'], ['It stops at once', 'It goes on for 100 million years'], ['It goes up instead', 'Cooling rock gets denser']], 'The plate cools and settles.'],
+			['In southern Saskatchewan, what makes extra room very locally?', 'Salt dissolving underground', [['Growing mountains', 'They’re too far away for local room'], ['A rift', 'There isn’t one'], ['Coral', 'It fills room']], 'Beds above sag into the space.'],
+		]),
+		bank('seacurves', 'Sea-level curves', 'seacurves', [
+			['What’s the main trouble with matching a surface to a global curve?', 'There are so many cycles that something always matches', [['The curve is secret', 'It’s published'], ['There are too few cycles', 'There are over 100 since the Triassic'], ['Curves only cover lakes', 'They’re for the sea']], 'So date the surface by itself first.'],
+			['What do oxygen isotopes in deep-sea shells record?', 'Ice and temperature, together', [['Only the time of day', 'Far too short'], ['Only how salty it was', 'A little, but mostly the other two'], ['The Earth’s magnetism', 'That’s in iron minerals']], 'They have to be pulled apart.'],
+			['Why drill New Jersey to test global falls?', 'It’s a quiet margin with well-dated clinoforms', [['It has no sediment', 'It has a great deal'], ['It’s never moved', 'It has, and that has to be allowed for'], ['It has the thickest salt', 'Not the reason']], 'Ages could be compared with isotope records of ice.'],
+			['Backstripping takes off what?', 'Loading and squeezing, to leave the plate’s sinking and the sea', [['The top layer of soil', 'It’s done with numbers'], ['Every fossil', 'Fossils give it dates'], ['Salt water', 'It’s allowed for, not taken off']], 'The Sedimentary Guide has a tool for it.'],
+		]),
+		bank('inside', 'Autogenic or not?', 'inside', [
+			['Which is autogenic?', 'A delta switching lobes', [['An ice sheet melting', 'That’s from outside'], ['A mountain range rising', 'Also outside'], ['The orbit changing', 'Well outside']], 'It needs no outside change at all.'],
+			['With a steady rise and steady river, why does a delta end up backing up?', 'It gets larger, so it needs more sand to keep up', [['The river dries', 'It’s steady'], ['The sea speeds up', 'It’s steady as well'], ['The floor speeds up', 'It’s steady too']], 'It’s called auto-retreat.'],
+			['What should you assume about a cycle you can’t match past one field?', 'It may have come from inside the system', [['It’s worldwide', 'You’d need to find it elsewhere'], ['It’s an ice age', 'That would be widespread'], ['It isn’t real', 'It’s real, but local']], 'Then look for proof otherwise.'],
+			['What did experiments in a basin with steady sea level show?', 'Coasts still made packages', [['Nothing happened', 'Plenty did'], ['Only mud formed', 'They used sand and coal dust'], ['Sea level moved by itself', 'It was held steady']], 'Not every surface needs a cause from outside.'],
+		]),
+		bank('core', 'Surfaces in core', 'core', [
+			['One layer of pebbles, right under sea mud, with a shark’s tooth. What is it?', 'A transgressive lag', [['A river bed', 'You’d expect river sand above'], ['A glacier’s till', 'It’s one pebble thick, and has a tooth'], ['A drilling fault', 'The tooth is real']], 'Waves took everything lighter.'],
+			['What should come first in a note on a contact?', 'What’s below, above and on it', [['Its tract', 'That’s a conclusion'], ['Who found it', 'Less useful'], ['A guess at its age', 'That needs a date']], 'Evidence first, then your reading of it.'],
+			['Red, green and grey blotches with thin branching traces. What is it?', 'An old soil', [['Deep-sea mud', 'It has no roots'], ['Salt', 'It would taste salty and dissolve'], ['A burnt coal', 'That’s baked and hard']], 'Iron rusted in air, and roots turned it grey.'],
+			['Why mark surfaces before the core is cut and boxed?', 'They’re thin and easily lost', [['Boxes hide the depths', 'Depths are marked on them'], ['Core shrinks as it dries', 'Shale can crack, but the surface stays put'], ['Fossils fade', 'They don’t']], 'Many are only millimetres thick.'],
+		]),
+		{ id: 'echoes', name: 'Seismic geometry', lesson: 'echoes', make(random) {
+			const pickOne = random();
+			if (pickOne < 0.3) { const speed = anyOf(random, [2400, 3000, 3600, 4000]), beat = anyOf(random, [20, 30, 40, 50]), right = speed / (4 * beat); return { ask: `Sound goes ${whole(speed)} m/s in this rock, and the main frequency is ${beat} Hz. What’s the thinnest bed you can see top and base of?`, choices: numbers(random, right, [[speed / beat, 'That’s a whole wavelength. Take a quarter'], [speed / (2 * beat), 'That’s half a wavelength'], [right / 2, 'It’s a quarter, not an eighth'], [beat, 'That’s the frequency']], value => `About ${whole(value)} m`), worked: `${whole(speed)} ÷ ${beat} = ${whole(speed / beat)} m. A quarter is ${whole(right)} m.` }; }
+			if (pickOne < 0.55) { const time = anyOf(random, [40, 100, 200, 300]), speed = anyOf(random, [2000, 2500, 3000]), right = speed * time / 2000; return { ask: `A clinoform is ${time} ms high in two-way time, in rock at ${whole(speed)} m/s. How high is it?`, choices: numbers(random, right, [[right * 2, 'It went down and back, so halve it'], [right / 10, 'Check the zeros'], [right * 10, 'Check the zeros'], [time, 'That’s the time']], value => `${whole(value)} m`), worked: `${whole(speed)} × ${time / 1000} s ÷ 2 = ${whole(right)} m.` }; }
+			return asked(random, [
+				['Clinoforms have rounded, S-shaped tops that are kept. What does it say?', 'Room was being made as it built out', [['It had no room', 'Then tops would be cut off flat'], ['It was land', 'It’s a sea-floor slope'], ['It’s a fault', 'It’s bedding']], 'They’re called sigmoid.'],
+				['Straight clinoforms, cut off flat at the top. What about sand?', 'More of it passed on to deep water', [['It all stayed on top', 'There was no room there'], ['There was none', 'Often there’s plenty'], ['It turned to mud', 'It doesn’t']], 'Oblique clinoforms often go with sandier systems.'],
+				['Broken, jumbled reflections at the foot of a slope. What are they?', 'Slumps and debris', [['A coal seam', 'That’s strong and even'], ['A quiet drape', 'That’s smooth and parallel'], ['Shelf beds', 'Those are parallel too']], 'The slope gave way.'],
+				['A bed seems to end on seismic. What else could it be?', 'Too thin to see', [['Too young', 'Age doesn’t hide it'], ['Too heavy', 'That doesn’t hide it'], ['Upside down', 'It would still show']], 'Always check with a well.'],
+			]);
+		} },
+		{ id: 'dating', name: 'Dating sequences', lesson: 'dating', make(random) {
+			if (random() < 0.3) { const lost = anyOf(random, [10, 20, 30]), marks = [5, 18, 30, 42, 58, 70, 84, 95], at = up => up < 45 ? up * 0.8 : Math.max(36, (up - lost) * 0.8); return { ask: 'Each dot is a marker found in both sections. What does the flat part mean?', figure: { graph: { label: 'The same markers in two sections', x: { from: 0, to: 100, name: 'metres up section A' }, y: { from: 0, to: 85, name: 'metres up section B' }, lines: [{ points: Array.from({ length: 101 }, (_, up) => [up, at(up)]) }], dots: marks.map(up => ({ x: up, y: at(up), look: 'fill-main' })) } }, choices: words(random, 'Section B has a gap there', [['Section A has a gap there', 'Then the line would jump straight up'], ['Both are complete', 'Then it would be one straight line'], ['The markers are wrong', 'They line up well, above and below']]), worked: `A has about ${lost} m of beds that B doesn’t.` }; }
+			return asked(random, [
+				['Which gives the best date for a surface?', 'A volcanic ash right beside it', [['Its colour', 'It says nothing about age'], ['Its depth', 'That changes from place to place'], ['A global chart', 'It’s circular to use that']], 'Zircon in ash can be dated to 0.1%.'],
+				['Why do fossils seem to appear and vanish at sequence surfaces?', 'Their setting moved away or came back', [['Evolution waits for the sea', 'It carries on'], ['Fossils dissolve at every surface', 'Some do, but not as a rule'], ['Surfaces kill fossils', 'They’re only surfaces']], 'So a gap in a species needn’t be a gap in time.'],
+				['Which fossils date Cretaceous sea shale on the Prairies best?', 'Ammonites', [['Dinosaurs', 'Rare, and they lived on land'], ['Tree trunks', 'They changed too slowly'], ['Shark teeth', 'Useful, but far less exact']], 'Zones of about half a million years.'],
+				['The Earth’s field didn’t flip for about 40 million years. When?', 'In the Cretaceous', [['In the last 1,000 years', 'Too short'], ['In the Jurassic', 'It flipped often then'], ['Never', 'It did stop for a while']], 'So magnetism can’t split up rock from then.'],
+			]);
+		} },
+		bank('isotopes', 'Chemistry and isotopes', 'isotopes', [
+			['Why can carbon isotopes match beds worldwide?', 'Seawater mixes in about a thousand years', [['Carbon is rare', 'It’s everywhere in limestone'], ['It’s radioactive', 'Carbon-13 is stable'], ['All limestone is one age', 'It’s of every age']], 'A swing shows up everywhere at once.'],
+			['Both carbon and oxygen turn lighter just under a surface in limestone. What’s likely?', 'Rain soaked in while it was bare', [['It was frozen', 'Not from this'], ['It was very deep', 'Then rain couldn’t reach it'], ['It’s dolomite', 'That alone doesn’t do it']], 'It’s a good sign of a sequence boundary.'],
+			['Uranium and molybdenum peak in a shale. What was the water like?', 'Short of oxygen, with slow mud', [['Full of oxygen', 'Then they stay dissolved'], ['Fresh', 'Seawater brings them'], ['Boiling', 'Not on a shelf']], 'It often marks the flooding surface.'],
+			['Which ratio tracks silt against clay?', 'Zirconium to aluminum', [['Gold to silver', 'Says nothing about grain size'], ['Oxygen-18 to oxygen-16', 'That’s ice and temperature'], ['Uranium to lead', 'That’s for age']], 'Zircon travels with silt, and aluminum is in clay.'],
+		]),
+		bank('datums', 'Choosing a datum', 'datums', [
+			['Which is the best datum for seeing how a sand was laid down?', 'A nearby flooding surface or ash bed', [['Today’s sea level', 'That shows how it’s tilted now'], ['The top of the sand', 'You’d flatten what you want to see'], ['The base of a valley', 'It was never flat']], 'It was close to flat, and nearly one moment.'],
+			['When should you hang wells on today’s sea level?', 'To see where oil and water have moved', [['To see how beds formed', 'Tilting since then gets in the way'], ['Never', 'It’s right for structure'], ['Always', 'It hides how beds were laid down']], 'It’s a structural section.'],
+			['You hang on the top of a sand and it looks perfectly flat. What have you learned?', 'Nothing about its shape: you made it flat', [['It’s one sheet', 'You can’t tell from this'], ['It was a tidal flat', 'Not shown by this'], ['It’s very old', 'Not shown either']], 'Try a marker above it.'],
+			['A bulge appears in the marker above, right where the sand is thickest. The datum is a sequence boundary. Why?', 'A valley was drawn flat, pushing up what’s over it', [['The sea floor had a hill', 'Check the datum first'], ['The log is upside down', 'You’d notice'], ['Gas pushed it up', 'Not needed to explain it']], 'Hang it from above instead, and the valley appears.'],
+		]),
+		bank('maps', 'Mapping by sequence', 'maps', [
+			['Why map net sand one tract at a time?', 'Sands of different ages blur together otherwise', [['It’s quicker', 'It’s slower'], ['There’s only one tract', 'There are several'], ['Rules require it', 'They don’t']], 'Shapes come out clear.'],
+			['Your sections don’t close in a loop. What does it mean?', 'At least one pick is wrong', [['The Earth is curved', 'Not enough to matter here'], ['The wells moved', 'They don’t'], ['It’s normal', 'It’s a mistake to find']], 'Go around again and find it.'],
+			['Thickness between two flooding surfaces shows what best?', 'Where room was being made', [['Where rivers ran', 'That needs a net-sand map'], ['Where oil is', 'Not directly'], ['How old it is', 'It’s the same age span all over']], 'Both surfaces started nearly flat.'],
+			['A good way to test a map is to…', 'Leave a well out, and see if you predicted it', [['Smooth its contours', 'It looks better, but tests nothing'], ['Use fewer wells', 'That only makes it vaguer'], ['Contour it twice with the same picks', 'You’ll repeat the same mistakes']], 'If it surprises you, the idea needs work.'],
+		]),
+		bank('basins', 'Kinds of basin', 'basins', [
+			['Which basin has no shelf edge, only a gentle ramp?', 'One beside mountains, like Alberta’s in the Cretaceous', [['An ocean margin', 'It has a clear edge'], ['A deep trench', 'It’s all edge'], ['A coral atoll', 'Its sides are steep']], 'So a small fall moves the coast a long way.'],
+			['A floor slopes 0.5 m in a kilometre. How far does the coast move for a 20 m fall?', 'About 40 km', [['About 10 km', 'Divide 20 by 0.5'], ['About 400 km', 'Check the zeros'], ['About 1 km', 'It’s a very gentle slope']], '20 ÷ 0.5 = 40.'],
+			['Why are sequences in a craton thin and full of gaps?', 'It hardly sinks, so any fall lays it bare', [['There’s no sediment', 'There’s some, but no room to keep it'], ['It’s too cold', 'Not the reason'], ['It sinks too fast', 'It sinks the slowest of all']], 'The Williston sinks more than most of it, so it keeps more.'],
+			['In a rift, tracts can change within a few kilometres. Why?', 'Each fault block tilts by itself', [['Sea level is different on each', 'It’s one sea or lake'], ['Magnetism', 'Not a cause'], ['The rocks are young', 'Age doesn’t change it that fast']], 'Room is made fastest at each fault.'],
+		]),
+		bank('devonian', 'Saskatchewan’s Devonian', 'devonian', [
+			['What fills the space around Winnipegosis reefs?', 'The Prairie salt', [['Viking sand', 'That’s 270 million years younger'], ['Till', 'Far younger'], ['Lava', 'There’s none']], 'The reefs came first.'],
+			['A Cretaceous unit is extra thick where salt is missing below. When did the salt dissolve there?', 'While that unit was being laid down', [['In the Devonian', 'Then Devonian beds would be thicker'], ['Last week', 'Then nothing would be thicker'], ['Before it formed', 'It wasn’t there to dissolve']], 'The sag was filled as it formed.'],
+			['The Duperow is known for what?', 'Many cycles that get saltier upward', [['One thick sandstone', 'It’s limestone, dolomite and anhydrite'], ['Dinosaur bones', 'Far too old'], ['Coal', 'It was a shallow, salty sea']], 'Its brine is now a source of lithium.'],
+			['Which of Sloss’s sequences is it all in?', 'Kaskaskia', [['Zuni', 'That’s Jurassic to Paleocene'], ['Sauk', 'That’s Cambrian to Early Ordovician'], ['Tejas', 'That’s the last 58 million years or so']], 'From the Early Devonian into the Mississippian.'],
+		]),
+		bank('bakken', 'Bakken Formation', 'bakken', [
+			['What are the lower and upper Bakken?', 'Black, organic-rich shale', [['River sand', 'They’re marine mud'], ['Rock salt', 'That’s far below'], ['Coal', 'They’re from plankton, not trees']], 'They have very high gamma readings.'],
+			['Why is the middle member’s tract still argued over?', 'Its inner surfaces can be read more than one way', [['Nobody has core', 'There’s lots of it'], ['It’s too deep to drill', 'Thousands of wells reach it'], ['Its core is kept private', 'Core and logs are public']], 'The rock is the same in every version.'],
+			['What lies on the upper Bakken, ending down onto it?', 'Lodgepole or Souris Valley limestone', [['Granite', 'That’s the Shield, far below'], ['Prairie salt', 'That’s below'], ['Glacial till', 'Far above']], 'It built in from the basin’s edges. That’s downlap.'],
+			['How do the three members spread?', 'Each laps farther out than the one before', [['Each is smaller', 'They grow outward'], ['They’re all the same size', 'The upper is widest'], ['They don’t touch', 'They’re stacked']], 'Onlap, as the sea came in.'],
+		]),
+		bank('mannville', 'Mannville Group', 'mannville', [
+			['What’s under the Mannville?', 'A great worn surface with valleys', [['The Bearpaw', 'That’s much higher'], ['Flat sea floor', 'It had hills and valleys'], ['Nothing', 'There’s Jurassic and older rock']], 'Up to about 75 m deep in southern Saskatchewan.'],
+			['Coals and flooding shales vanish in one well, and sand is 25 m thick. Why?', 'A channel or valley cut them out', [['Coal turned to sand', 'Nothing does that'], ['The well missed', 'It’s right there on the log'], ['A beach grew over them', 'Beaches don’t dig that deep']], 'Follow its direction from well to well.'],
+			['What do the Sparky and its neighbours look like on a log?', 'Funnels, one above another', [['One long box', 'That’s a valley or channel fill'], ['Flat high gamma', 'That’s shale'], ['No pattern', 'It’s quite regular']], 'Each is a coast that built out.'],
+			['What shale seals the top of the Mannville?', 'Joli Fou', [['Lea Park', 'Much higher'], ['Bakken', 'Far below'], ['Watrous', 'Below it, and red']], 'The sea drowned the whole plain.'],
+		]),
+		bank('viking', 'Viking Formation', 'viking', [
+			['What lies between the Joli Fou and the Westgate?', 'The Viking', [['The Mannville', 'It’s below the Joli Fou'], ['The Bearpaw', 'It’s far above'], ['The Bakken', 'It’s far below']], 'About 100 to 106 million years old.'],
+			['Sand and pebbles lie far out in Viking shale, with sharp bases. What are they?', 'Beaches from when the sea fell', [['Piles made by storms out at sea', 'That was the older idea. Core showed worn surfaces'], ['Meteorite fragments', 'They’re chert and quartz'], ['Landslides', 'The floor was nearly flat']], 'The coast had moved far out.'],
+			['The Viking around Dodsland is thin, muddy and burrowed. What made it worth drilling?', 'Horizontal wells and fracturing', [['Higher sand content found later', 'The rock didn’t change'], ['Deeper drilling', 'It’s shallow, about 700 m'], ['Steam', 'Its oil is light']], 'And its surfaces show which layer to stay in.'],
+			['What’s the best marker for matching Viking wells?', 'Bentonites', [['The top of the sand', 'It moves through time'], ['Colour of the cuttings', 'Too vague'], ['The thickest sand', 'It’s only local']], 'Thin, pale, soft, and glowing under UV.'],
+		]),
+		bank('seaway', 'Late Cretaceous coasts', 'seaway', [
+			['The Belly River wedge thins which way?', 'East', [['West', 'It’s thickest there, near the mountains'], ['Up', 'It’s about direction on a map'], ['It doesn’t', 'It passes into sea shale']], 'Its sediment came from the young Rockies.'],
+			['Why is the base of the Bearpaw a different age in different places?', 'The sea took over a million years to cross', [['It was dated badly', 'The ages are good'], ['It’s a fault', 'It’s a normal contact'], ['It isn’t', 'Ammonites show that it is']], 'It gets younger to the west.'],
+			['What shows the sea leaving for the last time, going up?', 'Bearpaw shale, Eastend sand, Whitemud clay', [['Whitemud, Eastend, Bearpaw', 'That’s upside down'], ['Viking, Mannville, Bakken', 'Those are other times'], ['Till, then gravel', 'That’s the ice age']], 'Deep to shallow to land.'],
+			['Which beds in the Bearpaw are true time lines?', 'Bentonites', [['Its base', 'That follows the coast'], ['Its top', 'So does that'], ['Its sandy tongues', 'They moved too']], 'Ash falls in days.'],
+		]),
+		...Places.problems({
+			saskseq: ['Saskatchewan examples', [
+				['What makes a Waseca valley fill better than the beaches beside it?', 'Thicker, cleaner sand', [['More oil in the mud', 'Mud there holds little oil'], ['It’s shallower', 'It’s at about the same depth'], ['It’s limestone', 'It’s sand']], 'And it runs across their trend.'],
+				['How long was the land bare at the sub-Mesozoic unconformity?', 'Over 100 million years', [['A few years', 'Far too short'], ['A billion years', 'Far too long'], ['It was never bare', 'Tilted beds are cut off under it']], 'Most of the Absaroka is missing.'],
+				['In the Big Muddy, sea shale at the bottom gives way to coal at the top. What’s that?', 'A regression', [['A transgression', 'That goes the other way'], ['A fault', 'The beds follow on in order'], ['A valley fill', 'It’s much wider than a valley']], 'The sea’s last retreat.'],
+				['What’s the Hatfield Valley?', 'A buried valley full of sand and gravel', [['A reef', 'It’s gravel in shale'], ['A crater', 'It’s long and winding'], ['A salt mine', 'It holds fresh water']], 'One of the largest aquifers in the province.'],
+			]],
+			canseq: ['Canadian examples', [
+				['Who worked out transgressive–regressive sequences in the Arctic islands?', 'Ashton Embry', [['Laurence Sloss', 'He worked on the craton'], ['Peter Vail', 'He worked on seismic at Exxon'], ['Johannes Walther', 'A century earlier']], 'At the Geological Survey of Canada.'],
+				['Why do Joggins’ trees still stand upright?', 'The basin sank so fast they were buried quickly', [['They were petrified by lava', 'There’s none in the cliffs'], ['They’re very young', 'About 310 million years old'], ['They grew in rock', 'They grew in mud and sand']], 'Room was made at a very high rate.'],
+				['What cut channels into Anticosti’s tropical limestone?', 'A fall in the sea, from ice over Africa', [['Local glaciers', 'It was in the tropics'], ['Miners', 'They’re 445 million years old'], ['Lava', 'There’s none']], 'The end of the Ordovician.'],
+				['How is the Dunvegan built?', 'Seven packages, each of many small shingles', [['One solid sheet', 'It looked that way before the logs were matched'], ['A single reef', 'It’s delta sand'], ['One flood bed', 'It took millions of years']], 'Labelled A to G.'],
+			]],
+			worldseq: ['Classic places', [
+				['Which place lets you walk out one parasequence from land to deep mud?', 'Book Cliffs, Utah', [['Mount Everest', 'Its limestone isn’t known for this'], ['Newark Basin', 'It’s mostly known from core, and is a lake'], ['Hawaii', 'It’s lava']], 'The cliff runs for over 200 km.'],
+				['Where do sand and limestone famously take turns?', 'The Guadalupe Mountains', [['The Karoo', 'It’s sand and shale'], ['The Bahamas', 'There’s no sand from land'], ['New Jersey', 'It’s mostly sand and mud']], 'Texas and New Mexico, Permian.'],
+				['What built the Bahamas’ banks outward?', 'Lime mud shed when they were flooded', [['Rivers', 'There are none to speak of'], ['Lava', 'They’re limestone'], ['Glaciers', 'They’re in the tropics']], 'Highstand shedding.'],
+				['What can you see in the Karoo that seismic can’t show offshore?', 'The details of single beds in a fan', [['Its age in days', 'No rock shows that'], ['Where the oil is today', 'There’s none to speak of there'], ['How salty the water was', 'Outcrops don’t show it at a glance']], 'So it stands in for fields under the sea.'],
+			]],
+			eventseq: ['Sea-level events', [
+				['How far did the sea rise after the last ice age?', 'About 130 m', [['About 13 m', 'Ten times too little'], ['About 1,300 m', 'Ten times too much'], ['It fell', 'Not the world’s ocean']], 'Most of it between about 16,500 and 7,000 years ago.'],
+				['How thick is salt from the Mediterranean’s crisis?', 'Over a kilometre in places', [['A centimetre', 'That would be a puddle'], ['100 km', 'Thicker than the crust'], ['There’s none', 'It was a surprise find in 1970']], 'Between about 6 and 5.3 million years ago.'],
+				['What’s special about Hudson Bay’s old beaches?', 'They’re far above today’s shore', [['They’re made of salt', 'They’re gravel and sand'], ['They’re under water', 'That’s in places far from the ice'], ['They’re all one age', 'Each is younger than the one above']], 'The land has been rising since the ice left.'],
+				['Meltwater Pulse 1A would look like what in rock?', 'A sharp drowning, with no time in it', [['A thick river sand', 'The sea rose'], ['A soil', 'It was flooded'], ['A lava flow', 'It was water']], 'About 500 years, some 14,600 years ago.'],
+			]],
+		}),
+		bank('baffles', 'Reservoir compartments', 'baffles', [
+			['Which barrier is widest?', 'Shale on a flooding surface', [['A mud chip at a channel’s base', 'That’s patchy'], ['One tidal drape', 'Millimetres thick, metres wide'], ['A cemented patch around one shell', 'That’s centimetres across']], 'It can cover a whole field.'],
+			['Oil flows easily along a delta’s coast, but poorly out to sea. Why?', 'Thin shales slope down seaward through the sand', [['The sand is thicker out to sea', 'It thins that way, and that isn’t the reason'], ['Oil is heavier one way', 'Its weight is the same everywhere'], ['The sea blocks it', 'It’s long gone']], 'They lie on clinoforms.'],
+			['Steam won’t rise past one level in a heavy oil sand. What do you suspect?', 'A thin shale', [['Too much oil', 'Steam heats and moves it'], ['Sand that’s too clean', 'Clean sand lets steam rise best'], ['The well’s too new', 'Steam should still rise with time']], 'Half a metre is enough.'],
+			['Two wells in one “pool” have different pressures. What’s the likely reading?', 'They’re in separate sands', [['One gauge is wrong', 'Check it, but look at the rock too'], ['Pressure varies at random', 'It evens out in connected sand'], ['One is newer', 'That alone wouldn’t do it']], 'Look for a flooding surface between them.'],
+		]),
+		bank('shales', 'Sequences in shale', 'shales', [
+			['Which part of a cycle has the richest shale?', 'Around maximum flooding', [['Falling stage', 'Siltier, with more oxygen'], ['Lowstand', 'Siltier as well'], ['Late highstand', 'Diluted by clay from rivers']], 'Slow mud, little oxygen.'],
+			['Why might transgressive shale also be the most brittle?', 'More silica from plankton, and less clay', [['More water', 'That makes it softer'], ['More ash', 'Ash turns to soft clay'], ['It’s colder', 'Not by position in a cycle']], 'So it’s both rich and easy to fracture.'],
+			['Uranium jumps while thorium stays level. What’s that?', 'More organic matter', [['More sand', 'Both would drop'], ['More clay', 'Thorium would climb as well'], ['A broken tool', 'It’s a classic pattern']], 'Often a flooding surface.'],
+			['Why avoid landing a horizontal right in the ash-filled part?', 'Ash clay is soft, and swells', [['It’s too hot', 'It’s the same temperature'], ['It’s radioactive enough to be a danger', 'It’s only slightly so'], ['It’s too hard to drill', 'It’s softer than the rest']], 'Cracks close up in it.'],
+		]),
+		bank('waters', 'Aquifers and seals', 'waters', [
+			['Which makes a good lid between fresh and salty water?', 'A thick transgressive shale', [['A valley full of gravel', 'That lets it through'], ['Beach sand', 'So does that'], ['A soil with root holes', 'It leaks along the roots']], 'Like the Joli Fou or Bearpaw.'],
+			['A valley fill gives lots of water at first, then drops. Why?', 'It’s narrow, and only refilled from its ends', [['Water evaporates underground', 'Hardly at all'], ['Sand dissolves', 'It doesn’t'], ['The pump is too new', 'That isn’t it']], 'It can be over-pumped.'],
+			['Why might a spill travel fast along one direction in a sand?', 'It follows the sand’s shape and its sloping beds', [['It follows the wind', 'Not underground'], ['It moves at random', 'Rock steers it'], ['It climbs uphill', 'Not without pressure']], 'So a tract map helps to predict it.'],
+			['Uranium in sandstone gathers where?', 'Where oxygen-rich water met carbon in a sand', [['In deep-sea mud only', 'That’s a different, poorer kind'], ['In pure rock salt', 'It isn’t trapped there'], ['On mountain tops', 'Not that kind']], 'Often along the edge of a channel sand.'],
+		]),
+		bank('stores', 'Storage and brines', 'stores', [
+			['How deep should carbon dioxide go to stay dense?', 'Below about 800 m', [['Below 8 m', 'It would be a gas'], ['Below 80 m', 'Still a gas'], ['Below 80 km', 'That’s the mantle']], 'Pressure and warmth then make it as dense as a light oil.'],
+			['Where does Aquistore put its carbon dioxide?', 'Deadwood and Winnipeg sands', [['The Viking', 'Far shallower'], ['The Prairie salt', 'Salt has no pores to fill'], ['The Bearpaw', 'That’s shale near the surface']], 'About 3.4 km down, near Estevan.'],
+			['What’s the main risk to a flooding shale used as a seal?', 'A younger valley cut through it', [['Its colour', 'It doesn’t matter'], ['Its great width', 'That’s good'], ['Its fossils', 'They’re harmless']], 'A strip a kilometre wide is easy to miss.'],
+			['Why is helium so hard to hold?', 'Its atoms are tiny', [['It’s heavy', 'It’s very light'], ['It burns', 'It doesn’t react at all'], ['It dissolves rock', 'It doesn’t']], 'Salt and very tight shale work best.'],
+		]),
+		bank('welltops', 'Tops while drilling', 'welltops', [
+			['Which makes the best marker while drilling?', 'A flooding surface with a sharp gamma spike', [['The top of a channel sand', 'It comes and goes'], ['A change in drilling speed', 'The bit and the weight on it change that too'], ['The colour of the mud', 'It’s affected by too much else']], 'It’s at nearly the same spacing from well to well.'],
+			['Beds are 5% thicker than next door so far. What about the next top?', 'Expect it deeper than next door', [['Expect it shallower', 'Thicker beds push it down'], ['Ignore it', 'It’s useful to know'], ['It won’t exist', 'It likely will']], 'Update your guess at each marker.'],
+			['Tiny white specks in dark shale that fizz. What’s near?', 'Second White Specks', [['Bakken', 'That’s far deeper'], ['Prairie salt', 'It doesn’t fizz'], ['Till', 'That’s at the surface']], 'The specks are chalk, from plankton.'],
+			['A thin bed of fish scales with a gamma spike is what?', 'Base of Fish Scales', [['Joli Fou', 'It’s lower down'], ['Second White Specks', 'It’s above, and its specks are chalk'], ['The Shield', 'No fish there']], 'A time marker right across the Prairies.'],
+		]),
+		bank('writing', 'Writing it up', 'writing', [
+			['What must every cross-section say?', 'Its datum', [['Its price', 'Readers don’t need that'], ['Every formation’s age', 'Helpful, but it can be left out'], ['Its area in hectares', 'A section is a line, not an area']], 'Its shapes depend on it.'],
+			['Why number surfaces rather than give them ages at first?', 'Ages can turn out wrong', [['Numbers look better', 'Not the reason'], ['Ages are illegal', 'They aren’t'], ['Surfaces have no age', 'They do, but you may not know it yet']], 'SB1 stays right, whatever its date.'],
+			['Should a sequence study replace formation names?', 'No. Give both', [['Yes, always', 'Regulators and databases use formations'], ['Yes, in core only', 'Keep them there too'], ['Formations don’t exist', 'They’re formally defined']], 'They answer different questions.'],
+			['What makes an interpretation worth trusting?', 'It says what would prove it wrong', [['It’s long', 'Length proves nothing'], ['It uses the most words', 'Fewer is better'], ['It has no doubts', 'That’s a warning sign']], 'Then someone can test it.'],
+		]),
+		{ id: 'glossary', name: 'Terminology', lesson: 'glossary', make(random) { const one = anyOf(random, Facts.TERMS), near = Facts.TERMS.filter(other => other !== one && other.group === one.group), stop = text => /[.?!]$/.test(text) ? text : `${text}.`; return { ask: `${stop(one.means)} What’s that called?`, choices: words(random, one.name, mixed(random, near).map(other => [other.name, `That’s: ${small(stop(other.means))}`])), worked: stop(one.note) }; } },
 	];
 	return { KINDS, find: id => KINDS.find(kind => kind.id === id) };
 })();

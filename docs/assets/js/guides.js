@@ -40,7 +40,7 @@ const guides = [
 	{ name: "Reporting", folder: "reporting", group: "earth", text: "Writing what geologists have to write: NI 43-101 and what you can say, qualified persons, technical reports, news releases, assessment reports, permits, and what’s due when." },
 	{ name: "Resource Estimation", folder: "resource-estimation", group: "earth", text: "From drill holes to tonnes and grade: domains, compositing, capping, variograms, kriging, cut-offs, classes, and judging someone else’s estimate. With tools for the sums." },
 	{ name: "Sedimentary", folder: "sedimentary", group: "earth", text: "Sedimentary rocks from first principles to working use: weathering, structures, sandstone, limestone, salt, environments, burial, basins, and Canada’s sedimentary rocks." },
-	{ name: "Sequence Stratigraphy", folder: "sequence-stratigraphy", group: "earth", text: "How the sea’s rise and fall builds rock in packages, and how to find their edges. Build a coast of your own, then drill it." },
+	{ name: "Sequence Stratigraphy", folder: "sequence-stratigraphy", group: "earth", text: "Sequence stratigraphy from first principles to working use: systems tracts, surfaces, valleys, reefs, salt, dating and correlation, with the Viking, Mannville and Bakken." },
 	{ name: "Structure", folder: "structure", group: "earth", text: "Structural geology from scratch, and tools you can use: stereonets, core with or without orientation, faults, folds and stress." },
 	{ name: "Well-Site", folder: "well-site", group: "earth", text: "The well-site geologist’s job, from the call to rig release: samples, lag, gas, shows, tops, and steering a horizontal well. With tools for the shift." },
 

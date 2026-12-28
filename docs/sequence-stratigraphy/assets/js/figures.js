@@ -9,8 +9,16 @@
 //   ends        how beds end against a surface
 //   valley      a valley cut and filled
 //   sloss       North America's big sequences, in time
+//   trajectory  five beaches in a row, each so far out and up from the last
+//   channels    river channels in a flood plain
+//   platform    a limestone platform: keep, catch, give, bare or shed
+//   lobes       a delta that switches sides, from above
+//   shelfedge   a shelf and slope, with where the sand goes: high, fall, low or rise
+//   estuary     a drowned valley from above, in three parts
+//   wells       wells hung on a marker
+//   track       a gamma log, with lines across it
 const Figures = (function () {
-	const { clamp, path, line, text, rect, dot, svg, arrow, say, whole, figures } = Draw, { rock, slab, edgeOf, beds, column } = Rocks, { COLOURS } = Sequences;
+	const { clamp, path, line, text, rect, dot, svg, arrow, say, whole, figures } = Draw, { rock, slab, edgeOf, beds, column } = Rocks, small = name => name[0].toLowerCase() + name.slice(1), { COLOURS } = Sequences;
 	const curve = (rule, from, to, count = 60) => Array.from({ length: count + 1 }, (_, i) => { const x = from + (to - from) * i / count; return [x, rule(x)]; });
 	const KEYS = { rock: [['plain', 'Land'], ['shore', 'Beach'], ['shelf', 'Sea floor'], ['deep', 'Deep mud']], tract: Sequences.TRACTS.map(({ id, name }) => [`tract-${id}`, name]) };
 	const key = (kind, y) => KEYS[kind].map(([look, name], i) => { const x = kind === 'rock' ? 6 + i * 84 : [4, 94, 168, 260][i]; return rect(x, y, 11, 11, `${look} grain-edge`, 2) + text(x + 15, y + 9.5, name, 'small at-start'); }).join('');
@@ -84,5 +92,59 @@ const Figures = (function () {
 		return svg(340, 232, `North America’s big sequences, oldest at the bottom: ${Sequences.SLOSS.map(({ name, from, to }) => `${name}, ${from} to ${to} million years ago`).join('; ')}`, rect(52, 10, 120, 210, 'gap-fill') + [...ends].map(([age, name]) => line(48, y(age), 52, y(age), 'axis') + text(44, y(age) + 4, name, 'small at-end')).join('') + Sequences.SLOSS.map(({ name, from, to }, i) => rect(52, y(to), 120, y(from) - y(to), `${['shore', 'shelf', 'rock-lime', 'plain', 'rock-mud', 'rock-till'][i]} grain-edge`) + (name === picked ? rect(50, y(to) - 1, 124, y(from) - y(to) + 2, 'picked', 3) : '') + text(182, (y(from) + y(to)) / 2 + 4, name, `at-start${name === picked ? ' strong' : ''}`)).join('') + text(182, y(403) + 4, 'gap', 'small at-start') + text(44, 231, 'million years', 'small'));
 	}
 
-	return { ...figures, beds, column, slice, chart, level, hole, stack, shape, ends, valley, sloss };
+	function trajectory({ out, up }) {
+		const step = out * 1.05, lift = up * 0.55, first = clamp(150 - step * 2, 96, 236), base = clamp(92 + lift * 2, 34, 150), spots = [0, 1, 2, 3, 4].map(i => [first + step * i, base - lift * i]), body = ([x, y]) => path([[Math.max(0, x - 62), y], [x, y], [x + 46, y + 20], [Math.max(0, x - 80), y + 20]], 'shore grain-edge', true) + (x > 62 ? path([[0, y], [x - 62, y], [x - 74, y + 12], [0, y + 12]], 'plain', true) : '');
+		return svg(340, 196, `Five beaches, each ${say(Math.abs(out))} km ${out < 0 ? 'farther in' : 'farther out'} and ${say(Math.abs(up))} m ${up < 0 ? 'lower' : 'higher'} than the last`, `<svg x="0" y="0" width="340" height="188" viewBox="0 0 340 188">${rect(0, 0, 340, 188, 'rock-mud')}${spots.map(body).join('')}${path(spots, 'surface')}${spots.map(([x, y]) => dot(x, y, 'shore-dot', 4)).join('')}</svg>` + rect(1, 1, 338, 186, 'frame') + text(8, 182, 'land side', 'on-pale small at-start') + text(332, 182, 'sea side', 'on-pale small at-end'));
+	}
+
+	function channels({ pace }) {
+		const { list, deep, across } = Sums.channels(pace), tall = 150, shape = ({ x, up }) => { const top = tall - up - deep; return path([[x, top], ...curve(at => top + deep * Math.sin(Math.PI * (at - x) / across) ** 0.5, x, x + across, 14), [x + across, top]], 'shore grain-edge', true); };
+		return svg(340, 156, `River sand in flood plain mud, ${pace < 0.35 ? 'with channels cut into each other' : pace < 1 ? 'with some channels touching' : 'with channels apart'}`, `<svg x="0" y="2" width="340" height="150" viewBox="0 0 340 150">${rect(0, 0, 340, tall, 'plain')}${list.map(shape).join('')}</svg>` + rect(1, 2, 338, 150, 'frame'));
+	}
+
+	function platform({ kind }) {
+		const sea = { keep: 34, catch: 40, give: 20, bare: 108, shed: 34 }[kind], floor = rect(0, 150, 340, 30, 'rock-gneiss'), box = (points, look = 'rock-lime') => look === 'rock-lime' ? rock(points, 'lime') + path(points, 'grain-edge fill-none', true) : path(points, look, true), parts = {
+			keep: () => box([[110, 150], [124, 38], [216, 38], [230, 150]]) + [122, 94, 66].map(y => line(113 + (150 - y) * 0.12, y, 227 - (150 - y) * 0.12, y, 'time-line')).join(''),
+			catch: () => box([[80, 150], [104, 104], [120, 104], [126, 72], [142, 72], [146, 44], [206, 44], [212, 72], [226, 72], [232, 104], [246, 104], [270, 150]]) + line(104, 104, 246, 104, 'time-line') + line(126, 72, 226, 72, 'time-line'),
+			give: () => path([[0, 150], [118, 150], [134, 108], [206, 108], [222, 150], [340, 150], [340, 84], [230, 84], [170, 78], [110, 84], [0, 84]], 'rock-mud', true) + box([[118, 150], [134, 108], [206, 108], [222, 150]]),
+			bare: () => box([[70, 150], [90, 56], [250, 56], [270, 150]]) + [[118, 74, 8], [156, 84, 11], [196, 72, 7], [222, 90, 9], [140, 104, 6]].map(([x, y, size]) => dot(x, y, 'gap-fill grain-edge', size)).join('') + path([[90, 56], [112, 58], [130, 54], [170, 59], [210, 55], [250, 56]], 'surface'),
+			shed: () => box([[60, 150], [104, 42], [236, 42], [280, 150]]) + [18, 36, 54].map(out => path([[104 - out * 0.1, 42], [104 - out, 92], [60 - out, 150]], 'time-line') + path([[236 + out * 0.1, 42], [236 + out, 92], [280 + out, 150]], 'time-line')).join('') + path([[60, 150], [104, 42], [98, 42], [46, 104], [6, 150]], 'shelf', true) + path([[280, 150], [236, 42], [242, 42], [294, 104], [334, 150]], 'shelf', true),
+		}[kind]();
+		return svg(340, 184, { keep: 'A platform that grew straight up with the sea', catch: 'A platform that fell behind, then caught up', give: 'A drowned platform, buried in mud', bare: 'A bare platform, with holes dissolved in it, above a low sea', shed: 'A platform that spills lime mud and sand down both sides' }[kind], rect(0, sea, 340, 150 - sea, 'rock-water') + floor + parts + line(0, sea, 340, sea, 'series look-water') + rect(1, 1, 338, 178, 'frame') + text(332, sea - 5, 'sea level', 'small at-end'));
+	}
+
+	// step: how many lobes so far, 1 to 5. The river is on the last one
+	function lobes({ step }) {
+		const ALL = [[178, 40, -22], [214, 128, 26], [196, 84, 0], [232, 48, -14], [246, 110, 14]], ring = ([x, y, tilt], size) => { const t = tilt * Math.PI / 180; return Array.from({ length: 30 }, (_, i) => { const a = i / 30 * 2 * Math.PI, u = Math.cos(a) * 58 * size, v = Math.sin(a) * 27 * size; return [x + u * Math.cos(t) - v * Math.sin(t), y + u * Math.sin(t) + v * Math.cos(t)]; }); };
+		return svg(340, 176, `A delta from above, with ${step} ${step === 1 ? 'lobe' : 'lobes'}. The river feeds the last one`, `<svg x="0" y="0" width="340" height="170" viewBox="0 0 340 170">${rect(0, 0, 340, 170, 'rock-water')}${path([[0, 0], [112, 0], [128, 40], [118, 90], [130, 130], [116, 170], [0, 170]], 'plain', true)}${ALL.slice(0, step).map((lobe, i) => path(ring(lobe, i === step - 1 ? 1 : 0.94), i === step - 1 ? 'shore grain-edge' : 'shelf grain-edge', true)).join('')}${path([[0, 84], [60, 80], [104, 84], ALL[step - 1].slice(0, 2)], 'series look-water')}</svg>` + ALL.slice(0, step).map(([x, y], i) => text(x + 22, y + 5, String(i + 1), 'on-pale strong')).join('') + rect(1, 1, 338, 168, 'frame') + text(12, 162, 'land', 'on-pale small at-start') + text(330, 162, 'sea', 'on-pale small at-end'));
+	}
+
+	function shelfedge({ stage }) {
+		const ground = x => 62 + 0.05 * x + 78 / (1 + Math.exp((206 - x) / 13)), sea = { high: 40, fall: 66, low: 78, rise: 54 }[stage], SAND = {
+			high: path([[0, 34], [40, 38], [78, 62], [92, 66.6], [0, 62]], 'shore grain-edge', true) + path([...curve(x => ground(x) - 4, 92, 340, 40), ...curve(ground, 92, 340, 40).reverse()], 'deep', true),
+			fall: path([[120, 62], [178, 66], [204, 84], [214, 108], [186, 78], [120, 68]], 'shore grain-edge', true) + path([[214, 112], [230, 132], [288, 150], [340, 157], [262, 157], [226, 146]], 'shelf grain-edge', true),
+			low: path([[140, 66], [196, 76], [222, 104], [230, 132], [206, 100], [186, 78], [140, 69]], 'shore grain-edge', true) + path([[228, 138], [262, 140], [300, 148], [340, 155], [340, 159], [236, 152]], 'shore grain-edge', true),
+			rise: path([[20, 48], [52, 52], [70, 65.5], [20, 63]], 'shore grain-edge', true) + path([...curve(x => ground(x) - 8, 70, 340, 40), ...curve(ground, 70, 340, 40).reverse()], 'deep', true),
+		}[stage];
+		return svg(340, 184, `A shelf, its edge and the deep sea floor. ${{ high: 'The coast is far in, and only mud reaches the deep', fall: 'The coast nears the shelf edge, and muddy flows start down the slope', low: 'The coast is at the shelf edge, and sand feeds a fan on the deep floor', rise: 'The coast has backed up, and mud covers the shelf' }[stage]}`, path([[0, sea], [340, sea], ...curve(ground, 0, 340).reverse()].filter(([, y]) => y >= sea), 'rock-water', true) + path([...curve(ground, 0, 340), [340, 178], [0, 178]], 'floor', true) + SAND + path(curve(ground, 0, 340), 'outline-dark') + line(0, sea, 340, sea, 'series look-water') + rect(1, 1, 338, 176, 'frame') + text(8, 172, 'shelf', 'on-pale small at-start') + text(196, 172, 'slope', 'on-pale small') + text(332, 172, 'deep floor', 'on-pale small at-end') + text(332, sea - 5, 'sea level', 'small at-end'));
+	}
+
+	function estuary({ part }) {
+		const PARTS = { river: [[[0, 74], [96, 66], [120, 58], [120, 112], [96, 104], [0, 96]], 'shore'], middle: [[[120, 58], [232, 36], [232, 134], [120, 112]], 'deep'], mouth: [[[232, 36], [268, 26], [268, 144], [232, 134]], 'rock-sand'] };
+		return svg(340, 176, 'A drowned valley from above: river sand at its head, mud in the middle, and sand at its mouth', rect(0, 0, 340, 170, 'plain') + rect(268, 0, 72, 170, 'rock-water') + Object.entries(PARTS).map(([id, [points, look]]) => path(points, `${look} grain-edge${part && part !== id ? ' faded' : ''}`, true)).join('') + path([[268, 78], [250, 82], [234, 85], [250, 89], [268, 93]], 'rock-water', true) + path([[0, 85], [60, 83], [112, 85]], 'series look-water') + (part ? path(PARTS[part][0], 'picked', true) : '') + rect(1, 1, 338, 168, 'frame') + text(60, 128, 'bay-head delta', 'on-pale small') + text(176, 160, 'central basin', 'on-pale small') + text(244, 18, 'barrier', 'on-pale small') + text(304, 90, 'sea', 'on-pale small'));
+	}
+
+	// rows: { name, top, base } in metres above the marker, which is drawn flat
+	function wells({ rows, marker = 'Marker' }) {
+		const highest = Math.max(2, ...rows.map(({ top }) => top)), lowest = Math.min(-2, ...rows.map(({ base }) => base)), pad = (highest - lowest) * 0.12, Y = up => 26 + (highest + pad - up) / (highest - lowest + 2 * pad) * 170, gap = 300 / rows.length, X = i => 38 + gap * (i + 0.5), wide = Math.min(26, gap * 0.5);
+		return svg(340, 224, `Wells hung on ${small(marker)}: ${rows.map(({ name, top, base }) => `${name}, sand ${say(base)} to ${say(top)} metres from it`).join('; ')}`, rect(38, 26, 300, 170, 'rock-mud') + rows.slice(1).map(({ top, base }, i) => path([[X(i), Y(rows[i].top)], [X(i + 1), Y(top)], [X(i + 1), Y(base)], [X(i), Y(rows[i].base)]], 'shore', true)).join('') + rows.map(({ top, base }, i) => rect(X(i) - wide / 2, 26, wide, 170, 'fill-faint') + rect(X(i) - wide / 2, Y(top), wide, Math.max(1.5, Y(base) - Y(top)), 'rock-sand grain-edge') + rect(X(i) - wide / 2, 26, wide, 170, 'frame')).join('') + line(38, Y(0), 338, Y(0), 'surface') + rows.map(({ name }, i) => text(X(i), 18, name.slice(0, Math.max(2, Math.floor(gap / 7))), 'small')).join('') + Draw.steps(lowest, highest, 4).map(up => text(34, Y(up) + 4, say(up), 'small at-end')).join('') + text(338, 215, `metres from the marker. The heavy line is ${small(marker)}`, 'small at-end'));
+	}
+
+	// points: [depth, gamma], floods: depths to mark, bands: [{ from, to, name }]
+	function track({ points, floods = [], bands = [], deepest }) {
+		const all = [...points].sort((a, b) => a[0] - b[0]), from = all[0][0], to = all.at(-1)[0], values = all.map(([, value]) => value), low = Math.min(...values), high = Math.max(...values), X = value => 60 + (value - low) / Math.max(1e-9, high - low) * 170, Y = depth => 20 + (depth - from) / Math.max(1e-9, to - from) * 260;
+		return svg(340, 304, `A gamma log from ${say(from, 4)} to ${say(to, 4)} metres${floods.length ? `, with flooding surfaces at ${floods.map(depth => say(depth, 4)).join(', ')}` : ''}`, rect(60, 20, 170, 260, 'fill-faint') + path([...all.map(([depth, value]) => [X(value), Y(depth)]), [230, 280], [230, 20]], 'mud-side', true) + path(all.map(([depth, value]) => [X(value), Y(depth)]), 'series look-main') + floods.map(depth => line(56, Y(depth), 236, Y(depth), depth === deepest ? 'surface' : 'series look-second')).join('') + bands.map(({ from: top, to: base, name }) => text(242, (Y(top) + Y(base)) / 2 + 4, name, 'small at-start')).join('') + rect(60, 20, 170, 260, 'frame') + Draw.steps(from, to, 6).map(depth => text(54, Y(depth) + 4, say(depth, 5), 'small at-end')).join('') + text(62, 12, 'clean', 'small at-start') + text(228, 12, 'muddy', 'small at-end') + text(54, 298, 'metres', 'small at-end'));
+	}
+
+	return { ...figures, beds, column, trajectory, channels, platform, lobes, shelfedge, estuary, wells, track, slice, chart, level, hole, stack, shape, ends, valley, sloss };
 })();

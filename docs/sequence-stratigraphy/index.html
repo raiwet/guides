@@ -10,11 +10,12 @@
 	in are kept on this device. Lessons done and scores go to the Sheet, and nothing that's typed
 	(progress.js).
 
-	The tracts, surfaces and patterns are in sequences.js. The coast that builds itself, and the
-	sums, are in margin.js. The drawings are in figures.js, the lessons in lessons.js (and what you
-	play with in them in explorers.js), the problems in practice.js, and the tools in app.js. Drawing
-	rock and beds (rocks.js) is shared by the guides. The lessons, practice and tabs are the shared
-	learn.js and learn-parts.js.
+	The tracts, surfaces and patterns are in sequences.js. The coast that builds itself is in
+	margin.js, the newer sums in sums.js, the facts and glossary in facts.js, and real places in
+	places.js. The drawings are in figures.js, the lessons in lessons.js (and what you play with in
+	them in explorers.js), the problems in practice.js, and the tools in app.js. Drawing rock and beds
+	(rocks.js) and real places (cases.js) are shared by the guides. The lessons, practice and tabs are
+	the shared learn.js and learn-parts.js.
 -->
 <html lang="en">
 	<head>
@@ -22,14 +23,14 @@
 		<meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; worker-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; form-action 'none'; base-uri 'none'">
 		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 		<title>Sequence Stratigraphy Guide</title>
-		<meta name="description" content="How the sea’s rise and fall builds rock in packages, and how to find their edges. Build a coast of your own, then drill it.">
+		<meta name="description" content="Sequence stratigraphy from first principles to working use: systems tracts, surfaces, valleys, reefs, salt, dating and correlation, with the Viking, Mannville and Bakken.">
 		<!-- How the link looks when shared (Teams, Outlook, Messages, LinkedIn…) -->
 		<meta property="og:type" content="website">
 		<meta property="og:site_name" content="Michael Raiwet">
 		<meta property="og:locale" content="en_CA">
 		<meta property="og:url" content="https://raiwet.ca/guides/sequence-stratigraphy/">
 		<meta property="og:title" content="Sequence Stratigraphy Guide">
-		<meta property="og:description" content="How the sea’s rise and fall builds rock in packages, and how to find their edges. Build a coast of your own, then drill it.">
+		<meta property="og:description" content="Sequence stratigraphy from first principles to working use: systems tracts, surfaces, valleys, reefs, salt, dating and correlation, with the Viking, Mannville and Bakken.">
 		<meta property="og:image" content="https://raiwet.ca/guides/sequence-stratigraphy/assets/png/share.png">
 		<meta property="og:image:width" content="1200">
 		<meta property="og:image:height" content="630">
@@ -101,7 +102,7 @@
 				<div class="dialog-body">
 					<section class="part">
 						<h3>How to use this</h3>
-						<p><b>Learn</b> starts from nothing and builds up. <b>Practice</b> makes a new problem every time, and tells you what a wrong answer likely mixed up. <b>Tools</b> builds a coast you can drill, and looks things up.</p>
+						<p><b>Learn</b> starts from nothing and builds up. <b>Practice</b> makes a new problem every time, and tells you what a wrong answer likely mixed up. <b>Tools</b> builds a coast you can drill, finds cycles in a log you paste, lines up wells, and looks things up.</p>
 						<p>If beds, ripples and burrows are new to you, do the <a href="/guides/sedimentary/">Sedimentary Guide</a> first. For logs, see the <a href="/guides/geophysics/">Geophysics Guide</a>.</p>
 					</section>
 					<section class="part">
@@ -123,13 +124,24 @@
 						<p>The coast that builds itself is a simple model, for learning. It has one kind of sediment, no waves or currents, and no squeezing as it’s buried. The shapes and the order are right. The numbers aren’t for real basins.</p>
 					</section>
 					<section class="part">
+						<h3>Before you rely on a tool</h3>
+						<ul>
+						<li><b>Gamma-ray cycles</b> only looks at the shape of one log. It can’t tell a beach from a delta, or clean sand from coal. Check its picks in core and in nearby wells.</li>
+						<li><b>Orbital cycles</b> can find a fit by chance. A beat is a hint until a date backs it up.</li>
+						<li><b>Well correlation</b> is only as good as the marker you give it.</li>
+						<li><b>Accumulation rates</b> are for rock as it is now, after squeezing.</li>
+						</ul>
+					</section>
+					<section class="part">
 						<h3>Where it comes from</h3>
 						<ul>
 						<li><b>Tracts and surfaces:</b> the scheme of Catuneanu and others, 2009, put simply</li>
 						<li><b>Cratonic sequences:</b> Laurence Sloss, 1963</li>
 						<li><b>Fischer plots:</b> after Alfred Fischer, 1964</li>
 						<li><b>The orbit’s beats:</b> Milankovitch’s cycles, as they’re given today</li>
-						<li><b>Viking:</b> the Geological Survey of Canada and the Alberta Geological Survey</li>
+						<li><b>Viking, Mannville, Bakken and Devonian:</b> the geological surveys of Canada, Saskatchewan, Alberta, Manitoba and North Dakota, and published papers</li>
+						<li><b>Sea level since the ice age:</b> Lambeck and others, 2014</li>
+						<li><b>Graphic correlation:</b> Alan Shaw, 1964</li>
 						</ul>
 					</section>
 					<section class="part">
@@ -143,7 +155,11 @@
 		<script src="/projects/assets/js/2026-12-23/learn-parts.js"></script>  <!-- what the drawings, problems and tools share with other guides -->
 		<script src="../assets/js/rocks.js"></script>  <!-- drawing rock and beds, shared by the guides -->
 		<script src="assets/js/margin.js"></script>
+		<script src="../assets/js/cases.js"></script>  <!-- real places, shared by the guides -->
 		<script src="assets/js/sequences.js"></script>
+		<script src="assets/js/sums.js"></script>
+		<script src="assets/js/facts.js"></script>
+		<script src="assets/js/places.js"></script>
 		<script src="assets/js/figures.js"></script>
 		<script src="assets/js/practice.js"></script>
 		<script src="assets/js/explorers.js"></script>
