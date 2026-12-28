@@ -44,7 +44,7 @@ const Drilling = (function () {
 		const { SHORT } = Wellsite, missed = [];
 		const one = word => { const plain = word.toLowerCase(); if (/^[\d.,%°/+-]+$/.test(plain) || /^\d/.test(plain)) return plain; if (Object.hasOwn(SHORT, plain)) return SHORT[plain]; if (/^[a-z]{1,}$/.test(plain) && !Object.values(SHORT).some(value => value.split(' ').includes(plain))) missed.push(word); return plain; };
 		const words = String(text).replace(/([,;:.])(?=\s|$)/g, ' $1').split(/\s+/).filter(Boolean).map(word => /^[,;:.]$/.test(word) ? word : Object.hasOwn(SHORT, word.toLowerCase()) ? one(word) : /^[a-z]+-[a-z]+$/i.test(word) ? word.split('-').map(one).join(' to ') : one(word)).join(' ').replace(/ ([,;:.])/g, '$1');
-		return { words: words.replace(/limy cement/g, 'calcite cement').replace(/(^|\. )([a-z])/g, (_, a, b) => a + b.toUpperCase()), missed: [...new Set(missed)] };
+		return { words: words.replace(/calcareous cement/g, 'calcite cement').replace(/(^|\. )([a-z])/g, (_, a, b) => a + b.toUpperCase()), missed: [...new Set(missed)] };
 	}
 
 	// The made-up well. Each layer: name, top, rock, gamma, minutes for each metre, gas

@@ -43,7 +43,7 @@ const guides = [
 	{ name: "Sedimentary", folder: "sedimentary", group: "earth", text: "Sedimentary rocks from first principles to working use: weathering, structures, sandstone, limestone, salt, environments, burial, basins, and Canada’s sedimentary rocks." },
 	{ name: "Sequence Stratigraphy", folder: "sequence-stratigraphy", group: "earth", text: "Sequence stratigraphy from first principles to working use: systems tracts, surfaces, valleys, reefs, salt, dating and correlation, with the Viking, Mannville and Bakken." },
 	{ name: "Structure", folder: "structure", group: "earth", text: "Structural geology from scratch, and tools you can use: stereonets, core with or without orientation, faults, folds and stress." },
-	{ name: "Well-Site", folder: "well-site", group: "earth", text: "The well-site geologist’s job, from the call to rig release: samples, lag, gas, shows, tops, and steering a horizontal well. With tools for the shift." },
+	{ name: "Well-Site", folder: "well-site", group: "earth", text: "The well-site geologist’s job, from the prognosis to the final report: safety, mud, lag, samples, shows, gas, tops, tests, and steering a horizontal well. With tools for the shift." },
 
 	// Math and science
 	{ name: "Astronomy", folder: "astronomy", group: "science", text: "Tonight’s sky from Saskatchewan, planets, craters, meteorites, stars, black holes and the Big Bang. With a live sky map, eclipses, and a check for odd rocks." },

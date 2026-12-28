@@ -10,7 +10,8 @@
 	in are kept on this device. Lessons done and scores go to the Sheet, and nothing that's typed
 	(progress.js).
 
-	The words, chips, shorthand, shows and rules are in wellsite.js, and the sums in drilling.js. The
+	The words, chips, shorthand, shows and rules are in wellsite.js, facts to flip through in facts.js, real
+	wells in places.js, and the sums in drilling.js and sums.js. The questions are in questions.js. The
 	drawings are in figures.js, the lessons in lessons.js (and what you play with in them in
 	explorers.js), the problems in practice.js, and the tools in app.js. Drawing rock (rocks.js) is
 	shared by the guides. The lessons, practice and tabs are the shared learn.js and learn-parts.js.
@@ -21,14 +22,14 @@
 		<meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; worker-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; form-action 'none'; base-uri 'none'">
 		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 		<title>Well-Site Guide</title>
-		<meta name="description" content="The well-site geologist’s job, from the call to rig release: samples, lag, gas, shows, tops, and steering a horizontal well. With tools for the shift.">
+		<meta name="description" content="The well-site geologist’s job, from the prognosis to the final report: safety, mud, lag, samples, shows, gas, tops, tests, and steering a horizontal well. With tools for the shift.">
 		<!-- How the link looks when shared (Teams, Outlook, Messages, LinkedIn…) -->
 		<meta property="og:type" content="website">
 		<meta property="og:site_name" content="Michael Raiwet">
 		<meta property="og:locale" content="en_CA">
 		<meta property="og:url" content="https://raiwet.ca/guides/well-site/">
 		<meta property="og:title" content="Well-Site Guide">
-		<meta property="og:description" content="The well-site geologist’s job, from the call to rig release: samples, lag, gas, shows, tops, and steering a horizontal well. With tools for the shift.">
+		<meta property="og:description" content="The well-site geologist’s job, from the prognosis to the final report: safety, mud, lag, samples, shows, gas, tops, tests, and steering a horizontal well. With tools for the shift.">
 		<meta property="og:image" content="https://raiwet.ca/guides/well-site/assets/png/share.png">
 		<meta property="og:image:width" content="1200">
 		<meta property="og:image:height" content="630">
@@ -100,7 +101,7 @@
 				<div class="dialog-body">
 					<section class="part">
 						<h3>How to use this</h3>
-						<p><b>Learn</b> starts from nothing and builds up. <b>Practice</b> makes a new problem every time, and tells you what a wrong answer likely mixed up. <b>Tools</b> writes up a sample, reads shorthand, and does the sums.</p>
+						<p><b>Learn</b> starts from nothing and builds up. <b>Practice</b> makes a new problem every time, and tells you what a wrong answer likely mixed up. <b>Tools</b> writes up a sample, reads shorthand, does the sums, and looks up real wells.</p>
 						<p>For naming a rock from its well logs, see the <a href="/guides/geophysics/">Geophysics Guide</a>. For how oil forms and gets trapped, see the <a href="/guides/petroleum-geology/">Petroleum Geology Guide</a>. For sand, mud and limestone themselves, see the <a href="/guides/sedimentary/">Sedimentary Guide</a>.</p>
 					</section>
 					<section class="part">
@@ -121,6 +122,7 @@
 						<li><b>Lag:</b> only as good as the hole size. Check it with a tracer.</li>
 						<li><b>Pressure:</b> for understanding. Never run a well from it. That’s the supervisor’s and the driller’s job.</li>
 						<li><b>Gas ratios:</b> a hint, and not proof.</li>
+						<li><b>Drilling exponent and shut-in pressure:</b> for learning, and a second look. They depend on which points you give them.</li>
 						<li><b>Landing and steering:</b> smooth curves and flat beds. The directional driller’s numbers come first.</li>
 						</ul>
 					</section>
@@ -136,6 +138,9 @@
 						<li><b>Saskatchewan’s rules:</b> Directive PNG013, June 2026</li>
 						<li><b>H₂S limits:</b> provincial workplace rules</li>
 						<li><b>Surveys:</b> the minimum curvature method</li>
+						<li><b>Limestone names:</b> Dunham, 1962</li>
+						<li><b>Drilling exponent:</b> Jorden and Shirley, 1966, with the mud weight correction of 1971, and Eaton, 1975</li>
+						<li><b>Real wells:</b> regulators, museums and official inquiries for the main ones. Many details are general knowledge</li>
 						</ul>
 					</section>
 					<section class="part">
@@ -149,9 +154,14 @@
 		<script src="/projects/assets/js/2026-12-23/learn-parts.js"></script>  <!-- what the drawings, problems and tools share with other guides -->
 		<script src="../assets/js/rocks.js"></script>  <!-- drawing rock and beds, shared by the guides -->
 		<script src="../assets/js/amounts.js"></script>  <!-- shared by the guides -->
+		<script src="../assets/js/cases.js"></script>  <!-- real places, shared by the guides -->
 		<script src="assets/js/wellsite.js"></script>
 		<script src="assets/js/drilling.js"></script>
+		<script src="assets/js/sums.js"></script>
+		<script src="assets/js/facts.js"></script>
+		<script src="assets/js/places.js"></script>
 		<script src="assets/js/figures.js"></script>
+		<script src="assets/js/questions.js"></script>
 		<script src="assets/js/practice.js"></script>
 		<script src="assets/js/explorers.js"></script>
 		<script src="assets/js/lessons.js"></script>

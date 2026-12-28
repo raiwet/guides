@@ -7,8 +7,16 @@
 //   depths     { tilt }                  a hole that turns: measured depth against true depth
 //   stack      { layers }                a few layers, one on another
 //   section    { zone, path, bit, dip }  a well going through beds, from the side
+//   lease      { wind }                  the site from above, with gas blowing one way
+//   casing     { kind }                  a well's strings of steel, from the side
+//   tools      { picked }                what's behind the bit, and how far
+//   percent    { mix, cave }             the rock, what the trays hold, and why they differ
+//   grains     { size, sort, cement }    sand under the microscope
+//   core       { turned, seen }          a core with its lines, right way up or not
+//   offsets    { change }                two gamma logs, joined, where the second well differs
+//   faulted    { throw, tilt }           a flat well that meets a fault
 const Figures = (function () {
-	const { svg, rect, text, line, dot, path, say, clamp, fixed } = Draw;
+	const { svg, rect, text, line, dot, path, say, clamp, fixed, arrow } = Draw;
 	const chance = seed => () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
 	const FILL = { steel: 'chip-steel', cement: 'chip-cement', fibre: 'chip-fibre' };
 
@@ -64,5 +72,69 @@ const Figures = (function () {
 	}
 	// layers: [{ rock, thick, name, picked }], from the top down
 	function stack({ layers }) { const scale = 170 / layers.reduce((sum, { thick }) => sum + thick, 0); let y = 4; return svg(340, 180, `From the top down: ${layers.map(({ name }) => name).join(', ')}`, layers.map(({ rock, thick, name, picked }) => { const top = y, tall = thick * scale; y += tall; return Rocks.slab(8, top, 130, tall, rock) + (picked ? rect(8, top, 130, tall, 'fill-none outline-picked') : '') + text(150, top + tall / 2 + 4, name, `bar-name at-start${picked ? ' strong' : ''}`); }).join('')); }
-	return { ...Draw.figures, stack, tray, mudloop, log, match, depths, section };
+	const label = (x, y, words, name = '') => `<text x="${fixed(x)}" y="${fixed(y)}" class="on-pale halo ${name}">${words}</text>`;
+	// wind is where it's blowing from. The gas goes the other way
+	function lease({ wind }) {
+		const go = { west: [1, 0], east: [-1, 0], north: [0, 1], south: [0, -1] }[wind], well = [170, 118], side = [-go[1], go[0]], far = wind === 'west' || wind === 'east' ? 128 : 86, P = (along, across) => [well[0] + go[0] * along + side[0] * across, well[1] + go[1] * along + side[1] * across];
+		const spots = [['gate', 40, 118, 'west'], ['back gate', 300, 118, 'east'], ['muster 1', 74, 40, 'north'], ['muster 2', 266, 198, 'south']], bad = { west: ['back gate', 'muster 2'], east: ['gate', 'muster 1'], north: ['muster 2'], south: ['muster 1'] }[wind];
+		return svg(340, 238, `The lease from above. Wind from the ${wind} carries gas away from the well, toward the ${{ west: 'east', east: 'west', north: 'south', south: 'north' }[wind]}`, rect(14, 14, 312, 208, 'lease', 8) + path([P(6, -7), P(far, -46), P(far + 12, 0), P(far, 46), P(6, 7)], 'gas-cloud', true)
+			+ rect(158, 106, 24, 24, 'steel', 3) + label(170, 146, 'well', 'strong') + rect(196, 74, 46, 18, 'hole', 3) + label(219, 87, 'tanks', 'small') + rect(96, 152, 44, 20, 'shack', 3) + label(118, 166, 'shack', 'small')
+			+ spots.map(([name, x, y]) => dot(x, y, `spot ${bad.includes(name) ? 'fill-second' : 'fill-main'}`, 7) + label(x, y + 20, name, 'small strong')).join('')
+			+ arrow(...(({ west: [22, 192, 62, 192], east: [318, 30, 278, 30], north: [300, 24, 300, 62], south: [40, 214, 40, 176] })[wind]), 'ink-dark') + label(({ west: 42, east: 298, north: 270, south: 68 })[wind], ({ west: 210, east: 50, north: 46, south: 200 })[wind], 'wind', 'small'));
+	}
+
+	// Each string: how wide it's drawn, how deep, and its name
+	function casing({ kind }) {
+		const strings = { surface: [[34, 62, 'surface casing']], intermediate: [[40, 62, 'surface casing'], [24, 168, 'intermediate casing']], production: [[34, 62, 'surface casing'], [15, 238, 'production casing']], open: [[40, 62, 'surface casing'], [24, 168, 'intermediate casing']] }[kind], X = 110, end = kind === 'surface' ? 66 : kind === 'intermediate' ? 172 : 244, wide = kind === 'surface' ? 34 : kind === 'intermediate' ? 24 : 15;
+		return svg(340, 262, `A well with ${strings.map(([, , name]) => name).join(' and ')}`, Rocks.slab(6, 14, 328, 40, 'till') + Rocks.slab(6, 54, 328, 118, 'mud') + Rocks.slab(6, 172, 328, 40, 'sand') + Rocks.slab(6, 212, 328, 40, 'mud')
+			+ strings.map(([half, deep]) => rect(X - half - 5, 14, half * 2 + 10, deep, 'chip-cement')).join('') + [...strings.map(([half, deep]) => [half, deep + 14 - 0]), [wide, end]].sort((a, b) => b[0] - a[0]).map(([half, deep]) => rect(X - half, 14, half * 2, deep - 14 + (deep === end ? 0 : 0), 'hole')).join('')
+			+ strings.map(([half, deep]) => path([[X - half, 14], [X - half, deep + 14]], 'casing') + path([[X + half, 14], [X + half, deep + 14]], 'casing')).join('') + strings.map(([half, deep, name], i) => line(X + half + 3, deep + (i ? 4 : 0), 176, deep + (i ? 4 : 0), 'ink') + label(180, deep + (i ? 8 : 4), name, 'strong at-start')).join('')
+			+ label(244, 32, 'fresh water', 'at-start small') + (kind === 'surface' ? '' : label(244, 196, 'target', 'at-start small')) + (kind === 'open' ? label(180, 232, 'open hole', 'strong at-start') : ''));
+	}
+
+	// [name, metres behind the bit, look]
+	const TOOLS = [['bit', 0, 'bit'], ['motor', 4, 'tool-motor'], ['gamma', 13, 'tool-gamma'], ['survey', 17, 'tool-survey'], ['pulser', 21, 'tool-pulse'], ['collars', 28, 'steel']];
+	function tools({ picked }) {
+		const Y = back => 214 - back * 6.6, bodies = [['motor', 1, 9], ['gamma', 11, 15], ['survey', 15, 19], ['pulser', 19, 24], ['collars', 24, 30]];
+		return svg(340, 240, `The tools behind the bit. ${picked} is picked out`, Rocks.slab(6, 8, 328, 222, 'mud') + rect(58, 8, 44, 214, 'hole') + rect(70, Y(11), 20, 20, 'steel') + bodies.map(([name, low, high]) => rect(68, Y(high), 24, (high - low) * 6.6 - 1, `${TOOLS.find(([one]) => one === name)[2]}${name === picked ? ' tool-picked' : ''}`, 2)).join('') + path([[70, Y(1)], [90, Y(1)], [102, 216], [80, 224], [58, 216]], `bit${picked === 'bit' ? ' tool-picked' : ''}`, true)
+			+ TOOLS.map(([name, back]) => line(104, Y(back), 128, Y(back), 'ink') + label(132, Y(back) + 4, back ? `${name}: ${back} m back` : 'bit', `at-start${name === picked ? ' strong' : ''}`)).join(''));
+	}
+
+	// Left: the rock. Middle: what's in each 5 m tray. Right: the rock the trays alone would give
+	function percent({ mix, cave = 0 }) {
+		const { WELL } = Drilling, from = 1410, to = 1465, Y = deep => 26 + (deep - from) * 3.7, layers = WELL.map((one, i) => [Math.max(from, one.top), Math.min(to, WELL[i + 1]?.top ?? to), one.rock]).filter(([a, b]) => b > a), order = ['mud', 'silt', 'sand', 'lime'], trays = Array.from({ length: (to - from) / 5 }, (_, i) => [from + i * 5, Sums.smear({ from: from + i * 5, to: from + i * 5 + 5, mix, cave })]);
+		return svg(340, Y(to) + 24, 'The rock beside what the sample trays hold', text(66, 14, 'the rock', 'strong') + text(182, 14, 'in the trays', 'strong') + text(300, 14, 'the most', 'strong') + [1410, 1420, 1430, 1440, 1450, 1460].map(deep => text(32, Y(deep) + 4, String(deep), 'small at-end')).join('') + layers.map(([a, b, rock]) => Rocks.slab(38, Y(a), 56, Y(b) - Y(a), rock)).join('')
+			+ trays.map(([deep, all]) => { let x = 108; return order.filter(rock => all[rock] > 0.005).map(rock => { const wide = all[rock] * 148, at = x; x += wide; return rect(at, Y(deep), wide, 18, `rock-${rock}`); }).join('') + rect(108, Y(deep), 148, 18.5, 'track') + Rocks.slab(272, Y(deep), 56, 18.5, order.reduce((a, b) => (all[b] ?? 0) > (all[a] ?? 0) ? b : a)); }).join('')
+			+ order.map((rock, i) => rect(38 + i * 74, Y(to) + 9, 10, 10, `rock-${rock}`, 2) + text(52 + i * 74, Y(to) + 18, Rocks.NAMES[rock], 'small at-start')).join(''));
+	}
+
+	// size: 0 very fine to 4 very coarse. sort: 0 poor, 1 moderate, 2 well. cement: share of the space filled, 0 to 1
+	function grains({ size, sort, cement, round = 1 }) {
+		const random = chance(41), base = [6, 9, 13, 18, 24][size], spread = [0.62, 0.34, 0.08][sort], placed = [], cx = 170, cy = 104, R = 94;
+		for (let tries = 0; tries < 9000 && placed.length < 700; tries++) { const wide = Math.max(2.4, base * (1 + (random() * 2 - 1) * spread) * (sort === 0 && tries > 2500 ? 0.35 : 1)), a = random() * Math.PI * 2, far = Math.sqrt(random()) * (R - wide), x = cx + Math.cos(a) * far, y = cy + Math.sin(a) * far; if (placed.every(([x2, y2, w2]) => Math.hypot(x - x2, y - y2) > (wide + w2) * 0.93)) placed.push([x, y, wide]); }
+		const shape = ([x, y, wide]) => path(Array.from({ length: round ? 14 : 6 }, (_, i, all = round ? 14 : 6) => { const a = i / all * Math.PI * 2 + x, far = wide * (round ? 0.97 + random() * 0.06 : 0.72 + random() * 0.42); return [x + Math.cos(a) * far, y + Math.sin(a) * far]; }), 'grain', true);
+		return svg(340, 228, 'Sand grains under the microscope', dot(cx, cy, 'pore-space', R + 4) + dot(cx, cy, `cement-${cement > 0.66 ? 3 : cement > 0.33 ? 2 : cement > 0 ? 1 : 0}`, R + 4) + placed.map(shape).join('') + text(170, 222, cement > 0.66 ? 'pale between grains: cement' : 'blue between grains: pores', 'small'));
+	}
+
+	function core({ turned }) {
+		const pieces = [[24, 88], [115, 74], [192, 96], [291, 38]].map(([x, wide], i) => ({ x, wide, flip: turned === 'one' ? i === 1 : turned === 'all' })), top = 34, tall = 70;
+		return svg(340, 158, turned === 'none' ? 'A core the right way up, with the red line on the right' : turned === 'one' ? 'A core with one piece turned end for end' : 'A core in the box upside down', text(24, 18, 'top', 'strong at-start') + text(326, 18, 'bottom', 'strong at-end')
+			+ pieces.map(({ x, wide, flip }, i) => rect(x, top, wide, tall, 'core-rock', 5) + [0, 1, 2, 3].map(n => { const at = x + 12 + n * (wide - 20) / 3.4; return path(Array.from({ length: 7 }, (_, j) => { const part = j / 6, bend = part * part * 9; return [flip ? at + bend : at + 9 - bend, top + 4 + part * (tall - 8)]; }), 'core-bed'); }).join('') + line(x + 3, top + (flip ? 26 : 44), x + wide - 3, top + (flip ? 26 : 44), 'core-black') + line(x + 3, top + (flip ? 44 : 26), x + wide - 3, top + (flip ? 44 : 26), 'core-red') + arrow(flip ? x + 10 : x + wide - 10, top + 60, flip ? x + wide * 0.62 : x + wide * 0.38, top + 60, 'ink-dark')).join('')
+			+ text(170, 128, 'Stand it up with its top at the top: red on the right', 'small') + text(170, 146, 'Arrows point up the hole', 'small'));
+	}
+
+	const LAYERS = [['a', 'mud', 16, 105], ['b', 'lime', 7, 26], ['c', 'mud', 18, 122], ['d', 'sand', 10, 42], ['e', 'mud', 12, 100], ['f', 'lime', 6, 30], ['g', 'mud', 14, 118]];
+	function offsets({ change }) {
+		const second = { same: LAYERS, thick: LAYERS.map(one => one[0] === 'c' ? ['c', 'mud', 29, 122] : one), gone: LAYERS.filter(([id]) => id !== 'c').map(one => one[0] === 'b' ? ['b', 'lime', 4, 26] : one), twice: [...LAYERS.slice(0, 4), ['c', 'mud', 9, 122], ['d', 'sand', 10, 42], ...LAYERS.slice(4)], side: LAYERS.map(one => one[0] === 'd' ? ['d', 'silt', 10, 88] : one) }[change], scale = 2.5, stack = (list, from = 0) => { let y = from; return list.map(([id, rock, thick, gamma]) => { const top = y; y += thick; return { id, rock, top, thick, gamma }; }); };
+		const left = stack(LAYERS), right = stack(second), Y = deep => 28 + deep * scale, end = Math.max(...[left, right].map(all => all.at(-1).top + all.at(-1).thick)), curve = (all, x) => path(Array.from({ length: Math.floor((all.at(-1).top + all.at(-1).thick) * 2) }, (_, i) => { const deep = i / 2, one = all.findLast(({ top }) => deep >= top); return [x + clamp(one.gamma + Math.sin(deep * 2.1) * 6 + Math.sin(deep * 4.7) * 4, 0, 150) / 150 * 58, Y(deep)]; }), 'series look-main');
+		const side = (all, x, log) => all.map(({ rock, top, thick }) => Rocks.slab(x, Y(top), 40, thick * scale, rock)).join('') + rect(log, Y(0), 58, (all.at(-1).top + all.at(-1).thick) * scale, 'track') + curve(all, log), joins = left.flatMap(one => { const same = right.filter(({ id }) => id === one.id); return same.length ? same.map(other => line(112, Y(one.top), 222, Y(other.top), one.id === 'd' ? 'series look-second' : 'series look-faint')) : []; }).join('');
+		return svg(340, Y(end) + 8, `Two gamma logs side by side: ${change}`, text(58, 14, 'offset', 'strong') + text(278, 14, 'this well', 'strong') + side(left, 6, 52) + joins + side(right, 292, 226));
+	}
+
+	// throw: metres the far side dropped (minus is up). The target's 6 m thick
+	function faulted({ throw: drop }) {
+		const X = out => 36 + out / 200 * 296, Z = down => 14 + down * 6.2, block = (from, to, off) => [['mud', -30, 9], ['sand', 9, 15], ['mud', 15, 60]].map(([rock, a, b]) => { const top = clamp(a + off, 0, 26), base = clamp(b + off, 0, 26); return base > top ? Rocks.slab(X(from), Z(top), X(to) - X(from), Z(base) - Z(top), rock) : ''; }).join(''), well = [[X(0), Z(12)], [X(200), Z(12)]];
+		return svg(340, 192, `A flat well crosses a fault. The far side went ${drop > 0 ? 'down' : 'up'} ${Math.abs(drop)} m`, block(0, 104, 0) + block(104, 200, drop) + path([[X(104), Z(0)], [X(104), Z(26)]], 'worn') + path(well, 'well-halo') + path(well, 'well') + dot(...well[1], 'bit', 6) + text(X(104), Z(26) + 14, 'fault', 'strong'));
+	}
+	return { ...Draw.figures, stack, tray, mudloop, log, match, depths, section, lease, casing, tools, percent, grains, core, offsets, faulted, TOOLS };
 })();

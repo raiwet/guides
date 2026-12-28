@@ -12,5 +12,11 @@
 .mud-down { stroke: #2f6fa8; stroke-width: 2.4; fill: none; } .mud-up { stroke: #8a5a1f; stroke-width: 2.4; fill: none; }
 .well { fill: none; stroke: #17120c; stroke-width: 3.6; stroke-linecap: round; stroke-linejoin: round; } .well-halo { fill: none; stroke: #ffffff; stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; opacity: 0.85; }
 .bit { fill: #d8432b; stroke: #ffffff; stroke-width: 1.5; }
+/* The lease, tools behind the bit, sand grains and core. All pale with dark marks, by day and by night */
+.lease { fill: #ded5bf; stroke: #8a8272; stroke-width: 1.5; } .gas-cloud { fill: #e8c33a; opacity: 0.62; } .shack { fill: #b9cbd6; stroke: #3a332a; stroke-width: 1; } .ink-dark { stroke: var(--ink); }
+.tool-motor { fill: #8fb0c9; } .tool-gamma { fill: #e6b85c; } .tool-survey { fill: #9cc79a; } .tool-pulse { fill: #c7a9d8; } .tool-picked { stroke: #17120c; stroke-width: 3; }
+.pore-space { fill: #7fbfe8; } .grain { fill: #f2dfa9; stroke: #6b5a35; stroke-width: 1; } .cement-0 { fill: none; } .cement-1 { fill: #f4ede4; opacity: 0.35; } .cement-2 { fill: #f4ede4; opacity: 0.68; } .cement-3 { fill: #f4ede4; opacity: 0.96; }
+.core-rock { fill: #dccba6; stroke: #6b5a35; stroke-width: 1.4; } .core-bed { stroke: #8a7448; stroke-width: 1.6; } .core-red { stroke: #c62828; stroke-width: 4; } .core-black { stroke: #17120c; stroke-width: 4; }
+.halo { stroke: #f4f1e8; stroke-opacity: 0.8; stroke-width: 3; paint-order: stroke; }  /* words on top of rock */
 .track { fill: none; stroke: var(--line, #8a8272); stroke-width: 1; }
 }
