@@ -103,7 +103,7 @@ Each guide works offline and can be installed by itself.
 ## Adding a guide
 
 1. Copy the folder of the guide most like it, and change its name, address, colours and icons.
-2. Add its line to `docs/assets/js/guides.js` (and the same text to its page's `description` and `og:description`, which its list of lessons starts with), its notes to `about/` (with its sources, and a "Before relying on it" list), and its tests to `tests/`.
+2. Add its line to `docs/assets/js/guides.js` (and the same text to its page's `description` and `og:description`, which its list of lessons starts with), its notes to `about/` (with its sources, a "Before relying on it" list, and "When changing it" for rules of its own), and its tests to `tests/`.
 3. Run the tests. `front.spec.mjs` says if any of those is missing.
 
 ## What's saved

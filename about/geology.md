@@ -60,3 +60,10 @@ The chart of minerals in igneous rock, the temperatures rocks change at, and the
 ## What it keeps
 
 Lessons done, scores and what you type are kept on the device (localStorage, `geology-guide`). Lessons done and scores also go to your own Google Sheet, if you connect one. What you type is never sent.
+
+## When changing it
+
+- **It's the starting point for the geology guides.** Copy its sections on hazards, Canada and Saskatchewan when broadening another guide.
+- **New earthquakes, eruptions and landslides go in `events.js`.**
+- **Its slope, tsunami and earthquake tools are for learning only,** and point to official warnings and engineers. Keep that.
+- **`saskatchewan.js` is a short version of Stratigraphy's Saskatchewan page.** If a fact changes in one, check the other.

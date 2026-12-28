@@ -61,3 +61,9 @@ All looked up in December 2026.
 ## What it keeps
 
 Lessons done, scores and what you type are kept on the device (localStorage, `markets-guide`). Lessons done and scores also go to your own Google Sheet, if you connect one. What you type is never sent.
+
+## When changing it
+
+- **It explains, and never says what to buy.** Its companies are made up; real ones come up only as history. It shows no live prices.
+- **Where people disagree (picking shares, crypto, short selling), it gives both sides.**
+- **Rules and studies carry a date.**

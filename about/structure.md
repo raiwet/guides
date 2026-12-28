@@ -77,3 +77,10 @@ Looked up on 2026-12-25, unless it says otherwise.
 ## What it keeps
 
 Lessons done, scores and what you type are kept on the device (localStorage, `structure-guide`). Lessons done and scores also go to your own Google Sheet, if you connect one. What you type is never sent.
+
+## When changing it
+
+- **It's the pattern for a guide to a branch of geology:** lessons as data in `lessons.js`, things to play with in `explorers.js`, problems made fresh in `practice.js` with a reason for every wrong answer, and the maths by itself, tested against published examples and a separate library.
+- **Assume the reader knows nothing.** Michael asked for it to start from scratch.
+- **The stress and rock face tools are for understanding only,** and say so. Keep that.
+- **The maths of planes is shared** (`docs/assets/js/geometry.js`) with Drill Planning: run both guides' tests.

@@ -56,3 +56,9 @@ These change. Look them up before changing them; don't go from memory.
 ## What it keeps
 
 Lessons done, scores and what you type are kept on the device (localStorage, `mining-finance-guide`). Lessons done and scores also go to your own Google Sheet, if you connect one. What you type is never sent.
+
+## When changing it
+
+- **It explains, and never advises.** No real company is called good or bad to buy, and a proposed law is called proposed until it passes.
+- **Its rules change often:** the federal flow-through credits (to March 31, 2027, with 2032 proposed), top tax rates, the LIFE limits and the new NI 43-101.
+- **What a mine gets paid, and net present value, stay in the Commodity Guide.**

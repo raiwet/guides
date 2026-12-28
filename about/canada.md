@@ -51,3 +51,8 @@ Check these about once a year, in `docs/canada/assets/js/`: `LEADERS` and `PLACE
 ## What it keeps
 
 Lessons done, scores and what you type are kept on the device (localStorage, `canada-guide`). Lessons done and scores also go to your own Google Sheet, if you connect one. What you type is never sent.
+
+## When changing it
+
+- **It doesn't take sides.** Each view gets the best case its own supporters would make, then the usual worry about it.
+- **Facts that change carry a date.** Look them up before changing them; don't go from memory. The 2026 census comes out in 2027.

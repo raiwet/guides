@@ -65,3 +65,8 @@ The rules of thumb that aren't from one source are this tool's own: how steep co
 ## What it keeps
 
 Lessons done, scores and what you type are kept on the device (localStorage, `geochemistry-guide`). Lessons done and scores also go to your own Google Sheet, if you connect one. What you type is never sent.
+
+## When changing it
+
+- **Copy this one when a tool takes pasted tables of assays.** `Chemistry.samples` reads the table and its units (`Au_ppb`, or a row of units), and gives back ppm, or percent for oxides. For a plain table, use the shared `table.js`.
+- **The QA/QC Guide has the full story on standards, blanks and duplicates.** This one keeps a short lesson and tool, and links to it.

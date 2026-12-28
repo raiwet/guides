@@ -81,3 +81,10 @@ Looked up 2026-12-28.
 ## What it keeps
 
 Lessons done, scores and what you type are kept on the device (localStorage, `prospectivity-guide`). Lessons done and scores also go to your own Google Sheet, if you connect one. What you type is never sent.
+
+## When changing it
+
+- **Change the made-up belt (`belt.js`), not the drawings.** The numbers in the lessons are worked out live, and a test checks what the lessons say about it.
+- **Its models are shared with the Machine Learning Guide** (`docs/assets/js/`): run both guides' tests.
+- **Saskatchewan's ratings are from Michael's own abstract,** so his corrections come first.
+- **It links to the Mineral Systems, Maps and GIS and Statistics Guides** rather than repeating them.

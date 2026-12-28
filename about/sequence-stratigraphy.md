@@ -67,3 +67,8 @@ The lessons, practice and tabs work the same way in every guide. That part is sh
 ## What it keeps
 
 Lessons done, scores and what you type are kept on the device (localStorage, `sequence-stratigraphy-guide`). Lessons done and scores also go to your own Google Sheet, if you connect one. What you type is never sent.
+
+## When changing it
+
+- **Its drawings of a coast come from a small model** (`margin.js`), so they always agree with each other. Change the model, not the drawings.
+- **Copy its `lines` in `app.js`** for reading pasted rows of numbers with or without names.

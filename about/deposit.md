@@ -62,3 +62,11 @@ How far each sign reaches, when things formed, where dots sit on the map, and th
 ## What it keeps
 
 Lessons done, scores and what you pick are kept on the device (localStorage, `deposit-guide`). Lessons done and scores also go to your own Google Sheet, if you connect one. What you type is never sent.
+
+## When changing it
+
+- **Copy this one for looking things up:** everything is data in `deposits.js`.
+- **A new deposit needs a sketch in `sections.js` too.**
+- **Never rename a deposit's ID.** The Geophysics and Mineral Systems Guides and the Geologic Timescale link to them (`?deposit=`).
+- **It links to the Mineral Identifier by mineral name** (`?mineral=`), so use the names that tool has.
+- **It covers how each commodity gets into the ground.** The Commodity Guide covers what happens after.

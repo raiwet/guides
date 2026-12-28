@@ -77,3 +77,9 @@ What each rock looks like, where it forms, and most dates, sizes and discovery s
 ## What it keeps
 
 Lessons done, scores and what you type are kept on the device (localStorage, `igneous-guide`). Lessons done and scores also go to your own Google Sheet, if you connect one. What you type is never sent.
+
+## When changing it
+
+- **It explains what names mean, and leaves naming a rock to the Rock Classifier.**
+- **`SETS` in `facts.js`** are short lists of facts that turn into something to flip through in a lesson, with no other code. Copy that for other guides.
+- **Four of its tools share one set of boxes for an analysis.**

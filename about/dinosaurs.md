@@ -43,3 +43,8 @@ The lessons, practice and tabs work the same way in every guide. That part is sh
 ## What it keeps
 
 Lessons done, scores and what you type are kept on the device (localStorage, `dinosaurs-guide`). Lessons done and scores also go to your own Google Sheet, if you connect one. What you type is never sent.
+
+## When changing it
+
+- **A new dinosaur needs an entry in both `dinosaurs.js` and `outlines.js`,** with the same ID.
+- **Check now and then:** sizes and dates, and the Nanotyrannus and T. rex growth findings (2025 and 2026).

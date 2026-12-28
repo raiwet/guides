@@ -50,3 +50,8 @@ It differs from SQLite on purpose in two ways: 5 / 2 is 2.5, and a column that i
 ## What it keeps
 
 Lessons done, scores and what you type are kept on the device (localStorage, `databases-guide`). Lessons done and scores also go to your own Google Sheet, if you connect one. What you type is never sent.
+
+## When changing it
+
+- **The SQL engine is tested against SQLite.** `tests/make-queries.py` saves SQLite's answers to 60 questions: run it again after changing `samples.js`.
+- **Two differences are on purpose:** 5 / 2 is 2.5, and a column that isn't grouped is an error.

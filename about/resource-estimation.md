@@ -51,3 +51,8 @@ The lessons, practice and tabs work the same way in every guide. That part is sh
 ## What it keeps
 
 Lessons done, scores and what you type are kept on the device (localStorage, `resource-estimation-guide`). Lessons done and scores also go to your own Google Sheet, if you connect one. What you type is never sent.
+
+## When changing it
+
+- **Its lessons drill a made-up gold deposit** whose real grades are known everywhere (in `estimate.js`). Every drawing comes from it: change the deposit, not the drawings, then check that the words still fit.
+- **When it's expanded, add more on 3D geological models:** wireframes, implicit modelling, faults and checking them. Michael asked for this.

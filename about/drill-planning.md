@@ -53,3 +53,8 @@ The lessons, practice and tabs work the same way in every guide. That part is sh
 ## What it keeps
 
 Lessons done, scores and what you type are kept on the device (localStorage, `drill-planning-guide`). Lessons done and scores also go to your own Google Sheet, if you connect one. What you type is never sent.
+
+## When changing it
+
+- **It's about choosing and placing holes.** Choosing a district is in Mineral Systems, and handling core is in Drilling and Core Logging.
+- **Its claim rates are also in the Reporting Guide.**

@@ -61,3 +61,8 @@ All looked up in December 2026.
 ## What it keeps
 
 Lessons done, scores and what you type are kept on the device (localStorage, `environmental-science-guide`). Lessons done and scores also go to your own Google Sheet, if you connect one. What you type is never sent.
+
+## When changing it
+
+- **On climate, it gives what's measured and agreed plainly,** says where it's less certain, and doesn't take sides on what to do about it.
+- **Limits carry a year.** Lead's soil guideline changed in 2025, so check the date on any table before using it.

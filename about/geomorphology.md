@@ -70,3 +70,7 @@ The heights, rivers and hills in the drawings are made up.
 ## What it keeps
 
 Lessons done, scores and what you type are kept on the device (localStorage, `geomorphology-guide`). Lessons done and scores also go to your own Google Sheet, if you connect one. What you type is never sent.
+
+## When changing it
+
+- **It lists its practice problems in the order of its lessons** (one line in `app.js`). Copy that for a guide with many kinds.

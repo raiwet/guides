@@ -57,3 +57,9 @@ Nearly all of it changes on January 1. Personal tax and CPP are in the shared `d
 ## What it keeps
 
 Lessons done, scores and what you type are kept on the device (localStorage, `small-business-guide`). Lessons done and scores also go to your own Google Sheet, if you connect one. What you type is never sent.
+
+## When changing it
+
+- **Its rates are for 2027.** Update them each December or January, with `YEAR` and `CHECKED`. Personal tax and CPP are in the shared `taxes.js`, which Personal Finance uses too. The tests compare the tax with a published table, so they need the new one.
+- **It explains, and isn't tax or legal advice.** Its tax tools say so.
+- **A comma in a number is for thousands,** and a dollar sign is fine.

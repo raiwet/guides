@@ -39,3 +39,9 @@ The lessons, practice and tabs work the same way in every guide. That part is sh
 ## What it keeps
 
 Lessons done, scores and what you type are kept on the device (localStorage, `literature-guide`). Lessons done and scores also go to your own Google Sheet, if you connect one. What you type is never sent.
+
+## When changing it
+
+- **It quotes only works first published before 1929,** and briefly. Newer ones are described.
+- **It links to the Library by ID** (`?r=`), so don't rename those.
+- **Syllables and rhymes are worked out from spelling** (`verse.js`), so they're right most of the time, not always. Add odd words to its lists.

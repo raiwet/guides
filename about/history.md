@@ -40,3 +40,8 @@ Most of this was written from general knowledge, and not looked up one by one, s
 ## What it keeps
 
 Lessons done, scores and what you type are kept on the device (localStorage, `history-guide`). Lessons done and scores also go to your own Google Sheet, if you connect one. What you type is never sent.
+
+## When changing it
+
+- **Copy this one for a subject that's mostly facts and ideas:** the facts are in one file that the lessons, problems and tools all read, and most kinds of problem are a list of questions given to `Problems.asked`.
+- **It doesn't take sides.** Each view gets the best case its own supporters would make, then the usual worry about it.

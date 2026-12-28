@@ -64,3 +64,8 @@ Which survey suits which target, how deep each sees, how much the chargeability 
 ## What it keeps
 
 Lessons done, scores and what you type are kept on the device (localStorage, `geophysics-guide`). Lessons done and scores also go to your own Google Sheet, if you connect one. What you type is never sent.
+
+## When changing it
+
+- **Its drawn well logs come from the same numbers its log tool uses** (`properties.js`): change the numbers, not the drawings.
+- **It links to the Deposit Guide by ID** (`?deposit=`).

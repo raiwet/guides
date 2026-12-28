@@ -58,3 +58,8 @@ Sums checked against known answers: Pakal's death, 9.12.11.5.18 is 6 Etz'nab' 11
 ## What it keeps
 
 Lessons done, scores and what you type are kept on the device (localStorage, `ancient-civilizations-guide`). Lessons done and scores also go to your own Google Sheet, if you connect one. What you type is never sent.
+
+## When changing it
+
+- **It stops at about 900 CE.** What came after is in the History Guide.
+- **"Civilization" isn't a grade in it.** Use a people's own name where it's known, and don't say that a people vanished when they're still there.

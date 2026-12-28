@@ -48,3 +48,8 @@ The lessons, practice and tabs work the same way in every guide. That part is sh
 ## What it keeps
 
 Lessons done, scores and what you type are kept on the device (localStorage, `hydrogeology-guide`). Lessons done and scores also go to your own Google Sheet, if you connect one. What you type is never sent.
+
+## When changing it
+
+- **It never says water is safe to drink.** Its water test tool compares numbers with limits, and points people to a lab and HealthLine.
+- **Its limits are Saskatchewan's,** with Health Canada's beside them where they differ.

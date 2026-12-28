@@ -40,3 +40,8 @@ The four-party example, the campus vote, the 25 voters, and the comparison of re
 ## What it keeps
 
 Lessons done, scores and what you type are kept on the device (localStorage, `political-science-guide`). Lessons done and scores also go to your own Google Sheet, if you connect one. What you type is never sent.
+
+## When changing it
+
+- **It doesn't take sides.** Each view gets the best case its own supporters would make, then the usual worry about it.
+- **Facts that change carry a date.** Look them up before changing them.

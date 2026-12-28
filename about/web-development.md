@@ -58,3 +58,9 @@ To check again:
 ## What it keeps
 
 Lessons done, scores and what you type are kept on the device (localStorage, `web-development-guide`). Lessons done and scores also go to your own Google Sheet, if you connect one. What you type is never sent.
+
+## When changing it
+
+- **Its lessons under "raiwet.ca, taken apart" describe how the site works.** When that changes (saving, the colours, the shared files), change them too.
+- **"Try it" runs what people type** in a sandboxed frame that allows no requests. That's the only reason for `'nonce-play'` in its policy: don't copy it to another tool, and never put what's typed into this page's own HTML.
+- **Patterns are tried in a worker** (`finder.js`), so a bad one can be stopped. An iPhone may give up on one and say nothing was found; the tool says so.

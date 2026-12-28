@@ -72,3 +72,9 @@ Worked out here, and checked:
 ## What it keeps
 
 Lessons done, scores and what you type are kept on the device (localStorage, `astronomy-guide`). Lessons done and scores also go to your own Google Sheet, if you connect one. What you type is never sent.
+
+## When changing it
+
+- **Its sky tools use Saskatchewan's clocks,** which never change. "Somewhere else" asks for the hours from UTC.
+- **Its eclipses are worked out for Regina,** and stop at 2045.
+- **The Cree star stories are credited to Wilfred Buck:** keep that.

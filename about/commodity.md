@@ -70,3 +70,10 @@ Prices in lessons and problems are made up, unless a lesson gives the date. So i
 ## What it keeps
 
 Lessons done, scores and what you type are kept on the device (localStorage, `commodity-guide`). Lessons done and scores also go to your own Google Sheet, if you connect one. What you type is never sent.
+
+## When changing it
+
+- **It never shows a live price.** No free source allows a public page, so people type their own.
+- **Producer shares come from the USGS's Mineral Commodity Summaries,** which comes out each February: update them then.
+- **It opens by link** (`?commodity=copper`), so don't rename the IDs.
+- **What a mine gets paid, and net present value, live here,** not in Mining Finance.

@@ -76,3 +76,9 @@ Looked up 2026-12-28, except where it says otherwise.
 ## What it keeps
 
 Lessons done, scores and what you type are kept on the device (localStorage, `machine-learning-guide`). Lessons done and scores also go to your own Google Sheet, if you connect one. What you type is never sent.
+
+## When changing it
+
+- **It and Mineral Prospectivity Mapping are two guides because Michael asked for that,** with the different algorithms in both.
+- **The two share their models** in `docs/assets/js/`: `models.js`, `algorithms.js`, `learning.js` (with `learning.css`) and `table.js`. Change them once, and run both guides' tests.
+- **Change the made-up samples (`samples.js`), not the drawings.** The numbers in the lessons are worked out live.

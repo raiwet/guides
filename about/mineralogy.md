@@ -77,3 +77,9 @@ What goes with what, what turns into what, and how a grain is ranked (`rankSlide
 ## What it keeps
 
 Lessons done, scores and what you type are kept on the device (localStorage, `mineralogy-guide`). Lessons done and scores also go to your own Google Sheet, if you connect one. What you type is never sent.
+
+## When changing it
+
+- **It's meant for people into crystallography and optical mineralogy too.** Use the proper names (phyllosilicates and so on) beside the plain ones.
+- **Its thin sections are drawn from each mineral's own numbers,** so a mineral added to `SLIDES` draws itself.
+- **Hardness and density are copied from the Mineral Identifier.** Keep them the same.

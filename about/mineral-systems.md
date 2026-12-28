@@ -59,3 +59,9 @@ To check again:
 ## What it keeps
 
 Lessons done, scores and what you type are kept on the device (localStorage, `mineral-systems-guide`). Lessons done and scores also go to your own Google Sheet, if you connect one. What you type is never sent.
+
+## When changing it
+
+- **It's about choosing a district.** What a deposit looks like stays in the Deposit Guide (linked by ID), and placing holes in Drill Planning and Targeting.
+- **Three of its curves are sketches,** and say so. Where geologists still disagree, the lesson says that too.
+- **Saskatchewan's belts are short versions of what's in Geologic Domains,** with some older names (Lloyd, Virgin River). If a fact changes in one, check the other.

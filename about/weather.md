@@ -64,3 +64,9 @@ To check again:
 ## What it keeps
 
 Lessons done, scores and what you type are kept on the device (localStorage, `weather-guide`). Lessons done and scores also go to your own Google Sheet, if you connect one. What you type is never sent.
+
+## When changing it
+
+- **It never shows a live forecast,** and sends people to Environment Canada for one. Its safety advice follows Environment Canada and Public Safety Canada: check theirs before changing it.
+- **Its temperature boxes have a ± button** (`.flip` in its `style.css`). Copy that for any guide whose numbers go below zero.
+- **Why it's warming stays in the Environmental Science Guide.**

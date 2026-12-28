@@ -52,3 +52,9 @@ The lessons, practice and tabs work the same way in every guide. That part is sh
 ## What it keeps
 
 Lessons done, scores and what you type are kept on the device (localStorage, `maps-guide`). Lessons done and scores also go to your own Google Sheet, if you connect one. What you type is never sent.
+
+## When changing it
+
+- **The compass is good to the end of 2029** (`magnet.js`, the World Magnetic Model), then needs the next model's numbers.
+- **Turning lists of LSDs into coordinates stays in the Coordinate Converter.**
+- **Look up which QGIS is the long-term one** on qgis.org's road map before changing the lesson. Its blog posts have been out of date.

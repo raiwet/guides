@@ -42,3 +42,7 @@ It's meant to be fair to every view. If something isn't, that's a mistake to fix
 ## What it keeps
 
 Lessons done, scores and what you type are kept on the device (localStorage, `philosophy-guide`). Lessons done and scores also go to your own Google Sheet, if you connect one. What you type is never sent.
+
+## When changing it
+
+- **It doesn't take sides.** Each view gets the best case its own supporters would make, then the usual worry about it.

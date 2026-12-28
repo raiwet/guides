@@ -51,3 +51,11 @@ The well in the drawings is made up.
 ## What it keeps
 
 Lessons done, scores and what you type are kept on the device (localStorage, `well-site-guide`). Lessons done and scores also go to your own Google Sheet, if you connect one. What you type is never sent.
+
+## When changing it
+
+- **A comma in a number is for thousands** (`1,450`) in its tools, because depths run that high.
+- **Its rules are also in Petroleum Geology's `plays.js`:** change both.
+- **Its shorthand is one list,** used by the tool that writes descriptions and the one that reads them.
+- **Its drawings use the made-up well in `drilling.js`.**
+- **Its pressure tool is for understanding only,** and says so. Safety lessons point to the real courses.
