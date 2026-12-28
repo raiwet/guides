@@ -7,5 +7,5 @@
 .normal { fill: #2b2620; } .flipped { fill: #ffffff; } .magnet-edge { fill: none; stroke: #3a332a; stroke-width: 1; }
 /* The cross-section, and the ages along concordia */
 .edge { stroke: var(--bg); stroke-width: 1; } .dyke { fill: #3a332a; } .small-dot { r: 3px; }
-@media (prefers-color-scheme: dark) { .dyke { fill: #d8cbbd; } }
+@media (prefers-color-scheme: dark) { .dyke { fill: #d8cbbd; } .magnet-edge { stroke: #cfc4b6; } }
 }
