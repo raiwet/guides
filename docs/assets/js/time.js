@@ -32,7 +32,7 @@ const Time = (function () {
 	const EVENTS = [
 		['The Earth forms', 4567, 'Dust and rock around the young Sun clump together. The Moon follows soon after, likely from a huge crash.'],
 		['The oldest crystal known', 4400, 'A zircon from Western Australia, older than any whole rock.'],
-		['The oldest rock known', 4030, 'The Acasta gneiss, in the Northwest Territories.'],
+		['The oldest rock known', 4030, 'The Acasta gneiss, in the Northwest Territories. Rock in northern Quebec may be older, at about 4,160, but that’s still argued over.'],
 		['Life', 3500, 'Mounds built by microbes, called stromatolites. Life may be older still.'],
 		['Oxygen builds up in the air', 2400, 'Microbes had been making it for a long time. Iron rusts out of the sea in banded iron.'],
 		['The Canadian Shield comes together', 1800, 'Older pieces of crust crash together. The mountains that rose across northern Saskatchewan have worn down to their roots.'],

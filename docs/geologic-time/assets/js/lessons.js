@@ -6,8 +6,8 @@
 //   practice, tool       the kinds of problem, and the tool, that go with it
 const Lessons = (function () {
 	const PARTS = [
-		{ title: 'Understanding deep time', lessons: [
-			{ id: 'deep', title: 'How old is old?', about: 'Four and a half billion years, and where we are in it', parts: [
+		{ title: 'Foundations', lessons: [
+			{ id: 'deep', title: 'The scale of deep time', about: 'Four and a half billion years, and where we are in it', parts: [
 				{ text: 'The Earth is about <b>4,567 million years</b> old. Nobody can picture that, so geologists cut it into named pieces, the way we cut a day into hours. That’s the <b>geologic time scale</b>.' },
 				{ text: 'Slide back through it. Each step goes farther than the last, because <b>most of what we know about is recent</b>.' },
 				{ explore: 'zoom', start: { step: 1.8 } },
@@ -21,21 +21,59 @@ const Lessons = (function () {
 				{ heading: 'Writing ages' },
 				{ list: ['<b>Ga:</b> billion years ago. <b>Ma:</b> million. <b>ka:</b> thousand', '<b>Myr:</b> how many million years something <i>took</i>', '1 Ga = 1,000 Ma. 1 Ma = 1,000 ka'] },
 			], check: { ask: 'Which is written properly?', choices: [['The bed is Lower Triassic', true, 'A bed is rock, so it’s Lower.'], ['The bed is 20 Myr old', false, 'Myr is how long something took. An age is Ma.'], ['The fish lived in the Upper Devonian', false, 'It lived in time: the Late Devonian.']] }, practice: ['words', 'units'], tool: 'name' },
-			{ id: 'before', title: 'A chart with no numbers', about: 'How the order was worked out first', parts: [
+			{ id: 'earthage', title: 'How the Earth’s age was found', about: 'From 6,000 years to 4.5 billion', parts: [
+				{ text: 'People have been working out the Earth’s age for centuries. Most of them were careful, and <b>most of them were wrong</b>, because a piece was missing.' },
+				{ explore: 'set_earthage', start: { which: 'Lord Kelvin, 1862' } },
+				{ text: 'The missing piece was <b>radioactivity</b>, found in 1896. It gave rock a clock. By 1913 Arthur Holmes was putting numbers beside the names.' },
+				{ text: 'The Earth keeps melting and burying its own oldest rock, so its age comes from <b>meteorites</b>, which formed at the same time and have been left alone. The first solid bits in them are 4,567 million years old.' },
+			], check: { ask: 'Why don’t we date the Earth from its own oldest rock?', choices: [['The first rocks have all been melted or worn away', true, 'So meteorites stand in for them.'], ['Rock can’t be dated', false, 'It can. The oldest known is about 4,000 to 4,200 million years old.'], ['It would be too expensive', false, 'It isn’t the cost. The rock is gone.']] }, practice: ['earthage'], tool: 'cases' },
+			{ id: 'before', title: 'The chart before dates', about: 'How the order was worked out first', parts: [
 				{ text: 'The names came long before the dates. By the 1840s most of the chart was done, and <b>nobody knew how old any of it was</b>.' },
 				{ text: 'They had two tools. <b>Lower layers are older.</b> And <b>each layer has its own fossils</b>, in the same order everywhere. William Smith saw that while digging canals in England, and mapped the whole country by it in 1815.' },
 				{ text: 'So the names are a jumble. They come from wherever each piece was first studied:' },
 				{ list: ['<b>Places:</b> Devon, Perm in Russia, the Jura Mountains', '<b>Tribes of old Wales:</b> Ordovician, Silurian', '<b>What the rock is:</b> coal for Carboniferous, chalk for Cretaceous', '<b>A count:</b> Triassic, for its three layers'] },
 				{ text: 'And they drew the edges <b>where the fossils changed most</b>. That’s why so many big extinctions sit right at the end of a period.' },
 			], check: { ask: 'Why do big extinctions line up with the edges on the chart?', choices: [['The edges were put where fossils changed most', true, 'And they change most when a lot has just died.'], ['Extinctions happen on a schedule', false, 'They don’t come at even times.'], ['It’s chance', false, 'The edges were picked for that reason.']] }, practice: ['build'], tool: 'chart' },
-			{ id: 'scale', title: 'Shrink it', about: 'All of time in a field, a day or a drive', parts: [
+			{ id: 'relative', title: 'Relative age', about: 'Seven rules for older and younger', parts: [
+				{ text: 'You can put events in order <b>without any numbers</b>. That’s <b>relative age</b>, and it’s what you do on every outcrop and every map.' },
+				{ explore: 'section', start: { step: 6 } },
+				{ text: 'Work it out from the bottom, one step at a time. Ask of each thing: <b>what did it have to have there first?</b>' },
+				{ explore: 'set_principles', start: { which: 'Cross-cutting' } },
+				{ text: 'Do this before you spend money on a date. If the lab’s number disagrees with a clear cross-cutting relation, <b>trust the outcrop</b> and ask what went wrong.' },
+			], check: { ask: 'A dyke cuts beds 1 to 4, and stops at bed 5. When did it form?', choices: [['After bed 4, and before bed 5', true, 'It cuts 4. Bed 5 was laid over its worn-off top.'], ['After bed 5', false, 'Then it could have cut bed 5 too.'], ['Before bed 1', false, 'It can’t cut what isn’t there yet.']] }, practice: ['relative'], tool: 'cases' },
+			{ id: 'unconform', title: 'Unconformities', about: 'Where the time isn’t', parts: [
+				{ text: 'Rock is a poor diary. Mud settles, stops, washes away, and settles again. A surface where a good piece of time is missing is an <b>unconformity</b>.' },
+				{ explore: 'set_gaps', start: { which: 'Nonconformity' } },
+				{ text: 'The missing time is the <b>hiatus</b>. It can be longer than all the time in the rock above and below. In most places on the continents, <b>more time is missing than kept</b>.' },
+				{ text: 'Saskatchewan has great ones: the base of the Athabasca, the base of the Deadwood, the surface under the Mesozoic, and the one under the glacial drift. Uranium, oil and water all gather along them.' },
+			], check: { ask: 'Flat sandstone sits on banded gneiss. What had to happen in between?', choices: [['Kilometres of rock were worn off the gneiss', true, 'Gneiss forms deep down. It had to be brought up to the surface first.'], ['The sandstone turned into gneiss', false, 'Then it wouldn’t be flat sandstone.'], ['Nothing. They formed together', false, 'One forms deep and hot, and the other at the surface.']] }, practice: ['unconform'], tool: 'here' },
+			{ id: 'units', title: 'Rock units and time units', about: 'Why a formation isn’t an age', parts: [
+				{ text: 'You can cut up the same stack of beds in several ways: by rock, by fossils, by magnetism or by time. <b>The lines don’t have to match.</b>' },
+				{ explore: 'set_lithos', start: { which: 'Lithostratigraphic' } },
+				{ text: 'As a sea moves in over the land, its beach moves too. The beach sand becomes one formation. But it’s <b>older where the sea arrived first</b>. A unit like that is <b>diachronous</b>.' },
+				{ text: 'So “top of the Viking” is a change in rock, not a moment. For real time lines, use <b>ash beds, magnetic flips</b> or a good set of fossils.' },
+			], check: { ask: 'Two wells 200 km apart both hit the top of the same sandstone. Is the top the same age in both?', choices: [['Not necessarily. It could differ by a million years or more', true, 'The shoreline moved. The name follows the rock, not the time.'], ['Yes, because it has one name', false, 'The name is for the rock.'], ['No, never', false, 'It might be. An ash bed in both would tell.']] }, practice: ['rockunits'], tool: 'terms' },
+			{ id: 'correlate', title: 'Index fossils', about: 'Which ones tell time, and why', parts: [
+				{ text: 'Every species shows up once and dies out once. So a fossil is a <b>date stamp</b>. The good ones were <b>common, widespread, easy to tell apart, and gone quickly</b>.' },
+				{ explore: 'set_guides', start: { which: 'Conodonts' } },
+				{ text: 'A clam that lived for 200 million years tells you little. A graptolite species that lasted one million, and floated across every ocean, tells you a lot.' },
+				{ text: 'Look out for fossils <b>washed out of older rock</b>, and for bits that <b>fell down a well</b>. The <a href="/guides/fossils/">Fossils Guide</a> has more on each group.' },
+			], check: { ask: 'Which would make the best index fossil?', choices: [['A swimmer found worldwide that lasted a million years', true, 'Widespread and short-lived.'], ['A clam from one bay that lasted a million years', false, 'Short-lived, but it helps only in that bay.'], ['A worldwide shellfish that lasted 200 million years', false, 'It’s everywhere, but it hardly narrows things down.']] }, practice: ['indexes'], tool: 'cases' },
+			{ id: 'zones', title: 'Biozones', about: 'Using several fossils at once', parts: [
+				{ text: 'One species gives a range of time. <b>Two that overlap give a shorter one.</b> Three can be shorter still.' },
+				{ explore: 'overlap', start: { have: 'both' } },
+				{ text: 'Rock marked off like this is a <b>biozone</b>. The chart’s stages were built from them.' },
+				{ explore: 'set_zones', start: { which: 'Concurrent range zone' } },
+				{ text: 'A <b>first appearance</b> in your section may be late, because the animal hadn’t reached you yet, or you didn’t look hard enough. Not finding something is weak evidence.' },
+			], check: { ask: 'Fossil A lived from 100 to 92 Ma, and B from 95 to 85. A bed has both. How old is it?', choices: [['95 to 92 Ma', true, 'It’s the only time both were alive.'], ['100 to 85 Ma', false, 'That’s if you had either one.'], ['About 90 Ma', false, 'A was gone by then.']] }, practice: ['zones'] },
+			{ id: 'scale', title: 'Scale models of time', about: 'All of time in a field, a day or a drive', parts: [
 				{ text: 'A good way to feel big numbers is to shrink them to something you know.' },
 				{ explore: 'scale', start: { as: 'arms' } },
 				{ text: 'The sum is always the same: <b>age ÷ 4,567 × the length</b>. That’s how far back from the end to go.' },
 				{ text: 'Try it for real with a roll of toilet paper. At 200 sheets, each one is about 23 million years. The dinosaurs go on the third-last sheet.' },
 			], check: { ask: 'On a 100 m field, the asteroid that ended the dinosaurs lands about where?', choices: [['1.4 m from the end', true, '66 ÷ 4,567 × 100.'], ['The middle', false, 'That’s 2,280 million years ago.'], ['14 m from the end', false, 'Ten times too far. Check the decimal.']] }, practice: ['scale'], tool: 'shrink' },
 		] },
-		{ title: 'The chart', lessons: [
+		{ title: 'The time scale', lessons: [
 			{ id: 'eons', title: 'The four eons', about: 'And why most of time has so little to say', parts: [
 				{ text: 'The biggest pieces are the <b>eons</b>. Drawn to scale, the one we know best is a thin slice on top.' },
 				{ explore: 'eons', start: { eon: 'Proterozoic' } },
@@ -44,25 +82,25 @@ const Lessons = (function () {
 				{ text: 'The Phanerozoic has three eras: <b>Paleozoic</b> (old life), <b>Mesozoic</b> (middle life) and <b>Cenozoic</b> (new life).' },
 				{ explore: 'periods', start: { era: 'Mesozoic', even: 'scale' } },
 			], check: { ask: 'Which era is known for dinosaurs?', choices: [['Mesozoic', true, 'Triassic, Jurassic and Cretaceous.'], ['Paleozoic', false, 'That’s shellfish, fish and swamps.'], ['Cenozoic', false, 'That’s mammals, after the asteroid.']] }, practice: ['era'], tool: 'chart' },
-			{ id: 'paleozoic', title: 'Old life: the Paleozoic', about: 'Six periods, from trilobites to the worst extinction', parts: [
+			{ id: 'paleozoic', title: 'The Paleozoic', about: 'Old life: six periods, from trilobites to the worst extinction', parts: [
 				{ text: 'It starts with <b>animals showing up nearly everywhere</b>, and ends with nearly all of them dying. In between, life moves onto land.' },
 				{ explore: 'old', start: { name: 'Devonian' } },
 				{ text: 'For half of it, the middle of North America was under warm, shallow sea. Our <b>potash, limestone and much of our oil</b> are from then.' },
 				{ text: 'In North America the Carboniferous is often split in two: the <b>Mississippian</b>, mostly limestone, and the <b>Pennsylvanian</b>, mostly coal swamps.' },
 			], check: { ask: 'Saskatchewan’s potash formed in which period?', choices: [['Devonian', true, 'About 386 million years ago, as a sea dried up.'], ['Permian', false, 'Many of the world’s salts are Permian, but not ours.'], ['Cretaceous', false, 'There was a sea here then too. It left shale.']] }, practice: ['which'], tool: 'chart' },
-			{ id: 'mesozoic', title: 'Middle life: the Mesozoic', about: 'Three periods, and the dinosaurs', parts: [
+			{ id: 'mesozoic', title: 'The Mesozoic', about: 'Middle life: three periods, and the dinosaurs', parts: [
 				{ text: 'It begins with a nearly empty world and one continent. It ends with flowers, birds, a split-up map, and <b>an asteroid</b>.' },
 				{ explore: 'middle', start: { name: 'Triassic' } },
 				{ text: 'The Cretaceous is the longest period since the Cambrian began: 77 million years, <b>longer than all the time since</b>.' },
 				{ text: 'For much of it a sea ran from the Arctic to the Gulf of Mexico, right over Saskatchewan. That’s our grey shale.' },
 			], check: { ask: 'Which order is right, oldest first?', choices: [['Triassic, Jurassic, Cretaceous', true, 'T, J, K on maps.'], ['Jurassic, Triassic, Cretaceous', false, 'The Triassic is first. Think tri, and start.'], ['Cretaceous, Jurassic, Triassic', false, 'That’s youngest first.']] }, practice: ['which'], tool: 'chart' },
-			{ id: 'cenozoic', title: 'New life: the Cenozoic', about: 'Three periods, seven epochs, and a cooling world', parts: [
+			{ id: 'cenozoic', title: 'The Cenozoic', about: 'New life: three periods, seven epochs, and a cooling world', parts: [
 				{ text: 'This is the last 66 million years, so more of its rock is left, and it’s cut up more finely. People often use the <b>epochs</b>.' },
 				{ explore: 'recent', start: { name: 'Paleogene' } },
 				{ list: ['<b>Paleocene:</b> life recovers', '<b>Eocene:</b> hot, with crocodiles in the Arctic', '<b>Oligocene:</b> ice on Antarctica', '<b>Miocene:</b> grass spreads', '<b>Pliocene:</b> cooler, and our relatives walk upright', '<b>Pleistocene:</b> the ice ages', '<b>Holocene:</b> the last 11,700 years. Now'] },
 				{ text: 'Older books call the first five the <b>Tertiary</b>. It isn’t official any more, but you’ll still see it on maps, as T.' },
 			], check: { ask: 'Which epoch are we in?', choices: [['Holocene', true, 'It began 11,700 years ago, as the last cold spell ended.'], ['Pleistocene', false, 'That’s the one before, with the big ice sheets.'], ['Anthropocene', false, 'It was suggested, and turned down in 2024. There’s a lesson on it.']] }, practice: ['which'], tool: 'chart' },
-			{ id: 'remember', title: 'Remembering it', about: 'Twelve names, in order', parts: [
+			{ id: 'remember', title: 'Memorizing the periods', about: 'Twelve names, in order', parts: [
 				{ text: 'You need twelve periods. Learn them <b>in three groups</b>, not as one long list.' },
 				{ list: ['<b>Six:</b> Cambrian, Ordovician, Silurian, Devonian, Carboniferous, Permian', '<b>Three:</b> Triassic, Jurassic, Cretaceous', '<b>Three:</b> Paleogene, Neogene, Quaternary'] },
 				{ text: 'A sentence helps. Take the first letters, C O S D C P, T J C, P N Q: “<b>Cold oysters seldom develop costly pearls. Their juices congeal, probably not quickly.</b>”' },
@@ -71,43 +109,13 @@ const Lessons = (function () {
 				{ heading: 'On maps' },
 				{ text: 'Each has a letter. Some are taken twice, so the odd ones are: <b>K</b> for Cretaceous, from the German for chalk, <b>Є</b> for Cambrian, <b>Pg</b> and <b>N</b> for Paleogene and Neogene.' },
 			], check: { ask: 'What does K-Pg mean?', choices: [['The edge between the Cretaceous and the Paleogene', true, 'The asteroid. Older books say K-T, with T for Tertiary.'], ['The Cambrian and the Permian', false, 'K is Cretaceous. C was already busy.'], ['A kind of rock', false, 'It’s a moment in time, 66 million years ago.']] }, practice: ['next', 'gap'], tool: 'chart' },
-			{ id: 'numbers', title: 'Putting numbers on it', about: 'From an age to a name, and back', parts: [
+			{ id: 'numbers', title: 'From ages to names', about: 'From an age to a name, and back', parts: [
 				{ text: 'With the four numbers you can place almost any age. Say it’s <b>150 million years</b>. That’s between 252 and 66, so it’s Mesozoic. It’s in the middle, so it’s likely <b>Jurassic</b>. It is.' },
 				{ text: 'A few more, rounded, get you nearly everywhere:' },
 				{ list: ['Devonian: about 420 to 360', 'Carboniferous: to 300', 'Triassic: 252 to 200', 'Jurassic: to 143', 'Cretaceous: to 66'] },
 				{ text: 'If an older book says the Cretaceous began 145 million years ago, it isn’t wrong for its day. It’s 143.1 now.' },
 				{ text: 'How long something lasted is just one take away the other: <b>bigger number first</b>.' },
 			], check: { ask: 'An ash is 370 million years old. Where does it go?', choices: [['Devonian', true, 'Between 420 and 359. Near the Three Forks and Bakken.'], ['Jurassic', false, 'That’s 201 to 143.'], ['Permian', false, 'That’s 299 to 252.']] }, practice: ['date', 'edges', 'long'], tool: 'name' },
-		] },
-		{ title: 'How ages are set', lessons: [
-			{ id: 'spikes', title: 'Golden spikes', about: 'One spot on Earth for each edge', parts: [
-				{ text: 'If two people argue about where the Triassic starts, who’s right? To settle it, geologists pick <b>one spot in one cliff</b>, and agree that it starts there. That’s a <b>golden spike</b>.' },
-				{ explore: 'spike', start: { name: 'Cambrian' } },
-				{ text: 'A good one has no gaps, plenty of fossils that spread around the world, something near it that can be dated, and a way for people to visit.' },
-				{ text: 'So <b>the edge is a place in rock, not a number</b>. If a better date comes along, the number changes and the spot doesn’t. About 80 of the 100 or so stages have one so far.' },
-				{ text: 'Two of the twelve are in <b>Newfoundland</b>. Before the Cambrian, there are few fossils to go by, so most edges are just round numbers.' },
-			], check: { ask: 'What’s special about the clay at El Kef, in Tunisia?', choices: [['It’s where the Paleogene starts, by agreement', true, 'It’s full of iridium from the asteroid.'], ['It’s the oldest rock on Earth', false, 'That’s in the Northwest Territories.'], ['It’s the only place the asteroid left anything', false, 'It’s all over the world, Saskatchewan too.']] }, practice: ['spike'], tool: 'spikes' },
-			{ id: 'clocks', title: 'Clocks in rock', about: 'Where the numbers come from', parts: [
-				{ text: 'Some atoms change into others at a <b>steady rate</b> that nothing in nature seems to alter. Measure how much has changed, and you know how long it’s been.' },
-				{ explore: 'decay', start: { clock: 'uranium', halves: 1 } },
-				{ text: 'The best clock is <b>uranium to lead</b>, in tiny crystals of <b>zircon</b>. It holds uranium in and keeps lead out as it grows. And it’s two clocks in one, so it checks itself.' },
-				{ text: 'But fossils are in mud and sand, whose grains are older than the bed. So you look for <b>volcanic ash</b> above and below. The bed is between the two.' },
-				{ list: ['<b>Ash or lava:</b> its real age', '<b>Sand grains:</b> the bed is <i>younger than</i> the youngest grain', '<b>Rock that cuts across:</b> the bed is <i>older than</i> it'] },
-			], check: { ask: 'An ash below a fossil is 78 million years old, and one above it is 76. How old is the fossil?', choices: [['Between 76 and 78 million years', true, 'It’s caught between them.'], ['Exactly 77', false, 'It’s in between, but nothing says it’s in the middle.'], ['You can’t say anything', false, 'You can say a lot. It’s within 2 million years.']] }, practice: ['clock'], tool: 'clocks' },
-			{ id: 'beats', title: 'Magnets, orbit and chemistry', about: 'Three other ways to line rocks up', parts: [
-				{ text: 'The Earth’s magnetism <b>flips</b> now and then: a compass would point south. Rock remembers which way it was, so a stack of beds holds a pattern of thick and thin stripes, like a bar code.' },
-				{ explore: 'magnet', start: { age: 2 } },
-				{ text: 'One stripe tells you little. A run of them, with one fossil or date to get you close, can pin you down.' },
-				{ list: ['<b>Orbit:</b> the Earth’s tilt and path change in beats of about 20, 41, 100 and 405 thousand years. So does climate, and so do some beds. Counting beats is the finest ruler there is', '<b>Chemistry:</b> carbon, strontium and oxygen in sea water drift over time, the same all over the world. A sharp jump makes a good marker'] },
-				{ text: 'These don’t need the same fossils on both sides of the world, or any at all.' },
-			], check: { ask: 'Why can’t one flipped bed be dated by its magnetism alone?', choices: [['It’s flipped hundreds of times', true, 'You need the pattern, and a rough idea of where to look.'], ['Rock can’t hold magnetism', false, 'Lava, and many muds and red beds, do.'], ['It’s only flipped once', false, 'It’s flipped many times in the last 5 million years.']] }, practice: ['beats'], tool: 'clocks' },
-			{ id: 'error', title: 'How sure is it?', about: 'What ± means, and why the chart keeps changing', parts: [
-				{ text: 'A date without its <b>±</b> is only half a date. 66.05 ± 0.1 says: very likely between 65.95 and 66.15.' },
-				{ explore: 'error', start: { pair: 'close' } },
-				{ text: 'So <b>don’t compare the middles. Compare the ranges.</b> A date with more digits isn’t better. A date with a smaller ± is, if nothing else went wrong.' },
-				{ text: 'Things that go wrong: older crystals mixed into an ash, lead leaking out, or a sample from the wrong bed. The ± doesn’t cover those.' },
-				{ text: 'As dates get better the chart moves. The Cambrian has started 570, 545, 541 and now 538.8 million years ago. <b>Nothing in the rock moved.</b> When it matters, say which chart you used.' },
-			], check: { ask: 'Lab one: 100 ± 2 Ma. Lab two: 101.5 ± 1.5 Ma. What do you say?', choices: [['They agree', true, 'The ranges are 98 to 102, and 100 to 103.'], ['Lab two is right, because it’s more exact', false, 'It’s a bit surer. That doesn’t make the other wrong.'], ['One must have made a mistake', false, 'A gap of 1.5 is within what the ± allows.']] }, practice: ['dates'], tool: 'compare' },
 			{ id: 'stages', title: 'Stages', about: 'The smallest pieces, and when you’ll need them', parts: [
 				{ text: 'Under epochs come <b>ages</b>, and their rock, <b>stages</b>. There are about 100 since the Cambrian began, and most last 2 to 15 million years.' },
 				{ explore: 'stages', start: { period: 'Cretaceous' } },
@@ -115,8 +123,288 @@ const Lessons = (function () {
 				{ text: 'For work in Saskatchewan, a few are worth knowing: <b>Givetian</b> (the potash), <b>Famennian and Tournaisian</b> (the Bakken), <b>Albian</b> (the Mannville and Viking), <b>Campanian and Maastrichtian</b> (Belly River to Scotty).' },
 				{ text: 'Most end in <b>-ian</b>, and are named after places. A few in the Cambrian have only a number so far.' },
 			], check: { ask: 'A report calls the Viking “upper Albian”. Which period is that?', choices: [['Cretaceous', true, 'The Albian is the last stage of the Early Cretaceous, 113 to 100.5 million years ago.'], ['Jurassic', false, 'That ended 143 million years ago.'], ['Devonian', false, 'Far too old. That’s the potash.']] }, practice: ['stage'], tool: 'name' },
+			{ id: 'colours', title: 'Map letters and colours', about: 'K, Pg, Є and the rest', parts: [
+				{ text: 'Each period has a <b>letter</b> and a <b>colour</b>. The colours on this guide’s charts are the world’s standard ones.' },
+				{ explore: 'set_colours', start: { which: 'Cretaceous' } },
+				{ text: 'On a map, a code such as <b>Kbp</b> is the period, then the unit: Cretaceous, Bearpaw. Older rock on Shield maps often has <b>A</b> for Archean and <b>P</b> with a small letter for each Proterozoic era.' },
+				{ text: 'Not every map follows the standard. Many North American ones use their own colours. So <b>read the legend first</b>. It lists units youngest at the top.' },
+			], check: { ask: 'A map unit is labelled Kbr. What’s its age?', choices: [['Cretaceous', true, 'K, from the German word for chalk.'], ['Cambrian', false, 'That’s Є.'], ['Carboniferous', false, 'That’s C, or M and ℙ.']] }, practice: ['letters'], tool: 'chart' },
 		] },
-		{ title: 'Applications', lessons: [
+		{ title: 'The Precambrian', lessons: [
+			{ id: 'hadean', title: 'The Hadean', about: '4,567 to 4,031 million years ago', parts: [
+				{ text: 'The first half-billion years left <b>almost no rock</b>. What we know comes from a few crystals, the Moon, and meteorites.' },
+				{ explore: 'set_hadean', start: { which: 'Jack Hills zircons' } },
+				{ text: 'The best guess now: a molten start, then a crust and an ocean sooner than people used to think, perhaps within 200 million years.' },
+				{ text: '<b>Canada has both of the oldest rocks known.</b> The Acasta gneiss, in the Northwest Territories, is about 4,030 million years old, and nobody disputes it. Rock at Nuvvuagittuq, in Quebec, was dated at about 4,160 in 2025.' },
+			], check: { ask: 'How can a crystal be older than any rock?', choices: [['Its rock wore away, and it was buried again in younger rock', true, 'Zircon is tough enough to outlast what it grew in.'], ['It fell from space', false, 'The chemistry of these is from the Earth.'], ['The date must be wrong', false, 'It’s been checked many times, in several labs.']] }, practice: ['hadean'], tool: 'cases' },
+			{ id: 'archean', title: 'The Archean', about: '4,031 to 2,500 million years ago', parts: [
+				{ text: 'The continents’ hearts formed. The seas had life in them, but only microbes, and <b>the air had no oxygen</b>.' },
+				{ explore: 'set_archean', start: { which: 'Greenstone belts' } },
+				{ text: 'The Earth was hotter inside, so its lava was too. How soon plates began to move as they do now is one of geology’s big arguments. Guesses go from over 4,000 to under 1,000 million years ago, with many near 3,000.' },
+				{ text: 'For mining it’s a rich time. Most of the gold at Timmins, Red Lake and Kalgoorlie moved in <b>between about 2,700 and 2,600 million years ago</b>.' },
+			], check: { ask: 'Rounded grains of pyrite in an old river bed tell you what?', choices: [['There was no oxygen in the air', true, 'Pyrite rusts quickly in air like ours.'], ['The river was cold', false, 'It’s about oxygen, not heat.'], ['There’s gold nearby', false, 'Sometimes there is, but the pyrite by itself says something about the air.']] }, practice: ['archean'], tool: 'name' },
+			{ id: 'proterozoic', title: 'The Proterozoic', about: '2,500 to 539 million years ago', parts: [
+				{ text: 'It’s <b>over 40% of all time</b>. Oxygen builds up, continents join and split twice, and life goes from single cells to animals.' },
+				{ explore: 'set_proterozoic', start: { which: 'Oxygen, 2,400 Ma' } },
+				{ text: 'Oxygen changed what rock could form. Iron rusted out of the sea. Red beds appeared. And <b>uranium could now dissolve in water</b> and travel, which is why rich deposits at unconformities are all younger than this.' },
+				{ text: 'Nearly all of what you’d map in northern Saskatchewan was formed or remade between <b>1,900 and 1,500 million years ago</b>.' },
+			], check: { ask: 'Why are there no Athabasca-type uranium deposits in Archean basins?', choices: [['Water without oxygen can’t carry much uranium', true, 'It had to wait for oxygen in the air.'], ['There was no uranium yet', false, 'There was more than there is now, since less had decayed.'], ['There was no sandstone', false, 'There was plenty.']] }, practice: ['proterozoic'], tool: 'chart' },
+			{ id: 'snowball', title: 'Snowball Earth', about: 'Ice in the tropics, twice', parts: [
+				{ text: 'Glacial rock from about 717 to 635 million years ago is found on nearly every continent. Its magnetism says that some of it formed <b>near the equator, at sea level</b>.' },
+				{ explore: 'set_snowball', start: { which: 'Escape' } },
+				{ text: 'Whether the sea froze right over or stayed open near the equator is still argued. <b>The time wasn’t short</b>, though: the first of the two lasted nearly 60 million years.' },
+				{ text: 'Canada has some of the best rock from it, in the <b>Mackenzie Mountains and Yukon</b>. Ash there pinned the start to about 717 million years ago.' },
+			], check: { ask: 'What would you expect right on top of Snowball Earth till?', choices: [['A bed of carbonate rock', true, 'The sea turned hot and full of dissolved carbon as the ice went.'], ['Coal', false, 'There were no land plants yet.'], ['More ice', false, 'It ended fast.']] }, practice: ['snowball'], tool: 'chart' },
+			{ id: 'ediacaran', title: 'The Ediacaran', about: 'The first large life', parts: [
+				{ text: 'After the ice come the first living things you could see without a microscope that <b>may have been animals</b>. The period was added to the chart in 2004, the first new one in over a century.' },
+				{ explore: 'set_ediacaran', start: { which: 'Mistaken Point' } },
+				{ text: 'You can see them at <b>Mistaken Point, Newfoundland</b>, a World Heritage Site, pressed into the top of a bed just as they stood.' },
+				{ text: 'It ends as burrowing animals spread. The marker is a burrow, not a body: <i>Treptichnus pedum</i>, at Fortune Head, on the other side of the same island.' },
+			], check: { ask: 'Why are the Mistaken Point fossils so well dated?', choices: [['They were buried by volcanic ash, which can be dated', true, 'The ash both kept them and timed them.'], ['They’re full of carbon-14', false, 'It would have been gone 500 million years ago.'], ['They have shells', false, 'They were soft.']] }, practice: ['ediacaran'], tool: 'spikes' },
+			{ id: 'shield', title: 'The Canadian Shield’s ages', about: 'One Shield, made of many pieces', parts: [
+				{ text: 'The Shield isn’t one age. It’s <b>old blocks stuck together by younger belts</b>, like paving stones and mortar.' },
+				{ explore: 'set_shield', start: { which: 'Trans-Hudson' } },
+				{ text: 'The dates come almost entirely from <b>zircon</b>. Before that, people used mica, which gives when the rock last cooled, so the whole Shield looked younger than it is.' },
+				{ text: 'The Shield doesn’t stop where the map does. It carries on <b>under all of the Prairies</b>. Drill cores that reach it near Regina are mostly Trans-Hudson and older.' },
+			], check: { ask: 'La Ronge’s rocks belong to which part of the Shield?', choices: [['The Trans-Hudson, about 1,900 to 1,800 Ma', true, 'Volcanic islands, caught as an ocean closed.'], ['The Superior, about 2,700 Ma', false, 'That’s Ontario and Quebec, and eastern Manitoba.'], ['The Grenville, about 1,100 Ma', false, 'That’s far to the southeast.']] }, practice: ['shield'], tool: 'here' },
+		] },
+		{ title: 'The Paleozoic, period by period', lessons: [
+			{ id: 'cambrian', title: 'The Cambrian', about: '538.8 to 486.9 million years ago', parts: [
+				{ text: 'It’s known for the <b>Cambrian explosion</b>: most of the main groups of animals show up as fossils within about 20 million years.' },
+				{ explore: 'set_cambrian', start: { which: 'Life' } },
+				{ text: 'Why then? More oxygen, new ways to eat each other, and hard parts that fossilize well. Probably <b>all of them</b>. Animals had been around for tens of millions of years already.' },
+				{ explore: 'stages', start: { period: 'Cambrian' } },
+				{ text: 'It has two stages with only numbers left at the bottom of this list, and people are still picking spots for them. One more, at the top, was voted for in early 2026. Canada’s <b>Burgess Shale</b>, about 508 million years old, shows what the soft animals looked like.' },
+			], check: { ask: 'What does the Cambrian explosion mean?', choices: [['Most main animal groups appear as fossils in a short time', true, 'About 20 million years, which is short here.'], ['A huge volcano', false, 'It’s only a name for how fast life changed.'], ['Life began', false, 'Life was about 3,000 million years old by then.']] }, practice: ['cambrian'], tool: 'chart' },
+			{ id: 'ordovician', title: 'The Ordovician', about: '486.9 to 443.1 million years ago', parts: [
+				{ text: 'Life fills the sea. The number of kinds of animals <b>goes up at least three times</b>, the largest rise there’s been.' },
+				{ explore: 'set_ordovician', start: { which: 'Life' } },
+				{ text: 'A sea covered most of North America. You can see its floor in the walls of buildings: <b>Tyndall Stone</b>, from Manitoba, is mottled Ordovician limestone full of fossils.' },
+				{ explore: 'stages', start: { period: 'Ordovician' } },
+				{ text: 'The last stage, the <b>Hirnantian</b>, is only about 2 million years long. It’s there because so much happened in it: ice, and the second-worst extinction.' },
+			], check: { ask: 'What ended the Ordovician?', choices: [['A short, sharp ice age', true, 'The sea dropped, then rose again, and most species couldn’t cope with either.'], ['An asteroid in Mexico', false, 'That was 380 million years later.'], ['Eruptions in Siberia', false, 'That ended the Permian.']] }, practice: ['ordovician'], tool: 'chart' },
+			{ id: 'silurian', title: 'The Silurian', about: '443.1 to 419.6 million years ago', parts: [
+				{ text: 'The shortest period of the Paleozoic, at <b>under 24 million years</b>. Life recovers, and starts to move onto land.' },
+				{ explore: 'set_silurian', start: { which: 'On land' } },
+				{ text: 'It has a short list of stages, and they’re very well split up. <b>Graptolites</b>, which floated everywhere and changed fast, give zones of well under a million years.' },
+				{ explore: 'stages', start: { period: 'Silurian' } },
+				{ text: 'In Ontario its hard dolostone holds up the <b>Niagara Escarpment</b>, and salt from its drying seas is mined under Windsor and Goderich.' },
+			], check: { ask: 'What’s the best fossil for telling time in Silurian black shale?', choices: [['Graptolites', true, 'They floated over deep water, where black shale forms.'], ['Dinosaurs', false, 'They’re 190 million years later.'], ['Ferns', false, 'Land plants were only just starting.']] }, practice: ['silurian'], tool: 'chart' },
+			{ id: 'devonian', title: 'The Devonian', about: '419.6 to 358.9 million years ago', parts: [
+				{ text: 'Fish fill the seas, trees cover the land, and by the end <b>something with four limbs</b> is at the water’s edge.' },
+				{ explore: 'set_devonian', start: { which: 'In Saskatchewan' } },
+				{ text: 'This is the period to know for Saskatchewan. The sea was cut off behind a reef in northern Alberta, and dried. It left <b>the world’s largest potash beds</b>.' },
+				{ explore: 'stages', start: { period: 'Devonian' } },
+				{ text: 'Learn three stages. The <b>Givetian</b> has the potash. The <b>Frasnian</b> has Alberta’s oil reefs, and ends with a great extinction. The <b>Famennian</b> takes you up into the Bakken.' },
+			], check: { ask: 'Which stage is Saskatchewan’s potash?', choices: [['Givetian', true, 'About 388 to 382 million years ago.'], ['Famennian', false, 'That’s the Three Forks and lower Bakken.'], ['Albian', false, 'That’s Cretaceous.']] }, practice: ['devonian'], tool: 'chart' },
+			{ id: 'carboniferous', title: 'The Carboniferous', about: '358.9 to 298.9 million years ago', parts: [
+				{ text: 'Named for coal. In North America it’s two: the <b>Mississippian</b>, when limestone was laid down, and the <b>Pennsylvanian</b>, with coal swamps.' },
+				{ explore: 'set_carboniferous', start: { which: 'Climate' } },
+				{ text: 'Ice came and went in the south, so the sea went up and down. In the east that left <b>the same few beds over and over</b>: sand, shale, coal, limestone.' },
+				{ explore: 'stages', start: { period: 'Carboniferous' } },
+				{ text: 'At <b>Joggins, Nova Scotia</b>, tree trunks still stand where they were buried, some with small reptiles inside. They’re the oldest reptiles known for certain.' },
+			], check: { ask: 'Weyburn’s oil is in rock from which part of the Carboniferous?', choices: [['The Mississippian', true, 'The Madison limestone, about 350 to 340 million years old.'], ['The Pennsylvanian', false, 'We have no rock from then.'], ['Neither. It’s Cretaceous', false, 'The heavy oil at Lloydminster is.']] }, practice: ['carboniferous'], tool: 'chart' },
+			{ id: 'permian', title: 'The Permian', about: '298.9 to 251.9 million years ago', parts: [
+				{ text: 'One continent, one ocean, and <b>the worst day life has had</b>, though it took about 60,000 years.' },
+				{ explore: 'set_permian', start: { which: 'How it ends' } },
+				{ text: 'The dates are what solved it. Ash beds at Meishan, in China, and lava in Siberia were dated in the same lab. <b>The lava came just before the extinction</b>, and kept going through it.' },
+				{ explore: 'stages', start: { period: 'Permian' } },
+				{ text: 'It’s the best case there is of a cause found through dating. Before about 1995, the ± on each was millions of years wide, and nobody could say which came first.' },
+			], check: { ask: 'How do we know the Siberian eruptions fit the extinction?', choices: [['Both were dated to within tens of thousands of years', true, 'And the eruptions started first.'], ['The lava has fossils in it', false, 'Lava rarely does.'], ['Someone guessed, and it stuck', false, 'It was a guess once. Then came the dates.']] }, practice: ['permian'], tool: 'chart' },
+		] },
+		{ title: 'The Mesozoic and Cenozoic, period by period', lessons: [
+			{ id: 'triassic', title: 'The Triassic', about: '251.9 to 201.4 million years ago', parts: [
+				{ text: 'Life starts over in an empty world. By its end, <b>dinosaurs, mammals, turtles and crocodiles</b> have all appeared.' },
+				{ explore: 'set_triassic', start: { which: 'Dinosaurs' } },
+				{ text: 'Its stages are very uneven. The <b>Norian</b> is over 20 million years long, and the first two are only about 5 million together. A short stage usually means lots happened, or lots is known.' },
+				{ explore: 'stages', start: { period: 'Triassic' } },
+				{ text: 'In 2026 two of its edges were <b>given new ages</b>, one of them almost a million years older. Nothing else about them changed.' },
+			], check: { ask: 'Why might the Norian be so long?', choices: [['Few fossils that spread worldwide mark a place to split it', true, 'Stages are cut where there’s something to cut by.'], ['Time ran slower', false, 'It doesn’t.'], ['It’s a mistake', false, 'It’s well dated, just hard to divide.']] }, practice: ['triassic'], tool: 'chart' },
+			{ id: 'jurassic', title: 'The Jurassic', about: '201.4 to 143.1 million years ago', parts: [
+				{ text: 'Named for the Jura Mountains. It’s the time of long-necked giants, and of <b>ammonites</b>, which split it into about 80 zones.' },
+				{ explore: 'set_jurassic', start: { which: 'How it ends' } },
+				{ text: 'This is when <b>British Columbia was put together</b>. Chains of islands ran into the edge of North America, and the first folds of the Rockies followed.' },
+				{ explore: 'stages', start: { period: 'Jurassic' } },
+				{ text: 'Its end is a puzzle. Nothing dramatic happened, so <b>there’s no agreed edge</b>. In 2025 to 2026 the working group chose to move it a little lower than before. It still needs a place, a golden spike and more votes.' },
+			], check: { ask: 'Why has the Jurassic–Cretaceous edge been so hard to set?', choices: [['No sharp, worldwide change to mark it', true, 'And warm and cold seas had different fossils.'], ['There’s no rock from then', false, 'There’s plenty.'], ['Nobody has tried', false, 'People have tried for over 50 years.']] }, practice: ['jurassic'], tool: 'chart' },
+			{ id: 'cretaceous', title: 'The Cretaceous', about: '143.1 to 66 million years ago', parts: [
+				{ text: 'At <b>77 million years</b>, the longest period since the Cambrian began. Nearly all the bedrock that people in southern Saskatchewan stand on is from it.' },
+				{ explore: 'set_cretaceous', start: { which: 'In Saskatchewan' } },
+				{ text: 'The magnetic field <b>didn’t flip for almost 40 million years</b> in the middle. That takes away one good way to tell time, so ash beds and ammonites do the work.' },
+				{ explore: 'stages', start: { period: 'Cretaceous' } },
+				{ text: 'For this province, go up the list. <b>Aptian and Albian:</b> Mannville, then Viking. <b>Cenomanian to Santonian:</b> the Colorado shales. <b>Campanian:</b> Judith River and most of the Bearpaw. <b>Maastrichtian:</b> up to Scotty.' },
+			], check: { ask: 'Why can’t magnetism split up the middle of the Cretaceous?', choices: [['The field didn’t flip for almost 40 million years', true, 'With no flips, there’s no bar code.'], ['Shale can’t hold magnetism', false, 'Much of it can.'], ['It flipped too often', false, 'It’s the other way around.']] }, practice: ['cretaceous'], tool: 'chart' },
+			{ id: 'paleogene', title: 'The Paleogene', about: '66 to 23 million years ago', parts: [
+				{ text: 'Mammals take over, and the world goes from <b>its hottest in 100 million years to ice on Antarctica</b>.' },
+				{ explore: 'set_paleogene', start: { which: 'Hot spell, 56 Ma' } },
+				{ text: 'The hot spell at 56 million years is studied closely because carbon went into the air <b>quickly</b>. Even so, it went in several times slower than it’s going in now.' },
+				{ explore: 'stages', start: { period: 'Paleogene' } },
+				{ text: 'Canada’s High Arctic has forest from this time: <b>tree stumps on Axel Heiberg Island</b>, about 45 million years old, are still wood, and will burn.' },
+			], check: { ask: 'Which climate goes with the end of the Eocene?', choices: [['Ice growing on Antarctica', true, 'About 34 million years ago.'], ['The hottest of all', false, 'That was near its beginning.'], ['Ice over Canada', false, 'Not until under 3 million years ago.']] }, practice: ['paleogene'], tool: 'chart' },
+			{ id: 'neogene', title: 'The Neogene', about: '23 to 2.6 million years ago', parts: [
+				{ text: 'The world as we know it takes shape: <b>grassland, grazing animals and cooler air</b>.' },
+				{ explore: 'set_neogene', start: { which: 'Climate' } },
+				{ text: 'From here on, the ages come mostly from <b>counting the Earth’s orbit</b> in sea-floor mud. They’re good to about 20,000 years or better.' },
+				{ explore: 'stages', start: { period: 'Neogene' } },
+				{ text: 'Its stages are mostly named for <b>Italy</b>, where the sea floor was lifted up with hardly any gaps. The <b>Messinian</b> is when the Mediterranean mostly dried, and left salt up to 2 or 3 km thick.' },
+			], check: { ask: 'How are most edges in the Neogene dated so well?', choices: [['By matching beds to the Earth’s orbit', true, 'Each beat is known from astronomy.'], ['By carbon-14', false, 'It only reaches 50,000 years.'], ['By tree rings', false, 'Those reach about 14,000.']] }, practice: ['neogene'], tool: 'chart' },
+			{ id: 'quaternary', title: 'The Quaternary', about: '2.6 million years ago to now', parts: [
+				{ text: 'The ice ages, and us. It’s <b>less than a thousandth</b> of all time, but it left nearly every landform and soil in Saskatchewan.' },
+				{ explore: 'set_quaternary', start: { which: 'Ice ages' } },
+				{ text: 'It’s split up by climate more than by fossils. Oxygen in tiny shells gives <b>numbered stages</b>: 1 is now, 2 the last big ice, 5 the last warm spell like ours. Odd is warm, and even is cold.' },
+				{ explore: 'stages', start: { period: 'Quaternary' } },
+				{ text: 'The Holocene has three ages of its own since 2018. Its golden spikes are in <b>ice cores from Greenland</b> and a <b>cave in India</b>. For how the ice shaped the land, see the <a href="/guides/geomorphology/">Geomorphology Guide</a>.' },
+			], check: { ask: 'Marine isotope stage 6 was what?', choices: [['A cold spell, with big ice sheets', true, 'Even numbers are cold.'], ['A warm spell', false, 'Odd numbers are warm.'], ['A period', false, 'It’s a small piece of the Pleistocene.']] }, practice: ['quaternary'], tool: 'chart' },
+		] },
+		{ title: 'Radiometric dating', lessons: [
+			{ id: 'clocks', title: 'Radiometric dating', about: 'Where the numbers come from', parts: [
+				{ text: 'Some atoms change into others at a <b>steady rate</b> that nothing in nature seems to alter. Measure how much has changed, and you know how long it’s been.' },
+				{ explore: 'decay', start: { clock: 'uranium', halves: 1 } },
+				{ text: 'The best clock is <b>uranium to lead</b>, in tiny crystals of <b>zircon</b>. It holds uranium in and keeps lead out as it grows. And it’s two clocks in one, so it checks itself.' },
+				{ text: 'But fossils are in mud and sand, whose grains are older than the bed. So you look for <b>volcanic ash</b> above and below. The bed is between the two.' },
+				{ list: ['<b>Ash or lava:</b> its real age', '<b>Sand grains:</b> the bed is <i>younger than</i> the youngest grain', '<b>Rock that cuts across:</b> the bed is <i>older than</i> it'] },
+			], check: { ask: 'An ash below a fossil is 78 million years old, and one above it is 76. How old is the fossil?', choices: [['Between 76 and 78 million years', true, 'It’s caught between them.'], ['Exactly 77', false, 'It’s in between, but nothing says it’s in the middle.'], ['You can’t say anything', false, 'You can say a lot. It’s within 2 million years.']] }, practice: ['clock'], tool: 'clocks' },
+			{ id: 'choose', title: 'Choosing a dating method', about: 'Seven clocks, and what each is for', parts: [
+				{ text: 'Each clock works on certain minerals, over a certain span of time. <b>Pick by the mineral you have and the event you want.</b>' },
+				{ explore: 'set_clocks', start: { which: 'Uranium–lead' } },
+				{ text: 'A clock is best when a <b>fair share of its atoms has changed</b>. Too little, and there’s nothing to measure. Too much, and nothing’s left to measure it by.' },
+				{ text: 'The decay itself is as steady as anything known. It’s been checked against tree rings, orbits, other clocks, and stars that exploded long ago.' },
+			], check: { ask: 'You want the age of a gold-bearing granite, about 1,850 Ma. What should you date first?', choices: [['Zircon, by uranium and lead', true, 'It’s the most exact, and tells when the magma froze.'], ['Carbon-14 in the quartz', false, 'Quartz has no carbon, and it would be long gone.'], ['Sand grains from the river beside it', false, 'They could be from anywhere upstream.']] }, practice: ['choose'], tool: 'clocks' },
+			{ id: 'halflife', title: 'Half-lives', about: 'The sum behind every date', parts: [
+				{ text: 'In one <b>half-life</b>, half of the old atoms change. In the next, half of what’s left. It never quite reaches zero.' },
+				{ explore: 'decay', start: { clock: 'potassium', halves: 1 } },
+				{ text: 'You measure <b>new atoms ÷ old atoms</b>. At one half-life it’s 1. At two it’s 3, since a quarter is left and three-quarters have changed. At three it’s 7.' },
+				{ text: 'In full: <b>age = half-life ÷ 0.693 × ln(1 + new ÷ old)</b>. Three things have to hold: you know how much of the new kind was there at the start, nothing got in or out, and the half-life is right.' },
+				{ text: 'The <a href="/guides/geology/">Geology Guide</a> has a tool that does the sum for one mineral.' },
+			], check: { ask: 'A mineral has 3 new atoms for each old one. How many half-lives have gone by?', choices: [['Two', true, 'A quarter is left: 1 of 4.'], ['Three', false, 'Then it would be 7 new for each old one.'], ['One', false, 'Then it would be 1 to 1.']] }, practice: ['halflife'], tool: 'clocks' },
+			{ id: 'concordia', title: 'Uranium–lead and concordia', about: 'Two clocks that check each other', parts: [
+				{ text: 'Uranium-238 and uranium-235 both turn into lead, at different speeds. Plot one against the other, and every honest age falls on one curve: <b>concordia</b>.' },
+				{ explore: 'concord', start: { made: 1850, lost: 0 } },
+				{ text: 'If a crystal leaks lead, its point <b>slides off the curve</b> in a straight line toward the time it leaked. A few grains with different amounts of leaking make a line. It crosses the curve at <b>the age it formed</b>, and at <b>the age it was disturbed</b>.' },
+				{ text: 'A point off the curve is <b>discordant</b>. Under about 5 to 10% off is usually accepted, for spot dates. Labs now soak zircon in strong acid first, which eats away the leaky parts.' },
+			], check: { ask: 'Zircons make a line that crosses concordia at 1,850 and at 0 million years. What’s the story?', choices: [['They formed at 1,850, and lost lead recently', true, 'Weathering does this.'], ['They formed today', false, 'Then they’d all be at zero.'], ['They’re 925 million years old', false, 'An average of the two means nothing.']] }, practice: ['concordia'], tool: 'concordia' },
+			{ id: 'argon', title: 'Argon dating', about: 'A gas that leaks until the rock cools', parts: [
+				{ text: 'Potassium is in mica, feldspar and most lava. A little of it is radioactive, and some of that turns into <b>argon</b>, a gas. When rock is hot, the gas gets out. <b>Cool it, and the clock starts.</b>' },
+				{ list: ['<b>Potassium–argon:</b> the first kind. Two samples, two measurements, and no way to see a leak', '<b>Argon–argon:</b> now the usual kind. A reactor turns some potassium into argon-39, so one gas measurement does both', '<b>Step heating:</b> heat it bit by bit. If every step gives the same age, that’s a <b>plateau</b>, and you can trust it'] },
+				{ text: 'It works on lava as young as a few thousand years. The eruption that buried Pompeii in the year 79 was dated this way in 1997, and came out <b>within ten years</b>.' },
+				{ text: 'The trap is <b>argon that was there already</b>, from deep fluids or old crystals. It makes the rock look too old.' },
+			], check: { ask: 'A schist formed at 1,850 million years, but its biotite gives 1,770 by argon. What does that mean?', choices: [['It didn’t cool below about 300 °C until 1,770', true, 'So you’ve timed the mountains coming up.'], ['One date is wrong', false, 'They time different things.'], ['The schist is 1,810', false, 'Don’t average two different events.']] }, practice: ['argon'], tool: 'clocks' },
+			{ id: 'isochron', title: 'Isochrons', about: 'An age from the slope of a line', parts: [
+				{ text: 'What if some of the new kind of atom was there from the start? <b>Measure several minerals or samples</b> from the same rock. They began with the same mix, but with different amounts of the old kind.' },
+				{ explore: 'isochron', start: { at: 1800 } },
+				{ text: 'With time, those with more rubidium gain more strontium. So the points <b>tilt up together</b>, on a line that gets steeper with age. Where it meets the side is what they started with.' },
+				{ text: 'If they don’t make a line, they didn’t start together, or something got in. That’s useful to know too. The same trick works for samarium–neodymium and rhenium–osmium.' },
+			], check: { ask: 'Two isochrons, same method. One is steeper. What does that say?', choices: [['That rock is older', true, 'The slope is the age.'], ['It has more strontium', false, 'More of it moves the points, not the slope.'], ['It’s a better date', false, 'How well points fit the line tells you that.']] }, practice: ['isochron'], tool: 'isochron' },
+			{ id: 'closure', title: 'What a date means', about: 'Closure temperature', parts: [
+				{ text: 'A clock starts when a mineral gets <b>cool enough to hold on to what decay makes</b>. That’s its closure temperature. So one rock can have five right ages.' },
+				{ explore: 'cooling', start: { rate: 5 } },
+				{ text: 'Line them up, and you get a <b>cooling history</b>: how fast mountains rose and wore down. Low-heat clocks, such as fission tracks, also tell oil geologists how hot a basin got.' },
+				{ explore: 'set_meaning', start: { which: 'Mica in schist' } },
+				{ text: 'So when you read a date, ask three things: <b>which mineral, which method, and which event</b>.' },
+			], check: { ask: 'Zircon in a granite gives 100 Ma, and its biotite gives 60 by argon. What happened?', choices: [['It froze at 100 and cooled slowly, or was heated again', true, 'It got below about 320 °C at 60.'], ['The lab made a mistake', false, 'It’s a normal result.'], ['It’s two granites', false, 'One rock can hold many clocks.']] }, practice: ['closure'], tool: 'clocks' },
+			{ id: 'carbon', title: 'Carbon-14 and other young clocks', about: 'The last 50,000 years, and a bit more', parts: [
+				{ text: 'Cosmic rays make <b>carbon-14</b> in the air. Living things take it in. When they die, it fades by half every 5,700 years. After about 50,000, there’s too little to measure.' },
+				{ explore: 'fresh', start: { years: 30, share: 0 } },
+				{ text: 'The amount in the air has changed over time, so a raw age has to be <b>calibrated</b> against tree rings, lake layers and cave rock. “BP” means before 1950. A <b>cal</b> beside it means it’s been corrected.' },
+				{ list: ['<b>Dead carbon:</b> shells from hard water can look 500 to 2,000 years too old. That’s common on the Prairies', '<b>Older than 50,000?</b> Try luminescence, for sand and silt, or cosmic-ray dating, for boulders', '<b>Uranium–thorium:</b> coral and cave rock, to about 600,000 years'] },
+			], check: { ask: 'A lab reports “over 45,000 BP” for wood under till. What does that tell you?', choices: [['It’s too old for this method. It could be 50,000 or 5 million', true, 'Try another way, such as luminescence.'], ['It’s 45,000 years old', false, 'It’s at least that.'], ['It’s from the Holocene', false, 'That’s only 11,700 years.']] }, practice: ['carbon'], tool: 'carbon' },
+			{ id: 'sand', title: 'Dating sediment', about: 'Mud and sand have no clock of their own', parts: [
+				{ text: 'Sand is made of bits of older rock. So how do we know how old a bed is? <b>From whatever else is there.</b>' },
+				{ explore: 'set_sediment', start: { which: 'Ash beds' } },
+				{ heading: 'What sand grains can tell you' },
+				{ text: 'Date a hundred zircons from one sandstone, and you get a picture of the land that fed it.' },
+				{ explore: 'grains', start: { bed: 'athabasca' } },
+				{ text: 'The <b>youngest few grains</b> set a limit: the bed is younger than that. Use at least three that agree. One young grain could have leaked lead, or come off someone’s sleeve.' },
+			], check: { ask: 'The three youngest zircons in a sandstone are 105 Ma. The bed is…', choices: [['105 million years old, or younger', true, 'It can’t be older than what it’s made of.'], ['105 million years old, or older', false, 'The grains had to be there first.'], ['Exactly 105 million', false, 'Only if a volcano was dropping them in as it formed.']] }, practice: ['sand'], tool: 'grains' },
+			{ id: 'average', title: 'Combining dates', about: 'When an average helps, and when it lies', parts: [
+				{ text: 'Date twenty crystals from one ash, and average them. The ± gets smaller: <b>with four times the dates, it’s half as wide</b>.' },
+				{ explore: 'average', start: { count: 9 } },
+				{ text: 'But only if they’re <b>all timing the same thing</b>. The <b>MSWD</b> checks it. It compares the scatter with what the ± would explain. Near 1 is good. Well above 1, and some crystals are older, or have leaked.' },
+				{ text: 'Then don’t just average. Look at which ones are off. In ash, the <b>youngest group</b> is often nearest to the eruption, because crystals can sit in magma for 100,000 years or more.' },
+				{ text: 'And averaging does nothing for a mistake that’s in <b>all</b> of them, such as a standard that’s off.' },
+			], check: { ask: 'Ten zircons give a weighted mean of 75.2 ± 0.1 Ma, with an MSWD of 9. Is it a good date?', choices: [['No. They scatter far more than they should', true, 'There are probably several ages in there.'], ['Yes. ±0.1 is excellent', false, 'The ± means nothing if they aren’t all one age.'], ['Yes. A bigger MSWD is better', false, 'It should be near 1.']] }, practice: ['average'], tool: 'average' },
+			{ id: 'error', title: 'Uncertainty', about: 'What ± means, and why the chart keeps changing', parts: [
+				{ text: 'A date without its <b>±</b> is only half a date. 66.05 ± 0.1 says: very likely between 65.95 and 66.15.' },
+				{ explore: 'error', start: { pair: 'close' } },
+				{ text: 'So <b>don’t compare the middles. Compare the ranges.</b> A date with more digits isn’t better. A date with a smaller ± is, if nothing else went wrong.' },
+				{ text: 'Things that go wrong: older crystals mixed into an ash, lead leaking out, or a sample from the wrong bed. The ± doesn’t cover those.' },
+				{ text: 'As dates get better the chart moves. The Cambrian has started 570, 545, 541 and now 538.8 million years ago. <b>Nothing in the rock moved.</b> When it matters, say which chart you used.' },
+			], check: { ask: 'Lab one: 100 ± 2 Ma. Lab two: 101.5 ± 1.5 Ma. What do you say?', choices: [['They agree', true, 'The ranges are 98 to 102, and 100 to 103.'], ['Lab two is right, because it’s more exact', false, 'It’s a bit surer. That doesn’t make the other wrong.'], ['One must have made a mistake', false, 'A gap of 1.5 is within what the ± allows.']] }, practice: ['dates'], tool: 'compare' },
+			{ id: 'wrong', title: 'When dates go wrong', about: 'Too old, too young, or the wrong thing', parts: [
+				{ text: 'Most bad dates aren’t lab errors. The machine measured the sample well, and <b>the sample wasn’t what you thought</b>.' },
+				{ explore: 'set_wrong', start: { which: 'Old crystals mixed in' } },
+				{ text: 'The ± in a paper only covers <b>chance</b>, and sometimes the lab’s standards. It never covers the wrong bed.' },
+				{ text: 'The famous case is an ash in Kenya. It was dated to 2.6 million years, but <b>fossil pigs</b> in it matched ones about 1.9 million years old. Ten years of argument later, the pigs won.' },
+			], check: { ask: 'A date disagrees with good fossils and clear field relations. What do you do first?', choices: [['Ask what the sample was, and what the mineral was timing', true, 'Then redate it, a different way if you can.'], ['Throw out the fossils', false, 'They were right in Kenya.'], ['Average the two', false, 'One of them is telling you something else.']] }, practice: ['wrong'], tool: 'compare' },
+		] },
+		{ title: 'Other ways to tell time', lessons: [
+			{ id: 'beats', title: 'Magnetism, orbits and chemistry', about: 'Three other ways to line rocks up', parts: [
+				{ text: 'The Earth’s magnetism <b>flips</b> now and then: a compass would point south. Rock remembers which way it was, so a stack of beds holds a pattern of thick and thin stripes, like a bar code.' },
+				{ explore: 'magnet', start: { age: 2 } },
+				{ text: 'One stripe tells you little. A run of them, with one fossil or date to get you close, can pin you down.' },
+				{ list: ['<b>Orbit:</b> the Earth’s tilt and path change in beats of about 20, 41, 100 and 405 thousand years. So does climate, and so do some beds. Counting beats is the finest ruler there is', '<b>Chemistry:</b> carbon, strontium and oxygen in sea water drift over time, the same all over the world. A sharp jump makes a good marker'] },
+				{ text: 'These don’t need the same fossils on both sides of the world, or any at all.' },
+			], check: { ask: 'Why can’t one flipped bed be dated by its magnetism alone?', choices: [['It’s flipped hundreds of times', true, 'You need the pattern, and a rough idea of where to look.'], ['Rock can’t hold magnetism', false, 'Lava, and many muds and red beds, do.'], ['It’s only flipped once', false, 'It’s flipped many times in the last 5 million years.']] }, practice: ['beats'], tool: 'clocks' },
+			{ id: 'flips', title: 'Magnetic polarity', about: 'Matching a bar code', parts: [
+				{ text: 'The field has flipped <b>hundreds of times</b>. A flip takes a few thousand years, and it’s the same moment everywhere on Earth. No fossil can do that.' },
+				{ explore: 'magnet', start: { age: 1 } },
+				{ text: 'The long pieces of the last 5 million years are named for people: <b>Brunhes, Matuyama, Gauss, Gilbert</b>. The short ones are named for places, such as <b>Olduvai</b>.' },
+				{ explore: 'set_magneto', start: { which: 'Match' } },
+				{ text: 'The sea floor keeps the same record as stripes, back to about 180 million years. That’s how we know the pattern so well, and how plate motion was proved.' },
+			], check: { ask: 'Your section reads normal, flipped, normal, and fossils say it’s under 1.5 million years old. Which short piece is likely the lower normal one?', choices: [['The Jaramillo, about 1 million years ago', true, 'Brunhes on top, then Matuyama, with Jaramillo inside it.'], ['The Gauss', false, 'That’s over 2.6 million.'], ['You can’t say anything', false, 'With the fossils, there’s only one good fit.']] }, practice: ['flips'], tool: 'polarity' },
+			{ id: 'orbits', title: 'Orbital cycles', about: 'Telling time by the Earth’s wobble', parts: [
+				{ text: 'The Earth’s path stretches, its tilt nods, and its axis wobbles, each at its own pace. Together they shift sunlight around, and <b>climate follows</b>. These are Milankovitch cycles.' },
+				{ explore: 'orbits', start: { which: 'all' } },
+				{ text: 'If beds come in <b>bundles of about five</b>, that’s a strong hint: about five wobbles of 21,000 years fit in each 100,000-year stretch.' },
+				{ text: 'The orbit can be worked out from physics back to about 50 million years. Before that, only the <b>405,000-year beat</b> can be trusted. It’s been steady for at least 200 million years.' },
+				{ text: 'The tool for finding beats in a log is in the <a href="/guides/sequence-stratigraphy/">Sequence Stratigraphy Guide</a>.' },
+			], check: { ask: 'A cliff has 40 limestone–marl pairs in bundles of five. Roughly how much time is it?', choices: [['About 800,000 years', true, '40 wobbles of about 21,000, or 8 bundles of 100,000.'], ['40 years', false, 'That’s if each were one year.'], ['40 million years', false, 'That’s if each were a million.']] }, practice: ['orbits'], tool: 'depth' },
+			{ id: 'chemistry', title: 'Chemical signals', about: 'Reading the old sea', parts: [
+				{ text: 'The sea mixes in about a thousand years. So when its chemistry shifts, <b>the whole world’s limestone records it at once</b>.' },
+				{ explore: 'set_chemistry', start: { which: 'Carbon' } },
+				{ explore: 'seawater', start: { at: 66 } },
+				{ text: 'Where the strontium curve is steep, one shell can be dated to within a million years. Where it’s flat, or bends back, one value fits <b>several ages</b>. So you need to know roughly where you are first.' },
+				{ text: 'Buried rock can swap atoms with later water. Labs check that a shell is <b>still its first mineral</b> before trusting it.' },
+			], check: { ask: 'Why is strontium in shells most useful for the last 40 million years?', choices: [['It’s climbed steadily, so each value fits one age', true, 'No bends to confuse things.'], ['There was none before that', false, 'There was. The curve just goes up and down.'], ['Older shells are all gone', false, 'Some are fine, back to the Cambrian.']] }, practice: ['chemistry'], tool: 'terms' },
+			{ id: 'yearly', title: 'Counting years', about: 'Rings, layers and ice', parts: [
+				{ text: 'Some things grow a <b>layer a year</b>. Count them, and you have a calendar with no ± for the half-life, only for miscounting.' },
+				{ explore: 'set_yearly', start: { which: 'Varves' } },
+				{ text: 'They set the other clocks. Tree rings of known age are dated by carbon-14, and the difference is the correction everyone uses.' },
+				{ text: '<b>Volcanic ash</b> ties them together. The eruption that made Crater Lake, in Oregon, about 7,600 years ago, left ash in Greenland’s ice, and in lakes and soil across <b>Alberta and southern Saskatchewan</b>.' },
+			], check: { ask: 'White ash is in a Prairie slough core, and its chemistry matches Mount Mazama. What do you have?', choices: [['A level about 7,600 years old', true, 'The same week, across half a continent.'], ['Proof of a local volcano', false, 'It blew in from Oregon.'], ['The base of the Holocene', false, 'That’s 11,700 years.']] }, practice: ['yearly'], tool: 'cases' },
+			{ id: 'rates', title: 'Age models', about: 'How old is it in between?', parts: [
+				{ text: 'You have two dates, and your fossil is somewhere between. If mud built up <b>steadily</b>, you can draw a line and read off the age. That’s an <b>age model</b>.' },
+				{ explore: 'height', start: { at: 40 } },
+				{ text: 'It’s a guess, so be honest about it. Mud seldom builds up steadily, and a hidden gap can throw it off by a lot. <b>More dates beat a cleverer line.</b>' },
+				{ text: 'Rates look slower the longer you watch, because a longer span has more gaps in it. A river can lay a metre in a day, a delta a metre in a century, and a whole basin a metre in 20,000 years.' },
+			], check: { ask: 'Ash at the base is 80 Ma, and ash 100 m higher is 78. How old is a bone at 25 m?', choices: [['About 79.5 Ma', true, 'A quarter of the way up: a quarter of 2 million years.'], ['About 78.5 Ma', false, 'That’s three-quarters of the way up.'], ['Exactly 79 Ma', false, 'That’s halfway up.']] }, practice: ['rates'], tool: 'depth' },
+		] },
+		{ title: 'How the chart is made', lessons: [
+			{ id: 'spikes', title: 'Golden spikes', about: 'One spot on Earth for each edge', parts: [
+				{ text: 'If two people argue about where the Triassic starts, who’s right? To settle it, geologists pick <b>one spot in one cliff</b>, and agree that it starts there. That’s a <b>golden spike</b>.' },
+				{ explore: 'spike', start: { name: 'Cambrian' } },
+				{ text: 'A good one has no gaps, plenty of fossils that spread around the world, something near it that can be dated, and a way for people to visit.' },
+				{ text: 'So <b>the edge is a place in rock, not a number</b>. If a better date comes along, the number changes and the spot doesn’t. About 80 of the 100 or so stages have one so far.' },
+				{ text: 'Two of the twelve are in <b>Newfoundland</b>. Before the Cambrian, there are few fossils to go by, so most edges are just round numbers.' },
+			], check: { ask: 'What’s special about the clay at El Kef, in Tunisia?', choices: [['It’s where the Paleogene starts, by agreement', true, 'It’s full of iridium from the asteroid.'], ['It’s the oldest rock on Earth', false, 'That’s in northern Canada.'], ['It’s the only place the asteroid left anything', false, 'It’s all over the world, Saskatchewan too.']] }, practice: ['spike'], tool: 'spikes' },
+			{ id: 'edges', title: 'Boundaries set by numbers', about: 'The Precambrian’s round ages', parts: [
+				{ text: 'With few fossils, the Precambrian was cut up at <b>round numbers</b>: 2,500, 1,600, 1,000. Each is a GSSA, an edge set by the clock.' },
+				{ explore: 'set_edges', start: { which: 'Clock boundary (GSSA)' } },
+				{ text: 'It’s simple, but odd. The real event, such as oxygen in the air, may be a hundred million years from the line. Many geologists want to <b>swap the numbers for spikes</b>.' },
+				{ text: 'It’s begun. The Ediacaran got a spike in 2004. The Cryogenian now starts at about 720 million years and is waiting for one. The Hadean’s end was moved to the age of the <b>Acasta gneiss</b>.' },
+			], check: { ask: 'What’s a drawback of an edge at exactly 2,500 million years?', choices: [['You can’t find it in rock without dating', true, 'Nothing in the rock changes there.'], ['It keeps moving', false, 'It’s the only kind that never does.'], ['It’s too exact to remember', false, 'It’s the easiest there is.']] }, practice: ['edges-set'], tool: 'spikes' },
+			{ id: 'decide', title: 'Who decides', about: 'Working groups, votes and rules', parts: [
+				{ text: 'The chart is run by <b>volunteers</b>. A change starts with a working group, and goes through three votes.' },
+				{ explore: 'set_decide', start: { which: 'Working group' } },
+				{ text: 'It can take decades. There’s pride in it too, since countries like to have a golden spike. The rules ask for a place that’s <b>open to anyone</b>, and protected.' },
+				{ text: 'Things that seem odd often come from this. The Quaternary was nearly dropped, then kept, and in 2009 it was made longer. The Anthropocene got as far as the second vote.' },
+			], check: { ask: 'A working group votes for a new golden spike. Is it official?', choices: [['Not yet. There are two more votes, and the union has to ratify it', true, 'It can fail at any of them.'], ['Yes, right away', false, 'It’s only the first step.'], ['Only if the UN agrees', false, 'It’s run by geologists.']] }, practice: ['decide'], tool: 'spikes' },
+			{ id: 'versions', title: 'How the chart changes', about: 'And how to read old reports', parts: [
+				{ text: 'New dates come in, and the numbers shift. The chart has a <b>version</b>, such as 2026/06. This guide uses that one.' },
+				{ explore: 'set_versions', start: { which: 'Start of the Cambrian' } },
+				{ text: 'In June 2026 three edges moved, by up to a million years. Next may be the Cambrian. New ages from Namibia and elsewhere suggest it starts <b>closer to 533 to 538</b> than 538.8.' },
+				{ text: 'So when a report from 1985 says “early Cambrian, 560 Ma”, <b>trust the name before the number</b>. The name was tied to fossils. The number was the best guess of the day.' },
+			], check: { ask: 'A 1985 paper calls a bed 143.5 million years old, and Cretaceous. On today’s chart, that number is Jurassic. What’s most likely?', choices: [['The edge moved. Check what the name was based on', true, 'The Cretaceous began at 144 on the charts of the day. If fossils gave the name, keep the name.'], ['The author made a typing error', false, 'Look for a better reason first.'], ['The fossils changed', false, 'Only the number for the edge did.']] }, practice: ['versions'], tool: 'unit' },
 			{ id: 'local', title: 'Old names and local names', about: 'What you’ll meet in reports', parts: [
 				{ text: 'Reports live a long time, and so do their words. You’ll meet names that are out of date, and ones only used in one part of the world.' },
 				{ explore: 'local', start: { name: 'Helikian' } },
@@ -124,21 +412,103 @@ const Lessons = (function () {
 				{ text: 'Land animals get their own scale too. Sea fossils aren’t in river mud, so western North America uses <b>mammals and dinosaurs</b> to split up its rocks: Lancian, Puercan and others.' },
 				{ text: 'When you write, <b>use the world’s names</b>, and put the local one in brackets if it helps.' },
 			], check: { ask: 'A 1975 report says the basement is Aphebian. What is it?', choices: [['Paleoproterozoic, about 2,500 to 1,800 million years old', true, 'It’s an older Canadian name.'], ['A kind of rock', false, 'It’s an age.'], ['Cambrian', false, 'It’s well over a billion years older.']] }, practice: ['local'], tool: 'chart' },
-			{ id: 'here', title: 'Saskatchewan in time', about: 'What was going on here, and when we have no idea', parts: [
-				{ text: 'Go up through the province’s rock, from the Shield to the last ice.' },
-				{ explore: 'here', start: { i: 7 } },
-				{ text: 'Notice the <b>gaps</b>. There’s over a billion years between the Athabasca and the Deadwood, and about 100 million between the Madison and the Watrous. Things happened then. Nothing here kept them.' },
-				{ text: 'Three times to remember:' },
-				{ list: ['<b>About 1,800 Ma:</b> the Shield comes together', '<b>About 386 Ma:</b> the potash sea dries up', '<b>66 Ma:</b> Scotty’s world ends. There’s a thin pale clay for it in the Frenchman River valley'] },
-				{ text: 'If you’re logging a well, this is the order you’ll go through, from the bottom of the list to the top. The <a href="/guides/geology/">Geology Guide</a> has more on each layer.' },
-			], check: { ask: 'How does nearly 100 million years go missing, with one bed sitting neatly on another?', choices: [['It was land, and wore away before the next was laid down', true, 'The surface between them is all that time.'], ['Rock formed very slowly', false, 'Then there’d be a thin bed for it. There’s none.'], ['The dates must be wrong', false, 'It’s seen all across the basin.']] }, practice: ['here'], tool: 'here' },
-			{ id: 'human', title: 'Is it our turn?', about: 'The Anthropocene, and who gets to decide', parts: [
+			{ id: 'human', title: 'The Anthropocene', about: 'A new epoch that was voted down', parts: [
 				{ text: 'People have moved so much earth, burned so much and spread so many new things that some asked for a new epoch: the <b>Anthropocene</b>.' },
 				{ text: 'A group worked on it for 15 years. They picked 1952 or so for the start, when fallout from hydrogen bombs landed all over the world, and a spot for the golden spike: the mud of <b>Crawford Lake, in Ontario</b>.' },
 				{ text: 'In March 2024 it was <b>voted down</b>. Hardly anyone doubts that people have changed the planet. The argument was over whether it belongs on this chart, and whether 1952 is the right place to start it.' },
 				{ list: ['<b>For:</b> the marks are in the rock record already, worldwide, and will last', '<b>Against:</b> it’s one lifetime long, and people changed the land for thousands of years before that. It might be better thought of as an <i>event</i>'] },
 				{ text: 'The word is still used everywhere outside the chart. It shows what the chart is: <b>something people agree on</b>, to talk about the same time.' },
 			], check: { ask: 'On the official chart, when is now?', choices: [['Holocene, Meghalayan', true, 'The Meghalayan began 4,200 years ago, with a long drought.'], ['Anthropocene', false, 'It was turned down in 2024.'], ['Pleistocene', false, 'That ended 11,700 years ago.']] }, practice: ['build'], tool: 'spikes' },
+		] },
+		{ title: 'Turning points', lessons: [
+			{ id: 'evolution', title: 'Milestones of life', about: 'Six steps, over 3,500 million years', parts: [
+				{ text: 'For most of time, life was <b>single cells</b>. The steps toward us come faster near the end, partly because later rock is better kept.' },
+				{ explore: 'set_life', start: { which: 'Cells with a nucleus' } },
+				{ text: 'Canada has two of the key places. The oldest red algae, on <b>Somerset Island</b>, are a billion years old. And <b>Tiktaalik</b>, a fish with wrists, came from Ellesmere Island. People went there because <b>the chart told them where to look</b>: river rock of the right age.' },
+				{ text: 'The <a href="/guides/fossils/">Fossils</a> and <a href="/guides/dinosaurs/">Dinosaurs</a> Guides go further.' },
+			], check: { ask: 'How did people know where to look for Tiktaalik?', choices: [['They looked for river rock from the gap between fish and four-legged animals', true, 'About 380 to 365 million years old, and bare enough to search.'], ['Luck', false, 'It took five trips, to a place picked on purpose.'], ['Someone found its tracks', false, 'It was the age of the rock.']] }, practice: ['evolution'], tool: 'name' },
+			{ id: 'deaths', title: 'Mass extinctions', about: 'Five big ones, and what caused them', parts: [
+				{ text: 'Species die out all the time. Five times since the Cambrian, <b>three-quarters or more went at once</b>.' },
+				{ explore: 'kills', start: {} },
+				{ explore: 'set_deaths', start: { which: 'End of the Permian' } },
+				{ text: 'Most go with <b>huge eruptions and fast changes in carbon</b>. Only one has a proven asteroid. Timing is the test: a cause has to come first, and not by ten million years.' },
+				{ text: 'Life takes <b>millions of years</b> to recover its variety. Some say a sixth is under way. Species are being lost far faster than usual, though not yet three-quarters of them.' },
+			], check: { ask: 'What do most mass extinctions have in common?', choices: [['Fast changes in carbon and climate, often with huge eruptions', true, 'The asteroid is the exception.'], ['An asteroid', false, 'Only the last one has good evidence for that.'], ['They happen every 26 million years', false, 'It was suggested once. It hasn’t held up.']] }, practice: ['deaths'], tool: 'name' },
+			{ id: 'impacts', title: 'Impacts', about: 'Craters, and testing a story with a date', parts: [
+				{ text: 'About 200 craters are known on Earth, and around 30 of them are in <b>Canada</b>, because the Shield is old, stable and well mapped.' },
+				{ explore: 'set_impacts', start: { which: 'Manicouagan, Quebec' } },
+				{ text: 'Impacts are gifts for telling time. <b>Everything they do happens in a day.</b> Glass and shocked quartz blow across the world, and the melted rock can be dated.' },
+				{ text: 'Proof is in the rock: <b>shocked quartz, shatter cones</b>, or melt with metal from the meteorite. A round shape isn’t enough.' },
+			], check: { ask: 'Why isn’t Manicouagan blamed for the Triassic extinction any more?', choices: [['It’s about 14 million years too old', true, 'Better dates ruled it out.'], ['It isn’t a crater', false, 'It’s one of the best kept anywhere.'], ['It was too small', false, 'It’s 85 to 100 km across.']] }, practice: ['impacts'], tool: 'compare' },
+			{ id: 'eruptions', title: 'Large eruptions', about: 'Lava by the million cubic kilometres', parts: [
+				{ text: 'Now and then the mantle pours out more lava in a million years than all of today’s volcanoes would in ten million or more. These are <b>large igneous provinces</b>.' },
+				{ explore: 'set_eruptions', start: { which: 'Mackenzie, Canada' } },
+				{ text: 'The lava wears away, but the <b>dykes that fed it</b> stay. On the Shield they’re dated with a tiny mineral, <b>baddeleyite</b>, and used to match pieces of old continents.' },
+				{ text: 'They matter in exploration too. The largest nickel and platinum deposits, such as <b>Norilsk</b>, are in the plumbing.' },
+			], check: { ask: 'Two continents have dyke swarms of exactly the same age that point toward one spot. What might that mean?', choices: [['They were joined then', true, 'One plume fed both.'], ['It’s chance', false, 'Once, maybe. Several matching ages make a strong case.'], ['The dykes moved', false, 'The continents did, with the dykes in them.']] }, practice: ['eruptions'], tool: 'cases' },
+			{ id: 'climates', title: 'Climate through time', about: 'Icehouse and greenhouse', parts: [
+				{ text: 'The Earth has two moods. In an <b>icehouse</b>, there’s ice at the poles. In a <b>greenhouse</b>, there’s little or none. It’s been a greenhouse for most of the time since animals appeared.' },
+				{ explore: 'houses', start: {} },
+				{ explore: 'set_climates', start: { which: 'Icehouse' } },
+				{ text: 'Over millions of years, <b>carbon dioxide</b> sets the level. Volcanoes add it, and rotting rock and buried plants take it out. Over thousands of years, the orbit and ice do.' },
+				{ text: 'The <a href="/guides/weather/">Weather and Climate Guide</a> covers today’s.' },
+			], check: { ask: 'We’re in an ice age now. How can that be?', choices: [['There’s still ice at both poles', true, 'It’s a warm spell inside a long icehouse.'], ['We aren’t. It ended 11,700 years ago', false, 'That was one cold spell. Greenland and Antarctica are still frozen.'], ['It’s a joke about winter', false, 'It’s how geologists use the word.']] }, practice: ['climates'], tool: 'name' },
+			{ id: 'continents', title: 'Supercontinents', about: 'Land that joins and splits', parts: [
+				{ text: 'Pangaea wasn’t the first. Every <b>400 to 600 million years</b> or so, most of the land seems to come together, and then break up.' },
+				{ explore: 'set_continents', start: { which: 'Nuna' } },
+				{ text: 'We know from <b>magnetism</b> that points to an old latitude, from <b>matching mountain belts and dykes</b>, and from the ages of sand grains.' },
+				{ text: 'Dates of zircon from all over the world come in <b>peaks</b>, near 2,700, 1,900, 1,100, 550 and 300 million years. They line up with land coming together. Saskatchewan’s Shield is in the second.' },
+			], check: { ask: 'Which supercontinent goes with the Trans-Hudson mountains, about 1,800 million years ago?', choices: [['Nuna', true, 'Most of the Shield was joined then.'], ['Pangaea', false, 'That was 1,500 million years later.'], ['Rodinia', false, 'That goes with the Grenville, about 1,100.']] }, practice: ['continents'], tool: 'name' },
+		] },
+		{ title: 'Canada and the world', lessons: [
+			{ id: 'here', title: 'Saskatchewan in time', about: 'What was going on here, and when we have no idea', parts: [
+				{ text: 'Go up through the province’s rock, from the Shield to the last ice.' },
+				{ explore: 'here', start: { i: 7 } },
+				{ text: 'Notice the <b>gaps</b>. There’s over a billion years between the Athabasca and the Deadwood, and about 100 million between the Madison and the Watrous. Things happened then. Nothing here kept them.' },
+				{ text: 'Three times to remember:' },
+				{ list: ['<b>About 1,800 Ma:</b> the Shield comes together', '<b>About 386 Ma:</b> the potash sea dries up', '<b>66 Ma:</b> Scotty’s world ends. A thin pale clay marks it in the Frenchman River valley'] },
+				{ text: 'If you’re logging a well, this is the order you’ll go through, from the bottom of the list to the top. The <a href="/guides/geology/">Geology Guide</a> has more on each layer.' },
+			], check: { ask: 'How does nearly 100 million years go missing, with one bed sitting neatly on another?', choices: [['It was land, and wore away before the next was laid down', true, 'The surface between them is all that time.'], ['Rock formed very slowly', false, 'Then there’d be a thin bed for it. There’s none.'], ['The dates must be wrong', false, 'It’s seen all across the basin.']] }, practice: ['here'], tool: 'here' },
+			{ id: 'sasktime', title: 'Time in Saskatchewan’s rocks', about: 'Nine places, and how each was dated', parts: [
+				{ text: 'Few of our rocks have a date of their own. Each of these was worked out in a <b>different way</b>.' },
+				{ explore: 'cases_sasktime', start: { which: 'Frenchman River valley' } },
+				{ text: 'The Royal Saskatchewan Museum calls the province <b>one of the best places in North America to study the end of the Cretaceous</b>. The rock there runs across it with hardly a gap.' },
+			], check: { ask: 'How is Scotty dated, if river sand can’t be?', choices: [['From its place under the asteroid clay, and nearby magnetism', true, 'Bracketing, as usual.'], ['By carbon-14 in the bones', false, 'It would have been gone 65.9 million years ago.'], ['From the size of the bones', false, 'That tells you about the animal.']] }, practice: ['cases-sasktime'], tool: 'cases' },
+			{ id: 'cantime', title: 'Landmarks of time in Canada', about: 'The oldest rock, two golden spikes and more', parts: [
+				{ text: 'Canada has the <b>oldest rocks known</b>, two golden spikes, some of the first animals, and the lake that nearly started a new epoch.' },
+				{ explore: 'cases_cantime', start: { which: 'Fortune Head' } },
+				{ text: 'Newfoundland alone has Mistaken Point, Fortune Head and Green Point: <b>the Ediacaran, Cambrian and Ordovician</b> on one island.' },
+			], check: { ask: 'What makes Green Point odd to look at?', choices: [['The beds are tipped past vertical', true, 'So the older ones lie on top. The order is still perfect.'], ['It’s underwater', false, 'You can walk it at low tide.'], ['It has no fossils', false, 'It has the one that starts the Ordovician.']] }, practice: ['cases-cantime'], tool: 'cases' },
+			{ id: 'worldtime', title: 'Places that taught us time', about: 'From Siccar Point to Antarctica', parts: [
+				{ text: 'Each of these <b>changed how we tell time</b>, or how much of it we thought there was.' },
+				{ explore: 'cases_worldtime', start: { which: 'Siccar Point' } },
+				{ text: 'Notice how often the answer came from <b>two kinds of evidence</b> that had to agree, and how the best stories came from the times they didn’t.' },
+			], check: { ask: 'At Gubbio, what were they trying to find out when they measured iridium?', choices: [['How long the clay took to form', true, 'They expected a steady rain of dust from space. There was far too much.'], ['Where an asteroid hit', false, 'Nobody had thought of one yet.'], ['If the clay was worth mining', false, 'It’s one centimetre thick.']] }, practice: ['cases-worldtime'], tool: 'cases' },
+		] },
+		{ title: 'Applications', lessons: [
+			{ id: 'oreages', title: 'Ore deposits through time', about: 'Why age is a targeting tool', parts: [
+				{ text: 'Many kinds of ore formed in <b>certain ages and no others</b>. Some needed air with oxygen. Some needed plants. Some wear away before they get old.' },
+				{ explore: 'set_oreages', start: { which: 'Uranium at unconformities' } },
+				{ text: 'So before you ask whether a rock looks right, ask if it’s <b>the right age</b>. A belt that formed at the time of a gold peak is a better bet than its twin 300 million years off.' },
+				{ text: 'And date the <b>ore</b>, not only its host. If mineralization is 100 million years younger than the granite, the granite didn’t make it. See the <a href="/guides/mineral-systems/">Mineral Systems Guide</a>.' },
+			], check: { ask: 'Why are most porphyry copper deposits under 100 million years old?', choices: [['Older ones have worn away', true, 'They form a few kilometres down, in mountains that wear down fast.'], ['There was no copper before', false, 'There’s plenty in older rock of other kinds.'], ['They take 100 million years to find', false, 'It’s about what’s been kept.']] }, practice: ['oreages'], tool: 'name' },
+			{ id: 'sampling', title: 'Collecting a sample to date', about: 'Five questions before you swing a hammer', parts: [
+				{ text: 'A date costs from a few hundred dollars to a few thousand, and weeks to months. <b>Most of its value is decided in the field.</b>' },
+				{ explore: 'set_sampling', start: { which: 'What event do you want?' } },
+				{ text: 'Best of all is a <b>pair</b>: one rock the event cuts, and one that cuts it. For a gold vein, date a dyke it cuts and a dyke that cuts it.' },
+				{ text: 'Look at drill core the same way. It’s fresh, and you know where it’s from. Just check that your piece isn’t needed for assays, and <b>photograph it first</b>.' },
+			], check: { ask: 'You want to know when a gold vein formed. Which sample is best?', choices: [['A dyke the vein cuts, and a dyke that cuts the vein', true, 'The vein is caught between them.'], ['The granite 2 km away', false, 'It may have nothing to do with it.'], ['The youngest rock in the area', false, 'It only says the vein might be older.']] }, practice: ['sampling'], tool: 'clocks' },
+			{ id: 'wells', title: 'Time in a well', about: 'Reading age as you drill', parts: [
+				{ text: 'Drilling is a trip back in time, in jumps. In southern Saskatchewan you can go from ice-age till to Cretaceous shale in <b>one metre</b>.' },
+				{ explore: 'set_wells', start: { which: 'Big gaps' } },
+				{ text: 'With cuttings, fall-in from above is the main trouble. Going <b>down</b> the hole, the first place you see a species is its real top. The last place means little, because pieces keep falling.' },
+				{ text: 'The Saskatchewan tool here gives a rough age for each layer. For picking tops, see the <a href="/guides/well-site/">Well-Site Guide</a>.' },
+			], check: { ask: 'In cuttings, which can you trust more: where a fossil first shows up going down, or where it last does?', choices: [['Where it first shows up', true, 'Below its true range, it can still fall in from above.'], ['Where it last shows up', false, 'That could be cavings.'], ['Neither', false, 'Nothing falls up. The first one is good.']] }, practice: ['wells'], tool: 'here' },
+			{ id: 'glossary', title: 'Glossary', about: 'The words used here, and in papers', parts: [
+				{ text: 'Papers on dating are full of short forms. A few you’ll meet often: <b>GSSP</b>, <b>MSWD</b>, <b>CA-ID-TIMS</b>, <b>cal BP</b>.' },
+				{ list: ['<b>Older</b> is lower, earlier, before, and a bigger number', '<b>Normal</b> magnetism is the way it is now', '<b>Concordant</b> is good. <b>Discordant</b> needs a reason', '<b>±</b> is usually two standard deviations. Check the fine print'] },
+				{ text: 'The Glossary tool has them all, by subject.' },
+			], check: { ask: 'What’s a hiatus?', choices: [['The time missing at an unconformity', true, 'It’s measured in years.'], ['The surface itself', false, 'That’s the unconformity.'], ['A slow stretch in a career', false, 'It’s that as well, but not here.']] }, practice: ['glossary'], tool: 'terms' },
 		] },
 	];
 	const LIST = PARTS.flatMap(({ lessons }) => lessons);

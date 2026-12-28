@@ -11,7 +11,8 @@
 	(progress.js).
 
 	The chart itself, with its ages and colours, is time.js and time.css, shared by the guides. Each
-	period's story, the golden spikes and Saskatchewan's rocks are in ages.js. The drawings are in
+	period's story, the golden spikes and Saskatchewan's rocks are in ages.js. The dating sums are in
+	sums.js, the facts and glossary in facts.js, and real places in places.js. The drawings are in
 	figures.js, the lessons in lessons.js (and what you play with in them in explorers.js), the
 	problems in practice.js, and the tools in app.js. The lessons, practice and tabs are the shared
 	learn.js and learn-parts.js.
@@ -22,14 +23,14 @@
 		<meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; worker-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; form-action 'none'; base-uri 'none'">
 		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 		<title>Geologic Time Guide</title>
-		<meta name="description" content="The whole time chart: the names and how to remember them, how the ages were worked out, and what was happening in Saskatchewan at any time.">
+		<meta name="description" content="The Earth’s history and how it’s dated: the time scale period by period, radiometric dating, magnetism and orbits, extinctions, and what was happening in Saskatchewan, Canada and the world.">
 		<!-- How the link looks when shared (Teams, Outlook, Messages, LinkedIn…) -->
 		<meta property="og:type" content="website">
 		<meta property="og:site_name" content="Michael Raiwet">
 		<meta property="og:locale" content="en_CA">
 		<meta property="og:url" content="https://raiwet.ca/guides/geologic-time/">
 		<meta property="og:title" content="Geologic Time Guide">
-		<meta property="og:description" content="The whole time chart: the names and how to remember them, how the ages were worked out, and what was happening in Saskatchewan at any time.">
+		<meta property="og:description" content="The Earth’s history and how it’s dated: the time scale period by period, radiometric dating, magnetism and orbits, extinctions, and what was happening in Saskatchewan, Canada and the world.">
 		<meta property="og:image" content="https://raiwet.ca/guides/geologic-time/assets/png/share.png">
 		<meta property="og:image:width" content="1200">
 		<meta property="og:image:height" content="630">
@@ -101,7 +102,7 @@
 				<div class="dialog-body">
 					<section class="part">
 						<h3>How to use this</h3>
-						<p><b>Learn</b> starts from nothing and builds up. <b>Practice</b> makes a new problem every time, and tells you what a wrong answer likely mixed up. <b>Tools</b> turns ages into names, and shows what was going on.</p>
+						<p><b>Learn</b> starts from nothing and builds up. <b>Practice</b> makes a new problem every time, and tells you what a wrong answer likely mixed up. <b>Tools</b> turns ages into names and names into ages, shows what was going on, does the sums for the main ways of dating, and has real places and a glossary.</p>
 						<p>How layers are put in order is in the <a href="/guides/geology/">Geology Guide</a>. For what lived when, see <a href="/guides/fossils/">Fossils</a> and <a href="/guides/dinosaurs/">Dinosaurs</a>.</p>
 					</section>
 					<section class="part">
@@ -122,12 +123,25 @@
 						<p>Many events are still argued over, and Saskatchewan’s rocks are rarely dated directly. Those ages are rough.</p>
 					</section>
 					<section class="part">
+						<h3>Before you rely on a tool</h3>
+						<ul>
+						<li><b>The dating tools are for learning and quick checks.</b> They count every point alike or cover chance only. For work you’ll publish, use IsoplotR, CALIB or OxCal, which are all free.</li>
+						<li><b>Every ±</b> is taken as two standard deviations. Check that yours are.</li>
+						<li><b>Carbon-14 ages</b> here are raw, not calibrated. That can matter by thousands of years.</li>
+						<li><b>Age models</b> assume that mud built up steadily, which it seldom did.</li>
+						<li><b>The strontium curve and the sand grain charts</b> in the lessons are sketches. Don’t date anything with them.</li>
+						</ul>
+					</section>
+					<section class="part">
 						<h3>Where it comes from</h3>
 						<ul>
 						<li><b>Ages, stages and golden spikes:</b> the International Commission on Stratigraphy</li>
 						<li><b>Colours:</b> the Commission for the Geological Map of the World</li>
 						<li><b>Magnetic flips:</b> The Geologic Time Scale 2012</li>
-						<li><b>Saskatchewan:</b> the province’s stratigraphic chart, and published ages</li>
+						<li><b>Saskatchewan:</b> the province’s stratigraphic chart, published ages and the Royal Saskatchewan Museum</li>
+						<li><b>Half-lives:</b> the usual published ones. Uranium-238 ÷ uranium-235 is 137.818</li>
+						<li><b>Oldest rocks:</b> the University of Ottawa, on the 2025 study in Science</li>
+						<li><b>Other places and events:</b> general knowledge, rounded</li>
 						</ul>
 					</section>
 					<section class="part">
@@ -140,7 +154,11 @@
 		</main>
 		<script src="/projects/assets/js/2026-12-23/learn-parts.js"></script>  <!-- what the drawings, problems and tools share with other guides -->
 		<script src="../assets/js/time.js"></script>  <!-- the time chart, shared by the guides -->
+		<script src="../assets/js/cases.js"></script>  <!-- real places, shared by the guides -->
 		<script src="assets/js/ages.js"></script>
+		<script src="assets/js/sums.js"></script>
+		<script src="assets/js/facts.js"></script>
+		<script src="assets/js/places.js"></script>
 		<script src="assets/js/figures.js"></script>
 		<script src="assets/js/practice.js"></script>
 		<script src="assets/js/explorers.js"></script>
