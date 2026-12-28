@@ -239,7 +239,7 @@ const Lessons = (function () {
 				{ text: 'With enough layers, a computer can weigh them better than you can. Canada’s Geological Survey has made national maps this way, for nickel, zinc and graphite.' },
 				{ explore: 'learn', start: { what: 'few' } },
 				{ text: 'The big trouble is always the same: <b>a few dozen known deposits, and no real “no”s</b>. So the map may be showing you where people have looked.' },
-				{ text: 'Use it as a well-read friend who’s never been outside. It’ll spot things you’d miss. <b>You ask whether they make sense.</b> The <a href="/guides/prospectivity/">Mineral Prospectivity Mapping and Machine Learning Guide</a> goes through the methods one by one.' } ],
+				{ text: 'Use it as a well-read friend who’s never been outside. It’ll spot things you’d miss. <b>You ask whether they make sense.</b> The <a href="/guides/prospectivity/">Mineral Prospectivity Mapping Guide</a> goes through the methods one by one.' } ],
 				check: { ask: 'A computer’s map scores 97% when tested on squares picked at random. Should you trust it?', choices: [['Not yet. The test squares sit right beside the lessons', true, 'Yes. Ask how it does on a whole belt that was left out.'], ['Yes, 97% is great', false, 'If nearly every square’s barren, saying “no” every time scores 99%.'], ['No, computers can’t do geology', false, 'They can help a lot. It’s the test that’s weak.'], ['Yes, if it’s a big computer', false, 'Size doesn’t fix a bad test.']] }, practice: ['machine', 'nodata'], tool: 'test' },
 			{ id: 'test', title: 'Is the map any good?', about: 'Try it on ones it hasn’t seen', parts: [
 				{ explore: 'test', start: { area: 10, map: 'good' } },

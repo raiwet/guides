@@ -1,0 +1,29 @@
+{
+	"id": "/guides/machine-learning/",
+	"name": "Machine Learning Guide",
+	"short_name": "Machine Learning",
+	"description": "Machine learning from scratch, with geology in mind: linear models, support vector machines, trees, random forests, boosting, neural networks and clustering, all running in the page. Teach one on your own table.",
+	"start_url": "/guides/machine-learning/",
+	"scope": "/guides/machine-learning/",
+	"display": "standalone",
+	"background_color": "#ffffff",
+	"theme_color": "#3f479c",
+	"icons": [
+		{
+			"src": "assets/png/icon.png",
+			"sizes": "192x192",
+			"type": "image/png"
+		},
+		{
+			"src": "assets/png/icon-512.png",
+			"sizes": "512x512",
+			"type": "image/png"
+		},
+		{
+			"src": "assets/png/icon-maskable.png",
+			"sizes": "512x512",
+			"type": "image/png",
+			"purpose": "maskable"
+		}
+	]
+}

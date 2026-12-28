@@ -1,5 +1,6 @@
-// The sums: clues to scores, and scores to a verdict. Real models, small enough to run on a phone. Nothing here touches the page.
-// Tested against scikit-learn's answers (tests/make-prospectivity.py).
+// Machine learning that runs on a phone: real models, and how they're tested. Shared by the Machine Learning and the Mineral
+// Prospectivity Mapping Guides, with learning.js for the drawings. Fuzzy logic and weights of evidence are here too. Nothing here touches the page.
+// Tested against scikit-learn's answers (tests/make-prospectivity.py). More algorithms are in algorithms.js.
 //   rows are lists of numbers, one for each layer. labels are 1 (a deposit) or 0 (not known to be one)
 //   Every model takes (rows, labels, settings) and gives back a function: a row in, a score from 0 to 1 out
 const Models = (function () {
@@ -67,18 +68,25 @@ const Models = (function () {
 	const follow = (node, row) => { while (node.low) node = row[node.layer] <= node.at ? node.low : node.high; return node.value; };
 	const tree = (rows, labels, { deep = 3, least = 3 } = {}) => { const root = grow(rows, labels, { deep, least }); return Object.assign(row => follow(root, row), { root }); };
 	// Many trees. Each sees a random draw of the examples, and a few layers at each split, and they take a vote
-	function forest(rows, labels, { count = 60, deep = 6, least = 2, seed = 7 } = {}) { const random = dice(seed), tries = Math.max(1, Math.round(Math.sqrt(rows[0].length))), trees = Array.from({ length: count }, () => grow(rows, labels, { deep, least, tries, random, all: rows.map(() => Math.floor(random() * rows.length)) })); return Object.assign(row => mean(trees.map(root => follow(root, row))), { trees }); }
+	function forest(rows, labels, { count = 60, deep = 6, least = 2, seed = 7, tries = Math.max(1, Math.round(Math.sqrt(rows[0].length))) } = {}) { const random = dice(seed), draws = [], trees = Array.from({ length: count }, () => { const all = rows.map(() => Math.floor(random() * rows.length)); draws.push(new Set(all)); return grow(rows, labels, { deep, least, tries, random, all }); }), spare = rows.map((row, i) => { const free = trees.filter((_, n) => !draws[n].has(i)); return free.length ? mean(free.map(root => follow(root, row))) : null; }); return Object.assign(row => mean(trees.map(root => follow(root, row))), { trees, spare }); }  // spare: each example's score from the trees that never saw it (out-of-bag)
 	// Small trees, one after another. Each works on what the ones before got wrong
 	function boosted(rows, labels, { count = 50, deep = 2, least = 3, rate = 0.15 } = {}) {
 		const share = Math.min(0.999, Math.max(0.001, mean(labels))), base = Math.log(share / (1 - share)), trees = []; let odds = rows.map(() => base);
 		for (let n = 0; n < count; n++) { const guess = odds.map(squash), miss = labels.map((label, i) => label - guess[i]), root = grow(rows, miss, { deep, least, leaf: list => sum(list.map(i => miss[i])) / Math.max(1e-6, sum(list.map(i => guess[i] * (1 - guess[i])))) }); trees.push(root); odds = odds.map((value, i) => value + rate * follow(root, rows[i])); }
 		return Object.assign(row => squash(base + rate * sum(trees.map(root => follow(root, row)))), { trees });
 	}
-	// A support vector machine with a radial kernel, by a simple form of Platt's SMO. cost is how much a mistake hurts
-	function vectors(rows, labels, { cost = 1, reach = 1 / rows[0].length, seed = 3, turns = 60 } = {}) {
-		const scale = scaler(rows), all = rows.map(scale), size = all.length, sign = labels.map(label => label ? 1 : -1), random = dice(seed), alike = (a, b) => Math.exp(-reach * sum(a.map((value, i) => (value - b[i]) ** 2))), table = all.map(a => all.map(b => alike(a, b))), pull = Array(size).fill(0); let base = 0;
-		const says = n => sum(pull.map((value, i) => value && value * sign[i] * table[i][n])) + base;
-		for (let turn = 0, quiet = 0; turn < turns && quiet < 3; turn++) { let moved = 0; for (let i = 0; i < size; i++) { const off = says(i) - sign[i]; if (!((sign[i] * off < -1e-3 && pull[i] < cost) || (sign[i] * off > 1e-3 && pull[i] > 0))) continue; let j = Math.floor(random() * (size - 1)); if (j >= i) j++; const other = says(j) - sign[j], [oldI, oldJ] = [pull[i], pull[j]], low = sign[i] === sign[j] ? Math.max(0, oldI + oldJ - cost) : Math.max(0, oldJ - oldI), high = sign[i] === sign[j] ? Math.min(cost, oldI + oldJ) : Math.min(cost, cost + oldJ - oldI), bend = 2 * table[i][j] - 2; if (low === high || bend >= 0) continue; const next = Math.max(low, Math.min(high, oldJ - sign[j] * (off - other) / bend)); if (Math.abs(next - oldJ) < 1e-5) continue; pull[j] = next; pull[i] = oldI + sign[i] * sign[j] * (oldJ - next); const one = base - off - sign[i] * (pull[i] - oldI) - sign[j] * (next - oldJ) * table[i][j], two = base - other - sign[i] * (pull[i] - oldI) * table[i][j] - sign[j] * (next - oldJ); base = pull[i] > 0 && pull[i] < cost ? one : next > 0 && next < cost ? two : (one + two) / 2; moved++; } quiet = moved ? 0 : quiet + 1; }
+	// A support vector machine, by sequential minimal optimization: it moves the two examples that break the rules most, until none does by much (Keerthi and others, 2001).
+	// cost is how much a mistake hurts. kernel is how alikeness is measured: radial (reach is its gamma), line or curve (a cubic)
+	const ALIKE = { radial: reach => (a, b) => Math.exp(-reach * sum(a.map((value, i) => (value - b[i]) ** 2))), line: () => (a, b) => sum(a.map((value, i) => value * b[i])), curve: reach => (a, b) => (reach * sum(a.map((value, i) => value * b[i])) + 1) ** 3 };
+	function vectors(rows, labels, { cost = 1, reach = 1 / rows[0].length, turns = 100, kernel = 'radial' } = {}) {
+		const scale = scaler(rows), all = rows.map(scale), size = all.length, sign = labels.map(label => label ? 1 : -1), alike = ALIKE[kernel](reach), table = all.map(a => all.map(b => alike(a, b))), pull = Array(size).fill(0), slope = Array(size).fill(-1); let base = 0;
+		for (let turn = 0; turn <= turns * size; turn++) {
+			let i = -1, j = -1, top = -Infinity, low = Infinity;
+			for (let n = 0; n < size; n++) { const off = -sign[n] * slope[n]; if ((sign[n] > 0 ? pull[n] < cost : pull[n] > 0) && off > top) { top = off; i = n; } if ((sign[n] > 0 ? pull[n] > 0 : pull[n] < cost) && off < low) { low = off; j = n; } }
+			base = (top + low) / 2; if (i < 0 || j < 0 || top - low < 1e-4 || turn === turns * size) break;
+			const move = Math.min((top - low) / Math.max(1e-9, table[i][i] + table[j][j] - 2 * table[i][j]), sign[i] > 0 ? cost - pull[i] : pull[i], sign[j] > 0 ? pull[j] : cost - pull[j]);
+			pull[i] += sign[i] * move; pull[j] -= sign[j] * move; for (let n = 0; n < size; n++) slope[n] += sign[n] * move * (table[n][i] - table[n][j]);
+		}
 		const kept = pull.map((value, i) => i).filter(i => pull[i] > 1e-6), margin = row => { const here = scale(row); return sum(kept.map(i => pull[i] * sign[i] * alike(all[i], here))) + base; };
 		return Object.assign(row => squash(2 * margin(row)), { margin, kept });
 	}
@@ -132,5 +140,5 @@ const Models = (function () {
 		const order = matrix.map((row, i) => [row[i], i]).sort((a, b) => b[0] - a[0]);
 		return order.map(([size_, i]) => { const loads = turned.map(row => row[i]), flip = loads.reduce((a, b) => Math.abs(b) > Math.abs(a) ? b : a) < 0 ? -1 : 1; return { share: size_ / size, loads: loads.map(value => value * flip), scores: all.map(row => flip * sum(row.map((value, k) => value * loads[k]))) }; });
 	}
-	return { dice, mixed, mean, spread, scaler, overlay, member, fuzzy, weights, cutoffs, independent, KINDS, confusion, verdict, curve, auc, averagePrecision, caught, brier, crossed, importance, shares, real, groups, components, squash };
+	return { dice, mixed, mean, spread, scaler, overlay, member, fuzzy, weights, cutoffs, independent, KINDS, confusion, verdict, curve, auc, averagePrecision, caught, brier, crossed, importance, shares, real, groups, components, squash, sum, solve, grow, follow };
 })();

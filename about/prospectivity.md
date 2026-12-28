@@ -1,14 +1,14 @@
-# Mineral Prospectivity Mapping and Machine Learning Guide
+# Mineral Prospectivity Mapping Guide
 
-For geologists who want to map where a deposit is most likely, or to judge a map that someone else made, and to see what else machine learning can do for them. It starts from nothing.
+For geologists who want to map where a deposit is most likely, or to judge a map that someone else made. It starts from nothing, and shows how each kind of algorithm does on the same ground.
 
 - **Learn:** short lessons, each with a question at the end, and most with something to play with
 - **Practice:** a new problem every time, with wrong answers that come from real mistakes
-- **Tools:** choose a method, teach a model on a pasted table, curves from scores, hits and false alarms, the best cut-off for a clue, an independence test, fuzzy overlay, turning a score into a chance, grouping samples, principal components, Saskatchewan's ratings, a checklist for any map, free data, notable places and the glossary
+- **Tools:** choose a method, teach a model on a pasted table, curves from scores, hits and false alarms, the best cut-off for a clue, an independence test, fuzzy overlay, turning a score into a chance, weights from pairs, belief from counts, Saskatchewan's ratings, a checklist for any map, free data, notable places and the glossary
 
 Live at **[raiwet.ca/guides/prospectivity](https://raiwet.ca/guides/prospectivity/)**.
 
-Choosing the clues, and scoring one by hand, are in the Mineral Systems Guide. Getting layers onto a map is in the Maps and GIS Guide, and the basics are in the Statistics Guide. It links to those rather than repeating them.
+How the algorithms work inside, and what else machine learning does in geology, are in the Machine Learning Guide (the two were one guide until later on 2026-12-28, and Michael asked for them to be separate). Choosing the clues, and scoring one by hand, are in the Mineral Systems Guide. Getting layers onto a map is in the Maps and GIS Guide, and the basics are in the Statistics Guide. It links to those rather than repeating them.
 
 ## Files
 
@@ -16,7 +16,7 @@ Choosing the clues, and scoring one by hand, are in the Mineral Systems Guide. G
 | --- | --- |
 | `docs/prospectivity/index.html` | The page, and the Guide |
 | `docs/prospectivity/assets/css/style.css` | This guide's own colours |
-| `docs/prospectivity/assets/js/models.js` | The models (logistic regression, trees, forests, boosting, support vector machines, networks, neighbours), fuzzy logic, weights of evidence, how a map's tested, Shapley values, k-means and principal components |
+| `docs/prospectivity/assets/js/belief.js` | Weights from comparing layers in pairs (AHP), and evidential belief functions |
 | `docs/prospectivity/assets/js/belt.js` | The made-up belt that every lesson learns from |
 | `docs/prospectivity/assets/js/facts.js` | Saskatchewan's ratings, the methods, free data, the checklist and the glossary |
 | `docs/prospectivity/assets/js/places.js` | Real work, in Saskatchewan, Canada and the world |
@@ -27,13 +27,18 @@ Choosing the clues, and scoring one by hand, are in the Mineral Systems Guide. G
 | `docs/prospectivity/assets/js/app.js` | The tools |
 | `tests/make-prospectivity.py` | Makes scikit-learn's and SciPy's answers, for the tests |
 
-**Change the belt, not the drawings.** The maps, curves and numbers in the lessons are worked out from it as you watch. A few sentences in `lessons.js` describe what it shows (for instance, that a forest and logistic regression come out nearly the same, and that a model that only knows where things are does worse than a coin toss on new deposits). A test checks those. If it fails after a change to `belt.js`, fix the words.
+The models are in `docs/assets/js/models.js` and `algorithms.js`, with `learning.js`, `learning.css` and `table.js`. They're shared with the Machine Learning Guide: `about/machine-learning.md` says what's in each.
+
+**Change the belt, not the drawings.** The maps, curves and numbers in the lessons are worked out from it as you watch. A few sentences in `lessons.js` describe what it shows (for instance, that a forest and logistic regression come out nearly the same, that nine algorithms land close together, that grouping the ground with no deposits puts most of them in one small group, and that a model that only knows where things are does worse than a coin toss on new deposits). A test checks those. If it fails after a change to `belt.js`, fix the words.
 
 ## Before relying on it
 
 - **The trainer is for learning, and for a first look.** For real work, use software made for it, and have someone check the result. It takes up to 1,000 rows and 20 layers, with settings that can't be changed.
 - **The belt's made up, and kinder than most ground.** Its clues really do point to its deposits, its data has no holes, and its faults are in the right place. Scores on real ground are usually lower.
 - **How the models rank on the belt says little about other ground.** It's one belt, with 26 deposits to learn from. The differences between models are mostly within luck.
+- **Clustering and the one-class score do better here than they usually would.** The belt's best clues are also what varies most in it. The lessons say so.
+- **The one-class map is a simple one:** closeness to the known deposits, not a one-class support vector machine.
+- **The advice on settings** (tree depth, learning rates, neighbours) is common practice, and not from one source.
 - **The method chooser's numbers are rules of thumb** ("about 10 deposits for each layer", "a few dozen for a forest"), and not from one source.
 - **"Score to chance" is rough.** It assumes that the model's scores are honest for the mix it was taught with, which forests and boosted trees often aren't.
 - **Real results are as their authors gave them,** mostly from abstracts and summaries, and not whole papers. The way each was tested differs, so don't compare their AUCs.
@@ -63,7 +68,8 @@ Looked up 2026-12-28.
 - **Contests:** Integra Gold's in Mining Weekly, The Northern Miner and Mining Technology, 2016. OZ Minerals' in MiningNews.net, 2019. Red Lake's in the Calgary Herald, 2017.
 - **Mingomba:** PorterGeo's database (206 million tonnes at 3.69% before 2019, and 41 more by 2020), The Northern Miner, 2024 ("not discovered by the company"), and Engineering News, 2026.
 - **PROSPECTOR:** SRI International's own page, and Hart, Duda and Einaudi, 1978.
-- **The models:** standard textbook forms, checked against scikit-learn 1.9.1 and SciPy on two public data sets.
+- **Weights from pairs:** Saaty, 1977, with his table for random answers. **Belief functions:** as Carranza and Hale, 2003, used them for minerals. Both from general knowledge, and tested on examples worked by hand.
+- **The models:** standard textbook forms, checked against scikit-learn 1.9.1 and SciPy on public data sets.
 - **The rest** (which layers stand in for what, good practice with labels, blanks and leaks) is common practice, and not from one source.
 
 ## Keeping it current

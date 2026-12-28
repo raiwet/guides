@@ -1,16 +1,16 @@
 <!DOCTYPE html>
 <!--
-	Mineral Prospectivity Mapping and Machine Learning Guide: raiwet.ca/guides/prospectivity/
-	Learn to turn clues into a map of where a deposit is most likely, by hand and with machine learning, and
-	how to tell if the map's any good. Then the other things machine learning can do in geology. Practise it,
-	and teach a model on your own numbers.
+	Mineral Prospectivity Mapping Guide: raiwet.ca/guides/prospectivity/
+	Learn to turn clues into a map of where a deposit is most likely: by hand, by counting deposits, and with
+	machine learning, one algorithm at a time. Then how to tell if the map's any good. Practise it, and teach a
+	model on your own numbers. How the algorithms work inside is in the Machine Learning Guide.
 
 	Everything happens on your device, models included. Nothing is sent unless you connect a Google Sheet,
 	and the Content-Security-Policy below only lets the page reach that. Lessons done, scores and what's typed
 	in are kept on this device. Lessons done and scores go to the Sheet, and nothing that's typed
 	(progress.js).
 
-	The models and the sums are in models.js, and the made-up belt they learn from is in belt.js. What's looked
+	The models and the sums are in the shared models.js and algorithms.js, and the made-up belt they learn from is in belt.js. What's looked
 	up is in facts.js, real examples in places.js, the drawings in figures.js, the lessons in lessons.js (and what
 	you play with in them in explorers.js), the problems in practice.js, and the tools in app.js. The lessons,
 	practice and tabs are the shared learn.js and learn-parts.js.
@@ -20,19 +20,19 @@
 		<meta charset="utf-8">
 		<meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; worker-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; form-action 'none'; base-uri 'none'">
 		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-		<title>Mineral Prospectivity Mapping and Machine Learning Guide</title>
-		<meta name="description" content="Mapping where a deposit is most likely, and using machine learning in geology: expert maps, weights of evidence, random forests, fair testing, and what goes wrong. Teach a model on your own table.">
+		<title>Mineral Prospectivity Mapping Guide</title>
+		<meta name="description" content="Mapping where a deposit is most likely: expert maps, fuzzy logic, weights of evidence, and random forests, support vector machines and other algorithms side by side. How to test a map, and what goes wrong.">
 		<!-- How the link looks when shared (Teams, Outlook, Messages, LinkedIn…) -->
 		<meta property="og:type" content="website">
 		<meta property="og:site_name" content="Michael Raiwet">
 		<meta property="og:locale" content="en_CA">
 		<meta property="og:url" content="https://raiwet.ca/guides/prospectivity/">
-		<meta property="og:title" content="Mineral Prospectivity Mapping and Machine Learning Guide">
-		<meta property="og:description" content="Mapping where a deposit is most likely, and using machine learning in geology: expert maps, weights of evidence, random forests, fair testing, and what goes wrong. Teach a model on your own table.">
+		<meta property="og:title" content="Mineral Prospectivity Mapping Guide">
+		<meta property="og:description" content="Mapping where a deposit is most likely: expert maps, fuzzy logic, weights of evidence, and random forests, support vector machines and other algorithms side by side. How to test a map, and what goes wrong.">
 		<meta property="og:image" content="https://raiwet.ca/guides/prospectivity/assets/png/share.png">
 		<meta property="og:image:width" content="1200">
 		<meta property="og:image:height" content="630">
-		<meta property="og:image:alt" content="Mineral Prospectivity Mapping and Machine Learning Guide icon">
+		<meta property="og:image:alt" content="Mineral Prospectivity Mapping Guide icon">
 		<meta name="twitter:card" content="summary_large_image">
 
 		<link rel="icon" type="image/png" sizes="192x192" href="assets/png/icon.png">  <!-- home screens need a PNG -->
@@ -46,6 +46,7 @@
 		<link rel="stylesheet" href="/projects/assets/css/2026-12-23/learn.css">  <!-- lessons, practice and tools -->
 		<link rel="stylesheet" href="/projects/assets/css/2026-12-23/learn-parts.css">  <!-- their drawings -->
 		<script defer src="/projects/assets/js/2026-12-25-2/popup.js"></script>  <!-- the Guide pop-up -->
+		<link rel="stylesheet" href="../assets/css/learning.css">  <!-- shading, shared with the Machine Learning Guide -->
 		<link rel="stylesheet" href="assets/css/style.css">
 		<script src="/projects/assets/js/2026-12-25-2/store.js"></script>  <!-- a second copy of what's saved on this device -->
 		<script src="/projects/assets/js/2026-12-25-2/look.js"></script>  <!-- the site's look, when opened from raiwet.ca -->
@@ -60,7 +61,7 @@
 
 		<main class="tool">
 			<img class="logo" src="assets/svg/icon.svg" alt="">
-			<h1>Mineral Prospectivity Mapping and Machine Learning Guide</h1>
+			<h1>Mineral Prospectivity Mapping Guide</h1>
 
 			<div class="pin">
 				<div class="choices views" id="tabs" role="radiogroup" aria-label="View">
@@ -99,8 +100,8 @@
 				<div class="dialog-body">
 					<section class="part">
 						<h3>How to use this</h3>
-						<p><b>Learn</b> starts from nothing: what the map is, how to build one by hand, then how machine learning does it, and how to tell if it’s any good. <b>Practice</b> makes a new problem every time. <b>Tools</b> has a trainer that teaches a model on a table you paste in, and more.</p>
-						<p>It leans on three others. The <a href="/guides/mineral-systems/">Mineral Systems Guide</a> is about choosing the clues, the <a href="/guides/maps/">Maps and GIS Guide</a> is about getting them onto a map, and the <a href="/guides/statistics/">Statistics Guide</a> has the basics.</p>
+						<p><b>Learn</b> starts from nothing: what the map is, how to build one by hand, how to let the deposits decide, what each machine learning algorithm does with the same ground, and how to tell if the map’s any good. <b>Practice</b> makes a new problem every time. <b>Tools</b> has a trainer that teaches a model on a table you paste in, and more.</p>
+						<p>It leans on four others. The <a href="/guides/machine-learning/">Machine Learning Guide</a> takes the algorithms apart, one at a time, and covers the other jobs they do in geology. The <a href="/guides/mineral-systems/">Mineral Systems Guide</a> is about choosing the clues, the <a href="/guides/maps/">Maps and GIS Guide</a> is about getting them onto a map, and the <a href="/guides/statistics/">Statistics Guide</a> has the basics.</p>
 					</section>
 					<section class="part">
 						<h3>The belt in the lessons</h3>
@@ -156,9 +157,13 @@
 		<script src="/projects/assets/js/2026-12-23/learn-parts.js"></script>  <!-- what the drawings, problems and tools share with other guides -->
 		<script src="../assets/js/amounts.js"></script>  <!-- shared by the guides -->
 		<script src="../assets/js/cases.js"></script>  <!-- places that teach something, shared by the guides -->
+		<script src="../assets/js/models.js"></script>  <!-- the models, and how they're tested: shared with the Machine Learning Guide -->
+		<script src="../assets/js/algorithms.js"></script>  <!-- more algorithms, shared the same way -->
+		<script src="../assets/js/learning.js"></script>  <!-- their drawings, shared the same way -->
+		<script src="../assets/js/table.js"></script>  <!-- reading a pasted table, shared the same way -->
 		<script src="assets/js/places.js"></script>  <!-- this guide's places -->
-		<script src="assets/js/models.js"></script>  <!-- the models, and how they're tested -->
 		<script src="assets/js/belt.js"></script>  <!-- the made-up belt they learn from -->
+		<script src="assets/js/belief.js"></script>  <!-- weights from pairs, and belief from counts -->
 		<script src="assets/js/facts.js"></script>  <!-- what's looked up, and the glossary -->
 		<script src="assets/js/figures.js"></script>
 		<script src="assets/js/practice.js"></script>

@@ -1,0 +1,19 @@
+/* The colours of learning.js: for the Machine Learning and the Mineral Prospectivity Mapping Guides. Goes after learn-parts.css, and before the guide's own style.css */
+@layer parts {
+
+/* Shading goes from pale to dark in the guide's own colour, day and night */
+.shade-0 { fill: color-mix(in srgb, var(--brand) 5%, var(--bg)); }
+.shade-1 { fill: color-mix(in srgb, var(--brand) 15%, var(--bg)); }
+.shade-2 { fill: color-mix(in srgb, var(--brand) 27%, var(--bg)); }
+.shade-3 { fill: color-mix(in srgb, var(--brand) 40%, var(--bg)); }
+.shade-4 { fill: color-mix(in srgb, var(--brand) 53%, var(--bg)); }
+.shade-5 { fill: color-mix(in srgb, var(--brand) 67%, var(--bg)); }
+.shade-6 { fill: color-mix(in srgb, var(--brand) 82%, var(--bg)); }
+.shade-7 { fill: var(--brand); }
+.wire { fill: none; stroke: color-mix(in srgb, var(--text) 30%, var(--bg)); stroke-width: 0.8; }
+.fill-ink { fill: var(--text); }
+.edged { stroke: var(--text); stroke-width: 1.2; }
+.figure .on-shade { fill: var(--brand-ink); font-weight: 700; }
+.figure .big-number { font-size: 21px; font-weight: 700; }
+
+}

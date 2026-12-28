@@ -1,8 +1,8 @@
 {
 	"id": "/guides/prospectivity/",
-	"name": "Mineral Prospectivity Mapping and Machine Learning Guide",
+	"name": "Mineral Prospectivity Mapping Guide",
 	"short_name": "Prospectivity",
-	"description": "Mapping where a deposit is most likely, and using machine learning in geology: expert maps, weights of evidence, random forests, fair testing, and what goes wrong. Teach a model on your own table.",
+	"description": "Mapping where a deposit is most likely: expert maps, fuzzy logic, weights of evidence, and random forests, support vector machines and other algorithms side by side. How to test a map, and what goes wrong.",
 	"start_url": "/guides/prospectivity/",
 	"scope": "/guides/prospectivity/",
 	"display": "standalone",

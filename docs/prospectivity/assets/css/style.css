@@ -4,28 +4,15 @@
 :where(html) { --brand: #2f6654; }
 @media (prefers-color-scheme: dark) { :where(html) { --brand: #9fd6c2; } }
 
-/* The maps go from pale to dark in the guide's own colour, day and night */
-.shade-0 { fill: color-mix(in srgb, var(--brand) 5%, var(--bg)); }
-.shade-1 { fill: color-mix(in srgb, var(--brand) 15%, var(--bg)); }
-.shade-2 { fill: color-mix(in srgb, var(--brand) 27%, var(--bg)); }
-.shade-3 { fill: color-mix(in srgb, var(--brand) 40%, var(--bg)); }
-.shade-4 { fill: color-mix(in srgb, var(--brand) 53%, var(--bg)); }
-.shade-5 { fill: color-mix(in srgb, var(--brand) 67%, var(--bg)); }
-.shade-6 { fill: color-mix(in srgb, var(--brand) 82%, var(--bg)); }
-.shade-7 { fill: var(--brand); }
 .best { fill: var(--second); }
 .rock-a { fill: #f2aba4; } .rock-b { fill: #93ad8c; } .rock-c { fill: #d6d0a2; } .rock-d { fill: #d3c7d8; }
-.fault-line, .road-line, .strip-line, .wire { fill: none; }
+.fault-line, .road-line, .strip-line { fill: none; }
 .fault-line { stroke: #1c1a17; stroke-width: 2.4; }
 .road-line { stroke: var(--text); stroke-width: 2; stroke-dasharray: 6 4; }
 .strip-line { stroke: var(--text); stroke-width: 1.2; stroke-dasharray: 3 3; }
 .left-out { fill: none; stroke: var(--text); stroke-width: 3; }
-.wire { stroke: color-mix(in srgb, var(--text) 30%, var(--bg)); stroke-width: 0.8; }
 .deposit { fill: #ffd23f; stroke: #1c1a17; stroke-width: 1.4; }
 .deposit-hidden { fill: #ffffff; stroke: #1c1a17; stroke-width: 1.8; }
 .taught { fill: #ffffff; stroke: #1c1a17; stroke-width: 1; }
-.fill-ink { fill: var(--text); }
-.figure .on-shade { fill: var(--brand-ink); font-weight: 700; }
-.figure .big-number { font-size: 21px; font-weight: 700; }
 
 }

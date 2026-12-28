@@ -1,5 +1,5 @@
-"""Makes tests/files/prospectivity.json: scikit-learn's and SciPy's answers on two public data sets, for checking the Mineral
-Prospectivity Mapping and Machine Learning Guide's own sums (models.js). Run it in the tests folder: pip install scikit-learn scipy"""
+"""Makes tests/files/prospectivity.json: scikit-learn's and SciPy's answers on two public data sets, for checking the
+sums that the Mineral Prospectivity Mapping and Machine Learning Guides share (models.js). Run it in the tests folder: pip install scikit-learn scipy"""
 import json
 import numpy as np
 from scipy.stats import chi2_contingency
