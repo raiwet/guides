@@ -3,8 +3,8 @@ import { test, expect } from './.site/tests/kit/common.mjs';
 import { load, guideTests, tool, type, pick } from './.site/tests/kit/guide.mjs';
 
 const DOCS = '../docs/sedimentary';
-const made = await load(['../../../assets/js/rocks', '../../../assets/js/cases', 'places', 'grains', 'sums', 'sediments', 'facts', 'figures', 'practice', 'explorers', 'lessons'], 'Rocks, Places, Grains, Sums, Sediments, Facts, Figures, Practice, Explorers, Lessons', DOCS), { Rocks, Places, Grains, Sums, Sediments, Facts } = made;
-const TOOLS = ['where', 'signs', 'burrows', 'sieve', 'flow', 'burial', 'drying', 'settling', 'moving', 'dunes', 'currents', 'weathering', 'sandcount', 'ages', 'perm', 'maturity', 'backstrip', 'cases', 'terms'];
+const made = await load(['../../../assets/js/rocks', '../../../assets/js/cases', 'places', 'grains', 'sums', 'sediments', 'facts', 'structures', 'marks', 'structure-figures', 'figures', 'practice', 'explorers', 'lessons'], 'Rocks, Places, Grains, Sums, Sediments, Facts, Structures, Marks, StructureFigures, Figures, Practice, Explorers, Lessons', DOCS), { Rocks, Places, Grains, Sums, Sediments, Facts } = made;
+const TOOLS = ['where', 'signs', 'identify', 'younging', 'burrows', 'sieve', 'flow', 'burial', 'drying', 'settling', 'moving', 'dunes', 'currents', 'weathering', 'sandcount', 'ages', 'perm', 'maturity', 'backstrip', 'cases', 'terms'];
 guideTests({ name: 'Sedimentary Guide', docs: DOCS, made, tools: TOOLS, examples: TOOLS.filter(name => !['signs', 'burrows', 'cases', 'terms'].includes(name)) });
 
 // By hand from Folk and Ward's formulas: 5, 16, 50, 84 and 95% at phi 0, 1, 2, 3 and 4
@@ -85,6 +85,65 @@ test('the newer tools answer', async ({ page }) => {
 	await tool(page, 'sandcount'); await type(page, { 'sandcount-quartz': 100, 'sandcount-feldspar': 60, 'sandcount-rock': 40, 'sandcount-matrix': 80 }); await expect(answer).toContainText('Feldspathic wacke');
 	await tool(page, 'ages'); await type(page, { 'ages-list': '100, 1\n101 1\n102 ± 1\n2700, 20' }); await expect(answer).toContainText('No older than about 101'); await type(page, { 'ages-list': '100, 1\nold' }); await expect(answer).toContainText('Line 2');
 	await tool(page, 'maturity'); await type(page, { 'maturity-km': 3, 'maturity-rise': 30, 'maturity-top': 10 }); await expect(answer).toContainText('0.64%'); await pick(page, 'maturity-kind', 'shine'); await type(page, { 'maturity-shine': 1.6 }); await expect(answer).toContainText('wet gas');
-	await tool(page, 'cases'); await page.selectOption('#box-cases-region', 'Saskatchewan'); await expect(answer.locator('.case')).toHaveCount(9); await page.selectOption('#box-cases-region', ''); await page.fill('#box-cases-find', 'Joggins'); await expect(answer.locator('h3').first()).toHaveText('Joggins');
+	await tool(page, 'cases'); await page.selectOption('#box-cases-region', 'Saskatchewan'); await expect(answer.locator('.case')).toHaveCount(11); await page.selectOption('#box-cases-region', ''); await page.fill('#box-cases-find', 'Joggins'); await expect(answer.locator('h3').first()).toHaveText('Joggins');
 	await tool(page, 'terms'); await page.fill('#box-terms-find', 'varve'); await expect(answer).toContainText('Varve');
+});
+
+// ── Structures ──
+test('every structure is complete, and drawn', () => {
+	const { Structures, Marks } = made, ids = Structures.LIST.map(({ id }) => id);
+	expect(new Set(ids).size).toBe(ids.length); expect([...Marks.IDS].sort()).toEqual([...ids].sort());
+	for (const { id, name, group, rock, at, form, look, means, steps, up, trust, limit, core, like, hole } of Structures.LIST) {
+		expect(Structures.GROUPS[group], id).toBeTruthy(); expect(steps.length, id).toBe(3); expect([0, 1, 2, 3], id).toContain(trust); expect(Boolean(up), `${id}: a clue, or none`).toBe(trust > 0);
+		for (const words of [name, look, means, limit, core, ...steps]) expect(words.length, id).toBeGreaterThan(4);
+		for (const [kind, values] of Object.entries({ rock, at, form })) for (const value of values) expect(Structures.ASK[kind][1].some(([one]) => one === value), `${id} ${kind} ${value}`).toBe(true);
+		expect(ids, id).toContain(like[0]); expect(like[0], id).not.toBe(id); expect(like.length, id).toBe(3); expect(hole > 30 && hole < 310, id).toBe(true);
+		for (const step of [1, 2, 3]) expect(Marks.art(id, step), `${id} ${step}`).not.toMatch(/NaN|undefined|<text/);  // no words: problems show these
+	}
+	// Asked for just what it is, each structure comes out at the top, or level with it
+	for (const one of Structures.LIST) { const found = Structures.identify({ rock: one.rock[0], at: one.at[0], form: one.form[0] }); expect(found[0].share).toBeCloseTo(100, 6); expect(found.filter(({ share }) => share > 99.9).map(({ one: { id } }) => id), one.id).toContain(one.id); }
+	expect(Structures.identify({})).toEqual([]);
+});
+
+test('beds that move: later ones cut earlier ones, and nothing is above the last', () => {
+	const { Marks } = made, rows = Marks.moving({ base: 90, long: 60, high: 14, go: 5, rise: 1, count: 30 }); expect(rows.length).toBe(30); expect(Math.min(...rows[0])).toBeGreaterThan(75); expect(Math.max(...rows[0])).toBeLessThanOrEqual(90);
+	const drawn = Marks.laid(rows), top = Math.min(...rows.at(-1)), heights = [...drawn.matchAll(/d="M([^"]+)" class="layer"/g)].flatMap(([, points]) => points.split('L').map(point => Number(point.split(' ')[1]))); expect(heights.length).toBeGreaterThan(50); expect(Math.min(...heights)).toBeGreaterThanOrEqual(top - 0.1);
+});
+
+test('by hand: apparent dip, climb, antidunes and strain', () => {
+	const { StructureFigures: { seen, climbOf, strainedAngle } } = made;
+	expect(seen(0)).toBeCloseTo(28, 9); expect(seen(90)).toBeCloseTo(0, 6); expect(seen(60)).toBeCloseTo(Math.atan(Math.tan(28 * Math.PI / 180) / 2) * 180 / Math.PI, 9); expect(climbOf(10)).toBeCloseTo(45, 9);
+	// A surface wave in deep water: speed squared is g times its length, over 2 pi. 1 m is 1.25 m/s
+	expect(Sums.antidune(1)).toBeCloseTo(1.2495, 3); expect(Sums.antidune(4) / Sums.antidune(1)).toBeCloseTo(2, 9);
+	expect(strainedAngle(1, 0)).toBeCloseTo(28, 9); expect(strainedAngle(0.25, 0)).toBeCloseTo(Math.atan(Math.tan(28 * Math.PI / 180) * 0.25) * 180 / Math.PI, 9); expect(strainedAngle(1, 3)).toBeGreaterThan(90);
+});
+
+test('the fold: age, way-up and cleavage agree with each other', () => {
+	const { limb, ageAt, pointOf, holeRuns, LONG } = made.StructureFigures; let over = 0;
+	for (let at = 0; at < LONG; at += 5) {
+		expect(ageAt(...pointOf(at, 4.5)), `age at ${at}`).toBeCloseTo(4.5, 6);
+		const { spot: [x, y], isOver, dip, side, cleavage } = limb(at); if (dip > 88) continue;
+		expect(ageAt(x, y - 0.5) < ageAt(x, y + 0.5), `overturned at ${at}`).toBe(isOver);  // older above means overturned
+		expect(side === 'right' && dip > cleavage, `the rule at ${at}`).toBe(isOver); over += isOver;
+	}
+	expect(over).toBeGreaterThan(5); for (let x = 10; x <= 250; x += 5) { const runs = holeRuns(x); expect(runs.length, `hole at ${x}`).toBeGreaterThan(0); runs.slice(1).forEach(({ way }, i) => expect(way).not.toBe(runs[i].way)); }
+});
+
+test('a younging log finds the flips, and sets weak ones aside', () => {
+	const { younging, named } = made.Structures, log = list => younging(list.map(([depth, way, weight = 3]) => ({ depth, way, weight })));
+	expect(log([[10, 'up'], [20, 'up'], [30, 'down'], [40, 'up']]).flips.map(({ from, to, now }) => [from, to, now])).toEqual([[20, 30, 'down'], [30, 40, 'up']]);
+	const weak = log([[30, 'up'], [10, 'up'], [20, 'down', 1]]); expect(weak.flips.length).toBe(0); expect(weak.doubts.map(({ depth }) => depth)).toEqual([20]); expect(weak.runs[0]).toMatchObject({ from: 10, to: 30, weight: 6 });
+	expect(log([[10, 'up'], [20, 'down', 0]])).toMatchObject({ flips: [], doubts: [{ depth: 20 }] }); expect(log([[10, 'up', 0]]).runs).toEqual([]);
+	for (const [words, id] of [['graded', 'graded'], ['Flames', 'loads'], ['load casts', 'loads'], ['pillow lava', 'pillow'], ['bubbles', 'lava'], ['cross-beds', 'cross'], ['HCS', 'hummock'], ['scour', 'scour'], ['wave ripples', 'wave']]) expect(named(words)?.id, words).toBe(id);
+	expect(named('zzz')).toBeUndefined(); expect(named('')).toBeUndefined();
+});
+
+test('the structure tools answer', async ({ page }) => {
+	const answer = page.locator('#tool-answer'), { Structures } = made;
+	await page.goto('./'); await tool(page, 'signs'); await expect(answer).toContainText('Current ripples');
+	for (const group of Object.keys(Structures.GROUPS)) { await page.selectOption('#box-sign-group', group); for (const { id, name } of Structures.LIST.filter(one => one.group === group)) { await page.selectOption('#box-sign', id); await expect(answer.locator('.result')).toContainText(name); expect(await answer.innerHTML(), id).not.toMatch(/NaN|undefined/); } }
+	await page.selectOption('#box-sign-group', 'igneous'); await page.selectOption('#box-sign', 'spinifex'); await page.reload(); await expect(answer.locator('.result')).toContainText('Spinifex');
+	await tool(page, 'identify'); await page.selectOption('#box-identify-form', 'fold'); await expect(answer).toContainText('Convolute bedding'); await expect(answer.locator('.found-item').first()).toBeVisible();
+	await tool(page, 'younging'); await page.click('#tool-fields .example'); await expect(answer).toContainText('It turns over twice'); await expect(answer).toContainText('110 and 152 m'); await expect(answer).toContainText('Set aside');
+	await type(page, { 'younging-list': '10, graded, up\n20, nonsense' }); await expect(answer).toContainText('Line 2 can’t be read'); await type(page, { 'younging-list': '10 m, graded?, up\n20; scour; u' }); await expect(answer).toContainText('Younger up the hole, all the way'); await type(page, { 'younging-list': '10, stylolites, up' }); await expect(answer).toContainText('None of these');
 });

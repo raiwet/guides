@@ -10,7 +10,8 @@
 	in are kept on this device. Lessons done and scores go to the Sheet, and nothing that's typed
 	(progress.js).
 
-	The structures, burrows and environments are in sediments.js, the sums in grains.js and sums.js,
+	About 50 structures, with how each forms and which way was up, are in structures.js, and are drawn by
+	marks.js and structure-figures.js. Burrows and environments are in sediments.js, the sums in grains.js and sums.js,
 	the facts and glossary in facts.js, and real places in places.js. The drawings are
 	in figures.js, the lessons in lessons.js (and what you play with in them in explorers.js), the
 	problems in practice.js, and the tools in app.js. Drawing rock and beds (rocks.js) and
@@ -101,8 +102,8 @@
 				<div class="dialog-body">
 					<section class="part">
 						<h3>How to use this</h3>
-						<p><b>Learn</b> starts from nothing and builds up. <b>Practice</b> makes a new problem every time, and tells you what a wrong answer likely mixed up. <b>Tools</b> looks up structures, burrows, environments, places and terms, and does the sums.</p>
-						<p>The lessons go in order, but each section stands alone. If you log core, start with <b>Sedimentary structures</b> and <b>Sedimentary rocks at work</b>. For Canada and the world, there’s a section of its own.</p>
+						<p><b>Learn</b> starts from nothing and builds up. <b>Practice</b> makes a new problem every time, and tells you what a wrong answer likely mixed up. <b>Tools</b> looks up structures, burrows, environments, places and terms, helps identify a structure, finds folds from way-up readings, and does the sums.</p>
+						<p>The lessons go in order, but each section stands alone. If you log core, start with <b>Recognizing structures</b> and <b>Sedimentary rocks at work</b>. For folded rock, start with <b>Way-up and younging</b>. For Canada and the world, there’s a section of its own.</p>
 						<p>To name a sandstone or limestone, use the <a href="/rock-classifier/">Rock Classifier</a>. For how beds stack up as the sea comes and goes, see the <a href="/guides/sequence-stratigraphy/">Sequence Stratigraphy Guide</a>.</p>
 					</section>
 					<section class="part">
@@ -119,6 +120,9 @@
 						<h3>How far to trust the tools</h3>
 						<ul>
 						<li><b>Depositional environment</b> weighs clues the way this guide’s author would. Two or three beds together tell you far more than one.</li>
+						<li><b>Structures</b> are drawn as clear examples. Real ones are messier, and half of them won’t show what you want.</li>
+						<li><b>Identify a structure</b> gives a list to check, not an answer.</li>
+						<li><b>Younging log</b> weighs each clue by how far it’s usually trusted. It can’t tell a fold from a fault, or see a piece of core that’s upside down in its box.</li>
 						<li><b>What the bed does:</b> for water about a third of a metre deep. Deeper water needs more speed.</li>
 						<li><b>Burial:</b> averages for whole basins. A real sand can be off by 10% either way.</li>
 						<li><b>Settling and transport:</b> for loose, natural grains in clean water. Mud clumps and sticks, and mixed sizes shelter each other.</li>
@@ -140,6 +144,8 @@
 						<li><b>Evaporites:</b> the usual figures for 1,000 m of sea water</li>
 						<li><b>Settling:</b> Ferguson and Church, 2004. <b>Moving grains:</b> Shields’ curve, as fitted by Soulsby, 1997</li>
 						<li><b>Dunes from cross-beds:</b> Leclair and Bridge, 2001</li>
+						<li><b>Antidune speed:</b> the speed of a surface wave of the same length, after Kennedy, 1963</li>
+						<li><b>Ripple and dune drawings:</b> worked out by moving the bed step by step, and keeping what isn’t worn away, the way Rubin, 1987 did</li>
 						<li><b>Weathering index:</b> Nesbitt and Young, 1982</li>
 						<li><b>Permeability:</b> Krumbein and Monk, 1943, with Kozeny and Carman’s rule for porosity</li>
 						<li><b>Reflectance and heat:</b> Barker and Pawlewicz, 1994</li>
@@ -162,6 +168,9 @@
 		<script src="assets/js/sums.js"></script>
 		<script src="assets/js/sediments.js"></script>
 		<script src="assets/js/facts.js"></script>  <!-- what's looked up, and the glossary -->
+		<script src="assets/js/structures.js"></script>  <!-- the structures: how they form, way-up, and what they're mistaken for -->
+		<script src="assets/js/marks.js"></script>  <!-- a drawing of each -->
+		<script src="assets/js/structure-figures.js"></script>  <!-- those, turned over, in core, side by side and folded -->
 		<script src="assets/js/figures.js"></script>
 		<script src="assets/js/practice.js"></script>
 		<script src="assets/js/explorers.js"></script>

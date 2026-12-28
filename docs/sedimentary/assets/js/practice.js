@@ -35,6 +35,8 @@ const Practice = (function () {
 		['Limestone is cut by jagged, dark seams, like a graph. What are they?', 'Stylolites: some of it dissolved under pressure', [['Cracks', 'They look like it, but rock is missing, not moved apart.'], ['Burrows', 'Those are tubes.'], ['Mud cracks', 'Those are wedges, from the top.']], 'The dark line is what wouldn’t dissolve. They can block flow up and down.'],
 	];
 
+	// The ones that can be read from a drawing alone, whichever way it's turned
+	const CLEAR = ['cross', 'trough', 'wind', 'climb', 'wave', 'scour', 'graded', 'loads', 'balls', 'flutes', 'convolute', 'dish', 'volcano', 'hooked', 'cracks', 'roots', 'burrowed', 'mats', 'geopetal', 'pillow', 'lava', 'spinifex'];
 	const bank = (id, name, lesson, list) => ({ id, name, lesson, make: random => asked(random, list) });  // [question, right answer, [[wrong answer, why]], worked]
 
 	const KINDS = [
@@ -133,6 +135,212 @@ const Practice = (function () {
 			const kind = anyOf(random, Object.keys(UP)), flip = random() < 0.5, one = SIGNS.find(({ id }) => id === kind);
 			return { ask: 'This is drawn as you’d see it in a cliff. Is the bed the right way up?', figure: { sign: { kind, names: false, flip } }, choices: words(random, flip ? 'No, it’s upside down' : 'Yes, it’s the right way up', [[flip ? 'Yes, it’s the right way up' : 'No, it’s upside down', `Look again. The right way up: ${small(UP[kind])}.`], ['There’s no way to tell', `There is. The right way up: ${small(UP[kind])}.`]]), worked: `${one.name}. The right way up: ${small(UP[kind])}. Here it’s ${flip ? 'the other way, so the rock has been folded right over' : 'just like that'}.` };
 		} },
+		// ── Structures, how they form and which way was up ──
+		{ id: 'structurename', name: 'Name the structure', lesson: 'identify', make(random) {
+			const one = anyOf(random, Structures.LIST), [other, , theirs] = one.like, close = Structures.find(other), rest = mixed(random, Structures.LIST.filter(({ id, group }) => id !== one.id && id !== other && group !== one.group)).slice(0, 2);
+			return { ask: 'What’s this called?', figure: { piece: { kind: one.id } }, choices: words(random, one.name, [[close.name, `That one: ${small(theirs)}.`], ...rest.map(({ name, look }) => [name, `That one: ${small(look)}.`])]), worked: `${one.name}. ${one.look}. ${one.means}` };
+		} },
+		{ id: 'howforms', name: 'How structures form', lesson: 'identify', make(random) {
+			const one = anyOf(random, Structures.LIST), at = random() < 0.5 ? 0 : 2, others = one.steps.filter((_, i) => i !== at), far = anyOf(random, Structures.LIST.filter(({ group }) => group !== one.group)).steps[at];
+			return { ask: `${one.name}: what happens ${at ? 'last' : 'first'}?`, choices: words(random, one.steps[at], [...others.map(step => [step, one.steps.indexOf(step) === 1 ? 'That’s the middle step.' : at ? 'That’s how it starts.' : 'That’s how it ends.']), [far, 'That’s for a different structure.']]), worked: `In order: ${one.steps.map(small).join('; then ')}.`, after: { formation: { kind: one.id } } };
+		} },
+		{ id: 'telling', name: 'Telling two apart', lesson: 'falsebeds', make(random) {
+			const one = anyOf(random, Structures.LIST), [other, mine, theirs] = one.like, far = anyOf(random, Structures.LIST.filter(({ id, group }) => id !== other && group !== one.group));
+			return { ask: `${one.name} or ${small(Structures.find(other).name)}? What would point to the first one?`, choices: words(random, mine, [[theirs, `That points to ${small(Structures.find(other).name)}.`], [far.look, `That’s ${small(far.name)}.`]]), worked: `${one.name}: ${small(mine)}. ${Structures.find(other).name}: ${small(theirs)}.`, after: { mixup: { kind: one.id } } };
+		} },
+		{ id: 'upright', name: 'Right way up, or not', lesson: 'trust', make(random) {
+			const one = Structures.find(anyOf(random, CLEAR)), flip = random() < 0.5;
+			return { ask: 'This is a cliff, as you’d see it. Is the bed the right way up?', figure: { piece: { kind: one.id, turn: flip ? 180 : 0 } }, choices: words(random, flip ? 'No, it’s overturned' : 'Yes, it’s the right way up', [[flip ? 'Yes, it’s the right way up' : 'No, it’s overturned', `Look again. The right way up: ${small(one.up)}`], ['There’s nothing here to tell by', `There is. The right way up: ${small(one.up)}`]]), worked: `${one.name}. ${one.up}`, after: { upright: { kind: one.id } } };
+		} },
+		{ id: 'onend', name: 'Beds standing on end', lesson: 'tilted', make(random) {
+			const one = Structures.find(anyOf(random, CLEAR)), right = random() < 0.5, side = right ? 'To the right' : 'To the left', other = right ? 'To the left' : 'To the right';
+			return { ask: 'These beds are vertical. Which way do they get younger?', figure: { piece: { kind: one.id, turn: right ? 90 : -90 } }, choices: words(random, side, [[other, `That’s toward the older side. The right way up: ${small(one.up)}`], ['Upward, as always', 'Only in flat beds that haven’t been turned over.']]), worked: `${one.name}. ${one.up} So turn it back in your head: the top was on the ${right ? 'right' : 'left'}.`, after: { upright: { kind: one.id } } };
+		} },
+		{ id: 'coreup', name: 'Younging from core', lesson: 'youngcore', make(random) {
+			const one = Structures.find(anyOf(random, ['graded', 'scour', 'loads', 'geopetal', 'lava', 'spinifex', 'metagraded', 'dish', 'mats'])), flip = random() < 0.5;
+			return { ask: 'The top of this piece is its up-hole end. Which way do the beds get younger?', figure: { corepiece: { kind: one.id, flip } }, choices: words(random, flip ? 'Down the hole' : 'Up the hole', [[flip ? 'Up the hole' : 'Down the hole', `Look again. ${one.up}`], ['It can’t be told without oriented core', 'Up or down the hole can. Only a compass direction needs orienting.']]), worked: `${one.name}. ${one.up}` };
+		} },
+		{ id: 'trust', name: 'Trusting a clue', lesson: 'trust', make(random) {
+			const useless = random() < 0.5, one = anyOf(random, Structures.LIST.filter(({ trust }) => useless ? trust === 0 : trust === 3)), wrong = mixed(random, Structures.LIST.filter(({ trust }) => useless ? trust >= 2 : trust <= 1)).slice(0, 3);
+			return { ask: useless ? 'Which of these can’t tell you which way was up?' : 'Which of these is the strongest clue to which way was up?', choices: words(random, one.name, wrong.map(({ name, up, limit, trust }) => [name, useless ? `It can: ${small(up)}` : trust ? `It’s weak. ${limit}` : `It says nothing. ${limit}`])), worked: `${one.name}. ${useless ? one.limit : one.up}`, after: { upright: { kind: one.id } } };
+		} },
+		{ id: 'overturned', name: 'Overturned by the numbers', lesson: 'tilted', make(random) {
+			const [dips, away] = anyOf(random, [['west', 'east'], ['east', 'west'], ['north', 'south'], ['south', 'north']]), dip = anyOf(random, [35, 50, 65, 75, 85]), isOver = random() < 0.5;
+			return { ask: `A bed dips ${dip}° to the ${dips}. Graded beds show it gets younger to the ${isOver ? away : dips}. What is it?`, choices: words(random, isOver ? 'Overturned' : 'The right way up', [[isOver ? 'The right way up' : 'Overturned', isOver ? `Then it would get younger to the ${dips}, the way it dips.` : `Then it would get younger to the ${away}, away from its dip.`], ['Vertical', `A dip of ${dip}° isn’t vertical.`]]), worked: 'The right way up, a bed gets younger the way it dips. Overturned, it’s the opposite.' };
+		} },
+		{ id: 'limb', name: 'Bedding against cleavage', lesson: 'cleavageup', make(random) {
+			const [side, opposite] = anyOf(random, [['west', 'east'], ['east', 'west'], ['north', 'south'], ['south', 'north']]), kind = anyOf(random, ['over', 'steep', 'opposite']), cleavage = anyOf(random, [45, 50, 55, 60]), bed = kind === 'over' ? cleavage + anyOf(random, [15, 20, 25]) : cleavage - anyOf(random, [15, 20, 25]), isOver = kind === 'over';
+			return { ask: `Bedding dips ${bed}° ${side}. Cleavage dips ${cleavage}° ${kind === 'opposite' ? opposite : side}. If the rock was folded once, what are the beds?`, choices: words(random, isOver ? 'Overturned' : 'The right way up', [[isOver ? 'The right way up' : 'Overturned', isOver ? 'Then cleavage would be the steeper one.' : kind === 'opposite' ? 'They dip opposite ways, which only happens on the right-way-up side.' : 'Then bedding would be the steeper one.'], ['At a fold hinge', 'There, bedding and cleavage are about square to each other, across the whole outcrop.']]), worked: isOver ? 'They dip the same way, and bedding is steeper: overturned.' : kind === 'opposite' ? 'They dip opposite ways: the right way up.' : 'They dip the same way, and cleavage is steeper: the right way up.' };
+		} },
+		{ id: 'younglog', name: 'Reading a younging log', lesson: 'youngmap', make(random) {
+			const flips = between(random, 0, 3), count = flips + between(random, 4, 5), turns = mixed(random, Array.from({ length: count - 1 }, (_, i) => i + 1)).slice(0, flips); let way = random() < 0.6 ? 'up' : 'down', depth = between(random, 2, 9) * 10;
+			const readings = Array.from({ length: count }, (_, i) => { if (turns.includes(i)) way = way === 'up' ? 'down' : 'up'; depth += between(random, 8, 40); return { depth, way, name: Structures.find(anyOf(random, ['graded', 'loads', 'scour', 'cross', 'flutes'])).name }; }), write = many => many === 0 ? 'None' : many === 1 ? 'One' : ['Two', 'Three', 'Four', 'Five'][many - 2];
+			return { ask: 'Arrows point the way it gets younger. At least how many fold hinges or faults does this hole cross?', figure: { younglog: { readings } }, choices: words(random, write(flips), [flips + 1, flips + 2, flips - 1, flips - 2].filter(many => many >= 0).map(many => [write(many), many > flips ? 'Count only the places where the arrow changes.' : 'It changes more often than that.'])), worked: flips ? `The arrow changes ${flips === 1 ? 'once' : `${flips} times`}. Each change needs a hinge or a fault.` : 'The arrow never changes. There could still be faults, or folds the hole missed.', after: { younglog: { readings, runs: Structures.younging(readings.map(one => ({ ...one, weight: 3 }))).runs } } };
+		} },
+		{ id: 'climbangle', name: 'Angle of climb', lesson: 'ripples', make(random) {
+			const along = anyOf(random, [10, 20, 40, 50]), up = along * anyOf(random, [0.1, 0.2, 0.3, 0.5]), angle = Math.atan(up / along) * 180 / Math.PI;
+			return { ask: `Ripples move ${say(along)} cm an hour while the bed builds up ${say(up)} cm an hour. At what angle do they climb?`, choices: numbers(random, angle, [[90 - angle, 'Upside down. It’s how fast it builds up, divided by how fast it moves.'], [100 * up / along, 'That’s a percent slope, not degrees.'], [angle * 3, 'About three times too steep.'], [angle / 3, 'About three times too gentle.']], value => `${say(value, 2)}°`, 0.12), worked: `The slope is ${say(up)} ÷ ${say(along)} = ${say(up / along, 2)}. The angle with that tangent is ${say(angle, 2)}°. ${angle > 15 ? 'Steep enough to keep whole ripples.' : 'The upstream sides are worn away.'}`, after: { climbing: { rise: 10 * up / along } } };
+		} },
+		{ id: 'apparent', name: 'Apparent dip', lesson: 'blocks', make(random) {
+			const real = anyOf(random, [20, 25, 30]), cut = anyOf(random, [30, 45, 60, 75]), radians = Math.PI / 180, got = Math.atan(Math.tan(real * radians) * Math.cos(cut * radians)) / radians;
+			return { ask: `Cross-beds slope at ${real}°. You see them on a face cut ${cut}° from the way they slope. How steep do they look?`, choices: numbers(random, got, [[real, 'Only on a face straight along the slope.'], [Math.atan(Math.tan(real * radians) * Math.sin(cut * radians)) / radians, 'That uses the sine. The angle was measured from the slope, so use the cosine.'], [Math.min(80, real + cut / 3), 'It never looks steeper than it is.'], [got / 2.2, 'Too gentle.']], value => `${say(value, 2)}°`, 0.12), worked: `The tangent of ${real}°, times the cosine of ${cut}°, is ${say(Math.tan(got * radians), 2)}. That’s ${say(got, 2)}°. A face at 90° would show flat lines.`, after: { cutface: { angle: cut } } };
+		} },
+		bank('ripples', 'Ripples', 'ripples', [
+			['What do steeply climbing ripples say about time?', 'The bed built up in hours', [['It took thousands of years', 'Then ripples would have been worn away over and over'], ['It was dry for a while', 'They form under water'], ['Nothing at all', 'The climb is a ratio of two speeds']], 'Sand was raining down as they moved.'],
+			['Why can’t ripples tell you how deep the water was?', 'Their size hardly changes with depth', [['They only form in one depth', 'They form at any depth, even the deep sea'], ['They’re too small to measure', 'They’re easy to measure'], ['They’re always worn off', 'Many are kept whole']], 'Dunes do grow with depth. Ripples grow with grain size.'],
+			['Which sand can’t make current ripples?', 'Coarse sand, over about 0.7 mm', [['Very fine sand', 'It does easily'], ['Medium sand', 'It does easily'], ['Any quartz sand', 'Most ripples are in quartz sand']], 'Coarse sand goes to a flat bed, then dunes.'],
+			['Which surface in rippled rock slopes up, downstream?', 'The boundary between climbing sets', [['The slanted layers inside', 'They slope down, downstream'], ['The base of the bed', 'It’s about flat'], ['A mud drape', 'It follows the ripple’s shape']], 'The steeper it is, the faster sand was settling.'],
+		]),
+		bank('blocks', 'Structures in 3D', 'blocks', [
+			['On which face do trough cross-beds look like bowls?', 'Across the flow', [['Along the flow', 'There, they’re slanted'], ['On top', 'There, they’re nested curves'], ['On every face', 'That’s nearer to hummocks']], 'You’re looking up or down the current.'],
+			['Nested curves on a flat top of sandstone open to the north. Which way was the current?', 'North', [['South', 'They open downstream'], ['East or west', 'The rows run along the current'], ['It can’t say', 'It’s one of the best there is']], 'It’s called rib-and-furrow.'],
+			['Which structure looks about the same on every face?', 'Hummocky beds', [['Tabular cross-beds', 'They’re slanted one way and flat the other'], ['Current ripples', 'They have a direction'], ['Point bar layers', 'They slope one way']], 'Waves came from all sides, with no steady direction.'],
+			['Why look for a second face?', 'One face shows a slope that may be too gentle', [['The first is always wrong', 'It might be the true slope'], ['Rock differs on each side', 'It’s the same bed'], ['To find fossils', 'Handy, but not the reason']], 'It’s only the true slope along the flow.'],
+		]),
+		bank('windbeds', 'Wind-made layers', 'windbeds', [
+			['What are pin-stripes in a sandstone?', 'Layers left by wind ripples', [['Mud drapes', 'Those are mud, from water'], ['Stylolites', 'Those are jagged, and in limestone'], ['Roots', 'Those branch']], 'Each is a fine line under slightly coarser sand.'],
+			['Sand that avalanches down a dune leaves what?', 'Wedges a few centimetres thick', [['Flat clay layers', 'Clay blows away'], ['Pebble beds', 'Wind can’t move pebbles'], ['Cracks', 'Dry sand doesn’t crack']], 'It’s called grain flow, and it lets fluid through best.'],
+			['Which would argue against a wind dune?', 'Mica flakes and mud chips in the cross-beds', [['Frosted grains', 'That’s for wind'], ['Very even sand', 'That’s for wind'], ['Sets 5 m thick', 'That’s common in dunes']], 'Mica and mud are blown right away.'],
+			['How steep can the steep side of a dry dune be?', 'About 34°', [['About 10°', 'It’s much steeper'], ['About 60°', 'Dry sand would slide'], ['Straight up', 'Only damp sand does that, briefly']], 'It’s the angle dry sand rests at.'],
+		]),
+		bank('fastbeds', 'Fast, shallow water', 'fastbeds', [
+			['What does parting lineation tell you?', 'The line of the flow, but not which end', [['How deep it was', 'Not directly'], ['Which way was up', 'Flat layers can’t'], ['How old it is', 'Not at all']], 'The streaks run along the current.'],
+			['Which way do antidune layers slope?', 'Upstream', [['Downstream', 'That’s dunes'], ['Straight down', 'They’re very gentle'], ['Toward land', 'That isn’t what sets them']], 'Sand settles on the upstream side.'],
+			['Low wedges of even sand, with dark bands of heavy minerals, suggest what?', 'A beach', [['A deep-sea fan', 'Its sand is graded, with mud'], ['A swamp', 'It’s mud and coal'], ['A reef', 'It’s limestone']], 'Swash sorts by weight as it drains.'],
+			['Flat layers in fine sand and in mud: what’s the difference?', 'Sand means fast water, and mud means still water', [['There’s none', 'The grain size changes the meaning'], ['Mud means fast water', 'Mud can’t settle then'], ['Sand means wind', 'It can, but fast water is more common']], 'Always read the structure with its grain size.'],
+		]),
+		bank('channels', 'Channels and gravel', 'channels', [
+			['Which way do flat pebbles lean in a river?', 'Down toward upstream', [['Down toward downstream', 'The current would flip them'], ['Toward the banks', 'Not usually'], ['Any way at all', 'A strong flow lines them up']], 'It’s called imbrication.'],
+			['Point bar layers slope which way?', 'Across the river, toward its channel', [['Downstream', 'That’s the smaller cross-beds inside'], ['Upstream', 'That’s flat pebbles'], ['They’re flat', 'They slope at 5 to 15°']], 'The bar grows sideways as the bend moves.'],
+			['What’s a lag?', 'The heaviest material, left on a scoured surface', [['Mud that settled late', 'That’s a drape'], ['A slow river', 'It’s a deposit'], ['A gap in the core', 'That’s lost core']], 'Gold and diamonds gather there too.'],
+			['Mud chips fill the base of a sandstone. Where are they from?', 'Close by', [['Hundreds of kilometres away', 'They’d fall apart'], ['A volcano', 'They’re mudstone'], ['Below, long afterward', 'They came with the sand']], 'The flow tore up its own bed or bank.'],
+		]),
+		bank('waveripples', 'Wave ripples', 'waveripples', [
+			['How do wave ripples look from above?', 'Long, straight crests that fork', [['Short crescents', 'Those are current ripples'], ['Polygons', 'Those are mud cracks'], ['Round pits', 'Those are raindrops or gas']], 'The fork is a very good sign.'],
+			['Ripple crests run northwest. Which way did the shore run, roughly?', 'Northwest', [['Northeast', 'Waves bend until their crests line up with the shore'], ['North', 'About 45° off'], ['It can’t be guessed', 'It’s rough, but useful']], 'Waves turn to face the shore as it gets shallow.'],
+			['Ripples lean a little one way, but have straight, forking crests. What made them?', 'Waves and a current together', [['Wind', 'Wind ripples are very low, with coarse crests'], ['A turbidity current', 'It has no back-and-forth'], ['Ice', 'It doesn’t make ripples']], 'They’re called combined-flow ripples.'],
+			['Do wave ripples prove shallow water?', 'Only that waves reached the bottom', [['Yes, under 1 m', 'Storm waves can reach 100 m'], ['Yes, a beach', 'They’re on open shelves too'], ['No, they mean deep sea', 'Waves don’t reach there']], 'Look at what’s around them.'],
+		]),
+		bank('flaser', 'Sand and mud mixed', 'flaser', [
+			['Rippled sand has wisps of mud in its troughs. What’s it called?', 'Flaser bedding', [['Lenticular bedding', 'That’s mostly mud'], ['Wavy bedding', 'That’s about half and half'], ['Massive bedding', 'That has no layers']], 'Mostly sand.'],
+			['Going up, flaser changes to wavy, then lenticular. What does it mean?', 'Weaker currents, or less sand', [['Stronger currents', 'Then the mud would go'], ['It’s overturned', 'It can change either way'], ['It dried out', 'You’d want cracks for that']], 'On a tidal flat, that’s moving toward land.'],
+			['What best shows that mixed sand and mud is tidal?', 'Paired drapes, with a thick-and-thin rhythm', [['Any mud at all', 'Rivers and storms leave mud too'], ['Ripples', 'They’re everywhere'], ['A dark colour', 'It only means carbon']], 'It takes two pauses a tide, and two weeks of tides.'],
+			['Why do thin mud wisps matter in a reservoir?', 'They block flow up and down', [['They hold most of the oil', 'They hold almost none'], ['They make it radioactive', 'Only slightly'], ['They dissolve', 'Clay doesn’t']], 'It can still flow well sideways.'],
+		]),
+		bank('grading', 'Graded beds', 'grading', [
+			['What’s the best way to find the base of a graded bed?', 'The sharp contact', [['The darkest part', 'That’s usually the muddy top'], ['The side facing down', 'It may be overturned'], ['The thickest part', 'Beds don’t have one']], 'Sand over mud is sudden. Sand into mud is gradual.'],
+			['A 20 m succession gets coarser upward over many beds. Is it overturned?', 'Not from that', [['Yes, coarse is always the base', 'Only within one bed, and not always'], ['Yes, if it’s old', 'Age doesn’t matter'], ['It’s impossible', 'Deltas and beaches do it']], 'Coarsening-upward successions are normal. Look inside single beds.'],
+			['What makes a bed coarser upward?', 'Grains jostling in a dense, moving layer', [['Slow settling in still water', 'That gives finer upward'], ['Burrowing', 'That mixes it'], ['Waves', 'They sort it, but don’t do that']], 'Small grains fall between large ones.'],
+			['Only the largest grains get finer upward, with mud all through. What was the flow like?', 'Dense', [['Thin and clear', 'Then every size would grade'], ['Very slow', 'It wouldn’t carry pebbles'], ['Made of wind', 'Wind leaves no mud']], 'It’s called coarse-tail grading.'],
+		]),
+		bank('rhythmites', 'Varves and dropstones', 'rhythmites', [
+			['When does the clay in a varve settle?', 'In winter, under ice', [['In spring floods', 'That’s silt and sand'], ['In summer', 'Water is too stirred'], ['All at once, each century', 'It’s every year']], 'Nothing stirs the water, so even clay comes down.'],
+			['How do you tell a dropstone from a stone that rolled in?', 'Layers are dented beneath it', [['It’s larger', 'Either can be any size'], ['It’s round', 'Either can be'], ['It’s white', 'Colour says nothing']], 'It fell from above, onto soft mud.'],
+			['What’s the general word for a repeated pair of layers?', 'Rhythmite', [['Varve', 'Only if each is one year'], ['Turbidite', 'Only if a turbidity current made it'], ['Seismite', 'That’s from an earthquake']], 'Use it until you can show what made them.'],
+			['Which has dropstones about 2.3 billion years old?', 'The Gowganda Formation, Ontario', [['The Bakken Formation', 'It’s about 360 million years old'], ['The Bearpaw Formation', 'It’s about 75 million years old'], ['Regina clay', 'It’s about 12,000 years old']], 'Ice came near sea level then.'],
+		]),
+		bank('solemarks', 'Sole marks', 'solemarks', [
+			['Which gives a line, but not which end was downstream?', 'A groove', [['A flute', 'Its blunt end is upstream'], ['A prod mark', 'Its deep end is downstream'], ['Chevrons', 'They close downstream']], 'Look for chevrons beside it.'],
+			['Sole marks are seen on which surface?', 'The bottom of the bed above', [['The top of the sandstone', 'That has ripples and tracks'], ['Inside the bed', 'They’re on its base'], ['A fault', 'That has slickenlines']], 'They’re casts of marks in the mud.'],
+			['How is a prod mark different from a flute?', 'Its deep end is downstream', [['It’s round', 'It’s long'], ['It’s dug by swirling water', 'That’s the flute'], ['It’s on top of the bed', 'Both are on the base']], 'Something hit the mud and lifted off.'],
+			['Flutes point west, and grooves below run north to south. What might it mean?', 'The front of the flow went a different way from what followed', [['One of them is wrong', 'Both can be right'], ['The bed is overturned', 'That wouldn’t turn one and not the other'], ['The wind changed', 'It’s under deep water']], 'It’s common in turbidites.'],
+		]),
+		bank('loads', 'Loads and flames', 'loads', [
+			['Which way do flame structures point?', 'Up, into the sand', [['Down, into the mud', 'The sand sags down'], ['Upstream', 'If anything, they lean downstream'], ['Any way', 'Gravity sets it']], 'Mud was squeezed between sinking lobes.'],
+			['Why does sand sink into fresh mud?', 'It’s denser, and the mud is weak', [['It’s warmer', 'Heat has nothing to do with it'], ['The mud pulls it', 'Gravity pulls it'], ['It dissolves the mud', 'Sand can’t dissolve mud']], 'Mud can be three-quarters water at first.'],
+			['Mud layers beneath a bulge are bent, not cut. What is it?', 'A load cast', [['A flute cast', 'That cuts them'], ['A channel', 'That cuts them'], ['A groove', 'That cuts them, and is straight']], 'Pushed down, not dug out.'],
+			['Sandstone blobs in mudstone have layers that curl up at the edges. What are they?', 'Ball-and-pillow', [['Concretions', 'Layers run straight through those'], ['Pillow lava', 'That’s basalt with dark rims'], ['Dropstones', 'Those are foreign stones']], 'The sand sank and broke apart.'],
+		]),
+		bank('waterescape', 'Water escape', 'waterescape', [
+			['What do dish structures say about a sandstone?', 'It was dumped very fast', [['It built up slowly', 'Then water would leave quietly'], ['It was on land', 'They’re mostly from deep water'], ['It was burrowed', 'Burrows would destroy them']], 'Water was trapped, then escaped through it.'],
+			['Which one shows that sand reached the surface?', 'A sand volcano', [['A sandstone sill', 'It stays underground'], ['A load cast', 'That sinks'], ['A stylolite', 'That’s dissolving']], 'It builds a cone on the old sea floor or land.'],
+			['What do you need to call a bed a seismite?', 'The same layer over a wide area, where earthquakes happen', [['One folded bed', 'Quick burial can do that'], ['Any sandstone dyke', 'Pressure alone can do it'], ['A fault nearby', 'It helps, but isn’t enough']], 'Quick loading makes the same structures.'],
+			['Can a sandstone dyke show which way was up?', 'No. Sand can be forced any way', [['Yes, they always go up', 'Many go down or sideways'], ['Yes, they always go down', 'Many go up'], ['Only in limestone', 'It makes no difference']], 'Never use one alone.'],
+		]),
+		bank('slumps', 'Slump or tectonic', 'slumps', [
+			['Which points to a tectonic fold, not a slump?', 'Cleavage along the fold’s axis', [['A cut-off top', 'That’s a slump'], ['Flat beds right above', 'That’s a slump'], ['Burrows that cross the fold', 'So it was soft and on the sea floor']], 'Cleavage needs heat and pressure.'],
+			['Should you take way-up from a bed inside a slump?', 'No. It may have been turned over as it slid', [['Yes, it’s as good as any', 'Some of those beds are upside down'], ['Yes, if it’s graded', 'The bed itself may be flipped'], ['Only in core', 'Core makes it harder']], 'Use the flat beds above and below.'],
+			['In overturned cross-beds, what’s upside down?', 'Only the tops of the layers', [['The whole bed', 'It’s the right way up'], ['The beds above', 'They’re not affected'], ['Nothing', 'The tops are bent right over']], 'The current dragged them while they were soft.'],
+			['Which way do slump folds usually lean?', 'Downhill', [['Uphill', 'The top moves faster, downhill'], ['North', 'The compass has nothing to do with it'], ['Toward the current', 'It’s the slope that counts']], 'Measure many. Any one can differ.'],
+		]),
+		bank('exposed', 'Exposed surfaces', 'exposed', [
+			['Which is no evidence of drying?', 'Syneresis cracks', [['Polygonal mud cracks', 'They’re good evidence'], ['Roots', 'Plants grew there'], ['Raindrop prints', 'Rain fell on it']], 'They form under water, as salt changes.'],
+			['Where does the filling of a mud crack come from?', 'The bed above', [['The bed below', 'That would be a dyke'], ['The mud itself', 'The mud shrank away'], ['A vein of quartz', 'It’s sediment']], 'So it’s joined to the sand above.'],
+			['Square, stepped bumps are on the base of a red siltstone. What were they?', 'Salt crystals', [['Raindrops', 'Those are round'], ['Footprints', 'Those have toes, and a trackway'], ['Garnets', 'Those are many-sided, and red']], 'The salt dissolved, and sediment filled the space.'],
+			['Metres-deep wedges of sand cut Prairie gravel. What likely made them?', 'Ice wedges, in frozen ground', [['Mud cracks', 'Gravel doesn’t shrink like mud'], ['Faults', 'Nothing has moved up or down'], ['Tree roots', 'Those branch and taper']], 'The ground was frozen all year, near the ice sheet.'],
+		]),
+		bank('mats', 'Mats and stromatolites', 'mats', [
+			['What builds a stromatolite?', 'Microbes that trap grains and grow toward light', [['Corals', 'Those have skeletons'], ['Water escaping', 'That makes dishes'], ['Waves alone', 'They make ripples']], 'Layer after layer.'],
+			['Which way do stromatolite columns branch?', 'Upward', [['Downward', 'That’s roots'], ['Sideways only', 'They follow the light'], ['They never do', 'Many of them do']], 'Good for way-up in old limestone.'],
+			['Sandstone has a surface like elephant skin. What might it be?', 'Wrinkles from a microbial mat', [['Mud cracks', 'Sand doesn’t crack like that'], ['Raindrops', 'Those are pits'], ['Fault polish', 'That’s smooth, with lines']], 'Common in Precambrian sandstone.'],
+			['What are oncoids?', 'Lumpy, layered balls that rolled', [['Fixed domes', 'Those are stromatolites'], ['Fish eggs', 'They’re larger, and lime'], ['Volcanic bombs', 'They’re limestone']], 'Microbes coated them as they turned.'],
+		]),
+		bank('falsebeds', 'Bedding, or not', 'falsebeds', [
+			['What makes a layer bedding?', 'A change in grains, minerals or fossils', [['A change in colour alone', 'That can be rust'], ['Any crack', 'That could be a joint'], ['Any parallel lines', 'Cleavage has those']], 'Bedding is what the rock is made of.'],
+			['Core breaks into thin, even coins in one stretch. Why?', 'Stress let go as it was drilled', [['It’s thin bedding', 'Check: the breaks can cross bedding'], ['It was dropped', 'That breaks it unevenly'], ['It’s burrowed', 'That makes tubes']], 'It’s called discing. It says something about the stress down there.'],
+			['A “mud drape” in core is soft, and carries on around the outside. What is it?', 'Drilling mud', [['A tidal drape', 'It wouldn’t wrap the core'], ['Ash', 'It wouldn’t wrap the core either'], ['A fault', 'Gouge is inside the rock']], 'Scrape and wash it before you log it.'],
+			['Layers bend down at the edges of soft core. Why?', 'The core barrel dragged them', [['Loading', 'It wouldn’t follow the core’s edge'], ['A fold', 'It wouldn’t match the core so well'], ['Tides', 'They can’t bend beds']], 'It’s the same all the way around.'],
+		]),
+		bank('corestructures', 'Structures in core', 'corestructures', [
+			['Which can core seldom settle by itself?', 'Hummocky or beach layers', [['Stylolites', 'They’re clear in core'], ['Graded beds', 'They show well'], ['Mud chips', 'They’re easy to see']], 'Both are low-angle layers. You need width, or the beds around.'],
+			['What should you write first?', 'What you see', [['The environment', 'That comes after'], ['The formation’s name', 'It helps, but doesn’t describe the rock'], ['How old it is', 'Core rarely shows it']], '“Low-angle laminae”, then “possible HCS”.'],
+			['Where are structures easiest to see?', 'On a cut, wet face', [['On the dry outside', 'It’s scratched and smeared'], ['On the broken ends', 'Good for bedding planes only'], ['In the box photo', 'It’s a help, but small']], 'Turn it to the face with the steepest slope.'],
+			['A hole is drilled at 60° through flat beds. How does bedding look in the core?', 'Tilted', [['Square to the core', 'Only in a vertical hole'], ['Along the core', 'Only if the hole runs along the beds'], ['Folded', 'Nothing has folded it']], 'So work out the true dip before you call it cross-bedding.'],
+		]),
+		bank('shellbeds', 'Shells and holes', 'shellbeds', [
+			['A shell has mud in one half and crystals in the other. Which side was down?', 'The mud side', [['The crystal side', 'Crystals filled what was left'], ['Neither', 'Mud settles down'], ['Whichever is thicker', 'It’s what it is that counts, not how thick']], 'It’s called a geopetal structure.'],
+			['The level lines in reef shells are tilted 20° from the bedding. Why?', 'The bed was laid down on a 20° slope', [['The shells rolled', 'Then each would differ'], ['The mud was sticky', 'It would still settle about level'], ['It’s an error', 'They all agree']], 'It’s how old reef slopes are measured.'],
+			['How do most curved shells lie after a strong current?', 'Hollow side down', [['Hollow side up', 'The current flips those'], ['On edge', 'They’d fall over'], ['Evenly mixed', 'That’s after burrowing']], 'It’s the steadier way. Count at least 20.'],
+			['In lava, what works the same way as a part-filled shell?', 'A bubble with flat bands of agate at its base', [['A chilled rim', 'That’s about cooling'], ['A crack', 'It has no floor'], ['A pillow', 'It’s the shape that counts there']], 'The bands were level.'],
+		]),
+		bank('youngcore', 'Younging down a hole', 'youngcore', [
+			['What’s the first thing to check about a way-up clue in core?', 'That the piece is the right way around in its box', [['Its colour', 'It won’t change way-up'], ['Its weight', 'It says nothing'], ['The hole’s name', 'Good practice, but not this']], 'Fit it to the pieces on both sides.'],
+			['What do you need to say “younger up the hole”?', 'Only a clear clue in the core', [['Oriented core', 'That’s for compass directions'], ['A vertical hole', 'Any hole will do'], ['A date', 'It’s about direction, not age']], 'That’s why it’s so useful.'],
+			['A log reads up, up, down, down. What’s between?', 'A fold hinge or a fault', [['A thicker bed', 'That wouldn’t flip it'], ['Lost core', 'It hides things, but doesn’t flip them'], ['Nothing', 'Something turned the beds over']], 'If beds repeat in reverse, it’s a fold.'],
+			['You’re half sure of one arrow. What should you do?', 'Log it with a question mark', [['Leave it out, and say nothing', 'It may help later, if it’s marked'], ['Make it match the last one', 'Then it isn’t evidence'], ['Log it as certain', 'It could invent a fold']], 'Write how sure you are, every time.'],
+		]),
+		bank('pillows', 'Pillow lava', 'pillows', [
+			['What does the tail of a pillow point to?', 'Down, between two older pillows', [['Up', 'Tops are rounded'], ['The way the lava flowed', 'It sagged, it didn’t point'], ['The volcano', 'It says nothing about that']], 'It was still soft.'],
+			['How many pillows should you look at?', 'Ten or more', [['One good one', 'Some are oddly shaped'], ['Two', 'They could both mislead'], ['None. They don’t work', 'They’re the main clue in greenstone belts']], 'Take what most of them say.'],
+			['Which pillows are least useful?', 'Ones stretched five times longer than wide', [['Large ones on two others', 'Those are the best'], ['Ones with dark rims', 'Rims help you see the shape'], ['Ones with quartz-filled shelves', 'Those were level']], 'Shape has been changed too much.'],
+			['Flat, quartz-filled spaces inside pillows show what?', 'What was level when the lava drained', [['The current’s direction', 'They formed inside'], ['A later fault', 'They’re in every pillow'], ['Where gold is', 'Not by themselves']], 'Lava dropped in steps, and left shelves.'],
+		]),
+		bank('lavaflows', 'Flow tops and bases', 'lavaflows', [
+			['Where are bubbles thickest in a flow?', 'Near the top', [['In the middle', 'It’s mostly solid'], ['Only at the base', 'There’s just a thin zone there'], ['Evenly all through', 'Gas rises']], 'They rose, and were trapped under the crust.'],
+			['How do you tell a sill from a flow?', 'A sill bakes the rock on both sides', [['A sill is always thicker', 'Both vary'], ['A sill has more bubbles', 'It usually has fewer'], ['A flow has crystals', 'Both can have them']], 'And its top isn’t broken or weathered.'],
+			['Thin upright pipes of bubbles are at one edge of a basalt. Which edge?', 'The base', [['The top', 'Bubbles there are round and crowded'], ['Either', 'Pipes form at the base'], ['A dyke’s edge', 'They need wet ground beneath']], 'Steam from wet ground pushed up into it.'],
+			['In an ash-flow tuff, where are the largest pieces of pumice?', 'Near the top', [['At the base', 'That’s where dense pieces are'], ['In the middle', 'They float up'], ['Anywhere', 'They’re sorted by weight']], 'Pumice floats, even in moving ash.'],
+		]),
+		bank('igneousup', 'Komatiite and layering', 'igneousup', [
+			['Which way do spinifex blades get coarser?', 'Downward, away from the chilled top', [['Upward', 'The top cooled fastest, so it’s finest'], ['Sideways', 'Cooling came from above'], ['They’re all one size', 'They change a lot']], 'So fine is up, inside the spinifex.'],
+			['Where in a komatiite flow is nickel sulphide?', 'At the base', [['In the spinifex', 'That’s the top'], ['In the chilled top', 'It would sink'], ['Outside the flow', 'It’s usually on the floor of it']], 'It’s dense, and sank. So way-up tells you which side to drill.'],
+			['Why are layers in an intrusion a weak clue?', 'They can form on walls and roofs too', [['They’re too thin', 'Some are metres thick'], ['They’re always overturned', 'Mostly they’re not'], ['They only form in lava', 'They form in chambers']], 'Back them up with chemistry.'],
+			['Going up a layered intrusion, what usually happens to magnesium?', 'It falls', [['It rises', 'Olivine uses it up first'], ['Nothing', 'It’s one of the best guides'], ['It vanishes at the base', 'It’s highest there']], 'Chromium and nickel fall as well.'],
+		]),
+		bank('metaup', 'Way-up in schist', 'metaup', [
+			['In a metamorphosed graded bed, where do garnets grow?', 'In the old muddy top', [['In the sandy base', 'It has too little aluminum'], ['Evenly', 'They follow the chemistry'], ['Only at faults', 'It’s the mud that matters']], 'So the coarse-looking side is the top.'],
+			['Which contact is still the base of a bed in schist?', 'The sharp one', [['The gradual one', 'That’s inside the bed'], ['The one with garnets below', 'It’s sharp, but say why: mud below, sand above'], ['Neither', 'The sharp one often survives']], 'Sudden change from mica-rich to quartz-rich.'],
+			['Can you take way-up from gneissic banding?', 'No', [['Yes, dark is down', 'Banding forms by heat and shearing'], ['Yes, thick is down', 'Thickness says nothing'], ['Only if it’s flat', 'It’s not bedding at all']], 'It isn’t made by gravity.'],
+			['At which grade do most pillows, cross-beds and grading still show?', 'Greenschist', [['Granulite', 'Nearly everything is gone'], ['Only unmetamorphosed rock', 'They last far longer'], ['When it melts', 'Nothing survives that']], 'About 300 to 500 °C.'],
+		]),
+		bank('strained', 'Clues in strained rock', 'strained', [
+			['Cross-beds in flattened rock dip at only 8°. What were they?', 'Probably steeper', [['Always 8°', 'Flattening lowers the angle'], ['Beach layers', 'Check the strain first'], ['Overturned', 'The angle can’t say that']], 'Don’t use the angle.'],
+			['What survives flattening best?', 'Where one layer cuts another', [['The angle of a slope', 'It changes'], ['The roundness of a pebble', 'It changes'], ['The shape of a pillow', 'It changes']], 'A cut stays a cut.'],
+			['Where in a fold is the original shape often best kept?', 'In the hinge', [['On the steepest limb', 'It’s often the most stretched'], ['In the shear zone', 'It’s the worst'], ['Nowhere', 'There’s usually somewhere']], 'Also in the middle of thick sandstones.'],
+			['Shear along bedding has turned cross-beds over. Which can you still use?', 'Which side is cut off', [['The current direction', 'It could be backward'], ['The slope', 'It’s been changed'], ['The dune height', 'Thickness has changed too']], 'So way-up holds, and paleocurrents don’t.'],
+		]),
+		bank('cleavageup', 'Using cleavage', 'cleavageup', [
+			['Cleavage runs roughly along what?', 'The axial plane of the folds', [['Bedding', 'Only on very tight limbs'], ['The river’s flow', 'It formed long after'], ['The land surface', 'It has nothing to do with it']], 'So it shows which side of the fold you’re on.'],
+			['Cleavage says right way up, and graded beds say overturned. What’s likely?', 'The beds were turned over before this cleavage formed', [['The graded beds are wrong', 'Check them, but don’t assume it'], ['Cleavage is always right', 'It only knows about its own fold'], ['Nothing can be said', 'It’s an important clue']], 'It means at least two events.'],
+			['Cleavage is square to bedding. Where are you?', 'At a fold hinge', [['On an overturned limb', 'They’d be at a small angle'], ['In a sill', 'It has no bedding'], ['On a fault', 'It might be anything there']], 'On limbs, the angle is smaller.'],
+			['Why compare the two only within one kind of rock?', 'Cleavage bends where it crosses into another', [['Bedding changes direction', 'It carries straight on'], ['Sandstone has no bedding', 'It has plenty'], ['It’s a rule of mapping', 'There’s a reason for it']], 'It’s called refraction.'],
+		]),
+		bank('youngmap', 'Folds from arrows', 'youngmap', [
+			['Arrows on both sides point toward each other. What’s between?', 'A syncline', [['An anticline', 'Then they’d point apart'], ['A sill', 'It wouldn’t flip them'], ['An unconformity', 'It wouldn’t flip them']], 'The youngest is in the middle.'],
+			['Beds repeat in the same order, and arrows never flip. What’s likely?', 'A thrust fault', [['A tight fold', 'Then order and arrows would reverse'], ['A slump', 'It’s local'], ['Nothing', 'Repeats need a reason']], 'The same slice is stacked twice.'],
+			['A copper-zinc lens formed on the sea floor, in beds younging east. Where’s its feeder zone?', 'West of it', [['East of it', 'That’s what covered it later'], ['Above it, up in the air', 'Up is east here'], ['It has none', 'Most have one']], 'Fluids came from beneath, the older side.'],
+			['Beds in the middle of an upward-closing fold are the youngest. What does that mean?', 'The pile was upside down before it folded', [['It’s an ordinary anticline', 'The oldest would be in the middle'], ['The dates are wrong', 'It does happen'], ['It’s a slump', 'It can be tens of kilometres across']], 'It faces downward.'],
+		]),
 		{ id: 'burrow', name: 'Trace fossils', lesson: 'burrows', make(random) {
 			const one = anyOf(random, BURROWS), wrong = mixed(random, BURROWS.filter(other => other !== one));
 			return random() < 0.6 ? { ask: 'What’s this burrow called?', figure: { burrow: { kind: one.id, names: false } }, choices: words(random, one.name, wrong.map(({ name, look }) => [name, `That one: ${small(look)}.`])), worked: `${one.name}. ${one.made}. Usual place: ${small(ZONES[one.zone].where)}.` }
@@ -411,6 +619,12 @@ const Practice = (function () {
 				['What is the White Cliffs’ chalk made of?', 'Plankton skeletons', [['Sand', 'Sand grains would be gritty'], ['Salt', 'Salt would dissolve in the rain'], ['Ash', 'Ash would hold glass and clay']], 'Each is a few thousandths of a millimetre.'],
 				['Which place held Archaeopteryx?', 'Solnhofen', [['The Grand Canyon', 'Its rocks are far older'], ['Joggins', 'Its rocks are twice as old'], ['Dover', 'Its chalk is younger, and full of plankton']], 'A still, salty lagoon.'],
 				['Where did about a third of all mined gold come from?', 'The Witwatersrand', [['The Klondike', 'It made a few hundred tonnes'], ['California', 'It made far less than the Rand'], ['Siccar Point', 'There’s no gold in that sandstone']], 'Old river gravels in South Africa.'],
+			]],
+			structureplaces: ['Places for structures', [
+				['Where does river sandstone lie on an old soil and pillow lava?', 'Flin Flon and Creighton', [['Pyke Hill', 'That’s all lava'], ['Navajo Sandstone', 'That’s desert sand'], ['Gaspé', 'Those are deep-sea beds']], 'Pillows below, and cross-beds above.'],
+				['Where would you go for spinifex?', 'Pyke Hill, Ontario', [['Roche Percée', 'It’s sandstone'], ['Christchurch', 'That’s for sand volcanoes'], ['Gowganda', 'That’s glacial']], 'Komatiite, 2.7 billion years old.'],
+				['What came out of the ground at Christchurch in 2010 and 2011?', 'Sand and water', [['Lava', 'It was an earthquake, not an eruption'], ['Oil', 'It was wet sand'], ['Salt', 'It was wet sand']], 'Shaking turned buried sand to liquid.'],
+				['Near Yellowknife, why does grading seem to turn around toward the granite?', 'Large crystals grow in the muddy tops', [['The beds flip there', 'They don’t'], ['The sand melted', 'It didn’t get that hot'], ['The river changed', 'They’re deep-water beds']], 'Heat from the granite did it.'],
 			]],
 			eventbeds: ['Event beds', [
 				['What metal gave away the end-Cretaceous impact?', 'Iridium', [['Iron', 'It’s everywhere'], ['Gold', 'Not first'], ['Lead', 'It’s not specially high there']], 'Rare in the crust, common in asteroids.'],

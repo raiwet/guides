@@ -4,8 +4,8 @@ For learning sedimentary rocks, practising them, and looking things up.
 
 - **Learn:** short lessons, each with a question at the end, and most with something to play with
 - **Practice:** a new problem every time, with wrong answers that come from real mistakes
-- **Tools:** structures and burrows to look up, a depositional environment finder, sieve results, bedforms, settling, transport, dune height, paleocurrents, weathering index, point counts, zircon ages, permeability, compaction, maturity, subsidence, evaporites, notable places and a glossary
-- **Covers:** 70 lessons, from weathering to resources, with Saskatchewan, the rest of Canada and the world
+- **Tools:** structures to look up (how each forms, way-up, in core, and what it’s mistaken for), identifying a structure, a younging log that finds folds and faults, burrows, a depositional environment finder, sieve results, bedforms, settling, transport, dune height, paleocurrents, weathering index, point counts, zircon ages, permeability, compaction, maturity, subsidence, evaporites, notable places and a glossary
+- **Covers:** 100 lessons, from weathering to resources, with five sections on structures and which way was up, with Saskatchewan, the rest of Canada and the world
 
 To name a sandstone or limestone, the [Rock Classifier](https://raiwet.ca/rock-classifier/) does it.
 
@@ -17,7 +17,10 @@ Live at **[raiwet.ca/guides/sedimentary](https://raiwet.ca/guides/sedimentary/)*
 | --- | --- |
 | `docs/sedimentary/index.html` | The page, and the Guide |
 | `docs/sedimentary/assets/css/style.css` | This guide's own colours |
-| `docs/sedimentary/assets/js/sediments.js` | The structures, burrows, environments and names. To add or change one, start here |
+| `docs/sedimentary/assets/js/structures.js` | The 49 structures: steps, way-up and how far to trust it, core, and what each is mistaken for. Also the sums for identifying one and for the younging log. To add or change one, start here |
+| `docs/sedimentary/assets/js/marks.js` | A drawing of each structure, in three steps, and on the surface of the bed. It has the same IDs |
+| `docs/sedimentary/assets/js/structure-figures.js` | Those drawings turned over, on end, in core, side by side, as blocks, strained and folded |
+| `docs/sedimentary/assets/js/sediments.js` | Burrows, environments and names, and the dozen structures the environment finder asks about |
 | `docs/sedimentary/assets/js/grains.js` | The sums: grain sizes, bedforms, burial and evaporites |
 | `docs/sedimentary/assets/js/sums.js` | The newer sums: settling, transport, directions, dunes, weathering, point counts, ages, permeability, heat and subsidence |
 | `docs/sedimentary/assets/js/facts.js` | Sets of facts for the lessons, and the glossary |
@@ -66,6 +69,17 @@ What the structures and burrows mean is general geology, not from one source.
 - **Messinian salt:** Aloisi and others (2024), and Micallef and others (2024). **Fundy tides:** the Canadian Encyclopedia.
 - **Sketches, not data:** the lime factory, subsidence curves, estuary shares, the example zircon and direction sets, and the slope of rate against time.
 
+### Structures and younging, added on 2026-12-28
+
+Michael asked for these in this guide, not one of their own.
+
+- **Ripple, dune, wave and storm drawings** aren't by hand: `laid()` in `marks.js` moves the bed along and keeps what later steps don't wear away (the idea is Rubin, 1987). The rest are drawn to show the idea, not to scale.
+- **Angle of climb:** its tangent is how fast the bed builds up over how fast the ripples move. **Antidunes:** a surface wave's speed, √(gλ/2π), after Kennedy (1963).
+- **The fold** is a similar fold, so any point can be worked back to its bed. The tests check that age, way-up and the cleavage rule agree all the way around it.
+- **Checked on 2026-12-28:** pillow tails (U.S. National Park Service), komatiite zones (Pyke and others, 1973, through later reviews), bedding and cleavage (several university pages), Flin Flon's old soil and the Missi Group's age (Manitoba Geological Survey), Burwash's age (Geological Survey of Canada, 2006) and metamorphism (Bulletin 246), and Cloridorme's sole marks, flow to the west and vertical beds (McMaster theses).
+- **From general knowledge:** how far to trust each clue (0 to 3), how each looks in core, what it's mistaken for, the limits on stretched pillows, and the other places' ages and sizes.
+- **The younging log** drops clues trusted 0, and sets aside a stretch with a total trust under 2 that disagrees with better ones on both sides. A ? takes one off. That weighing is this guide's own.
+
 Most dates, sizes and stories in the lessons and in `places.js` are general geology, not from one source.
 
 ### Look up now and then
@@ -79,4 +93,7 @@ Lessons done, scores and what you type are kept on the device (localStorage, `se
 
 ## When changing it
 
+- **A structure needs all of it:** facts in `structures.js` and three steps in `marks.js`. The tests fail if either's missing. No words in the drawings, since problems show them.
+- **`CLEAR` in `practice.js`** lists the structures whose drawings show way-up by themselves. Add one only if it looks clearly different upside down.
+- **Kinematic indicators** belong in the Structure Guide, which also has turning beds back to flat.
 - **It explains what names mean, and leaves naming a rock to the Rock Classifier.**

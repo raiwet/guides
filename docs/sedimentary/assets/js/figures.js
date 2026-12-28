@@ -10,6 +10,7 @@
 //   round       a grain losing its corners. rose: directions as petals. bundles: tides in cross-beds
 //   bouma       a turbidite's five parts. walther: a coast building out. holes: kinds of pores
 //   churn       how burrowed a bed is. logshape: gamma against depth
+// The structures, how they form and which way was up are in structure-figures.js, and are passed on here
 const Figures = (function () {
 	const { clamp, path, line, text, rect, dot, svg, arrow, say, figures } = Draw, { rock, slab, edgeOf, keep, beds, column } = Rocks;
 	const dice = seed => () => (seed = seed * 48271 % 2147483647) / 2147483647, xs = (from, to, step = 4) => Array.from({ length: Math.round((to - from) / step) + 1 }, (_, i) => from + i * step);
@@ -146,5 +147,5 @@ const Figures = (function () {
 		return svg(340, 196, { funnel: 'A funnel-shaped gamma curve', bell: 'A bell-shaped gamma curve', block: 'A block-shaped gamma curve', saw: 'A jagged gamma curve', bow: 'A bow-shaped gamma curve' }[kind], rect(40, 10, 150, 172, 'fill-faint') + path([[40, 40], ...points.filter(([, y]) => y > 40 && y < 152), [40, 152]], 'fill-soft', true) + path(points, 'series look-main') + rect(40, 10, 150, 172, 'frame') + text(40, 194, 'low: clean', 'small at-start') + text(190, 194, 'high: muddy', 'small at-end') + text(206, 34, 'mud', 'at-start') + text(206, 100, 'the sand', 'strong at-start') + text(206, 172, 'mud', 'at-start') + arrow(312, 160, 312, 30, 'look-faint') + text(312, 178, 'up', 'small'));
 	}
 
-	return { ...figures, beds, column, sign, burrow, triangle, lime, coast, packing, drying, round, rose, bundles, bouma, walther, holes, churn, logshape };
+	return { ...figures, ...StructureFigures.figures, beds, column, sign, burrow, triangle, lime, coast, packing, drying, round, rose, bundles, bouma, walther, holes, churn, logshape };
 })();

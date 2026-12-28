@@ -15,6 +15,16 @@
 .potash { fill: #ee9a8c; }
 .look-water { stroke: var(--stream); }
 .petal { stroke-width: 0; } .drape { fill: none; stroke: #3f3a36; stroke-width: 1.9; } .crack { fill: none; stroke: #2f6f9e; stroke-width: 3.4; } .hole { fill: #3a332a; }
+/* The structures in marks.js. Like the rocks, they're the same by day and by night */
+.orbit, .swirl { fill: none; stroke: #2a5f85; stroke-width: 1.6; } .orbit { stroke-dasharray: 5 4; }
+.mud-fleck { fill: #6f7a62; } .salt-fleck { fill: #c26b93; } .mud-fill { fill: #96a388; } .clay-band { fill: #6f7a62; }
+.ice { fill: #eef6fb; } .gap { fill: #4a4238; } .drop { fill: #2a78ad; } .plant { fill: none; stroke: #4f7a35; stroke-width: 2.4; } .root { stroke: #4a3012; }
+.pillar { fill: none; stroke: #fbf1cf; stroke-width: 6; } .sand-line { fill: none; stroke: #f2dc94; stroke-width: 6; } .crack-fill { fill: none; stroke: #f2dc94; stroke-width: 5; } .groove { stroke: #b08c3e; stroke-width: 5; }
+.rind { fill: #34482f; } .bubble { fill: #f2efe2; } .pipe { stroke: #f2efe2; stroke-width: 2.4; } .baked { fill: #b5553c; } .hot { fill: #e8874a; }
+.komatiite { fill: #a9bf9b; } .blade { stroke: #2f4a2a; stroke-width: 1.2; } .olivine { fill: #4f6b34; } .pale-rock { fill: #e9e4d8; } .dark-crystal { fill: #3f4a3c; }
+.ash-cloud { fill: #cfc5bb; } .pumice { fill: #f7efe4; } .grown { fill: #9c2f3f; } .seam { fill: none; stroke: #3a2a20; stroke-width: 2.6; } .rust { fill: none; stroke: #b3521f; stroke-width: 3; }
+.cleave { fill: none; stroke: #7a2430; stroke-width: 1.3; } .core-shade { fill: #3a332a; opacity: 0.16; } .core-end { fill: #d9cfb8; } .hole-line { fill: none; stroke: #b3261e; stroke-width: 2; stroke-dasharray: 5 4; }
+
 .nothing { display: none; }  /* only its name shows */
 
 }

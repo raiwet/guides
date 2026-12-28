@@ -10,6 +10,9 @@
 	const lasting = seconds => seconds < 90 ? `${say(seconds, 2)} seconds` : seconds < 5400 ? `${say(seconds / 60, 2)} minutes` : seconds < 172800 ? `${say(seconds / 3600, 2)} hours` : seconds < 86400 * 700 ? `${say(seconds / 86400, 2)} days` : `${say(seconds / 86400 / 365.25, 2)} years`;
 	const SIEVED = '1, 2\n0.5, 18\n0.25, 50\n0.125, 24\n0.0625, 5\npan, 1';
 
+	// The structure picked: the kind first, then one of that kind. What was picked before there were kinds still opens
+	function structure() { const before = Structures.find(typed('sign')), group = typed('sign-group') || before?.group || 'flow', all = Structures.LIST.filter(one => one.group === group), one = all.includes(before) ? before : all[0]; return { group, all, one, id: one.id }; }
+
 	const TOOLS = {
 		where: { name: 'Depositional environment', about: 'Pick what you see, and it lines up the places that fit.', fields: () => Object.entries(Sediments.ASK).map(([id, [name, options]]) => select(`where-${id}`, name, options)).concat(example('where', { 'where-grain': 'sand', 'where-sign': 'graded', 'where-life': 'none', 'where-colour': 'grey' })),
 			answer() {
@@ -19,10 +22,35 @@
 				return [result(place.name, place.clue, off.length ? `One thing doesn’t fit well: ${off.map(small).join(', ')}.` : place.why), figure({ bars: { label: 'How well each fits', unit: '%', most: 100, rows: all.slice(0, 5).map(({ place: { name }, share }, i) => ({ name, value: Math.round(share), look: i ? 'fill-soft' : 'fill-main' })) } }), figure({ beds: { beds: place.beds, label: place.name } }), note('This is what one would usually look like. Judge a stack of beds, not one, and check how they change going up.')];
 			} },
 
-		signs: { name: 'Sedimentary structures', about: 'What a mark means, and which way was up.', fields: () => [select('sign', 'Mark', Sediments.SIGNS.map(({ id, name }) => [id, name]), 'cross')],
+		signs: { name: 'Sedimentary structures', about: 'How each forms, which way was up, how it looks in core, and what it’s mistaken for.', fields: () => { const { group, id, all } = structure(); learn.data.typed['sign-group'] = group; learn.data.typed.sign = id; return [select('sign-group', 'Kind', Object.entries(Structures.GROUPS), group, () => showTool('signs')), select('sign', 'Structure', all.map(({ id, name }) => [id, name]), id)]; },
 			answer() {
-				const one = Sediments.SIGNS.find(({ id }) => id === typed('sign', 'cross'));
-				return [result(one.name, `${one.look}.`, one.means), figure({ sign: { kind: one.id } }), table(null, [['Which way was up', one.up === 'No.' ? 'It can’t tell you' : one.up], ['Where', one.where]])];
+				const { one } = structure(), [trust, why] = Structures.TRUST[one.trust], [other, mine, theirs] = one.like, head = words => el('h3', { textContent: words });
+				return [result(one.name, `${one.look}.`, one.means), head('How it forms'), figure({ formation: { kind: one.id } }), ...(Marks.hasPlan(one.id) ? [head('On the surface of the bed'), figure({ surface: { kind: one.id } })] : []),
+					head('Which way was up'), figure({ upright: { kind: one.id } }), table(null, [['The clue', one.up || 'None'], ['How far to trust it', `${trust}. ${why}`], ['Watch for', one.limit]]),
+					head('In core'), figure({ incore: { kind: one.id } }), note(one.core), head('Mistaken for'), figure({ mixup: { kind: one.id } }), note(`${one.name}: ${small(mine)}. ${Structures.find(other).name}: ${small(theirs)}.`)];
+			} },
+
+		identify: { name: 'Identify a structure', about: 'Say what you see, and it lists what it could be, and how to tell.', fields: () => Object.entries(Structures.ASK).map(([id, [name, options]]) => select(`identify-${id}`, name, options)).concat(example('identify', { 'identify-rock': 'mixed', 'identify-at': 'base', 'identify-form': 'bulge' })),
+			answer() {
+				const picked = Object.fromEntries(Object.keys(Structures.ASK).map(id => [id, typed(`identify-${id}`)]));
+				if (!Object.values(picked).some(Boolean)) return problem('Pick at least one. All three are much better.');
+				const all = Structures.identify(picked), best = all[0].share, close = all.filter(({ share }) => share > 99.9 || share >= best - 16).slice(0, 5);
+				return [result(close.length > 1 ? `${close.length} to choose between` : close[0].one.name, best < 99 && close[0].off.length ? 'Nothing fits all of it. These come closest.' : 'Best fits first.'), ...close.map(({ one, off }) => el('div', { className: 'found-item' }, el('h3', { textContent: one.name }), figure({ piece: { kind: one.id } }), el('p', { textContent: `${one.look}. ${one.means}` }), el('p', { className: 'muted', textContent: `Often mistaken for ${small(Structures.find(one.like[0]).name)}. This one: ${small(one.like[1])}.${off.length ? ` Doesn’t fit: ${off.map(small).join(', ')}.` : ''}` }))), note('A first list, not an answer. Check it on a second face, and see whether what’s around it makes sense with it.')];
+			} },
+
+		younging: { name: 'Younging log', about: 'Way-up readings down a hole or along a line, to where the beds turn over.', fields: () => [pasteBox('younging-list', 'Depth, clue, then up or down (the way it gets younger), one to a line', '112, graded, up\n148, pillow, down', 7), example('younging', { 'younging-list': '42, graded, up\n58, load casts, up\n71, cross-beds, up\n96, shells, down\n110, scour, up\n152, graded, down\n167, flames, down\n190, graded, down\n236, pillow lava, up\n251, bubbles, up' })],
+			answer() {
+				const rows = String(typed('younging-list')).split('\n').map(line => line.trim()).filter(Boolean).map(line => { const parts = line.split(/[,;\t]+/).map(part => part.trim()).filter(Boolean), depth = Number(String(parts[0]).replace(/\s*m$/i, '')), said = parts.at(-1).toLowerCase(), way = /^(up|u)\b/.test(said) ? 'up' : /^(down|d|dn)\b/.test(said) ? 'down' : '', clue = parts.length > 2 ? parts.slice(1, -1).join(' ') : ''; return { line, depth, way, clue, known: Structures.named(clue.replace(/\?/g, '')), isUnsure: line.includes('?') }; });
+				if (!rows.length) return problem('Type each reading: how deep, what it was, and whether it gets younger up or down the hole.');
+				const bad = rows.findIndex(({ depth, way }) => !Number.isFinite(depth) || !way);
+				if (bad >= 0) return problem(`Line ${bad + 1} can’t be read: “${rows[bad].line.slice(0, 40)}”. It should look like 112, graded, up.`);
+				if (rows.length > 60) return problem('60 readings at most, please. Do the hole in parts.');
+				const readings = rows.map(({ depth, way, clue, known, isUnsure }) => ({ depth, way, name: known?.name ?? (clue || 'No clue given'), weight: Math.max(0, (known ? known.trust : 1) - (isUnsure ? 1 : 0)) })), { runs, flips, doubts } = Structures.younging(readings), at = value => say(value, 5), span = ({ from, to }) => from === to ? `${at(from)} m` : `${at(from)} to ${at(to)} m`;
+				if (!runs.length) return problem('None of these can show which way was up. Look for graded beds, scours, loads or cross-beds.');
+				return [result(flips.length ? `It turns over ${flips.length === 1 ? 'once' : flips.length === 2 ? 'twice' : `${flips.length} times`}` : `Younger ${runs[0].way} the hole, all the way`, flips.length ? `Expect a fold hinge or a fault between ${flips.map(({ from, to }) => `${at(from)} and ${at(to)} m`).join(', and between ')}.` : 'No sign of a fold or fault that turns the beds over.'), figure({ younglog: { readings, runs } }),
+					table(['Stretch', 'Gets younger', 'How sure'], runs.map(run => [span(run), run.way === 'up' ? 'Up the hole' : 'Down the hole', `${run.weight >= 6 ? 'Strong' : run.weight >= 3 ? 'Good' : 'Weak'}: ${run.readings.length} ${run.readings.length === 1 ? 'reading' : 'readings'}`])),
+					...(doubts.length ? [note(`Set aside: ${doubts.map(({ depth, name, weight }) => `${small(name)} at ${at(depth)} m${weight ? ', which disagrees with better ones on both sides' : ', which can’t show way-up'}`).join('; ')}. Check ${doubts.length === 1 ? 'it' : 'them'} in the core.`)] : []),
+					...(flips.length ? [note('If the beds beyond a flip repeat in reverse order, it’s a fold. If they don’t match, a fault is more likely.')] : []), note('Put a ? on a line to say you weren’t sure of it. A piece put back upside down in its box looks like a flip, so check that first.')];
 			} },
 
 		burrows: { name: 'Trace fossils', about: 'What made it, and where that usually happens.', fields: () => [select('burrow', 'Burrow', Sediments.BURROWS.map(({ id, name }) => [id, name]), 'skolithos')],

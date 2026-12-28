@@ -75,5 +75,8 @@ const Sums = (function () {
 		return { room, heavy, sank: fresh * (MANTLE - heavy) / (MANTLE - SEA) + water, by: fresh + water };
 	}
 
-	return { settle, equal, moving, speedFor, stressFor, rouse, directions, petals, dunes, weathering, counted, density, average, youngest, kozeny, krumbein, shine, heatFrom, rank, stage, backstrip, thin };
+	// How fast water has to be for antidunes so many metres apart: the speed of a surface wave that long. m/s
+	const antidune = long => Math.sqrt(9.81 * long / (2 * Math.PI));
+
+	return { antidune, settle, equal, moving, speedFor, stressFor, rouse, directions, petals, dunes, weathering, counted, density, average, youngest, kozeny, krumbein, shine, heatFrom, rank, stage, backstrip, thin };
 })();
