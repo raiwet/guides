@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<!--
+	Mineral Prospectivity Mapping and Machine Learning Guide: raiwet.ca/guides/prospectivity/
+	Learn to turn clues into a map of where a deposit is most likely, by hand and with machine learning, and
+	how to tell if the map's any good. Then the other things machine learning can do in geology. Practise it,
+	and teach a model on your own numbers.
+
+	Everything happens on your device, models included. Nothing is sent unless you connect a Google Sheet,
+	and the Content-Security-Policy below only lets the page reach that. Lessons done, scores and what's typed
+	in are kept on this device. Lessons done and scores go to the Sheet, and nothing that's typed
+	(progress.js).
+
+	The models and the sums are in models.js, and the made-up belt they learn from is in belt.js. What's looked
+	up is in facts.js, real examples in places.js, the drawings in figures.js, the lessons in lessons.js (and what
+	you play with in them in explorers.js), the problems in practice.js, and the tools in app.js. The lessons,
+	practice and tabs are the shared learn.js and learn-parts.js.
+-->
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; worker-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; form-action 'none'; base-uri 'none'">
+		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+		<title>Mineral Prospectivity Mapping and Machine Learning Guide</title>
+		<meta name="description" content="Mapping where a deposit is most likely, and using machine learning in geology: expert maps, weights of evidence, random forests, fair testing, and what goes wrong. Teach a model on your own table.">
+		<!-- How the link looks when shared (Teams, Outlook, Messages, LinkedIn…) -->
+		<meta property="og:type" content="website">
+		<meta property="og:site_name" content="Michael Raiwet">
+		<meta property="og:locale" content="en_CA">
+		<meta property="og:url" content="https://raiwet.ca/guides/prospectivity/">
+		<meta property="og:title" content="Mineral Prospectivity Mapping and Machine Learning Guide">
+		<meta property="og:description" content="Mapping where a deposit is most likely, and using machine learning in geology: expert maps, weights of evidence, random forests, fair testing, and what goes wrong. Teach a model on your own table.">
+		<meta property="og:image" content="https://raiwet.ca/guides/prospectivity/assets/png/share.png">
+		<meta property="og:image:width" content="1200">
+		<meta property="og:image:height" content="630">
+		<meta property="og:image:alt" content="Mineral Prospectivity Mapping and Machine Learning Guide icon">
+		<meta name="twitter:card" content="summary_large_image">
+
+		<link rel="icon" type="image/png" sizes="192x192" href="assets/png/icon.png">  <!-- home screens need a PNG -->
+		<link rel="icon" type="image/svg+xml" href="assets/svg/icon.svg">
+		<link rel="apple-touch-icon" href="assets/png/icon.png">
+		<link rel="manifest" href="manifest.webmanifest">  <!-- installable as an app -->
+		<meta name="theme-color" content="#2f6654">
+		<link rel="stylesheet" href="/projects/assets/css/2026-12-25-2/scroll.css">
+		<link rel="stylesheet" href="/projects/assets/css/2026-12-25-2/tool.css">
+		<link rel="stylesheet" href="/projects/assets/css/2026-12-25-2/popup.css">
+		<link rel="stylesheet" href="/projects/assets/css/2026-12-23/learn.css">  <!-- lessons, practice and tools -->
+		<link rel="stylesheet" href="/projects/assets/css/2026-12-23/learn-parts.css">  <!-- their drawings -->
+		<script defer src="/projects/assets/js/2026-12-25-2/popup.js"></script>  <!-- the Guide pop-up -->
+		<link rel="stylesheet" href="assets/css/style.css">
+		<script src="/projects/assets/js/2026-12-25-2/store.js"></script>  <!-- a second copy of what's saved on this device -->
+		<script src="/projects/assets/js/2026-12-25-2/look.js"></script>  <!-- the site's look, when opened from raiwet.ca -->
+		<script src="/projects/assets/js/2026-12-25-2/remember.js" data-remember="view"></script>  <!-- after a refresh: the same tab, and the same place on the page -->
+		<script src="/projects/assets/js/2026-12-25-2/pin.js" defer></script>  <!-- the tabs stay at the top while scrolling -->
+		<script src="/projects/assets/js/2026-12-25-2/copy.js" defer></script>  <!-- copy buttons in Settings -->
+		<script src="/projects/assets/js/2026-12-25-2/guide.js" defer></script>  <!-- the Guide: contents on the left, topics on the right -->
+		<script src="/projects/assets/js/2026-12-25-2/install.js" defer></script>  <!-- works offline, and can be installed -->
+	</head>
+	<body>
+		<nav class="nav" id="site-nav" data-logo></nav>
+
+		<main class="tool">
+			<img class="logo" src="assets/svg/icon.svg" alt="">
+			<h1>Mineral Prospectivity Mapping and Machine Learning Guide</h1>
+
+			<div class="pin">
+				<div class="choices views" id="tabs" role="radiogroup" aria-label="View">
+					<label><input type="radio" name="view" value="learn" checked><span>Learn</span></label>
+					<label><input type="radio" name="view" value="practice"><span>Practice</span></label>
+					<label><input type="radio" name="view" value="tools"><span>Tools</span></label>
+				</div>
+			</div>
+
+			<div id="view-learn">
+				<div id="lesson-list"></div>
+				<div id="lesson" hidden></div>
+			</div>
+
+			<div id="view-practice" hidden>
+				<label for="practice-kind">What to practise</label>
+				<select id="practice-kind"></select>
+				<div id="problem"></div>
+			</div>
+
+			<div id="view-tools" hidden>
+				<label for="tool-names">Tool</label>
+				<select id="tool-names"></select>
+				<p id="tool-about"></p>
+				<div id="tool-body">
+					<div id="tool-fields"></div>
+					<div id="tool-answer" aria-live="polite"></div>
+				</div>
+			</div>
+
+			<div class="foot">
+				<button type="button" id="open-guide"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg><span>Guide</span></button>
+			</div>
+			<dialog id="guide" aria-labelledby="guide-title">
+				<div class="dialog-head"><h2 id="guide-title">Guide</h2><button type="button" data-close>Done</button></div>
+				<div class="dialog-body">
+					<section class="part">
+						<h3>How to use this</h3>
+						<p><b>Learn</b> starts from nothing: what the map is, how to build one by hand, then how machine learning does it, and how to tell if it’s any good. <b>Practice</b> makes a new problem every time. <b>Tools</b> has a trainer that teaches a model on a table you paste in, and more.</p>
+						<p>It leans on three others. The <a href="/guides/mineral-systems/">Mineral Systems Guide</a> is about choosing the clues, the <a href="/guides/maps/">Maps and GIS Guide</a> is about getting them onto a map, and the <a href="/guides/statistics/">Statistics Guide</a> has the basics.</p>
+					</section>
+					<section class="part">
+						<h3>The belt in the lessons</h3>
+						<p>It’s made up: 40 km by 30, with 44 deposits, of which 26 have been “found”. Because every one’s known, you can see which maps find the other 18. No real map can be checked like that.</p>
+						<p>The models are real, and they run on your device. The numbers under each drawing are worked out as you watch. They’re true of this belt, and other ground will differ. It’s also kinder than most: its clues really do point to its deposits.</p>
+					</section>
+					<section class="part">
+						<h3>Words you’ll see everywhere</h3>
+						<ul>
+						<li><b>Layer:</b> a map of one clue</li>
+						<li><b>Square, or cell:</b> a piece of ground that gets one score</li>
+						<li><b>Label:</b> the answer for an example, deposit or not</li>
+						<li><b>Held out:</b> kept back, so that the model can be tested on it</li>
+						<li><b>AUC:</b> the chance that a random deposit scores higher than a random other square. 0.5 is luck, and 1 is perfect</li>
+						<li><b>Overfitting:</b> learning the examples by heart, and doing badly on anything new</li>
+						</ul>
+					</section>
+					<section class="part">
+						<h3>Pasting your numbers</h3>
+						<p>Copy a table out of Excel or QGIS with its headings, up to 1,000 rows. In the trainer, the last column is <b>1</b> for a deposit, <b>0</b> for not, and blank for ground you want scored.</p>
+						<p>Add a column called <b>Area</b> or <b>Hole</b>, and those rows are kept together in the test. Without it, the test’s too kind.</p>
+						<p>Blank values are filled with the middle one in that column.</p>
+					</section>
+					<section class="part">
+						<h3>How far to trust the tools</h3>
+						<ul>
+						<li><b>The trainer</b> is for learning, and for a first look. For real work, use software made for it, and have someone check it</li>
+						<li><b>A score isn’t a chance</b> of finding a deposit. “Score to chance” gives a rough one</li>
+						<li><b>The method chooser</b> uses rules of thumb, and they aren’t from one source</li>
+						<li><b>Nothing here says that ground is barren,</b> or that it’s worth buying</li>
+						</ul>
+					</section>
+					<section class="part">
+						<h3>Where it comes from</h3>
+						<ul>
+						<li><b>Saskatchewan’s ratings:</b> Raiwet, M., 2025, <i>Mineral potential in Saskatchewan: background, method, and recent developments</i>, in <a href="https://cmscontent.nrs.gov.bc.ca/geoscience/PublicationCatalogue/GeoFile/BCGS_GF2025-24.pdf" target="_blank" rel="noopener">BC Geological Survey GeoFile 2025-24</a>, which covers most other provinces too</li>
+						<li><b>Weights of evidence:</b> Bonham-Carter, Agterberg and Wright, 1988</li>
+						<li><b>National maps:</b> Lawley and others, 2021 and 2022; Zhang, Lawley and Parsa, 2025</li>
+						<li><b>The Athabasca:</b> Bruce and others, 2020; Serdoun and others, 2025</li>
+						<li><b>Testing by area:</b> Ploton and others, 2020</li>
+						<li><b>Contests and companies:</b> the Society of Exploration Geophysicists, Integra Gold, OZ Minerals, The Northern Miner and PorterGeo</li>
+						<li><b>The models:</b> written for this guide, and checked against scikit-learn</li>
+						</ul>
+					</section>
+					<section class="part">
+						<h3>Privacy</h3>
+						<p>Everything happens on your device, and that includes teaching a model. Tables you paste stay here. The lessons you’ve done, your scores and what you type are kept on this device.</p>
+						<p>If you connect your own Google Sheet or a file in Settings, the lessons you’ve done and your practice scores go there too. What you type or paste never does.</p>
+					</section>
+				</div>
+			</dialog>
+		</main>
+		<script src="/projects/assets/js/2026-12-23/learn-parts.js"></script>  <!-- what the drawings, problems and tools share with other guides -->
+		<script src="../assets/js/amounts.js"></script>  <!-- shared by the guides -->
+		<script src="../assets/js/cases.js"></script>  <!-- places that teach something, shared by the guides -->
+		<script src="assets/js/places.js"></script>  <!-- this guide's places -->
+		<script src="assets/js/models.js"></script>  <!-- the models, and how they're tested -->
+		<script src="assets/js/belt.js"></script>  <!-- the made-up belt they learn from -->
+		<script src="assets/js/facts.js"></script>  <!-- what's looked up, and the glossary -->
+		<script src="assets/js/figures.js"></script>
+		<script src="assets/js/practice.js"></script>
+		<script src="assets/js/explorers.js"></script>
+		<script src="assets/js/lessons.js"></script>
+		<script src="/projects/assets/js/2026-12-25-2/sync.js"></script>  <!-- saving to a Google Sheet, or a file -->
+		<script src="/projects/assets/js/2026-12-25-2/tracker.js"></script>  <!-- messages, and connecting the Sheet -->
+		<script src="../assets/js/progress.js"></script>  <!-- progress on every device: Settings, and what's synced. Shared by the guides -->
+		<script src="/projects/assets/js/2026-12-23/learn.js"></script>  <!-- the lessons, practice and tabs, shared with the other guides -->
+		<script src="assets/js/app.js"></script>
+	</body>
+</html>

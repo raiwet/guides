@@ -39,6 +39,7 @@ Live at **[raiwet.ca/guides](https://raiwet.ca/guides/)**, served by GitHub Page
 | [Maps and GIS Guide](https://raiwet.ca/guides/maps/) | [about/maps.md](about/maps.md) |
 | [Math Guide](https://raiwet.ca/guides/math/) | [about/math.md](about/math.md) |
 | [Metamorphic Guide](https://raiwet.ca/guides/metamorphic/) | [about/metamorphic.md](about/metamorphic.md) |
+| [Mineral Prospectivity Mapping and Machine Learning Guide](https://raiwet.ca/guides/prospectivity/) | [about/prospectivity.md](about/prospectivity.md) |
 | [Mineral Systems Guide](https://raiwet.ca/guides/mineral-systems/) | [about/mineral-systems.md](about/mineral-systems.md) |
 | [Mineralogy Guide](https://raiwet.ca/guides/mineralogy/) | [about/mineralogy.md](about/mineralogy.md) |
 | [Mining Finance Guide](https://raiwet.ca/guides/mining-finance/) | [about/mining-finance.md](about/mining-finance.md) |
