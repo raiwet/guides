@@ -9,7 +9,8 @@
 	that. Lessons done, scores and what's typed in are kept on this device. Lessons done and scores go
 	to the Sheet, and nothing that's typed (progress.js).
 
-	What's known about each one is in commodities.js, and the sums in money.js. The drawings are in
+	What's known about each one is in commodities.js, the first sums in money.js, the newer ones in
+	sums.js, the facts and glossary in facts.js, and real mines in places.js. The drawings are in
 	figures.js, the lessons in lessons.js (and what you play with in them in explorers.js), the
 	problems in practice.js, and the tools in app.js. The lessons, practice and tabs work the same
 	way in every guide: that's the shared learn.js and learn-parts.js.
@@ -20,14 +21,14 @@
 		<meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; worker-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; form-action 'none'; base-uri 'none'">
 		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 		<title>Commodity Guide</title>
-		<meta name="description" content="What gets mined and why: how it’s dug up, refined, priced and sold, and what a mine really gets paid. Lessons, practice, and 37 commodities to look up.">
+		<meta name="description" content="What gets mined, and what it’s worth: mining, processing, smelter terms, contracts, price cycles, mine economics, supply chains and policy, with 37 commodities to look up.">
 		<!-- How the link looks when shared (Teams, Outlook, Messages, LinkedIn…) -->
 		<meta property="og:type" content="website">
 		<meta property="og:site_name" content="Michael Raiwet">
 		<meta property="og:locale" content="en_CA">
 		<meta property="og:url" content="https://raiwet.ca/guides/commodity/">
 		<meta property="og:title" content="Commodity Guide">
-		<meta property="og:description" content="What gets mined and why: how it’s dug up, refined, priced and sold, and what a mine really gets paid. Lessons, practice, and 37 commodities to look up.">
+		<meta property="og:description" content="What gets mined, and what it’s worth: mining, processing, smelter terms, contracts, price cycles, mine economics, supply chains and policy, with 37 commodities to look up.">
 		<meta property="og:image" content="https://raiwet.ca/guides/commodity/assets/png/share.png">
 		<meta property="og:image:width" content="1200">
 		<meta property="og:image:height" content="630">
@@ -98,12 +99,12 @@
 				<div class="dialog-body">
 					<section class="part">
 						<h3>How to use this</h3>
-						<p><b>Learn</b> starts from nothing and builds up. <b>Practice</b> makes a new problem every time, and tells you what a wrong answer likely mixed up. <b>Tools</b> looks up any of 37 commodities, compares two, and does the sums.</p>
+						<p><b>Learn</b> starts from nothing and builds up. <b>Practice</b> makes a new problem every time, and tells you what a wrong answer likely mixed up. <b>Tools</b> looks up any of 37 commodities, compares two, does the sums for processing, selling and project value, and has real mines and a glossary.</p>
 						<p>For how these end up in the ground, and what the deposits look like, see the Deposit Guide.</p>
 					</section>
 					<section class="part">
 						<h3>Prices</h3>
-						<p>There aren’t any here, because they change every day. Where a sum needs one, you type it. Prices in the lessons and problems are <b>made-up round numbers</b>.</p>
+						<p>There aren’t any here, because they change every day. Where a sum needs one, you type it. Prices in the lessons and problems are <b>made-up round numbers</b>, unless a lesson gives the date.</p>
 						<p>To look up a real one: LME or COMEX for most metals, Kitco for precious ones, and Cameco’s site for uranium.</p>
 					</section>
 					<section class="part">
@@ -115,6 +116,17 @@
 						<li><b>Spot:</b> the price for delivery now</li>
 						<li><b>By-product:</b> something that comes along with what you’re really after</li>
 						<li><b>NSR, or net smelter return:</b> what the mine gets, after the smelter’s cut and the trucking</li>
+						</ul>
+					</section>
+					<section class="part">
+						<h3>Before you rely on a tool</h3>
+						<ul>
+						<li><b>Mine life</b> is a rule of thumb, good to about 20%. A narrow or deep body often can’t be mined that fast.</li>
+						<li><b>Grinding power</b> needs a work index measured on your own ore. The listed ones are typical.</li>
+						<li><b>Mill balance</b> is only as good as the assays, and is for one product.</li>
+						<li><b>Sensitivity and project value</b> leave out taxes, royalties, building time and clean-up.</li>
+						<li><b>Hedging</b> leaves out margin calls, which have ruined companies that were otherwise fine.</li>
+						<li><b>Trade rules, tariffs and quotas</b> change fast. What’s here was true in late December 2026.</li>
 						</ul>
 					</section>
 					<section class="part">
@@ -132,6 +144,10 @@
 						<li><b>Critical lists:</b> Canada’s from 2024, and the United States’ from 2025</li>
 						<li><b>Usual smelter terms:</b> Queensland’s royalty guide</li>
 						<li><b>Atomic weights:</b> the standard ones</li>
+						<li><b>Grinding:</b> Bond’s law (1952). <b>Mine life:</b> Taylor’s rule (1977)</li>
+						<li><b>Old prices in new money:</b> the U.S. consumer price index, averaged over each year</li>
+						<li><b>Canada’s and Saskatchewan’s totals:</b> Natural Resources Canada for 2024, and the province for 2025</li>
+						<li><b>Real mines and price shocks:</b> company and government pages for the newest ones, and general knowledge for the rest</li>
 						</ul>
 					</section>
 					<section class="part">
@@ -143,8 +159,12 @@
 			</dialog>
 		</main>
 		<script src="/projects/assets/js/2026-12-23/learn-parts.js"></script>  <!-- what the drawings, problems and tools share with other guides -->
+		<script src="../assets/js/cases.js"></script>  <!-- real places, shared by the guides -->
 		<script src="assets/js/commodities.js"></script>
 		<script src="assets/js/money.js"></script>
+		<script src="assets/js/sums.js"></script>
+		<script src="assets/js/facts.js"></script>
+		<script src="assets/js/places.js"></script>
 		<script src="assets/js/figures.js"></script>
 		<script src="assets/js/practice.js"></script>
 		<script src="assets/js/explorers.js"></script>

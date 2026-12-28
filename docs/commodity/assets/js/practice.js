@@ -5,7 +5,7 @@
 //                       figure and after are { mine }, { split } and so on: what figures.js draws
 // Every price is made up.
 const Practice = (function () {
-	const { say, whole } = Draw, { anyOf, between, mixed, words, numbers } = Problems, { LIST, find, small, stop } = Commodities;
+	const { say, whole } = Draw, { anyOf, between, mixed, words, numbers, asked } = Problems, { LIST, find, small, stop } = Commodities;
 	const { dollars } = Money, others = (random, list, one) => mixed(random, list.filter(other => other !== one));
 	const topBars = one => ({ bars: { label: `Who mines ${small(one.name)}`, unit: '%', most: 100, rows: one.top.map(([name, value], i) => ({ name, value, look: i ? 'fill-soft' : 'fill-second' })) } });
 
@@ -16,18 +16,20 @@ const Practice = (function () {
 		['Measured and indicated resource', 'They’ve drilled enough to be fairly sure it’s there. It doesn’t say it’s worth mining.'], ['Inferred resource', 'It’s a rough guess, from wide-spaced holes. It may never hold up.'], ['Proven and probable reserve', 'It’s been shown to be worth mining, after costs. This is the strongest word there is.'], ['Preliminary economic assessment', 'It’s an early look at the money, and is allowed to use inferred rock. Treat it as a sketch.'], ['Feasibility study', 'It’s detailed enough to borrow money and build on.'], ['In-situ value', 'It’s everything in the ground times the price, as if digging and refining were free. Ignore it.'],
 	];
 
+	const bank = (id, name, lesson, list) => ({ id, name, lesson, make: random => asked(random, list) });
+
 	const KINDS = [
-		{ id: 'family', name: 'What’s it for?', lesson: 'what', make(random) {
+		{ id: 'family', name: 'Uses', lesson: 'what', make(random) {
 			const one = anyOf(random, LIST), list = others(random, LIST, one).filter(({ uses }) => uses !== one.uses);
 			return random() < 0.5 ? { ask: `What’s ${small(one.name)} mostly used for?`, choices: words(random, one.uses, list.map(({ uses, name }) => [uses, `That’s ${small(name)}.`])), worked: `${stop(one.uses)} If it runs short: ${stop(small(one.swap))}` }
 				: { ask: `Which of these is used for this? ${stop(one.uses)}`, choices: words(random, one.name, list.map(({ uses, name }) => [name, `That’s for this: ${stop(small(uses))}`])), worked: `${one.name}. If it runs short: ${stop(small(one.swap))}` };
 		} },
-		{ id: 'price', name: 'Change the units', lesson: 'units', make(random) {
+		{ id: 'price', name: 'Unit conversions', lesson: 'units', make(random) {
 			if (random() < 0.5) { const price = anyOf(random, [0.8, 1, 1.5, 2, 4, 5, 8]), right = Money.priceIn(price, 'lb', 't'); return { ask: `A metal is $${price} a pound. What’s that for a tonne?`, choices: numbers(random, right, [[price * 1000, 'There are 2,205 pounds in a tonne, not 1,000.'], [price * 2000, 'That’s a short ton, the U.S. kind.'], [price / 2.2046 * 1000, 'There are 2.2 pounds in a kilogram. Multiply, don’t divide.'], [right * 10, 'Ten times too much.']], value => `$${whole(value)}`, 0.05), worked: `$${price} × 2,204.6 = $${whole(right)}.` }; }
 			const price = anyOf(random, [30, 1000, 2000, 3000, 4000]), right = price / Money.OUNCE;
 			return { ask: `A precious metal is $${whole(price)} a troy ounce. What’s that for a gram?`, choices: numbers(random, right, [[price / 28.35, 'That’s a kitchen ounce. A troy ounce is 31.1 g.'], [price * 31.1, 'Divide. A gram is less than an ounce.'], [price / 1000, 'There are 31.1 grams in a troy ounce.'], [right * 2, '$ ÷ 31.1.']], dollars, 0.04), worked: `$${whole(price)} ÷ 31.1 = ${dollars(right)}.` };
 		} },
-		{ id: 'rockvalue', name: 'What’s in a tonne?', lesson: 'units', make(random) {
+		{ id: 'rockvalue', name: 'Value of a tonne', lesson: 'units', make(random) {
 			if (random() < 0.5) { const grade = anyOf(random, [0.5, 1, 1.5, 3, 5, 8]), price = anyOf(random, [2000, 3000, 4000]), right = grade * price / Money.OUNCE; return { ask: `Rock has ${grade} g/t gold, and gold is $${whole(price)} an ounce. How much is the gold in one tonne worth?`, choices: numbers(random, right, [[grade * price, 'That’s as if grams were ounces. Divide by 31.1.'], [grade * price / 28.35, 'Use the troy ounce: 31.1 g.'], [right * 10, 'Ten times too much.'], [right / 10, 'Ten times too little.']], dollars, 0.04), worked: `${grade} ÷ 31.1 × $${whole(price)} = ${dollars(right)}. That’s before losing any, or paying for anything.` }; }
 			const grade = anyOf(random, [0.4, 0.8, 1, 2, 3]), price = anyOf(random, [3, 4, 5]), right = grade * 22.046 * price;
 			return { ask: `Rock is ${grade}% copper, and copper is $${price} a pound. How much is the copper in one tonne worth?`, choices: numbers(random, right, [[grade * price, 'A percent of a tonne is 22 pounds.'], [grade * 10 * price, 'A percent is 10 kg, and there are 2.2 lb in each.'], [grade * 220.46 * price, 'Ten times too much. 1% is 22 pounds.'], [right / 2, 'Grade × 22 lb × price.']], dollars), worked: `1% of a tonne is 22 lb. So ${grade} × 22 × $${price} = ${dollars(right)}. That’s before losing any, or paying for anything.` };
@@ -36,7 +38,7 @@ const Practice = (function () {
 			const one = anyOf(random, Money.COMPOUNDS.filter(({ name }) => ['Li₂O', 'U₃O₈', 'K₂O', 'WO₃', 'Nb₂O₅', 'TiO₂', 'V₂O₅', 'P₂O₅', 'Fe₂O₃', 'Ta₂O₅'].includes(name))), grade = anyOf(random, [1, 2, 5, 10, 20]), right = grade * one.share;
 			return { ask: `A lab says ${grade}% ${one.name}. It’s ${say(one.share * 100)}% ${one.metal} by weight. How much ${one.metal} is there?`, choices: numbers(random, right, [[grade, 'Some of that is oxygen.'], [grade / one.share, 'There’s less metal than oxide, not more.'], [grade * (1 - one.share), 'That’s how much oxygen there is.'], [right / 2, 'Grade × the share that’s metal.'], [right * 1.3, 'Grade × the share that’s metal.']], value => `${say(value)}%`, 0.03), worked: `${grade} × ${say(one.share)} = ${say(right)}% ${one.metal}. Always check which one a company is using.` };
 		} },
-		{ id: 'method', name: 'How would you mine it?', lesson: 'mining', make(random) {
+		{ id: 'method', name: 'Mining methods', lesson: 'mining', make(random) {
 			const [job, id] = anyOf(random, JOBS), one = MINES.find(([other]) => other === id);
 			return { ask: `How would you likely mine ${job}?`, choices: words(random, one[1], others(random, MINES, one).map(([, name, why]) => [name, why])), worked: `${one[1]}. ${one[2]}`, after: { mine: { kind: id } } };
 		} },
@@ -45,7 +47,7 @@ const Practice = (function () {
 			return isCost ? { ask: `The strip ratio is ${ratio} to 1, and it costs $${cost} to move a tonne of anything. What does it cost to get one tonne of ore out?`, choices: numbers(random, cost * (ratio + 1), [[cost * ratio, 'That’s only the waste. The ore has to be moved too.'], [cost, 'That’s only the ore. Its waste has to be moved too.'], [cost / ratio, 'Multiply.'], [cost * (ratio + 2), 'Waste, plus one tonne of ore.']], dollars, 0.05), worked: `${ratio} t of waste and 1 t of ore is ${ratio + 1} t. Times $${cost} is $${cost * (ratio + 1)}.`, after: { pit: { ratio } } }
 				: { ask: `A pit has ${ore} million tonnes of ore, and a strip ratio of ${ratio} to 1. How much waste has to be moved?`, choices: numbers(random, waste, [[ore / ratio, 'It’s waste for each tonne of ore, so multiply.'], [waste + ore, 'That’s everything, with the ore in it.'], [ore, 'That’s the ore.'], [waste * 2, 'Ore × ratio.']], value => `${say(value)} million t`), worked: `${ore} × ${ratio} = ${say(waste)} million tonnes.`, after: { pit: { ratio } } };
 		} },
-		{ id: 'concentrate', name: 'Ore to concentrate', lesson: 'milling', make(random) {
+		{ id: 'concentrate', name: 'Concentration ratio', lesson: 'milling', make(random) {
 			const grade = anyOf(random, [0.5, 1, 2, 4]), recovery = anyOf(random, [80, 85, 90]), target = anyOf(random, [25, 28, 50]), right = target / (grade * recovery / 100);
 			return { ask: `Ore is ${grade}% metal. The mill catches ${recovery}% of it, in a concentrate that’s ${target}% metal. How many tonnes of ore make one tonne of concentrate?`, choices: numbers(random, right, [[target / grade, 'That’s if it caught all of it.'], [target * grade * recovery / 100, 'Divide what’s in the concentrate by what’s caught from each tonne.'], [target / grade * recovery / 100, 'Losing some means more ore, not less.'], [right * 2, 'Concentrate % ÷ (ore % × recovery).'], [right / 2, 'Concentrate % ÷ (ore % × recovery).']], value => `${say(value)} t`, 0.05), worked: `Each tonne of ore gives ${grade} × ${recovery / 100} = ${say(grade * recovery / 100)}% as caught metal. ${target} ÷ ${say(grade * recovery / 100)} = ${say(right)} t.`, after: { mill: { ...Money.mill({ grade, recovery, target }), grade, target } } };
 		} },
@@ -53,19 +55,19 @@ const Practice = (function () {
 			const grade = anyOf(random, [1, 2, 4, 5]), recovery = anyOf(random, [70, 80, 85, 90, 95]), ore = anyOf(random, [1000, 2000, 5000]), right = ore * grade * recovery / 100 / Money.OUNCE;
 			return { ask: `A mill takes ${whole(ore)} t a day at ${grade} g/t gold, and recovers ${recovery}%. How many ounces a day is that?`, choices: numbers(random, right, [[ore * grade / Money.OUNCE, 'That’s all the gold in it. It only catches some.'], [ore * grade * recovery / 100, 'That’s in grams.'], [ore * grade * (100 - recovery) / 100 / Money.OUNCE, 'That’s what’s lost to the tailings.'], [right * 10, 'Ten times too much.'], [right / 2, 'Tonnes × grade × recovery ÷ 31.1.']], value => `${whole(value)} oz`, 0.04), worked: `${whole(ore)} × ${grade} × ${recovery / 100} ÷ 31.1 = ${whole(right)} oz.` };
 		} },
-		{ id: 'route', name: 'From ore to metal', lesson: 'refining', make(random) {
+		{ id: 'route', name: 'Processing routes', lesson: 'refining', make(random) {
 			const one = anyOf(random, ROUTES);
 			return { ask: `${one[0]}. How do you get it out?`, choices: words(random, one[1], others(random, ROUTES, one).map(([what, how]) => [how, `That’s for this: ${small(what)}.`])), worked: `${one[1]}. ${one[2]}` };
 		} },
-		{ id: 'paid', name: 'What the smelter pays for', lesson: 'paid', make(random) {
+		{ id: 'paid', name: 'Payable metal', lesson: 'paid', make(random) {
 			const id = anyOf(random, ['copper', 'lead', 'zinc']), [keep, lose] = Money.TERMS[id], grade = { copper: anyOf(random, [22, 25, 30]), lead: anyOf(random, [55, 60, 70]), zinc: anyOf(random, [48, 52, 56]) }[id], right = Math.min(grade * keep / 100, grade - lose), other = Math.max(grade * keep / 100, grade - lose);
 			return { ask: `A ${id} concentrate is ${grade}% ${id}. The smelter pays for ${keep}% of it, but always keeps at least ${lose} point${lose > 1 ? 's' : ''}. What grade does it pay for?`, choices: numbers(random, right, [[grade, 'It never pays for all of it.'], [Math.abs(other - right) > 0.01 ? other : NaN, 'Work it out both ways, and take the lower.'], [right - lose, 'Take off one or the other, not both.'], [grade - 2 * lose - 1, 'Work it out both ways, and take the lower.'], [grade * 0.75, 'Too low. Work it out both ways, and take the lower.']], value => `${say(value, 4)}%`, 0.0005), worked: `${grade} × ${keep / 100} = ${say(grade * keep / 100, 4)}, and ${grade} − ${lose} = ${grade - lose}. It’s the lower one: ${say(right, 4)}%.` };
 		} },
-		{ id: 'charges', name: 'After the smelter', lesson: 'paid', make(random) {
+		{ id: 'charges', name: 'Smelter charges', lesson: 'paid', make(random) {
 			const price = anyOf(random, [3, 4, 5]), paid = anyOf(random, [20, 24, 27]), treatment = anyOf(random, [60, 80, 100]), freight = anyOf(random, [50, 80, 120]), full = paid * 22.0462 * price, right = full - treatment - freight;
 			return { ask: `A smelter pays for ${paid}% copper at $${price} a pound. It charges $${treatment} a tonne to treat it, and shipping is $${freight}. What does the mine get for each tonne of concentrate?`, choices: numbers(random, right, [[full, 'Now take off the treatment and shipping.'], [full - treatment, 'You forgot the shipping.'], [full + treatment + freight, 'Those come off. They aren’t extra.'], [full - freight, 'You forgot the treatment charge.'], [right / 2, 'Pounds × price, less the two charges.']], value => `$${whole(value)}`, 0.02), worked: `${paid}% is ${whole(paid * 22.0462)} lb. Times $${price} is $${whole(full)}. Less $${treatment} and $${freight} is $${whole(right)}.` };
 		} },
-		{ id: 'why', name: 'Why did the price move?', lesson: 'prices', make(random) {
+		{ id: 'why', name: 'Price changes', lesson: 'prices', make(random) {
 			const [ask, right, wrong, worked] = anyOf(random, [
 				['A new use doubles demand for a metal. Mines take 10 years to build. What happens first?', 'The price jumps, and stays up for years', [['The price stays the same', 'Somebody has to go without, and price decides who.'], ['The price drops', 'More people want it, and there’s no more of it yet.'], ['Mines quickly make up for it', 'Finding, permitting and building one takes 10 years or more.']], 'Then many mines open at once, and the price falls. It’s why mining goes in booms and busts.'],
 				['Copper falls by half. Why don’t most mines shut right away?', 'Stopping costs money too, and they hope it recovers', [['They don’t notice', 'They watch it every day.'], ['The law makes them stay open', 'It doesn’t.'], ['Their costs fall by half too', 'Fuel, wages and power hardly change.']], 'Pumps have to run, people have to be paid off, and loans are due. So supply is slow to fall as well as to rise.'],
@@ -74,7 +76,7 @@ const Practice = (function () {
 			]);
 			return { ask, choices: words(random, right, wrong), worked };
 		} },
-		{ id: 'extra', name: 'What does it come with?', lesson: 'extras', make(random) {
+		{ id: 'extra', name: 'By-products', lesson: 'extras', make(random) {
 			const list = LIST.filter(({ id }) => ['cobalt', 'gallium', 'germanium', 'molybdenum', 'silver', 'sulfur', 'helium', 'vanadium', 'lead'].includes(id)), one = anyOf(random, list), PLAIN = { silver: 'Lead, zinc, copper and gold', cobalt: 'Copper and nickel', gallium: 'Aluminum', germanium: 'Zinc and coal', molybdenum: 'Copper', sulfur: 'Cleaning up oil and gas', helium: 'Natural gas', vanadium: 'Iron and steelmaking', lead: 'Zinc and silver' };
 			return { ask: `${one.name} mostly comes along with something else. What?`, choices: words(random, PLAIN[one.id], others(random, list, one).filter(({ id }) => !(one.id === 'silver' && ['molybdenum', 'cobalt'].includes(id)) && !(one.id === 'molybdenum' && id === 'silver')).map(({ id, name }) => [PLAIN[id], `That’s where ${small(name)} comes from.`])), worked: `${PLAIN[one.id]}. So how much there is depends on that, more than on the price of ${stop(small(one.name))}` };
 		} },
@@ -82,15 +84,15 @@ const Practice = (function () {
 			const copper = anyOf(random, [0.4, 0.5, 0.6, 1]), gold = anyOf(random, [0.2, 0.3, 0.5, 1]), price = anyOf(random, [3, 4, 5]), oz = anyOf(random, [2000, 3000, 4000]), one = 22.0462 * price, gram = oz / Money.OUNCE, right = copper + gold * gram / one;
 			return { ask: `Rock has ${copper}% copper and ${gold} g/t gold. Copper’s $${price}/lb, so 1% in a tonne is worth $${whole(one)}. Gold’s $${whole(oz)}/oz, so 1 g is worth $${whole(gram)}. What’s it worth as copper alone?`, choices: numbers(random, right, [[copper + gold, 'A gram of gold isn’t worth the same as 1% copper. Use the values.'], [gold * gram / one, 'That’s only the gold. Add the copper.'], [copper + gold * one / gram, 'Upside down. Gold’s value ÷ copper’s value.'], [copper, 'That leaves out the gold.'], [right * 1.4, 'Copper + gold × its value ÷ copper’s.']], value => `${say(value)}% copper equivalent`, 0.04), worked: `${gold} × ${whole(gram)} ÷ ${whole(one)} = ${say(gold * gram / one)}. Plus ${copper} is ${say(right)}%. A real one also allows for how much of each gets recovered.` };
 		} },
-		{ id: 'cutoff', name: 'Is it ore?', lesson: 'costs', make(random) {
+		{ id: 'cutoff', name: 'Cutoff grade', lesson: 'costs', make(random) {
 			const cost = anyOf(random, [20, 30, 45, 60, 120]), oz = anyOf(random, [2000, 3000, 4000]), recovery = anyOf(random, [80, 90, 95]), gram = oz / Money.OUNCE, right = Money.cutoff({ cost, worth: gram, recovery });
 			return { ask: `It costs $${cost} to mine and mill a tonne. Gold is $${whole(oz)}/oz, or $${say(gram)} a gram, and ${recovery}% gets recovered. What’s the lowest grade that pays?`, choices: numbers(random, right, [[cost / gram, 'You forgot that some is lost in the mill.'], [cost / oz, 'That’s in ounces. Use the price of a gram.'], [cost / gram * recovery / 100, 'Losing some means you need more, not less.'], [right * 2, 'Cost ÷ (value of a gram × recovery).'], [gram / cost, 'Upside down.']], value => `${say(value)} g/t`, 0.03), worked: `${cost} ÷ (${say(gram)} × ${recovery / 100}) = ${say(right)} g/t. When the price goes up, poorer rock turns into ore.` };
 		} },
-		{ id: 'margin', name: 'When the price moves', lesson: 'costs', make(random) {
+		{ id: 'margin', name: 'Operating margin', lesson: 'costs', make(random) {
 			const cost = anyOf(random, [2, 2.5, 3]), price = cost + anyOf(random, [0.5, 1, 1.5]), change = anyOf(random, [10, 20, -10]), after = price * (1 + change / 100), before = price - cost, right = (after - cost) / before * 100 - 100;
 			return { ask: `A mine sells copper at ${dollars(price)} a pound, and it costs ${dollars(cost)} to make. The price ${change > 0 ? 'goes up' : 'drops'} ${Math.abs(change)}%. What happens to its profit?`, choices: numbers(random, right, [[change, 'The price moves that much. The cost doesn’t, so profit moves more.'], [change / 2, 'It moves more than the price, not less.'], [right * 2, 'Work out profit before and after.'], [right / 2, 'Work out profit before and after.'], [-right, 'Wrong way.']], value => `${value > 0 ? 'Up' : 'Down'} ${whole(Math.abs(value))}%`), worked: `Before: ${dollars(before)}. After: ${dollars(after)} − ${dollars(cost)} = ${dollars(after - cost)}. That’s ${right > 0 ? 'up' : 'down'} ${whole(Math.abs(right))}%. Mines that barely make money swing the most.` };
 		} },
-		{ id: 'later', name: 'Money later', lesson: 'later', make(random) {
+		{ id: 'later', name: 'Discounting', lesson: 'later', make(random) {
 			const money = anyOf(random, [100, 500, 1000]), rate = anyOf(random, [5, 8, 10]), years = anyOf(random, [5, 10, 20]), right = Money.now(money, rate, years);
 			return { ask: `A mine will make $${whole(money)} million, ${years} years from now. At ${rate}% a year, what’s that worth today?`, choices: numbers(random, right, [[money, 'That’s then. Money later is worth less now.'], [money * (1 + rate / 100) ** years, 'You went forward in time. Divide.'], [Math.max(money * (1 - rate * years / 100), money * 0.02), 'It shrinks by a share each year, not by the same amount.'], [money / (1 + rate / 100), 'That’s only one year.'], [right / 2, 'Money ÷ (1 + rate) to the power of the years.']], value => `$${whole(value)} million`, 0.05), worked: `$${whole(money)} ÷ ${say(1 + rate / 100)} to the power of ${years} = $${whole(right)} million.` };
 		} },
@@ -98,24 +100,326 @@ const Practice = (function () {
 			const sales = anyOf(random, [100, 200, 400]), costs = sales * anyOf(random, [0.5, 0.7, 0.8]), share = anyOf(random, [1, 2, 3]), isProfit = random() < 0.5, percent = isProfit ? share * 5 : share, right = (isProfit ? sales - costs : sales) * percent / 100;
 			return { ask: `A mine gets $${sales} million from the smelter this year, and spends $${whole(costs)} million running. You hold a ${percent}% ${isProfit ? 'net profits interest' : 'NSR royalty'}. What do you get?`, choices: numbers(random, right, [[(isProfit ? sales : sales - costs) * percent / 100, isProfit ? 'It’s a share of the profit, so take off the costs first.' : 'An NSR comes off the top. Running costs don’t count.'], [costs * percent / 100, 'That’s a share of the costs.'], [right * 10, 'Check the decimal.'], [right / 2, isProfit ? 'Percent × (sales − costs).' : 'Percent × what the smelter pays.']], value => `$${say(value)} million`), worked: isProfit ? `${percent}% of (${sales} − ${whole(costs)}) = $${say(right)} million. In a bad year it’s nothing.` : `${percent}% of ${sales} = $${say(right)} million, whether the mine made money or not.` };
 		} },
-		...[['precious', 'Precious ones'], ['base', 'Base metals'], ['battery', 'Battery metals'], ['steel', 'Steel and alloys'], ['tech', 'Rare and high-tech'], ['farm', 'Farm and industry'], ['energy', 'Energy']].map(([group, name]) => ({ id: `who-${group}`, name, lesson: group, make(random) {
+		...[['precious', 'Precious metals'], ['base', 'Base metals'], ['battery', 'Battery metals'], ['steel', 'Steel and alloys'], ['tech', 'Rare and high-tech'], ['farm', 'Farm and industry'], ['energy', 'Energy']].map(([group, name]) => ({ id: `who-${group}`, name, lesson: group, make(random) {
 			const list = LIST.filter(one => one.group === group && one.top.length), one = anyOf(random, list), roll = random(), [first, share] = one.top[0], COUNTRIES = ['China', 'Australia', 'Russia', 'Canada', 'South Africa', 'Chile', 'DR Congo', 'Brazil', 'United States', 'Indonesia', 'Kazakhstan', 'Peru', 'Mexico'];
 			if (roll < 0.4) return { ask: `Which country mines or makes the most ${small(one.name)}?`, choices: words(random, first, [...mixed(random, one.top.slice(1).filter(([, other]) => other < share)).map(([country, other]) => [country, `It’s on the list, with about ${other}%.`]), ...mixed(random, COUNTRIES.filter(country => !one.top.some(([name]) => name === country))).map(country => [country, 'It isn’t in the top few.'])]), worked: `${first}, with about ${share}%.${one.refines ? ` ${stop(one.refines)}` : ''}`, after: topBars(one) };
 			if (roll < 0.7) return { ask: `Which of these is right about how ${small(one.name)} ${one.name.endsWith('s') && !['Natural gas'].includes(one.name) ? 'are' : 'is'} sold?`, choices: words(random, one.sold, others(random, LIST, one).filter(({ id }) => find(id).unit !== one.unit).map(({ sold, name }) => [sold, `That’s ${small(name)}.`])), worked: `${stop(one.sold)} What leaves the mine: ${stop(small(one.ships))}` };
 			return { ask: `What moves the price of ${small(one.name)} the most?`, choices: words(random, one.moves, others(random, LIST, one).filter(({ group: other, moves }) => other !== group && moves !== one.moves).map(({ moves, name }) => [moves, `That’s for ${small(name)}.`])), worked: `${stop(one.moves)} In Canada: ${stop(small(one.canada))}` };
 		} })),
-		{ id: 'critical', name: 'Critical or not?', lesson: 'critical', make(random) {
+		{ id: 'critical', name: 'Critical minerals', lesson: 'critical', make(random) {
 			const isRight = ({ critical: [here] }) => here, yes = mixed(random, LIST.filter(isRight)), no = mixed(random, LIST.filter(one => !isRight(one))), isYes = random() < 0.5, [one, rest] = isYes ? [yes[0], no] : [no[0], yes];
 			return { ask: `Which of these ${isYes ? 'is' : 'isn’t'} on Canada’s critical minerals list?`, choices: words(random, one.name, rest.map(({ name, uses }) => [name, isYes ? 'It’s useful, but there’s enough of it, from enough places.' : `It’s on the list. It’s for ${stop(small(uses))}`])), worked: isYes ? `${one.name}. It’s needed for this: ${stop(small(one.uses))} And the supply is easy to upset: ${stop(small(one.moves))}` : `${one.name}. Being valuable isn’t enough. It has to be hard to replace, with a supply that’s at risk.` };
 		} },
-		{ id: 'swap', name: 'If it ran out', lesson: 'scrap', make(random) {
+		{ id: 'swap', name: 'Substitution', lesson: 'scrap', make(random) {
 			const list = ['copper', 'potash', 'palladium', 'niobium', 'lithium', 'iron', 'diamonds', 'helium', 'aluminum', 'cobalt', 'lead'].map(find), one = anyOf(random, list);
 			return { ask: `If ${small(one.name)} got too expensive, what would people do?`, choices: words(random, one.swap, others(random, list, one).filter(({ swap }) => !swap.startsWith('Nothing') || !one.swap.startsWith('Nothing')).map(({ swap, name }) => [swap, `That’s for ${small(name)}.`])), worked: `${stop(one.swap)} Recycling now: ${small(Commodities.SCRAP[one.scrap])}.` };
 		} },
-		{ id: 'release', name: 'Read the news release', lesson: 'news', make(random) {
+		{ id: 'release', name: 'News release terms', lesson: 'news', make(random) {
 			const one = anyOf(random, TERMS);
 			return { ask: `A company’s news release says “${small(one[0])}”. What does that tell you?`, choices: words(random, one[1], others(random, TERMS, one).map(([name, what]) => [what, `That’s “${small(name)}”.`])), worked: `“${one[0]}”: ${small(one[1])}` };
 		} },
+		// ── The newer ones. bank(id, name in the list, lesson, questions) ──
+		bank('specs', 'Quality and specs', 'specs', [
+			['Which of these has no single price?', 'Graphite flakes', [['Copper cathode', 'It trades on exchanges all day'], ['Gold bars', 'One world price'], ['Zinc metal', 'It trades in London']], 'Price depends on flake size and purity, and each deal is private.'],
+			['Iron ore at 65% iron sells for more than ore at 62%. Why?', 'It makes more iron with less coke', [['It’s easier to dig', 'Often it isn’t, and buyers don’t care'], ['It’s lighter to ship', 'It’s slightly heavier'], ['It has more oxygen', 'It has less waste, which is the point']], 'Less waste rock to melt means a cheaper furnace.'],
+			['A new lithium plant makes 99.5% carbonate. Why might it wait a year to sell to a battery maker?', 'The buyer has to test and approve it', [['Lithium has to age', 'It doesn’t'], ['The law bans it', 'It doesn’t'], ['99.5% is too pure', 'It’s the usual lowest grade for batteries']], 'It’s called qualification. A few parts per million of iron can fail it.'],
+			['For an industrial mineral, what matters most early on?', 'Whether a real buyer’s test passes', [['How rare it is', 'Rare and unwanted is worthless'], ['How big the deposit is', 'Size means nothing without a buyer'], ['Its grade in g/t', 'It’s about how it behaves']], 'So send samples to buyers before drilling it out.'],
+		]),
+		bank('stocks', 'Reserves and resources', 'stocks', [
+			['Copper reserves are about 40 years of mining now, and were in 1980. How?', 'New ore was proved as old ore was mined', [['Nobody mined any', 'Hundreds of millions of tonnes were mined'], ['The numbers are fake', 'They’re sound. They just aren’t a countdown'], ['Copper grows back', 'It doesn’t']], 'Companies drill about as far ahead as they need.'],
+			['The price of zinc falls by half. What happens to world reserves?', 'They shrink, though the rock is unchanged', [['They grow', 'That’s when the price climbs'], ['Nothing at all', 'What pays depends on the price'], ['They move to other countries', 'The rock stays where it is']], 'A reserve is an economic idea, not only a geological one.'],
+			['Which is the surest?', 'Proven reserve', [['Inferred resource', 'That’s the least sure'], ['Indicated resource', 'Sure enough to plan with, but not shown to pay'], ['Crustal amount', 'Most of it could never be mined']], 'It’s drilled closely, and shown to pay.'],
+			['What’s the more real worry than “running out”?', 'New ore being poorer, deeper and slower to open', [['Metal wearing out', 'Most of it stays in use or in scrap'], ['The crust getting thinner', 'Mining barely scratches it'], ['Mines being too small', 'They’ve been getting bigger']], 'It shows up as cost, water, power and carbon.'],
+		]),
+		bank('underground', 'Underground methods', 'underground', [
+			['A huge, weak, low-grade body 800 m down. Which method?', 'Block caving', [['Cut and fill', 'Far too costly for low grade'], ['Room and pillar', 'That’s for flat beds'], ['Dredging', 'That’s for loose gravel at the surface']], 'It breaks under its own weight.'],
+			['Why do potash mines leave pillars?', 'To hold up the roof and keep water out', [['To mine later', 'Taking them out would bring the roof down'], ['Potash there is poor', 'It’s the same bed'], ['Machines can’t turn there', 'They turn easily enough']], 'Water above would dissolve the mine if the roof broke.'],
+			['Which gives the least dilution in a narrow, crooked vein?', 'Cut and fill', [['Block caving', 'Waste mixes in freely'], ['Open pit', 'It moves the most waste of all'], ['Longwall', 'That’s for flat, even beds']], 'Slow and dear, but it follows the ore.'],
+			['Why does Cigar Lake freeze the ground?', 'To hold back water and firm up soft rock', [['To cool the uranium', 'It isn’t hot enough to matter'], ['To make ice roads', 'Not underground'], ['To slow the radiation', 'Cold doesn’t change it']], 'It flooded twice while it was being built.'],
+		]),
+		{ id: 'minelife', name: 'Mine life and scale', lesson: 'minelife', make(random) {
+			if (random() < 0.5) { const cost = anyOf(random, [100, 200, 500]), times = anyOf(random, [2, 3, 4]), right = Sums.scaled(cost, times); return { ask: `A plant costs $${cost} million. By the six-tenths rule, what would one ${times} times the size cost?`, choices: numbers(random, right, [[cost * times, 'It grows more slowly than size: to the power of 0.6.'], [cost * 0.6 * times, '0.6 is a power, not a multiplier.'], [cost, 'It does cost more.'], [right * 0.75, `${cost} × ${times} to the power of 0.6.`]], value => `$${whole(value)} million`, 0.05), worked: `${cost} × ${times} to the power of 0.6 = $${whole(right)} million. So each tonne costs less in a bigger plant.` }; }
+			const tonnes = anyOf(random, [16, 50, 81, 200, 625]), right = Sums.life(tonnes);
+			return { ask: `A deposit has ${tonnes} million tonnes of ore. By Taylor’s rule (6.5 × Mt to the power of ¼), how long should the mine run?`, choices: numbers(random, right, [[6.5 * Math.sqrt(tonnes), 'That’s a square root. Take it twice.'], [6.5 * tonnes / 4, 'It’s to the power of ¼, not times ¼.'], [tonnes ** 0.25, 'Times 6.5.'], [right / 2, '6.5 × Mt to the power of ¼.']], value => `${whole(value)} years`), worked: `${tonnes} to the power of ¼ is ${say(tonnes ** 0.25)}. Times 6.5 is ${whole(right)} years, give or take a fifth.` };
+		} },
+		{ id: 'dilution', name: 'Dilution', lesson: 'dilution', make(random) {
+			const grade = anyOf(random, [4, 6, 8, 10, 12]), extra = anyOf(random, [10, 20, 25, 50, 100]), right = grade / (1 + extra / 100);
+			return { ask: `Ore is ${grade} g/t. For every tonne of it, ${extra / 100} t of barren rock gets mined too. What grade reaches the mill?`, choices: numbers(random, right, [[grade, 'The waste thins it.'], [grade * (1 - extra / 100), extra === 100 ? '' : 'Divide by the total tonnes. Don’t take the percent off.'], [grade * (1 + extra / 100), 'Waste lowers the grade.'], [right / 2, 'Grams ÷ total tonnes.'], [right * 1.4, 'Grams ÷ total tonnes.']].filter(([, why]) => why), value => `${say(value)} g/t`, 0.03), worked: `${grade} g in ${1 + extra / 100} t is ${say(right)} g/t.` };
+		} },
+		bank('tailings', 'Tailings and waste', 'tailings', [
+			['Which dam type did Brazil ban after Brumadinho?', 'Upstream', [['Downstream', 'It’s built outward on firm ground, and is stronger'], ['Concrete', 'Rare for tailings'], ['Dry stack', 'That has no dam']], 'Its walls stand on soft tailings.'],
+			['Where do several northern Saskatchewan uranium mills put their tailings?', 'In mined-out pits', [['In Lake Athabasca', 'Mills aren’t allowed to do that'], ['In barrels', 'There’s far too much'], ['On the Prairies', 'They stay up north']], 'There’s no dam to fail, and groundwater goes around.'],
+			['Why does sulphide waste cause trouble for centuries?', 'Air and rain turn it to acid that carries metals', [['It burns', 'It can heat up, but acid is the main problem'], ['It’s radioactive', 'Not usually'], ['It blows away', 'Dust is a problem, but acid lasts longer']], 'Keep out the air, usually with water or a cover.'],
+			['A copper mine mills ore at 0.4%. Of each tonne, about how much ends up as tailings?', 'About 985 kg', [['About 4 kg', 'That’s the copper'], ['About 600 kg', 'Far more than that'], ['About 40 kg', 'That’s closer to the concentrate times three']], 'Only about 15 kg leaves as concentrate.'],
+		]),
+		{ id: 'grinding', name: 'Grinding power', lesson: 'grinding', make(random) {
+			const work = anyOf(random, [10, 14, 17]), to = anyOf(random, [25, 64, 100, 225]), from = 10000, right = Sums.bond({ work, from, to });
+			return { ask: `Ore has a work index of ${work}. It’s ground from 10,000 microns to ${to}. How much power does a tonne take? (10 × index × (1/√fine − 1/√coarse).)`, choices: numbers(random, right, [[10 * work / Math.sqrt(to), 'Take off the coarse part too: 1/√10,000 is 0.01.'], [work, 'That’s only the index.'], [right / 10, 'Don’t forget the 10.'], [right * 2, '10 × index × (1/√fine − 1/√coarse).'], [right / 2, '10 × index × (1/√fine − 1/√coarse).']], value => `${say(value)} kWh`, 0.02), worked: `1/√${to} = ${say(1 / Math.sqrt(to))}, less 0.01. Times 10 × ${work} is ${say(right)} kWh.` };
+		} },
+		bank('flotation', 'Flotation', 'flotation', [
+			['What does a collector do?', 'Makes one kind of mineral shed water and stick to air', [['Makes bubbles', 'That’s a frother'], ['Dissolves gold', 'That’s cyanide'], ['Holds pyrite back', 'That’s a depressant, such as lime']], 'So those grains ride up with the bubbles.'],
+			['A mill takes more froth off the top. What happens?', 'More metal is caught, in a poorer concentrate', [['Less metal, and a richer one', 'That’s if it takes less froth'], ['Both get better', 'It’s a trade'], ['Nothing changes', 'It’s the main way operators steer it']], 'Grade and recovery pull against each other.'],
+			['Which ore is worst for flotation?', 'Rusted, clay-rich copper oxide', [['Coarse chalcopyrite', 'That floats beautifully'], ['Fresh galena', 'So does that'], ['Clean sphalerite', 'It floats once it’s switched on with copper']], 'Oxides don’t take the collector, and clay clogs the froth.'],
+			['How can one ore give both a lead and a zinc concentrate?', 'Hold zinc back while lead floats, then let it go', [['Use a magnet', 'Neither is magnetic enough'], ['Melt them apart', 'That comes much later'], ['They can’t be split', 'It’s done every day']], 'Chemicals switch each mineral off and on.'],
+		]),
+		{ id: 'balance', name: 'Recovery from assays', lesson: 'balance', make(random) {
+			const feed = anyOf(random, [0.5, 0.8, 1, 2]), made = anyOf(random, [20, 25, 30]), left = feed * anyOf(random, [0.05, 0.1, 0.15, 0.25]), right = Sums.balance({ feed, made, left }).recovery;
+			return { ask: `Ore is ${feed}% copper, concentrate ${made}%, and tailings ${say(left)}%. What did the mill recover? (C(F − T) ÷ F(C − T).)`, choices: numbers(random, right, [[100 - right, 'That’s what was lost.'], [left / made * 100, 'Use all three assays.'], [feed / made * 100, 'That’s how much of the ore becomes concentrate, roughly.'], [right - 15, 'C(F − T) ÷ F(C − T).'], [right - 30, 'C(F − T) ÷ F(C − T).']], value => `${say(value)}%`, 0.02), worked: `${made} × (${feed} − ${say(left)}) ÷ (${feed} × (${made} − ${say(left)})) = ${say(right)}%.` };
+		} },
+		bank('leaching', 'Leaching', 'leaching', [
+			['Which is the cheapest way to treat low-grade gold ore that’s oxidized?', 'Heap leaching', [['Pressure leaching', 'That’s for ore locked in sulphide'], ['Smelting', 'There’s far too little gold in it'], ['Hand picking', 'The gold is too fine to see']], 'It catches less, but costs little.'],
+			['What catches gold out of a cyanide solution?', 'Activated carbon', [['Salt', 'It does nothing here'], ['Lime', 'That keeps the cyanide safe'], ['Sand', 'It has no grip on gold']], 'Gold sticks to carbon, and is stripped off later.'],
+			['Lime is added to a cyanide tank. Why?', 'To stop deadly gas from forming', [['To settle the solids', 'It can help, but isn’t the main reason'], ['To dissolve the gold', 'Cyanide does that'], ['To cool it', 'It doesn’t']], 'Cyanide turns to gas in acid, so mills keep it alkaline.'],
+			['A gold ore gives 30% in a cyanide test, but 92% after roasting. What is it?', 'Refractory', [['Free-milling', 'Then plain cyanide would get most of it'], ['Barren', 'It has gold'], ['A placer', 'That’s loose grains']], 'Its gold was shut inside sulphide or stolen by carbon.'],
+		]),
+		bank('smelting', 'Smelting', 'smelting', [
+			['What’s slag?', 'Melted rock waste that floats on the metal', [['Unburned coal', 'That’s something else'], ['Pure metal', 'It’s what’s taken off'], ['Rust', 'It’s mostly silica, iron and lime']], 'It’s poured off, and sometimes used in cement.'],
+			['How do copper smelters turn a pollutant into money?', 'They make sulphuric acid from the gas', [['They vent it higher up', 'That’s what they used to do'], ['They bury it', 'That earns nothing'], ['They pump it back into the furnace', 'It has to leave somewhere']], 'It’s sold for fertilizer and leaching.'],
+			['Which furnace turns scrap into steel with the least carbon?', 'Electric arc', [['Blast furnace', 'It burns coke, and starts from ore'], ['Flash furnace', 'That’s for copper'], ['Lime kiln', 'That’s for limestone']], 'Its footprint depends on where the power comes from.'],
+			['Why does a flash furnace need little fuel?', 'The sulphur and iron in the ore burn', [['It runs on electricity alone', 'Some heat is electric, but the ore burns'], ['Copper melts when it’s cold', 'It melts at 1,085 °C'], ['It works in a vacuum', 'It needs plenty of oxygen']], 'So the ore is part of the fuel.'],
+		]),
+		bank('purity', 'Refining to purity', 'purity', [
+			['“Four nines” copper is how pure?', '99.99%', [['99.4%', 'Count the nines'], ['94.99%', 'It’s four nines in all'], ['99.9999%', 'That’s six nines']], 'Two before the point, and two after.'],
+			['Which uses more power for each tonne: electrorefining or electrowinning?', 'Electrowinning, by about ten times', [['Electrorefining', 'It only moves copper from one plate to another'], ['They’re the same', 'One has to pull metal out of a compound'], ['Neither uses any', 'Both run on it']], 'Winning has to undo a chemical bond.'],
+			['What does solvent extraction do?', 'Moves one metal from a dirty solution to a clean one', [['Melts it', 'It’s done near room temperature'], ['Burns off sulphur', 'That’s smelting'], ['Grinds ore', 'That’s long before']], 'An oily liquid grabs it, then lets it go.'],
+			['Why can’t smelter copper go straight into wire?', 'The last impurities make it brittle and a poor conductor', [['It’s too soft', 'It’s often too brittle'], ['It’s full of oxygen', 'There’s some, but that’s easily fixed'], ['It’s too light', 'It weighs the same']], 'So it’s refined from 99% to 99.99%.'],
+		]),
+		bank('penalties', 'Penalties and credits', 'penalties', [
+			['Which is a credit, not a penalty, in copper concentrate?', 'Silver', [['Arsenic', 'The most common penalty'], ['Mercury', 'It has to be caught'], ['Bismuth', 'It makes copper brittle']], 'Smelters pay for gold and silver above a small amount.'],
+			['When should you check drill core for arsenic?', 'From the first good holes', [['After the mine opens', 'Far too late'], ['Never', 'It could stop you from selling'], ['Only in the final study', 'By then you’ve planned a mine around it']], 'It costs a few dollars a sample.'],
+			['A trader mixes dirty concentrate with clean. Why?', 'To get the arsenic under the limit', [['To hide the copper', 'Copper is what’s sold'], ['To make it heavier', 'Weight isn’t the aim'], ['To dry it', 'Mixing doesn’t']], 'Blending is a real business.'],
+			['Talc in a copper ore is bad for the smelter because it carries what?', 'Fluorine', [['Gold', 'That’d be welcome'], ['Oxygen', 'Smelters add oxygen'], ['Salt', 'Not usually']], 'It makes an acid gas that eats the plant.'],
+		]),
+		{ id: 'shipping', name: 'Freight and trade terms', lesson: 'shipping', make(random) {
+			if (random() < 0.5) return asked(random, [
+				['Potash is quoted FOB Vancouver. Who pays for the ship to Brazil?', 'The buyer', [['The seller', 'That would be CIF or CFR'], ['The port', 'It only loads it'], ['They split it by law', 'The term decides']], 'FOB means the seller’s part ends once it’s aboard.'],
+				['Why is concentrate shipped slightly damp?', 'So it doesn’t blow away or catch fire', [['Water adds value', 'You pay to ship it, and aren’t paid for it'], ['Ships need ballast', 'That isn’t why'], ['It’s the law of the sea', 'The rule is about being too wet']], 'Around 8 to 10%. Too wet can sink a ship.'],
+				['Which product can stand the longest, dearest trip?', 'Gold doré', [['Gravel', 'Trucking doubles its cost within 50 km'], ['Iron ore', 'It needs a railway and huge ships'], ['Salt', 'Freight often costs more than the salt']], 'It’s worth tens of millions a tonne.'],
+				['Iron ore is priced “CFR China”. What does it mean for a mine in Brazil?', 'It earns less at home than a mine in Australia', [['It earns more', 'It pays for a longer trip'], ['Distance doesn’t matter', 'It comes out of its share'], ['China pays its freight', 'The price already includes it']], 'Six weeks at sea against two.'],
+			]);
+			const each = anyOf(random, [46, 92, 138, 180]), wet = anyOf(random, [8, 10]), right = Sums.ship({ wet, each }).perDry;
+			return { ask: `Freight is $${each} for each wet tonne, and the concentrate is ${wet}% water. What does it cost for each dry tonne?`, choices: numbers(random, right, [[each, 'You pay for the water too, so it’s more.'], [each * (1 - wet / 100), 'Divide by the dry part. Don’t multiply.'], [each * wet / 100, 'That’s what it costs to ship the water.'], [right * 1.25, 'Freight ÷ the dry share.']], value => `$${say(value)}`, 0.005), worked: `${each} ÷ ${1 - wet / 100} = $${say(right)}.` };
+		} },
+		bank('contracts', 'Contracts and offtake', 'contracts', [
+			['A flood stops a mine. What notice does it send its customers?', 'Force majeure', [['Offtake', 'That’s a promise to buy'], ['Contango', 'That’s about later prices'], ['Take or pay', 'That binds the buyer']], 'It’s excused from delivering, for a while.'],
+			['Why would a bank care about an offtake agreement?', 'It shows someone will buy the product', [['It sets the gold price', 'No one contract can do that'], ['It replaces a permit', 'It doesn’t'], ['It guarantees the grade', 'It says nothing about the rock']], 'So the loan is more likely to be paid back.'],
+			['A buyer signs “take or pay” for 1,000 t, and takes 600. What does it pay for?', '1,000 t', [['600 t', 'That’s only what it took'], ['400 t', 'That’s only what it left'], ['Nothing', 'It promised to pay either way']], 'It protects whoever built the plant.'],
+			['Most copper concentrate is sold how?', 'On contracts that use an exchange’s price', [['To the nearest smelter only', 'It’s shipped worldwide'], ['By auction in London', 'The exchange trades metal, not concentrate'], ['At a fixed price for ten years', 'The price nearly always floats']], 'Such as the London average for a certain month.'],
+		]),
+		bank('exchanges', 'Metal exchanges', 'exchanges', [
+			['Which metal trades on the London Metal Exchange?', 'Zinc', [['Uranium', 'Price reporters cover that'], ['Potash', 'It’s sold by contract'], ['Rare earths', 'Private deals, mostly in China']], 'Along with copper, aluminum, nickel, lead and tin.'],
+			['What’s the point of an exchange’s warehouses?', 'A last place to deliver or get metal', [['To store all the world’s metal', 'They hold a few percent at most'], ['To hide it', 'Stocks are published daily'], ['To melt it', 'They only store it']], 'That link keeps paper prices tied to real metal.'],
+			['Warehouse stocks have fallen for six months. What does that suggest?', 'Demand is outrunning supply', [['Prices must fall', 'It’s usually the opposite'], ['The exchange is closing', 'Not from that'], ['Metal was moved to a new shed', 'That can happen, but not for six months']], 'Check that it hasn’t just moved to another country, though.'],
+			['The same copper costs more in New York than in London. What’s a common reason?', 'A tariff that’s expected or in place', [['American copper is purer', 'It’s the same grade'], ['The dollar is stronger', 'Both prices are in U.S. dollars'], ['London is closer to Chile', 'It’s farther away']], 'Traders move metal until the gap is gone.'],
+		]),
+		{ id: 'supplycurve', name: 'Cost curves', lesson: 'supplycurve', make(random) {
+			const sizes = mixed(random, [20, 25, 30, 35]), costs = mixed(random, [1.5, 2, 2.75, 3.5]), names = ['A', 'B', 'C', 'D'], mines = names.map((name, i) => [name, sizes[i], costs[i]]), need = anyOf(random, [40, 60, 70, 85]), { rows, sets } = Sums.curve(mines, need);
+			return { ask: `Four mines: ${mines.map(([name, size, cost]) => `${name} makes ${size} at $${cost.toFixed(2)}`).join(', ')}. The world needs ${need}. About where does the price settle?`, choices: words(random, `$${sets.cost.toFixed(2)}`, rows.filter(({ name }) => name !== sets.name).map(({ cost, to }) => [`$${cost.toFixed(2)}`, cost > sets.cost ? 'The world has enough before it gets to that mine.' : `At that price, only ${to} gets made. It isn’t enough.`])), worked: `From cheapest: ${rows.map(({ name, to }) => `${name} brings it to ${to}`).join(', ')}. The last one needed is ${sets.name}, so its cost sets the price.` };
+		} },
+		bank('elastic', 'Elasticity', 'elastic', [
+			['Buyers cut 0.2% for each 1% the price climbs. What is that?', 'Inelastic demand', [['Elastic demand', 'Then they’d cut by more than 1%'], ['No demand', 'They still buy'], ['Contango', 'That’s about later prices']], 'So a small shortage makes a big jump.'],
+			['Why does demand bend more over ten years than over ten weeks?', 'People have time to redesign and switch', [['Prices are always lower', 'Not necessarily'], ['Mines are closer', 'They don’t move'], ['Contracts never end', 'Most run a few years']], 'And some never switch back.'],
+			['Which demand is hardest to cut quickly?', 'Potassium for a crop on poor soil', [['Gold jewellery', 'People can wait'], ['Copper pipe', 'Plastic does the job'], ['Diamonds', 'Lab-grown ones are cheap']], 'Nothing replaces it, though rich soil can go a year without.'],
+			['Supply falls 2% and the price rises 20%. What does that tell you?', 'Buyers can’t easily do without', [['The market is rigged', 'It’s normal for many metals'], ['Supply rose', 'It fell by 2%'], ['Demand is very elastic', 'Then the price would hardly move']], '2 ÷ 20 is 0.1: very inelastic.'],
+		]),
+		{ id: 'inventories', name: 'Contango and stocks', lesson: 'inventories', make(random) {
+			if (random() < 0.5) return asked(random, [
+				['Copper is $9,900 now and $10,020 in three months. What’s that called?', 'Contango', [['Backwardation', 'That’s when now costs more'], ['A squeeze', 'Then now would be far above later'], ['A premium', 'That’s for place or quality']], 'It’s the usual state: storage and interest cost money.'],
+				['Metal for today costs $500 more than for three months out. What does it say?', 'It’s hard to find right now', [['A crash is certain', 'It isn’t a forecast'], ['Storage is dear', 'That would make later cost more'], ['Interest rates are high', 'So would that']], 'It’s backwardation.'],
+				['Later oil is far dearer than storing it costs. What do traders do?', 'Buy now, store it, and sell ahead', [['Sell now and wait', 'They’d miss the sure profit'], ['Nothing', 'It’s nearly free money'], ['Drill wells', 'That takes months']], 'It fills tanks and ships until the gap closes.'],
+				['Is a three-month price a good forecast?', 'No. It mostly shows storage costs and today’s shortage', [['Yes, experts set it', 'It comes from trading, not foresight'], ['Yes, by law', 'There’s no such law'], ['Only for gold', 'Gold’s is mostly interest']], 'Real prices end up all over the place.'],
+			]);
+			const price = anyOf(random, [2000, 9000, 10000]), rate = anyOf(random, [4, 6, 8]), months = anyOf(random, [3, 6]), store = anyOf(random, [5, 10]), right = Sums.carry({ price, rate, store, months });
+			return { ask: `A metal is $${whole(price)} a tonne today. Interest is ${rate}% a year, and storage is $${store} a tonne each month. With plenty around, what should it cost in ${months} months?`, choices: numbers(random, right, [[price * (1 + rate / 100) + store * months, `That’s a whole year’s interest. Use ${months} months of it.`], [price + store * months, 'You left out interest.'], [price * (1 + rate / 100 * months / 12), 'You left out storage.'], [2 * price - right, 'Later costs more here, not less.']], value => `$${whole(value)}`, 0.001), worked: `Interest: ${whole(price * rate / 100 * months / 12)}. Storage: ${store * months}. Together, $${whole(right)}.` };
+		} },
+		{ id: 'hedging', name: 'Hedging', lesson: 'hedging', make(random) {
+			const locked = anyOf(random, [4, 4.5, 5]), share = anyOf(random, [25, 50, 75]), price = locked + anyOf(random, [-1.5, -1, 1, 1.5]), right = Sums.hedge({ price, share, locked });
+			return { ask: `A mine sold ${share}% of its copper ahead at ${dollars(locked)} a pound. The market ends up at ${dollars(price)}. What does it get on average?`, choices: numbers(random, right, [[price, 'That’s only for the part it didn’t sell ahead.'], [locked, 'That’s only for the part it sold ahead.'], [share === 50 ? NaN : Sums.hedge({ price, share: 100 - share, locked }), 'You swapped the two shares.'], [right + 0.8, 'Weigh each price by its share.'], [right - 0.8, 'Weigh each price by its share.']], dollars, 0.02), worked: `${share}% × ${dollars(locked)} + ${100 - share}% × ${dollars(price)} = ${dollars(right)}.` };
+		} },
+		bank('cycles', 'Booms and busts', 'cycles', [
+			['What drove metal prices from 2002 to 2011?', 'China building cities and factories', [['The end of mining in Chile', 'Chile kept growing'], ['Electric cars', 'They hardly mattered yet'], ['A world war', 'There wasn’t one']], 'Its share of copper use went from about a tenth to 40%.'],
+			['Mining companies buy each other most at what point?', 'Near the top of a boom', [['At the bottom', 'It’d be cheaper, but money is short'], ['At random', 'It follows prices closely'], ['Never', 'It happens every cycle']], 'Many write off billions a few years later.'],
+			['Exploration spending follows metal prices by about how long?', 'A year', [['A day', 'Budgets take time to change'], ['Twenty years', 'Much sooner'], ['It leads them', 'It nearly always follows']], 'So jobs do as well.'],
+			['What’s a supercycle?', 'A rise and fall lasting decades, across many commodities', [['A very fast price spike', 'That’s a shock'], ['One year’s seasons', 'Far too short'], ['A boom in one metal', 'It takes in most of them']], 'People argue about how many there have been.'],
+		]),
+		{ id: 'inflation', name: 'Real prices and currency', lesson: 'inflation', make(random) {
+			if (random() < 0.5) { const price = anyOf(random, [3, 4, 5]), rate = anyOf(random, [1.25, 1.35, 1.4]), cost = anyOf(random, [3, 3.5]), right = Sums.abroad(price, rate, cost); return { ask: `Copper is US$${price} a pound. A U.S. dollar buys C$${rate.toFixed(2)}. A B.C. mine spends C$${cost.toFixed(2)} a pound. What’s its margin?`, choices: numbers(random, right, [[price - cost, 'Turn the price into Canadian dollars first.'], [price / rate - cost, 'Multiply. A U.S. dollar is worth more than one of ours.'], [price * rate, 'Now take off the cost.'], [right + 0.6, 'Price × rate − cost.']], value => `C$${value.toFixed(2)}`, 0.02), worked: `${price} × ${rate} = C$${(price * rate).toFixed(2)}. Less ${cost.toFixed(2)} is C$${right.toFixed(2)}.` }; }
+			const year = anyOf(random, [1970, 1980, 1990, 2000, 2011]), price = anyOf(random, [100, 400, 800]), right = Sums.real(price, year, 2025), times = 322 / Sums.CPI[year];
+			return { ask: `Something cost $${price} in ${year}. Consumer prices were ${say(Sums.CPI[year])} then, and 322 in 2025. What’s that in 2025 dollars?`, choices: numbers(random, right, [[price, 'A dollar bought more back then.'], [price / times, 'Upside down. Old dollars were worth more.'], [price + 322 - Sums.CPI[year], 'Multiply by the ratio. Don’t add the difference.'], [right / 2, 'Price × 322 ÷ the old index.']], value => `$${whole(value)}`, 0.05), worked: `${price} × 322 ÷ ${say(Sums.CPI[year])} = $${whole(right)}.` };
+		} },
+		bank('forecasts', 'Price forecasts', 'forecasts', [
+			['What do most long-term price forecasts follow?', 'Whatever the price is when they’re made', [['The true future price', 'They’re usually far off'], ['What mines will cost in 20 years', 'They should, but most follow today’s price'], ['A formula that works', 'If there were one, everyone would be rich']], 'High after a rise, and low after a fall.'],
+			['Which is the best guide to a price 15 years out?', 'What new mines need to be worth building', [['Today’s record high', 'Records don’t last'], ['Last week’s average', 'Too short to mean much'], ['The lowest price ever', 'Mines would close at that']], 'It’s the incentive price.'],
+			['What’s a better question than “what will the price be?”', '“Does it still work if the price is a third lower?”', [['“What do the banks say?”', 'They mostly follow today’s price'], ['“What’s the highest it could go?”', 'That’s how people lose money'], ['“When is the next boom?”', 'Nobody knows']], 'Plan for the bad case.'],
+			['A price usually swings 25% in a year. How sure is a five-year forecast?', 'Not very. It could easily be off by a third or more', [['Within 5%', 'It can move that much in a week'], ['Exactly right', 'Nobody manages that'], ['Off by 1% a year', 'Swings are far larger']], 'Give a range, not a number.'],
+		]),
+		{ id: 'costmeasures', name: 'Cost measures', lesson: 'costmeasures', make(random) {
+			if (random() < 0.5) return asked(random, [
+				['Which cost is left out of AISC?', 'Building the mine', [['Digging', 'It’s in there'], ['New trucks', 'Those are sustaining costs'], ['Head office', 'It’s in there']], 'Also interest, and most tax.'],
+				['A copper mine reports a cash cost of −$0.20 a pound. How?', 'By-products earned more than it spent', [['It’s paid to dig', 'Not directly'], ['It left out its wages', 'They’re in there'], ['It has no workers', 'It has plenty of costs']], 'Often gold, silver or molybdenum.'],
+				['What’s an incentive price?', 'The price that makes a new mine worth building', [['The price at which old mines close', 'That’s their running cost'], ['The lowest price ever', 'New mines need much more'], ['A government grant', 'That’s different']], 'It has to cover building it, with a return.'],
+				['Two mines quote costs. One takes off by-products, and one splits costs. Can you compare them?', 'Not until they’re worked out the same way', [['Yes. Cost is cost', 'The method can change it by half'], ['Yes, if they’re in the same country', 'It’s the method that matters'], ['Never', 'You can, with some work']], 'By-product and co-product methods give very different numbers.'],
+			]);
+			const price = anyOf(random, [2500, 3000, 4000]), cash = anyOf(random, [900, 1100, 1300]), sustain = anyOf(random, [300, 400, 500]), ounces = anyOf(random, [100, 200]), right = (price - cash - sustain) * ounces / 1000;
+			return { ask: `Gold is $${whole(price)}. A mine’s cash cost is $${whole(cash)} an ounce, and it spends $${sustain} more to sustain itself. It makes ${ounces},000 ounces. What’s its margin over AISC for the year?`, choices: numbers(random, right, [[(price - cash) * ounces / 1000, 'Take off the sustaining cost too.'], [price * ounces / 1000, 'That’s all its sales.'], [(cash + sustain) * ounces / 1000, 'That’s what it spends.'], [right * 10, 'Check the zeros.']], value => `$${whole(value)} million`), worked: `AISC is $${whole(cash + sustain)}. ($${whole(price)} − $${whole(cash + sustain)}) × ${ounces},000 = $${whole(right)} million. It still has to pay for the mine.` };
+		} },
+		bank('sensitivity', 'Sensitivity', 'sensitivity', [
+			['Which usually moves a project’s NPV the most?', 'The metal price', [['The cost to build', 'It matters, but less'], ['Head office costs', 'A small share'], ['Rent for the camp', 'A very small cost']], 'It hits every tonne in every year.'],
+			['Why does a thin margin make a project so sensitive?', 'A small price change is a big share of the profit', [['Thin ore is weak', 'It’s about money, not rock'], ['Banks charge more', 'Maybe, but that isn’t why'], ['It has fewer workers', 'Not the reason']], 'If you earn 10¢ on $4, a 2.5% drop wipes it out.'],
+			['What’s the break-even price?', 'Where NPV is zero', [['Where sales are zero', 'That’s no mine at all'], ['The highest price ever', 'That’s a record'], ['The cash cost', 'It has to cover building the mine too']], 'Compare it with the lows of the last ten years.'],
+			['A sensitivity table changes one thing at a time. What does it miss?', 'Things that change together', [['Nothing', 'Real life isn’t so tidy'], ['The price', 'It’s always in there'], ['The geology', 'Grade is usually one of the lines']], 'In a boom, prices and costs both climb.'],
+		]),
+		bank('overruns', 'Building costs', 'overruns', [
+			['Mining projects usually cost how much compared with the study?', 'A fifth to a half more', [['A little less', 'That rarely happens'], ['Exactly the same', 'Hardly ever'], ['Ten times more', 'That’s extreme, though a few come close to triple']], 'Boom prices and hasty design are the usual causes.'],
+			['What’s a contingency?', 'Money set aside for what nobody foresaw', [['A profit share', 'That’s a royalty'], ['The interest on a loan', 'That’s a financing cost'], ['A type of loan', 'It isn’t borrowed separately']], '10 to 20% is usual in a feasibility study.'],
+			['Why does a one-year delay hurt so much?', 'The spending is done, and every year of income moves back', [['Wages stop', 'They go on, with nothing coming in'], ['The grade drops', 'It doesn’t change'], ['Permits triple in price', 'Not usually']], 'Later money is worth less.'],
+			['Jansen’s first stage went from US$5.7 billion to what?', 'US$8.4 billion', [['US$5.0 billion', 'It went up, not down'], ['US$57 billion', 'Ten times too much'], ['US$6.0 billion', 'More than that']], 'Announced in January 2026, with production due in mid-2027.'],
+		]),
+		bank('copper', 'Copper', 'copper', [
+			['Most of the world’s copper comes from which deposits?', 'Porphyries', [['Placers', 'Copper seldom lasts in rivers'], ['Pegmatites', 'Those hold lithium and tantalum'], ['Salt beds', 'Those hold potash']], 'Huge, low-grade, and near old volcanoes.'],
+			['What’s copper’s main rival in power lines?', 'Aluminum', [['Gold', 'Far too dear'], ['Lead', 'Too weak, and a poor conductor'], ['Glass', 'It carries light, not power']], 'It’s a third of the weight, but needs a thicker wire.'],
+			['Late in 2026, smelters were paying miners to take their concentrate. Why?', 'Too many smelters, and too little concentrate', [['Copper was worthless', 'It was near record highs that year'], ['Concentrate was dirty', 'That would cost miners'], ['Smelters closed', 'Then there’d be plenty of concentrate']], 'They made it back on acid, gold and spare metal, or lost money.'],
+			['An average new mine takes how long from discovery to production?', 'About 16 years', [['About 2 years', 'A shale well, perhaps'], ['About 5 years', 'Building alone takes 2 to 4'], ['About 60 years', 'Some do, but not on average']], 'So the copper of the 2040s is mostly already found.'],
+		]),
+		bank('goldp', 'Gold', 'goldp', [
+			['Why does gold often rise when real interest rates fall?', 'Holding it costs you less in missed interest', [['Mines close', 'Mining hardly changes'], ['Jewellers buy more', 'They tend to buy less when it’s dear'], ['It gets rarer', 'The amount stays the same']], 'Gold pays no interest, so it competes with things that do.'],
+			['Which is the largest use of gold over the years?', 'Jewellery', [['Electronics', 'Under a tenth'], ['Dentistry', 'Hardly any now'], ['Industrial coatings', 'Very small']], 'Investors and central banks come next, and swing more.'],
+			['Why is gold a good fit for a small explorer?', 'Any amount can be sold anywhere, any day', [['It’s easy to sample', 'It’s one of the hardest'], ['It’s never risky', 'Most projects fail'], ['It needs no permits', 'It needs them like any mine']], 'No smelter or buyer to win over.'],
+			['Gold set a record near $5,600 in January 2026, then fell by about a third. What does that show?', 'Records don’t predict what’s next', [['Mines had flooded the market', 'Mining barely changed'], ['Gold had run out', 'Then it wouldn’t fall'], ['Central banks had dumped it', 'They were still buyers overall']], 'Fear and borrowed money moved it both ways.'],
+		]),
+		bank('nickelp', 'Nickel', 'nickelp', [
+			['Which country mines about two-thirds of the world’s nickel?', 'Indonesia', [['Canada', 'It has about 4%'], ['Russia', 'It has about 5%'], ['Australia', 'Most of its nickel mines have shut']], 'From laterite, mostly in Chinese-owned plants.'],
+			['What’s nickel pig iron for?', 'Stainless steel', [['Coins', 'Those need purer metal'], ['Batteries, as it is', 'It has to be turned into matte or sulphate first'], ['Farm feed', 'It’s a metal, for steelmaking']], 'It has only about 5 to 15% nickel.'],
+			['Why are Sudbury’s ores cheaper to concentrate than laterite?', 'Sulphide floats, and laterite doesn’t', [['They’re closer to buyers', 'It’s the mineral that matters'], ['Laterite is harder', 'It’s soft, like clay'], ['They have no iron', 'They have plenty']], 'So laterite has to be treated whole.'],
+			['What did the London exchange do on March 8, 2022?', 'Cancelled a day’s nickel trades', [['Banned nickel for good', 'It reopened a week later'], ['Doubled the price limit', 'It stopped trading instead'], ['Set a fixed price', 'It has no power to']], 'The price had passed $100,000 a tonne.'],
+		]),
+		{ id: 'lithiump', name: 'Lithium', lesson: 'lithiump', make(random) {
+			if (random() < 0.5) return asked(random, [
+				['What’s direct lithium extraction?', 'Pulling lithium from brine with a material that grabs it', [['Drying brine in ponds', 'That’s the old way'], ['Roasting spodumene', 'That’s hard rock'], ['Digging clay', 'That’s another source']], 'The water goes back underground.'],
+				['Why is a salt lake slow to answer a price boom?', 'The sun takes a year or more to dry the brine', [['Pumps are banned', 'They aren’t'], ['The lake moves', 'It doesn’t'], ['Lithium is hidden', 'It’s in the brine all along']], 'And new ponds take years to build.'],
+				['Prices fell by over 80% after 2022. Why?', 'New mines everywhere, all at once', [['Electric cars stopped selling', 'Sales kept growing'], ['Batteries dropped lithium', 'They still need it'], ['A cheaper element replaced it', 'Sodium is still a small rival']], 'High prices cured themselves.'],
+				['What’s Saskatchewan’s edge in lithium?', 'Wells, roads and skilled crews already there', [['The richest brine on Earth', 'Chile’s is over five times stronger'], ['Desert sun', 'Winters rule out ponds'], ['Spodumene mines', 'Those are in Manitoba and Quebec']], 'Its brine is weaker and deep, but the oilfield is all around.'],
+			]);
+			const strength = anyOf(random, [100, 150, 200, 250]), flow = anyOf(random, [5000, 10000, 20000]), caught = anyOf(random, [80, 90]), right = strength / 1e6 * flow * 365 * caught / 100 * 5.323;
+			return { ask: `A plant takes ${whole(flow)} m³ of brine a day at ${strength} mg/L lithium, and catches ${caught}%. How much LCE does it make in a year? (Li × 5.32.)`, choices: numbers(random, right, [[right / 5.323, 'That’s lithium metal. Turn it into LCE.'], [right / caught * 100, 'It doesn’t catch all of it.'], [right / 365, 'That’s for one day.'], [right * 10, 'Check the zeros: 1 mg/L is 1 g in a cubic metre.']], value => `${whole(value)} t`), worked: `${whole(flow)} m³ × ${strength} g × 365 × ${caught / 100} = ${whole(right / 5.323)} t of lithium. Times 5.32 is ${whole(right)} t LCE.` };
+		} },
+		{ id: 'uraniump', name: 'Nuclear fuel', lesson: 'uraniump', make(random) {
+			if (random() < 0.5) return asked(random, [
+				['What’s enrichment?', 'Raising the share of uranium-235', [['Adding gold', 'Nothing is added'], ['Making it more pure', 'It’s already pure. It changes the mix of isotopes'], ['Grinding it finer', 'It’s done as a gas']], 'From 0.7% to 3 to 5% for most reactors.'],
+				['Uranium gets very dear. What do enrichment plants do?', 'Squeeze more uranium-235 out of the same feed', [['Shut down', 'They’re needed more than ever'], ['Leave more behind', 'That’s when uranium is cheap'], ['Switch to coal', 'They can’t']], 'It takes more work, but less ore.'],
+				['Where in Canada is uranium turned into gas for enrichment?', 'Port Hope, Ontario', [['Saskatoon', 'It’s the head office of a miner, not a converter'], ['Regina', 'There’s no plant here'], ['Key Lake', 'That’s a mill. It makes yellowcake']], 'One of only a few such plants in the West.'],
+				['Why does the spot price of uranium jump around so much?', 'Only a small part of sales happen there', [['It decays too fast', 'It lasts billions of years'], ['It’s set by a computer', 'Reporters ask buyers and sellers'], ['Mines set it daily', 'They mostly sell on long contracts']], 'A single fund buying can move it.'],
+			]);
+			const rich = anyOf(random, [3, 4, 4.5, 5]), left = anyOf(random, [0.2, 0.25, 0.3]), right = Sums.fuel({ rich, left }).feed;
+			return { ask: `Natural uranium is 0.711% uranium-235. Fuel at ${rich}% is made, leaving ${left}% in the waste. How much natural uranium goes in for each kg of fuel? ((Fuel − waste) ÷ (natural − waste).)`, choices: numbers(random, right, [[rich / 0.711, 'That’s if nothing were left in the waste.'], [(rich - 0.711) / (0.711 - left), 'That’s the waste, in kg. Add 1.'], [rich / left, 'Use all three numbers.'], [right / 2, '(Fuel − waste) ÷ (natural − waste).']], value => `${say(value)} kg`, 0.04), worked: `(${rich} − ${left}) ÷ (0.711 − ${left}) = ${say(right)} kg.` };
+		} },
+		bank('potashp', 'Potash', 'potashp', [
+			['15 Mt of K₂O is about how much KCl?', '24 Mt', [['9.5 Mt', 'KCl is heavier than its K₂O. Multiply by 1.58'], ['15 Mt', 'They aren’t the same'], ['150 Mt', 'Far too much']], '15 × 1.58 = 23.7.'],
+			['Why can potash demand drop suddenly after a price spike?', 'Farmers skip a year and use what’s in the soil', [['Crops stop needing it', 'They always need it'], ['Railways refuse it', 'They keep hauling'], ['It spoils', 'It keeps for years']], 'It happened in 2009 and 2022.'],
+			['What’s the greatest danger to an underground potash mine?', 'Fresh water getting in', [['Gas', 'It happens, but water has drowned whole mines'], ['Cold', 'It’s warm down there'], ['Rock dust', 'It’s managed with air flow']], 'It dissolves salt, and the leak grows.'],
+			['About how much of Saskatchewan’s $12.8 billion of mineral sales in 2025 was potash?', 'Nearly three-quarters', [['A tenth', 'It’s far more'], ['Half', 'More than that'], ['All of it', 'Uranium was about a quarter']], '$9.3 billion, with $3.2 billion of uranium.'],
+		]),
+		bank('ironp', 'Iron ore', 'ironp', [
+			['Why is Labrador Trough ore in demand for cleaner steel?', 'It can be made very pure', [['It’s magnetic', 'So is a lot of iron ore'], ['It’s close to China', 'It’s an ocean away'], ['It has no oxygen', 'All iron ore does']], 'Steel made with gas or hydrogen needs about 67% iron or more.'],
+			['What’s the main reason Simandou took decades to open?', 'It needed over 600 km of railway and a port', [['The ore was poor', 'It’s some of the richest anywhere'], ['Nobody knew of it', 'It was found long ago'], ['Demand had dropped', 'China was buying all it could']], 'Then there were years of disputes over who owned it.'],
+			['Delivered iron ore is $100, and one mine pays $22 to ship. What does it earn at its port?', '$78', [['$122', 'Freight comes off'], ['$100', 'That’s at the other end'], ['$22', 'That’s the freight']], 'So a closer mine has an edge every single day.'],
+			['Of all metal made in the world, about how much is iron?', 'Over nine-tenths', [['Half', 'Much more'], ['A tenth', 'Everything else together is less than that'], ['A third', 'Much more']], 'About 2 billion tonnes of steel a year.'],
+		]),
+		{ id: 'rarep', name: 'Rare earth baskets', lesson: 'rarep', make(random) {
+			const grade = anyOf(random, [1, 2, 4, 6, 8]), share = anyOf(random, [15, 18, 22, 25, 35]), right = grade * 10 * share / 100;
+			return { ask: `A deposit has ${grade}% rare earths, and ${share}% of those are magnet metals. How many kilograms of magnet metals are in a tonne?`, choices: numbers(random, right, [[grade * 10, 'That’s all the rare earths. Only some are magnet metals.'], [grade * share / 100, '1% of a tonne is 10 kg.'], [share, 'That’s the percent of the mix.'], [right * 2, 'Grade × 10 kg × share.'], [right / 2, 'Grade × 10 kg × share.']], value => `${say(value)} kg`), worked: `${grade}% of a tonne is ${grade * 10} kg. ${share}% of that is ${say(right)} kg.` };
+		} },
+		{ id: 'oilp', name: 'Oil prices', lesson: 'oilp', make(random) {
+			if (random() < 0.5) return asked(random, [
+				['Crude at 12° API with 3.5% sulphur is what?', 'Heavy and sour', [['Light and sweet', 'That’s over 31° and under 0.5%'], ['Light and sour', 'It isn’t light'], ['Heavy and sweet', 'Its sulphur is high']], 'Typical of the oil sands.'],
+				['What made WTI go below zero in April 2020?', 'Nowhere left to store it, and contracts coming due', [['Oil became worthless for good', 'It was back above $30 within weeks'], ['A mistake in the price feed', 'It really traded there'], ['OPEC set it', 'It can’t set that price']], 'Holders paid others to take it.'],
+				['What’s a netback?', 'What’s left after moving the oil, royalties and running costs', [['A refund to the buyer', 'It’s what the producer keeps'], ['The price at the pump', 'That’s far down the line'], ['A kind of pump', 'It’s a sum']], 'It’s the fair way to compare two wells.'],
+				['How is a shale well’s output different from an oil sands mine’s?', 'It drops fast, and the mine’s stays flat for decades', [['It lasts longer', 'It falls 60 to 70% in a year'], ['They’re the same', 'They’re near opposites'], ['It starts slowly', 'It starts at its best']], 'So shale answers prices quickly.'],
+			]);
+			const price = anyOf(random, [60, 70, 80]), gap = anyOf(random, [11, 14, 18]), rate = anyOf(random, [1.3, 1.35, 1.4]), costs = anyOf(random, [25, 30, 35]), right = (price - gap) * rate - costs;
+			return { ask: `WTI is US$${price}. Heavy oil sells for US$${gap} less. A U.S. dollar buys C$${rate.toFixed(2)}. Moving it, royalties and running the well come to C$${costs} a barrel. What’s the netback?`, choices: numbers(random, right, [[price * rate - costs, 'Take off the differential.'], [price - gap - costs, 'Turn it into Canadian dollars before taking off the costs.'], [(price - gap) * rate, 'Now take off the costs.'], [(price - gap - costs) * rate, 'The costs are already in Canadian dollars.']], value => `C$${value.toFixed(2)}`, 0.02), worked: `(${price} − ${gap}) × ${rate} = C$${((price - gap) * rate).toFixed(2)}. Less ${costs} is C$${right.toFixed(2)}.` };
+		} },
+		bank('heliump', 'Helium', 'heliump', [
+			['Where does helium underground come from?', 'Decay of uranium and thorium', [['Rotting plants', 'That makes methane'], ['Air trapped by ice', 'Air has only 5 parts per million'], ['Volcanoes only', 'Most is from old rock']], 'It takes hundreds of millions of years.'],
+			['What’s unusual about Saskatchewan’s helium?', 'It comes with nitrogen, not natural gas', [['It’s a solid', 'It’s a gas'], ['It’s in lakes', 'It’s kilometres down'], ['It’s man-made', 'It’s natural, from old rock']], 'So wells are drilled for the helium itself.'],
+			['Why is a tight cap rock so important?', 'Helium atoms slip through almost anything', [['Helium is heavy', 'It’s the second-lightest gas'], ['It burns', 'It never does'], ['It dissolves salt', 'It doesn’t']], 'Salt and very tight shale hold it best.'],
+			['What happens to helium let out of a balloon?', 'It’s lost, in the end, to space', [['It sinks into soil', 'It’s lighter than air'], ['It turns into water', 'It doesn’t react'], ['It’s recycled by trees', 'Plants don’t use it']], 'So it’s one of the few things we really do use up.'],
+		]),
+		bank('aggregates', 'Aggregate and cement', 'aggregates', [
+			['Why isn’t desert sand good for concrete?', 'Wind has made it too round and fine', [['It’s too dry', 'It can be wetted'], ['It’s full of salt', 'Some is, but shape is the main problem'], ['It’s too coarse', 'It’s too fine']], 'Rough grains of mixed sizes lock together.'],
+			['Which makes good Prairie gravel?', 'An old glacial outwash plain', [['A glacial lake bed', 'That’s clay'], ['Bearpaw shale', 'It turns to mush'], ['A peat bog', 'That’s peat']], 'Meltwater washed it and sorted it.'],
+			['Ironstone and shale in gravel cause what in concrete?', 'Pop-outs, as they swell and freeze', [['More strength', 'They weaken it'], ['A faster set', 'They don’t speed it up'], ['Nothing', 'They’re limited by the rules']], 'So pits test for soft pieces.'],
+			['Why does cement make so much carbon dioxide?', 'Limestone gives it off as it’s cooked', [['Trucking it', 'A small part of the total'], ['Sand and gravel', 'They give off none'], ['Water boiling off', 'That’s steam']], 'About 60% is from the rock, and the rest is from the fuel.'],
+		]),
+		{ id: 'chains', name: 'Supply concentration', lesson: 'chains', make(random) {
+			const shares = anyOf(random, [[50, 30, 20], [70, 20, 10], [40, 40, 20], [90, 5, 5], [60, 20, 20], [30, 30, 30, 10]]), right = Sums.bunched(shares).index;
+			return { ask: `Countries mine ${shares.slice(0, -1).map(share => `${share}%`).join(', ')} and ${shares.at(-1)}% of something. What’s its HHI?`, choices: numbers(random, right, [[100, 'Square each share before you add.'], [10000, 'That’s only for one supplier.'], [shares[0] ** 2, 'Count the others too.'], [right / 2, 'Square each share, and add them.'], [right * 1.5, 'Square each share, and add them.']], value => whole(value), 0.04), worked: `${shares.map(share => `${share}²`).join(' + ')} = ${whole(right)}. ${Sums.bunchedName(right)}.` };
+		} },
+		bank('trade', 'Trade controls', 'trade', [
+			['What did Indonesia’s ban on raw nickel ore lead to?', 'Smelters being built there', [['The end of its mining', 'It grew several times over'], ['Higher nickel prices for good', 'The flood of new metal pushed them down'], ['Nothing', 'It changed the whole market']], 'It’s the example others try to copy.'],
+			['DR Congo capped cobalt exports from late 2025. What was the aim?', 'To raise the price', [['To sell more', 'It sells less'], ['To end mining', 'Copper mining went on'], ['To help battery makers', 'They pay more']], 'The risk is that buyers switch for good.'],
+			['What usually happens just before a tariff starts?', 'Imports surge', [['Imports stop', 'Buyers want to beat it'], ['Prices drop to zero', 'They rise at home'], ['Mines close', 'Not from that']], 'Then they slump once it’s in place.'],
+			['A government promises a mine a lowest price. What’s that called?', 'A price floor', [['A quota', 'That limits amounts'], ['A tariff', 'That’s a tax on imports'], ['A hedge fund', 'That’s an investor']], 'The U.S. did it for a rare earth mine in 2025.'],
+		]),
+		bank('responsible', 'Responsible sourcing', 'responsible', [
+			['Which four are called conflict minerals?', 'Tin, tantalum, tungsten and gold', [['Iron, coal, salt and sand', 'They’ve funded little fighting'], ['Copper, zinc, lead and nickel', 'Those are base metals'], ['Potash, uranium, oil and gas', 'Not the usual meaning']], 'Often written 3TG.'],
+			['What’s the main health danger in small-scale gold mining?', 'Mercury', [['Coal dust', 'Not in gold mines'], ['Helium', 'It’s harmless'], ['Salt', 'It isn’t used']], 'It grabs gold, then is burned off into the air.'],
+			['What does a closure bond do?', 'Pays for clean-up if the company can’t', [['Shuts the mine', 'It’s money, not an order'], ['Pays the workers', 'That’s wages'], ['Buys the land', 'It doesn’t']], 'Without one, taxpayers pay.'],
+			['Who has the duty to consult Indigenous peoples in Canada?', 'The government', [['Only the company', 'It often does the talking, but the duty is the Crown’s'], ['Nobody', 'Courts say otherwise'], ['The United Nations', 'It’s in Canadian law']], 'Companies usually carry out much of it, and should start early.'],
+		]),
+		{ id: 'footprint', name: 'Energy and carbon', lesson: 'footprint', make(random) {
+			const [metal, fresh, old] = anyOf(random, [['Aluminum', 15, 0.5], ['Steel', 2.2, 0.6], ['Copper', 4, 0.8]]), share = anyOf(random, [20, 40, 50, 75]), right = Sums.mixed(fresh, old, share);
+			return { ask: `${metal} from ore gives off ${fresh} t of CO₂ a tonne, and from scrap ${old} t. A bar is ${share}% scrap. What’s its footprint?`, choices: numbers(random, right, [[fresh * (1 - share / 100), 'Scrap has a small footprint too.'], [share === 50 ? NaN : Sums.mixed(fresh, old, 100 - share), 'You swapped the shares.'], [fresh, 'That’s all from ore.'], [fresh + old, 'Weigh each by its share.'], [old, 'That’s all from scrap.']], value => `${say(value)} t`, 0.02), worked: `${100 - share}% × ${fresh} + ${share}% × ${old} = ${say(right)} t.` };
+		} },
+		{ id: 'demand', name: 'Demand growth', lesson: 'demand', make(random) {
+			if (random() < 0.5) return asked(random, [
+				['Why do demand forecasts for battery metals often come in too high?', 'They assume each battery’s recipe stays the same', [['They forget the cars', 'Cars are what they start from'], ['They ignore grids', 'That would make them too low'], ['They leave out buses', 'Those are usually counted']], 'Makers use less of whatever gets dear.'],
+				['A gasoline car has about 23 kg of copper. An electric one has about what?', '80 kg', [['23 kg', 'It has a bigger motor and more cable'], ['5 kg', 'Far too little'], ['800 kg', 'That’s half a car']], 'Three to four times as much.'],
+				['Something grows 7% a year. When does it double?', 'In about 10 years', [['In about 7 years', '70 ÷ 7 is 10'], ['In about 14 years', 'That’s for 5%'], ['In about 100 years', 'Growth builds on itself']], 'Divide 70 by the rate.'],
+				['Demand for a tiny metal will “grow tenfold”. What should you ask first?', 'Tenfold of how much?', [['Which country uses it?', 'Useful, but size comes first'], ['Who said it?', 'Fair, but size comes first'], ['How pure is it?', 'Useful later, but not first']], 'Ten times almost nothing is still very little.'],
+			]);
+			const growth = anyOf(random, [2, 3, 5, 10]), years = anyOf(random, [10, 20]), start = anyOf(random, [10, 20, 50]), right = start * Sums.doubled(growth, years);
+			return { ask: `The world uses ${start} million tonnes, growing ${growth}% a year. How much will it use in ${years} years?`, choices: numbers(random, right, [[start * (1 + growth * years / 100), 'Each year’s growth grows too.'], [start * (1 + growth / 100), 'That’s one year.'], [start, 'It grows.'], [right * 1.5, 'Start × (1 + rate) to the power of the years.']], value => `${say(value)} million t`, 0.015), worked: `${start} × ${1 + growth / 100} to the power of ${years} = ${say(right)} million t.` };
+		} },
+		bank('home', 'Canada and Saskatchewan', 'canada', [
+			['Which is Canada’s top mineral by value?', 'Gold', [['Potash', 'Third in 2024'], ['Diamonds', 'Much smaller'], ['Zinc', 'Much smaller']], '$16.9 billion of $64.3 billion in 2024.'],
+			['Canada leads the world in mining which one?', 'Potash', [['Copper', 'Chile does'], ['Iron', 'Australia does'], ['Coal', 'China does']], 'About a third of it, nearly all from Saskatchewan.'],
+			['What came from McIlvenna Bay for the first time in June 2026?', 'Copper concentrate', [['Uranium', 'That’s farther north'], ['Potash', 'That’s in the south'], ['Diamonds', 'That’s Fort à la Corne, and there’s no mine yet']], 'Then zinc in July.'],
+			['Where does all of Canada’s uranium come from?', 'The Athabasca Basin', [['The Williston Basin', 'That has oil and potash'], ['Sudbury', 'That has nickel and copper'], ['The Labrador Trough', 'That has iron']], 'In northern Saskatchewan.'],
+		]),
+		...Places.problems({
+			saskcom: ['Saskatchewan’s mines', [
+				['Why did Esterhazy close its oldest shafts?', 'Brine had been leaking in for decades', [['The potash ran out', 'There’s plenty'], ['They were too shallow', 'They’re about a kilometre deep'], ['Nobody wanted potash', 'Demand kept growing']], 'New K3 shafts took over in 2021.'],
+				['How is potash mined at Belle Plaine?', 'Dissolved with water, through wells', [['In an open pit', 'It’s 1.6 km down'], ['With pillars', 'Nobody goes underground'], ['By dredge', 'That’s for gravel']], 'Since 1964.'],
+				['What makes Cigar Lake so difficult?', 'Very rich ore in wet, broken ground', [['It’s close to a town', 'It’s in the far north'], ['It’s very poor', 'It’s among the richest anywhere'], ['It’s under the sea', 'It’s under a northern lake']], 'So the ground is frozen, and jets do the cutting.'],
+				['How long did McIlvenna Bay take from discovery to first concentrate?', '38 years', [['3 years', 'That’s about how long building took'], ['100 years', 'Not quite'], ['16 years', 'That’s the world average']], '1988 to 2026.'],
+			]],
+			cancom: ['Canadian mines', [
+				['Why is there an aluminum smelter at Kitimat?', 'Cheap hydro power and a deep port', [['Bauxite nearby', 'Canada has none'], ['It’s close to Toronto', 'It’s on the Pacific'], ['Warm weather', 'It’s known for snow']], 'Alumina comes in by ship.'],
+				['What led to Canada’s first diamond mine?', 'Following indicator minerals up-ice', [['A diamond found in a river', 'It was the smaller, commoner minerals'], ['A satellite photo', 'It came from years of sampling'], ['An oil well', 'Kimberlite isn’t found that way']], 'Then drilling under a lake, in 1991.'],
+				['What made Sudbury’s ore?', 'An asteroid hit', [['A river', 'It’s in ancient molten rock'], ['A coral reef', 'No reefs there'], ['A glacier', 'It only scraped the top']], '1.85 billion years ago.'],
+				['Trail’s own mine closed in 2001. How does its smelter keep going?', 'It buys concentrate from elsewhere', [['It melts only scrap', 'It takes some, but mostly concentrate'], ['It closed too', 'It’s still running'], ['It only sells power', 'It does sell some, but it smelts']], 'And sells germanium and indium too.'],
+			]],
+			worldcom: ['Mines of the world', [
+				['Why is the Pilbara so hard to beat on cost?', 'Rich ore near the surface, and close to China', [['Free labour', 'Wages there are high'], ['No rain', 'It gets cyclones that stop the ports'], ['It’s subsidized by law', 'That isn’t it']], 'It sits at the left end of the cost curve.'],
+				['Escondida gets its water from where?', 'The sea, with the salt taken out', [['Rain', 'It’s the driest desert there is'], ['The Amazon', 'It’s across the Andes'], ['Ice', 'There isn’t enough']], 'Then it’s pumped up 3,000 m.'],
+				['What sets the limit in the deepest Witwatersrand mines?', 'Heat, rock bursts and cost', [['The law', 'There’s no set depth limit'], ['Lack of ore', 'The reef goes deeper still'], ['The sea', 'It’s inland']], 'The rock is over 60 °C nearly 4 km down.'],
+				['Mountain Pass failed in 2015. Why?', 'Cheap supply from China undercut it', [['It ran out of ore', 'It’s mining the same ore now'], ['It flooded', 'It didn’t'], ['Rare earths were banned', 'They weren’t']], 'It reopened, with government help.'],
+			]],
+			shocks: ['Price shocks', [
+				['What broke the 2010 to 2011 rare earth boom?', 'Buyers used less, and others supplied more', [['China sold none', 'It kept selling'], ['Magnets were banned', 'They weren’t'], ['All mines closed', 'More opened']], 'Prices lost nearly all of the rise.'],
+				['Why did uranium hit $136 in 2007?', 'A key mine flooded, and funds piled in', [['A reactor exploded', 'Fukushima was in 2011, and prices fell'], ['Coal ran out', 'It didn’t'], ['Kazakhstan closed', 'It was growing fast']], 'It was back near $45 within two years.'],
+				['What’s the danger in cornering a market with borrowed money?', 'When the price dips, the lenders want it back at once', [['Nothing, if you hold on', 'The Hunt brothers lost a fortune'], ['The metal gets too old', 'It keeps for good'], ['Mines go on strike', 'They’d be happy with the price']], 'Forced selling then crashes the price.'],
+				['What did Uralkali do in 2013?', 'Left a sales partnership, and sold as much as it could', [['Closed its mines', 'It ran them harder'], ['Bought its rivals', 'It went its own way'], ['Raised its price', 'It chose to sell more at a lower one']], 'Potash prices and shares dropped worldwide.'],
+			]],
+		}),
+		bank('choosing', 'Choosing a commodity', 'choosing', [
+			['Why is a giant deposit of a tiny-market metal a problem?', 'Your own output could sink the price', [['It would take too long to mine', 'You can choose how fast to dig'], ['It can’t be drilled', 'Drilling isn’t the hard part'], ['It must be low grade', 'It could be rich and still not sell']], 'Find the buyers before you find more tonnes.'],
+			['When should you test how an ore can be treated?', 'Early, on the first good samples', [['After the feasibility study', 'Far too late'], ['Once the mill is built', 'Later still'], ['Never', 'It decides if it’s ore at all']], 'Bad metallurgy has ended many good grades.'],
+			['Which project is easiest for a small company to sell from?', 'A gold mine', [['A graphite mine', 'Each buyer has to test it'], ['An iron mine', 'It needs a railway and port'], ['A gallium mine', 'It comes along with aluminum']], 'A refinery pays about 99%.'],
+			['A commodity is in every headline. What’s the risk in switching to it now?', 'It may be falling by the time you drill', [['None. Follow the crowd', 'That’s how people buy at the top'], ['Headlines are always wrong', 'They’re often right, but late'], ['It’ll be too heavy to ship', 'That depends on the commodity']], 'Exploration takes years, and fashions don’t last.'],
+		]),
+		{ id: 'glossary', name: 'Terminology', lesson: 'glossary', make(random) { const one = anyOf(random, Facts.TERMS), near = Facts.TERMS.filter(other => other !== one && other.group === one.group), end = text => /[.?!]$/.test(text) ? text : `${text}.`; return { ask: `${end(one.means)} What’s that called?`, choices: words(random, one.name, mixed(random, near).map(other => [other.name, `That’s: ${other.means[0].toLowerCase()}${end(other.means).slice(1)}`])), worked: end(one.note) }; } },
 	];
 
 	return { KINDS };

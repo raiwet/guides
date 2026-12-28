@@ -6,64 +6,215 @@
 //   practice, tool       the kinds of problem, and the tool, that go with it
 const Lessons = (function () {
 	const PARTS = [
-		{ title: 'The basics', lessons: [
-			{ id: 'what', title: 'What’s a commodity?', about: 'Stuff that’s the same whoever sells it', parts: [
+		{ title: 'Foundations', lessons: [
+			{ id: 'what', title: 'What a commodity is', about: 'Goods that are the same whoever sells them', parts: [
 				{ text: 'A <b>commodity</b> is something that’s the same no matter who makes it. A pound of pure copper from Chile is a pound of pure copper from B.C. So nobody can charge more for theirs. The world sets one price, and a mine takes it or leaves it.' },
 				{ text: 'That one fact drives the whole business. <b>A mine can’t choose its price. It can only choose what it digs, and what it spends.</b>' },
 				{ explore: 'sorts', start: { kind: 'battery' } },
 				{ text: 'Some things only half count. Rare earths, graphite and diamonds come in many grades, so they’re sold in private deals and nobody outside knows the real price.' },
 			], check: { ask: 'Your copper mine is cleaner and safer than the one down the road. Can you charge more for your copper?', choices: [['Hardly', true, 'Copper is copper. A few buyers pay a little extra for clean sources, but not much.'], ['Yes, a lot more', false, 'Buyers would just get it from someone else.'], ['Only in Canada', false, 'It’s one world price.']] }, practice: ['family'], tool: 'find' },
-			{ id: 'units', title: 'Pounds, ounces and tonnes', about: 'The units nobody agreed on', parts: [
+			{ id: 'units', title: 'Units of weight and price', about: 'Pounds, ounces, tonnes and carats', parts: [
 				{ list: ['<b>Tonne:</b> 1,000 kg, or 2,204.6 lb. A U.S. “short ton” is 2,000 lb.', '<b>Troy ounce:</b> 31.1 g, for precious metals. A kitchen ounce is 28.3.', '<b>Pound:</b> for copper in New York, uranium, cobalt, moly', '<b>Carat:</b> a fifth of a gram, for diamonds', '<b>Metric tonne unit:</b> 10 kg, for tungsten and manganese'] },
 				{ explore: 'weigh', start: { kind: 'lb', price: 4 } },
 				{ heading: 'Three to keep in your head' },
 				{ list: ['<b>1% of a tonne is 22 pounds.</b>', '<b>1 g/t is one part in a million.</b>', '<b>34.3 g/t is one ounce in a short ton,</b> for old reports.'] },
 				{ text: 'So at $4 a pound, rock with 1% copper has $88 of copper in each tonne. At $3,000 an ounce, 1 g/t gold has $96.' },
 			], check: { ask: 'Zinc is 5% of the rock. How many pounds are in a tonne?', choices: [['About 110', true, '5 × 22.'], ['5', false, '1% of a tonne is 22 pounds.'], ['50', false, 'That’s kilograms.']] }, practice: ['price', 'rockvalue'], tool: 'convert' },
-			{ id: 'written', title: 'Oxides that aren’t there', about: 'What a grade is really telling you', parts: [
+			{ id: 'written', title: 'Grades written as oxides', about: 'What a grade is really telling you', parts: [
 				{ text: 'Old chemists weighed oxides, and the habit stuck. So some grades are given as an <b>oxide</b> that isn’t even in the rock. There’s less metal in it than the number suggests.' },
 				{ explore: 'inside', start: { name: 'Li₂O' } },
 				{ text: 'Lithium is the worst. The same deposit can be in <b>Li, Li₂O or LCE</b> (lithium carbonate equivalent). Ore is in Li₂O, brine in milligrams of Li per litre, and prices in LCE. Turn them all into the same thing before you compare.' },
 				{ list: ['<b>Li to Li₂O:</b> × 2.15', '<b>Li to LCE:</b> × 5.32', '<b>U to U₃O₈:</b> × 1.18', '<b>K₂O to KCl:</b> × 1.58'] },
 			], check: { ask: 'One company has 1.4% Li₂O, and another has 0.9% Li. Which is richer?', choices: [['0.9% Li', true, 'It’s 1.9% as Li₂O.'], ['1.4% Li₂O', false, 'That’s only 0.65% Li.'], ['They’re the same', false, 'Turn both into Li first.']] }, practice: ['oxide'], tool: 'oxide' },
+			{ id: 'specs', title: 'Quality and specifications', about: 'When one tonne isn’t like another', parts: [
+				{ text: 'Even a commodity has to meet a <b>specification</b>: how pure it is, what size, and how much of each bad thing it may hold. Meet it, and you get the market price. Miss it, and you get less, or no sale.' },
+				{ explore: 'set_grades', start: { which: 'Iron ore fines' } },
+				{ text: 'The further something is from pure metal, the more the details matter. <b>Industrial minerals</b> such as graphite, silica and clay are sold on how they behave, not only on what they’re made of. The buyer tests your sample in their own plant first.' },
+				{ text: 'So for those, a drill result in percent tells you little. Ask <b>who would buy it, and has it passed their tests?</b>' },
+			], check: { ask: 'A company says its deposit is 95% pure graphite carbon after milling. What else do you need to know?', choices: [['Flake size, and whether a buyer has tested it', true, 'Price depends on both.'], ['Nothing. 95% is great', false, 'Fine flakes at 95% may sell for little.'], ['Its colour', false, 'It’s always grey.']] }, practice: ['specs'], tool: 'find' },
+			{ id: 'stocks', title: 'Reserves, and running out', about: 'Why we never seem to run out', parts: [
+				{ text: 'In 1980 the world had about 30 to 40 years of copper reserves. Decades later, after digging far more than all of that, it still has <b>about 40</b>.' },
+				{ explore: 'set_stocks', start: { which: 'Reserve life' } },
+				{ text: 'A <b>reserve</b> is what’s been drilled and shown to pay at today’s prices. Companies don’t spend money proving ore they won’t reach for 50 years. When a price climbs, or a method improves, rock turns into reserve.' },
+				{ text: 'So the worry isn’t the last tonne. It’s that new ore tends to be <b>poorer, deeper, farther away, and slower to permit</b>. That shows up as cost, and as carbon.' },
+			], check: { ask: 'A headline says we have 20 years of zinc left. What’s the likely story?', choices: [['It’s reserves ÷ yearly use, and reserves get replaced', true, 'Zinc has shown about 20 years for decades.'], ['Zinc will be gone in 20 years', false, 'New ore keeps being proved.'], ['It’s made up', false, 'The sum is right. The meaning is wrong.']] }, practice: ['stocks'] },
 		] },
-		{ title: 'From rock to product', lessons: [
-			{ id: 'mining', title: 'Getting it out', about: 'Six ways, and when each makes sense', parts: [
+		{ title: 'Mining', lessons: [
+			{ id: 'mining', title: 'Mining methods', about: 'Six ways, and when each makes sense', parts: [
 				{ explore: 'ways', start: { kind: 'pit' } },
 				{ text: 'Which one you use comes down to <b>how deep, how thick and how rich</b> it is. Pits can pay at a few dollars’ worth in each tonne. Underground, it takes ten times that or more.' },
 				{ explore: 'waste', start: { ratio: 3 } },
 				{ text: 'That’s the <b>strip ratio</b>. It’s the first thing to look for in a story about an open pit, right after the grade.' },
 			], check: { ask: 'Potash is 1,600 m down. Why not send people?', choices: [['It’s too hot, and salt flows shut around the tunnels', true, 'So it’s dissolved with water, and pumped up.'], ['It isn’t rich enough', false, 'It’s as rich as the shallower beds.'], ['It’s too hard to dig', false, 'It’s soft. That’s part of the trouble.']] }, practice: ['method', 'strip'] },
-			{ id: 'milling', title: 'Making concentrate', about: 'Throwing out the rock you don’t want', parts: [
+			{ id: 'underground', title: 'Underground methods', about: 'Pillars, stopes and caves', parts: [
+				{ text: 'Underground, the shape and strength of the ore choose the method. Two questions settle most of it. <b>Does the ore lie flat or stand up?</b> And <b>will the roof hold?</b>' },
+				{ explore: 'set_underground', start: { which: 'Room and pillar' } },
+				{ text: 'The more careful the method, the less waste comes with the ore, and the more it costs. Roughly, a block cave can work at <b>$10 to $20 a tonne</b>, big open stopes at $40 to $100, and cut and fill at well over $100.' },
+				{ text: 'Those are rough, and they rise each year. But they explain why the same grade can be ore in one place and waste in another.' },
+			], check: { ask: 'A flat potash bed is 3 m thick and 1 km down. Which method fits?', choices: [['Room and pillar', true, 'Machines drive down the bed, and pillars hold the roof.'], ['Block caving', false, 'That needs a tall, massive body, and it would let water in.'], ['Open pit', false, 'It’s a kilometre down.']] }, practice: ['underground'], tool: 'cases' },
+			{ id: 'minelife', title: 'Mine life and scale', about: 'How big, and for how long', parts: [
+				{ text: 'Dig fast, and money comes sooner but the plant costs more. Dig slowly, and it’s cheaper to build but takes forever to pay off. In between is a sensible size.' },
+				{ explore: 'lifetime', start: { size: 2 } },
+				{ text: 'This is <b>Taylor’s rule</b>, from looking at what real mines did: years ≈ 6.5 × (million tonnes) to the power of ¼. It’s only a starting point, good to about 20% either way.' },
+				{ text: 'Bigger plants cost less for each tonne. Double the size, and the cost goes up only about <b>1.5 times</b>. That’s the <b>six-tenths rule</b>, and it’s why low-grade mines are all enormous.' },
+				{ text: 'Most mines outlive their first plan, because they keep drilling. But don’t count on it before it’s found.' },
+			], check: { ask: 'A plant costs $200 million. What would one twice as large cost, roughly?', choices: [['$300 million', true, '2 to the power of 0.6 is about 1.5.'], ['$400 million', false, 'Tanks and buildings don’t double in cost when they double in size.'], ['$200 million', false, 'It does cost more.']] }, practice: ['minelife'], tool: 'life' },
+			{ id: 'dilution', title: 'Dilution and losses', about: 'Why mined grade is below drilled grade', parts: [
+				{ text: 'Ore has ragged edges, and machines are wide. So some <b>waste gets mined with the ore</b> (dilution), and <b>some ore gets left behind</b> (losses).' },
+				{ explore: 'thinned', start: { extra: 15, grade: 6 } },
+				{ text: 'Dilution hurts three times. You <b>dig it, haul it and grind it</b>, all for nothing. In a narrow vein it can be the difference between a mine and a hole.' },
+				{ text: 'When you read a study, look for “mining dilution” and “mining recovery”. Zero and 100% mean somebody hasn’t planned the mine yet.' },
+			], check: { ask: 'A vein is 1 m wide at 12 g/t. The narrowest stope is 2 m, and the walls are barren. What grade goes to the mill?', choices: [['6 g/t', true, 'Half of what’s mined is waste.'], ['12 g/t', false, 'That’s only the vein.'], ['24 g/t', false, 'Waste lowers it.']] }, practice: ['dilution'] },
+			{ id: 'tailings', title: 'Tailings and waste', about: 'The part that stays', parts: [
+				{ text: 'For copper at 0.5%, <b>99% of what’s milled is waste</b>. It leaves the mill as wet, ground rock, and has to stay put for good.' },
+				{ explore: 'set_tailings', start: { which: 'Upstream dam' } },
+				{ text: 'Canada learned this at <b>Mount Polley</b>, B.C., in 2014, when a dam gave way and about 25 million m³ of water and tailings poured into the lakes below. At <b>Brumadinho</b>, Brazil, in 2019, a failed dam killed 270 people.' },
+				{ text: 'If waste holds sulphides, air and rain turn it to <b>acid</b>. Keeping it under water, or mixing in limestone, stops that. The <a href="/guides/environmental-science/">Environmental Science Guide</a> has more.' },
+			], check: { ask: 'Why are filtered “dry stack” tailings safer than slurry?', choices: [['There’s little water in them to make them flow', true, 'They stand like damp sand.'], ['They weigh less', false, 'It’s the water that matters.'], ['They have no metal left', false, 'That’s not what makes a dam fail.']] }, practice: ['tailings'] },
+		] },
+		{ title: 'Processing and refining', lessons: [
+			{ id: 'milling', title: 'Concentrating ore', about: 'Leaving most of the rock at the mine', parts: [
 				{ text: 'Ore is mostly worthless rock. Shipping it would cost more than it’s worth, so a <b>mill</b> at the mine gets rid of most of that. It’s crushed, ground to powder, and sorted.' },
-				{ list: ['<b>Flotation:</b> the main one, for sulphides. A soapy chemical makes them stick to bubbles.', '<b>Gravity:</b> for gold, tin and other heavy grains', '<b>Magnets:</b> for magnetite', '<b>Leaching:</b> dissolves the metal instead. For gold, uranium and rusted copper'] },
+				{ list: ['<b>Flotation:</b> the main one, for sulphides. A chemical makes them stick to bubbles.', '<b>Gravity:</b> for gold, tin and other heavy grains', '<b>Magnets:</b> for magnetite', '<b>Leaching:</b> dissolves the metal instead. For gold, uranium and rusted copper'] },
 				{ explore: 'float', start: { grade: 0.6, recovery: 88, target: 27 } },
 				{ text: '<b>Recovery</b> is the share of metal that’s caught. It depends on the mineral, how fine it’s ground in the rock, and what else is there. <b>A good grade with poor recovery isn’t a good grade.</b>' },
 				{ text: 'The rest is <b>tailings</b>: fine, wet sand, held behind a dam for good. That dam is often the riskiest thing on the site.' },
 			], check: { ask: 'Two deposits both have 2 g/t gold. One recovers 92%, and the other 55%. What does that mean?', choices: [['The second one is worth far less', true, 'Nearly half its gold goes out with the tailings.'], ['They’re worth the same', false, 'You only sell what you catch.'], ['The second has more gold', false, 'They have the same. It just loses more.']] }, practice: ['concentrate', 'recovery'], tool: 'concentrate' },
+			{ id: 'grinding', title: 'Crushing and grinding', about: 'Where the power goes', parts: [
+				{ text: 'Before you can sort minerals, you have to <b>break them apart</b>. Crushing gets rock down to centimetres. Grinding, in huge turning drums, takes it to the size of flour or fine sand.' },
+				{ explore: 'grind', start: { fine: 100, work: '14' } },
+				{ text: 'That curve is <b>Bond’s law</b>. Going twice as fine takes far more than a little extra power. Grinding uses about half of a mine’s electricity, and around 1% or more of all the world’s.' },
+				{ text: 'So mills grind only as fine as they must to free the grains. How fine that is depends on the <b>texture of the ore</b>, which a geologist can see under a microscope years before a mill is built.' },
+			], check: { ask: 'Two ores have the same grade. In one, the grains are 10 times smaller. What does that mean?', choices: [['It has to be ground finer, which costs more', true, 'And it may recover less.'], ['It’s easier to treat', false, 'Tiny grains are harder to free and to float.'], ['Nothing', false, 'Texture can make or break an ore.']] }, practice: ['grinding'], tool: 'grind' },
+			{ id: 'flotation', title: 'Flotation', about: 'Sorting minerals with bubbles', parts: [
+				{ text: 'Flotation came from Australia around 1905, and made low-grade mining possible. Without it, most of today’s copper, zinc and nickel mines wouldn’t exist.' },
+				{ explore: 'set_flotation', start: { which: 'Add a collector' } },
+				{ text: 'It’s a trade between <b>grade and recovery</b>. Take more froth and you catch more metal, but more waste rides along. Each plant runs on a curve between the two, and picks the spot that earns most.' },
+				{ text: 'Trouble comes from <b>rusted ore</b> (oxides don’t float the same way), <b>clay and talc</b> (they clog the froth), and minerals <b>grown into each other</b>.' },
+			], check: { ask: 'The top 30 m of a copper deposit is green and rusty. What does that mean for a flotation mill?', choices: [['That part will recover poorly', true, 'Oxide copper hardly floats. It may be leached instead.'], ['It’ll float best', false, 'Sulphides float. Oxides mostly don’t.'], ['No difference', false, 'It’s one of the first things to test.']] }, practice: ['flotation'], tool: 'concentrate' },
+			{ id: 'balance', title: 'Metallurgical accounting', about: 'Checking what a mill really caught', parts: [
+				{ text: 'You can work out recovery from <b>three assays alone</b>: the ore going in, the concentrate, and the tailings. No scales needed.' },
+				{ explore: 'assays', start: { left: 0.08 } },
+				{ text: 'It’s called the <b>two-product formula</b>. It works because metal can’t vanish: what comes in goes out one side or the other.' },
+				{ text: 'Miners also check the other way: does the metal the mill made <b>match what the drill holes promised?</b> That’s reconciliation. A mine that’s always short has a problem with its grade model, its mining, or its scales.' },
+			], check: { ask: 'The tailings assay creeps up while the ore stays the same. What’s happening?', choices: [['Recovery is falling', true, 'More metal is being thrown out.'], ['The ore is getting richer', false, 'It stayed the same.'], ['The concentrate is purer, so all is well', false, 'It might be, but metal is being lost.']] }, practice: ['balance'], tool: 'balance' },
+			{ id: 'leaching', title: 'Leaching', about: 'Dissolving metal out of rock', parts: [
+				{ text: 'Some ores won’t float, or aren’t worth grinding. So the metal is <b>dissolved</b>: with acid for copper, uranium and nickel, and with weak cyanide for gold.' },
+				{ explore: 'set_leaching', start: { which: 'Heap leaching' } },
+				{ text: 'The trade is again cost against recovery. A heap might catch 65% for a few dollars a tonne. A tank might catch 93% for twenty or more.' },
+				{ list: ['<b>Cyanide</b> is deadly, but breaks down in sun and air. Mills destroy most of it before it leaves', '<b>Limestone in the ore</b> eats acid, so it can ruin a copper leach', '<b>Carbon in the ore</b> can steal gold back out of the solution. That’s “preg-robbing”'] },
+			], check: { ask: 'A copper oxide ore is full of calcite. Why is that bad for acid leaching?', choices: [['The calcite uses up the acid', true, 'Acid cost can sink the project.'], ['Calcite is radioactive', false, 'It isn’t.'], ['It makes the copper purer', false, 'It only wastes acid.']] }, practice: ['leaching'] },
 			{ id: 'refining', title: 'From concentrate to metal', about: 'Furnaces, acid and electricity', parts: [
 				{ explore: 'steps', start: { kind: 'copper' } },
 				{ text: 'Few mines have their own smelter. They cost billions, and need a steady feed from many mines. So <b>most mines sell a dusty black powder, not metal</b>.' },
 				{ text: 'Where it’s refined matters as much as where it’s dug. China mines about 8% of the world’s copper, but refines nearly half.' },
 				{ text: 'Smelters are picky. <b>Arsenic, mercury, antimony and bismuth</b> bring a fine, or get the load turned away. A deposit can be rich and still be hard to sell.' },
 			], check: { ask: 'Why are aluminum smelters in Quebec, when Canada has no bauxite?', choices: [['Cheap electricity', true, 'Power is a big part of the cost, so the ore goes to the power.'], ['It’s close to the mines', false, 'The nearest are in the Caribbean and Africa.'], ['Quebec uses a lot of it', false, 'Most is sold to the United States.']] }, practice: ['route'] },
-			{ id: 'paid', title: 'What the mine gets paid', about: 'It’s never the full price', parts: [
+			{ id: 'smelting', title: 'Smelting', about: 'Heat, slag and gas', parts: [
+				{ text: 'A furnace has two jobs: <b>melt it, and strip away what the metal is joined to</b>. For sulphides, that’s sulphur, burned off with air. For oxides, it’s oxygen, taken off with carbon.' },
+				{ explore: 'set_smelting', start: { which: 'Copper flash furnace' } },
+				{ text: 'Rock waste melts too, and floats on top as <b>slag</b>. The gas is caught to make <b>sulphuric acid</b>. When treatment charges are low, acid and gold are what keep a smelter alive.' },
+				{ text: 'It’s also where the air pollution came from. Sudbury’s and Trail’s old smelters killed plants for kilometres. Cleaning the gas turned a disaster into a product.' },
+			], check: { ask: 'Copper smelters are being paid nothing to treat concentrate. How can they stay open?', choices: [['They sell acid, gold and the extra copper they recover', true, 'By-products carry them, for a time.'], ['They don’t need money', false, 'Some have closed.'], ['They raise the copper price', false, 'The market sets that.']] }, practice: ['smelting'] },
+			{ id: 'purity', title: 'Refining to purity', about: 'From 99% to 99.99%', parts: [
+				{ text: 'A copper wire at 99% pure carries power poorly. <b>The last 1% is worth a lot</b>, and electricity is the usual way to get it.' },
+				{ explore: 'set_purity', start: { which: 'Electrorefining' } },
+				{ text: 'People in the trade count nines. <b>“Four nines”</b> is 99.99%. Copper needs about that, solar silicon six or more, and chips nine to eleven.' },
+				{ text: 'Each extra nine costs more than the one before. So a country can have ore and still lack what its factories need. That’s the gap in many <b>critical mineral</b> supply chains.' },
+			], check: { ask: 'What happens to the gold in copper when it’s electrorefined?', choices: [['It falls to the bottom as mud, and is recovered', true, 'It often pays for the whole step.'], ['It’s lost in the acid', false, 'Gold doesn’t dissolve there.'], ['It goes into the copper sheet', false, 'Only copper plates out.']] }, practice: ['purity'] },
+		] },
+		{ title: 'Selling the product', lessons: [
+			{ id: 'paid', title: 'Smelter terms and NSR', about: 'It’s never the full price', parts: [
 				{ text: 'You sell a tonne of concentrate. The smelter doesn’t pay for all the metal in it, then charges you for the work.' },
 				{ list: ['<b>Payable:</b> it pays for about 96.5% of the copper, 95% of the lead, or 85% of the zinc.', '<b>Treatment charge (TC):</b> dollars for each tonne of concentrate', '<b>Refining charge (RC):</b> cents for each pound of metal', '<b>Penalties:</b> for arsenic and other bad stuff', '<b>Freight:</b> trucks, trains, ships'] },
 				{ explore: 'cheque', start: { price: 4, treatment: 60, freight: 100 } },
 				{ text: 'What’s left is the <b>net smelter return</b>, or NSR. Divide it by the tonnes of ore it took, and you get what a tonne of your rock is really worth.' },
 				{ text: 'A gold mine that pours its own bars does much better, and keeps about <b>99%</b>.' },
-			], check: { ask: 'There are too many smelters, and not enough concentrate. What happens to treatment charges?', choices: [['They fall', true, 'Smelters compete for it. The yearly benchmark for copper hit zero for 2026, and one-off deals went well below.'], ['They rise', false, 'That’s when there’s too much concentrate.'], ['Nothing', false, 'They’re bargained over every year.']] }, practice: ['paid', 'charges'], tool: 'paid' },
+			], check: { ask: 'There are too many smelters, and not enough concentrate. What happens to treatment charges?', choices: [['They fall', true, 'Smelters compete for it. The yearly benchmark for copper was zero for 2026, and by December one-off deals paid miners about $200 a tonne.'], ['They rise', false, 'That’s when there’s too much concentrate.'], ['Nothing', false, 'They’re bargained over every year.']] }, practice: ['paid', 'charges'], tool: 'paid' },
+			{ id: 'penalties', title: 'Penalties and credits', about: 'What else is in the bag', parts: [
+				{ text: 'A concentrate is never just the metal you want. Smelters <b>pay for some of the extras and fine you for others</b>.' },
+				{ explore: 'set_penalties', start: { which: 'Arsenic' } },
+				{ text: 'This is a reason to run <b>many elements</b> on drill core, not only the target. Arsenic found at the feasibility stage is a disaster. Found in the third hole, it’s a plan.' },
+				{ text: 'High-arsenic copper is getting more common, as cleaner ore is used up. Some traders make their living by <b>blending</b> it down to what the rules allow.' },
+			], check: { ask: 'A copper concentrate has 0.8% arsenic. What’s the problem?', choices: [['China won’t let it in, and others will fine it', true, 'It’s over the 0.5% limit, so it has to be blended.'], ['None. Arsenic is worth money', false, 'It’s a cost to get rid of.'], ['It’ll explode', false, 'It’s poisonous, not explosive.']] }, practice: ['penalties'], tool: 'paid' },
+			{ id: 'shipping', title: 'Freight and trade terms', about: 'Who pays to move it', parts: [
+				{ text: 'Every price comes with a place. “$110 a tonne” means little until you know <b>where it’s handed over</b>, and who pays for the rest of the trip.' },
+				{ explore: 'set_shipping', start: { which: 'FOB' } },
+				{ text: 'Concentrate leaves the mill <b>damp</b>, at about 8 to 10% water, so it doesn’t blow away. You pay to ship the water, but get paid only for the dry part. Too wet, and it can shift and sink a ship.' },
+				{ explore: 'damp', start: { wet: 9, each: 110 } },
+				{ text: 'The poorer the product, the more freight hurts. That’s why iron needs a railway, zinc needs a road, and gold can leave by plane.' },
+			], check: { ask: 'Iron ore is $100 a tonne, delivered to China. Shipping is $25 from one mine and $9 from another. What does each get at its port?', choices: [['$75 and $91', true, 'Distance comes straight out of the seller’s pocket.'], ['$100 each', false, 'That’s at the Chinese end.'], ['$125 and $109', false, 'Freight comes off. It isn’t added.']] }, practice: ['shipping'], tool: 'ship' },
+			{ id: 'contracts', title: 'Contracts and offtake', about: 'Most of it never touches an exchange', parts: [
+				{ text: 'Only a sliver of metal is bought off an exchange. Most goes from mine to customer under <b>contracts that borrow the exchange’s price</b>: “the average London price for the month after the ship arrives, plus a premium”.' },
+				{ explore: 'set_contracts', start: { which: 'Offtake agreement' } },
+				{ text: 'For metals with no exchange, a contract is everything. A lithium or graphite project <b>without a signed buyer</b> will struggle to borrow a cent.' },
+				{ text: 'Read an “offtake agreement” in a news release with care. Is it <b>binding</b>, or a letter of intent? For how much, for how long, and at what price?' },
+			], check: { ask: 'A small company announces a “non-binding letter of intent” to sell all its graphite. How firm is that?', choices: [['Not very. Either side can walk away', true, 'Wait for the binding deal.'], ['As good as sold', false, 'Nothing is promised yet.'], ['It’s illegal', false, 'It’s common, and early.']] }, practice: ['contracts'] },
+			{ id: 'exchanges', title: 'Metal exchanges', about: 'London, New York and Shanghai', parts: [
+				{ text: 'An exchange does three jobs. It <b>finds a price</b> in the open, lets people <b>protect themselves</b> against changes, and keeps metal in <b>warehouses</b> as a last resort.' },
+				{ explore: 'set_exchanges', start: { which: 'London Metal Exchange' } },
+				{ text: 'The same copper can have three prices. In 2025, U.S. copper ran far above London’s because traders expected a <b>tariff</b>, and ships full of cathode raced to get in first. At the end of 2026, a duty on refined copper had been proposed but not put in place.' },
+				{ text: 'Watch the <b>warehouse stocks</b>. When they fall for months, buyers can’t find enough elsewhere.' },
+			], check: { ask: 'Copper costs far more in New York than in London. What will traders do?', choices: [['Ship copper to the United States', true, 'Until the gap is no bigger than freight and any duty.'], ['Nothing. Prices are set by law', false, 'Traders live on gaps like this.'], ['Buy in New York and sell in London', false, 'That loses money.']] }, practice: ['exchanges'] },
 		] },
-		{ title: 'Prices and money', lessons: [
-			{ id: 'prices', title: 'Who sets the price?', about: 'And why it never sits still', parts: [
+		{ title: 'Prices and markets', lessons: [
+			{ id: 'prices', title: 'How prices are set', about: 'Exchanges, reporters and contracts', parts: [
 				{ list: ['<b>On an exchange:</b> copper, zinc, nickel, gold, oil. Traded all day in London, New York and Shanghai, and anyone can look.', '<b>From a price reporter:</b> lithium, cobalt, uranium. Someone phones around and publishes a number.', '<b>By contract:</b> potash, iron ore, niobium, helium. Settled between buyer and seller, sometimes for years.'] },
-				{ text: 'Prices swing because <b>mines are slow and buyers aren’t</b>. It takes 10 to 20 years to find, permit and build one.' },
+				{ text: 'Prices swing because <b>mines are slow and buyers aren’t</b>. It takes about 16 years, on average, to go from discovery to production.' },
 				{ explore: 'boom', start: { jump: 20, lag: 8 } },
 				{ text: 'It works the other way too. In a slump nobody explores, and ten years later there’s a shortage. The old saying is <b>“the cure for high prices is high prices.”</b>' },
 				{ text: 'And most of it is priced in <b>U.S. dollars</b>. When the Canadian dollar falls, a mine here gets paid more, while its wages stay the same.' },
 			], check: { ask: 'Lithium went up about ten times in two years, then fell most of the way back. Why the fall?', choices: [['Lots of new supply arrived at once', true, 'Everyone had rushed to build.'], ['People stopped buying electric cars', false, 'Sales kept growing, only more slowly than the supply.'], ['The world ran out', false, 'Then it would have gone up.']] }, practice: ['why'] },
-			{ id: 'extras', title: 'What comes along', about: 'By-products, and equal grades', parts: [
+			{ id: 'supplycurve', title: 'Cost curves', about: 'Which mine sets the price', parts: [
+				{ text: 'Line up every mine in the world from cheapest to dearest. Then ask how much the world wants. <b>The last mine needed</b> has to cover its costs, so in the long run its cost is about the price.' },
+				{ explore: 'curve', start: { need: 80 } },
+				{ text: 'Mines to the left of it make good money. Anything to the right loses it, and should close. In a slump, look for <b>how much of the curve is under water</b>: at 10%, closures are near. At 30%, the bottom may be close.' },
+				{ text: 'Your <b>quartile</b> is your best armour. A first-quartile mine makes money in almost any year. A fourth-quartile mine is really a bet on the price.' },
+				{ text: 'Be careful with published curves. Costs depend on exchange rates, fuel and how by-products are counted.' },
+			], check: { ask: 'A huge new cheap mine opens at the left end of the curve. What happens to the dearest mines?', choices: [['They get pushed out, and the price falls', true, 'The world no longer needs them.'], ['Nothing', false, 'Everyone to the right shifts over.'], ['Their costs drop', false, 'Costs stay. It’s their place in line that changes.']] }, practice: ['supplycurve'], tool: 'curve' },
+			{ id: 'elastic', title: 'Elasticity', about: 'How far a price must move', parts: [
+				{ text: 'If supply drops 5%, someone has to go without 5%. How high must the price climb before they do? It depends on how badly they need it. That’s <b>elasticity</b>.' },
+				{ explore: 'stretch', start: { less: 5, stretch: 0.2 } },
+				{ text: 'For most minerals it’s low in the short run. The palladium in a car is a tiny part of its cost, so no car plant stops over price. <b>Small shortages make big spikes.</b>' },
+				{ text: 'Over years, it’s higher. People redesign, substitute, recycle and open mines. So <b>spikes fade</b>, and buyers who learned to do without don’t come back.' },
+				{ text: 'The <a href="/guides/economics/">Economics Guide</a> explains supply and demand from the start.' },
+			], check: { ask: 'Which price would jump the most if supply fell by 5%?', choices: [['Something needed in tiny amounts, with no substitute', true, 'Buyers will pay nearly anything.'], ['Something with a cheap stand-in', false, 'They’d switch.'], ['Something people could skip for a year', false, 'They’d wait.']] }, practice: ['elastic'] },
+			{ id: 'inventories', title: 'Inventories, contango and backwardation', about: 'What later prices tell you', parts: [
+				{ text: 'You can buy copper for today or for three months from now. Holding it costs <b>storage and interest</b>, so later usually costs a bit more. That’s <b>contango</b>.' },
+				{ explore: 'waiting', start: { rate: 5, tight: 0 } },
+				{ text: 'When metal is short, people pay extra to have it <b>now</b>. Then today’s price is above later ones: <b>backwardation</b>. It’s one of the clearest signs of a real shortage, clearer than the price itself.' },
+				{ text: 'Later prices are <b>not forecasts</b>. They mostly tell you the cost of storing it, and how tight things are this week.' },
+				{ text: 'If later is much dearer than storage costs, traders buy now, store it and sell ahead. Tankers full of oil have sat at sea for just that reason.' },
+			], check: { ask: 'Copper for today is $300 a tonne above copper for three months from now. What does it suggest?', choices: [['Metal is short right now', true, 'It’s in backwardation.'], ['Everyone expects a crash', false, 'It says more about today than about later.'], ['Storage is free', false, 'That would make them equal, at most.']] }, practice: ['inventories'], tool: 'carry' },
+			{ id: 'hedging', title: 'Hedging', about: 'Trading some upside for sleep', parts: [
+				{ text: 'A mine’s costs are steady and its price isn’t. So some sell part of next year’s metal <b>ahead of time</b>, at a price fixed now.' },
+				{ explore: 'guarded', start: { price: 4, share: 50 } },
+				{ text: 'A hedge isn’t a bet. A mine that has metal and sells ahead has <b>less</b> risk. If you have no metal and sell ahead, that’s a bet.' },
+				{ list: ['<b>Forward sale:</b> a fixed price. No fee, no upside', '<b>Put option:</b> a floor, for a fee. You keep the upside', '<b>Collar:</b> a floor paid for by giving up gains above a ceiling'] },
+				{ text: 'Lenders often insist on it while a mine is being built. Shareholders often hate it, since they bought the stock for the upside. Barrick spent over <b>$5 billion</b> in 2009 to get out of its gold hedges as the price climbed.' },
+			], check: { ask: 'A mine sold all of next year’s gold ahead at $3,000. Gold goes to $4,000. What happened?', choices: [['It missed the gain, but it was never at risk', true, 'That was the deal: certainty for upside.'], ['It lost its mine', false, 'It still sells at $3,000, as planned.'], ['It makes $4,000', false, 'It promised it at $3,000.']] }, practice: ['hedging'], tool: 'hedge' },
+			{ id: 'cycles', title: 'Booms, busts and supercycles', about: 'The long view', parts: [
+				{ text: 'Short cycles last 5 to 10 years, and come from <b>mines being slow</b>. On top of those, some people see <b>supercycles</b> of 20 to 40 years, when a big part of the world builds itself up.' },
+				{ explore: 'set_cycles', start: { which: '2002 to 2011' } },
+				{ text: 'Mining companies tend to do the wrong thing at each end. In booms they <b>buy each other at the top</b>, and in busts they cut exploration. Money for finding new deposits follows prices by about a year.' },
+				{ text: 'That’s useful to know for a career. Jobs vanish in the bust, and there’s a shortage of geologists by the next boom. <b>Skills that work in more than one commodity</b> smooth it out.' },
+			], check: { ask: 'When do companies tend to spend the most on exploration?', choices: [['When prices are high', true, 'Though ground, drills and people are cheapest in a slump.'], ['When prices are low', false, 'That would be wiser, but money is short then.'], ['The same every year', false, 'It swings by half or more.']] }, practice: ['cycles'] },
+			{ id: 'inflation', title: 'Real prices and exchange rates', about: 'Comparing fairly', parts: [
+				{ text: 'Gold hit $850 in January 1980. Was that high? In 2025 dollars, it’s <b>over $3,000</b>. To compare across years, take out inflation. That gives the <b>real price</b>.' },
+				{ explore: 'then', start: { year: 1980, price: 600 } },
+				{ text: 'Seen that way, most metals and foods got <b>cheaper over the 20th century</b>, though ore got poorer. Bigger trucks and better plants won. Whether that holds from here is one of the big arguments in the business.' },
+				{ heading: 'And the loonie' },
+				{ text: 'Metal is priced in U.S. dollars, and Canadian mines pay wages in Canadian ones. At <b>1.40</b>, a $4 pound of copper brings C$5.60. At 1.00, it brings C$4.00. The metal didn’t move at all.' },
+			], check: { ask: 'The U.S. copper price stays flat and the Canadian dollar falls 10%. What happens to a B.C. copper mine?', choices: [['It does better', true, 'More Canadian dollars come in for the same metal, while wages stay put.'], ['It does worse', false, 'Its sales are in U.S. dollars, so it gains.'], ['Nothing', false, 'Its costs and sales are in different money.']] }, practice: ['inflation'], tool: 'real' },
+			{ id: 'forecasts', title: 'Price forecasts', about: 'Why they’re usually wrong', parts: [
+				{ text: 'Studies need a price for ten or twenty years out, and nobody knows it. Looking back, <b>forecasts mostly follow today’s price</b>: high after a rise, and low after a fall.' },
+				{ explore: 'guesses', start: { years: 5, swing: 25 } },
+				{ list: ['<b>Three-year average:</b> dull, and hard to beat', '<b>Consensus:</b> the average of what banks say', '<b>Incentive price:</b> what new mines need. The best guide for the long run', '<b>Today’s price:</b> tempting, and risky after a boom'] },
+				{ text: 'So don’t ask what the price will be. Ask <b>“does this still work if the price is a third lower?”</b> A project that needs the forecast to be right isn’t a good project.' },
+			], check: { ask: 'A study uses today’s record gold price for the next 15 years. What should you do?', choices: [['Look for the table that shows lower prices', true, 'The sensitivity table tells you how fragile it is.'], ['Trust it. The price is real', false, 'Today’s is. The next 15 years’ aren’t.'], ['Ignore the whole study', false, 'The geology and costs may still be sound.']] }, practice: ['forecasts'], tool: 'sens' },
+		] },
+		{ title: 'Mine economics', lessons: [
+			{ id: 'extras', title: 'By-products and metal equivalents', about: 'Metals that come along, and adding them up', parts: [
 				{ text: 'Few ores have just one metal. What comes along can pay for the whole mine, or it can be the only place some metals come from.' },
 				{ text: 'Cobalt comes with copper and nickel. Gallium comes with aluminum. <b>If their price doubles, hardly any more gets made,</b> because nobody opens an aluminum plant for the gallium. So by-products can shoot up in price, and stay there.' },
 				{ heading: 'Equivalent grades' },
@@ -71,21 +222,41 @@ const Lessons = (function () {
 				{ explore: 'mixture', start: { copper: 0.5, gold: 0.4, ounce: 3000 } },
 				{ text: '<b>Watch these closely.</b> The number depends on what prices they picked, and whether they allowed for losses. If a company leaves out recovery, its “grade” is too high.' },
 			], check: { ask: 'The price of cobalt falls by half. What do most cobalt producers do?', choices: [['Keep going', true, 'They’re really copper and nickel mines.'], ['Shut down', false, 'They’d lose their copper too.'], ['Dig faster', false, 'It’s copper that sets the pace.']] }, practice: ['extra', 'equal'], tool: 'equal' },
-			{ id: 'costs', title: 'Costs decide who lives', about: 'Cutoffs, margins and swings', parts: [
+			{ id: 'costs', title: 'Cutoffs and operating margins', about: 'What makes rock into ore', parts: [
 				{ text: '<b>Ore is rock that pays.</b> So whether rock is ore depends on the price that day. The lowest grade worth sending to the mill is the <b>cutoff</b>.' },
 				{ text: 'Cutoff = what it costs to handle a tonne ÷ (what each gram or percent is worth × recovery). The <a href="/guides/resource-estimation/">Resource Estimation Guide</a> goes further with it.' },
 				{ explore: 'swing', start: { cost: 3, price: 4 } },
 				{ text: 'Line up all the world’s mines from cheapest to dearest and you get a <b>cost curve</b>. When the price falls, they shut from the dear end. A mine in the cheapest quarter can live through nearly anything.' },
 				{ text: 'For gold, companies quote an <b>all-in sustaining cost</b> (AISC): what it takes to make an ounce and keep the place going. It leaves out the cost of building the mine, plus interest and most taxes.' },
 			], check: { ask: 'The gold price doubles. What happens to the amount of ore in a deposit?', choices: [['It goes up', true, 'Poorer rock now pays, so it counts.'], ['It stays the same', false, 'The gold does. What counts as ore changes.'], ['It goes down', false, 'That’s when the price drops.']] }, practice: ['cutoff', 'margin'] },
-			{ id: 'later', title: 'Money later is worth less', about: 'How a whole mine gets one number', parts: [
+			{ id: 'costmeasures', title: 'Cash cost, AISC and incentive price', about: 'What “cost” leaves out', parts: [
+				{ text: 'When a company says “our cost is $1,200 an ounce”, ask <b>which cost</b>. There are several, each with more in it than the last.' },
+				{ explore: 'set_costs', start: { which: 'All-in sustaining cost' } },
+				{ text: 'By-products can make a cost look tiny. A copper mine with lots of gold may report a <b>negative</b> cash cost. It’s real money, but it depends on the gold price, too.' },
+				{ explore: 'layers', start: { credit: 200 } },
+				{ text: 'And none of these pay back <b>building the mine</b>. A company can report a fat margin over AISC every year and still never earn back what it spent.' },
+			], check: { ask: 'Gold is $3,000 and a mine’s AISC is $1,700. Is $1,300 an ounce profit?', choices: [['No. Building costs, interest and tax still have to come out', true, 'AISC leaves them out.'], ['Yes, all of it', false, 'AISC isn’t everything.'], ['No, it’s more', false, 'More comes off, not on.']] }, practice: ['costmeasures'] },
+			{ id: 'later', title: 'Discounting and net present value', about: 'How a whole mine gets one number', parts: [
 				{ text: 'Would you rather have $100 now or in ten years? Now, of course. You could put it to work, and something might go wrong.' },
 				{ explore: 'fade', start: { rate: 8, years: 10 } },
 				{ text: 'Add up every year’s money, shrunk like this, and take off what it costs to build. That’s the <b>net present value</b> (NPV). Above zero, it’s worth doing, if the guesses are right.' },
 				{ list: ['<b>Rate:</b> gold companies often use 5%, and others 8%. A lower rate makes any project look better.', '<b>IRR:</b> the rate at which NPV hits zero. Think of it as the interest the project pays.', '<b>Payback:</b> how long until you’ve got your money back.'] },
 				{ text: '<b>Check the prices they used.</b> A study at today’s high price, for a mine that opens in eight years, is a hope and not a plan.' },
 			], check: { ask: 'A company switches from an 8% rate to 5%. What happens to its NPV?', choices: [['It goes up, and nothing real has changed', true, 'Later money shrinks less.'], ['It goes down', false, 'A lower rate shrinks later money less.'], ['Nothing', false, 'It can move it by a lot.']] }, practice: ['later'], tool: 'later' },
-			{ id: 'deals', title: 'Who else gets a cut', about: 'Royalties, streams and governments', parts: [
+			{ id: 'sensitivity', title: 'Sensitivity and break-even', about: 'What a project depends on most', parts: [
+				{ text: 'An NPV is one number built on dozens of guesses. So change them, <b>one at a time</b>, and see which one hurts.' },
+				{ explore: 'tornado', start: { cost: 2.4 } },
+				{ text: 'It’s nearly always <b>price first</b>, then grade and recovery, then running cost, then the cost to build. The thinner the margin, the wilder the swing.' },
+				{ text: 'The <b>break-even price</b> is where NPV hits zero. Compare it with the lowest price of the last ten years. That says more than the headline NPV does.' },
+				{ text: 'Real life also changes several things at once. In a boom, price goes up, but so do wages, steel and diesel.' },
+			], check: { ask: 'Two projects have the same NPV. One breaks even at $2.50 copper, and the other at $3.70. Which is safer?', choices: [['The $2.50 one', true, 'It can take a much bigger fall.'], ['The $3.70 one', false, 'It needs a high price just to survive.'], ['They’re equal', false, 'Same NPV, very different risk.']] }, practice: ['sensitivity'], tool: 'sens' },
+			{ id: 'overruns', title: 'Building costs and overruns', about: 'Why mines cost more than planned', parts: [
+				{ text: 'Studies of big mining projects keep finding the same thing: they cost <b>a fifth to a half more</b> than the feasibility study said, and open late.' },
+				{ explore: 'late', start: { over: 30, delay: 1 } },
+				{ list: ['<b>Too little design</b> done before the promise', '<b>Boom prices</b> for steel, concrete and people', '<b>Ground surprises:</b> water, weak rock, frozen soil', '<b>Remote sites:</b> camps, roads and power cost more than the plant', '<b>Slow start-up:</b> a new mill can take a year or two to work as drawn'] },
+				{ text: 'The Jansen potash mine’s first stage was approved at US$5.7 billion. By early 2026 it was <b>US$8.4 billion</b>. A good study keeps a <b>contingency</b> of 10 to 20%. Many use all of it.' },
+			], check: { ask: 'Which hurts a project’s value besides spending more?', choices: [['Opening late', true, 'Every year’s money moves further away.'], ['Opening early', false, 'That helps.'], ['Having a contingency', false, 'It’s a cushion, not a cost, until it’s used.']] }, practice: ['overruns'], tool: 'later' },
+			{ id: 'deals', title: 'Royalties, streams and agreements', about: 'Who else shares in a mine', parts: [
 				{ explore: 'share', start: { kind: 'nsr', sales: 160 } },
 				{ text: 'Prospectors often sell a claim and keep a <b>1 to 3% NSR</b>. If it turns into a mine, that can be worth more than everything they were paid.' },
 				{ text: 'The <b>Crown</b> owns most minerals in Canada, so mines pay the province too. Each has its own rules. Saskatchewan has separate ones for potash, uranium, oil and the rest.' },
@@ -109,37 +280,136 @@ const Lessons = (function () {
 				{ text: 'Every lithium battery has a graphite side and a metal side. There are two main kinds: <b>nickel, manganese and cobalt</b> (goes farther), and <b>iron phosphate</b> (cheaper, lasts longer, needs no nickel or cobalt). The second is winning in cheaper cars, which is bad news for cobalt.' },
 				{ text: 'None of these is really scarce in the ground. What’s scarce is <b>plants to refine them</b> outside China.' },
 			], check: { ask: 'Cars switch to iron-phosphate batteries. Which metal still sells?', choices: [['Lithium', true, 'Both kinds need it. Graphite too.'], ['Cobalt', false, 'There’s none in them.'], ['Nickel', false, 'There’s none in them.']] }, practice: ['who-battery'], tool: 'find' },
-			{ id: 'steel', title: 'Steel, and what goes in it', about: 'Iron, chromium, moly, tungsten, vanadium and more', parts: [
+			{ id: 'steel', title: 'Iron, steel and alloy metals', about: 'Iron, chromium, moly, tungsten, vanadium and more', parts: [
 				{ explore: 'steel', start: { one: 'iron' } },
 				{ text: 'Iron ore is about <b>bulk</b>. Rich ore in the wrong place is worth nothing, because the railway and port cost more than the mine.' },
-				{ text: 'The others are like spices. <b>A few hundred grams of niobium in a tonne of steel</b> makes it a third stronger. So steel mills will pay almost anything for them, but only need a little.' },
+				{ text: 'The others are added in small amounts. <b>A few hundred grams of niobium in a tonne of steel</b> makes it a third stronger. So steel mills will pay almost anything for them, but only need a little.' },
 			], check: { ask: 'Why does one niobium mine supply most of the world?', choices: [['It’s huge and rich, and the world doesn’t need much', true, 'New mines have a hard time finding buyers.'], ['It’s the only niobium there is', false, 'There’s plenty elsewhere, including in Canada.'], ['The others are illegal', false, 'They aren’t. The market’s just small.']] }, practice: ['who-steel'], tool: 'find' },
-			{ id: 'tech', title: 'Rare and high-tech', about: 'Rare earths, gallium, germanium, helium and more', parts: [
+			{ id: 'tech', title: 'Rare and high-tech minerals', about: 'Rare earths, gallium, germanium, helium and more', parts: [
 				{ explore: 'tech', start: { one: 'rareearths' } },
 				{ text: '<b>Rare earths aren’t rare.</b> There are 17 of them, always mixed, and only four or so are worth much. When you read a grade, ask how much is <b>neodymium, praseodymium, dysprosium and terbium</b>. That’s where the money is.' },
 				{ text: 'These markets are tiny. All the gallium made in a year would fit in a few dozen trucks. One export rule can double the price overnight.' },
 			], check: { ask: 'Two deposits both have 2% rare earths. What decides which is better?', choices: [['Which ones are in it, and how hard they are to split out', true, 'Cerium and lanthanum are nearly worthless. Neodymium isn’t.'], ['Whichever is bigger', false, 'Not if it’s all cerium.'], ['They’re the same', false, 'The mix makes all the difference.']] }, practice: ['who-tech'], tool: 'find' },
-			{ id: 'farm', title: 'Farm and industry', about: 'Potash, phosphate, sulphur, salt', parts: [
+			{ id: 'farm', title: 'Fertilizer and industrial minerals', about: 'Potash, phosphate, sulphur, salt', parts: [
 				{ explore: 'farm', start: { one: 'potash' } },
 				{ text: 'Plants need three things from the ground above all: <b>nitrogen, phosphorus and potassium</b>. That’s the N-P-K on a fertilizer bag. Nitrogen is made from natural gas. The other two are mined, and nothing can stand in for them.' },
 				{ text: 'These are cheap by the tonne, so <b>getting them to a ship</b> is half the business. Saskatchewan’s potash goes about 1,600 km by rail to Vancouver, or farther.' },
 				{ text: 'Even cheaper is <b>sand and gravel</b>. The world digs more of it than anything else, by far, but it’s hardly ever trucked over 50 km. That’s why every town has its own pit.' },
 			], check: { ask: 'Why can’t farmers use something else when potash gets expensive?', choices: [['Plants need potassium, and nothing replaces it', true, 'They can skip a year if the soil has some stored up, but not forever.'], ['The law requires it', false, 'It doesn’t.'], ['Nothing else is allowed on food', false, 'It’s the plant that needs it.']] }, practice: ['who-farm'], tool: 'find' },
-			{ id: 'energy', title: 'Energy', about: 'Uranium, oil, gas, coal', parts: [
+			{ id: 'energy', title: 'Energy commodities', about: 'Uranium, oil, gas, coal', parts: [
 				{ explore: 'energy', start: { one: 'uranium' } },
 				{ text: '<b>Uranium</b> packs so much energy that fuel is a small part of what nuclear power costs. So power plants don’t fuss much over price. They want a sure supply, and sign contracts years ahead. The spot price in the news covers only a small part of what’s sold.' },
 				{ text: '<b>Oil</b> isn’t all alike. Light and sweet (thin, low sulphur) is easy to refine. Heavy oil from Lloydminster or the oil sands sells for less, and that gap is called the <b>differential</b>. It widens when pipelines are full.' },
 				{ text: '<b>Gas</b> is stuck where the pipes go. The same gas can be nearly free in Alberta, and dear in Japan, on the same day.' },
 			], check: { ask: 'Why does Canadian heavy oil sell for less than the price on the news?', choices: [['It’s harder to refine, and far from buyers', true, 'That gap is the differential.'], ['It has less energy', false, 'Per barrel it has as much, or more.'], ['It’s taxed before it’s sold', false, 'That isn’t why.']] }, practice: ['who-energy'], tool: 'find' },
 		] },
-		{ title: 'The big picture', lessons: [
+		{ title: 'Major commodities', lessons: [
+			{ id: 'copper', title: 'Copper', about: 'The metal of electricity', parts: [
+				{ text: 'Copper carries power better than anything but silver. It’s in every wire, motor and transformer, and <b>the world uses about 28 million tonnes</b> of refined metal a year, counting scrap.' },
+				{ explore: 'set_copper', start: { which: 'Falling grades' } },
+				{ text: 'The big question is whether mines can keep up with grids, electric cars and data centres. New mines take <b>16 years on average</b> from discovery to production. So the copper of 2040 has to have been found already.' },
+				{ text: '<b>Aluminum</b> can do part of the job, at about a third of the weight and more bulk. When copper costs over about four times as much, people start switching.' },
+			], check: { ask: 'What’s the main reason a high copper price brings new copper so slowly?', choices: [['Finding, permitting and building a mine takes well over a decade', true, 'Expansions and scrap come sooner, but only help so much.'], ['There’s hardly any copper left', false, 'There’s a lot. It’s slow to reach.'], ['Mines don’t want more money', false, 'They’d love it.']] }, practice: ['copper'], tool: 'find' },
+			{ id: 'goldp', title: 'Gold', about: 'A metal that’s really money', parts: [
+				{ text: 'Only about a tenth of gold does a job in electronics and industry. The rest is <b>worn, stored or saved</b>. So its price follows trust and interest rates, not factories.' },
+				{ explore: 'set_goldset', start: { which: 'What moves it' } },
+				{ text: 'For a small explorer, gold is the friendliest commodity. You can <b>sell any amount, anywhere, on any day</b>. There’s no smelter contract to win and no buyer to court.' },
+				{ text: 'It’s hard to sample, though. A few coarse grains can fool an assay by ten times either way. That’s the <b>nugget effect</b>, and the <a href="/guides/qaqc/">QA/QC Guide</a> covers it.' },
+			], check: { ask: 'Real interest rates fall. What usually happens to gold?', choices: [['It rises', true, 'Holding something that pays no interest costs you less.'], ['It falls', false, 'That’s more usual when rates climb.'], ['It isn’t affected', false, 'It’s one of the main things that moves it.']] }, practice: ['goldp'], tool: 'find' },
+			{ id: 'nickelp', title: 'Nickel', about: 'Two ores, two markets', parts: [
+				{ text: 'Nickel comes from two very different rocks, and they don’t fit the same factories. Mix them up, and nothing in the news makes sense.' },
+				{ explore: 'set_nickelset', start: { which: 'Laterite' } },
+				{ text: 'For decades, <b>laterite was the resource and sulphide the mine</b>. Then Chinese firms learned to make cheap pig iron from laterite, and later to turn it into battery metal. Sulphide mines in Canada and Australia have struggled since.' },
+				{ text: 'Laterite nickel can carry <b>five times the carbon</b> of sulphide nickel, when it’s smelted with coal. Whether buyers will pay for the cleaner kind is still unsettled.' },
+			], check: { ask: 'Why hasn’t a flood of nickel pig iron always lowered the price of pure nickel as much?', choices: [['They’re different products with different buyers', true, 'Though plants that turn one into the other have narrowed the gap.'], ['Pig iron has no nickel in it', false, 'It has about 5 to 15%.'], ['Pure nickel is made only in Canada', false, 'It’s made in many places.']] }, practice: ['nickelp'], tool: 'cases' },
+			{ id: 'lithiump', title: 'Lithium', about: 'From brine and rock to batteries', parts: [
+				{ text: 'Lithium is common. What’s scarce is lithium that’s <b>pure enough, soon enough</b>. It isn’t so much mined as manufactured.' },
+				{ explore: 'set_lithiumset', start: { which: 'Direct extraction' } },
+				{ text: 'Watch the units. <b>1 t of lithium is 5.3 t of LCE</b>. A brine is in mg/L, a rock in % Li₂O, and a plant in tonnes of LCE a year.' },
+				{ text: 'Around Estevan, the Duperow Formation holds brine with 100 to 250 mg/L lithium, two to three kilometres down. That’s weak beside Chile’s 1,500 or so. But the <b>wells, roads and skills</b> are already here.' },
+			], check: { ask: 'A brine has 200 mg/L lithium. How much LCE is in a cubic metre?', choices: [['About 1.1 kg', true, '0.2 kg × 5.32.'], ['0.2 kg', false, 'That’s the lithium. LCE is 5.3 times as much.'], ['200 kg', false, 'It’s 200 g of lithium in a cubic metre.']] }, practice: ['lithiump'], tool: 'oxide' },
+			{ id: 'uraniump', title: 'Uranium and nuclear fuel', about: 'A long chain from rock to power', parts: [
+				{ text: 'Coal goes from mine to furnace. Uranium goes through <b>five stages in several countries</b>, and takes about two years to get there.' },
+				{ explore: 'set_uraniumset', start: { which: 'Enrichment' } },
+				{ explore: 'enrich', start: { rich: 4.5, left: 0.25 } },
+				{ text: 'The leftovers from enrichment still hold some uranium-235. When uranium is dear, plants <b>squeeze out more</b>, and need less ore. When it’s cheap, they don’t bother. So enrichment is a hidden source of supply.' },
+				{ text: 'A pellet the size of a fingertip gives about as much energy as <b>a tonne of coal</b>.' },
+			], check: { ask: 'Why do CANDU reactors not need enrichment plants?', choices: [['Heavy water lets them run on natural uranium', true, 'It wastes fewer neutrons.'], ['They burn thorium only', false, 'They could use some, but run on uranium.'], ['They use no uranium-235', false, 'They do, at its natural 0.7%.']] }, practice: ['uraniump'], tool: 'fuel' },
+			{ id: 'potashp', title: 'Potash', about: 'Saskatchewan’s biggest export from the ground', parts: [
+				{ text: 'About a third of the world’s potash comes from one province. In 2025, Saskatchewan sold <b>$9.3 billion</b> of it, out of $12.8 billion in all minerals.' },
+				{ explore: 'set_potashset', start: { which: 'Selling it' } },
+				{ text: 'The market has <b>few sellers</b>: Canada, Russia and Belarus hold most of it. In a slump, they’ve often cut output to hold up the price. That works until somebody breaks ranks, as in 2013.' },
+				{ text: 'Farmers can skip a year, because soil banks potassium. So demand can <b>drop suddenly after a price spike</b>, as in 2009 and 2022.' },
+				{ text: 'Units again: product is KCl at 60 to 62% K₂O. Saskatchewan’s output is often given as K₂O, and companies’ as tonnes of KCl. Multiply K₂O by about 1.6.' },
+			], check: { ask: 'A province reports 15 million tonnes K₂O. Companies there report about 24 million tonnes sold. Who’s wrong?', choices: [['Neither. One is K₂O and the other KCl', true, '15 × 1.6 is about 24.'], ['The province', false, 'Check the units first.'], ['The companies', false, 'They’re counting product, not K₂O.']] }, practice: ['potashp'], tool: 'cases' },
+			{ id: 'ironp', title: 'Iron ore', about: 'The biggest metal, by far', parts: [
+				{ text: 'More than <b>nine-tenths of all metal made is iron</b>. It’s cheap, so everything about it is size: huge pits, long trains, giant ships.' },
+				{ explore: 'set_ironset', start: { which: 'Freight' } },
+				{ text: 'Four companies ship most of it. Their costs are so low that a fall in price <b>hurts everyone else first</b>.' },
+				{ text: 'The next change is <b>cleaner steel</b>. Making it with gas or hydrogen, not coke, needs ore above about 67% iron. The Labrador Trough’s ore can get there. Most of the Pilbara’s can’t, yet.' },
+			], check: { ask: 'A 60% iron deposit is 900 km from the sea, with no railway. Is it ore?', choices: [['Not until someone pays for a railway', true, 'At iron’s price, transport decides.'], ['Yes. 60% is rich', false, 'Rich, but stuck.'], ['No. It has to be over 70%', false, 'Pure hematite is only 70%.']] }, practice: ['ironp'], tool: 'ship' },
+			{ id: 'rarep', title: 'Rare earths', about: 'Seventeen elements, four that pay', parts: [
+				{ text: 'A deposit’s <b>total</b> rare earth grade says little. What matters is the mix, or <b>basket</b>: how much of it is the magnet metals.' },
+				{ explore: 'set_rareset', start: { which: 'The balance problem' } },
+				{ explore: 'mixes', start: { kind: 'light' } },
+				{ text: 'The <b>basket price</b> is what a kilogram of the separated oxides would sell for. A mine sells a mixed concentrate, and gets only a part of that, often a third or so.' },
+				{ text: 'China put licences on seven of the heavier ones in April 2025, and those were still in force at the end of 2026. Wider rules announced later that year were on hold. Check where it stands before you rely on it.' },
+			], check: { ask: 'Deposit A has 6% rare earths, 15% of it magnet metals. Deposit B has 2%, with 40%. Which has more magnet metals in a tonne?', choices: [['A, just: 9 kg against 8', true, 'Work out both. Grade and mix each matter.'], ['B', false, '2% × 40% is 0.8%. A has 0.9%.'], ['They’re equal', false, 'Close, but no.']] }, practice: ['rarep'], tool: 'basket' },
+			{ id: 'oilp', title: 'Oil and gas', about: 'Benchmarks, quality and pipes', parts: [
+				{ text: 'There are hundreds of kinds of crude. Each sells at a <b>benchmark, plus or minus a differential</b> for how light it is, how much sulphur it has, and where it sits.' },
+				{ explore: 'set_oilset', start: { which: 'Differentials' } },
+				{ text: 'A barrel is <b>159 litres</b>. A producer’s <b>netback</b> is what’s left of the price after moving it, royalties and running the well. That’s the number to compare, not the price.' },
+				{ text: 'Shale wells changed the cycle. They’re drilled in weeks and fall off by <b>60 to 70% in the first year</b>. So supply can now rise and drop within a year or two, not ten.' },
+				{ text: 'The <a href="/guides/petroleum-geology/">Petroleum Geology Guide</a> covers the rocks and the wells.' },
+			], check: { ask: 'WTI is US$70 and Canadian heavy is US$56. A new pipeline opens to the coast. What likely happens to the $14 gap?', choices: [['It narrows', true, 'More buyers can bid for the heavy oil.'], ['It widens', false, 'That’s when pipes are full.'], ['It vanishes for good', false, 'It’s still heavier and sourer.']] }, practice: ['oilp'], tool: 'convert' },
+			{ id: 'heliump', title: 'Helium', about: 'The gas that gets away', parts: [
+				{ text: 'Helium is made underground by slow radioactive decay, and once it’s in the air, <b>it’s gone</b>. It’s so light that it drifts off into space.' },
+				{ explore: 'set_heliumset', start: { which: 'With nitrogen' } },
+				{ text: 'Saskatchewan has what it takes: <b>old, uranium-bearing basement rock, salt and shale to seal it, and a century of oil wells</b> that showed where the gas is. A well near Mankota blew nitrogen and helium in the 1950s, when nobody wanted it.' },
+				{ text: 'Its price isn’t published. Contracts run for years, and spot prices can triple when a plant in Qatar or Russia goes down.' },
+			], check: { ask: 'Why can’t the world build up a big store of liquid helium for a rainy day?', choices: [['It slowly boils away, however good the tank', true, 'Underground gas caverns work better, and there are few.'], ['It’s banned', false, 'It isn’t.'], ['It turns to hydrogen', false, 'It never reacts with anything.']] }, practice: ['heliump'], tool: 'find' },
+			{ id: 'aggregates', title: 'Aggregate, sand and cement', about: 'The stuff cities are made of', parts: [
+				{ text: 'By weight, <b>nothing else comes close</b> to sand, gravel and crushed rock. Nobody trades it on an exchange, because nobody can afford to move it far.' },
+				{ explore: 'set_aggregates', start: { which: 'Why it’s local' } },
+				{ text: 'On the Prairies, it nearly all comes from the ice age: <b>outwash, eskers, old beaches and terraces</b>. Around Regina good gravel is scarce, and some is hauled a long way.' },
+				{ text: 'What decides quality is dull but vital: hard, clean stone, a mix of sizes, and <b>little shale, ironstone or chert</b>. Soft bits soak up water, freeze, and pop holes in concrete.' },
+				{ text: 'The <a href="/guides/geomorphology/">Geomorphology Guide</a> shows how to spot the landforms that hold it.' },
+			], check: { ask: 'Why can a poor gravel pit beside a city beat an excellent one 150 km away?', choices: [['Trucking would cost several times the gravel', true, 'Distance is most of the price.'], ['City gravel is stronger', false, 'It’s poorer, by the question.'], ['It’s taxed less', false, 'That isn’t the main thing.']] }, practice: ['aggregates'] },
+		] },
+		{ title: 'Supply chains and policy', lessons: [
 			{ id: 'critical', title: 'Critical minerals', about: 'Needed, and easy to lose', parts: [
 				{ text: 'A mineral is called <b>critical</b> when two things are true: we can’t do without it, and its supply is at risk. It isn’t about price. Gold isn’t on Canada’s list, and potash is.' },
 				{ explore: 'risk', start: { one: 'cobalt' } },
 				{ text: 'Canada’s list has 34. The United States has 60, and added copper, silver, potash and uranium in 2025. Being on a list can bring <b>grants, tax credits and faster permits</b>, so companies like to say so.' },
 				{ text: '<b>The narrow spot is often refining, not mining.</b> A new mine doesn’t fix it if the concentrate still goes to the same place.' },
 			], check: { ask: 'Why isn’t gold on Canada’s critical list?', choices: [['It comes from many countries, and there’s plenty stored', true, 'Losing one source wouldn’t stop anything.'], ['It isn’t worth enough', false, 'Worth isn’t the test.'], ['Canada doesn’t mine any', false, 'It’s fourth in the world.']] }, practice: ['critical'], tool: 'compare' },
-			{ id: 'scrap', title: 'Recycling and swapping', about: 'The other sources', parts: [
+			{ id: 'chains', title: 'Supply concentration', about: 'Measuring how easily it could break', parts: [
+				{ text: 'How would you compare the risk in cobalt with the risk in copper? One way is to <b>square each country’s share and add them up</b>. It’s called the HHI. All from one country gives 10,000. A hundred equal ones gives 100.' },
+				{ explore: 'spread', start: { one: 'copper' } },
+				{ text: 'Do it for <b>mining and refining separately</b>. The second is often the tighter spot. Then ask how much is stored, what could replace it, and whether it’s a by-product.' },
+				{ explore: 'set_chain', start: { which: 'A by-product' } },
+				{ text: 'A high number isn’t always trouble. Brazil has supplied most of the world’s niobium for decades without a hitch. <b>Who</b> holds it matters as much as how much.' },
+			], check: { ask: 'Three countries each mine 30% of something, and one mines 10%. What’s its HHI?', choices: [['2,800', true, '900 + 900 + 900 + 100.'], ['100', false, 'Square each share before adding.'], ['10,000', false, 'That’s for a single supplier.']] }, practice: ['chains'], tool: 'share' },
+			{ id: 'trade', title: 'Export controls, tariffs and stockpiles', about: 'When governments step in', parts: [
+				{ text: 'For most of the last 40 years, buyers simply bought from whoever was cheapest. Since about 2020, <b>governments have come back</b> into the market from both ends.' },
+				{ explore: 'set_policy', start: { which: 'Quota' } },
+				{ text: 'Results are mixed. A ban can build an industry, as in Indonesia, or drive buyers elsewhere for good. A price spike from a new rule often <b>fades within a year or two</b> as others start up and users cut back.' },
+				{ text: 'Rules change monthly, so treat any list as dated. As of December 2026, DR Congo’s cobalt quotas ran through 2027, and China had paused some of its bans until January 2027 while keeping its licences.' },
+				{ text: 'People disagree on whether these help. Supporters point to security, jobs and lost industries regained. Critics point to higher prices, retaliation and wasted money.' },
+			], check: { ask: 'Traders expect a tariff on a metal to start in three months. What happens before it does?', choices: [['Imports rush in, and the local price climbs', true, 'Then trade drops off once it starts.'], ['Imports stop', false, 'They’d rather beat the tax.'], ['Nothing until the day', false, 'Markets move on what they expect.']] }, practice: ['trade'] },
+			{ id: 'responsible', title: 'Responsible sourcing', about: 'Where it came from matters', parts: [
+				{ text: 'The price doesn’t show who was hurt. More and more, <b>buyers, lenders and laws</b> ask for proof.' },
+				{ explore: 'set_responsible', start: { which: 'Conflict minerals' } },
+				{ text: 'In practice that means tracing: tags on bags, audits of smelters, and paperwork from pit to factory. It works best at the <b>smelter</b>, since there are only a few hundred, against thousands of mines.' },
+				{ text: 'For Canada, the central question is often <b>Indigenous rights</b>. Courts have made clear that governments must consult, and many nations now own part of the projects on their land. Projects with partners tend to move faster than projects without.' },
+			], check: { ask: 'Why do audits focus on smelters and refiners?', choices: [['Everything passes through a small number of them', true, 'It’s the narrowest point in the chain.'], ['They do the most harm', false, 'Not necessarily.'], ['Mines refuse to be checked', false, 'Many are, but there are far too many to do all.']] }, practice: ['responsible'], tool: 'cases' },
+			{ id: 'footprint', title: 'Energy and carbon', about: 'What it takes to make a tonne', parts: [
+				{ text: 'Metals make up about <b>a tenth of the world’s greenhouse gas</b>. Most of that is steel, because there’s so much of it. Tonne for tonne, others are far worse.' },
+				{ explore: 'carbon', start: { metal: 'aluminum', scrap: 0 } },
+				{ text: 'Where it’s made can matter more than what it is. Aluminum made with <b>hydro power</b>, as in Quebec, has about a quarter to a third of the carbon of aluminum made with coal.' },
+				{ text: 'Poorer ore needs more digging and grinding, so carbon creeps up as grades fall. Some buyers now pay a small premium for “green” metal, and Europe charges for carbon at its border.' },
+			], check: { ask: 'Two bars of identical aluminum have very different carbon footprints. Why?', choices: [['One was made with hydro power, and the other with coal', true, 'Electricity is most of it.'], ['One is purer', false, 'They’re identical.'], ['One is older', false, 'Age doesn’t change how it was made.']] }, practice: ['footprint'] },
+			{ id: 'scrap', title: 'Recycling and substitution', about: 'The other sources of metal', parts: [
 				{ text: 'Metal doesn’t wear out. Copper from a Roman pipe is as good as new. But it only gets recycled when it’s <b>worth the bother, and easy to pull out</b>.' },
 				{ list: ['<b>Lots:</b> lead batteries, steel, aluminum cans, gold', '<b>Hardly any:</b> lithium, rare earths, gallium, tantalum. A phone holds tiny bits of dozens of metals, glued together', '<b>None:</b> fertilizer, fuel, paint. They’re used up or spread too thin'] },
 				{ text: 'Recycled aluminum takes about <b>5% of the energy</b> of new. For copper, it’s roughly 15 to 20%.' },
@@ -147,13 +417,44 @@ const Lessons = (function () {
 				{ heading: 'Swapping' },
 				{ text: 'When something gets dear, people use less, or something else. Aluminum for copper, platinum for palladium, iron phosphate for cobalt. <b>That’s what ends most booms, as much as new mines do.</b>' },
 			], check: { ask: 'Why are so few rare earths recycled, though they’re worth a lot?', choices: [['There’s only a gram or so in each thing, glued in', true, 'Getting it out costs more than it’s worth.'], ['They wear out', false, 'Elements don’t.'], ['It’s against the law', false, 'It isn’t. It just doesn’t pay yet.']] }, practice: ['swap'] },
+			{ id: 'demand', title: 'Where demand comes from', about: 'Counting what things are made of', parts: [
+				{ text: 'You can build a demand forecast by hand: <b>how many things × how much in each</b>. The hard part is guessing both, ten years out.' },
+				{ explore: 'set_demand', start: { which: 'An electric car' } },
+				{ explore: 'growing', start: { growth: 3, years: 25 } },
+				{ text: 'Watch for <b>thrift</b>. The cobalt in a typical car battery fell by more than half in ten years, and many now have none. Silver in a solar panel has dropped even faster. Forecasts that hold today’s recipe fixed are nearly always too high.' },
+				{ text: 'And <b>big percentages of small things</b> are still small. Magnets for robots may grow tenfold and still use less than speakers do.' },
+			], check: { ask: 'A forecast says cobalt demand will triple because electric cars will triple. What’s missing?', choices: [['Batteries are using less cobalt, or none', true, 'The recipe changes when the price does.'], ['Cars don’t use batteries', false, 'They do.'], ['Nothing. It’s simple maths', false, 'It holds the recipe fixed, and recipes change.']] }, practice: ['demand'] },
+		] },
+		{ title: 'Canada and the world', lessons: [
 			{ id: 'canada', title: 'Canada and Saskatchewan', about: 'What’s here, and why', parts: [
 				{ text: 'Canada mines over 60 things, worth about <b>$64 billion</b> in 2024. Gold is the biggest by value, at about a quarter.' },
 				{ list: ['<b>First in the world:</b> potash', '<b>Second:</b> uranium and niobium', '<b>Third:</b> palladium', '<b>Fourth:</b> gold, nickel, platinum, aluminum, and about tied for second in gem diamonds'] },
 				{ heading: 'Saskatchewan' },
-				{ list: ['<b>Potash:</b> about a third of the world’s', '<b>Uranium:</b> all of Canada’s, and the richest ore anywhere', '<b>Oil,</b> and some gas', '<b>Helium,</b> drilled for on purpose in the southwest', '<b>Coal,</b> for its own power plants', '<b>Gold,</b> around La Ronge', '<b>On the way, maybe:</b> copper and zinc at McIlvenna Bay, lithium from brine, rare earths, diamonds'] },
+				{ list: ['<b>Potash:</b> about a third of the world’s', '<b>Uranium:</b> all of Canada’s, and the richest ore anywhere', '<b>Oil,</b> and some gas', '<b>Helium,</b> drilled for on purpose in the southwest', '<b>Coal,</b> for its own power plants', '<b>Gold,</b> around La Ronge', '<b>Copper and zinc,</b> at McIlvenna Bay, which made its first concentrate in June 2026', '<b>On the way, maybe:</b> lithium from brine, separated rare earths, diamonds'] },
 				{ text: 'Potash and uranium both come from <b>the edges of old basins</b>: a dried-up sea in the south, and buried sand in the north. The <a href="/guides/geology/">Geology Guide</a> has how that happened, and the <a href="/guides/deposit/">Deposit Guide</a> has what the ore looks like.' },
-			], check: { ask: 'Which two is Saskatchewan known for around the world?', choices: [['Potash and uranium', true, 'About a third of the world’s potash, and a fifth of its uranium.'], ['Gold and nickel', false, 'Those are more Ontario, Quebec and Manitoba.'], ['Copper and zinc', false, 'There’s some, but not enough to be known for.']] }, tool: 'find' },
+			], check: { ask: 'Which two is Saskatchewan known for around the world?', choices: [['Potash and uranium', true, 'About a third of the world’s potash, and a fifth of its uranium.'], ['Gold and nickel', false, 'Those are more Ontario, Quebec and Manitoba.'], ['Copper and zinc', false, 'There’s some, but not enough to be known for.']] }, practice: ['home'], tool: 'find' },
+			{ id: 'saskcom', title: 'Saskatchewan’s mines', about: 'Each one had a problem to solve', parts: [
+				{ text: 'Saskatchewan sold a record <b>$12.8 billion</b> of minerals in 2025, nearly all potash and uranium. Here’s what made each mine hard, and what they did about it.' },
+				{ explore: 'cases_saskcom', start: { which: 'Cigar Lake' } },
+				{ text: 'Water is the thread through most of them: water that floods, water that dissolves, and water that has to be frozen first.' },
+			], check: { ask: 'Why did the owners shut McArthur River from 2018 to 2022, with so much ore left?', choices: [['The uranium price was too low', true, 'They bought from others to fill their contracts, and kept their own for later.'], ['It ran out', false, 'It has decades left.'], ['It flooded', false, 'That was Cigar Lake, in 2006.']] }, practice: ['cases-saskcom'], tool: 'cases' },
+			{ id: 'cancom', title: 'Canadian mines and smelters', about: 'Iron roads, ice roads and cheap power', parts: [
+				{ text: 'Canada’s mining map follows three things: <b>the Shield, the rivers and the railways</b>. Gold leads by value, at $16.9 billion of $64.3 billion in 2024.' },
+				{ explore: 'cases_cancom', start: { which: 'Trail' } },
+				{ text: 'Notice how often the clever part isn’t the ore. It’s a <b>dam, a dock, a railway</b>, or finding a customer.' },
+			], check: { ask: 'What do Kitimat and Trail have in common?', choices: [['They process ore from elsewhere, using local hydro power', true, 'The rock comes to the river.'], ['They’re both mines', false, 'Neither has a mine beside it now.'], ['They both make steel', false, 'One makes aluminum, and the other zinc and lead.']] }, practice: ['cases-cancom'], tool: 'cases' },
+			{ id: 'worldcom', title: 'Mines that shape world markets', about: 'A few places that matter to everyone', parts: [
+				{ text: 'For many metals, <b>one or two places set the pace</b>. If you follow commodities, these names come up every month.' },
+				{ explore: 'cases_worldcom', start: { which: 'Escondida' } },
+				{ text: 'When one of them has a strike, a drought, a flood or a new government, the price moves the same day.' },
+			], check: { ask: 'Why is Bayan Obo hard to compete with on rare earths?', choices: [['They come along with iron, so part of the cost is already paid', true, 'And the refining is close by.'], ['It’s the only place that has them', false, 'They’re in many places.'], ['It’s in the ocean', false, 'It’s in Inner Mongolia.']] }, practice: ['cases-worldcom'], tool: 'cases' },
+			{ id: 'shocks', title: 'Price shocks', about: 'Eleven times the market broke', parts: [
+				{ text: 'Shocks look different each time, but there are only a few kinds: <b>a supply cut, a corner that fails, a cartel that breaks, or a rush</b> that overshoots.' },
+				{ explore: 'cases_shocks', start: { which: 'Nickel squeeze' } },
+				{ text: 'And they tend to end in one of two ways. High prices bring <b>new supply and new habits</b>. Or somebody <b>runs out of borrowed money</b>.' },
+			], check: { ask: 'What did the 1980 silver and 1985 tin collapses have in common?', choices: [['Someone had been holding the price up with borrowed money', true, 'When the money ran out, so did the price.'], ['Both were caused by floods', false, 'Neither was.'], ['New uses had been found', false, 'It was about buying, not using.']] }, practice: ['cases-shocks'], tool: 'cases' },
+		] },
+		{ title: 'Applications', lessons: [
 			{ id: 'news', title: 'Reading a news release', about: 'What the words mean, and what they hide', parts: [
 				{ text: 'In Canada, mining companies have to follow <b>NI 43-101</b>, and a <b>qualified person</b> has to sign off on the science. The words have exact meanings.' },
 				{ list: ['<b>Inferred, indicated, measured resource:</b> how sure they are that it’s there', '<b>Probable, proven reserve:</b> shown to be worth mining', '<b>PEA, pre-feasibility, feasibility:</b> how carefully the money’s been worked out'] },
@@ -161,6 +462,17 @@ const Lessons = (function () {
 				{ list: ['<b>“In-situ value”</b> or “billions in the ground”', '<b>One great metre</b> inside a long interval. Ask what the rest runs', '<b>“Drilled width”</b> with no true width', '<b>Equivalent grades</b> with no prices or recoveries given', '<b>“Up to”</b> a grade. That’s the single best sample', '<b>“Next to”</b> a famous mine. Rock doesn’t know who’s next door', '<b>A price</b> far above today’s in the study'] },
 				{ text: 'The full technical reports are free on <b>SEDAR+</b>. Go to the drill maps and the metallurgy section before the summary. The <a href="/guides/geochemistry/">Geochemistry Guide</a> has a tool to check drill intercepts.' },
 			], check: { ask: 'A release says “inferred resource of 2 million ounces”. How sure is that?', choices: [['Not very. It’s from widely spaced holes', true, 'Studies aren’t allowed to call it a reserve.'], ['As sure as a reserve', false, 'It’s the least certain kind of resource.'], ['It’s been shown to be worth mining', false, 'That’s a reserve.']] }, practice: ['release'] },
+			{ id: 'choosing', title: 'Choosing what to explore for', about: 'Before you stake anything', parts: [
+				{ text: 'Geologists fall in love with rocks. Investors and buyers don’t. Before picking a commodity, run it past <b>six questions</b>.' },
+				{ explore: 'set_choose', start: { which: 'How big is the market?' } },
+				{ text: 'Then turn it into money, roughly. <b>Value of a tonne of rock × recovery × the share you’re paid</b>, against what it costs to mine and treat. If it’s nowhere near on the back of an envelope, a better study won’t save it.' },
+				{ text: 'How to find a good district is in the <a href="/guides/mineral-systems/">Mineral Systems Guide</a>, and how to pay for the work is in <a href="/guides/mining-finance/">Mining Finance</a>.' },
+			], check: { ask: 'You find a huge deposit of a mineral whose whole world market is $50 million a year. What’s the catch?', choices: [['Your own mine could swamp the market', true, 'Size is no help if there’s nobody to buy it.'], ['None. Huge is good', false, 'Only if someone needs that much.'], ['It must be fake', false, 'It can be real and still not sell.']] }, practice: ['choosing'], tool: 'convert' },
+			{ id: 'glossary', title: 'Terminology', about: 'The main terms, by subject', parts: [
+				{ text: 'Mining, trading and banking each brought their own words, and they get mixed in every news release. A few <b>sound alike and aren’t</b>:' },
+				{ list: ['<b>Resource and reserve:</b> it’s there, and it pays', '<b>Recovery</b> in the mine and in the mill: multiply them', '<b>Cash cost and AISC:</b> neither is the whole cost', '<b>Contract and spot:</b> most of it, and the part in the news', '<b>Tonne and ton:</b> 1,000 kg, and 907', '<b>K₂O and KCl, Li and LCE:</b> check every time'] },
+				{ text: 'The <b>Glossary</b> tool has them all, and you can search it.' },
+			], check: { ask: 'A mine digs 90% of its ore, and the mill recovers 85% of the metal. How much of the metal in the ground is sold?', choices: [['About 77%', true, '0.90 × 0.85.'], ['85%', false, 'Some ore was left behind as well.'], ['5%', false, 'Multiply them. Don’t subtract.']] }, practice: ['glossary'], tool: 'terms' },
 		] },
 	];
 	const LIST = PARTS.flatMap(({ lessons }) => lessons);
