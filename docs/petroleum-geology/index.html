@@ -1,15 +1,15 @@
 <!DOCTYPE html>
 <!--
 	Petroleum Geology Guide: raiwet.ca/guides/petroleum-geology/
-	Learn how oil and gas form, move and get caught, what a well-site geologist does, and work
-	things out: oil in place, API gravity, mud weight, steering, decline and more.
+	Learn how oil and gas form, move and get trapped, how pools are found and produced, and work
+	things out: source rocks, seals, oil in place, fluid contacts, net pay, risk, decline and more.
 
 	Everything happens on your device. Nothing is sent unless you connect a Google Sheet, and the
 	Content-Security-Policy below only lets the page reach that. Lessons done, scores and what's typed
 	in are kept on this device. Lessons done and scores go to the Sheet, and nothing that's typed
 	(progress.js).
 
-	The facts are in plays.js, and the sums in reservoir.js. Drawing rock (rocks.js) is shared by the guides. The drawings are in figures.js, the lessons in lessons.js (and what you
+	The facts are in plays.js, facts.js and places.js, and the sums in reservoir.js and sums.js. Drawing rock (rocks.js) is shared by the guides. The drawings are in figures.js, the lessons in lessons.js (and what you
 	play with in them in explorers.js), the problems in practice.js, and the tools in app.js. The
 	lessons, practice and tabs work the same way in every guide: that's the shared learn.js and
 	learn-parts.js.
@@ -20,14 +20,14 @@
 		<meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; worker-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; form-action 'none'; base-uri 'none'">
 		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 		<title>Petroleum Geology Guide</title>
-		<meta name="description" content="How oil and gas form, move and get caught, and what a well-site geologist does: shows, logs, pressure and steering a horizontal. With tools for the sums.">
+		<meta name="description" content="How oil and gas form, move and get trapped, how pools are found, sized and produced, and what’s under Saskatchewan. With real fields, and tools from source rock tests to netbacks.">
 		<!-- How the link looks when shared (Teams, Outlook, Messages, LinkedIn…) -->
 		<meta property="og:type" content="website">
 		<meta property="og:site_name" content="Michael Raiwet">
 		<meta property="og:locale" content="en_CA">
 		<meta property="og:url" content="https://raiwet.ca/guides/petroleum-geology/">
 		<meta property="og:title" content="Petroleum Geology Guide">
-		<meta property="og:description" content="How oil and gas form, move and get caught, and what a well-site geologist does: shows, logs, pressure and steering a horizontal. With tools for the sums.">
+		<meta property="og:description" content="How oil and gas form, move and get trapped, how pools are found, sized and produced, and what’s under Saskatchewan. With real fields, and tools from source rock tests to netbacks.">
 		<meta property="og:image" content="https://raiwet.ca/guides/petroleum-geology/assets/png/share.png">
 		<meta property="og:image:width" content="1200">
 		<meta property="og:image:height" content="630">
@@ -104,14 +104,15 @@
 					</section>
 					<section class="part">
 						<h3>Units</h3>
-						<p>Everything is metric: metres, kPa, m³ and kg/m³. The Volumes and API tools give barrels too. A cubic metre is 6.29 barrels.</p>
+						<p>Nearly everything is metric: metres, kPa, m³ and kg/m³. Money’s in dollars a barrel, as it’s usually quoted. A cubic metre is 6.29 barrels.</p>
 						<p><b>MD</b> is measured depth, along the hole. <b>TVD</b> is true vertical depth, straight down.</p>
 					</section>
 					<section class="part">
 						<h3>Goes with</h3>
 						<ul>
+						<li><a href="/guides/well-site/">Well-Site Guide</a>: doing the job on a well, from samples to the final report</li>
 						<li><a href="/guides/geophysics/">Geophysics Guide</a>: reading logs, and working out porosity, water and lag. Its Well logs tool does Archie’s rule.</li>
-						<li><a href="/guides/sedimentary/">Sedimentary Guide</a>: how the reservoir rock was laid down</li>
+						<li><a href="/guides/sedimentary/">Sedimentary Guide</a>: how the reservoir rock was deposited</li>
 						<li><a href="/guides/sequence-stratigraphy/">Sequence Stratigraphy Guide</a>: where to look for it</li>
 						<li><a href="/guides/geology/">Geology Guide</a>: every layer under southern Saskatchewan</li>
 						</ul>
@@ -119,12 +120,13 @@
 					<section class="part">
 						<h3>How sure it is</h3>
 						<p>The rules for filing cuttings, core and logs were looked up in December 2026, in the province’s Directive PNG013 (June 2026). <b>Changes were being proposed then, and could take effect in early 2027.</b> Read the directive itself before you rely on it.</p>
-						<p>Saskatchewan’s production numbers were looked up too, and carry their year. The rest is standard textbook geology, written from general knowledge and not looked up one by one.</p>
+						<p>Production, reserves, land sales and well counts were looked up too, and carry their year. The rest is standard textbook geology and the stories of well-known fields, written from general knowledge and not looked up one by one.</p>
+						<p>Many drawings are sketches of an idea, and not data from a real pool.</p>
 					</section>
 					<section class="part">
 						<h3>What it can’t do</h3>
 						<p>The tools are for learning and quick checks. <b>Don’t set a mud weight or make a well-control decision with them.</b> That belongs to the drilling supervisor, with the rig’s own numbers.</p>
-						<p>The oil-in-place tool gives a rough size, not a reserve. Reserves in Canada are worked out by qualified evaluators, by set rules.</p>
+						<p><b>Nothing here is advice on what to drill or invest in.</b> The oil-in-place tool gives a rough size, not a reserve. Reserves in Canada are worked out by qualified evaluators, by set rules.</p>
 					</section>
 					<section class="part">
 						<h3>Privacy</h3>
@@ -136,9 +138,15 @@
 		</main>
 		<script src="/projects/assets/js/2026-12-23/learn-parts.js"></script>  <!-- what the drawings, problems and tools share with other guides -->
 		<script src="../assets/js/rocks.js"></script>  <!-- drawing rock and beds, shared by the guides -->
+		<script src="../assets/js/amounts.js"></script>  <!-- shared by the guides -->
+		<script src="../assets/js/cases.js"></script>  <!-- real places, shared by the guides -->
 		<script src="assets/js/reservoir.js"></script>
 		<script src="assets/js/plays.js"></script>
+		<script src="assets/js/sums.js"></script>
+		<script src="assets/js/facts.js"></script>
+		<script src="assets/js/places.js"></script>
 		<script src="assets/js/figures.js"></script>
+		<script src="assets/js/questions.js"></script>
 		<script src="assets/js/practice.js"></script>
 		<script src="assets/js/explorers.js"></script>
 		<script src="assets/js/lessons.js"></script>

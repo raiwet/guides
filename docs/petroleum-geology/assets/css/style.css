@@ -9,4 +9,9 @@
 .log-name { stroke: rgb(255 255 255 / 0.8); stroke-width: 3.5; paint-order: stroke; }
 .figure .zone { stroke: var(--rock-ink); stroke-width: 1.4; }
 
+.gas-solid { fill: #e2705c; } .oil-pale { fill: #35261a; opacity: 0.42; } .oil-area { fill: color-mix(in srgb, var(--second) 34%, transparent); }
+.steam { fill: #fbe9dd; stroke: #c2452d; stroke-width: 1.6; } .sky { fill: #e9f1f6; } .crack { stroke: #c62828; stroke-width: 2.6; }
+.well { stroke: #17120c; stroke-width: 4; } .ink-dark { stroke: var(--ink); } .thin { stroke-width: 1.5; }
+.halo { stroke: #f4f1e8; stroke-opacity: 0.8; stroke-width: 3; paint-order: stroke; }  /* words on top of rock */
+
 }

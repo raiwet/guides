@@ -5,7 +5,7 @@ const Plays = (function () {
 		fault: ['Fault', 'a fault', 'A break has slid shale up against the end of the sand. It works only if the break itself doesn’t leak.'],
 		pinch: ['Pinch-out', 'a pinch-out', 'The sand thins to nothing as you go up. There’s no bend at all, so seismic can miss it. The <b>Viking</b> has traps like this.'],
 		reef: ['Reef', 'a reef', 'An old reef full of holes, buried in shale. <b>Leduc No. 1</b>, which started Alberta’s oil boom in 1947, hit one.'],
-		gap: ['Unconformity', 'an unconformity', 'Tilted beds were worn off flat, then covered by something tight. This is how the oil at <b>Weyburn, Steelman and Midale</b> is held, under the Watrous red beds.'],
+		gap: ['Unconformity', 'an unconformity', 'Tilted beds were eroded flat, then covered by something tight. This is how the oil at <b>Weyburn, Steelman and Midale</b> is held, under the Watrous red beds.'],
 		salt: ['Salt', 'a salt dome', 'Salt is light and soft, so it pushes up and drags the beds with it. Oil collects against its sides. Common in the Gulf of Mexico.'],
 	};
 
@@ -22,9 +22,9 @@ const Plays = (function () {
 	// Saskatchewan's oil, by where it is
 	const FIELDS = [
 		{ id: 'heavy', name: 'Lloydminster', rock: 'Mannville sands', where: 'West, near Alberta', oil: 'Heavy, about 11 to 18° API', trap: 'River and shore sands', how: 'Cold, with its sand, or with steam. Lately, wells with many legs', note: 'Shallow, soft sand, and oil as thick as molasses. It’s over half of what the province makes.' },
-		{ id: 'viking', name: 'Kindersley', rock: 'Viking sand', where: 'West', oil: 'Light, about 36° API', trap: 'Thin sands that pinch out', how: 'Short horizontals, fracked', note: 'Shallow, at about 700 m, so wells are quick and cheap. A rig can drill one in a day or two.' },
+		{ id: 'viking', name: 'Kindersley', rock: 'Viking sand', where: 'West', oil: 'Light, about 36° API', trap: 'Thin sands that pinch out', how: 'Short horizontals, fracked', note: 'Shallow, at about 700 m, so wells are quick and cheap. A rig can drill one in a few days.' },
 		{ id: 'shaunavon', name: 'Swift Current', rock: 'Shaunavon limestone and sand', where: 'Southwest', oil: 'Medium, about 22 to 25° API', trap: 'Changes in the rock', how: 'Water floods and horizontals', note: 'Jurassic. The lower part is tight, and only took off once wells went sideways.' },
-		{ id: 'madison', name: 'Weyburn and Midale', rock: 'Midale and Frobisher beds, Mississippian', where: 'Southeast', oil: 'Medium to light, about 25 to 35° API', trap: 'Worn-off beds under the Watrous', how: 'Water, then carbon dioxide since 2000', note: 'Limestone and dolomite with anhydrite. Weyburn has stored tens of millions of tonnes of carbon dioxide while pushing out more oil.' },
+		{ id: 'madison', name: 'Weyburn and Midale', rock: 'Midale and Frobisher beds, Mississippian', where: 'Southeast', oil: 'Medium to light, about 25 to 35° API', trap: 'Eroded beds under the Watrous', how: 'Water, then carbon dioxide since 2000', note: 'Limestone and dolomite with anhydrite. Weyburn has stored tens of millions of tonnes of carbon dioxide while pushing out more oil.' },
 		{ id: 'bakken', name: 'Bakken and Torquay', rock: 'Bakken and Three Forks (Torquay)', where: 'Southeast, near Estevan', oil: 'Light, about 40° API', trap: 'The rock is so tight that the oil can’t leave', how: 'Long horizontals, fracked in many stages', note: 'The middle Bakken is only a few metres thick. Staying in it is the whole job.' },
 	];
 
