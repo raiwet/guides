@@ -4,7 +4,7 @@ For geologists who want to map where a deposit is most likely, or to judge a map
 
 - **Learn:** short lessons, each with a question at the end, and most with something to play with
 - **Practice:** a new problem every time, with wrong answers that come from real mistakes
-- **Tools:** choose a method, teach a model on a pasted table, curves from scores, hits and false alarms, the best cut-off for a clue, an independence test, fuzzy overlay, turning a score into a chance, weights from pairs, belief from counts, Saskatchewan's ratings, a checklist for any map, free data, notable places and the glossary
+- **Tools:** choose a method, teach a model on a pasted table, curves from scores, hits and false alarms, the best cut-off for a clue, an independence test, fuzzy overlay, turning a score into a chance, weights from pairs (AHP), evidential belief, Saskatchewan's ratings, a checklist for any map, free data, notable places and the glossary
 
 Live at **[raiwet.ca/guides/prospectivity](https://raiwet.ca/guides/prospectivity/)**.
 

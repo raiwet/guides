@@ -16,22 +16,23 @@ const Lessons = (function () {
 				{ list: ['A <b>feature</b> is something it’s told about each sample: one column of your table', 'A <b>label</b> is the answer that goes with it', '<b>Training</b> is working out the rule, and <b>prediction</b> is using it on something new'] },
 				{ text: 'The models here are real, and they learn on your phone as you move the sliders. Their data’s made up, so that we know the right answers.' },
 			], check: { ask: 'Which of these calls for machine learning?', choices: [['Telling rock types apart in core photos', true, 'You can do it by eye, but you can’t write down how.'], ['Turning feet into metres', false, 'There’s an exact rule. Use it.'], ['Adding up a drilling invoice', false, 'That’s arithmetic.'], ['Looking up a hole’s collar', false, 'That’s a database.']] }, practice: ['glossary', 'kinds'], tool: 'terms' },
-			{ id: 'kinds', title: 'Ways of learning', about: 'With answers, without them, and in between', parts: [
+			{ id: 'kinds', title: 'Supervised and unsupervised learning', about: 'With answers, without them, and in between', parts: [
 				{ text: 'Algorithms are sorted first by <b>what you can give them</b>. If you have answers, it’s supervised. If you don’t, it’s unsupervised. There are a few in between.' },
 				{ explore: 'set_kinds', start: { which: 'Supervised' } },
 				{ text: 'Most working models in geology are supervised, and <b>labels are nearly always the bottleneck</b>. Someone had to log that core.' },
 			], check: { ask: 'You have 2,000 rock analyses, and no rock names. What can you do?', choices: [['Look for groups, then say what each one is', true, 'That’s unsupervised learning.'], ['Teach a random forest to name them', false, 'It has no names to learn from.'], ['Nothing, without labels', false, 'There’s structure in there to find.'], ['Reinforcement learning', false, 'That needs something to try, and a score.']] }, practice: ['kinds', 'glossary'], tool: 'choose' },
-			{ id: 'tasks', title: 'Framing the question', about: 'Which kind, how much, or what’s odd?', parts: [
+			{ id: 'tasks', title: 'Classification and regression', about: 'Which kind, how much, or what’s odd?', parts: [
 				{ text: 'The same data can answer different questions, and each needs its own kind of algorithm and its own kind of score.' },
 				{ explore: 'set_tasks', start: { which: 'Which kind?' } },
+				{ text: 'In classification, each kind’s called a <b>class</b>. This guide mostly says “kind”.' },
 				{ list: ['<b>Say who will act on it.</b> “Pick which 40 m of each hole to sample” beats “understand the alteration”', '<b>Say what a mistake costs.</b> Missing ore is worse than sampling waste', '<b>Check it’s known when you need it.</b> A model that needs lab results can’t tell you what to send to the lab'] },
 			], check: { ask: 'You want to predict uranium grade from a gamma probe. What kind of question is it?', choices: [['Regression, since the answer’s a number', true, 'You’d score it in the same units as the grade.'], ['Classification', false, 'It would be if you only asked “ore or waste?”.'], ['Clustering', false, 'You have a right answer to aim for.'], ['Anomaly detection', false, 'You aren’t asking what’s strange.']] }, practice: ['kinds', 'errors'], tool: 'choose' },
-			{ id: 'work', title: 'The work, start to finish', about: 'Where the time really goes', parts: [
+			{ id: 'work', title: 'The machine learning workflow', about: 'From a question to a model in use', parts: [
 				{ explore: 'work', start: { what: 'ask' } },
 				{ text: 'The algorithm’s one step of eight. <b>Most of the time goes into gathering and cleaning,</b> and that’s where most of the gain is too.' },
 				{ text: 'Steps 4 and 5 are the ones people skip. Skip the first, and you can’t trust your score. Skip the second, and you won’t know whether the score’s any good.' },
 			], check: { ask: 'When should you set aside your test data?', choices: [['Before cleaning, filling blanks or choosing columns', true, 'Anything you do after seeing it leaks a little.'], ['After choosing the best model', false, 'Then you’ve already used it to choose.'], ['Only if you have a lot', false, 'With little data it matters more.'], ['At the end', false, 'By then the model’s seen it.']] }, practice: ['testing', 'kinds'], tool: 'critic' },
-			{ id: 'descent', title: 'How a model learns', about: 'Loss, and rolling downhill', parts: [
+			{ id: 'descent', title: 'Loss and gradient descent', about: 'How a model learns', parts: [
 				{ text: 'To learn, it needs one number that says <b>how wrong it is</b>. That’s the <b>loss</b>. For numbers, it’s often the average squared miss. For kinds, it’s a penalty that grows fast when the model’s sure and wrong.' },
 				{ text: 'Then it changes its weights to bring the loss down. Think of a hillside in fog: feel which way is down, and take a step. That’s <b>gradient descent</b>.' },
 				{ explore: 'downhill', start: { rate: 0.15, start: 2 } },
@@ -134,7 +135,7 @@ const Lessons = (function () {
 				card('tree'),
 				{ text: 'By itself, a tree’s a good way to explain something. For accuracy, use many: that’s the next few lessons.' },
 			], check: { ask: 'The edge between two rock types runs at a slant across two columns. What does a tree do?', choices: [['Builds it from many small steps', true, 'Each question’s about one column. A ratio of the two would make it one question.'], ['Draws the slant in one question', false, 'It can’t mix two columns in one question.'], ['Gives up', false, 'It gets close, with enough steps.'], ['Turns the columns', false, 'You can do that, but it won’t.']] }, practice: ['trees', 'gini'], tool: 'compare' },
-			{ id: 'purity', title: 'Choosing the question', about: 'Gini impurity and entropy', parts: [
+			{ id: 'purity', title: 'Gini impurity and entropy', about: 'How a tree chooses its question', parts: [
 				{ text: 'At each step, the tree tries every column and every cut-off. It needs a way to say which question sorts best. So it measures <b>how mixed</b> each side is.' },
 				{ explore: 'purity', start: { left: 16, right: 3 } },
 				{ list: ['<b>Gini impurity:</b> pick two samples at random from the group. It’s the chance that they differ in kind. Pure is 0, and half and half is 0.5', '<b>Entropy:</b> the same idea, in bits. Pure is 0, and half and half is 1', 'For numbers, it uses the <b>spread</b> on each side'] },
@@ -196,20 +197,20 @@ const Lessons = (function () {
 			], check: { ask: 'Which three would make the best team?', choices: [['A forest, a support vector machine and logistic regression', true, 'They see the data in different ways.'], ['Three random forests', false, 'That’s just one bigger forest.'], ['One good model and two useless ones', false, 'The useless ones drag it down.'], ['Three copies of the best one', false, 'Copies agree on every mistake.']] }, practice: ['ensembles', 'boosting'], tool: 'compare' },
 		] },
 		{ title: 'Neural networks', lessons: [
-			{ id: 'node', title: 'One neuron', about: 'A weighted sum, and a bend', parts: [
+			{ id: 'node', title: 'Neurons and activation functions', about: 'A weighted sum, and a bend', parts: [
 				{ text: 'Strip away the talk of brains, and a <b>neuron</b> is simple. Multiply each input by a weight, add them up with a constant, and pass the total through a bend.' },
 				{ explore: 'node', start: { a: 1, b: -0.5 } },
 				{ text: 'The bend’s called an <b>activation function</b>. Without it, stacking layers would gain nothing, because a sum of sums is just another sum.' },
 				{ explore: 'set_bends', start: { which: 'ReLU' } },
 			], check: { ask: 'What if every node had no bend at all?', choices: [['The whole network would be one linear model', true, 'However many layers it had.'], ['It would learn faster and better', false, 'It could only draw straight edges.'], ['It would overfit', false, 'It would be far too stiff for that.'], ['Nothing would change', false, 'The bends are what let it curve.']] }, practice: ['nets', 'weights'], tool: 'terms' },
-			{ id: 'network', title: 'Networks of layers', about: 'Bends built from bends', parts: [
+			{ id: 'network', title: 'Neural networks', about: 'Bends built from bends', parts: [
 				{ text: 'Put a row of neurons side by side. Each draws its own straight edge. The next one adds those up, and straight edges <b>become corners and curves</b>. Add another row, and curves become more complicated shapes.' },
 				{ explore: 'try_network', start: { pattern: 'ring', nodes: 5, turns: '1500' } },
 				{ text: 'It learns by gradient descent. After each guess, the mistake’s passed <b>backwards</b> through the layers to see how much each weight added to it, and every weight’s nudged. That’s <b>backpropagation</b>.' },
 				card('network'),
 				{ text: '<b>On an ordinary table, a forest or boosting usually does as well or better,</b> with far less fuss. Networks come into their own on pictures, sound and language.' },
 			], check: { ask: 'Why does a network start with random weights, and not zeros?', choices: [['From zeros, every node would learn the same thing', true, 'They need to start out different to end up different.'], ['Zeros can’t be stored', false, 'They can.'], ['Random is closer to the answer', false, 'It’s no closer. It’s only different for each node.'], ['It’s a habit', false, 'It wouldn’t work without it.']] }, practice: ['nets', 'weights'], tool: 'compare' },
-			{ id: 'train_net', title: 'Teaching a network', about: 'Epochs, batches and dropout', parts: [
+			{ id: 'train_net', title: 'Training a network', about: 'Epochs, batches and dropout', parts: [
 				{ list: ['A <b>batch</b> is a handful of examples, used for one step', 'An <b>epoch</b> is one trip through all of them. There may be dozens or hundreds', 'The <b>optimizer</b> decides how big a step each weight takes. <b>Adam</b> is the usual one'] },
 				{ explore: 'layers', start: { wide: 16, deep: 2, columns: 8 } },
 				{ text: 'With that many weights, it can memorize almost anything. So people hold it back:' },
@@ -230,7 +231,7 @@ const Lessons = (function () {
 				{ text: 'With this, <b>a few hundred labelled photos can be enough</b>. It’s how nearly all core photo and thin section models are made.' },
 				{ text: 'Your pictures still have to be split by <b>hole or by slide</b>. Two photos of the same box belong on the same side.' },
 			], check: { ask: 'You have 400 labelled thin section photos. How do you start?', choices: [['Take a taught network, and teach only its last layer', true, 'It already knows edges and textures.'], ['Design a network from nothing', false, '400 is far too few for that.'], ['Take 100,000 more photos', false, 'Try what you have first.'], ['Use linear regression on the pixels', false, 'It can’t tell where anything is.']] }, practice: ['pictures', 'nets'], tool: 'choose' },
-			{ id: 'sequences', title: 'Sequences', about: 'When order matters', parts: [
+			{ id: 'sequences', title: 'Sequence models', about: 'When order matters', parts: [
 				{ text: 'Logs, seismograms and production records come in order, and what came before matters. A metre of clean sand means one thing above a flooding surface, and another in a channel.' },
 				{ list: ['<b>Give it neighbours:</b> add columns for the metre above and below, or a running average. With a forest, this alone often does the job', '<b>Recurrent networks</b> read one step at a time, and carry a memory. The <b>LSTM</b> can choose what to keep and what to forget', '<b>One-dimensional convolutions</b> slide a filter along the log. They’re simple, fast, and often the best of these', '<b>Transformers</b> look at the whole thing at once. That’s the next lesson'] },
 				card('recurrent'),
@@ -250,7 +251,7 @@ const Lessons = (function () {
 				{ text: 'It can also turn a rock description into a list of numbers, an <b>embedding</b>, where similar descriptions land close together. Those make good columns for a forest.' },
 				{ text: 'Before you paste anything in, ask whose data it is, and where it goes.' },
 			], check: { ask: 'A language model gives you a reference that would settle an argument. What next?', choices: [['Find it, and read the part that matters', true, 'It may not exist, or may say something else.'], ['Cite it', false, 'Made-up references look exactly like real ones.'], ['Ask it if it’s sure', false, 'It’ll often say yes.'], ['Never use one again', false, 'It’s useful, with checking.']] }, practice: ['words', 'jobs'], tool: 'critic' },
-			{ id: 'generate', title: 'Autoencoders and generators', about: 'Squeezing, rebuilding and making things up', parts: [
+			{ id: 'generate', title: 'Autoencoders and generative models', about: 'Squeezing, rebuilding and making things up', parts: [
 				{ text: 'Make a network squeeze its input through a <b>narrow middle</b>, and rebuild it at the other end. It can’t pass everything through, so it learns what matters. That’s an <b>autoencoder</b>.' },
 				{ list: ['The narrow middle is a <b>short summary</b>, like principal components that can bend', 'What it <b>rebuilds badly is odd</b>. Teach it on ordinary spectra, and strange ones stand out', 'It can take noise out of seismic, or fill in a missing trace'] },
 				{ text: 'Go further, and you can make <b>new</b> pictures. The image makers you’ve seen use <b>diffusion</b>: they learn to take noise away a little at a time, then start from pure noise. Geologists have used generators to make many possible channel patterns that all fit the wells.' },
@@ -258,7 +259,7 @@ const Lessons = (function () {
 				card('autoencoder'),
 			], check: { ask: 'An autoencoder, taught on barren core, rebuilds one box very badly. What does that mean?', choices: [['That box is unlike what it was taught on', true, 'It could be ore. It could also be a wet box, or bad light.'], ['It’s ore', false, 'Odd isn’t the same as ore.'], ['The network’s broken', false, 'This is just what you want from it.'], ['The box is ordinary', false, 'Those are rebuilt well.']] }, practice: ['words', 'oddness'], tool: 'lookup' },
 		] },
-		{ title: 'Without labels', lessons: [
+		{ title: 'Unsupervised learning', lessons: [
 			{ id: 'kmeans', title: 'k-means', about: 'Move the centres until they settle', parts: [
 				{ text: 'Put down <b>k centres</b>. Give each sample to the nearest one. Move each centre to the middle of its samples. Repeat until nothing changes. That’s all of it.' },
 				{ explore: 'try_groups', start: { crowd: 'rounds', count: 3 } },
@@ -307,7 +308,7 @@ const Lessons = (function () {
 				{ text: 'It’s from 1982, and there are newer ways to do most of this. It’s still one of the easiest to look at.' },
 				card('organize'),
 			], check: { ask: 'Two logs are strongly coloured in the same corner of the map. What does it suggest?', choices: [['They’re high together, in the same kind of rock', true, 'The corner holds one kind of sample.'], ['They measure the same thing', false, 'They go together here. It may differ elsewhere.'], ['The map’s wrong', false, 'It’s just what the map’s for.'], ['Those metres are close in depth', false, 'The grid’s arranged by likeness, and not by place.']] }, practice: ['reduce', 'groups_when'], tool: 'lookup' },
-			{ id: 'odd', title: 'Finding odd ones out', about: 'Isolation forests, and distance', parts: [
+			{ id: 'odd', title: 'Anomaly detection', about: 'Isolation forests, and distance', parts: [
 				{ text: 'Cut a cloud of samples at random, again and again. One in the thick of it takes many cuts to separate. <b>One off by itself is alone after a few.</b> That’s an <b>isolation forest</b>.' },
 				{ explore: 'odd', start: { cut: 0.6 } },
 				{ text: 'The two planted ones are the point of this. A cut-off on one element at a time would pass them both. Together, they’re strange: high in one, and low in the other, where the two should agree.' },
@@ -316,38 +317,38 @@ const Lessons = (function () {
 			], check: { ask: 'Your isolation forest flags 12 of 600 till samples. What do you do first?', choices: [['Check them for typos and lab problems', true, 'Most oddities start there. Then look at where they are.'], ['Stake them', false, 'Odd isn’t the same as good.'], ['Delete them', false, 'They may be just what you’re after.'], ['Lower the cut until there are 100', false, 'You choose how many to flag. That isn’t a finding.']] }, practice: ['oddness', 'groups_when'], tool: 'lookup' },
 		] },
 		{ title: 'Preparing and testing', lessons: [
-			{ id: 'prepare', title: 'Getting the table ready', about: 'Blanks, names, tails and new columns', parts: [
+			{ id: 'prepare', title: 'Preparing the data', about: 'Blanks, names, tails and new columns', parts: [
 				{ list: ['<b>Blanks:</b> fill them with the middle value <b>and</b> add a column that says you did, or use a model that takes them. “Below detection” isn’t blank: it’s low', '<b>Names:</b> one yes-or-no column for each. Numbering them 1 to 9 tells the model that 9 is more than 1', '<b>Long tails:</b> logs, for most trace elements', '<b>Scale:</b> for anything that goes by distance, or has a penalty'] },
 				{ heading: 'Better columns' },
 				{ text: 'The surest way to a better model is usually <b>a better column</b>. You know things that the model doesn’t: that K/Al shows alteration, that distance above a contact matters, that a ratio cancels out dilution. Put that in, and even a simple model does well.' },
 				{ text: 'Work out every average and spread <b>from the training rows only</b>. In scikit-learn, a <b>Pipeline</b> does that for you, and it’s worth learning on the first day.' },
 			], check: { ask: 'You fill blanks with the column’s average, then split into training and test. What’s wrong?', choices: [['The test rows helped to set the average', true, 'It’s a small leak, and an easy one to avoid.'], ['Nothing', false, 'It’s often small, but it’s still a leak.'], ['Averages can’t be used', false, 'They can. Take them from the training rows.'], ['Blanks should be zero', false, 'Zero is a claim that it was measured and there was none.']] }, practice: ['prepare', 'testing'], tool: 'train' },
-			{ id: 'split', title: 'Splitting the data', about: 'Whole holes, not metres', parts: [
+			{ id: 'split', title: 'Training, validation and test sets', about: 'Whole holes, not metres', parts: [
 				{ text: 'The aim’s simple: <b>test the way you’ll use it</b>. If it’s for new wells, test it on whole wells that it hasn’t seen.' },
 				{ explore: 'near_copy', start: { how: 'random', kind: 'neighbours' } },
 				{ list: ['<b>Training:</b> what it learns from', '<b>Validation:</b> what you tune with', '<b>Test:</b> what you score once, at the end', '<b>Cross-validation:</b> with little data, take turns. Split it into five, test on each fifth, and average'] },
 				{ text: 'For anything with places, holes or time in it, keep what belongs together on one side: by <b>hole</b>, by <b>area</b>, or with the <b>past</b> on one side and the future on the other. In scikit-learn, that’s GroupKFold.' },
 			], check: { ask: 'You have 40 holes with 8,000 metres logged. How many separate examples is that, for testing on new holes?', choices: [['About 40', true, 'Metres in one hole aren’t separate. Say 40 when someone asks how much data you have.'], ['8,000', false, 'Neighbouring metres are near copies.'], ['1', false, 'Holes are fairly separate from each other.'], ['320,000', false, 'You multiplied them.']] }, practice: ['testing', 'leaks'], tool: 'train' },
-			{ id: 'scores', title: 'Scores for kinds', about: 'Precision, recall, F1 and AUC', parts: [
+			{ id: 'scores', title: 'Classification metrics', about: 'Precision, recall, F1 and AUC', parts: [
 				{ text: 'Count what each metre was, against what it was called. That’s a <b>confusion matrix</b>, and it’s worth more than any single score.' },
 				{ explore: 'counted', start: { kind: 'forest' } },
 				{ list: ['<b>Recall:</b> of the real limestone, how much did it catch?', '<b>Precision:</b> when it said limestone, how often was it?', '<b>F1:</b> the two in one number, pulled toward the worse', '<b>Macro average:</b> every rock counts the same. The <b>weighted</b> one hides the rare rocks', '<b>AUC:</b> the chance that a random yes scores higher than a random no. 0.5 is luck'] },
 				{ text: '<b>Accuracy misleads when one kind is common.</b> If 88% of your core’s shale, saying “shale” every time gets 88%. Always give that number beside yours.' },
 				{ text: 'And choose by what a mistake costs. Missing kimberlite is worse than a false alarm, so ask for high recall.' },
 			], check: { ask: 'It called 50 metres limestone, and 40 of them were. There were 80 metres of limestone. What are the precision and recall?', choices: [['Precision 80%, recall 50%', true, '40 of 50, and 40 of 80.'], ['Precision 50%, recall 80%', false, 'You have them the wrong way around.'], ['Both 80%', false, 'Recall is out of the real ones: 40 of 80.'], ['Precision 62%, recall 50%', false, 'Precision is out of what it called limestone: 40 of 50.']] }, practice: ['counts', 'testing'], tool: 'report' },
-			{ id: 'errors', title: 'Scores for numbers', about: 'MAE, RMSE and R²', parts: [
+			{ id: 'errors', title: 'Regression metrics', about: 'MAE, RMSE and R²', parts: [
 				{ text: 'For a number, ask how far off it is, <b>in units that you understand</b>.' },
 				{ explore: 'missed', start: { kind: 'forest' } },
 				{ list: ['<b>MAE:</b> the average miss. The easiest to explain', '<b>RMSE:</b> squares the misses first, so big ones count for more. It’s never smaller than the MAE', '<b>R²:</b> the share of the variation explained. 0 is no better than the average, and <b>it can go below 0</b>', '<b>Bias:</b> is it high or low on average? A bias in density moves every tonne in the resource'] },
 				{ text: 'Always plot predicted against measured. Forests and boosting <b>pull toward the middle</b>: the highs come out too low, and the lows too high. For grade, that’s the end that pays. It’s called <b>smoothing</b>, and kriging does it too.' },
 			], check: { ask: 'RMSE is 0.9 and MAE is 0.3. What does that gap tell you?', choices: [['Most misses are small, but a few are very big', true, 'Find those few. They’re often bad data.'], ['One of them is wrong', false, 'RMSE is always the bigger one.'], ['It’s overfitting', false, 'You can’t tell from this.'], ['It’s biased', false, 'It says nothing about high or low.']] }, practice: ['errors', 'testing'], tool: 'errors' },
-			{ id: 'tuning', title: 'Tuning', about: 'Choosing the settings, honestly', parts: [
+			{ id: 'tuning', title: 'Hyperparameter tuning', about: 'Choosing the settings, honestly', parts: [
 				{ list: ['<b>Grid search:</b> try every combination on a list. Simple and slow', '<b>Random search:</b> try random combinations. It’s usually better for the same time, because most settings hardly matter and it doesn’t waste tries on them', '<b>Bayesian search:</b> use what you’ve learned to choose the next try. A Gaussian process often runs it'] },
 				{ text: 'Score each try by cross-validation, with holes kept together. Then score the winner <b>once</b>, on data that had no part in choosing.' },
 				{ text: 'Here’s why. Try 200 settings that are all equally good, and the best will still look better than the rest, <b>by luck</b>. The more you try, the luckier the winner looks. Its real score’s always a bit lower.' },
 				{ text: 'And keep it in proportion. Tuning a forest might gain a point. <b>Fixing the labels might gain ten.</b>' },
 			], check: { ask: 'You tried 300 settings, and the best scored 91% in cross-validation. What’s a fair guess for new data?', choices: [['Somewhat under 91%', true, 'Some of that 91 is luck in having been picked.'], ['91%', false, 'It’s the best of 300, so it’s flattered.'], ['Over 91%', false, 'There’s no reason to expect that.'], ['50%', false, 'It’s flattered, and not worthless.']] }, practice: ['fit', 'testing'], tool: 'compare' },
-			{ id: 'balance', title: 'Rare kinds', about: 'When one answer is nearly always right', parts: [
+			{ id: 'balance', title: 'Class imbalance', about: 'When one answer is nearly always right', parts: [
 				{ text: 'If 1 metre in 200 is ore, a model can say “waste” every time and be 99.5% right. Most algorithms will drift that way, because it’s an easy way to be right.' },
 				{ list: ['<b>Change the score first.</b> Use recall and precision for the rare kind, and stop looking at accuracy', '<b>Weigh the kinds:</b> make a mistake on the rare one cost more. Nearly every program has a setting for it', '<b>Use fewer of the common one:</b> simple, and fast', '<b>Make up more of the rare one:</b> <b>SMOTE</b> invents examples between real ones. Do it only on the training side', '<b>Move the cut-off:</b> say yes at 20%, not at 50%. Often this is all you need'] },
 				{ text: 'If you’ve changed the mix, <b>its chances are no longer real ones</b>. A model taught on half ore thinks the world’s half ore. The Mineral Prospectivity Mapping Guide has a tool that corrects for it.' },
@@ -363,7 +364,7 @@ const Lessons = (function () {
 				{ list: ['<b>Logistic regression</b> is usually close', '<b>Naive Bayes</b> and heavily boosted trees are often <b>too sure</b>', '<b>Forests</b> are often not sure enough: an average of many trees rarely reaches 0 or 1', '<b>Support vector machines</b> don’t give chances at all, only distances from the edge'] },
 				{ text: 'You can fix it. Fit one more small model that turns its scores into honest chances, on held-out data. It won’t change the order, only the numbers. If all you need is a ranking, leave it.' },
 			], check: { ask: 'Two models have the same AUC, and one’s badly calibrated. When does it matter?', choices: [['When you use the number itself, for odds or cost', true, 'For a ranking, both are the same.'], ['Never', false, '“80% likely” has to mean something if you spend money on it.'], ['Always', false, 'Not if you only take the top 20.'], ['When there are many columns', false, 'It isn’t about columns.']] }, practice: ['counts', 'explain'], tool: 'report' },
-			{ id: 'explain', title: 'What it leans on', about: 'Importance and Shapley values', parts: [
+			{ id: 'explain', title: 'Feature importance and SHAP', about: 'What a model leans on', parts: [
 				{ text: 'Shuffle one column so it’s nonsense, and see <b>how much worse</b> the model gets. That’s <b>permutation importance</b>, and it works for any algorithm.' },
 				{ explore: 'leans', start: { kind: 'forest' } },
 				{ list: ['<b>Twins hide each other.</b> If two columns say the same thing, shuffling either hardly hurts. Shuffle them together', 'A forest’s built-in importance favours columns with many different values. Use the shuffled kind instead', '<b>Shapley values</b> (SHAP) split one single answer fairly among the columns: why did it call <i>this</i> metre shale?', '<b>Partial dependence</b> shows how the answer changes as one column goes up'] },
@@ -371,26 +372,26 @@ const Lessons = (function () {
 			], check: { ask: 'Gamma from two runs of the same tool both show low importance. Can you drop both?', choices: [['No. Each may be covering for the other', true, 'Shuffle them together to find out.'], ['Yes, low is low', false, 'Not for twins.'], ['Yes, gamma doesn’t matter', false, 'It probably matters a lot.'], ['Drop everything else', false, 'That doesn’t follow.']] }, practice: ['explain', 'leaks'], tool: 'train' },
 		] },
 		{ title: 'Choosing an algorithm', lessons: [
-			{ id: 'versus', title: 'Side by side', about: 'Ten algorithms, five kinds of data', parts: [
+			{ id: 'versus', title: 'Comparing algorithms', about: 'Ten algorithms, five kinds of data', parts: [
 				{ text: 'Here are ten, each taught on the same 120 samples and scored on 500 new ones. Go through all five arrangements, and guess first.' },
 				{ explore: 'versus', start: { pattern: 'moons' } },
 				{ text: 'No one of them wins everywhere, and that’s been proved: averaged over every possible problem, no algorithm beats any other. It’s called the <b>no free lunch</b> theorem. Luckily, real problems aren’t every possible problem.' },
 				{ text: 'The usual lesson is that <b>several good ones tie</b>. Then choose by something else: how easy it is to explain, to run, and to look after.' },
 			], check: { ask: 'Five algorithms land within 1% of each other. Which do you choose?', choices: [['The one that’s easiest to explain and keep running', true, 'A 1% gap is usually within luck.'], ['The top one, always', false, 'Next time, another would be on top.'], ['The newest', false, 'That’s no reason.'], ['None of them', false, 'Five ways of agreeing is good news.']] }, practice: ['which', 'compare_all'], tool: 'compare' },
-			{ id: 'choose', title: 'Where to start', about: 'Rules of thumb', parts: [
+			{ id: 'choose', title: 'Which algorithm to start with', about: 'Rules of thumb', parts: [
 				{ list: ['<b>A table, under about 50 rows:</b> linear or logistic, with a penalty. Expect any score to be shaky', '<b>A table, 50 to 1,000 rows:</b> a random forest, beside logistic regression. A support vector machine’s worth a try', '<b>A table, over 1,000 rows:</b> gradient boosting, beside a forest', '<b>Pictures:</b> a convolutional network that’s already been taught', '<b>Text:</b> a language model, or naive Bayes on word counts for plain sorting', '<b>A few points in space:</b> kriging, or a Gaussian process', '<b>No labels:</b> components first, then groups'] },
 				{ text: 'There’s a newcomer for small tables. <b>TabPFN</b> is a transformer that was taught on millions of made-up tables, so it can look at yours and answer at once, with no tuning. Its makers reported in <i>Nature</i> in 2025 that it beat tuned boosting on tables of up to 10,000 rows. Later versions take more. Test it against a forest before you believe it, and read its licence before you use it for work.' },
 				{ text: 'Whatever you choose, <b>the examples matter more than the algorithm</b>.' },
 			], check: { ask: 'You have 300 rows and 12 columns of numbers, with a rock name for each. What first?', choices: [['Logistic regression and a random forest, tested by hole', true, 'If they tie, you’re nearly done.'], ['A deep network', false, 'With 300 rows it’ll memorize.'], ['A language model', false, 'It’s a table of numbers.'], ['k-means', false, 'You have labels. Use them.']] }, practice: ['which', 'compare_all'], tool: 'choose' },
 		] },
 		{ title: 'Machine learning in geology', lessons: [
-			{ id: 'jobs', title: 'Where it helps', about: 'Eight jobs worth giving it', parts: [
+			{ id: 'jobs', title: 'Applications in geology', about: 'Eight jobs worth giving it', parts: [
 				{ explore: 'set_jobs', start: { which: 'Fill in a gap' } },
 				{ text: '<b>The best jobs have cheap answers.</b> You can log 500 more metres and see if it was right. You can’t drill 500 more discoveries.' },
 				{ text: 'And give it the dull work. Turning 40 years of paper into a table isn’t glamorous. It’s also where most of the time goes.' },
 				{ text: 'Ranking targets on a map is a subject of its own, with its own traps. The <a href="/guides/prospectivity/">Mineral Prospectivity Mapping Guide</a> covers that.' },
 			], check: { ask: 'Which job suits machine learning best?', choices: [['Predicting density from logs, with 200 measured samples to check against', true, 'There are plenty of answers, and they’re easy to test.'], ['Finding a new kind of deposit nobody’s seen', false, 'There’s nothing to learn from.'], ['Deciding if a company’s a good investment', false, 'That’s mostly about people and money.'], ['Predicting next year’s discovery from 5 known ones', false, 'Five examples aren’t enough to learn from.']] }, practice: ['jobs', 'kinds'], tool: 'choose' },
-			{ id: 'logs', title: 'Naming rock from logs', about: 'What a fair score looks like', parts: [
+			{ id: 'logs', title: 'Lithology from well logs', about: 'What a fair score looks like', parts: [
 				{ text: 'You have core with logs, and a hundred old holes with logs only. Can a model name the rock in those? Often, yes. It’s one of the most useful things here.' },
 				{ explore: 'near_copy', start: { how: 'well', kind: 'forest' } },
 				{ text: 'Set your hopes with this. In a 2016 contest on gas wells in Kansas, scored on wells that nobody had seen, the best of about 40 entries had an <b>F1 of 0.64</b>. In 2020, 148 teams tried North Sea wells. The top five to seven were nearly the same, and some of what they “got wrong” turned out to be mistakes in the answers.' },
@@ -402,13 +403,13 @@ const Lessons = (function () {
 				{ list: ['<b>Even light, a colour card and dry core</b> (or always wet). It learns the lighting if you let it', '<b>Crop out</b> the box, the blocks and the writing. A metre block can give the answer away', '<b>Split by hole,</b> never by picture'] },
 				{ text: 'It’s best as a <b>tireless second look</b>. It’ll do every metre the same way, at three in the morning. It won’t notice something that nobody taught it to look for.' },
 			], check: { ask: 'Your core model works at your site, and fails at another. What’s most likely?', choices: [['It learned your lighting, boxes and rock', true, 'Teach it with some from the other site.'], ['Their rock isn’t rock', false, 'It’s just different from what it’s seen.'], ['Networks only work once', false, 'They work wherever the pictures are alike.'], ['It needs more layers', false, 'It needs more kinds of example.']] }, practice: ['pictures', 'jobs'], tool: 'choose' },
-			{ id: 'cases', title: 'Real examples', about: 'From the Athabasca to the North Sea', parts: [
+			{ id: 'cases', title: 'Case studies', about: 'From the Athabasca to the North Sea', parts: [
 				{ text: 'Ten pieces of real work. For each, look at <b>which algorithm</b>, and at <b>how it was tested</b>.' },
 				{ explore: 'cases_cases', start: { which: 'Athabasca drill holes' } },
 				{ text: 'There’s a pattern. Boosted trees and forests do most of the work on tables, networks do it on waves and pictures, and the labels decide how good either can get.' },
 			], check: { ask: 'In the North Sea contest, the top models nearly tied. What was holding them all back?', choices: [['The labels, and what logs can show', true, 'Everyone had the same ones.'], ['They all used the same algorithm', false, 'They didn’t, and they still tied.'], ['Too little computing', false, 'It wasn’t that kind of problem.'], ['Too few teams', false, 'There were 148.']] }, practice: ['cases-cases', 'jobs'], tool: 'cases' },
 		] },
-		{ title: 'Doing it', lessons: [
+		{ title: 'Building and using models', lessons: [
 			{ id: 'python', title: 'Your first model in Python', about: 'About fifteen lines', parts: [
 				{ text: 'Python’s free, and <b>scikit-learn</b> has nearly everything in this guide. In a notebook (Jupyter, or Google Colab with nothing to install), it goes like this:' },
 				{ list: ['<code>import pandas as pd</code>', '<code>from sklearn.ensemble import RandomForestClassifier</code>', '<code>from sklearn.model_selection import GroupKFold, cross_val_predict</code>', '<code>from sklearn.metrics import classification_report</code>', '<code>logs = pd.read_csv("logs.csv")</code>', '<code>X = logs[["gamma", "density", "neutron"]]</code>', '<code>y = logs["rock"]</code>', '<code>model = RandomForestClassifier(500, random_state=0)</code>', '<code>said = cross_val_predict(model, X, y, groups=logs["hole"], cv=GroupKFold(5))</code>', '<code>print(classification_report(y, said))</code>'] },
@@ -416,13 +417,13 @@ const Lessons = (function () {
 				{ text: 'To try another algorithm, change one line: <code>SVC()</code>, <code>LogisticRegression()</code>, <code>HistGradientBoostingClassifier()</code>. They all work the same way, with <code>fit</code> to learn and <code>predict</code> to use. For the ones that go by distance, put <code>make_pipeline(StandardScaler(), SVC())</code>.' },
 				{ text: 'Confidential logs shouldn’t go to Colab, which runs on someone else’s computer. Install Python on yours for those. If you’d rather not write code, <b>Orange</b> is free, and lets you join the same steps up with a mouse.' },
 			], check: { ask: 'What does groups=logs["hole"] do?', choices: [['Keeps all of a hole’s metres on the same side of the split', true, 'So it’s always tested on holes it hasn’t seen.'], ['Teaches a model for each hole', false, 'There’s one model, taught five times.'], ['Uses the hole’s name as a clue', false, 'It’s only used for splitting. Never give the name to the model.'], ['Sorts the table', false, 'The order doesn’t change.']] }, practice: ['testing', 'prepare'], tool: 'train' },
-			{ id: 'critic', title: 'Judging someone else’s model', about: 'Nine questions for a vendor', parts: [
+			{ id: 'critic', title: 'Evaluating someone else’s model', about: 'Nine questions for a vendor', parts: [
 				{ text: 'You’ll be sold more models than you build. You don’t need to know the mathematics to judge one. You need to ask <b>what it was tested on</b>, and <b>what something simple would score</b>.' },
 				{ list: ['“Which holes was it tested on, and were any of their metres in training?”', '“What do you get by always giving the commonest answer?”', '“Which kinds does it get wrong?”', '“Can we try it on 200 m of ours, that you’ve never seen?”'] },
 				{ text: 'That last one settles most arguments. <b>Keep the answers to yourself until they’ve sent theirs.</b>' },
 				{ text: 'There’s a checklist in Tools, with what a good answer sounds like.' },
 			], check: { ask: 'A vendor says “95% accurate, on 2 million data points”. What’s the best question?', choices: [['How many holes, and were they kept separate?', true, 'Two million metres might be 50 holes.'], ['Which computer?', false, 'It makes no difference.'], ['Can you get it to 99%?', false, 'You don’t know what the 95 means yet.'], ['How many layers?', false, 'It doesn’t tell you if it works.']] }, practice: ['leaks', 'counts'], tool: 'critic' },
-			{ id: 'live', title: 'Using it, and looking after it', about: 'Models go stale', parts: [
+			{ id: 'live', title: 'Deployment and drift', about: 'Models go stale', parts: [
 				{ text: 'The day you put it to use, the world starts to move. A new lab, a new tool, a new zone. <b>The model won’t tell you.</b> It’ll go on answering, with the same confidence. That’s <b>drift</b>.' },
 				{ list: ['<b>Check a random few by hand</b> every month, for as long as it’s used', '<b>Watch the inputs:</b> if gamma’s suddenly 20 higher everywhere, it’s the tool', '<b>Flag what’s outside</b> the range it learned from, and don’t predict there', '<b>Write it down:</b> which data, which version, which settings, what score, and who made it. In a year you’ll need it', '<b>Decide who’s responsible.</b> A qualified person signs the report. A model can’t'] },
 				{ text: 'And tell people that a model was used, and for what. If it changed a log, a map or a grade, a reader should be able to find out how.' },

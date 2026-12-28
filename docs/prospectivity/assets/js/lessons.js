@@ -63,7 +63,7 @@ const Lessons = (function () {
 				{ text: 'Industrial minerals are different. For gravel or potash, distance to a road and a market can matter more than another anomaly, so those take the place of the geophysics and geochemistry.' },
 				{ text: 'It’s all on <b>GeoATLAS</b>, free to look at. The weak spot is the same for every expert’s map: two good geologists can score the same ground differently.' },
 			], check: { ask: 'An area’s rated U-3. What does that mean?', choices: [['The setting looks favourable, but there’s too little data, or it’s old', true, 'It may be the most interesting rating on the map.'], ['Low potential', false, 'Low is a 1, and it needs data to back it up.'], ['It’s closed to staking', false, 'Ratings are about geology, not about rights.'], ['It has a known resource', false, 'That would be a 5 or a 6.']] }, practice: ['rating', 'overlay'], tool: 'rating' },
-			{ id: 'pairs', title: 'Weights from pairs', about: 'The analytic hierarchy process', parts: [
+			{ id: 'pairs', title: 'Analytic hierarchy process', about: 'Weights from comparing layers in pairs', parts: [
 				{ text: 'Asked to weigh eight layers out of 100, most people freeze. Asked <b>“which of these two matters more, and by how much?”</b>, they can answer. The <b>analytic hierarchy process</b> (AHP) builds the weights from that.' },
 				{ explore: 'pairs', start: { a: 3, b: 5, c: 2 } },
 				{ list: ['1 is “the same”, 3 is “somewhat more”, 5 is “a lot more”, and 9 is “no contest”', 'The <b>consistency ratio</b> catches answers that contradict each other. Under 0.1 is the usual rule', 'Ask several geologists <b>separately</b>, then compare. Where they differ is more interesting than the average'] },
@@ -84,7 +84,7 @@ const Lessons = (function () {
 			], check: { ask: 'You have two layers for the same thing: arsenic in till, and arsenic in lake sediment. How do you join them?', choices: [['OR', true, 'Either one’s enough, and where one wasn’t sampled, the other can speak.'], ['AND', false, 'Ground with only one survey would fail.'], ['Product', false, 'It would punish a square for having two clues.'], ['Leave both in, and add them with the rest', false, 'That counts arsenic twice.']] }, practice: ['operator', 'member'], tool: 'fuzzy' },
 		] },
 		{ title: 'Counting deposits', lessons: [
-			{ id: 'cutoff', title: 'How near is near?', about: 'Letting deposits choose the cut-off', parts: [
+			{ id: 'cutoff', title: 'Choosing a cut-off distance', about: 'Letting deposits choose the cut-off', parts: [
 				{ text: '<b>Weights of evidence</b> asks what share of the deposits are on a clue, and what share of the ground it covers. The Mineral Systems Guide has <a href="/guides/mineral-systems/">a lesson on it</a>. Here’s how to use it to choose a distance.' },
 				{ explore: 'cutoff', start: { at: 4 } },
 				{ text: 'The <b>contrast</b> says how well the clue sorts ore from ordinary ground. Try each distance, and take the one with the highest contrast that’s also <b>solid</b>: several times bigger than its error.' },
@@ -97,7 +97,7 @@ const Lessons = (function () {
 				{ text: 'In real belts, it’s never quite true. Faults guide fluid, and fluid destroys magnetite and leaves arsenic. So the final chances come out <b>too high</b>. The order of the squares usually survives.' },
 				{ list: ['<b>Check the total.</b> Add up the chance for every square. If it’s well over the number of deposits you have, the clues are tied', '<b>Join tied layers</b> into one before you start', '<b>Or change method.</b> Logistic regression allows for the overlap'] },
 			], check: { ask: 'You had 26 deposits. After weights of evidence, all the chances on the map add up to 41. What’s that telling you?', choices: [['Some clues are tied together, and were counted twice', true, 'The total should be close to 26.'], ['There are 15 deposits left to find', false, 'It’s tempting, but the sum can’t show that.'], ['The map’s wrong everywhere', false, 'The order of the squares may still be good.'], ['The squares are too small', false, 'Size changes the chances, but the total should still match.']] }, practice: ['tied', 'counting'], tool: 'tied' },
-			{ id: 'belief', title: 'Belief and ignorance', about: 'Evidential belief functions', parts: [
+			{ id: 'belief', title: 'Evidential belief functions', about: 'Telling “no” from “don’t know”', parts: [
 				{ text: 'Weights of evidence has two answers for a clue: for, or against. But some counts can’t settle it. <b>Evidential belief functions</b> give three: how much the counts support ore, how much they speak against it, and <b>how much they leave open</b>.' },
 				{ explore: 'belief', start: { what: 'found' } },
 				{ list: ['<b>Belief:</b> the support, from how crowded each band is with deposits', '<b>Disbelief:</b> the support for there being none', '<b>Uncertainty:</b> what’s left. The three add up to 1', '<b>Plausibility:</b> belief and uncertainty together. It’s the most you could reasonably hope for'] },
@@ -120,7 +120,7 @@ const Lessons = (function () {
 				{ text: 'None of them knows what a fault is. <b>They match patterns in numbers.</b> If your examples have a silly pattern in them, they’ll learn that too, and tell you with the same confidence.' },
 				{ list: ['A <b>feature</b> is something it’s told about each square', 'A <b>label</b> is the answer: deposit, or not', 'A <b>hyperparameter</b> is a setting you choose, before it learns'] },
 			], check: { ask: 'What does a model learn from your known deposits?', choices: [['What’s usual about their numbers, for whatever reason', true, 'Good reasons and silly ones look the same to it.'], ['How ore forms', false, 'It never sees a process, only layers.'], ['Where the next deposit is', false, 'It says which ground looks similar. That’s all.'], ['The laws of chemistry', false, 'They’re in there only if your layers bring them.']] }, practice: ['words', 'models'], tool: 'train' },
-			{ id: 'bayes', title: 'Naive Bayes and neighbours', about: 'Two simple ones worth knowing', parts: [
+			{ id: 'bayes', title: 'Naive Bayes and nearest neighbours', about: 'Two simple ones worth knowing', parts: [
 				{ text: '<b>Naive Bayes</b> asks, for each layer: how usual is this value near known deposits, and how usual is it elsewhere? Then it multiplies. If that sounds like weights of evidence, it is. The difference is that it takes the numbers as they are, and <b>nobody has to choose a cut-off</b>.' },
 				{ text: '<b>Nearest neighbours</b> finds the examples most like a square, and takes a vote. On a map it’s useful for one thing above all: it can say <b>“this target looks like these three deposits”</b>, and you can go and read about them.' },
 				{ explore: 'boundary', start: { what: 'bayes' } },
@@ -164,7 +164,7 @@ const Lessons = (function () {
 				{ text: 'Those are filters that people designed. The network <b>makes up its own</b>, then stacks them: edges into shapes, and shapes into things that look like a fold nose.' },
 				{ list: ['On a map, give it a <b>patch</b> around each deposit, a few kilometres across, from several grids at once', 'People make extra examples by <b>turning and flipping</b> patches. But 26 deposits turned four ways are still 26 deposits', 'Watch for anything in the picture that isn’t geology, like flight lines, core boxes or a scale card'] },
 			], check: { ask: 'You turn and flip 30 deposit patches to make 240. How many examples do you have for testing?', choices: [['30. All copies of one deposit have to stay together', true, 'Otherwise it’s tested on a copy of what it learned.'], ['240', false, 'They’re the same 30 places.'], ['60', false, 'It’s how many separate deposits there are that counts.'], ['8', false, 'That’s how many copies each one has.']] }, practice: ['models', 'leak'], tool: 'choose' },
-			{ id: 'unnamed', title: 'Maps with no deposits', about: 'Clustering and self-organizing maps', parts: [
+			{ id: 'unnamed', title: 'Unsupervised mapping', about: 'Clustering and self-organizing maps, with no deposits', parts: [
 				{ text: 'What if nothing’s been found, or you don’t trust what has? You can still ask the computer to <b>sort the ground into kinds</b>, using only the layers. Then <i>you</i> decide which kind suits your deposit.' },
 				{ explore: 'unnamed', start: { count: 5 } },
 				{ text: 'That’s <b>k-means</b>. A <b>self-organizing map</b> is used the same way, and often, because it lets you look at one layer at a time and see which go together. Principal components help first, if many layers repeat each other.' },
@@ -173,22 +173,22 @@ const Lessons = (function () {
 			{ id: 'alone', title: 'One-class methods', about: 'Learning from ore alone', parts: [
 				{ text: 'You’re sure of the deposits, and you aren’t sure of any barren square. So <b>why pretend?</b> One-class methods learn from the deposits alone, and score how much a square’s like them. Others need no deposits either, and score how <b>odd</b> a square is.' },
 				{ explore: 'alone', start: { what: 'like' } },
-				{ list: ['<b>One-class support vector machine:</b> draws a skin around the known deposits', '<b>Isolation forest:</b> cuts the data at random. Odd squares are alone after a few cuts', '<b>Positive–unlabelled learning:</b> uses the deposits, and treats everything else as “don’t know”. It’s covered under “There are no real negatives”'] },
+				{ list: ['<b>One-class support vector machine:</b> draws a skin around the known deposits', '<b>Isolation forest:</b> cuts the data at random. Odd squares are alone after a few cuts', '<b>Positive–unlabelled learning:</b> uses the deposits, and treats everything else as “don’t know”. It’s covered under “Negative examples”'] },
 				{ text: 'The weak spot’s plain: <b>they can’t tell which likenesses matter</b>. If every known deposit’s near a road, being near a road counts as being like ore. With no “no”s to compare, nothing corrects that.' },
 			], check: { ask: 'What does a one-class method not need?', choices: [['Examples of barren ground', true, 'It learns from deposits only.'], ['Known deposits', false, 'A one-class support vector machine needs those. An isolation forest doesn’t.'], ['Layers', false, 'It needs something to compare.'], ['Testing', false, 'It needs that as much as any.']] }, practice: ['noexamples', 'negatives'], tool: 'choose' },
-			{ id: 'versus', title: 'Nine algorithms, one belt', about: 'Does it matter which you pick?', parts: [
+			{ id: 'versus', title: 'Comparing the algorithms', about: 'Nine of them on one belt', parts: [
 				{ text: 'The same 26 deposits, the same 78 other squares, and the same six layers. Only the algorithm changes. <b>Look at the maps as well as the scores.</b>' },
 				{ explore: 'versus', start: { kind: 'forest' } },
 				{ list: ['The scores are <b>closer than you’d expect</b>, and with 26 deposits, much of the difference is luck', 'The maps <b>look</b> quite different: blocky, smooth or speckled. That comes from the algorithm, and not from the ground. Don’t read geology into a square edge', 'Most of them agree on the best ground. <b>Where they don’t, look closer</b>'] },
 				{ text: 'Published comparisons say much the same. Forests and boosting are often a little ahead, simpler ones are close behind, and <b>which deposits and layers went in matters more</b>. Remember that a paper’s winner is usually the one its authors took the most trouble with.' },
 			], check: { ask: 'A paper finds that a support vector machine beats a forest by 0.01 of AUC, with 30 deposits. What do you make of it?', choices: [['It’s a tie', true, 'One deposit landing differently could reverse it.'], ['Always use support vector machines', false, 'It’s one belt, and a tiny gap.'], ['The forest’s broken', false, 'It did just as well.'], ['Use whichever’s newer', false, 'Age has nothing to do with it.']] }, practice: ['algorithms', 'weigh'], tool: 'train' },
-			{ id: 'dials', title: 'Settings for each algorithm', about: 'What to turn, and which way', parts: [
+			{ id: 'dials', title: 'Hyperparameters', about: 'What to set for each algorithm, and which way', parts: [
 				{ text: 'With few deposits, <b>keep everything on the stiff side</b>. Programs come set up for thousands of examples, and you have dozens.' },
 				{ explore: 'dials', start: { kind: 'vectors', at: 2 } },
 				{ list: ['<b>Random forest:</b> 500 trees. Try leaves of at least 2 to 5 examples', '<b>Extra-random trees:</b> the same', '<b>Boosting:</b> trees only 2 or 3 questions deep, a learning rate of 0.05 or less, and stop early', '<b>Support vector machine:</b> scale first, then try C and gamma together, ten times apart', '<b>Neighbours:</b> 5 to 15', '<b>Neural network:</b> one small layer, with a penalty, taught from several random starts and averaged', '<b>Logistic regression:</b> a ridge penalty, or lasso if you have many layers'] },
 				{ text: 'Choose them by testing on <b>areas left out</b>, never on random squares. A random test rewards memory, so it’ll pick settings that are too loose.' },
 			], check: { ask: 'You tune a support vector machine by random cross-validation, and it picks a very high gamma. Why be suspicious?', choices: [['Random squares have near copies in the lessons, so memorizing looks good', true, 'Tune on areas left out, and it’ll choose a gentler one.'], ['High gamma’s always best', false, 'It makes islands around each example.'], ['Gamma doesn’t matter', false, 'It’s the setting that matters most.'], ['It should have picked C', false, 'It tunes both.']] }, practice: ['overfit', 'algorithms'], tool: 'train' },
-			{ id: 'team', title: 'Combining maps', about: 'Ensembles, and expert with machine', parts: [
+			{ id: 'team', title: 'Ensembles of maps', about: 'Ensembles, and expert with machine', parts: [
 				{ text: 'You now have several maps. Don’t pick one: <b>average them</b>. Turn each into ranks first (this square’s in the top 3%), because a 0.8 from a forest and a 0.8 from boosting don’t mean the same thing.' },
 				{ list: ['<b>Different algorithms</b> on the same data show what depends on the algorithm', '<b>Different “no”s</b> or deposits left out show what depends on the examples', '<b>Expert and machine:</b> give the expert’s fuzzy map to the model as a layer, or compare the two side by side'] },
 				{ explore: 'unsure', start: { what: 'mean' } },
@@ -202,8 +202,8 @@ const Lessons = (function () {
 				{ text: 'And choose the settings with one part of your data, then score the final model <b>once</b> on another part. If you try 50 settings and report the best score, some of that score is luck.' },
 			], check: { ask: 'A model scores 1.00 on its own examples and 0.62 on ground it hasn’t seen. What do you make of it?', choices: [['It memorized. Trust the 0.62', true, 'And look for something simpler.'], ['It’s perfect', false, 'Only at repeating what you told it.'], ['Average them: 0.81', false, 'The first one says nothing about new ground.'], ['The new ground must have been mislabelled', false, 'Possible, but a gap that wide is nearly always overfitting.']] }, practice: ['overfit', 'weigh'], tool: 'train' },
 		] },
-		{ title: 'The trouble with “no”', lessons: [
-			{ id: 'negatives', title: 'There are no real negatives', about: 'Nobody proves that ground is barren', parts: [
+		{ title: 'Negatives and imbalance', lessons: [
+			{ id: 'negatives', title: 'Negative examples', about: 'Nobody proves that ground is barren', parts: [
 				{ text: 'You have deposits to teach with. What do you use for “not a deposit”? <b>Nobody files a report to say that a square kilometre is barren.</b> All you have is ground where nothing’s been found yet.' },
 				{ explore: 'negatives', start: { what: 'anywhere' } },
 				{ list: ['<b>Anywhere:</b> simple, and a few of them will be deposits you don’t know about', '<b>Away from known ones:</b> common. It also teaches the model that good ground is only where it’s already been found', '<b>Another kind of deposit:</b> places people looked hard, and found something else. Often the best choice', '<b>Holes that hit nothing:</b> the best of all, if you can get them. They’re in the assessment files'] },
@@ -251,8 +251,8 @@ const Lessons = (function () {
 				{ text: 'It has a blind spot. If every model shares the same mistake (a missing layer, or a wrong idea), <b>they’ll all agree, and all be wrong</b>.' },
 			], check: { ask: 'A square scores low, but your 100 models disagree wildly about it. It’s under 200 m of glacial cover. What do you do?', choices: [['Treat it as unknown', true, 'The models are guessing, and so would you be.'], ['Rule it out, because it’s low', false, 'The disagreement says the score’s shaky.'], ['Drill it', false, 'It isn’t a target yet either. Get data that sees through cover.'], ['Remove it from the map', false, 'Readers should see where you don’t know.']] }, practice: ['unsure', 'weigh'], tool: 'critic' },
 		] },
-		{ title: 'Making sense of the answer', lessons: [
-			{ id: 'matters', title: 'Which layers matter?', about: 'Shuffle one, and see what breaks', parts: [
+		{ title: 'Interpreting the model', lessons: [
+			{ id: 'matters', title: 'Layer importance', about: 'Shuffle one, and see what breaks', parts: [
 				{ text: 'Take one layer, and shuffle its values around the map, so that it’s nonsense. If the model gets much worse, it was leaning on that layer. That’s <b>permutation importance</b>.' },
 				{ explore: 'matters', start: { what: 'forest' } },
 				{ text: 'It has a trap. If two layers say the same thing, shuffling one hardly hurts, because the other covers for it. Both look useless, and together they’re vital. <b>Drop them as a group</b> to find out.' },
@@ -296,7 +296,7 @@ const Lessons = (function () {
 				{ text: 'There’s a pattern. Where it worked, someone had <b>good data, a clear question, and geologists in the room</b>. The model narrowed things down, or put scattered data in one place. Nobody yet has a long, open record of “we drilled 50 targets from the model and 50 from geologists, and here’s what happened”. Ask for one.' },
 			], check: { ask: 'A news story says that AI discovered a copper deposit. What’s the best first question?', choices: [['What was known there before?', true, 'Often there were already holes in it.'], ['Which programming language?', false, 'It makes no difference.'], ['How big is the computer?', false, 'Neither does that.'], ['What’s the share price?', false, 'It tells you what people hope, and not what was done.']] }, practice: ['cases-worldmaps', 'claims'], tool: 'cases' },
 		] },
-		{ title: 'Doing it, and using it', lessons: [
+		{ title: 'Using the map', lessons: [
 			{ id: 'choose', title: 'Choosing a method', about: 'How many deposits do you have?', parts: [
 				{ text: 'People start with “which model?” Start with <b>how many good examples do I have, and who has to believe the answer?</b>' },
 				{ list: ['<b>Fewer than 10:</b> an expert’s map. Use the deposits to check it', '<b>10 to 25:</b> weights of evidence, or a small forest, tested hard', '<b>25 to a few hundred:</b> a random forest, with logistic regression beside it', '<b>Hundreds of labelled pictures:</b> a convolutional network'] },
@@ -309,12 +309,12 @@ const Lessons = (function () {
 				{ text: 'Then go and look. <b>Write down what you expect before you go.</b> When it’s wrong, put that back in: a visited square with nothing there is the rarest and best kind of “no” you can have.' },
 				{ text: 'Keep a random target or two on the list. If they do as well as your best ones, your map isn’t working, and it’s better to know. The <a href="/guides/drill-planning/">Drill Planning and Targeting Guide</a> takes it from here.' },
 			], check: { ask: 'You visit your best target, and there’s nothing. What’s the most useful thing to do?', choices: [['Record it, and use it to teach the next version', true, 'Confirmed barren ground is worth a lot.'], ['Leave it out, because it’s embarrassing', false, 'Then the next map makes the same mistake.'], ['Throw out the model', false, 'One miss proves little. Most targets miss.'], ['Say that it was a hit', false, 'No.']] }, practice: ['weigh', 'explain'], tool: 'critic' },
-			{ id: 'talk', title: 'Explaining it to others', about: 'What a high score does and doesn’t mean', parts: [
+			{ id: 'talk', title: 'Communicating the results', about: 'What a high score does and doesn’t mean', parts: [
 				{ text: 'Governments use these maps to decide what stays open. Companies use them to spend money. Communities find out what might be coming. <b>They’ll read more into the colours than you do.</b>' },
 				{ explore: 'talk', start: { what: 'planner' } },
 				{ list: ['Say which deposit, what scale, what year and what data', 'Show <b>where you don’t know</b>, in a different way from low', 'Don’t write “97% accurate”. Write “the best 10% of the ground had 60% of the deposits we held back”', 'Say when it should be made again. Yukon expects its new ones to last about 10 years'] },
 			], check: { ask: 'A planner asks if a low-rated area can be closed to exploration, as there’s nothing to lose. What do you say?', choices: [['Low means weak evidence today. New data or a new idea can change it', true, 'And check if it’s low, or just unknown.'], ['Yes, low means barren', false, 'No map can show that.'], ['No, nothing should ever be closed', false, 'That’s their decision. Yours is to say what the map means.'], ['Ask the model', false, 'It’s your job to explain it.']] }, practice: ['claims', 'unsure'], tool: 'critic' },
-			{ id: 'yourself', title: 'Do one yourself', about: 'A weekend, with free tools', parts: [
+			{ id: 'yourself', title: 'A first project', about: 'A weekend, with free tools', parts: [
 				{ list: ['<b>Pick</b> one deposit type and one belt you know. The Reindeer zone’s gold is a good first', '<b>Write down</b> what should matter, before you look at any data', '<b>Get</b> the showings from the SMDI, and the bedrock, faults and geophysics from GeoATLAS and the Geological Survey', '<b>Make</b> a grid in <b>QGIS</b>, and give each square its layers. The <a href="/guides/maps/">Maps and GIS Guide</a> covers this', '<b>Do an expert’s map first,</b> with fuzzy gamma', '<b>Then a forest,</b> in Python with scikit-learn, or here with the tool that takes a pasted table', '<b>Hold out areas,</b> and draw the curve of deposits against ground', '<b>Compare</b> the two maps. Where they disagree is where you’ll learn the most'] },
 				{ text: 'You can do the first one with free software: QGIS, Python with scikit-learn, and for weights of evidence and fuzzy logic, <b>EIS Toolkit</b> or <b>ArcSDM</b> (which needs ArcGIS).' },
 				{ text: 'If your model says what you’d have said anyway, that’s fine. It said it about <b>every square, the same way, and you can show your work</b>.' },

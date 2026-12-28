@@ -4,7 +4,7 @@ For learning how the main machine learning algorithms work, one at a time, by wa
 
 - **Learn:** short lessons, each with a question at the end, and most with something to play with
 - **Practice:** a new problem every time, with wrong answers that come from real mistakes
-- **Tools:** compare any two algorithms, teach one on a pasted table, look up every algorithm, choose one, a tree's split, a network's size, grouping samples, principal components, scores from a confusion matrix, errors for numbers, a checklist for any model, real examples and the glossary
+- **Tools:** compare any two algorithms, teach one on a pasted table, look up every algorithm, choose one, a tree's split, a network's size, clustering, principal components, a confusion matrix, regression metrics, a checklist for any model, real examples and the glossary
 
 Live at **[raiwet.ca/guides/machine-learning](https://raiwet.ca/guides/machine-learning/)**.
 
