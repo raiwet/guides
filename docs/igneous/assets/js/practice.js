@@ -369,6 +369,195 @@ const Practice = (function () {
 			['What does komatiite need to form?', 'Very hot mantle and a lot of melting', [['A lot of water', 'Mostly it was dry'], ['Old sediment', 'It came from mantle'], ['Low temperature', 'The opposite']], 'Its lava was about 1,600 °C.'],
 			['Which is Canada’s largest greenstone belt?', 'Abitibi', [['Flin Flon', 'Smaller, and younger'], ['La Ronge', 'It’s much smaller, and younger'], ['Bay of Islands', 'That’s an ophiolite']], 'It’s in Ontario and Quebec.'],
 		]),
+		// ── Igneous environments ──
+		{ id: 'environments', name: 'Igneous environments', lesson: 'environments', make(random) {
+			const one = anyOf(random, Environments.ALL), wrong = mixed(random, Environments.ALL.filter(other => other !== one)), way = Math.floor(random() * 3);
+			return way === 0 ? { ask: 'Which environment is this?', figure: { environment: { kind: one.id, names: false } }, choices: words(random, one.name, wrong.map(({ name, what }) => [name, what])), worked: `${one.what} ${one.melts}.`, after: { environment: { kind: one.id } } }
+				: way === 1 ? { ask: `In old rock, you find this: ${small(one.look)}. Which environment fits best?`, choices: words(random, one.name, wrong.map(({ name, look }) => [name, `There you’d look for: ${small(look)}.`])), worked: `${one.what} It makes: ${small(one.rocks)}.`, after: { environment: { kind: one.id } } }
+				: { ask: `Why does magma form here? ${one.name}: ${small(one.what)}`, choices: words(random, one.melts, wrong.map(({ name, melts }) => [melts, `That’s the reason for this one: ${small(name)}.`])), worked: `It makes: ${small(one.rocks)}.`, after: { environment: { kind: one.id } } };
+		} },
+		bank('morb', 'Ridge basalt', 'morb', [
+			['Which is typical of normal mid-ocean ridge basalt?', 'Very low potassium and water', [['High potassium and water', 'That’s more like an arc'], ['Lots of quartz crystals', 'It has only about 50% silica'], ['High titanium and niobium', 'That’s an ocean island']], 'Its mantle had already lost what melts easiest.'],
+			['What’s the difference between N-MORB and E-MORB?', 'E-MORB comes from richer mantle', [['E-MORB erupts on land', 'Both erupt at ridges'], ['N-MORB has more potassium', 'It has less'], ['E-MORB is older', 'They can be the same age']], 'N is for normal, and E for enriched.'],
+			['You find sheeted dykes and pillows, with chert on top and no ash. Which setting?', 'Mid-ocean ridge', [['Continental arc', 'That would have ash, and andesite'], ['Continental hot spot', 'No dykes like that, and rhyolite instead'], ['Collision', 'There’d be white granite, and no lava']], 'A back-arc basin is possible too, but it usually has some ash.'],
+			['What’s plagiogranite?', 'Pale, potassium-poor rock in oceanic crust', [['Granite from melted mudstone', 'That’s rich in potassium and aluminum'], ['Another name for pegmatite', 'Pegmatite has giant crystals'], ['Granite with no quartz', 'It has plenty of quartz']], 'Its zircons date the sea floor.'],
+		]),
+		bank('islands', 'Ocean islands', 'islands', [
+			['In which stage does a Hawaiian volcano erupt most of its lava?', 'The shield stage', [['Before the shield', 'Those eruptions are small and deep under water'], ['After the shield', 'That’s a thin cap'], ['The rejuvenated stage', 'That’s a few small eruptions']], '80 to 95% of it, all tholeiitic.'],
+			['Ocean island basalt is short of heavy rare earths. Why?', 'Garnet in the mantle kept them', [['Sea water washed them out', 'Rare earths hardly move in water'], ['Olivine took them', 'Rare earths don’t fit in olivine'], ['There were none to start with', 'All mantle has some']], 'So the melting started deep, over about 80 km.'],
+			['Reef limestone sits on alkali basalt, folded into deep-sea mudstone. What was it?', 'A seamount scraped off at a trench', [['A continental rift', 'There’d be sand and gravel from land'], ['A mid-ocean ridge', 'It’s too deep for reefs'], ['A batholith', 'That’s coarse rock, from deep down']], 'The mudstone is the accretionary prism.'],
+			['Which Canadian seamount nearly reaches the surface?', 'SG̱áan Ḵinghlas–Bowie', [['Endeavour', 'That’s a ridge over 2 km deep'], ['Karmutsen', 'That’s old plateau basalt, on land'], ['Nazko', 'That’s a cone in central B.C.']], 'It’s 180 km west of Haida Gwaii.'],
+		]),
+		{ id: 'track', name: 'Speed from a hot spot', lesson: 'islands', make(random) {
+			const fast = between(random, 2, 10), years = between(random, 2, 30), km = fast * years * 10;
+			return { ask: `An extinct volcano is ${whole(km)} km from the active one, along a hot spot track. It’s ${years} million years old. How fast did the plate move?`, choices: numbers(random, fast, [[fast * 10, 'Ten times too fast. 1 km in a million years is 0.1 cm a year.'], [fast / 10, 'Ten times too slow. 10 km in a million years is 1 cm a year.'], [years / fast, 'That mixes up the numbers. Divide distance by time.'], [fast * 2, 'Twice too fast. The time shouldn’t be halved.']], value => `${say(value, 2)} cm a year`), worked: `${whole(km)} km ÷ ${years} million years is ${whole(km / years)} km each million years. That’s ${say(fast)} cm a year.` };
+		} },
+		bank('plateaus', 'Oceanic plateaus', 'plateaus', [
+			['About how thick is the crust under Ontong Java?', 'Over 30 km', [['About 7 km', 'That’s ordinary sea floor'], ['About 1 km', 'Too thin even for a ridge'], ['About 200 km', 'That’s a whole craton’s plate']], 'Four or five times the usual.'],
+			['Which B.C. rocks are an oceanic plateau?', 'The Karmutsen basalts of Wrangellia', [['The Coast Mountains granites', 'Those are an arc’s roots'], ['The Rockies’ limestones', 'Those are sediment on a continent’s edge'], ['Mount Edziza', 'That’s a young volcano on land']], 'About 6 km of basalt, around 230 million years old.'],
+			['Kilometres of nearly identical basalt, almost no sediment between flows. What does that say?', 'It erupted very fast', [['It erupted very slowly', 'Then sediment would collect between flows'], ['It came from an arc', 'Arcs vary, with ash and debris'], ['It’s altered', 'Alteration doesn’t make flows alike']], 'Millions of cubic kilometres in a few million years.'],
+			['Why does plateau basalt vary so little?', 'So much of the mantle melted', [['It was stirred by the sea', 'It erupts and freezes too fast'], ['It has no crystals', 'It has some, and that isn’t why'], ['It took in granite', 'There’s none out there']], 'A large melt averages out the differences.'],
+		]),
+		bank('anatomy', 'Subduction zone parts', 'anatomy', [
+			['On average, how far below arc volcanoes is the top of the slab?', 'About 105 km', [['About 10 km', 'That’s still in the crust'], ['About 700 km', 'That’s where the deepest earthquakes stop'], ['About 2,900 km', 'That’s the core']], 'From 72 to 173 km, averaged by region.'],
+			['What’s between the trench and the volcanoes?', 'The forearc', [['The back-arc', 'That’s on the other side of the volcanoes'], ['The craton', 'That’s far inland, if there is one'], ['The ridge', 'That’s out in the ocean']], 'It’s cold, and usually has no magma.'],
+			['Going away from the trench, how do arc lavas change?', 'They get richer in potassium', [['They get richer in magnesium', 'That’s not a steady trend'], ['They turn to komatiite', 'That’s nearly all Archean'], ['They don’t change', 'They usually do, a little']], 'Less melts farther back, and the crust may be thicker.'],
+			['Why is there no melting right beside the slab at 50 km?', 'The mantle there is stuck to the slab, and cold', [['There’s no water there', 'There’s plenty'], ['The pressure is too low', 'Lower pressure would help it melt'], ['It has all melted already', 'It hasn’t been hot enough']], 'Hot mantle only flows in below about 70 to 80 km.'],
+		]),
+		{ id: 'gap', name: 'Trench to volcano', lesson: 'anatomy', make(random) {
+			const dip = anyOf(random, [25, 30, 35, 40, 50, 55, 60]), deep = anyOf(random, [90, 100, 110, 120]), right = Environments.wide(dip, deep);
+			return { ask: `A plate sinks at ${dip}° in a straight line. The volcanoes are where it’s ${deep} km down. How far are they from the trench?`, choices: numbers(random, right, [[deep * Math.tan(dip * Math.PI / 180), 'That multiplied by the tangent. Divide by it.'], [deep / Math.sin(dip * Math.PI / 180), 'That’s the distance along the plate, not along the surface.'], [deep, 'That’s only right at 45°.'], [right * 2, 'Twice too far.']], value => `${whole(value)} km`, 0.08), worked: `${deep} ÷ tan ${dip}° is ${whole(right)} km.`, after: { sinking: { dip, deep } } };
+		} },
+		bank('forearcs', 'Forearcs and boninite', 'forearcs', [
+			['What’s odd about boninite?', 'High magnesium and high silica together', [['High titanium', 'It has almost none'], ['No silica', 'It has 53 to 63%'], ['It has diamonds', 'Those come in kimberlite']], 'It’s melted from mantle that had already melted once.'],
+			['In the Bonin forearc, which came first?', 'Forearc basalt', [['Boninite', 'That came next, about a million years on'], ['Rhyolite', 'That’s much later, in the arc'], ['Kimberlite', 'There’s none in a forearc']], '51.9 to 51.3 million years ago.'],
+			['Why do forearcs usually have no magma?', 'A cold plate slides in below', [['There’s no water', 'There’s a lot of it'], ['The crust is too thick', 'It’s often thin'], ['The sea cools it', 'Only the top few metres']], 'It’s one of the coldest places in the crust.'],
+			['Which Canadian ophiolite has boninite?', 'Betts Cove, Newfoundland', [['Sudbury, Ontario', 'That’s an impact melt'], ['Muskox, Nunavut', 'That’s a layered intrusion'], ['Tanco, Manitoba', 'That’s a pegmatite']], 'It formed above a new subduction zone, about 490 million years ago.'],
+		]),
+		bank('islandarcs', 'Island arcs', 'islandarcs', [
+			['What makes up most of an island arc’s outside?', 'Ash and volcanic debris', [['Limestone', 'Only in small reefs'], ['Quartz sandstone', 'There’s no old continent to supply it'], ['Granite', 'What there is, is deep inside']], 'Cones above the sea fall apart easily.'],
+			['What causes an arc’s dip at niobium?', 'Slab water carries thorium, and leaves niobium', [['Sea water dissolves niobium', 'Niobium hardly dissolves at all'], ['Olivine takes niobium', 'It doesn’t fit in olivine'], ['The lab can’t measure it', 'It can, to well under 1 ppm']], 'So thorium is high and niobium isn’t.'],
+			['Which terranes in B.C. are old island arcs?', 'Stikinia and Quesnellia', [['The Rockies', 'Those are North America’s own edge'], ['The Interior Plains', 'That’s flat sediment on old continent'], ['Slide Mountain', 'That’s mostly old sea floor']], 'They have most of Canada’s porphyry copper.'],
+			['What does “juvenile” crust mean?', 'New from the mantle', [['Less than a million years old', 'It can be billions of years old now'], ['Made of small crystals', 'That’s fine-grained'], ['Partly melted', 'That’s migmatite']], 'It says what it was made from, and not its age today.'],
+		]),
+		bank('contarcs', 'Continental arcs', 'contarcs', [
+			['What do continental arcs have that island arcs hardly do?', 'Old zircons picked up from the crust', [['Pillow lava', 'Island arcs have more of that'], ['Water from the slab', 'Both have it'], ['A dip at niobium', 'Both have it']], 'The magma went through an old continent.'],
+			['Which is the root of a continental arc in Saskatchewan?', 'The Wathaman Batholith', [['Fort à la Corne', 'That’s kimberlite'], ['The Athabasca Basin', 'That’s sandstone'], ['The Mackenzie dykes', 'Those are from a large igneous province']], 'About 1.865 to 1.85 billion years old.'],
+			['Which is a continental arc today?', 'The Andes', [['Hawaii', 'That’s a hot spot'], ['The Marianas', 'That’s an island arc'], ['Iceland', 'That’s a ridge on a hot spot']], 'The Nazca plate sinks beneath South America.'],
+			['Going west along the Aleutians, a continental arc becomes what?', 'An island arc', [['A ridge', 'The plates still come together there'], ['A collision', 'There’s no second continent'], ['A craton', 'That’s old and quiet']], 'It leaves the continent and carries on out to sea.'],
+		]),
+		bank('backarcs', 'Back-arc basins', 'backarcs', [
+			['Why does sea floor open behind an arc?', 'The slab sinks back, and the plate above is stretched', [['The slab pushes the arc over', 'It’s pulled, not pushed'], ['The volcanoes melt a hole', 'They’re far too small'], ['A continent hits it', 'That closes basins']], 'It’s called rollback.'],
+			['How much water does back-arc basalt have?', 'More than a ridge’s, less than an arc’s', [['None at all', 'It has about 1 to 1.5%'], ['More than any arc’s', 'Arcs have 2 to 6%'], ['Exactly a ridge’s', 'Ridges have under 0.3%']], 'It’s between the two in most ways.'],
+			['Which is opening fastest?', 'The Lau Basin', [['The Mariana Trough', 'That’s about 3 to 5 cm a year'], ['The Mid-Atlantic Ridge', 'About 2 to 3 cm a year'], ['The East African Rift', 'Under 1 cm a year']], 'Up to about 16 cm a year at its north end, near Tonga.'],
+			['What’s a remnant arc?', 'The half left behind when a basin opens', [['An arc worn down to its roots', 'That’s a batholith'], ['The newest volcano', 'The opposite'], ['An arc on another planet', 'None are known']], 'The Lau Ridge, west of the Lau Basin, is one.'],
+		]),
+		bank('arcrifts', 'Rifted arcs', 'arcrifts', [
+			['What does “bimodal” mean?', 'Basalt and rhyolite, with little in between', [['Two ages of andesite', 'It’s about composition, and andesite is the missing part'], ['Two volcanoes', 'It’s about composition'], ['Lava with two gases', 'It’s about composition']], 'It’s common where crust is being pulled apart.'],
+			['Which deposit formed in a rifted arc?', 'Flin Flon', [['Key Lake', 'That’s uranium at an unconformity'], ['Sudbury', 'That’s an impact'], ['Voisey’s Bay', 'That’s in a feeder dyke within a continent']], 'Copper, zinc and gold, 1.89 billion years old.'],
+			['Where’s an arc being pulled apart on land today?', 'Taupo, New Zealand', [['Hawaii', 'That’s a hot spot under the sea'], ['Mount Fuji', 'It’s in an arc, but not in a rift basin like this'], ['Nazko, B.C.', 'That’s perhaps a hot spot']], 'It has made some of the largest rhyolite eruptions of the last 2 million years.'],
+			['Why is rhyolite from a rifted arc so hot?', 'Crust melted at shallow depth, and dry', [['It came from the core', 'No magma does'], ['It’s radioactive', 'Only slightly, like any rhyolite'], ['It has more iron', 'Rhyolite has little']], 'It may be over 900 °C, against 700 to 800 for ordinary rhyolite.'],
+		]),
+		bank('behindarcs', 'Behind the arc', 'behindarcs', [
+			['What are shoshonites rich in?', 'Potassium', [['Chromium', 'That’s for boninite and komatiite'], ['Calcium carbonate', 'That’s carbonatite'], ['Nothing. They’re pure silica', 'They’re basalt to andesite']], 'They’re late, or far from the trench.'],
+			['Which metal are Cantung and Mactung known for?', 'Tungsten', [['Uranium', 'That’s the Athabasca'], ['Nickel', 'That’s Sudbury and Thompson'], ['Lithium', 'That’s in pegmatite']], 'In limestone beside granite, on the Yukon and N.W.T. border.'],
+			['What’s odd about the Crowsnest volcanics?', 'They’re far inland, and rich in sodium', [['They’re on an ocean island', 'They’re in the Alberta Rockies'], ['They’re the youngest in Canada', 'They’re about 100 million years old'], ['They have pillows', 'They erupted on land']], 'They even have analcime crystals.'],
+			['Potassium rises to the north in lavas of one age. Which way was the trench?', 'South', [['North', 'Potassium is lowest near the trench'], ['Straight below', 'The trench is at the surface'], ['There wasn’t one', 'A steady trend like that suggests an arc']], 'It rises away from the trench.'],
+		]),
+		bank('slabs', 'Flat slabs and windows', 'slabs', [
+			['What does a flat slab do to the volcanoes above?', 'Shuts them off', [['Makes them larger', 'There’s no hot mantle left to melt'], ['Turns them to basalt', 'They stop altogether'], ['Moves them to sea', 'If anything, magma moves inland']], 'It squeezes out the mantle wedge.'],
+			['What opens a slab window?', 'A spreading ridge going down the trench', [['A meteorite', 'It would have to go through a plate'], ['Too many volcanoes', 'They don’t cut the slab'], ['The slab melting away', 'Only its edges can']], 'The two plates keep moving apart, with nothing to fill the gap.'],
+			['Does adakite prove that a slab melted?', 'No. Deep, thick crust can give the same', [['Yes, always', 'Garnet left behind anywhere gives it'], ['No. It’s a sediment', 'It’s igneous'], ['Yes, but only at sea', 'Where it is makes no difference']], 'The name is for the chemistry.'],
+			['What do Mount Edziza’s lavas look like in their chemistry?', 'Ocean island basalt', [['Boninite', 'That’s from a new arc'], ['Ordinary arc andesite', 'There’s little sign of slab water'], ['Kimberlite', 'That’s from below old cratons']], 'From stretching, a slab window, or both.'],
+		]),
+		bank('emplacement', 'Depth of emplacement', 'emplacement', [
+			['A granite has no chilled edge and fades into migmatite. Which level?', 'Catazone', [['Epizone', 'That has sharp, chilled contacts'], ['Volcanic', 'That’s lava and ash'], ['Subvolcanic', 'That’s porphyry and dykes']], 'The wall rock was as hot as the granite.'],
+			['What do gas cavities in granite say?', 'It froze only a few kilometres down', [['It froze very deep', 'Pressure would keep the gas dissolved'], ['It’s a lava', 'It can still be a pluton'], ['It was altered later', 'They formed as it froze']], 'They’re called miarolitic cavities.'],
+			['Magmatic epidote in tonalite suggests what depth?', 'Over about 20 km', [['Under 1 km', 'It isn’t stable in melt there'], ['Exactly 5 km', 'Too shallow'], ['Over 400 km', 'That’s deep mantle']], 'Epidote needs high pressure to grow from melt.'],
+			['Catazonal granite is at the surface. Where’s its porphyry copper?', 'Worn away long ago', [['Just below', 'Porphyries form far above that level'], ['At the contact', 'That’s for skarn, and shallower'], ['Still forming', 'It’s cold']], 'It would have been 10 km or more higher.'],
+		]),
+		bank('arcroots', 'Batholiths and flare-ups', 'arcroots', [
+			['How large is a batholith, at least?', '100 km²', [['1 km²', 'That’s a small stock'], ['1,000,000 km²', 'No single one is that big'], ['Any size', 'Smaller ones are called stocks']], 'Most are far larger, and made of many plutons.'],
+			['What’s a flare-up?', 'A short time when an arc makes far more magma', [['One large eruption', 'It lasts millions of years'], ['A forest fire on a volcano', 'It’s about magma'], ['A gas burst in a mine', 'It’s about arcs']], 'Most of a batholith forms in a few of them.'],
+			['How did the northern Coast Mountains batholith grow from 120 to 60 million years ago?', 'It moved inland', [['It moved out to sea', 'Ages get younger to the east'], ['It stayed still', 'The ages shift'], ['It moved to Alberta', 'It never got near there']], 'By about 2 to 2.7 km every million years.'],
+			['Which rock is most common in Cordilleran batholiths?', 'Tonalite and granodiorite', [['Syenite and phonolite', 'Those are more a rift’s'], ['Anorthosite', 'That’s mostly older than 900 million years'], ['Peridotite', 'That’s mantle']], 'Grey, with hornblende and biotite.'],
+		]),
+		bank('subvolcanic', 'Beneath volcanoes', 'subvolcanic', [
+			['Why does losing water make magma freeze?', 'Dry melt has a higher freezing point', [['Water is what keeps it hot', 'It lowers the freezing point. It adds no heat'], ['Steam is cold', 'It’s hundreds of degrees'], ['It gets heavier', 'That doesn’t freeze it']], 'So a porphyry’s base is fine grained, even deep in warm rock.'],
+			['Curved dykes ring a block of sunken volcanic rock. What was it?', 'A caldera', [['A shield volcano', 'Those have rift zones, not rings like this'], ['A kimberlite', 'That’s a pipe'], ['A mid-ocean ridge', 'Its dykes are straight']], 'The roof dropped into the chamber.'],
+			['Cone sheets dip inward at 45°. Where’s the chamber?', 'Below the middle, where they’d meet', [['Outside the ring', 'They dip toward the middle'], ['There isn’t one', 'Something pushed up to crack the rock'], ['On top', 'They dip down to it']], 'Project them down to find how deep.'],
+			['Where’s Canada’s largest porphyry copper camp in a batholith?', 'Highland Valley, B.C.', [['Flin Flon, Manitoba', 'That’s massive sulphide'], ['Key Lake, Saskatchewan', 'That’s uranium'], ['Voisey’s Bay, Labrador', 'That’s magmatic nickel']], 'In the Guichon Creek batholith, about 210 million years old.'],
+		]),
+		bank('deepcrust', 'The deep crust', 'deepcrust', [
+			['Why does basalt stop at the base of the crust?', 'It’s denser than the crust above', [['It’s too cold to go on', 'It’s about 1,200 °C'], ['The Moho is a solid lid', 'It’s a change in rock, not a wall'], ['It turns to granite there', 'It melts some, but it’s still basalt']], 'It needs pressure from below to rise further.'],
+			['What’s delamination?', 'Dense lower crust or mantle peels off and sinks', [['Layers of mica splitting', 'That’s cleavage'], ['Lava flows separating', 'That’s about lava'], ['A dyke opening', 'That’s a crack filling']], 'Hot mantle takes its place.'],
+			['Where in Canada can you walk from upper crust to deep crust?', 'Kapuskasing, Ontario', [['The Cypress Hills', 'Those are flat, young sediment'], ['Prince Edward Island', 'That’s red sandstone'], ['The Burgess Shale', 'That’s sediment with fossils']], 'It’s a slice tilted and pushed up 1.9 billion years ago.'],
+			['What stays when dry lower crust melts?', 'Granulite, with garnet and pyroxene', [['Shale', 'That would have changed long before'], ['Obsidian', 'That’s glass, from the surface'], ['Coal', 'That’s from plants']], 'The granite leaves, and it’s drier than before.'],
+		]),
+		bank('margins', 'Rifts and margins', 'margins', [
+			['As a rift widens, how do its lavas change?', 'From alkaline to tholeiitic', [['From tholeiitic to kimberlite', 'More melting moves away from kimberlite'], ['From rhyolite to coal', 'Coal isn’t igneous'], ['They stay the same', 'Melting grows as the plate thins']], 'More melts, from shallower.'],
+			['What are seaward-dipping reflectors?', 'Stacks of lava flows on seismic lines', [['Salt domes', 'Those cut upward through beds'], ['Coral reefs', 'Those build up, not out in wedges'], ['Whales', 'They’re rock']], 'They mark a magma-rich margin.'],
+			['Which margin broke up with almost no lava?', 'Newfoundland', [['East Greenland', 'It’s one of the largest lava margins'], ['Norway', 'It’s magma-rich'], ['The southeastern U.S.', 'It’s magma-rich']], 'Mantle was pulled up to the sea floor instead.'],
+			['How old is the North Mountain Basalt, on the Bay of Fundy?', '201 million years', [['1.1 billion years', 'That’s the Midcontinent Rift'], ['17 million years', 'That’s Columbia River'], ['66 million years', 'That’s the Deccan']], 'It’s from the start of the Atlantic’s opening, at the end of the Triassic.'],
+		]),
+		bank('conthotspots', 'Continental hot spots', 'conthotspots', [
+			['Why does Yellowstone erupt rhyolite?', 'Basalt from below melts the crust', [['The mantle is rhyolite', 'It’s peridotite'], ['It’s above a sinking plate', 'It’s about 1,000 km from the trench'], ['Its basalt has all frozen', 'It keeps arriving, and it feeds the heat']], 'Basalt covers the older calderas to the southwest.'],
+			['The Anahim belt gets younger in which direction?', 'East', [['West', 'The oldest rocks are at the coast'], ['North', 'It runs nearly east to west'], ['It’s all one age', 'It runs from 14.5 million years to 7,200']], 'North America moves west over it.'],
+			['How old are the first calderas on Yellowstone’s track?', 'About 16 to 17 million years', [['About 640,000 years', 'That’s the latest one'], ['About 66 million years', 'Much too old'], ['About 1.1 billion years', 'That’s the Midcontinent Rift']], 'Around McDermitt, on the Nevada and Oregon border.'],
+			['What’s the main other idea for Yellowstone’s track?', 'Stretching of the crust that moved east', [['A sinking ridge under Yellowstone', 'That’s not the usual one'], ['An impact', 'Nothing there suggests one'], ['Coal fires', 'Far too small and shallow']], 'The question is still open.'],
+		]),
+		bank('floodbasalts', 'Flood basalts', 'floodbasalts', [
+			['Which part of a flood basalt province lasts longest?', 'The dyke swarm', [['The lava', 'It’s on top, so it goes first'], ['The ash', 'There’s hardly any'], ['The craters', 'Those go almost at once']], 'Dykes go down for kilometres.'],
+			['Red clay lies between basalt flows. What does it mean?', 'Time passed, on land', [['The lava rusted while hot', 'It takes long weathering'], ['It was under the sea', 'Soil needs air and rain'], ['Iron ore formed from magma', 'It’s old soil']], 'Lava weathered before the next flow covered it.'],
+			['Which province includes the Muskox intrusion?', 'Mackenzie', [['Franklin', 'That’s 719 million years old'], ['Columbia River', 'That’s in the U.S. Northwest'], ['Deccan', 'That’s in India']], '1,267 million years ago.'],
+			['Why can flood basalt look like an arc?', 'It took in continental crust', [['It has a lot of ash', 'It has almost none'], ['It’s always wet', 'It’s mostly dry'], ['It erupts at trenches', 'It erupts within plates']], 'Crust has a dip at niobium too.'],
+		]),
+		bank('aftercollision', 'After a collision', 'aftercollision', [
+			['Which comes last in a mountain belt?', 'Potassium-rich, undeformed granite and lamprophyre', [['Island arc basalt', 'That’s before the collision'], ['Foliated white granite', 'That’s during it'], ['Pillow lava', 'That’s from the ocean, at the start']], 'It cuts everything else.'],
+			['Why does magma after a collision look like an arc’s?', 'Its mantle was changed by an earlier slab', [['A new slab arrives', 'Subduction has stopped'], ['It’s contaminated by sea water', 'It’s far from the sea'], ['The labs confuse them', 'The likeness is real']], 'The source remembers.'],
+			['What’s special about the Baker Lake lavas, Nunavut?', 'They’re extremely rich in potassium', [['They’re extremely young', 'They’re about 1.83 billion years old'], ['They’re under the sea', 'They erupted on land'], ['They’re pure basalt', 'They’re full of dark mica']], 'Over a huge area, as the Trans-Hudson collision was ending.'],
+			['What fills the space when a mountain root sinks?', 'Hot mantle', [['Sea water', 'It can’t get down there'], ['Air', 'The pressure is far too high'], ['Nothing', 'Rock flows in at once']], 'It melts, and heats the crust above.'],
+		]),
+		bank('withinplate', 'Within-plate intrusions', 'withinplate', [
+			['What does AMCG stand for?', 'Anorthosite, mangerite, charnockite, granite', [['Andesite, mica, chlorite, garnet', 'Those don’t make one suite'], ['Archean mafic crustal group', 'It’s four rock names'], ['Amphibolite, marble, chert, gneiss', 'Those aren’t igneous']], 'Nain, Labrador, is the type example in Canada.'],
+			['What’s rapakivi texture?', 'Potassium feldspar with plagioclase rims', [['Quartz and feldspar like writing', 'That’s graphic texture'], ['Olivine blades', 'That’s spinifex'], ['Bubbles filled with calcite', 'Those are amygdales']], 'Finnish granites gave it its name.'],
+			['Why are A-type granites rich in fluorine and zirconium?', 'They melted hot and dry', [['They took in sea water', 'They’re dry'], ['They’re from the core', 'Nothing is'], ['They were weathered', 'That doesn’t add zirconium']], 'Heat dissolves zircon, and there’s little water to dilute the rest.'],
+			['“Anorogenic” means what?', 'Not from mountain building', [['Without oxygen', 'That’s anoxic'], ['Without ore', 'Some have rich ore'], ['Very old', 'It says nothing about age']], 'Many turn out to have followed a collision.'],
+		]),
+		bank('cratons', 'Craton magmas', 'cratons', [
+			['What’s Clifford’s rule?', 'Diamond-bearing kimberlites are on the oldest cratons', [['Kimberlites are always round', 'Many are dykes, or irregular'], ['Diamonds form in lava', 'They form in the mantle'], ['Gold follows granite', 'It’s about diamonds']], 'Argyle, Australia, is the best known exception.'],
+			['Why do only tiny melts form under a craton?', 'The thick root keeps the mantle too deep to melt much', [['The mantle there is wet', 'Water would make more melt'], ['The root is made of ice', 'It’s peridotite'], ['There’s no mantle there', 'It’s below the root']], 'Pressure stays high, so it stays mostly solid.'],
+			['Which rock is most like kimberlite, but found mostly around craton edges?', 'Lamproite', [['Andesite', 'That’s from arcs'], ['Trondhjemite', 'That’s a pale plutonic rock'], ['Boninite', 'That’s from new subduction zones']], 'It’s richer in potassium and titanium.'],
+			['Which craton is under Fort à la Corne?', 'The Sask craton', [['The Slave craton', 'That’s in the N.W.T. and Nunavut'], ['The Kaapvaal craton', 'That’s in South Africa'], ['The Wyoming craton', 'That’s farther south']], 'It’s almost entirely hidden.'],
+		]),
+		bank('strikeslip', 'Strike-slip magmatism', 'strikeslip', [
+			['Where does magma come up along a strike-slip fault?', 'Where a step or bend pulls open', [['Everywhere along it', 'Most have almost none'], ['Where it’s squeezed', 'That thickens the crust'], ['Only at sea', 'The Salton Trough is on land']], 'The crust thins, and mantle rises.'],
+			['On a fault, the far side moves right. Which step opens?', 'A step to the right', [['A step to the left', 'That one is squeezed'], ['Neither', 'One opens and one closes'], ['Both', 'They do opposite things']], 'The two sides move away from each other across it.'],
+			['Kirkland Lake’s gold is found with which igneous rock?', 'Syenite', [['Kimberlite', 'There’s some nearby, but it’s much younger'], ['Boninite', 'That’s from new subduction zones'], ['Obsidian', 'Glass that old doesn’t last']], 'Both came up along a deep fault, about 2.68 billion years ago or a little later.'],
+			['Why don’t most transform faults have volcanoes?', 'Nothing there makes the mantle melt', [['They’re too young', 'Age isn’t the reason'], ['They’re under ice', 'Most aren’t, and ice doesn’t stop magma'], ['Lava can’t cross a fault', 'It often uses them']], 'No rise, no water and no added heat.'],
+		]),
+		bank('fieldclues', 'Field evidence', 'fieldclues', [
+			['Quartz sandstone lies between basalt flows. Which setting can be ruled out?', 'An island arc far from land', [['A continental rift', 'Rivers bring quartz sand into those'], ['Flood basalt on a continent', 'Sand can get between flows'], ['A continental arc', 'It has old crust nearby']], 'Quartz sand needs a source with granite or old sandstone.'],
+			['Only basalt and rhyolite, no andesite. What does it suggest?', 'The crust was being pulled apart', [['A steady, mature arc', 'That has plenty of andesite'], ['A collision', 'Those have granite and no lava'], ['An ordinary ridge', 'There’s hardly any rhyolite there']], 'A rift, a rifted arc or a continental hot spot.'],
+			['Chemistry says arc, but the rocks are flat flows on a craton, with no ash. What do you do?', 'Trust the rocks, and check for contamination', [['Trust the chemistry', 'It can be fooled by crust taken in'], ['Average the two', 'It’s one or the other'], ['Leave it out of the report', 'Say it, and explain it']], 'Field evidence comes first.'],
+			['Hundreds of metres of welded tuff fill a round hole. What was it?', 'A caldera in thick crust', [['A back-arc ridge', 'That makes pillows'], ['An oceanic plateau', 'That’s all basalt'], ['A kimberlite pipe', 'Those are small, and not welded like this']], 'A continental arc or hot spot.'],
+		]),
+		bank('settingcharts', 'Discrimination diagrams', 'settingcharts', [
+			['Why does arc basalt keep its vanadium?', 'It’s oxidized, so vanadium stays in the melt', [['It has no titanium', 'It has some, only less'], ['Slab water is full of vanadium', 'That isn’t the main reason'], ['It erupts fast', 'Speed makes no difference']], 'Oxidized vanadium doesn’t fit in crystals.'],
+			['Which elements would you trust in altered basalt?', 'Titanium, zirconium, niobium, yttrium', [['Sodium, potassium, rubidium', 'Hot water moves them'], ['Calcium and strontium', 'They leave with plagioclase'], ['Only silicon', 'It moves too']], 'They hardly dissolve.'],
+			['What’s the right way to write it?', '“Plots in the arc field”', [['“Is an arc”', 'A chart can’t prove a setting'], ['“Must be from Japan”', 'Charts don’t give a place'], ['“Has no setting”', 'Every rock formed somewhere']], 'It’s a hint, to weigh with the rest.'],
+			['On the granite charts, which setting is high in niobium and yttrium?', 'Within a plate', [['Volcanic arc', 'It’s low in both'], ['Collision', 'It’s low in both, and high in rubidium'], ['None', 'There’s a field for it']], 'Hot, dry melting.'],
+		]),
+		{ id: 'tiv', name: 'Titanium and vanadium', lesson: 'settingcharts', make(random) {
+			const kind = Math.floor(random() * 4), ratio = [anyOf(random, [6, 7, 8]), anyOf(random, [13, 15, 17]), anyOf(random, [26, 30, 35, 40]), anyOf(random, [60, 70, 80])][kind], v = [anyOf(random, [200, 250]), anyOf(random, [300, 350, 400]), anyOf(random, [250, 300]), anyOf(random, [200, 250, 280])][kind], ti = ratio * v, one = Environments.TIV[kind], RANGE = ['under 10', '10 to 20', '20 to 50', '50 to 100'];
+			return { ask: `A basalt has ${whole(ti)} ppm titanium and ${v} ppm vanadium. What does the chart suggest?`, choices: words(random, one.name, mixed(random, Environments.TIV.slice(0, 4).map((other, i) => [other.name, `That’s for a ratio ${i ? 'of ' : ''}${RANGE[i]}.`]).filter((_, i) => i !== kind))), worked: `${whole(ti)} ÷ ${v} is ${say(ratio)}, and that field is ${RANGE[kind]}.`, after: { tiv: { ti, v } } };
+		} },
+		{ id: 'granitechart', name: 'Granite chart', lesson: 'settingcharts', make(random) {
+			const [y, nb] = anyOf(random, [[12, 8], [18, 10], [25, 12], [8, 5], [60, 45], [80, 60], [100, 90], [45, 40], [200, 12], [150, 8], [120, 7]]), { first } = Environments.granite({ y, nb }), WHY = { either: 'That needs low niobium and low yttrium.', within: 'That needs high niobium for its yttrium.', ridge: 'That needs high yttrium with little niobium.' };
+			return { ask: `A granite has ${y} ppm yttrium and ${nb} ppm niobium. Where does it plot?`, figure: { granitechart: { points: [{ y, nb }], names: false } }, choices: words(random, Environments.GRANITES[first], Object.entries(WHY).filter(([id]) => id !== first).map(([id, why]) => [Environments.GRANITES[id], why])), worked: { either: 'Low in both is the arc or collision field. Rubidium would help to choose.', within: 'High niobium is the within-plate field.', ridge: 'High yttrium with little niobium is the ocean ridge field.' }[first], after: { granitechart: { points: [{ y, nb }] } } };
+		} },
+		bank('misleading', 'Misleading chemistry', 'misleading', [
+			['Which of these can give a dip at niobium?', 'Slab water, or continental crust', [['Only slab water', 'Crust taken in does it too'], ['Only sea water', 'Sea water has almost none of these elements'], ['Only weathering', 'Niobium hardly moves']], 'So it isn’t proof of an arc.'],
+			['Why not plot a cumulate on a lava chart?', 'It was never a liquid', [['It’s too old', 'Age isn’t the reason'], ['It has no chemistry', 'It has, but of its crystals'], ['It’s too dark', 'Colour makes no difference']], 'The analysis is of whichever crystals gathered.'],
+			['How many samples should you plot for a belt?', 'At least 10 to 20', [['One good one', 'One can land in any field'], ['None', 'Charts are still useful'], ['Exactly three', 'Too few to see the range']], 'Look for where the group is.'],
+			['A rift basalt looks like an arc, but no ocean was closing at the time. What’s likely?', 'Its mantle kept an older arc’s chemistry', [['The date must be wrong', 'It might be, but the source is the usual reason'], ['It’s really a sandstone', 'It’s igneous'], ['Rifts are arcs', 'They’re opposites, in a way']], 'Mantle under a continent can hold it for a billion years.'],
+		]),
+		bank('crustthick', 'Clues to thick crust', 'crustthick', [
+			['Which mineral keeps back yttrium at the base of thick crust?', 'Garnet', [['Plagioclase', 'It takes strontium'], ['Quartz', 'It takes hardly anything'], ['Pyrite', 'It takes sulphur and metals']], 'Hornblende helps too.'],
+			['Strontium over yttrium is high. What does it suggest?', 'Thick crust', [['Thin crust', 'There, plagioclase would take the strontium'], ['No crust', 'It must have come through some'], ['A lot of rain', 'Weathering doesn’t do that']], 'High pressure: garnet grows and plagioclase doesn’t.'],
+			['Which samples should be left out?', 'Altered ones, and piles of crystals', [['Fresh andesite', 'That’s the best kind'], ['Those with 60% silica', 'That’s in the right range'], ['Old ones', 'Old is fine, if it’s fresh']], 'Strontium moves when plagioclase alters.'],
+			['About how good is the answer?', 'Within about 10 km', [['Within about 10 m', 'Far too good'], ['Within about 200 km', 'Then it would be no use'], ['Exact', 'Nothing in geochemistry is']], 'Use the middle of many samples.'],
+		]),
+		{ id: 'thickness', name: 'Crust thickness', lesson: 'crustthick', make(random) {
+			const ratio = anyOf(random, [10, 15, 20, 30, 40, 50, 60]), right = Environments.thick.strontium(ratio);
+			return { ask: `Fresh arc andesite averages a strontium over yttrium of ${ratio}. Thickness is 19.6 × ln(ratio) − 24. About how thick was the crust?`, choices: numbers(random, right, [[right + 24, 'The 24 wasn’t taken off.'], [right + 48, 'The 24 was added instead of taken off.'], [right / 2, 'Half what it should be.'], [right * 3, 'Too thick. Even Tibet is only about 70 to 80 km.']], value => `${whole(value)} km`, 0.12), worked: `ln ${ratio} is ${say(Math.log(ratio))}. Times 19.6 is ${say(19.6 * Math.log(ratio))}, less 24 is ${whole(right)} km, give or take 10.` };
+		} },
+		bank('collage', 'Reading a belt', 'collage', [
+			['What’s a stitching pluton?', 'One that cuts across the boundary between two blocks', [['One with many veins', 'It’s about what it crosses'], ['The oldest in a belt', 'It’s younger than the boundary'], ['One made by an impact', 'It’s an ordinary intrusion']], 'The blocks were together before it came in.'],
+			['Which part of the Flin Flon belt has most of the massive sulphide?', 'The juvenile arc blocks', [['The Missi sandstone', 'That’s river sand from later'], ['The ocean floor blocks', 'Almost none is there'], ['The successor plutons', 'They came after']], 'It formed at the sea floor, in rifted arcs.'],
+			['When were the Flin Flon belt’s pieces joined?', 'About 1.88 to 1.87 billion years ago', [['About 100 million years ago', 'That’s Fort à la Corne'], ['About 4 billion years ago', 'They hadn’t formed yet'], ['About 1.27 billion years ago', 'That’s the Mackenzie dykes']], 'The final collision came later, from about 1.84.'],
+			['About what share of the Flin Flon belt’s early pieces is juvenile arc?', 'Two-thirds', [['Almost none', 'It’s the main part'], ['All of it', 'About a fifth is ocean floor'], ['A tenth', 'That’s closer to the plateau and island share']], 'About 68%, with 20% ocean floor.'],
+		]),
 		{ id: 'odd', name: 'Unusual igneous rocks', lesson: 'odd', make(random) {
 			const list = Igneous.ROCKS.filter(({ id }) => ['kimberlite', 'komatiite', 'carbonatite', 'lamprophyre', 'anorthosite', 'pegmatite', 'aplite', 'obsidian', 'pumice', 'peridotite', 'phonolite'].includes(id)), made = which(random, list, { ask: ({ look }) => `Which rock? ${look}.`, why: ({ look }) => `That one: ${small(look)}.`, worked: ({ made, where, know }) => `Made of: ${small(made)}. Found: ${small(where)}. ${know}` });
 			return { ask: made.ask, choices: made.choices, worked: made.worked };
@@ -381,6 +570,18 @@ const Practice = (function () {
 		]),
 		// Canada and the world: half are about a place, from places.js, and half are these
 		...Places.problems({
+			envcanada: ['Canadian environments', [
+				['Which province has a mid-ocean ridge off its coast?', 'British Columbia', [['Nova Scotia', 'The Atlantic’s ridge is far out, past Newfoundland'], ['Manitoba', 'Its coast is on Hudson Bay'], ['Prince Edward Island', 'There’s none near it']], 'The Juan de Fuca Ridge.'],
+				['Which is an old oceanic plateau?', 'Karmutsen basalts', [['Guichon Creek', 'That’s an arc batholith'], ['Eskay Creek', 'That’s a rifted arc'], ['Baker Lake', 'That’s after a collision']], 'On Vancouver Island and Haida Gwaii.'],
+				['Which formed in an arc that was pulling apart?', 'Eskay Creek', [['Bowie Seamount', 'That’s in the middle of a plate'], ['North Mountain', 'That’s a continent splitting'], ['Nueltin granites', 'Those are within a plate']], 'Very rich in gold and silver, about 175 million years old.'],
+				['Which lavas in northern Saskatchewan erupted in a basin filling with red sand?', 'Martin Lake', [['Amisk Lake', 'Those erupted under the sea, in an arc'], ['Fort à la Corne', 'That’s kimberlite'], ['Lac La Ronge', 'Those are granites']], 'Near Uranium City, about 1.82 billion years ago.'],
+			]],
+			envworld: ['World environments', [
+				['Which is the classic example of a large back-arc basin opening today?', 'Lau Basin', [['Troodos', 'That’s an old ophiolite, on land'], ['Altiplano–Puna', 'That’s a high plateau in a continental arc'], ['Ivrea Zone', 'That’s old deep crust']], 'Between Tonga and Fiji.'],
+				['Where can you see an island arc’s crust from top to bottom?', 'Kohistan', [['Mariana arc', 'It’s mostly under water'], ['Taupo', 'Only the top is showing'], ['Salton Trough', 'That’s a pull-apart basin']], 'In northern Pakistan.'],
+				['Which ophiolite likely formed above a new subduction zone?', 'Troodos', [['East African Rift', 'That’s a continent being stretched'], ['Kerguelen Plateau', 'That’s an oceanic plateau'], ['Ivrea Zone', 'That’s continental lower crust']], 'Cyprus. It has boninite.'],
+				['Which place shows a continent in several stages of splitting?', 'East African Rift', [['Mariana arc', 'That’s oceanic plates coming together'], ['Kohistan', 'That’s a collision'], ['Bonin Islands', 'That’s a forearc']], 'From first faults in the south to nearly sea floor in the north.'],
+			]],
 			saskigneous: ['Saskatchewan’s igneous', [
 				['Where do most Saskatchewan zinc and copper lenses sit?', 'Among old undersea lavas near Flin Flon', [['In kimberlite', 'That holds diamonds, if anything'], ['In Athabasca sandstone', 'That’s uranium'], ['In potash beds', 'Those are salts left by a dried-up sea']], 'They formed at vents on the sea floor.'],
 				['What’s under the farmland of southern Saskatchewan, 2 to 3 km down?', 'Granite and gneiss of the Shield', [['Basalt sea floor', 'It’s old continent'], ['Mantle', 'That’s about 40 km down'], ['Molten rock', 'Nothing’s molten there']], 'It’s the same rock that’s at the surface in the north.'],

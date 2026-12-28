@@ -194,6 +194,43 @@
 				return [result(`${say(made)} µW/m³`, made < 1.5 ? 'Low, like basalt or very old gneiss.' : made < 4 ? 'Ordinary granite is about 2.5.' : made < 6 ? 'High.' : 'Very high. Worth a look for geothermal heat, and for uranium.', `At ${say(km)} km, about ${whole(hot)} °C.`), table(['From', 'µW/m³'], [['Uranium', say(2.67 * 9.52 * u / 100)], ['Thorium', say(2.67 * 2.56 * th / 100)], ['Potassium', say(2.67 * 3.48 * k / 100)]]), note('For granite at 2,670 kg/m³, with 30 mW/m² coming from below and 5 °C at the surface. A cover of shale would make it hotter, and moving water changes everything.')];
 			} },
 
+		// ── Igneous environments ──
+		environments: { name: 'Environments', about: 'What each igneous environment is, what it makes, and how to recognize it.', fields: () => [select('environments-one', 'Environment', Environments.ALL.map(({ id, name }) => [id, name]), 'islandarc')],
+			answer() { const one = Environments.find(typed('environments-one', 'islandarc')); return [result(one.name, one.what), figure({ environment: { kind: one.id } }), table(null, [['Why it melts', one.melts], ['Rocks', one.rocks], ['Chemistry', one.chemistry], ['Look for', one.look], ['Now', one.now], ['Preserved', one.old]]), note('The drawing isn’t to scale.')]; } },
+
+		setting: { name: 'Setting charts', about: 'Which tectonic setting a basalt or granite plots in.', fields: () => typed('setting-kind', 'basalt') === 'granite'
+			? [pills('setting-kind', 'Rock', [['basalt', 'Basalt'], ['granite', 'Granite']], () => showTool('setting')), trio(box('setting-y', 'Yttrium, ppm', '20'), box('setting-nb', 'Niobium, ppm', '10'), box('setting-rb', 'Rubidium, ppm', 'optional')), example('setting', { 'setting-y': '70', 'setting-nb': '55', 'setting-rb': '210' })]
+			: [pills('setting-kind', 'Rock', [['basalt', 'Basalt'], ['granite', 'Granite']], () => showTool('setting')), pair(box('setting-ti', 'TiO₂, %', '0.9'), box('setting-v', 'Vanadium, ppm', '320')), example('setting', { 'setting-ti': '0.9', 'setting-v': '320' })],
+			answer() {
+				const CARE = note('A chart is a hint, and not proof. Plot a group of fresh samples, and check it against the field evidence.');
+				if (typed('setting-kind', 'basalt') === 'granite') {
+					const ids = ['setting-y', 'setting-nb', 'setting-rb'], [y, nb, rb] = ids.map(number);
+					if (unread(ids)) return problem(UNREAD);
+					if (y === null || nb === null) return problem('Type yttrium and niobium. Rubidium adds a second chart.');
+					if (!(y >= 1 && y <= 1000 && nb >= 1 && nb <= 1000) || (rb !== null && !(rb >= 1 && rb <= 2000))) return problem('The charts run from 1 to 1,000 ppm, and to 2,000 for rubidium.');
+					const { first, second, close } = Environments.granite({ y, nb, rb }), name = Environments.GRANITES;
+					return [result(name[second ?? first], `By ${second ? 'rubidium against yttrium plus niobium' : 'niobium against yttrium'}.`, close ? 'It’s close to a line, so don’t lean on it.' : ''), figure({ granitechart: { points: [{ y, nb }] } }), table(['Chart', 'Field'], [['Niobium and yttrium', name[first]], ...(second ? [['Rubidium, and yttrium plus niobium', name[second]]] : [])]), note('Granite from after a collision can land in any field. Rubidium moves when rock is altered.'), CARE];
+				}
+				const ids = ['setting-ti', 'setting-v'], [oxide, v] = ids.map(number);
+				if (unread(ids)) return problem(UNREAD);
+				if (oxide === null || v === null) return problem('Type both. Most labs give TiO₂ in % and vanadium in ppm.');
+				if (!(oxide > 0 && oxide <= 10 && v > 0 && v <= 2000)) return problem('TiO₂ goes up to 10%, and vanadium to 2,000 ppm.');
+				const ti = Environments.titanium(oxide), ratio = ti / v, one = Environments.basalt(ratio);
+				return [result(one.name, `Titanium over vanadium is ${say(ratio)}.`), figure({ tiv: { ti, v } }), table(['Ratio', 'Usually'], [['Under 10', 'Boninite, or low-titanium arc'], ['10 to 20', 'Island arc'], ['20 to 50', 'Mid-ocean ridge or back-arc'], ['50 to 100', 'Ocean island, alkaline']]), note(`${say(oxide)}% TiO₂ is ${whole(ti)} ppm titanium. It’s for basalt, with under about 53% silica. Magnetite takes both elements out of more evolved lava. Back-arc basalt overlaps with arcs.`), CARE];
+			} },
+
+		thickness: { name: 'Crust thickness', about: 'How thick the crust was under an old arc, from strontium, yttrium, lanthanum and ytterbium.', fields: () => [pair(box('thickness-sr', 'Strontium, ppm', '520'), box('thickness-y', 'Yttrium, ppm', '15')), pair(box('thickness-la', 'Lanthanum, ppm', 'optional'), box('thickness-yb', 'Ytterbium, ppm', 'optional')), example('thickness', { 'thickness-sr': '520', 'thickness-y': '15', 'thickness-la': '22', 'thickness-yb': '1.4' })],
+			answer() {
+				const ids = ['thickness-sr', 'thickness-y', 'thickness-la', 'thickness-yb'], [sr, y, la, yb] = ids.map(number), { strontium, lanthanum, both } = Environments.thick;
+				if (unread(ids)) return problem(UNREAD);
+				const one = sr !== null && y !== null, two = la !== null && yb !== null;
+				if (!one && !two) return problem('Type strontium and yttrium, or lanthanum and ytterbium. All four is best.');
+				if ([sr, y, la, yb].some(value => value !== null && value <= 0)) return problem('Each has to be above zero.');
+				const first = sr / y, second = la / yb / Environments.CHONDRITE, deep = one && two ? both(first, second) : one ? strontium(first) : lanthanum(second), rows = [...(one ? [['Strontium over yttrium', say(first), `${whole(strontium(first))} km`]] : []), ...(two ? [['La/Yb, over chondrite', say(second), `${whole(lanthanum(second))} km`]] : []), ...(one && two ? [['Both together', '', `${whole(deep)} km`]] : [])];
+				if (deep < 10 || deep > 90) return [result('Outside the range', `It works out to ${whole(deep)} km, which no arc has.`, 'Check the numbers, and whether the rock is altered or a pile of crystals.'), table(['From', 'Ratio', 'Crust'], rows)];
+				return [result(`About ${whole(deep)} km`, `Give or take ${one && two ? 8 : 11} km.`, deep < 25 ? 'A thin island arc.' : deep < 38 ? 'A mature island arc, or ordinary continent.' : deep < 55 ? 'Thickened crust.' : 'Very thick, like the central Andes or Tibet.'), table(['From', 'Ratio', 'Crust'], rows), note('For arc rocks with 55 to 68% silica, under 4% MgO, and rubidium over strontium from 0.05 to 0.2. Use the middle value of many fresh samples. Sundell and others, 2021.')];
+			} },
+
 		// ── Looked up ──
 		textures: { name: 'Textures', about: 'What each looks like, and what happened.', fields: () => [select('textures-one', 'Texture', [...Igneous.TEXTURES, ...Igneous.FINER].sort((a, b) => a.word.localeCompare(b.word)).map(({ id, word }) => [id, word]), 'porphyry')],
 			answer() { const one = [...Igneous.TEXTURES, ...Igneous.FINER].find(({ id }) => id === typed('textures-one', 'porphyry')); return [result(one.word, `${one.name}.`, one.means), figure({ thin: { kind: one.id, names: false } }), table(null, [['For example', one.like]])]; } },

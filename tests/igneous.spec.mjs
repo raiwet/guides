@@ -3,9 +3,9 @@ import { test, expect } from './.site/tests/kit/common.mjs';
 import { load, guideTests, tool, type, pick } from './.site/tests/kit/guide.mjs';
 
 const DOCS = '../docs/igneous';
-const made = await load(['../../../assets/js/rocks', '../../../assets/js/heat', '../../../assets/js/cases', 'places', 'magma', 'igneous', 'sums', 'facts', 'figures', 'practice', 'explorers', 'lessons'], 'Heat, Places, Magma, Igneous, Sums, Facts, Figures, Practice, Explorers, Lessons', DOCS), { Heat, Places, Magma, Igneous, Sums, Facts } = made;
-const TOOLS = ['rocks', 'melting', 'cooling', 'fraction', 'mixing', 'zircon', 'mantle', 'melts', 'norm', 'granites', 'gas', 'settling', 'source', 'taking', 'isotopes', 'warmth', 'textures', 'cases', 'terms'];
-guideTests({ name: 'Igneous Guide', docs: DOCS, made, tools: TOOLS, examples: TOOLS.filter(name => !['rocks', 'textures', 'cases', 'terms'].includes(name)) });
+const made = await load(['../../../assets/js/rocks', '../../../assets/js/heat', '../../../assets/js/cases', 'places', 'magma', 'igneous', 'sums', 'environments', 'facts', 'figures', 'practice', 'explorers', 'lessons'], 'Heat, Places, Magma, Igneous, Sums, Environments, Facts, Figures, Practice, Explorers, Lessons', DOCS), { Heat, Places, Magma, Igneous, Sums, Environments, Facts, Lessons } = made;
+const TOOLS = ['rocks', 'melting', 'cooling', 'fraction', 'mixing', 'zircon', 'mantle', 'melts', 'norm', 'granites', 'gas', 'settling', 'source', 'taking', 'isotopes', 'warmth', 'environments', 'setting', 'thickness', 'textures', 'cases', 'terms'];
+guideTests({ name: 'Igneous Guide', docs: DOCS, made, tools: TOOLS, examples: TOOLS.filter(name => !['rocks', 'environments', 'textures', 'cases', 'terms'].includes(name)) });
 
 // Bowen, 1913 and 1915, as given in Winter's textbook: 60% anorthite starts to freeze at 1475 °C with crystals of 87%
 test('the melting diagrams match Bowen’s', () => {
@@ -100,6 +100,37 @@ test('the newer tools answer', async ({ page }) => {
 	await tool(page, 'gas'); await type(page, { 'gas-water': 5, 'gas-km': 3 }); await expect(answer).toContainText('Bubbles start at 5.8 km');
 	await tool(page, 'isotopes'); await type(page, { 'isotopes-now': 0.5115, 'isotopes-age': 1855, 'isotopes-parent': 5, 'isotopes-child': 27 }); await expect(answer).toContainText('Epsilon'); await pick(page, 'isotopes-kind', 'sr'); await type(page, { 'isotopes-now': 0.70, 'isotopes-age': 1855, 'isotopes-parent': 120, 'isotopes-child': 300 }); await expect(answer).toContainText('Impossible');
 	await tool(page, 'textures'); await page.selectOption('#box-textures-one', 'welded'); await expect(answer).toContainText('Eutaxitic');
-	await tool(page, 'cases'); await page.selectOption('#box-cases-region', 'Saskatchewan'); await expect(answer.locator('.case')).toHaveCount(6); await page.selectOption('#box-cases-region', ''); await page.fill('#box-cases-find', 'Tseax'); await expect(answer.locator('h3').first()).toHaveText('Tseax');
+	await tool(page, 'cases'); await page.selectOption('#box-cases-region', 'Saskatchewan'); await expect(answer.locator('.case')).toHaveCount(8); await page.selectOption('#box-cases-region', ''); await page.fill('#box-cases-find', 'Tseax'); await expect(answer.locator('h3').first()).toHaveText('Tseax');
 	await tool(page, 'terms'); await page.fill('#box-terms-find', 'tuya'); await expect(answer).toContainText('under ice');
+});
+
+// ── Igneous environments ──
+test('every environment is complete, and its lesson is there', () => {
+	expect(new Set(Environments.ALL.map(({ id }) => id)).size).toBe(Environments.ALL.length);
+	for (const one of Environments.ALL) { for (const part of ['name', 'group', 'what', 'melts', 'rocks', 'chemistry', 'look', 'now', 'old']) expect(one[part]?.length, `${one.id}: ${part}`).toBeGreaterThan(3); expect(Lessons.find(one.lesson), one.id).toBeTruthy(); }
+});
+
+// The corners are those in Pearce, Harris and Tindle (1984), as in GeoPyTool. The rocks are typical ones from each setting
+test('the granite charts split where the published ones do', () => {
+	const at = (y, nb, rb) => { const { first, second } = Environments.granite({ y, nb, rb }); return [first, second].join(); };
+	expect(at(15, 8, 90)).toBe('either,arc'); expect(at(15, 10, 350)).toBe('either,collision'); expect(at(75, 60, 200)).toBe('within,within'); expect(at(200, 10, 5)).toBe('ridge,ridge');
+	expect(at(49, 9.5)).toBe('either,'); expect(at(49, 11)).toBe('within,'); expect(at(51, 9.5)).toBe('ridge,'); expect(at(45, 1.2)).toBe('ridge,'); expect(at(999, 101)).toBe('within,'); expect(at(999, 99)).toBe('ridge,');
+	expect(at(40, 14, 250)).toBe('within,arc'); expect(at(40, 14, 310)).toBe('within,collision'); expect(at(40, 16, 250)).toBe('within,within'); expect(at(1, 1, 79)).toBe('either,arc'); expect(at(1, 1, 81)).toBe('either,collision');
+});
+
+test('by hand: titanium, distances, speeds and crust', () => {
+	expect(Environments.titanium(1)).toBeCloseTo(5993.4, 1); expect(Environments.basalt(15).short).toBe('arc'); expect(Environments.basalt(5).short).toBe('boninite'); expect(Environments.basalt(30).short).toBe('ridge'); expect(Environments.basalt(70).short).toBe('alkaline');
+	expect(Environments.wide(45, 105)).toBeCloseTo(105, 6); expect(Environments.wide(30, 100)).toBeCloseTo(173.2, 1);
+	expect(Environments.speed(330, 14.5)).toBeCloseTo(2.28, 2); expect(Environments.age(900, 9)).toBeCloseTo(10, 6);  // the Anahim belt, and the Pacific plate
+	// Sundell and others, 2021: 19.6 ln(Sr/Y) − 24, and 17 ln(La/Yb) + 6.9. The two should nearly agree on the same crust
+	const { strontium, lanthanum, both } = Environments.thick; expect(strontium(Math.E ** 3)).toBeCloseTo(34.8, 6); expect(lanthanum(Math.E ** 2)).toBeCloseTo(40.9, 6); expect(both(30, 10)).toBeCloseTo(-10.6 + 10.3 * 3.4012 + 8.8 * 2.3026, 2); expect(Math.abs(strontium(35) - lanthanum(11))).toBeLessThan(5);
+	expect(Environments.CHONDRITE).toBeCloseTo(1.472, 3);
+});
+
+test('the environment tools answer', async ({ page }) => {
+	const answer = page.locator('#tool-answer');
+	await page.goto('./'); await tool(page, 'environments'); await expect(answer).toContainText('Marianas'); await page.selectOption('#box-environments-one', 'backarc'); await expect(answer).toContainText('Lau Basin');
+	await tool(page, 'setting'); await type(page, { 'setting-ti': 0.9, 'setting-v': 320 }); await expect(answer).toContainText('Island arc'); await expect(answer).toContainText('16.9'); await type(page, { 'setting-v': 0 }); await expect(answer).toContainText('goes up to');
+	await pick(page, 'setting-kind', 'granite'); await type(page, { 'setting-y': 15, 'setting-nb': 8 }); await expect(answer).toContainText('Volcanic arc or collision'); await type(page, { 'setting-rb': 350 }); await expect(answer.locator('.result')).toContainText('Collision'); await page.click('#tool-fields .example'); await expect(answer).toContainText('Within a plate');
+	await tool(page, 'thickness'); await type(page, { 'thickness-sr': 600, 'thickness-y': 20 }); await expect(answer).toContainText('About 43 km'); await type(page, { 'thickness-la': 22, 'thickness-yb': 1.5 }); await expect(answer).toContainText('Both together'); await type(page, { 'thickness-sr': 20 }); await expect(answer).toContainText('Outside the range');
 });

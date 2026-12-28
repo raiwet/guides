@@ -4,8 +4,8 @@ For learning igneous rocks, practising them, and doing the sums.
 
 - **Learn:** short lessons, each with a question at the end, and most with something to play with
 - **Practice:** a new problem every time, with wrong answers that come from real mistakes
-- **Tools:** rocks and textures to look up, mantle melting, cooling, fractional crystallization, mixing, assimilation, zircon and olivine, viscosity and density, gas and depth, settling, trace elements, isotopes, the CIPW norm, granite chemistry, heat from granite, notable places and a glossary
-- **Covers:** 74 lessons, from melting to ore, with Saskatchewan, the rest of Canada and the world
+- **Tools:** rocks and textures to look up, mantle melting, cooling, fractional crystallization, mixing, assimilation, zircon and olivine, viscosity and density, gas and depth, settling, trace elements, isotopes, the CIPW norm, granite chemistry, heat from granite, environments, setting charts, crust thickness, notable places and a glossary
+- **Covers:** 104 lessons, from melting to ore, with 30 on igneous environments (arcs, back-arcs, batholiths, rifts and the rest), with Saskatchewan, the rest of Canada and the world
 
 To name a rock, the [Rock Classifier](https://raiwet.ca/rock-classifier/) does it. This is about what the name means.
 
@@ -20,6 +20,7 @@ Live at **[raiwet.ca/guides/igneous](https://raiwet.ca/guides/igneous/)**.
 | `docs/igneous/assets/js/igneous.js` | The rocks, textures, shapes, volcanoes and settings. To add or change one, start here |
 | `docs/igneous/assets/js/magma.js` | The sums: melting, freezing, trace elements, zircon and olivine |
 | `docs/igneous/assets/js/sums.js` | The newer sums: viscosity, density, gas, settling, trace elements, assimilation, isotopes, granites, heat and the norm |
+| `docs/igneous/assets/js/environments.js` | The twenty igneous environments, and the sums and charts that tell them apart. To add or change one, start here |
 | `docs/igneous/assets/js/facts.js` | Sets of facts for the lessons, a line of lavas, and the glossary |
 | `docs/igneous/assets/js/places.js` | Places in Saskatchewan, Canada and the world, and what each teaches. `docs/assets/js/cases.js`, shared by the guides, turns them into lessons, problems and a tool |
 | `docs/igneous/assets/js/figures.js` | The drawings |
@@ -68,6 +69,24 @@ The lessons, practice and tabs work the same way in every guide. That part is sh
 
 What each rock looks like, where it forms, and most dates, sizes and discovery stories in the lessons and in `places.js` are general geology, not from one source.
 
+### Igneous environments, added on 2026-12-28
+
+Looked up, mostly as abstracts and search results, not whole papers:
+
+- **Depth to the slab:** Syracuse and Abers (2006): 72 to 173 km by region, averaging 105. **Cold corner to 70 or 80 km:** Wada and Wang (2009).
+- **Bonin forearc:** Reagan and others (2019 and 2023), and Expedition 352: basalt 51.9 to 51.3 million years ago, then boninite, and up to 120 km of new sea floor in under 2 million years.
+- **Back-arc basins:** Taylor and Martinez (2003) for rates, and Bevis and others (1995) for the Lau Basin's 16 cm a year. Their water (1 to 1.5%) is from Wikipedia.
+- **Coast Mountains flare-ups:** Gehrels and others (2009). The graph shows only high and low, not amounts.
+- **Flin Flon:** Lucas and others (1996) and Stern and others (1995), as given in Manitoba Geological Survey reports. The shares (68, 20 and 12%) are from its 2006 report.
+- **Hawaii's stages:** the U.S. Geological Survey. **Yellowstone's track:** the Survey, with the other view from Foulger, Christiansen and Anderson (2015). **Anahim:** Kuehn (2014) and BC Geological Survey.
+- **Northwestern B.C.:** Edwards and Russell (2000) for stretching, and Thorkelson and others (2011) for a slab window.
+- **East coast margins:** Welford (2024). **Nain and Flowers River:** Ducharme and others (2021).
+- **Titanium and vanadium:** Shervais (1982). A later test found it doesn't separate settings well.
+- **Granite chart:** Pearce, Harris and Tindle (1984). The corners are as in GeoPyTool, a published program.
+- **Crust thickness:** Sundell and others (2021), from their page. They don't say which chondrite they used, so McDonough and Sun (1995) is assumed.
+
+General knowledge, not one source: the other places' dates, sizes and stories, the depth of each level of intrusion, the usual chemistry of each environment, and how each is recognized. The drawings aren't to scale, except the sinking plate, which is a straight line where real ones bend.
+
 ### Look up now and then
 
 - Whether Gahcho Kué is still running, whether the Ring of Fire has a mine, and whether anyone's drilling for power at Mount Meager.
@@ -81,5 +100,7 @@ Lessons done, scores and what you type are kept on the device (localStorage, `ig
 ## When changing it
 
 - **It explains what names mean, and leaves naming a rock to the Rock Classifier.**
+- **An environment is one entry in `environments.js` and one drawing in `figures.js`** (`environment`). The lessons, a practice kind and the Environments tool all use it. Its `env_<id>` in `explorers.js` is made by itself.
+- **Thorium against niobium is in the Geochemistry Guide,** so it's linked, not repeated.
 - **`SETS` in `facts.js`** are short lists of facts that turn into something to flip through in a lesson, with no other code. Copy that for other guides.
 - **Four of its tools share one set of boxes for an analysis.**

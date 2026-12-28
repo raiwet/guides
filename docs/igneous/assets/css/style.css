@@ -18,6 +18,8 @@
 .look-water { stroke: var(--stream); }
 .figure .on-pale-bold, .figure .on-body { fill: var(--ink); font-weight: 700; font-size: 12px; }
 
+.figure .on-rock { stroke: rgb(255 255 255 / 55%); stroke-width: 3; paint-order: stroke; }  /* words over rock symbols, which stay pale at night */
+
 /* Lava, ash and dykes up close */
 .thin-crack { stroke-width: 1.2; }
 .glassy { fill: #6f7a6c; } .pillow-rim { stroke: #26221c; stroke-width: 4; }

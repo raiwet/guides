@@ -11,7 +11,8 @@
 	(progress.js).
 
 	The rocks are in igneous.js, the sums in magma.js and sums.js, what's looked up in facts.js, and
-	real places in places.js. The drawings are in figures.js, the
+	real places in places.js. Igneous environments
+	(arcs, back-arcs, batholiths, rifts) are in environments.js. The drawings are in figures.js, the
 	lessons in lessons.js (and what you play with in them in explorers.js), the problems in
 	practice.js, and the tools in app.js. Drawing rock (rocks.js) and cooling sheets (heat.js)
 	are shared by the guides. The lessons, practice and tabs are the shared learn.js and learn-parts.js.
@@ -102,7 +103,7 @@
 					<section class="part">
 						<h3>How to use this</h3>
 						<p><b>Learn</b> starts from nothing and builds up. <b>Practice</b> makes a new problem every time, and tells you what a wrong answer likely mixed up. <b>Tools</b> looks up rocks, textures, places and terms, and does the sums.</p>
-						<p>The lessons go in order, but each section stands alone. If you log core, start with <b>Textures and classification</b> and <b>Igneous rocks at work</b>. For Canada and the world, there’s a section of its own.</p>
+						<p>The lessons go in order, but each section stands alone. If you log core, start with <b>Textures and classification</b> and <b>Igneous rocks at work</b>. For Canada and the world, there’s a section of its own. For arcs, back-arcs, batholiths, rifts and the rest, there are five, called <b>Igneous environments</b>.</p>
 						<p>To name a rock from its minerals or chemistry, use the <a href="/rock-classifier/">Rock Classifier</a>. This guide is about what the name means.</p>
 					</section>
 					<section class="part">
@@ -124,6 +125,8 @@
 						<li><b>Gas and depth:</b> water only, with none escaping. It’s for understanding, and isn’t a forecast.</li>
 						<li><b>CIPW norm:</b> exact, but it depends on how the iron is split, and on the rock being fresh.</li>
 						<li><b>Settling, melting, assimilation:</b> right for the simple case each describes. Real magma moves, and mixes.</li>
+						<li><b>Setting charts:</b> a hint, and not proof. Every one gets some rocks of known setting wrong.</li>
+						<li><b>Crust thickness:</b> good to about 10 km, for fresh arc rock with 55 to 68% silica.</li>
 						<li><b>Isotopes:</b> as good as the numbers you type. Altered rock can give nonsense for strontium.</li>
 						<li><b>Zircon thermometry:</b> good to about 30 to 50 °C, if the rock was all melt. If it picked up old zircons, it reads too hot.</li>
 						</ul>
@@ -141,6 +144,9 @@
 						<li><b>Water in magma:</b> Wilson and Head, 1981</li>
 						<li><b>Assimilation:</b> DePaolo, 1981. <b>Granites:</b> Frost and others, 2001</li>
 						<li><b>Heat from granite:</b> Rybach, 1988. <b>Norm:</b> Cross, Iddings, Pirsson and Washington, 1902</li>
+						<li><b>Setting charts:</b> Shervais, 1982, and Pearce, Harris and Tindle, 1984</li>
+						<li><b>Crust thickness:</b> Sundell and others, 2021. <b>Depth to the slab:</b> Syracuse and Abers, 2006</li>
+						<li><b>How subduction starts:</b> Reagan and others, 2019. <b>Flare-ups:</b> Gehrels and others, 2009</li>
 						<li><b>Canada’s volcanoes:</b> Kelman and Wilson, 2024, and studies of Tseax and Mount Meager</li>
 						<li><b>Franklin eruptions:</b> Pu and others, 2022</li>
 						</ul>
@@ -161,6 +167,7 @@
 		<script src="assets/js/magma.js"></script>
 		<script src="assets/js/igneous.js"></script>
 		<script src="assets/js/sums.js"></script>
+		<script src="assets/js/environments.js"></script>  <!-- where magma forms, and the charts that tell them apart -->
 		<script src="assets/js/facts.js"></script>  <!-- what's looked up, and the glossary -->
 		<script src="assets/js/figures.js"></script>
 		<script src="assets/js/practice.js"></script>
