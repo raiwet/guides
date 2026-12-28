@@ -2,9 +2,9 @@
 import { test, expect } from './.site/tests/kit/common.mjs';
 import { load, guideTests, tab, tool, type } from './.site/tests/kit/guide.mjs';
 
-const DOCS = '../docs/structure', TOOLS = ['stereonet', 'convert', 'core', 'rings', 'plan', 'planes', 'limbs', 'apparent', 'rake', 'points', 'ground', 'untilt', 'slip', 'riedel', 'stress', 'mohr', 'shear', 'slope', 'cases', 'terms'];
-const made = await load(['../../../assets/js/cases', 'places', '../../../assets/js/geometry', 'forces', 'facts', 'figures', 'practice', 'explorers', 'lessons'], 'Geometry, Forces, Facts, Figures, Practice, Explorers, Lessons', DOCS), { Geometry, Forces, Facts, Figures, Practice, Explorers } = made;
-guideTests({ name: 'Structure Guide', docs: DOCS, made, tools: TOOLS, examples: ['convert', 'rings', 'limbs', 'ground', 'untilt', 'slip', 'riedel', 'stress', 'mohr', 'shear', 'slope'] });
+const DOCS = '../docs/structure', TOOLS = ['stereonet', 'convert', 'core', 'rings', 'plan', 'planes', 'limbs', 'apparent', 'rake', 'points', 'ground', 'untilt', 'slip', 'riedel', 'stress', 'mohr', 'shear', 'sense', 'slope', 'cases', 'terms'];
+const made = await load(['../../../assets/js/cases', 'places', '../../../assets/js/geometry', 'forces', 'facts', 'indicators', 'figures', 'practice', 'explorers', 'lessons'], 'Geometry, Forces, Facts, Indicators, Figures, Practice, Explorers, Lessons', DOCS), { Geometry, Forces, Facts, Indicators, Figures, Practice, Explorers } = made;
+guideTests({ name: 'Structure Guide', docs: DOCS, made, tools: TOOLS, examples: ['convert', 'rings', 'limbs', 'ground', 'untilt', 'slip', 'riedel', 'stress', 'mohr', 'shear', 'sense', 'slope'] });
 const line = (trend, plunge) => ({ trend, plunge }), plane = (strike, dip) => ({ strike, dip });
 const apart = (a, b) => Geometry.angleBetween(Geometry.lineVector(a), Geometry.lineVector(b));
 
@@ -121,6 +121,52 @@ test('stress, slip and strain match sums done by hand', () => {
 	// The crust's strength peaks near 300 °C, about 12 km down where it warms by 25 °C a km, and shallower where it's hotter
 	expect(Forces.turnsAt(25)).toBeGreaterThan(10); expect(Forces.turnsAt(25)).toBeLessThan(14); expect(Forces.turnsAt(40)).toBeLessThan(Forces.turnsAt(20));
 	expect(Forces.slides(plane(0, 70), plane(10, 45), 30).could).toBe(true); expect(Forces.slides(plane(0, 70), plane(10, 25), 30).could).toBe(false); expect(Forces.slides(plane(0, 70), plane(60, 45), 30).could).toBe(false); expect(Forces.topples(plane(0, 70), plane(180, 70), 30).could).toBe(true); expect(Forces.wedge(plane(0, 70), plane(320, 60), plane(40, 60), 30).could).toBe(true);
+});
+
+// ── Kinematic indicators ─────────────────────
+test('rock flows round a rolling grain the way it should', () => {
+	const { flowPast, carried, moved, longest, rowOf, shiftOf, luck } = Indicators, close = (made, wanted, digits = 6) => expect(made).toBeCloseTo(wanted, digits);
+	// Stuck to the grain at its edge, plain shear far away, and no rock made or lost anywhere
+	for (const turn of [0, 40, 100, 200, 290]) { const [x, y] = [Geometry.cos(turn), Geometry.sin(turn)], edge = flowPast([x * 1.0000001, y * 1.0000001]), far = flowPast([x * 400, y * 400]); close(edge[0], y / 2, 4); close(edge[1], -x / 2, 4); close(far[0] / 400, y, 3); close(far[1] / 400, 0, 3);
+		for (const size of [1.2, 2, 5]) { const h = 1e-4, at = [x * size, y * size]; close((flowPast([at[0] + h, at[1]])[0] - flowPast([at[0] - h, at[1]])[0] + flowPast([at[0], at[1] + h])[1] - flowPast([at[0], at[1] - h])[1]) / (2 * h), 0, 5); } }
+	// Halfway round after a shear of 2 pi: it turns at half the shear rate, clockwise as the top goes right
+	const half = carried([0.5, 0], 2 * Math.PI); close(half[0], -0.5, 4); close(half[1], 0, 4); expect(carried([0, 0.5], 1)[0]).toBeGreaterThan(0.2);
+	// Squashing and shearing keep the same area. All shearing is plain shear, and all squashing has no sideways part
+	for (const mix of [0, 0.3, 0.7, 1]) { const go = moved(mix, 1.4), [a, b] = [go([1, 0]), go([0, 1])]; close(a[0] * b[1] - a[1] * b[0], 1); } close(moved(1, 1.4)([0, 1])[0], 1.4); close(moved(0, 1.4)([0, 1])[0], 0);
+	expect(longest(1)).toBe(Infinity); close(longest(0), 1); close(longest(0.6), 2);  // a grain twice as long as wide stops at W = (4 - 1) / (4 + 1)
+	// Pieces that turned: both kinds make the row longer
+	expect(rowOf(98, 46)).toBeGreaterThan(1); expect(rowOf(148, -13)).toBeGreaterThan(1); close(rowOf(90, 30), 1 / Geometry.cos(30));
+	// Lifted 40 m, sheets dipping 45 shift 40 m the way they dip
+	close(shiftOf({ up: 40, sideways: 0, dip: 45, isEast: true }), 40); close(shiftOf({ up: 40, sideways: 0, dip: 45, isEast: false }), -40); close(shiftOf({ up: 0, sideways: 25, dip: 45, isEast: false }), 25);
+	// A coin toss: 18 of 20 or better, both ways, is 2 × (190 + 20 + 1) / 2^20
+	close(luck(18, 2), 422 / 1048576, 9); close(luck(10, 10), 1); close(luck(3, 0), 0.25); close(luck(0, 0), 1);
+});
+
+test('left is always the mirror of right, and each indicator is described the right way round', () => {
+	const words = (name, values) => Explorers[name].show({ way: 'right', much: 100, kind: '', view: '', ...values }).words;
+	for (const id of Indicators.IDS) for (const kind of id === 'axes' ? ['cool', 'medium', 'hot', 'hottest'] : [undefined, 'bands', 'delta', 'low', 'shearband', 'across', 'off', 'two', 'reverse']) { const strip = made => made.replace(/kin-\d+/g, ''), right = strip(Figures.indicator({ id, kind, plain: true })), left = strip(Figures.indicator({ id, kind, toRight: false, plain: true })); expect(left.replace('<g transform="translate(320 0) scale(-1 1)">', '').replace('</g></g></g>', '</g></g>'), id).toBe(right); }
+	// Foliation leans up towards the way the top went, and what cuts down that way slid with it
+	expect(words('kinsc', { kind: 'sc' })).toContain('leans <b>right'); expect(words('kinsc', { kind: 'bands' })).toContain('down to the right'); expect(words('kinfolds', { much: 80 })).toContain('a Z'); expect(words('kinfolds', { much: 80, way: 'left' })).toContain('an S'); expect(words('kingashes', { kind: 'one' })).toContain('<b>Z</b>');
+	// A delta tail really does cross the middle line, and a sigma tail doesn't: the rim, just right of the grain, goes from above the line to below it
+	const rim = shear => Array.from({ length: 720 }, (_, i) => Indicators.carried([1.42 * Geometry.cos(i / 2), 1.42 * Geometry.sin(i / 2)], shear)).filter(([x, y]) => x > 1 && x < 1.9 && Math.abs(y) < 0.6), lowest = shear => Math.min(...rim(shear).map(([, y]) => y));
+	expect(lowest(9)).toBeLessThan(0); const far = Array.from({ length: 720 }, (_, i) => Indicators.carried([1.42 * Geometry.cos(i / 2), 1.42 * Geometry.sin(i / 2)], 9)).filter(([x]) => x > 4); expect(far.length).toBeGreaterThan(5); for (const [, y] of far) expect(y).toBeGreaterThan(0);
+	expect(words('kinoffset', { up: 40, sideways: 0, dip: 45 })).toMatch(/dips east looks shifted <b>40 m right.*dips west looks shifted <b>40 m left/); expect(words('kincount', { right: 9, left: 7 })).toContain('No clear sense'); expect(words('kincount', { right: 18, left: 2 })).toContain('Top to the right');
+});
+
+test('a sense becomes a direction, on an outcrop and in core', () => {
+	const kind = (one, way) => Forces.nameSlip(one, way).name, seen = (one, on, looking, went) => Forces.seenOn({ plane: one, line: on, looking, went });
+	expect(kind(plane(45, 60), seen(plane(45, 60), line(135, 60), 45, 'up'))).toBe('reverse'); expect(kind(plane(45, 60), seen(plane(45, 60), line(135, 60), 45, 'down'))).toBe('normal'); expect(kind(plane(45, 60), seen(plane(45, 60), line(135, 60), 45, 'right'))).toBe('normal');  // looking along the strike, the dip is to the right
+	// Looking north at a flat zone, right is east. From behind, it's west
+	expect(seen(plane(0, 0), line(90, 0), 0, 'right')[0]).toBeCloseTo(1, 6); expect(seen(plane(0, 0), line(90, 0), 180, 'right')[0]).toBeCloseTo(-1, 6); expect(seen(plane(0, 0), line(0, 0), 0, 'right')).toBe(null); expect(seen(plane(0, 60), line(0, 0), 90, 'up')).toBe(null);
+	// The south side of a vertical, east-west fault goes west: the far side, north, went right. The upper side is on the right of the strike
+	expect(kind(plane(90, 90), seen(plane(90, 90), line(90, 0), 180, 'right'))).toBe('right-lateral');
+	// Down a vertical hole through a plane dipping 45 to azimuth 0's far side: gamma 0 is down the dip, so the upper side going that way is normal
+	const core = more => { const { plane, way } = Forces.seenInCore({ hole: line(0, 90), alpha: 45, beta: 0, gamma: 0, isAlong: true, ...more }); return kind(plane, way); };
+	expect(core({})).toBe('normal'); expect(core({ isAlong: false })).toBe('reverse'); expect(core({ gamma: 180 })).toBe('reverse');
+	// A hole that comes at a plane from below has the upper side down the hole, so the same words mean the opposite
+	const under = { hole: line(90, 20), alpha: Geometry.coreFromPlane(line(90, 20), plane(0, 60)).alpha, beta: Geometry.coreFromPlane(line(90, 20), plane(0, 60)).beta }, along = Geometry.arrowInCore(under.hole, under.alpha, under.beta, 0), made = Forces.seenInCore({ ...under, gamma: 0, isAlong: true });
+	expect(Geometry.angleOfPlanes(made.plane, plane(0, 60))).toBeLessThan(0.01); expect(Geometry.dot(along, made.way)).toBeCloseTo(Geometry.dot(Geometry.lineVector(under.hole), Geometry.poleVector(plane(0, 60))) >= 0 ? 1 : -1, 6);
+	for (const gamma of [0, 50, 120, 180, 300]) expect(apart(Geometry.lineFrom(Geometry.arrowInCore(line(37, 62), 40, 110, gamma)), Geometry.lineInCore(line(37, 62), 40, 110, gamma))).toBeLessThan(1e-4);
 });
 
 test('the lists hold together', () => {
@@ -301,6 +347,7 @@ test('the newer tools answer', async ({ page }) => {
 	await fill('stress'); await says('left-lateral'); await says('strike-slip faulting'); await type(page, { 'stress-water': '28' }); await says('It would slip'); await type(page, { 'stress-water': '45' }); await says('It would open'); await type(page, { 'stress-small': '70' }); await says('Swap them');
 	await fill('mohr'); await says('It holds'); await type(page, { 'mohr-water': '24' }); await says('It breaks'); await says('30° from the hardest push');
 	await fill('shear'); await says('2.4'); await type(page, { 'shear-angle': '45' }); await says('No shear yet'); await type(page, { 'shear-angle': '60' }); await says('steeper than that');
+	await fill('sense'); await says('Reverse'); await says('Top to the 315 (NW), going up at 60°'); await pick('sense-went', 'down'); await says('Normal'); await type(page, { 'streak-trend': 45, 'streak-plunge': 0, 'sense-looking': 315 }); await says('nearly level'); await pick('sense-went', ''); await says('ateral'); await type(page, { 'streak-trend': 315, 'streak-plunge': 40 }); await says('can’t lie on it'); await pick('sense-from', 'core'); await page.locator('#tool-fields .example').click(); await says('The plane is');
 	await fill('slope'); await says('It could move'); await says('as a wedge'); await type(page, { 'joint1-direction': 180, 'joint1-dip': 80, 'joint2-direction': '', 'joint2-dip': '' }); await says('leaning into the face'); await type(page, { 'joint1-dip': 10 }); await says('Not by these joints');
 	await tool(page, 'terms'); await type(page, { 'terms-find': 'dextral' }); await says('Strike-slip fault'); await type(page, { 'terms-find': 'zzz' }); await says('isn’t here');
 	// What was added to the older ones
@@ -311,8 +358,8 @@ test('the newer tools answer', async ({ page }) => {
 
 test('notable places can be looked up', async ({ page }) => {
 	await page.goto('./'); await tool(page, 'cases');
-	const answer = page.locator('#tool-answer'); await expect(answer.locator('.case')).toHaveCount(35);
-	await page.selectOption('#box-cases-region', 'Canada'); await expect(answer.locator('.case')).toHaveCount(15);
+	const answer = page.locator('#tool-answer'); await expect(answer.locator('.case')).toHaveCount(40);
+	await page.selectOption('#box-cases-region', 'Canada'); await expect(answer.locator('.case')).toHaveCount(16);
 	await page.selectOption('#box-cases-region', ''); await page.fill('#box-cases-find', 'Lewis Thrust'); await expect(answer.locator('h3').first()).toHaveText('Lewis Thrust');
 	await page.fill('#box-cases-find', 'zzz'); await expect(answer).toContainText('No place here matches');
 });

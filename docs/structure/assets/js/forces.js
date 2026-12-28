@@ -33,6 +33,18 @@ const Forces = (function () {
 		return { rake: Geometry.rakeOf(plane, lineFrom(way)), dip, sideways, steep, name: steep > 70 ? dip : steep < 20 ? `${sideways}-lateral` : `${dip} and ${sideways}-lateral` };
 	}
 
+	// Which way the side above went, from a shear sense seen on a face or in core. Null if it can't be told
+	//   seenOn    the line, the direction you were looking, and which way the upper side went: right, left, up or down
+	//   seenInCore   whether the up-hole side went the way the line's gamma points (isAlong), or the other way
+	function seenOn({ plane, line, looking, went }) {
+		const along = lineVector(line), out = poleVector(plane), held = plus(along, times(out, -dot(along, out))), way = unit(held), right = [cos(looking), -sin(looking), 0], part = went === 'up' || went === 'down' ? way[2] * (went === 'up' ? 1 : -1) : dot(way, right) * (went === 'right' ? 1 : -1);
+		return Math.abs(part) < 0.17 ? null : times(way, Math.sign(part));
+	}
+	function seenInCore({ hole, alpha, beta, gamma, isAlong }) {
+		const plane = Geometry.planeFromCore(hole, alpha, beta), arrow = Geometry.arrowInCore(hole, alpha, beta, gamma), isAbove = dot(lineVector(hole), poleVector(plane)) >= 0;  // the hole goes down through it, so the up-hole side is the upper side
+		return { plane, way: times(arrow, isAlong === isAbove ? 1 : -1) };
+	}
+
 	// ── How far a fault moved ────────────────────
 	// From how far a bed looks shifted along the fault on a map, and the way it slid. Null if it slid along the bed, which shifts nothing
 	function slipFrom({ fault, bed, shift, rake }) {
@@ -80,5 +92,5 @@ const Forces = (function () {
 	function topples(face, plane, grip, wide = 20) { const off = apart(dipWay(plane), dipWay(face) + 180); return { off, could: off <= wide && 90 - plane.dip <= face.dip - grip }; }
 	function wedge(face, one, two, grip) { const line = Geometry.intersection(one, two); if (!line) return null; const seen = faceAlong(face, line.trend); return { line, seen, daylights: seen > 0 && line.plunge < seen, steep: line.plunge > grip, could: seen > 0 && line.plunge < seen && line.plunge > grip }; }
 
-	return { onPlane, friction, breaksAt, locksAt, restart, strength, onFault, nameSlip, slipFrom, shearFrom, stretchOf, waves, cracks, flows, turnsAt, acrossBed, depthTo, stretched, BESIDE, beside, faceAlong, slides, topples, wedge };
+	return { onPlane, friction, breaksAt, locksAt, restart, strength, onFault, nameSlip, seenOn, seenInCore, slipFrom, shearFrom, stretchOf, waves, cracks, flows, turnsAt, acrossBed, depthTo, stretched, BESIDE, beside, faceAlong, slides, topples, wedge };
 })();

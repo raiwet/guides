@@ -135,6 +135,29 @@ main.tool { --rock: color-mix(in srgb, var(--brand) 14%, var(--bg)); }  /* --sec
 .figure .symbol-round { fill: none; stroke: var(--text); stroke-width: 1.8; }
 .figure .symbol-name { fill: var(--text); }
 
+/* Kinematic indicators (indicators.js) */
+.scene-edge, .core-cut { stroke: color-mix(in srgb, var(--text) 60%, var(--bg)); stroke-width: 1.3; }
+.core-cut { stroke-width: 2; }
+.grain-mark { stroke: var(--text); stroke-width: 1.6; }
+.figure .crystal { fill: color-mix(in srgb, #d9a441 70%, var(--bg)); stroke: var(--text); stroke-width: 1.6; }
+.figure .fish { fill: color-mix(in srgb, var(--third) 38%, var(--bg)); stroke: var(--third); stroke-width: 1.5; }
+.fish-line { stroke: var(--third); stroke-width: 0.8; }
+.fish-trail { stroke: var(--third); stroke-width: 2.4; }
+.figure .quartz-1 { fill: color-mix(in srgb, var(--text) 18%, #fff); }
+.figure .quartz-2 { fill: color-mix(in srgb, var(--text) 30%, #fff); }
+.figure .axis-spot { fill: var(--second); }
+.figure .garnet { fill: color-mix(in srgb, var(--second) 26%, var(--bg)); stroke: var(--second); stroke-width: 2; }
+.garnet-trail { stroke: var(--text); stroke-width: 1.5; }
+.figure .upper-block { fill: color-mix(in srgb, var(--brand) 26%, var(--bg)); stroke: var(--text); stroke-width: 1.4; }
+.figure .host { fill: color-mix(in srgb, var(--brand) 10%, var(--bg)); }
+.figure .gouge { fill: color-mix(in srgb, #d9a441 26%, var(--bg)); }
+.fault-through { stroke-width: 5; }
+.streak { stroke: color-mix(in srgb, var(--brand) 75%, var(--bg)); stroke-width: 1.8; }
+.figure .cube-face { fill: color-mix(in srgb, var(--rock) 70%, var(--bg)); stroke: color-mix(in srgb, var(--text) 60%, var(--bg)); stroke-width: 1.2; }
+.figure .cube-picked { fill: color-mix(in srgb, var(--second) 34%, var(--bg)); }
+.cube-edge { stroke: var(--second); stroke-width: 2.8; }
+.dyke { stroke: var(--second); stroke-width: 8; stroke-linecap: butt; }
+
 /* The list of what's on the stereonet */
 .net-list { margin: 0; padding: 0; list-style: none; }
 .net-list li { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.35rem 0; border-top: 1px solid var(--pill-bg); font-variant-numeric: tabular-nums; }

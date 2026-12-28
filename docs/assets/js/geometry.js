@@ -85,10 +85,11 @@ const Geometry = (function () {
 	}
 	const trueThickness = (length, alpha) => length * sin(alpha);
 	// A line lying in a plane, in core. gamma is measured in the plane, clockwise looking down the hole, from the down-hole end of the ellipse
-	function lineInCore(hole, alpha, beta, gamma) {
+	function arrowInCore(hole, alpha, beta, gamma) {  // as a direction, which can point up: gamma 0 is towards the down-hole end, and 180 the up-hole end
 		const axis = lineVector(hole), out = around360(hole, beta), long = plus(times(axis, cos(alpha)), times(out, sin(alpha)));
-		return lineFrom(turned(long, plus(times(axis, sin(alpha)), times(out, -cos(alpha))), gamma));
+		return turned(long, plus(times(axis, sin(alpha)), times(out, -cos(alpha))), gamma);
 	}
+	const lineInCore = (...core) => lineFrom(arrowInCore(...core));
 	// Every plane that fits the alphas from two or more holes with no orientation: [{ hole, alpha }]. Two give up to four, best first.
 	// off is the most any alpha is wrong by, in degrees. With more than two, the answer is nudged until it fits them all as well as it can
 	function planesFromAlphas(readings) {
@@ -199,5 +200,5 @@ const Geometry = (function () {
 		return rake === 0 ? { trend: plane.strike, plunge: 0 } : rake === 180 ? { trend: around(plane.strike + 180), plunge: 0 } : lineFromRake(plane, rake);
 	});
 
-	return { sin, cos, tan, around, dot, cross, times, plus, unit, lineVector, lineFrom, dipDirection, strikeVector, dipVector, pole, poleVector, planeFromPole, intersection, angleBetween, angleOfPlanes, planeThrough, apparentDip, lineFromRake, rakeOf, around360, planeFromCore, coreFromPlane, trueThickness, lineInCore, planesFromAlphas, turned, layFlat, foldFrom, planeFromText, inQuarters, threePoints, axesOf, summary, spread, crowding, onNet, offNet, greatCircle };
+	return { sin, cos, tan, around, dot, cross, times, plus, unit, lineVector, lineFrom, dipDirection, strikeVector, dipVector, pole, poleVector, planeFromPole, intersection, angleBetween, angleOfPlanes, planeThrough, apparentDip, lineFromRake, rakeOf, around360, planeFromCore, coreFromPlane, trueThickness, arrowInCore, lineInCore, planesFromAlphas, turned, layFlat, foldFrom, planeFromText, inQuarters, threePoints, axesOf, summary, spread, crowding, onNet, offNet, greatCircle };
 })();

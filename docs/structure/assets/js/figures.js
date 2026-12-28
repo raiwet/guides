@@ -27,7 +27,7 @@
 //   ellipse  a line on the plane that cuts core           outcrop  a bed crossing a slope, from the side
 //   depths   the heights of a buried surface, on a map    abut     joints that stop at others
 //   angled   an old fault, and the push on it             mohr     Mohr’s circle
-// The ones that any guide can use, like graph and flow, come from learn-parts.js
+// The ones that any guide can use, like graph and flow, come from learn-parts.js. Kinematic indicators are in indicators.js
 const Figures = (function () {
 	const { sin, cos, tan, dot, cross, times, plus, unit, lineVector, strikeVector, dipVector, poleVector } = Geometry;
 	const fixed = value => (Math.abs(value) < 0.05 ? 0 : value).toFixed(1);
@@ -345,9 +345,7 @@ const Figures = (function () {
 	function clast({ kind, toRight = true, plain, label = 'A clue in a shear zone' }) {
 		let made = '<rect x="0" y="0" width="320" height="190" class="shear-zone"/>';
 		if (kind === 'bands') {
-			const every = 104, step = 13, over = step / tan(25), drop = at => { const t = Math.max(0, Math.min(1, (at - every + 34) / 34)); return -at * 0.24 + every * 0.24 * t * t * (3 - 2 * t); };
-			for (let row = -2; row < 19; row++) made += path(Array.from({ length: 121 }, (_, i) => { const x = i * 3 - 20, at = (((x - row * over) % every) + every) % every; return [x, row * step + drop(at)]; }), 'shear-foliation');
-			for (let k = -5; k < 5; k++) made += path([[k * every - 17 + 12 / tan(25), 0], [k * every - 17 + 212 / tan(25), 200]], 'shear-plane');
+			made = `<g transform="translate(0 7)">${Indicators.scene('fabric', 1, 'bands')}</g>`;
 		} else {
 			const around = kind === 'sigma' ? 0 : 1;
 			for (const lift of [-80, -62, -46, 46, 62, 80]) made += path(Array.from({ length: 65 }, (_, i) => { const x = i * 5, near = Math.exp(-(((x - 160) / 62) ** 2)), push = Math.abs(lift) < 50 ? 9 : 4; return [x, 97 + lift + Math.sign(lift) * near * push]; }), 'shear-foliation');
@@ -448,5 +446,5 @@ const Figures = (function () {
 		return Draw.figures.graph({ label, x: { from, to, name: 'clamping, MPa' }, y: { from: 0, to: high, name: 'sliding, MPa' }, square: true, lines: [{ points: [[Math.max(from, -grip / mu), Math.max(0, grip + mu * from)], [to, grip + mu * to]], look: 'look-text' }, ...(water ? [{ points: circle(0), look: 'look-faint dashed' }] : []), { points: circle(water) }], dots: [{ x: least - water, y: 0, look: 'fill-main', name: 'σ3', side: 'right' }, { x: most - water, y: 0, look: 'fill-main', name: 'σ1', side: 'left' }, ...(one ? [{ x: one.normal - water, y: one.shear, name: 'this one' }] : [])] });
 	}
 
-	return { ...Draw.figures, block, net, core, drilled, fold, fault, squeezed, traces, shear, nose, cleaved, younging, jog, valley, tracing, deformed, boudins, buckled, pushed, holed, riedel, clast, steps, parasitic, refold, crossed, slanted, face, symbols, ellipse, outcrop, depths, abut, angled, mohr, foliationAngle, spotOn, smallShape, LEAN };
+	return { ...Draw.figures, ...Indicators.figures, block, net, core, drilled, fold, fault, squeezed, traces, shear, nose, cleaved, younging, jog, valley, tracing, deformed, boudins, buckled, pushed, holed, riedel, clast, steps, parasitic, refold, crossed, slanted, face, symbols, ellipse, outcrop, depths, abut, angled, mohr, foliationAngle, spotOn, smallShape, LEAN };
 })();

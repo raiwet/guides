@@ -243,6 +243,36 @@
 				const shear = Forces.shearFrom(angle), { long } = Forces.stretchOf(shear);
 				return [result(`A shear strain of ${say(shear, 2)}`, `A circle would now be ${say(long, 2)} times as long as it was, and ${say(1 / long, 2)} times as wide.`, wide > 0 ? `If it’s the same right across, one side moved about ${metres(shear * wide)} past the other.` : '', angle < 5 ? 'Below about 5°, a degree either way changes this enormously. Call it “a lot”.' : ''), figure({ shear: { strain: Math.min(shear, 6), show: 'foliation' } }), note('Real zones shear most in the middle. Measure the angle every metre or so across, work out each piece, and add them up. It’s for simple shear, with no squashing.')];
 			} },
+		sense: { name: 'Shear sense', about: 'Turns “top to the right” into a compass direction and a kind of movement.', fields() {
+			const isCore = Boolean(typed('sense-from'));
+			return [pills('sense-from', 'You saw it', [['', 'On an outcrop'], ['core', 'In oriented core']], () => showTool('sense')), ...(isCore ? [formatPills(), ...lineBoxes('drilled', 'The hole, at that depth', ['Azimuth', 'Dip']), trio(box('sense-alpha', 'Alpha', '50'), box('sense-beta', 'Beta', '120'), box('sense-gamma', 'Gamma', '40')), conventions(), pills('sense-along', 'The up-hole side went', [['', 'The way gamma points'], ['back', 'The other way']]), note('Gamma is the lineation’s, measured clockwise looking down the hole, from the down-hole end of the ellipse. The arrow you measured to is the way gamma points.')]
+				: [formatPills(), ...planeBoxes('sheared', 'The foliation, or the fault'), ...lineBoxes('streak', 'The line on it'), box('sense-looking', 'You were looking towards', '000'), pills('sense-went', 'The upper side went', [['', 'Right'], ['left', 'Left'], ['up', 'Up'], ['down', 'Down']])]), example('sense', isCore ? { 'drilled-trend': '315', 'drilled-plunge': '60', 'sense-alpha': '60', 'sense-beta': '10', 'sense-gamma': '170', 'sense-along': '' } : { 'sheared-direction': '045', 'sheared-dip': '60', 'streak-trend': '135', 'streak-plunge': '60', 'sense-looking': '045', 'sense-went': 'up', format: 'strike' })];
+			},
+			answer() {
+				const isCore = Boolean(typed('sense-from')); let plane, way, extra = '';
+				if (isCore) {
+					const hole = readLine('drilled'), [alpha, beta, gamma] = ['alpha', 'beta', 'gamma'].map(id => number(`sense-${id}`));
+					if (unread(['drilled-trend', 'drilled-plunge', 'sense-alpha', 'sense-beta', 'sense-gamma'])) return problem(UNREAD);
+					if (!hole || alpha === null || beta === null || gamma === null) return [];
+					if (!isIn(alpha, 1, 89) || !isIn(beta, 0, 360) || !isIn(gamma, 0, 360)) return problem('Alpha goes from 1 to 89 here, and beta and gamma from 0 to 360.');
+					({ plane, way } = Forces.seenInCore({ hole, alpha, beta: betaIn(beta), gamma, isAlong: !typed('sense-along') }));
+					if (hole.plunge > 85) extra = VERTICAL;
+				} else {
+					const line = readLine('streak'), looking = number('sense-looking'); plane = readPlane('sheared');
+					if (isBadPlane('sheared')) return problem(PLANE_RANGE);
+					if (unread(['streak-trend', 'streak-plunge', 'sense-looking'])) return problem(UNREAD);
+					if (!plane || !line || looking === null) return [];
+					if (!isIn(looking, 0, 360)) return problem('The direction you were looking goes from 0 to 360.');
+					const off = 90 - Geometry.angleBetween(Geometry.lineVector(line), Geometry.poleVector(plane));
+					if (off > 15) return problem(`That line is ${whole(off)}° away from the plane, so it can’t lie on it. Check both.`);
+					way = Forces.seenOn({ plane, line, looking: Geometry.around(looking), went: typed('sense-went') || 'right' });
+					if (!way) return problem(['up', 'down'].includes(typed('sense-went')) ? 'That line’s nearly level, so up and down don’t work. Use right or left.' : 'Looking that way, the line runs almost towards you or straight up. Use up or down, or look along the strike of something else.');
+					const best = Geometry.cross(Geometry.poleVector(plane), Geometry.lineVector(line)), flat = Math.hypot(best[0], best[1]), view = Geometry.lineVector({ trend: looking, plunge: 0 }), askew = flat < 0.35 ? 0 : Geometry.angleBetween(view, [best[0], best[1], 0]);
+					if (flat < 0.35) extra = 'The best face here is close to level: look straight down on it.'; else if (askew > 30) extra = `You were looking ${whole(askew)}° away from square to the best face, so check it on a better one.`;
+				}
+				const { trend, plunge } = Geometry.lineFrom(way), isUp = way[2] > 0, heading = whole(isUp ? trend + 180 : trend), made = Forces.nameSlip(plane, way), isSteep = plunge > 75, upper = plane.dip > 85 ? `It’s close to vertical, so “upper” means the side to the ${Practice.compass(plane.strike + 90)}.` : '';
+				return [result(plane.dip < 5 ? `Top to the ${three(heading)}` : `${made.name.charAt(0).toUpperCase()}${made.name.slice(1)}`, plane.dip < 5 ? '' : isSteep ? `The upper side went nearly straight ${isUp ? 'up' : 'down'}.` : `Top to the ${three(heading)} (${Practice.compass(heading)})${plunge < 1 ? ', level' : `, going ${isUp ? 'up' : 'down'} at ${whole(plunge)}°`}.`, `${isCore ? `The plane is ${sayPlane(plane)}, and the line is ${sayLine(Geometry.lineFrom(way))}. ` : ''}The line’s rake is ${whole(Geometry.rakeOf(plane, Geometry.lineFrom(way)))}°, from the strike end you face by the right-hand rule.`, upper, extra), ...figures([{ block: { planes: [plane], line: Geometry.lineFrom(way) } }]), note('The arrow is the line, drawn pointing down, whichever way the rock went. This is only as good as the indicator you read, so get several that agree.')];
+			} },
 		slope: { name: 'Rock slope stability', about: 'Whether joints could let blocks slide or topple out of a rock face, by direction alone.', fields: () => [formatPills(), ...planeBoxes('slope', 'The rock face'), ...planeBoxes('joint1', 'A joint set'), ...planeBoxes('joint2', 'Another, if there is one'), box('slope-grip', 'Friction angle', '30'), example('slope', { 'slope-direction': '000', 'slope-dip': '70', 'joint1-direction': '320', 'joint1-dip': '60', 'joint2-direction': '045', 'joint2-dip': '55', 'slope-grip': '30', format: 'strike' })],
 			answer() {
 				const face = readPlane('slope'), joints = ['joint1', 'joint2'].map(readPlane), grip = number('slope-grip') ?? 30;
