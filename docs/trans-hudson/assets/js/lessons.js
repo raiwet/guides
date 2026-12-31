@@ -75,7 +75,7 @@ const Lessons = (function () {
 				{ explore: 'tale_thompson', start: { which: 'Nickel' } },
 				{ text: 'So while arcs were running into each other in the ocean, its far side was having a quite separate pulse of magma. Why isn’t agreed. A plume, or stretching behind a trench, are both suggested.' },
 			], check: { ask: 'What did the mud at Thompson add to the magma?', choices: [['Sulphur', true, 'It made drops of sulphide, which gathered the nickel.'], ['Nickel', false, 'That came from the mantle, in the magma.'], ['Water, which cooled it', false, 'It may have had some, but the sulphur is what mattered.']] }, practice: ['ocean', 'oreprocess'], tool: 'ores' },
-			{ id: 'wide', title: 'Width of the Manikewan Ocean', about: 'Manikewan, and what’s left of its floor', parts: [
+			{ id: 'wide', title: 'Width of the Manikewan Ocean', about: 'A rough upper figure, and what’s left of its floor', parts: [
 				{ text: 'The usual number is <b>up to about 5,000 km</b>, as wide as the North Atlantic. It’s from old magnetism, which gives how far north or south each side was.' },
 				{ explore: 'size', start: { wide: 5000, speed: 6 } },
 				{ text: 'Treat it as a rough upper figure. Few rocks of the right age have kept their magnetism through the later heat, and it says nothing about east to west.' },
@@ -151,7 +151,7 @@ const Lessons = (function () {
 				{ text: 'By 1,835 it was being squeezed shut, and by 1,810 its middle was at about 750 °C. Burial alone can’t heat rock that much, that fast, at only 20 km. So the crust below must already have been hot, or thin, or both. Many think the basin had only just opened, behind an arc.' },
 				{ text: 'In Saskatchewan, it’s a narrow arm between the Glennie and La Ronge, and a wide part in the east. Most is in Manitoba.' },
 			], check: { ask: 'What’s odd about the Kisseynew’s heat?', choices: [['It got very hot without being deep', true, 'About 750 °C, at around 20 km. That’s about 37 °C for each km.'], ['It never got hot', false, 'It partly melted.'], ['It was hottest at its edges', false, 'It was hottest in the middle.']] }, practice: ['joining', 'heat'], tool: 'depth' },
-			{ id: 'rivers', title: 'Missi and McLennan groups', about: 'The Missi and McLennan groups', parts: [
+			{ id: 'rivers', title: 'Missi and McLennan groups', about: 'Rivers on new land', parts: [
 				{ text: 'By about 1,845 million years ago, the joined arcs were high enough for rivers. They laid gravel and sand on worn volcanic rock. It’s the <b>Missi Group</b> on the Flin Flon side, and the <b>McLennan Group</b> on the La Ronge side.' },
 				{ text: 'On Missi Island, in Amisk Lake, you can put a hand on the contact: red-weathered lava, then pebbles of that same lava. There were no plants, so the rivers spread out in wide, shallow braids.' },
 				{ explore: 'sand', start: { which: 'missi' } },
@@ -166,7 +166,7 @@ const Lessons = (function () {
 		] },
 
 		{ title: 'Terminal collision', lessons: [
-			{ id: 'pelican', title: 'The Pelican Thrust', about: 'The Pelican Thrust, about 1,840 to 1,830 million years ago', parts: [
+			{ id: 'pelican', title: 'The Pelican Thrust', about: 'How the arcs rode over the Sask Craton', parts: [
 				{ text: 'The joined arcs met a small continent, and it was too light to go down. Instead, <b>the arcs rode up over it</b>, to the southwest, for at least 100 km.' },
 				{ explore: 'step', start: { id: 'sask' } },
 				{ text: 'The surface they slid on is the <b>Pelican Thrust</b>: up to a few kilometres of mylonite, with hot rock above and below. It’s at the surface around four windows, where it was later folded up and worn through.' },
@@ -238,7 +238,7 @@ const Lessons = (function () {
 				{ explore: 'tale_hinterland', start: { which: 'Baker Lake volcanoes' } },
 				{ text: 'One idea is that the cold root of the thickened plate dropped off, and hot mantle rose to take its place. It would explain the heat over such a wide area. It isn’t proven.' },
 			], check: { ask: 'What modern place is the Baker Lake area compared with?', choices: [['Tibet', true, 'Potassium-rich lava, and basins along sideways faults, on a high plateau behind a collision.'], ['Hawaii', false, 'That’s a hot spot in an ocean.'], ['The Great Lakes', false, 'Those were dug by ice.']] }, practice: ['after', 'beyond'], tool: 'when' },
-			{ id: 'athabasca', title: 'The Athabasca Basin and uranium', about: 'The Athabasca Basin, on the roots', parts: [
+			{ id: 'athabasca', title: 'The Athabasca Basin and uranium', about: 'Flat sand on the worn-down roots', parts: [
 				{ text: 'By about 1,700 million years ago, the mountains had worn to a low, deeply weathered plain. The ground then sank slowly, and rivers spread sand over it: the <b>Athabasca Basin</b>.' },
 				{ explore: 'step', start: { id: 'worn' } },
 				{ text: 'The Trans-Hudson set up the uranium in three ways.' },
@@ -317,7 +317,7 @@ const Lessons = (function () {
 				{ list: ['<b>1,900 to 1,880:</b> arcs, and their copper and zinc', '<b>1,865 to 1,855:</b> Wathaman', '<b>1,820 to 1,800:</b> peak heat', '<b>1,780 to 1,745:</b> gold and cooling'] },
 				{ text: 'The <b>Interpreting an age</b> tool goes through the choices for any age. For how dating works, see the <a href="/guides/geologic-time/">Geologic Time Guide</a>.' },
 			], check: { ask: 'Zircon cores in a gneiss are 1,880 million years old, and the rims are 1,808. What’s the history?', choices: [['It was igneous at 1,880, and heated at 1,808', true, 'Cores record freezing, and rims grew in the heat.'], ['It’s 1,844, the average', false, 'Averaging two real events gives the date of nothing.'], ['The cores are wrong', false, 'They’re the original rock’s age.']] }, practice: ['dates'], tool: 'date' },
-			{ id: 'debates', title: 'Open questions', about: 'Six open questions', parts: [
+			{ id: 'debates', title: 'Open questions', about: 'Six things still argued over', parts: [
 				{ text: 'After all this work, some of the basics are still argued over. It’s worth knowing which, so you don’t take one paper’s model as fact.' },
 				{ explore: 'set_debates', start: { which: 'Where’s the main suture?' } },
 				{ text: 'Cross-sections in papers usually show one model, with confident arrows. Look for what’s been measured (dates, dips, chemistry) and what’s been drawn to join it up.' },
