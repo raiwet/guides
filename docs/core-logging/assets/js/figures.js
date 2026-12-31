@@ -5,6 +5,8 @@
 //   specks   { share, size, seed }                          dark specks in pale rock, over so much of its area
 //   strip    { units, least, names }                                    a rock log. units thinner than least are swallowed by the one above
 //   cut      { way }                                      the end of a core with veins, and where the saw goes
+//   ring     { name, hole, core }                          the end of a hole: what's kept, and what's ground away
+//   linejump { off }                                      the orientation line on two runs, so many degrees apart
 //   bagged   { long, off }                                   a vein in core, and where a sample's cut
 const Figures = (function () {
 	const { svg, rect, text, line, dot, path, say, clamp } = Draw;
@@ -37,5 +39,9 @@ const Figures = (function () {
 	function cut({ way }) { const c = 170, y = 86, r = 68, across = way === 'across', turn = 0.35, spot = (far, side) => [c + far * Math.cos(turn) - side * Math.sin(turn), y + far * Math.sin(turn) + side * Math.cos(turn)], vein = (side, thick) => { const half = Math.sqrt(r * r - (Math.abs(side) + thick / 2) ** 2); return `<path d="M${spot(-half, side).map(v => v.toFixed(1)).join(' ')}L${spot(half, side).map(v => v.toFixed(1)).join(' ')}" style="stroke-width:${thick}" class="vein-line"/>`; }, saw = across ? [spot(0, -r - 14), spot(0, r + 14)] : [spot(-r - 14, 7), spot(r + 14, 7)]; return svg(340, 176, `The end of a core with veins, sawn ${across ? 'across them' : 'along them'}`, dot(c, y, 'pale-rock', r) + vein(-4, 9) + vein(26, 5) + vein(-34, 4) + line(...saw[0], ...saw[1], 'marker') + text(334, 170, 'dashed: the saw', 'small at-end')); }
 
 	function bagged({ long, off = 0 }) { const X = m => 170 + m * 130, vein = 0.4, a = off - long / 2, b = off + long / 2; return svg(340, 92, `A vein 40 cm wide, and a sample ${say(long)} m long`, rect(6, 24, 328, 30, 'pale-rock', 5) + rect(X(-vein / 2), 24, vein * 130, 30, 'fill-second') + rect(X(a), 18, (b - a) * 130, 42, 'fill-none outline', 3) + text(X(0), 14, 'vein, 40 cm', 'strong') + text(clamp(X(off), 40, 300), 78, `sample, ${say(long)} m`, 'strong')); }
-	return { ...Draw.figures, barrel, run, specks, strip, cut, bagged, lumped };
+	// The end of the hole: core in the middle, and the ring that's ground away
+	function ring({ name, hole, core }) { const r = hole / 122.6 * 66, inner = core / hole * r; return svg(340, 150, `${name}: a hole ${hole} mm wide, with a core of ${core} mm`, dot(96, 75, 'cut-away', r) + dot(96, 75, 'pale-rock', inner) + line(96, 75, 196, 42, 'grid') + text(200, 46, `core, ${core} mm`, 'strong at-start') + line(96 + (r + inner) / 2 * 0.8, 75 + (r + inner) / 2 * 0.6, 196, 112, 'grid') + text(200, 116, `hole, ${hole} mm`, 'strong at-start')); }
+	// Two runs of core laid end to end, seen from above, with the line along the bottom of the hole on each
+	function linejump({ off }) { const y = 60, r = 28, at = turn => y + r * Math.sin(turn * Math.PI / 180); return svg(340, 116, `Two runs of core. The line on the second is ${off} degrees from the first`, rect(8, y - r, 158, r * 2, 'pale-rock', 4) + rect(174, y - r, 158, r * 2, 'pale-rock', 4) + line(8, at(0), 166, at(0), 'mark-line') + line(174, at(-off), 332, at(-off), 'mark-line') + text(87, 20, 'run 1', 'strong') + text(253, 20, 'run 2', 'strong') + text(170, 108, `${off}° apart`, 'strong')); }
+	return { ...Draw.figures, ring, linejump, barrel, run, specks, strip, cut, bagged, lumped };
 })();

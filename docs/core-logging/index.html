@@ -10,9 +10,9 @@
 	in are kept on this device. Lessons done and scores go to the Sheet, and nothing that's typed
 	(progress.js).
 
-	The facts, limits and words are in shack.js, the sums in bench.js, the drawings in figures.js, the
-	lessons in lessons.js (and what you play with in them in explorers.js), the problems in practice.js, and
-	the tools in app.js. The lessons, practice and tabs are the shared learn.js and learn-parts.js.
+	The facts, limits and words are in shack.js, sets to flip through in facts.js, real holes in places.js, the sums in bench.js, the drawings in figures.js, the
+	lessons in lessons.js (and what you play with in them in explorers.js), the problems in practice.js and
+	questions.js, and the tools in app.js. The lessons, practice and tabs are the shared learn.js and learn-parts.js.
 -->
 <html lang="en">
 	<head>
@@ -20,14 +20,14 @@
 		<meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; worker-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; form-action 'none'; base-uri 'none'">
 		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 		<title>Drilling and Core Logging Guide</title>
-		<meta name="description" content="How a diamond drill works, and how to log what comes up: recovery, RQD, rock, alteration, veins, sulphides, sampling, density and safety. With tools for the sums.">
+		<meta name="description" content="Diamond drilling and logging core, from nothing: bits, surveys, recovery, RQD, rock mass, describing every kind of rock, alteration, veins, sulphides, sampling, density, scanners and safety. With real holes, and 20 tools.">
 		<!-- How the link looks when shared (Teams, Outlook, Messages, LinkedIn…) -->
 		<meta property="og:type" content="website">
 		<meta property="og:site_name" content="Michael Raiwet">
 		<meta property="og:locale" content="en_CA">
 		<meta property="og:url" content="https://raiwet.ca/guides/core-logging/">
 		<meta property="og:title" content="Drilling and Core Logging Guide">
-		<meta property="og:description" content="How a diamond drill works, and how to log what comes up: recovery, RQD, rock, alteration, veins, sulphides, sampling, density and safety. With tools for the sums.">
+		<meta property="og:description" content="Diamond drilling and logging core, from nothing: bits, surveys, recovery, RQD, rock mass, describing every kind of rock, alteration, veins, sulphides, sampling, density, scanners and safety. With real holes, and 20 tools.">
 		<meta property="og:image" content="https://raiwet.ca/guides/core-logging/assets/png/share.png">
 		<meta property="og:image:width" content="1200">
 		<meta property="og:image:height" content="630">
@@ -103,7 +103,7 @@
 						<p>Where to put the hole is in the <a href="/guides/drill-planning/">Drill Planning and Targeting Guide</a>. Strike and dip from core are in the <a href="/guides/structure/">Structure Guide</a>.</p>
 					</section>
 					<section class="part">
-						<h3>Words you’ll see everywhere</h3>
+						<h3>Terms you’ll see everywhere</h3>
 						<ul>
 						<li><b>Run:</b> what’s drilled between one trip for the tube and the next, usually 3 m</li>
 						<li><b>Recovery:</b> the core you got, as a share of what was drilled</li>
@@ -120,6 +120,8 @@
 						<li><b>Visual estimate to grade</b> is only as good as your eye, which reads high</li>
 						<li><b>Radiation dose</b> counts gamma from outside only, and isn’t a radiation plan</li>
 						<li><b>Drilling productivity</b> is a rough guess. Your driller knows better</li>
+						<li><b>Point load strength</b> depends on a multiplier that changes with the rock</li>
+						<li><b>Hole path</b> starts from a collar at zero, and doesn’t convert between norths</li>
 						</ul>
 					</section>
 					<section class="part">
@@ -133,7 +135,10 @@
 						<li><b>RQD:</b> Deere, and ASTM D6032</li>
 						<li><b>RMR:</b> Bieniawski, 1989. <b>Q:</b> Barton and others, 1974</li>
 						<li><b>Strength by hammer:</b> ISRM field grades</li>
+						<li><b>Fracture frequency and RQD:</b> Priest and Hudson, 1976. <b>Point load:</b> ASTM D5731</li>
 						<li><b>Silica limit:</b> WorkSafe Saskatchewan</li>
+						<li><b>Sealing holes and storing core:</b> the Mineral Exploration Guidelines for Saskatchewan, 2016, and the Mineral Tenure Registry Regulations</li>
+						<li><b>Much of the rest,</b> such as how rocks look in core, is general knowledge</li>
 						<li><b>Radiation:</b> Government of Saskatchewan, and the Mineral Exploration Guidelines</li>
 						</ul>
 					</section>
@@ -148,8 +153,12 @@
 		<script src="/projects/assets/js/2026-12-23/learn-parts.js"></script>  <!-- what the drawings, problems and tools share with other guides -->
 		<script src="../assets/js/rocks.js"></script>  <!-- drawing rock and beds, shared by the guides -->
 		<script src="assets/js/bench.js"></script>
+		<script src="../assets/js/cases.js"></script>  <!-- real places, shared by the guides -->
 		<script src="assets/js/shack.js"></script>
+		<script src="assets/js/facts.js"></script>
+		<script src="assets/js/places.js"></script>
 		<script src="assets/js/figures.js"></script>
+		<script src="assets/js/questions.js"></script>
 		<script src="assets/js/practice.js"></script>
 		<script src="assets/js/explorers.js"></script>
 		<script src="assets/js/lessons.js"></script>

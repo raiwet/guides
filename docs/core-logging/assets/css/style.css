@@ -15,6 +15,8 @@
 /* Pale rock and dark specks stay the same at night, as they would in your hand */
 .pale-rock { fill: #dcd6c8; }
 .speck { fill: #3b3630; }
+.cut-away { fill: color-mix(in srgb, #c9a227 60%, var(--bg)); }
+.mark-line { stroke: #b3261e; stroke-width: 3; }  /* red wax pencil, on pale rock day and night */
 .vein-line { stroke: #f7f4ec; stroke-linecap: butt; }
 
 }

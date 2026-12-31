@@ -3,9 +3,9 @@ import { test, expect } from './.site/tests/kit/common.mjs';
 import { load, guideTests, tool, type, pick } from './.site/tests/kit/guide.mjs';
 
 const DOCS = '../docs/core-logging';
-const made = await load(['../../../assets/js/rocks', 'bench', 'shack', 'figures', 'practice', 'explorers', 'lessons'], 'Rocks, Bench, Shack, Figures, Practice, Explorers, Lessons', DOCS), { Bench, Shack, Figures } = made;
-const TOOLS = ['rqd', 'blocks', 'mass', 'describe', 'metal', 'samples', 'weight', 'density', 'shift', 'dose', 'done', 'terms'];
-guideTests({ name: 'Drilling and Core Logging Guide', docs: DOCS, made, tools: TOOLS, examples: TOOLS.filter(name => !['done', 'terms'].includes(name)) });
+const made = await load(['../../../assets/js/rocks', '../../../assets/js/cases', 'bench', 'shack', 'facts', 'places', 'figures', 'questions', 'practice', 'explorers', 'lessons'], 'Rocks, Bench, Shack, Facts, Places, Figures, Practice, Explorers, Lessons', DOCS), { Bench, Shack, Figures, Facts, Lessons, Practice } = made;
+const TOOLS = ['rqd', 'blocks', 'spacing', 'mass', 'point', 'describe', 'metal', 'veins', 'samples', 'weight', 'rcweight', 'density', 'path', 'shift', 'dose', 'agree', 'speed', 'done', 'cases', 'terms'];
+guideTests({ name: 'Drilling and Core Logging Guide', docs: DOCS, made, tools: TOOLS, examples: TOOLS.filter(name => !['done', 'cases', 'terms'].includes(name)) });
 
 test('recovery and RQD, by hand', () => {
 	// 1.5 m run: 38 + 17 + 20 + 43 = 118 of 150 is over 10 cm, and 5 more isn't
@@ -47,7 +47,7 @@ test('the simplified log loses thin units in the order the lesson says', () => {
 });
 
 test('every word has a meaning and a note, once', () => {
-	const { TERMS } = Shack; expect(TERMS.length).toBeGreaterThan(38); expect(new Set(TERMS.map(({ id }) => id)).size).toBe(TERMS.length); for (const { name, means, note } of TERMS) { expect(means.length, name).toBeGreaterThan(9); expect(means.endsWith('.'), name).toBe(false); expect(note, name).toMatch(/[.?)”]$/); }
+	const { TERMS } = Shack; expect(TERMS.length).toBeGreaterThan(65); expect(new Set(TERMS.map(({ id }) => id)).size).toBe(TERMS.length); for (const { name, means, note } of TERMS) { expect(means.length, name).toBeGreaterThan(9); expect(means.endsWith('.'), name).toBe(false); expect(note, name).toMatch(/[.?)”]$/); }
 });
 
 test('the tools answer', async ({ page }) => {
@@ -64,4 +64,37 @@ test('the tools answer', async ({ page }) => {
 	await tool(page, 'dose'); await type(page, { 'dose-rate': '2', 'dose-hours': '5', 'dose-days': '200' }); await expect(answer).toContainText('2 mSv a year'); await expect(answer).toContainText('Over the public limit');
 	await tool(page, 'done'); await pick(page, 'done-photo', 'no'); await expect(answer).toContainText('Don’t cut it yet');
 	await tool(page, 'terms'); await type(page, { 'terms-find': 'gouge' }); await expect(answer).toContainText('ground to clay');
+});
+
+test('the newer sums, by hand', () => {
+	// Priest and Hudson: 10 a metre gives 100 × e^-1 × 2
+	expect(Bench.rqdFrom(10)).toBeCloseTo(73.576, 2); expect(Bench.rqdFrom(0)).toBe(100);
+	const one = Bench.pointLoad({ load: 12.5, wide: 50 }); expect(one.index).toBeCloseTo(5, 9); expect(one.ucs).toBeCloseTo(120, 6); expect(Bench.pointLoad({ load: 12.5, wide: 63.5 }).index).toBeCloseTo(3.1 * 1.27 ** 0.45, 2);
+	expect(Bench.chips({ hole: 140, long: 1, density: 2.7 }).full).toBeCloseTo(41.56, 1); expect(Bench.turns({ rpm: 900, rate: 6 })).toBeCloseTo(90, 9); expect(Bench.pace({ hours: 10, jobs: [4, 2, 2] })).toBe(75);
+	const veins = Bench.veins({ many: 5, thick: 10, alpha: 30 }); expect(veins.inCore).toBeCloseTo(20, 9); expect(veins.share).toBeCloseTo(10, 9); expect(veins.square).toBeCloseTo(10, 9);
+	expect(Bench.kappa({ same: 0.8, common: 0.5 })).toBeCloseTo(0.6, 9); const pair = Bench.agree(['a', 'a', 'b', 'b'], ['a', 'b', 'b', 'b']); expect(pair.same).toBe(0.75); expect(pair.kappa).toBeCloseTo(0.5, 9); expect(pair.swaps).toEqual([['a and b', 1]]); expect(Bench.agree(['a', 'a'], ['a', 'a']).kappa).toBe(null);
+});
+
+test('a hole’s path, by hand', () => {
+	const straight = Bench.path([{ depth: 0, azimuth: 90, dip: -60 }, { depth: 100, azimuth: 90, dip: -60 }])[1]; expect(straight.east).toBeCloseTo(50, 6); expect(straight.north).toBeCloseTo(0, 6); expect(straight.down).toBeCloseTo(86.603, 2);
+	// A quarter circle from straight down to flat: across and down are both the radius, 2 × length ÷ π
+	const bent = Bench.path([{ depth: 0, azimuth: 0, dip: -90 }, { depth: 100, azimuth: 0, dip: 0 }])[1]; expect(bent.north).toBeCloseTo(63.662, 2); expect(bent.down).toBeCloseTo(63.662, 2); expect(bent.bend).toBeCloseTo(27, 6);
+});
+
+test('every lesson has practice, and every set is used', () => {
+	const used = JSON.stringify(Lessons.LIST.map(({ parts }) => parts.map(({ explore }) => explore))); expect(Lessons.LIST.length).toBe(71); for (const { id, practice } of Lessons.LIST) expect(practice.length, id).toBeGreaterThan(0);
+	for (const [id, { items }] of Object.entries(Facts.SETS)) { expect(used, id).toContain(`"set_${id}"`); for (const [name, words, steps] of items) expect(Boolean(name && words) && steps.length === 3 && steps.every(Boolean), name).toBe(true); }
+	for (const { name } of Practice.KINDS) expect(name.length, name).toBeLessThanOrEqual(25); expect(new Set(Practice.KINDS.map(({ name }) => name)).size).toBe(Practice.KINDS.length);
+});
+
+test('the newer tools answer', async ({ page }) => {
+	const answer = page.locator('#tool-answer'), fill = () => page.getByRole('button', { name: 'Fill in an example' }).click(); await page.goto('./');
+	await tool(page, 'spacing'); await type(page, { 'spacing-many': '30', 'spacing-long': '3' }); await expect(answer).toContainText('10 a metre'); await expect(answer).toContainText('near 74');
+	await tool(page, 'point'); await type(page, { 'point-wide': '50', 'point-loads': '12.5', 'point-times': '24' }); await expect(answer).toContainText('120 MPa');
+	await tool(page, 'rcweight'); await fill(); await expect(answer).toContainText('The bag from 64 m is heavy'); await expect(answer).toContainText('Light: 67, 68, 69 m');
+	await tool(page, 'veins'); await type(page, { 'veins-rows': '5 10 30', 'veins-long': '1' }); await expect(answer).toContainText('10% vein'); await type(page, { 'veins-rows': '5 10 0' }); await expect(answer).toContainText('just over 0');
+	await tool(page, 'path'); await fill(); await expect(answer).toContainText('Look at the shot at 200 m'); await type(page, { 'path-shots': '0 90 -60\n100 90 -60', 'path-end': '' }); await expect(answer).toContainText('50 m east'); await type(page, { 'path-shots': '100 90 -60\n50 90 -60' }); await expect(answer).toContainText('deeper than the one above');
+	await tool(page, 'agree'); await fill(); await expect(answer).toContainText('ANDS and BSLT'); await type(page, { 'agree-two': 'A B C D E' }); await expect(answer).toContainText('same metres');
+	await tool(page, 'speed'); await fill(); await expect(answer).toContainText('further behind');
+	await tool(page, 'cases'); await type(page, { 'cases-find': 'meteorite' }); await expect(answer).toContainText('Carswell');
 });
