@@ -3,9 +3,9 @@ import { test, expect } from './.site/tests/kit/common.mjs';
 import { load, guideTests, tool, type, pick } from './.site/tests/kit/guide.mjs';
 
 const DOCS = '../docs/small-business';
-const made = await load(['../../../assets/js/dollars', '../../../assets/js/taxes', 'rules', 'sums', 'figures', 'practice', 'explorers', 'lessons'], 'Dollars, Rules, Sums, Figures, Practice, Explorers, Lessons', DOCS), { Rules, Sums } = made;
-const TOOLS = ['compare', 'real', 'rate', 'invoice', 'aside', 'quick', 'cash', 'even', 'share', 'dates', 'terms'];
-guideTests({ name: 'Small Business Guide', docs: DOCS, made, tools: TOOLS, examples: TOOLS.filter(name => !['real', 'dates', 'terms'].includes(name)) });
+const made = await load(['../../../assets/js/dollars', '../../../assets/js/taxes', 'rules', 'sums', 'facts', 'figures', 'questions', 'practice', 'explorers', 'lessons'], 'Dollars, Rules, Sums, Facts, Figures, Practice, Explorers, Lessons', DOCS), { Rules, Sums, Facts, Lessons, Practice } = made;
+const TOOLS = ['runway', 'compare', 'real', 'rate', 'even', 'discount', 'invoice', 'cash', 'quick', 'aside', 'late', 'share', 'cca', 'mix', 'payroll', 'loan', 'worth', 'dates', 'cases', 'terms'];
+guideTests({ name: 'Small Business Guide', docs: DOCS, made, tools: TOOLS, examples: TOOLS.filter(name => !['real', 'dates', 'cases', 'terms'].includes(name)) });
 
 // When the rates change each January, these change with them. From TaxTips.ca's table for Saskatchewan, 2027
 test('2027 marginal rates match the published table', () => {
@@ -48,7 +48,7 @@ test('the dates are right', () => {
 });
 
 test('every word has a meaning and a note, once', () => {
-	const { TERMS } = Rules; expect(TERMS.length).toBeGreaterThan(40); expect(new Set(TERMS.map(({ id }) => id)).size).toBe(TERMS.length);
+	const { TERMS } = Rules; expect(TERMS.length).toBeGreaterThan(75); expect(new Set(TERMS.map(({ id }) => id)).size).toBe(TERMS.length);
 	for (const { name, means, note } of TERMS) { expect(means.length, name).toBeGreaterThan(12); expect(means.endsWith('.'), name).toBe(false); expect(note, name).toMatch(/[.?)”]$/); }
 });
 
@@ -62,4 +62,47 @@ test('the tools answer', async ({ page }) => {
 	await tool(page, 'cash'); await type(page, { 'cash-start': '1000', 'cash-list': 'Jan, 0, 1,500\nFeb $2,000 0' }); await expect(answer).toContainText('Out of money in Jan'); await type(page, { 'cash-list': 'Jan 5' }); await expect(answer).toContainText('can’t be read');
 	await tool(page, 'even'); await page.getByRole('button', { name: 'Fill in an example' }).click(); await expect(answer).toContainText('Sell 75 a month');
 	await tool(page, 'dates'); await pick(page, 'dates-kind', 'company'); await expect(page.locator('#box-dates-end')).toBeVisible(); await page.locator('#box-dates-end').selectOption('7'); await expect(answer).toContainText('Feb\u00a028');
+});
+
+test('writing things off, late penalties and loans, by hand', () => {
+	// $30,000 at 30%: 45% in the first year, then 30% of what's left
+	const list = Sums.cca({ cost: 30000, rate: 0.3 }); expect(list[0].claim).toBeCloseTo(13500, 6); expect(list[1].claim).toBeCloseTo(4950, 6); expect(list[1].left).toBeCloseTo(11550, 6); expect(Sums.cca({ cost: 1000, rate: 1 })[0].claim).toBe(1000); expect(Sums.cca({ cost: 2000, rate: 0.2, first: 'half' })[0].claim).toBeCloseTo(200, 9); expect(Sums.cca({ cost: 2000, rate: 0.2, first: 'all' })[1].claim).toBe(0);
+	const one = Sums.overdue({ owed: 10000, months: 5 }); expect(one.penalty).toBeCloseTo(1000, 9); expect(Sums.overdue({ owed: 10000, months: 40 }).penalty).toBeCloseTo(1700, 9); expect(Sums.interest(10000, 12)).toBeCloseTo(725.01, 1); expect(Sums.overdue({ owed: 100, months: 0 }).total).toBe(100);
+	// The usual table: $10,000 at 6% over 5 years is $193.33 a month
+	const loan = Sums.loan({ amount: 10000, rate: 6, years: 5 }); expect(loan.payment).toBeCloseTo(193.33, 2); expect(loan.list.at(-1).left).toBeCloseTo(0, 6); expect(Sums.loan({ amount: 1200, rate: 0, years: 1 }).payment).toBe(100); expect(Sums.loan({ amount: 10000, rate: 6, years: 5, last: 4000 }).list.at(-1).left).toBeCloseTo(4000, 6);
+});
+
+test('salary and dividends together match each one alone', () => {
+	const both = Sums.company({ profit: 140000, extra: 2500 }), none = Sums.mix({ profit: 140000, extra: 2500, salary: 0 }), all = Sums.mix({ profit: 140000, extra: 2500, salary: 1e6 }), some = Sums.mix({ profit: 140000, extra: 2500, salary: 60000 });
+	expect(none.left).toBeCloseTo(both.dividends.left, 2); expect(all.left).toBeCloseTo(both.salary.left, 2); for (const one of [none, all, some]) expect(one.left + one.tax + one.cpp + 2500).toBeCloseTo(140000, 2); expect(some.room).toBeCloseTo(10800, 6);
+});
+
+test('staff, notice, prices, runway and the rest, by hand', () => {
+	const one = Sums.staff({ pay: 52000, holiday: false }); expect(one.cpp).toBeCloseTo(48500 * 0.0575, 6); expect(one.ei).toBeCloseTo(52000 * 0.0164 * 1.4, 6); expect(one.wcb).toBeCloseTo(634.4, 6); expect(Sums.staff({ pay: 52000 }).off).toBeCloseTo(3000, 6);
+	expect([0.1, 0.5, 1, 2, 3, 4, 5, 9, 10, 11].map(Sums.notice)).toEqual([0, 1, 1, 2, 2, 4, 4, 6, 6, 8]);
+	expect(Sums.early({ discount: 2, within: 10, due: 30 })).toBeCloseTo(37.24, 2); expect(Sums.sellMore(0.3, -0.1)).toBeCloseTo(0.5, 9); expect(Sums.sellMore(0.4, 0.1)).toBeCloseTo(-0.2, 9); expect(Sums.sellMore(0.1, -0.1)).toBe(null);
+	expect(Sums.runway({ saved: 24000, spend: 4000 })).toBe(6); expect(Sums.runway({ saved: 1, spend: 5, other: 5 })).toBe(null); expect(Sums.passive(50000)).toBe(500000); expect(Sums.passive(80000)).toBe(350000); expect(Sums.passive(150000)).toBe(0);
+	expect(Sums.payback({ cost: 1000, saves: 500, years: 3, rate: 10 }).now).toBeCloseTo(243.43, 2); expect(Sums.ratios({ cash: 10000, owed: 20000, soon: 20000, sales: 73000, profit: 7300 })).toEqual({ current: 1.5, days: 100, margin: 0.1 });
+	const year = Sums.seasons({ days: 120, rate: 1000, costs: 0, wait: 0 }); expect(year.end).toBeCloseTo(120000, 6); expect(year.list[3].into).toBeLessThan(year.list[0].into / 3);
+	expect(Sums.worth({ profit: 180000, wage: 110000, low: 2, high: 3, things: 0 })).toEqual({ real: 70000, low: 140000, high: 210000 });
+});
+
+test('every lesson has practice, and every set and case is used', () => {
+	const used = JSON.stringify(Lessons.LIST.map(({ parts }) => parts.map(({ explore }) => explore))); expect(Lessons.LIST.length).toBe(78);
+	for (const { id, practice } of Lessons.LIST) if (id !== 'borrow') expect(practice.length, id).toBeGreaterThan(0);
+	for (const id of Object.keys(Facts.SETS)) expect(used, id).toContain(`"set_${id}"`); for (const { items } of Object.values(Facts.SETS)) for (const [name, words, steps] of items) expect([name, words, steps.length].every(Boolean) && steps.length === 3, name).toBe(true);
+	for (const { name } of Practice.KINDS) expect(name.length, name).toBeLessThanOrEqual(25); expect(new Set(Practice.KINDS.map(({ name }) => name)).size).toBe(Practice.KINDS.length);
+});
+
+test('the newer tools answer', async ({ page }) => {
+	const answer = page.locator('#tool-answer'); await page.goto('./');
+	await tool(page, 'runway'); await type(page, { 'runway-saved': '27,000', 'runway-spend': '4000', 'runway-start': '3000', 'runway-wait': '3' }); await expect(answer).toContainText('6 months'); await type(page, { 'runway-other': '5000' }); await expect(answer).toContainText('doesn’t run out');
+	await tool(page, 'discount'); await type(page, { 'discount-price': '100', 'discount-each': '70', 'discount-new': '90', 'discount-many': '10' }); await expect(answer).toContainText('Sell 50% more'); await type(page, { 'discount-new': '60' }); await expect(answer).toContainText('can’t be made up');
+	await tool(page, 'cca'); await type(page, { 'cca-cost': '30000' }); await expect(answer).toContainText('$13,500 in the first year'); await page.locator('#box-cca-kind').selectOption('101'); await type(page, { 'cca-cost': '60000' }); await expect(answer).toContainText('Only $40,000'); await pick(page, 'cca-first', 'all'); await expect(answer).toContainText('Bill C-43');
+	await tool(page, 'late'); await type(page, { 'late-owed': '10000', 'late-months': '5' }); await expect(answer).toContainText('$1,000'); await pick(page, 'late-filed', 'yes'); await expect(answer).toContainText('Filing on time saved');
+	await tool(page, 'mix'); await type(page, { 'mix-profit': '140000', 'mix-extra': '2500', 'mix-salary': '999999' }); await expect(answer).toContainText('most salary');
+	await tool(page, 'payroll'); await type(page, { 'payroll-hour': '15', 'payroll-hours': '40' }); await expect(answer).toContainText('minimum wage');
+	await tool(page, 'loan'); await type(page, { 'loan-amount': '10000', 'loan-rate': '6', 'loan-years': '5' }); await expect(answer).toContainText('$193.33 a month');
+	await tool(page, 'worth'); await type(page, { 'worth-profit': '100000', 'worth-wage': '120000' }); await expect(answer).toContainText('a job that you own');
+	await tool(page, 'cases'); await type(page, { 'cases-find': 'thumbs' }); await expect(answer).toContainText('Achter'); await type(page, { 'cases-find': 'zzz' }); await expect(answer).toContainText('Nothing here');
 });

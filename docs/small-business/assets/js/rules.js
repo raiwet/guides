@@ -9,11 +9,30 @@
 //   SIGNS      what the CRA asks about contractors: { id, ask, options: [[points, answer]], why }. Plus points is a business
 //   COVERS     kinds of insurance
 //   WRITE      what can be written off: { id, name, how, note }
+//   EXEMPT     the most gain on a small company's shares that's tax-free in a lifetime. PASSIVE: investment income in a company
+//   WAGE, WCB, NOTICE, HOLIDAY   staff in Saskatchewan. NOTICE is [years worked, up to and including, weeks]
+//   OVERDUE    the CRA's yearly interest on what's late, and its penalties
+//   HST        [id, name, what you charge a client there, note]      CLASSES  what big purchases are written off at
 const Rules = (function () {
 	const { YEAR, CHECKED, TAX } = Taxes;   // personal tax and CPP are in the money guides' shared taxes.js
 	const COMPANY = { small: 0.10, middle: 0.16, general: 0.27, limit: 500000, local: 600000, hired: 0.45, staff: 5 };
 	const GST = { rate: 0.05, small: 30000, days: 29, quick: 0.036, goods: 0.018, credit: 0.01, first: 30000, most: 400000 }, PST = 0.06;
 	const CAR = { first: 0.77, rest: 0.71, after: 5000, most: 40000 }, KEEP = 6, COURT = 50000, SUE = 2, INSTALMENT = 3000;
+	const EXEMPT = 1308150, PASSIVE = { rate: 0.5067, back: 0.3067, free: 50000, gone: 150000, each: 5 }, WAGE = 15.70, WCB = { average: 1.22, top: 112477 }, HOLIDAY = 3 / 52, OVERDUE = { rate: 0.07, first: 0.05, month: 0.01, months: 12 };
+	const NOTICE = [[0.25, 0], [1, 1], [3, 2], [5, 4], [10, 6], [Infinity, 8]];
+	const HST = [
+		['sk', 'Saskatchewan', 0.05, 'PST is separate: 6%, on goods and some services'],
+		['ab', 'Alberta', 0.05, 'It has no sales tax of its own'],
+		['mb', 'Manitoba', 0.05, 'Its own 7% tax is separate, with its own rules'],
+		['bc', 'British Columbia', 0.05, 'Its own 7% tax is separate, with its own rules'],
+		['on', 'Ontario', 0.13, 'HST: the GST and Ontario’s 8% in one tax'],
+		['ns', 'Nova Scotia', 0.14, 'HST. It went down from 15% on April 1, 2025'],
+		['nb', 'New Brunswick, PEI or Newfoundland and Labrador', 0.15, 'HST: the GST and the province’s 10% in one tax'],
+		['qc', 'Quebec', 0.05, 'Its own tax, the QST, is 9.975% and run by Revenu Québec'],
+		['no', 'The Yukon, NWT or Nunavut', 0.05, 'They have no sales tax of their own'],
+		['us', 'Outside Canada', 0, 'Often zero-rated, but not work on land or things that are in Canada'],
+	].map(([id, name, rate, note]) => ({ id, name, rate, note }));
+	const CLASSES = [['8', 'Class 8: tools, furniture, microscopes', 0.20], ['10', 'Class 10: trucks and trailers', 0.30], ['101', 'Class 10.1: cars over the price limit', 0.30], ['50', 'Class 50: computers', 0.55], ['12', 'Class 12: small tools, most software', 1]].map(([id, name, rate]) => ({ id, name, rate }));
 
 	const TERMS = [
 		// Money in and out
@@ -66,6 +85,41 @@ const Rules = (function () {
 		['Certificate of insurance', 'Clients', 'A page from your insurer that shows what you’re covered for', 'Clients ask for it before you set foot on site.'],
 		['Letter of good standing', 'Clients', 'WCB’s word that you’re registered and paid up', 'Clients want it, or they may have to pay for you.'],
 		['Master services agreement', 'Clients', 'One contract that covers all of the jobs you’ll do for a client', 'MSA for short. Each job then gets a short work order.'],
+		// Added with the longer guide (2026-12-31)
+		['Runway', 'Money', 'How many months you can last with nothing coming in', 'Savings ÷ what you spend in a month.'],
+		['Fixed cost', 'Money', 'A cost that stays the same however much you sell', 'Insurance, software and rent.'],
+		['Variable cost', 'Money', 'A cost that grows with each job or sale', 'Fuel, hotels and lab fees.'],
+		['Receivables', 'Money', 'What clients owe you', 'Also called accounts receivable, or A/R. It isn’t cash yet.'],
+		['Payables', 'Money', 'What you owe suppliers', 'Also called accounts payable, or A/P.'],
+		['Accrual accounting', 'Money', 'Counting income when it’s earned, and costs when they’re owed', 'It’s what nearly every business has to use for tax.'],
+		['Working capital', 'Money', 'What you have and will soon get, less what you’ll soon owe', 'It’s what gets you through to the next cheque.'],
+		['Depreciation', 'Money', 'Spreading the cost of something over the years it lasts', 'For tax, the version you use is capital cost allowance.'],
+		['Double entry', 'Money', 'Writing each transaction in two places, so that the books balance', 'Every debit has a credit.'],
+		['Extra-provincial registration', 'Set-up', 'Registering a corporation in a province where it wasn’t formed', 'Between the four western provinces it’s simplified.'],
+		['Common share', 'Set-up', 'A share that votes, and takes what’s left', 'It’s usually what a single owner holds.'],
+		['Preferred share', 'Set-up', 'A share that’s paid first, up to a set amount', 'Often used when a business is moved into a corporation.'],
+		['Shareholders’ agreement', 'Set-up', 'What co-owners promise each other', 'Who decides, who can sell, and what happens if one leaves or dies.'],
+		['Significant control register', 'Set-up', 'A corporation’s own list of who really controls it', 'Saskatchewan corporations have had to keep one since March 2023.'],
+		['Certificate of authorization', 'Set-up', 'APEGS’s permission for a business to offer engineering or geoscience', 'Even a one-person corporation needs one.'],
+		['Rollover', 'Taxes', 'Moving something into a corporation without paying tax on it that day', 'Section 85. There’s a form, and a deadline.'],
+		['Place of supply', 'Taxes', 'The province where a sale counts as made, for GST and HST', 'For most services, it’s where the client is.'],
+		['Self-assess', 'Taxes', 'Working out and sending in tax that a seller didn’t charge you', 'Saskatchewan expects it for PST on things bought from elsewhere.'],
+		['Non-capital loss', 'Taxes', 'A business loss that’s more than all your other income', 'It can go back 3 years, or ahead 20.'],
+		['Passive income', 'Taxes', 'What a corporation earns by investing, not working', 'Taxed at about 51% at first in Saskatchewan.'],
+		['Holding company', 'Set-up', 'A corporation that owns shares or investments, and does no work', 'It keeps savings away from the working company’s risks.'],
+		['TOSI', 'Taxes', 'Tax on split income: the top rate on most dividends paid to family', 'There are exceptions for those who really work in the business.'],
+		['Lifetime capital gains exemption', 'Taxes', 'Gains on a qualifying small company’s shares that are never taxed', `Up to $${EXEMPT.toLocaleString('en-CA')} for ${YEAR}.`],
+		['Force majeure', 'Clients', 'A clause for events that nobody can control', 'Floods, fires and strikes. Check that it names yours.'],
+		['Knock-for-knock', 'Clients', 'Each side pays for harm to its own people and property, whoever caused it', 'Common in oil and gas. Each side then insures its own.'],
+		['Holdback', 'Clients', 'Part of a payment kept until the work’s finished', 'On construction in Saskatchewan, 10% by law.'],
+		['Lien', 'Clients', 'A claim against property, for work done on it that wasn’t paid for', 'It has deadlines. Miss them, and it’s gone.'],
+		['Without prejudice', 'Clients', 'Words that keep a settlement offer from being used against you', 'It has to be a real try at settling.'],
+		['SECOR', 'Clients', 'A safety certificate for small employers', 'Small Employer Certificate of Recognition. Some clients won’t hire without it.'],
+		['Clearance letter', 'Clients', 'WCB’s word that a contractor’s account is paid', 'Get one before the last payment. Otherwise their bill can become yours.'],
+		['Amortization', 'Money', 'Paying a loan off in equal payments over time', 'Early payments are mostly interest.'],
+		['Balloon', 'Money', 'A big last payment on a loan or lease', 'It makes the monthly payment look small.'],
+		['Collateral', 'Money', 'What a lender can take if you don’t pay', 'Also called security.'],
+		['Goodwill', 'Money', 'What a business is worth beyond its things', 'Its name, clients and habits.'],
 	].map(([name, group, means, note]) => ({ id: name.toLowerCase().replace(/[^a-z0-9]+/g, '-'), name, group, means, note }));
 
 	const KINDS = [
@@ -96,13 +150,13 @@ const Rules = (function () {
 		['phone', 'Phone and internet', 'The business share', 'Look at a month or two, and work out a fair share. All of it’s hard to defend.'],
 		['meals', 'Meals away from home', 'Half', '50% of what you paid, on the road or with a client.'],
 		['dues', 'Professional dues and courses', 'All of it', 'APEGS dues, H2S Alive, and courses that keep you up to date.'],
-		['truck', 'A truck', 'The business share of fuel, insurance and repairs, and 30% of its value a year', 'Keep a log of kilometres. Many cars have a limit on the price that counts.'],
+		['truck', 'A truck', 'The business share of fuel, insurance and repairs, and 30% of its value a year', 'More in the first year. Keep a log of kilometres. Many cars have a limit on the price that counts.'],
 		['home', 'A home office', 'Its share of heat, power, insurance and rent or mortgage interest', 'Only if it’s your main place of work, or where you regularly meet clients. It can’t make a loss.'],
-		['laptop', 'A laptop', '55% of its value a year', 'In most cases. First-year rules change often, and you may get more at once.'],
+		['laptop', 'A laptop', '55% of its value a year', 'More in the first year. All of it at once, if the 2026 Mega Deduction becomes law.'],
 		['fines', 'A speeding ticket', 'None of it', 'Fines can’t be written off, even on the way to a job.'],
 		['clothes', 'Everyday clothes', 'None of it', 'Fire-rated coveralls and steel toes are fine. Jeans aren’t.'],
 		['premiums', 'Business insurance', 'All of it', 'Liability, errors and omissions, and tools.'],
 		['pay', 'What you pay yourself as a sole proprietor', 'None of it', 'It’s a draw. You’re taxed on the profit before it.'],
 	].map(([id, name, how, note]) => ({ id, name, how, note }));
-	return { YEAR, CHECKED, TAX, COMPANY, GST, PST, CAR, KEEP, COURT, SUE, INSTALMENT, TERMS, KINDS, SIGNS, COVERS, WRITE, find: (list, id) => list.find(one => one.id === id) };
+	return { YEAR, CHECKED, TAX, COMPANY, GST, PST, CAR, KEEP, COURT, SUE, INSTALMENT, EXEMPT, PASSIVE, WAGE, WCB, NOTICE, HOLIDAY, OVERDUE, HST, CLASSES, TERMS, KINDS, SIGNS, COVERS, WRITE, find: (list, id) => list.find(one => one.id === id) };
 })();

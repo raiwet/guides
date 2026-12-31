@@ -3,16 +3,16 @@
 	Small Business Guide: raiwet.ca/guides/small-business/
 	Learn to run a small business in Saskatchewan, with an eye to consultants and contractors: which kind of
 	business to be, setting a price, getting paid, GST and PST, taxes, contracts, insurance, paying yourself,
-	and winding down. Practise it, look up the words and dates, and do the sums.
+	hiring, borrowing, selling and winding down. Practise it, look up terms and dates, and do the sums.
 
 	Everything happens on your device. Nothing is sent unless you connect a Google Sheet, and the
 	Content-Security-Policy below only lets the page reach that. Lessons done, scores and what's typed
 	in are kept on this device. Lessons done and scores go to the Sheet, and nothing that's typed
 	(progress.js).
 
-	Every rate, limit and date is in rules.js, with the year it's for. The sums are in sums.js, the drawings
-	in figures.js, the lessons in lessons.js (and what you play with in them in explorers.js), the problems
-	in practice.js, and the tools in app.js. Drawing money (dollars.js) is shared with the Mining Finance
+	Every rate, limit and date is in rules.js, with the year it's for. The sums are in sums.js, facts and real
+	cases in facts.js, the drawings in figures.js, the lessons in lessons.js (and what you play with in them in explorers.js), the problems
+	in practice.js and questions.js, and the tools in app.js. Drawing money (dollars.js) is shared with the Mining Finance
 	Guide. The lessons, practice and tabs are the shared learn.js and learn-parts.js.
 -->
 <html lang="en">
@@ -21,14 +21,14 @@
 		<meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; worker-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; form-action 'none'; base-uri 'none'">
 		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 		<title>Small Business Guide</title>
-		<meta name="description" content="Running a business in Saskatchewan: sole proprietor or corporation, day rates, invoices, GST and PST, tax, contracts, insurance and paying yourself. With tools for the sums.">
+		<meta name="description" content="Starting and running a business in Saskatchewan, from nothing: incorporating, pricing, getting paid, accounting, GST and PST, tax, paying yourself, contracts, insurance, staff, loans and selling it. With court cases, and 20 tools.">
 		<!-- How the link looks when shared (Teams, Outlook, Messages, LinkedIn…) -->
 		<meta property="og:type" content="website">
 		<meta property="og:site_name" content="Michael Raiwet">
 		<meta property="og:locale" content="en_CA">
 		<meta property="og:url" content="https://raiwet.ca/guides/small-business/">
 		<meta property="og:title" content="Small Business Guide">
-		<meta property="og:description" content="Running a business in Saskatchewan: sole proprietor or corporation, day rates, invoices, GST and PST, tax, contracts, insurance and paying yourself. With tools for the sums.">
+		<meta property="og:description" content="Starting and running a business in Saskatchewan, from nothing: incorporating, pricing, getting paid, accounting, GST and PST, tax, paying yourself, contracts, insurance, staff, loans and selling it. With court cases, and 20 tools.">
 		<meta property="og:image" content="https://raiwet.ca/guides/small-business/assets/png/share.png">
 		<meta property="og:image:width" content="1200">
 		<meta property="og:image:height" content="630">
@@ -100,11 +100,11 @@
 				<div class="dialog-body">
 					<section class="part">
 						<h3>How to use this</h3>
-						<p><b>Learn</b> starts from nothing and builds up. <b>Practice</b> makes a new problem every time, and tells you what a wrong answer likely mixed up. <b>Tools</b> does the sums, and has the dates and the words.</p>
+						<p><b>Learn</b> starts from nothing and builds up. <b>Practice</b> makes a new problem every time, and tells you what a wrong answer likely mixed up. <b>Tools</b> does the sums, and has a glossary, deadlines and court cases.</p>
 						<p>How exploration companies raise money is in the <a href="/guides/mining-finance/">Mining Finance Guide</a>.</p>
 					</section>
 					<section class="part">
-						<h3>Words you’ll see everywhere</h3>
+						<h3>Terms you’ll see everywhere</h3>
 						<ul>
 						<li><b>Revenue:</b> everything you charge, before any costs</li>
 						<li><b>Profit:</b> what’s left after costs. It’s what gets taxed</li>
@@ -124,7 +124,9 @@
 						<ul>
 						<li><b>Tax:</b> income tax and CPP for one person in Saskatchewan, with no other income or credits, by the 2027 rates. Real returns have more in them.</li>
 						<li><b>Incorporation</b> shows the size and direction of things. It leaves out what an accountant would look for.</li>
-						<li><b>Would the CRA call you an employee?</b> weighs the usual questions. Only the CRA or a court can say.</li>
+						<li><b>Contractor or employee</b> weighs the usual questions. Only the CRA or a court can say.</li>
+						<li><b>Business value</b> uses ranges from general knowledge. A business valuator does it properly.</li>
+						<li><b>Writing things off</b> uses the rules for 2027. A bigger first-year write-off was before Parliament in December 2026, and isn’t law yet.</li>
 						</ul>
 					</section>
 					<section class="part">
@@ -134,7 +136,10 @@
 						<li><b>Corporate tax:</b> 2026 rates, with no change announced</li>
 						<li><b>Kilometre rates:</b> the Department of Finance, December 22, 2026</li>
 						<li><b>PST:</b> Saskatchewan’s Ministry of Finance bulletins</li>
-						<li><b>Injury coverage:</b> WCB Saskatchewan</li>
+						<li><b>Injury coverage:</b> WCB Saskatchewan. The average rate for 2027 was reported in the news</li>
+						<li><b>Staff:</b> Saskatchewan’s employment standards, with the minimum wage from October 1, 2026</li>
+						<li><b>Late interest:</b> the CRA’s rates for January to March 2027</li>
+						<li><b>Most of the rest,</b> such as how disputes, sales and hiring go, is general knowledge</li>
 						<li><b>Licences for geoscientists and engineers:</b> APEGS</li>
 						</ul>
 					</section>
@@ -152,7 +157,9 @@
 		<script src="../assets/js/taxes.js"></script>  <!-- personal tax and CPP, shared by the money guides -->
 		<script src="assets/js/rules.js"></script>
 		<script src="assets/js/sums.js"></script>
+		<script src="assets/js/facts.js"></script>
 		<script src="assets/js/figures.js"></script>
+		<script src="assets/js/questions.js"></script>
 		<script src="assets/js/practice.js"></script>
 		<script src="assets/js/explorers.js"></script>
 		<script src="assets/js/lessons.js"></script>

@@ -5,17 +5,17 @@
 //   check                a question at the end: ask, and choices as [text, isRight, why]
 //   practice, tool       the kinds of problem, and the tool, that go with it
 const Lessons = (function () {
-	const { YEAR, COMPANY, GST, CAR, COURT, KEEP, TAX, INSTALMENT } = Rules, dollars = value => `$${value.toLocaleString('en-CA')}`, percent = value => `${Number((value * 100).toPrecision(4))}%`, cents = value => `${Math.round(value * 100)}¢`;
+	const { YEAR, COMPANY, GST, CAR, COURT, KEEP, TAX, INSTALMENT, EXEMPT } = Rules, dollars = value => `$${value.toLocaleString('en-CA')}`, percent = value => `${Number((value * 100).toPrecision(4))}%`, cents = value => `${Math.round(value * 100)}¢`;
 	const PARTS = [
-		{ title: 'Is it viable?', lessons: [
-			{ id: 'money', title: 'Three numbers people mix up', about: 'Revenue, profit, and what’s really yours', parts: [
+		{ title: 'Starting out', lessons: [
+			{ id: 'money', title: 'Revenue, profit and take-home pay', about: 'Revenue, profit, and what’s really yours', parts: [
 				{ text: 'You bill $120,000. Are you rich? Not yet. A business has <b>three</b> numbers:' },
 				{ list: ['<b>Revenue:</b> all that you charge', '<b>Profit:</b> revenue less your costs. It’s what gets taxed', '<b>Yours:</b> profit less tax and pension contributions'] },
 				{ explore: 'money', start: { days: 140, rate: 800, costs: 20000 } },
 				{ text: 'And there’s a fourth that sinks more businesses than any: <b>cash</b>. It’s what’s in the bank today, whatever the others say.' },
 				{ text: 'Being your own boss means nobody takes off your tax, pays for your holidays, or matches your pension. <b>All of that’s inside your price now.</b>' },
 			], check: { ask: 'Your friend makes $90,000 at a job. You bill $90,000 as a consultant. Who’s ahead?', choices: [['Your friend, very likely', true, 'You have costs, both halves of CPP, and no paid holidays or benefits.'], ['You are', false, 'You can write some things off. But they’re things you had to pay for.'], ['It’s the same', false, 'Only the first number is.']] }, practice: ['terms', 'profit'], tool: 'terms' },
-			{ id: 'idea', title: 'Will anyone pay for it?', about: 'Test it before you leap', parts: [
+			{ id: 'idea', title: 'Testing demand', about: 'Find out if anyone will pay, before you leap', parts: [
 				{ text: 'Before a name, a logo or a corporation, get one answer: <b>will someone pay you for this?</b>' },
 				{ list: ['Talk to <b>ten people</b> who might buy. Ask what they use now, what annoys them, and what they pay', 'Try to <b>sell one</b>. A yes with money behind it beats a hundred kind words', 'Find out <b>who else</b> does it, and why someone would pick you'] },
 				{ heading: 'A plan on one page' },
@@ -23,28 +23,52 @@ const Lessons = (function () {
 				{ text: 'If you’re leaving a job, also write down: how many months could you live with <b>nothing coming in</b>? Aim for three to six. Work that starts today often pays in 60 or 90 days.' },
 				{ text: 'Check your <b>employment contract</b> as well. Some limit who you can work for after you go. If you’re leaving government, there may be cooling-off rules about dealing with your old department.' },
 			], check: { ask: 'Everyone you’ve asked says your idea is great. What’s next?', choices: [['Ask one of them to buy it', true, 'That’s when you find out.'], ['Incorporate', false, 'Not yet. It costs money, and proves nothing.'], ['Ask ten more', false, 'You’ve had enough opinions. Now you need a sale.']] }, practice: ['start'] },
+			{ id: 'leap', title: 'Leaving a job', about: 'How long your savings last, and what to do before you go', parts: [
+				{ text: 'The most dangerous stretch is between your last pay and your first cheque. How long you can last is your <b>runway</b>: savings ÷ what you spend in a month.' },
+				{ explore: 'runway', start: { saved: 25000, spend: 4500, wait: 3 } },
+				{ heading: 'Before your last day' },
+				{ list: ['Find out when your <b>health, dental and disability</b> coverage stops, and how long you have to switch', 'Apply for any <b>mortgage or line of credit</b> while you still have a pay stub', 'Read your contract for <b>limits on who you can work for</b>, and what you can take with you', 'Ask what happens to your <b>pension</b>, vacation pay and unused leave', 'Get your <b>licence, insurance and WCB</b> started, so that you can work the week after'] },
+				{ text: '<b>Employment Insurance</b> usually isn’t there for people who quit without a reason the rules accept, or who work full-time for themselves. Don’t count on it.' },
+				{ text: 'Income in the year you leave also matters. A salary for two months and a slow start is a <b>low-tax year</b>. A big RRSP deduction may be worth more if you save it for a better year. The <a href="/guides/personal-finance/">Personal Finance Guide</a> has more on leaving a job.' },
+			], check: { ask: 'You have $24,000 saved and live on $4,000 a month. The first job starts the day you leave, and pays 60 days after a monthly invoice. Is six months of runway enough?', choices: [['Yes, but with less room than it looks', true, 'The first money comes about three months in. That leaves three for anything that goes wrong.'], ['Yes, easily: the job starts right away', false, 'The job does. The money doesn’t.'], ['No, you need two years', false, 'Three to six months, with work lined up, is reasonable.']] }, practice: ['leap'], tool: 'runway' },
+			{ id: 'forecast', title: 'A first-year forecast', about: 'Twelve columns, before you spend a dollar', parts: [
+				{ text: 'A forecast is a list of <b>what you think will come in and go out, month by month</b>. It’ll be wrong. It still shows you which month is the tight one.' },
+				{ explore: 'forecast', start: { days: 130, rate: 900, kind: 'field' } },
+				{ heading: 'Making your own' },
+				{ list: ['Start with <b>days</b>, not dollars. How many will you work each month? Be honest about breakup, holidays and weather', 'Put money in the month it <b>arrives</b>, not the month you earn it', 'Put in the lumps: insurance, dues, tax, GST, tires', 'Then make a <b>bad version</b>: a third fewer days, and clients a month slower'] },
+				{ text: 'If the bad version survives, go. If it doesn’t, you’ve learned what you need: more savings, a line of credit, or a first contract.' },
+				{ text: 'Each month, write what <b>really</b> happened beside what you guessed. By the second year, you’ll be good at it.' },
+			], check: { ask: 'Your forecast shows a profit of $40,000 for the year. What else do you need from it?', choices: [['The lowest month', true, 'A year with a profit can still run out of money in May.'], ['Nothing. It’s a profit', false, 'It’s a profit by December. Bills come in every month.'], ['The next ten years', false, 'Nobody can guess those.']] }, practice: ['forecast'], tool: 'cash' },
+			{ id: 'ways', title: 'Starting, buying or franchising', about: 'Four ways into a business', parts: [
+				{ explore: 'set_ways', start: { which: 'Start from nothing' } },
+				{ heading: 'If you’re buying' },
+				{ list: ['Pay for <b>steady profit</b>, not for hope. What it could make is your work, and not theirs', 'Look at who the <b>clients</b> are loyal to. If it’s the owner, ask them to stay on for a while', 'Buying <b>assets</b> usually leaves old debts behind. Buying <b>shares</b> brings everything along', 'Hold some of the price back until you’ve seen it run'] },
+				{ text: 'What a business is worth is in “What a business is worth”, near the end.' },
+			], check: { ask: 'A shop’s for sale. The owner says that it makes much more than the tax returns show, because of cash sales. What do you do?', choices: [['Value it on the tax returns, or walk away', true, 'Either it isn’t true, or they’re telling you that they cheat.'], ['Pay for the higher figure', false, 'You can’t check it, and neither can your bank.'], ['Split the difference', false, 'Half of a story is still a story.']] }, practice: ['ways'], tool: 'worth' },
 		] },
 		{ title: 'Setting up', lessons: [
-			{ id: 'kinds', title: 'Three kinds of business', about: 'Who owes the debts, and who pays the tax', parts: [
+			{ id: 'kinds', title: 'Sole proprietor, partnership or corporation', about: 'Who owes the debts, and who pays the tax', parts: [
 				{ explore: 'kinds', start: { kind: 'sole' } },
 				{ text: 'The big difference is <b>who the business is</b>. As a sole proprietor, it’s you. A corporation is a separate person in law: it can sign, owe, own and be sued by itself. You own its shares.' },
 				{ heading: 'What a corporation won’t protect you from' },
 				{ list: ['Your <b>own mistakes</b> as a professional', 'Anything you’ve <b>guaranteed</b> yourself, like most bank loans', 'Unpaid <b>GST and payroll tax</b>. Directors can owe those'] },
 				{ text: 'So <b>insurance</b> matters more than which kind you pick.' },
 			], check: { ask: 'You’re a consultant. What protects your house best if your advice turns out wrong?', choices: [['Errors and omissions insurance', true, 'A corporation doesn’t cover your own professional mistakes.'], ['A corporation', false, 'It helps with other debts. Not with this one.'], ['A good contract alone', false, 'It helps a lot. It doesn’t pay a claim.']] }, practice: ['kinds'], tool: 'compare' },
-			{ id: 'when', title: 'Should you incorporate?', about: 'What it saves, what it costs, and when to wait', parts: [
+			{ id: 'when', title: 'When to incorporate', about: 'What it saves, what it costs, and when to wait', parts: [
 				{ text: `A corporation in Saskatchewan pays <b>${percent(COMPANY.small)}</b> tax on its first ${dollars(COMPANY.limit)} of profit. You might pay 33% on yours. It looks like magic. It isn’t: <b>when you take the money out, you pay the rest.</b>` },
 				{ text: 'So the real question is: <b>will you leave some in?</b>' },
 				{ explore: 'compare', start: { profit: 150000, need: 60000 } },
 				{ heading: 'Good reasons' },
 				{ list: ['You make <b>more than you need</b> to live on', 'Clients <b>won’t hire</b> anyone who isn’t incorporated. It’s common in oil and gas', 'You’ll have <b>partners</b>, staff or big debts', 'Your income <b>jumps around</b>, and you’d like to even it out'] },
 				{ heading: 'Good reasons to wait' },
-				{ list: ['You <b>spend all you make</b>', 'You expect <b>a loss</b> at first. A sole proprietor can use it against a salary from earlier in the year. A company’s loss is stuck inside it', 'You have <b>one client</b>. See “Would the CRA call it a job?”', 'You might be back at a job in a year'] },
+				{ list: ['You <b>spend all you make</b>', 'You expect <b>a loss</b> at first. A sole proprietor can use it against a salary from earlier in the year. A company’s loss is stuck inside it', 'You have <b>one client</b>. See “Contractor or employee”', 'You might be back at a job in a year'] },
 				{ text: 'You can start as a sole proprietor and incorporate later. An accountant can move the business across, often without tax. <b>Going the other way is harder.</b>' },
 			], check: { ask: 'You make $80,000, and live on nearly all of it. What’s a corporation’s low tax rate worth to you?', choices: [['Very little', true, 'You’d take the money out, and be taxed on it then.'], ['$18,000 a year', false, 'That’s 33% less 10%, on all of it. You’d pay your own tax as well.'], ['It’s tax-free', false, 'Nothing is.']] }, practice: ['when'], tool: 'compare' },
-			{ id: 'signs', title: 'Would the CRA call it a job?', about: 'The biggest risk for people with one client', parts: [
+			{ id: 'signs', title: 'Contractor or employee', about: 'How the CRA tells, and the biggest risk with one client', parts: [
 				{ text: 'If you work like an employee, the Canada Revenue Agency can say that you <b>are</b> one, whatever your contract says. They look at how you really work.' },
 				{ explore: 'signs', start: { control: '0', clients: '-2', tools: '1', swap: '-1' } },
+				{ heading: 'How courts have decided' },
+				{ explore: 'case_signs', start: { which: 'Wiebe Door Services' } },
 				{ heading: 'If you’re incorporated, it’s worse' },
 				{ text: `Your company becomes a <b>personal services business</b>. Its tax goes from ${percent(COMPANY.small)} to <b>about ${percent(COMPANY.hired)}</b>, and it can write off little but what it pays you.` },
 				{ explore: 'hired', start: { profit: 150000 } },
@@ -52,17 +76,66 @@ const Lessons = (function () {
 				{ list: ['<b>More than one client</b>, in the same year', '<b>Your own</b> tools, insurance, website and email address', 'Being paid for <b>a result</b>, and fixing mistakes on your own time', 'The right to <b>turn down</b> work, or send someone else', 'A contract that says all of this, <b>and is true</b>'] },
 				{ text: 'If you’ll have a single client for a long stretch, talk to an accountant <b>before</b> you incorporate. Paying yourself all of it as salary takes away most of the risk, and most of the benefit.' },
 			], check: { ask: 'A company asks you to quit, incorporate, and come back to the same desk on Monday. What’s the danger?', choices: [['It’s still a job, and your new company could be taxed at about 45%', true, 'It’s just what the rule was written for.'], ['None. You have a contract', false, 'The CRA looks past the paper.'], ['You’ll have to pay GST', false, 'You’d charge it. That isn’t the danger.']] }, practice: ['signs'], tool: 'real' },
-			{ id: 'set', title: 'The paperwork, step by step', about: 'What to do in your first month', parts: [
+			{ id: 'set', title: 'Registration and paperwork', about: 'What to do in your first month', parts: [
 				{ list: ['<b>Pick a name.</b> Under your own full name, you generally don’t have to register one. Anything else goes to the Saskatchewan Corporate Registry', '<b>Register or incorporate.</b> A name costs well under $100. Incorporating is about $300 with the name search. A lawyer or accountant adds to that, and is often worth it. Check the registry’s current fees', '<b>Get a business number</b> from the CRA, and open the accounts you need: GST, payroll, corporate tax', '<b>Open a bank account</b> just for the business. For a corporation it’s a must', '<b>PST:</b> find out if your work’s taxed', '<b>WCB:</b> register, and decide on coverage for yourself', '<b>Insurance</b>, before your first day on site', '<b>A city licence</b>, if yours asks for one'] },
 				{ heading: 'If you’re a geoscientist or engineer' },
 				{ list: ['A <b>corporation</b> that does this work needs a <b>certificate of authorization</b> from APEGS, even if it’s only you', 'APEGS members voted in May 2026 to end the separate <b>Permission to Consult</b>. Instead, <b>sole proprietors need a certificate too</b>, free, from the 2027 renewal. Check their site for where that stands', 'Other provinces have their own. Alberta calls it a permit to practice'] },
 				{ heading: 'Federal or provincial?' },
 				{ text: 'Working only here? <b>Saskatchewan</b> is simpler. <b>Federal</b> protects your name across the country, but you still register in each province where you work.' },
-				{ text: 'A corporation also needs a <b>minute book</b>: who owns shares, who the directors are, and what was decided. Nobody asks for it until the day somebody really needs it.' },
+				{ text: 'A corporation also needs a <b>minute book</b>. It has a lesson of its own.' },
 			], check: { ask: 'Kim Lee sets up as “Prairie Rock Consulting”, by herself, not incorporated. Does the name need registering?', choices: [['Yes. It isn’t her own name', true, 'So people can find out who’s behind it.'], ['No, only corporations do', false, 'Any made-up business name does.'], ['Only if she makes over $30,000', false, 'That’s GST.']] }, practice: ['set'], tool: 'dates' },
+			{ id: 'shares', title: 'Shareholders, directors and officers', about: 'The hats you wear in your own corporation', parts: [
+				{ text: 'A corporation can’t think or sign, so people do it for it. In a one-person company, <b>you’re all of them</b>. The law still treats each as separate.' },
+				{ explore: 'set_roles', start: { which: 'Shareholder' } },
+				{ text: 'That separateness goes back to an English case, <b>Salomon v. Salomon</b>, in 1897. A bootmaker owned nearly all of his company. When it failed, the court said that its debts weren’t his. Every small corporation still leans on it.' },
+				{ heading: 'Kinds of shares' },
+				{ list: ['<b>Common</b> shares vote, and get what’s left. Most single owners need only these', '<b>Preferred</b> shares are paid first, up to a set amount', 'Having <b>several classes</b> in the articles from day one costs nothing, and lets you pay different dividends to different owners later'] },
+				{ text: 'Sign everything in the company’s name: “Raven Consulting Ltd., by Kim Lee, President”. Sign as just “Kim Lee”, and it can look as if <b>you</b> made the promise.' },
+			], check: { ask: 'Your corporation stopped sending in GST and payroll deductions, then failed. Who can the CRA go after?', choices: [['You, as a director', true, 'It’s one of the few debts that goes through the wall.'], ['Nobody. It was the company’s debt', false, 'Most debts, yes. Not this money, which was never the company’s.'], ['Your clients', false, 'They paid what they owed.']] }, practice: ['shares'] },
+			{ id: 'minutes', title: 'The minute book', about: 'The records that prove your corporation is real', parts: [
+				{ text: 'A corporation has to keep its own records. They used to live in a binder, and now they’re often a folder of PDFs. It’s still called the <b>minute book</b>.' },
+				{ explore: 'set_minutes', start: { which: 'Articles and bylaws' } },
+				{ heading: 'Who asks to see it?' },
+				{ list: ['Your <b>bank</b>, to open an account or lend', 'The <b>CRA</b>, about a dividend', 'A <b>buyer’s</b> lawyer, all of it', '<b>You</b>, five years from now, trying to remember'] },
+				{ text: 'Some people pay a lawyer a few hundred dollars a year to keep it. Others do it themselves in an hour. What doesn’t work is <b>not doing it</b> and making it all up later.' },
+			], check: { ask: 'You paid yourself $40,000 in dividends in March. When should the resolution be signed?', choices: [['In March, when you decided on it', true, 'It says what the money was. Without it, it could be called a loan or a salary.'], ['When the CRA asks for it', false, 'A back-dated paper is worse than a missing one.'], ['Never. It’s your company', false, 'It’s your company, and its money until it’s properly paid out.']] }, practice: ['minutes'] },
+			{ id: 'names', title: 'Names, trademarks and domains', about: 'What each kind of registration really protects', parts: [
+				{ explore: 'set_names', start: { which: 'Business name' } },
+				{ heading: 'Choosing one' },
+				{ list: ['Easy to <b>say on the phone</b>, and to spell after hearing it once', 'Not so narrow that it fits only your first year: “Estevan Core Logging” can’t easily do Timmins', 'Search the registry, the trademarks database, and the web', 'Your own name is fine. It’s harder to sell one day, and easier to remember now'] },
+				{ text: 'You may get official-looking letters after you register anything. Many are <b>ads or outright scams</b>. The real ones come from the registry itself.' },
+			], check: { ask: 'You’ve registered “Raven Consulting” as a business name in Saskatchewan. Can someone in Halifax use it?', choices: [['Likely yes', true, 'It tells people who’s behind the name here. It isn’t a trademark.'], ['No, it’s yours across Canada', false, 'That’s closer to what a trademark does.'], ['Only if you agree', false, 'You don’t own it there.']] }, practice: ['names'] },
+			{ id: 'licences', title: 'Licences and permits', about: 'Permission to do the work, before you do it', parts: [
+				{ explore: 'set_licences', start: { which: 'A geoscientist’s corporation' } },
+				{ heading: 'For geoscientists and engineers' },
+				{ list: ['Your <b>licence</b> covers you. The <b>certificate of authorization</b> covers the business. You may need both', 'Reports that others rely on are <b>signed and sealed</b>', 'Your records have to be good enough for someone else to follow', 'Moving to well-site or field work doesn’t end any of this, if you’re interpreting geology for the public or a client. <b>Ask APEGS</b> if you’re unsure whether a role counts'] },
+				{ text: 'Some work has no licence at all. Then your insurance, references and a clear contract do the job of one.' },
+			], check: { ask: 'You’re a licensed geoscientist, and set up “Lee Geological Ltd.” with only yourself in it. Is your own licence enough?', choices: [['No. The company needs a certificate of authorization', true, 'Even with one person in it.'], ['Yes, you’re the only one there', false, 'The company’s a separate person, and it’s the one offering the service.'], ['Only if you have staff', false, 'The number of people doesn’t matter.']] }, practice: ['licences'] },
+			{ id: 'provinces', title: 'Working in other provinces', about: 'Registration, injury coverage, tax and licences', parts: [
+				{ text: 'A lease ten minutes across the Alberta border is in another province’s rules. Check <b>four</b> things before you go: the registry, workers’ compensation, sales tax, and your professional licence.' },
+				{ explore: 'set_provinces', start: { which: 'Alberta' } },
+				{ list: ['<b>Registry:</b> a corporation that carries on business there usually registers. The four western provinces have an agreement that makes it one simple step, often free', '<b>WCB:</b> your home coverage may stretch for a short job, or may not. Call both boards', '<b>Income tax:</b> you pay it where you live on December 31. A corporation with an office or people elsewhere may owe some there', '<b>GST or HST:</b> see “Clients in other provinces”'] },
+				{ text: 'Changing <b>professional licences</b> is easier than it was. Being licensed in one province usually gets you into another without new exams. But you have to apply, and wait, <b>before</b> you work.' },
+			], check: { ask: 'Your corporation gets a two-week job at a rig near Kindersley, but on the Alberta side. What’s first?', choices: [['Calls to WCB Alberta and APEGA', true, 'Injury coverage and your licence can’t be fixed after the fact.'], ['Nothing. It’s only two weeks', false, 'An accident takes a second.'], ['Moving your corporation', false, 'Registering there is enough.']] }, practice: ['provinces'] },
+			{ id: 'partners', title: 'Partners and shareholder agreements', about: 'Agree on the end while you still like each other', parts: [
+				{ text: 'Two people with half each is the most common split, and the easiest to get stuck in. <b>Neither can decide alone, and neither can leave.</b> A shareholders’ agreement settles that ahead of time.' },
+				{ explore: 'set_partners', start: { which: 'Who decides' } },
+				{ heading: 'The shotgun clause' },
+				{ text: 'One owner names a price. The other chooses: buy at that price, or sell at it. So the first one has to be fair. It works, unless one of you has far more money.' },
+				{ explore: 'shotgun', start: { worth: 150000, price: 120000, have: 140000 } },
+				{ text: 'You might not need a partner at all. If it’s <b>skill</b> you’re after, you could hire it by the day. If it’s <b>money</b>, you could borrow it. A partner is for when you need both, for years.' },
+			], check: { ask: 'You and a friend each own half. You’ve no agreement, and you can’t stand each other now. What can you do?', choices: [['Negotiate, or ask a court to step in', true, 'It’s slow and costly. An agreement would have cost a fraction of it.'], ['Vote them out', false, 'You have half of the votes. So do they.'], ['Sell the company by yourself', false, 'You can offer your half. Few people want half of a fight.']] }, practice: ['partners'] },
+			{ id: 'rollover', title: 'Moving a business into a corporation', about: 'What goes across, and the tax that can be put off', parts: [
+				{ text: 'You’ve been a sole proprietor, and now it’s time. In the eyes of the law, <b>you’re selling your business to a stranger</b> that you happen to own. Sales have tax.' },
+				{ explore: 'set_rollover', start: { which: 'Trucks and tools' } },
+				{ text: 'The tool for this is <b>section 85</b> of the Income Tax Act, a rollover. You and the company agree on a figure for tax, and you take at least one share as part of the price. There’s a form, <b>T2057</b>, with a deadline tied to your tax returns.' },
+				{ heading: 'Keep it simple if you can' },
+				{ list: ['If all you have is a laptop and a truck, you may not need any of it. Sell the laptop at a fair price, and keep the truck', 'Pick a <b>clean date</b>, such as January 1 or the start of a contract', 'Tell everyone: clients, bank, insurer, WCB, APEGS and the CRA', 'Your old GST account closes, and the company opens <b>its own</b>'] },
+				{ text: 'An accountant does this often. Have the talk <b>before</b> the first invoice in the company’s name.' },
+			], check: { ask: 'You’re incorporated as of today. A client pays an old invoice made out by you, personally. Whose income is it?', choices: [['Yours', true, 'You did the work and billed it, before the company existed.'], ['The company’s', false, 'Only what it earned itself, or what you moved to it properly.'], ['Nobody’s', false, 'It’s always somebody’s.']] }, practice: ['rollover'] },
 		] },
-		{ title: 'Revenue', lessons: [
-			{ id: 'rate', title: 'What should you charge?', about: 'A day rate that you can live on', parts: [
+		{ title: 'Pricing and sales', lessons: [
+			{ id: 'rate', title: 'Setting a day rate', about: 'A price that you can live on', parts: [
 				{ text: 'Start from <b>what you need</b>, not from what your last job paid by the hour.' },
 				{ text: '<b>Day rate = (what you want + costs) ÷ days that clients pay for.</b>' },
 				{ explore: 'day', start: { want: 100000, days: 140, costs: 20000 } },
@@ -74,7 +147,7 @@ const Lessons = (function () {
 				{ list: ['What’s a <b>day</b>? Ten hours? Twelve?', '<b>Travel</b> days: full, half or none?', '<b>Kilometres</b>, meals and a place to sleep: who pays?', '<b>Standby</b>, when they’re not ready for you', 'Cancelled at the <b>last minute</b>?'] },
 				{ text: 'Raise prices for <b>new</b> clients first. Tell old ones a month or two ahead.' },
 			], check: { ask: 'You made $400 a day at your job. Why isn’t $400 a day enough on your own?', choices: [['Not every day’s paid, and you now pay for everything', true, 'Holidays, both halves of CPP, insurance, truck, tools.'], ['It is enough', false, 'Only if you have no costs and never miss a day.'], ['Because of GST', false, 'That’s added on top, and passes through.']] }, practice: ['rate'], tool: 'rate' },
-			{ id: 'even', title: 'Selling things: margin and breaking even', about: 'For when you sell more than your time', parts: [
+			{ id: 'even', title: 'Margin, markup and break-even', about: 'For when you sell more than your time', parts: [
 				{ text: 'If you sell goods, or hire people out, each sale has a <b>cost</b>. What’s left has to pay for everything else.' },
 				{ explore: 'margin', start: { cost: 60, price: 100 } },
 				{ text: '<b>Margin</b> is out of the price. <b>Markup</b> is on the cost. To get a 40% margin, you need a <b>67% markup</b>. People who mix them up go broke while busy.' },
@@ -83,6 +156,51 @@ const Lessons = (function () {
 				{ explore: 'even', start: { fixed: 3000, price: 100, each: 60 } },
 				{ text: 'Do it <b>before</b> you sign a lease. If you’d need to sell 40 a day, and the shop next door sells 15, you have your answer for free.' },
 			], check: { ask: 'You cut your price by 10%, on a 30% margin. How much more do you have to sell to make the same?', choices: [['50% more', true, 'You made $30 on each $100. Now it’s $20. You need one and a half times as many.'], ['10% more', false, 'If only. The whole $10 comes out of your part.'], ['20% more', false, 'Work out what’s left on each one, before and after.']] }, practice: ['even', 'margin'], tool: 'even' },
+			{ id: 'model', title: 'Ways to charge', about: 'By the hour, the day, the job or the month', parts: [
+				{ list: ['<b>By the hour:</b> safe, and it punishes you for being quick', '<b>By the day:</b> usual in the field. Say how long a day is', '<b>Fixed price:</b> the client knows the cost. You take the risk that it runs long', '<b>Day rate with a limit:</b> you bill for days, and stop to talk at an agreed total', '<b>Retainer:</b> so much each month for being on call. It smooths out your year'] },
+				{ explore: 'fixed', start: { price: 9000, took: 8 } },
+				{ heading: 'When to fix the price' },
+				{ text: 'When you’ve done <b>the same thing several times</b>, and nobody else can hold you up. Never when it depends on weather, a rig or somebody else’s data. Add 15% to 30% for surprises, and write down what the price is based on.' },
+				{ text: 'A fixed price also helps show that you’re <b>a business and not an employee</b>, because you can lose money on it.' },
+			], check: { ask: 'A company wants a fixed price to sit a well “until it’s done”. The program says 12 days. What do you offer?', choices: [['A day rate, or a fixed price for 12 days and a rate after', true, 'You don’t control the rig, so you shouldn’t carry its risk.'], ['A fixed price for the well', false, 'A stuck pipe could make it 30 days, at your cost.'], ['No price until it’s over', false, 'They’d never agree, and nor should you.']] }, practice: ['model'], tool: 'rate' },
+			{ id: 'discount', title: 'Discounts and price increases', about: 'Why a small cut is a big one', parts: [
+				{ text: 'A discount comes <b>entirely out of your part</b>. Your costs don’t get the news.' },
+				{ explore: 'discount', start: { margin: 30, change: -10 } },
+				{ text: 'It works the other way too. Raise your price, and you can <b>lose some clients and still make the same</b>, with less work.' },
+				{ heading: 'Better than cutting' },
+				{ list: ['Take <b>something out</b> of the job', 'Give more to those who <b>buy more</b>: a rate for 20 days that’s lower than for two', 'Trade it for something: payment in 10 days, a longer contract, or slow-season dates', 'If you must cut, say it’s <b>for this job only</b>, and show the usual price on the invoice'] },
+				{ heading: 'Raising it' },
+				{ text: 'Once a year, by a little, with notice. People expect it. Five years at the same price, and then 30%, is what upsets them. With inflation at 2.5% a year, a rate that never moves is <b>a pay cut</b>.' },
+			], check: { ask: 'Your margin is 40%. You raise your price by 10%. How many sales could you lose and still make the same money?', choices: [['About 20%', true, '40 ÷ 50 is 80%. So you’d need only four sales for every five before.'], ['10%', false, 'You keep the whole increase, so it’s more than that.'], ['None', false, 'Each sale now leaves you $50 in place of $40.']] }, practice: ['discount'], tool: 'discount' },
+			{ id: 'quote', title: 'Quotes, proposals and negotiating', about: 'What goes in, and what to say when they push', parts: [
+				{ text: 'An <b>estimate</b> is a good guess. A <b>quote</b> is a promise. Say which one you’re giving, in writing.' },
+				{ explore: 'set_quote', start: { which: 'What they need' } },
+				{ heading: 'When they push back' },
+				{ list: ['Ask <b>“What did you have in mind?”</b>, then wait. Silence is fine', 'Trade, and don’t give: “I can do that if…”', 'Know your <b>walk-away price</b> before you pick up the phone', 'Talk about <b>terms</b> as well as price. Payment in 15 days and paid standby may be worth more than $50 a day', 'Know what you’d do if they say no. The better that is, the calmer you’ll be'] },
+				{ text: 'And let them save face. You may work together for twenty years.' },
+			], check: { ask: 'They say, “Your competitor’s $100 a day cheaper.” What’s a good answer?', choices: [['“What’s included in theirs?”', true, 'It may not have the gear, the insurance or the reports. Now you’re comparing the same thing.'], ['“I’ll match it”', false, 'You’ve just told them your first price was padded.'], ['“Then hire them”', false, 'You might get there. Ask first.']] }, practice: ['quote'] },
+			{ id: 'find', title: 'Finding clients', about: 'An hour a week, for as long as you’re in business', parts: [
+				{ text: 'Most of it comes from <b>people who already know you</b>. So make it easy for them.' },
+				{ list: ['Tell them, <b>plainly</b>, what you do now: “I’m a well-site geologist in southeast Saskatchewan. I’m free from March”', '<b>Do good work</b>, and finish it when you said', 'Ask at the end: “Who else should I talk to?”', 'Go where they are: association lunches, core conferences, and trade shows', 'A <b>simple site</b>: who you are, what you do, and how to reach you', '<b>Work under someone bigger</b> to start. They take a share, and find the jobs'] },
+				{ heading: 'Quoting' },
+				{ list: ['Ask what they’re <b>trying to get done</b>, before you talk price', 'Give <b>two or three choices</b>: small, middle and full', 'Say what’s <b>not</b> in it', 'Follow up in a week. Silence isn’t no'] },
+				{ text: 'And <b>turn down</b> bad ones. A client who fights over the quote will fight over the bill.' },
+			], check: { ask: 'They like you, but your price is too high for them. What’s a good answer?', choices: [['“What could we leave out?”', true, 'The price goes down, and so does the work.'], ['“OK, 30% off”', false, 'Then what was the first price?'], ['“That’s your problem”', false, 'You’d like to be asked again.']] }, practice: ['find'] },
+			{ id: 'market', title: 'Marketing', about: 'From strangers to paid work, in numbers', parts: [
+				{ text: 'Marketing is <b>being remembered when someone needs what you do</b>. It’s a chain: people hear of you, some ask for a price, and some say yes.' },
+				{ explore: 'funnel', start: { talks: 12, quotes: 25, wins: 35 } },
+				{ heading: 'What works for a small business' },
+				{ list: ['<b>Referrals.</b> Ask for them by name: “Do you know anyone else drilling this winter?”', 'A list of <b>50 people</b> who could hire you, or who know someone. Speak to one each working day', 'Something <b>useful</b> with your name on it: a talk, a short article, a good free tool', 'A page that says what you do, where, and how to reach you. If you’re local, a <b>map listing</b> as well', 'Doing what you said, when you said. It’s rarer than you’d think'] },
+				{ text: 'Emailing strangers? Canada’s <b>anti-spam law</b> wants their consent, your name and address, and a way to stop. One personal note about their own project to an address they publish for business is usually fine. A bought list isn’t.' },
+			], check: { ask: 'You win nine out of ten quotes. What does that suggest?', choices: [['Your price may be too low', true, 'A few people should be saying no.'], ['You’re perfect', false, 'Maybe. But try 10% more on the next one.'], ['You should quote less', false, 'If anything, quote more, at a higher price.']] }, practice: ['market'] },
+			{ id: 'onebig', title: 'Relying on one client', about: 'The comfortable way to lose everything at once', parts: [
+				{ explore: 'one', start: { big: 60, costs: 50 } },
+				{ text: 'One steady client is easy. No selling, one invoice, people you know. Then the price of oil falls, or a manager moves on, and <b>all of it stops in a single phone call</b>.' },
+				{ list: ['Try for <b>no more than half</b> from any one client. A third is better', 'Keep talking to others <b>while you’re busy</b>. That’s when it feels pointless, and works best', 'Sell to different <b>kinds</b> of client: oil, potash, a mining junior, a consulting firm. They don’t all slump together', 'If you can’t spread it out, <b>save more</b>. Hold six months of costs, and not three'] },
+				{ text: 'It’s a tax risk too. One client for a long time is what makes the CRA ask if you’re really an employee.' },
+			], check: { ask: 'Your one client offers you a year of full-time work, at a better rate. What’s the wisest reply?', choices: [['Take it, and keep a little time for others', true, 'Some days with a second client protect your income and your tax status.'], ['Take it, and drop everyone else', false, 'Then in a year you start from nothing.'], ['Turn it down', false, 'It’s good work. Just don’t let it be all of it.']] }, practice: ['onebig'] },
+		] },
+		{ title: 'Getting paid', lessons: [
 			{ id: 'bill', title: 'Invoices', about: 'Make it easy to pay you', parts: [
 				{ text: 'An invoice that’s missing something goes to the bottom of a pile. Put in:' },
 				{ list: ['<b>Your name</b>, address and how to pay you', '<b>Their name</b>, and their job, order or AFE number', 'An <b>invoice number</b> and date, and when it’s due', '<b>What you did</b>, and when: days, rate, kilometres, receipts', '<b>GST</b> on its own line, with your <b>GST number</b>', '<b>PST</b> on its own line, if it applies'] },
@@ -91,7 +209,16 @@ const Lessons = (function () {
 				{ text: 'Expenses you pass along, like a hotel: you usually charge GST on those too, and claim back what you paid. Ask your accountant how to show them.' },
 				{ text: 'Send it <b>the day you finish</b>, or every two weeks on a long job. Ask before you start who approves it, and when they pay.' },
 			], check: { ask: 'A total is $2,100, with GST in it. What was the price before?', choices: [['$2,000', true, '2,100 ÷ 1.05.'], ['$1,995', false, 'That’s 5% off the total. GST is 5% of the smaller number.'], ['$2,205', false, 'You added it again.']] }, practice: ['bill'], tool: 'invoice' },
-			{ id: 'paid', title: 'Getting paid', about: 'Before, during and after', parts: [
+			{ id: 'credit', title: 'Credit checks and payment terms', about: 'Every unpaid invoice is a loan you’ve made', parts: [
+				{ text: 'Work for 30 days, bill, then wait 60 more. You’ve <b>lent that client three months of your life</b>, with no interest and no security. A bank would ask some questions first.' },
+				{ heading: 'Before you say yes' },
+				{ list: ['Get the <b>exact legal name</b>, and look it up in the corporate registry', 'A listed company’s cash is in its reports on <b>SEDAR+</b>. How many months does it have left?', 'Ask <b>two people</b> who’ve worked for them: “Did they pay on time?”', 'Set a limit: “I’ll be owed up to $15,000, and then I stop”'] },
+				{ heading: 'Terms' },
+				{ text: '<b>“2/10 net 30”</b> means: take 2% off if you pay in 10 days, or pay it all in 30. It sounds small.' },
+				{ explore: 'early', start: { discount: 2, within: 10, due: 30 } },
+				{ text: 'Shorter terms cost nothing to ask for. Write <b>“due in 15 days”</b>, and see who objects. Ask small and new clients for a deposit. Take cards if it gets you paid, though the fee’s often 2% to 3%.' },
+			], check: { ask: 'A supplier offers you 2/10 net 30. You’d have to use your 8% line of credit to pay early. Should you?', choices: [['Yes', true, 'The discount’s worth about 37% a year. The loan costs 8%.'], ['No, never borrow to pay a bill early', false, 'Here you’d be paying 8% to save 37%.'], ['It makes no difference', false, 'It’s a big one, over a year of bills.']] }, practice: ['credit'] },
+			{ id: 'paid', title: 'Collecting payment', about: 'Before, during and after', parts: [
 				{ heading: 'Before' },
 				{ list: ['<b>Look them up.</b> A listed company’s cash is on SEDAR+. For others, ask someone who’s worked for them', 'Ask for a <b>retainer</b> from anyone new', 'Put it in the contract: when it’s due, interest if it’s late, and that <b>work stops</b> if it’s over 30 days late'] },
 				{ heading: 'During' },
@@ -108,7 +235,25 @@ const Lessons = (function () {
 				{ list: ['Keep <b>three months</b> of costs in the bank, or work up to it', 'Write down what’s coming in and going out, <b>month by month</b>, for the next six', 'Ask for money <b>up front</b>, and ask suppliers for time', 'Get a <b>line of credit while things are good</b>. Nobody lends an umbrella in the rain', 'Keep tax and GST in <b>another account</b>. It isn’t part of your cushion'] },
 				{ text: 'Growing makes it <b>worse</b>, not better. More work means more costs now, for money later.' },
 			], check: { ask: 'You land your biggest job ever. What should you check first?', choices: [['If you can pay its costs until they pay you', true, 'Big jobs sink small businesses by being big.'], ['The colour of the new truck', false, 'Later.'], ['How to spend the profit', false, 'It’s months away.']] }, practice: ['cash'], tool: 'cash' },
-			{ id: 'books', title: 'Keeping the books', about: 'Two reports, one shoebox fewer', parts: [
+			{ id: 'liens', title: 'Builders’ liens and prompt payment', about: 'Extra rights, if you improve land or buildings', parts: [
+				{ text: 'If your work goes into <b>construction</b> in Saskatchewan, the law gives you more than a contract does. Since March 1, 2022, there’s been a clock on the bill.' },
+				{ explore: 'set_liens', start: { which: '28 days: payment' } },
+				{ heading: 'Who’s left out' },
+				{ text: 'These payment rules <b>don’t cover</b> mining (apart from oil and gas), or contracts with architects and engineers. Whether your own work counts as improving the land isn’t always clear, and geology done to find something often won’t. So <b>ask a lawyer early</b>. The deadlines don’t wait while you wonder.' },
+				{ text: 'If it’s <b>you</b> paying others, it works in reverse. You usually have to hold back 10%, and what you receive for the job is held in trust for those below you. Spend it on something else, and you could owe it yourself.' },
+			], check: { ask: 'You framed a shop. The owner’s had your invoice for 20 days, and said nothing. Now they claim that the work’s bad and won’t pay. What does the law say?', choices: [['They had 14 days to dispute it in writing, so it’s due', true, 'They can still make a claim against you. But they can’t just sit on the bill.'], ['They can hold it until you agree', false, 'That’s what the law was written to stop.'], ['You have to finish suing them first', false, 'There’s a faster step: adjudication.']] }, practice: ['liens'] },
+			{ id: 'claims', title: 'Disputes and small claims court', about: 'From a phone call to a judgment', parts: [
+				{ text: 'Try the cheap ways first: <b>talk, then write, then bring in someone neutral</b>. A mediator helps you both agree. An arbitrator decides for you, like a private judge.' },
+				{ text: `If that fails, small claims in Saskatchewan takes disputes up to <b>${dollars(COURT)}</b>.` },
+				{ explore: 'set_claims', start: { which: 'Ask one last time' } },
+				{ heading: 'Win it before it starts' },
+				{ list: ['Keep every <b>text, email and photo</b>. Confirm phone calls with a short email', 'Write “<b>without prejudice</b>” on an offer to settle, so it can’t be used against you', 'You generally have <b>two years</b> from when you knew about it', 'Check the contract for <b>where</b> disputes go. In <b>Uber v. Heller</b> (2020), a driver’s contract sent him to the Netherlands, with US$14,500 in fees. The Supreme Court threw that out, but it took years'] },
+				{ heading: 'When it’s hopeless' },
+				{ text: 'You can write off a <b>bad debt</b> that you’d counted as income. You can also get back the <b>GST</b> you sent in on it. So tell your accountant about each one.' },
+			], check: { ask: 'They owe you $58,000, and small claims stops at $50,000. What’s an option?', choices: [['Give up $8,000, and use small claims', true, 'A full lawsuit could cost more than that. Ask a lawyer which fits.'], ['Split it into two claims', false, 'You can’t cut one debt in two to fit.'], ['Forget it', false, 'It’s a lot of money. You have choices.']] }, practice: ['claims'] },
+		] },
+		{ title: 'Accounting', lessons: [
+			{ id: 'books', title: 'Bookkeeping', about: 'A weekly habit, and what your accountant’s for', parts: [
 				{ text: 'You need to know two things, and there’s a report for each.' },
 				{ list: ['<b>Income statement:</b> did I make money <b>this year</b>? Revenue − expenses = profit', '<b>Balance sheet:</b> what do I <b>have and owe today</b>? What you own − what you owe = your part'] },
 				{ heading: 'A habit that works' },
@@ -117,8 +262,47 @@ const Lessons = (function () {
 				{ heading: 'What your accountant’s for' },
 				{ text: 'Not data entry. That’s dear at their rates. Bring them clean books, and pay for <b>advice</b>: when to incorporate, how to pay yourself, and what you’ve missed.' },
 			], check: { ask: 'You repaid $10,000 of a loan’s principal this year. What does it do to your profit?', choices: [['Nothing', true, 'You’re giving back what you borrowed. The interest is the expense.'], ['Lowers it by $10,000', false, 'Only the interest does that.'], ['Raises it', false, 'It’s neither income nor expense.']] }, practice: ['books'] },
+			{ id: 'ledger', title: 'Double-entry bookkeeping', about: 'Why everything’s written down twice', parts: [
+				{ text: 'Money always comes <b>from</b> somewhere and goes <b>to</b> somewhere. Double entry writes down both. If the two sides don’t match, there’s a mistake.' },
+				{ explore: 'entry', start: { what: 'bill' } },
+				{ heading: 'Debit and credit' },
+				{ text: 'They don’t mean bad and good. <b>Debit is the left column, and credit is the right.</b> Things you own and costs go up on the left. Debts, income and your own share go up on the right.' },
+				{ text: 'It all rests on one line: <b>what the business has = what it owes + what’s yours.</b>' },
+				{ text: 'Software does this for you. You pick “fuel”, and it writes both sides. But when a number looks wrong, this is how you find out why.' },
+			], check: { ask: 'A client pays an invoice you’d already recorded. Your helper enters it as revenue. What’s wrong?', choices: [['It’s now counted twice', true, 'It was revenue when you billed it. This is a receivable turning into cash.'], ['Nothing', false, 'Your sales, and your tax, would be too high.'], ['It should be an expense', false, 'Money came in.']] }, practice: ['ledger'] },
+			{ id: 'reports', title: 'Reading financial statements', about: 'Four reports, and the question each one answers', parts: [
+				{ explore: 'set_reports', start: { which: 'Income statement' } },
+				{ heading: 'When does it count?' },
+				{ text: 'On November 20 you finish a $12,000 job that cost you $4,000. The client pays in January. Which year is it in?' },
+				{ explore: 'timing', start: { way: 'accrual' } },
+				{ text: 'Nearly every business in Canada has to use the first way, <b>accrual</b>. (Farmers, fishers and some people on commission can use cash.) So in December, you may owe tax on money that you haven’t got yet.' },
+				{ text: 'Read them <b>side by side with last year’s</b>. A number by itself says little. A number that’s moved is a question.' },
+			], check: { ask: 'Your income statement shows a $60,000 profit, and your bank account is $5,000 lower than a year ago. Is something wrong?', choices: [['Not always. Look at receivables, loans and what you bought', true, 'Profit may be sitting in unpaid bills, a truck, a paid-down loan, or your own pocket.'], ['Yes, someone’s stealing', false, 'It’s possible. Check the ordinary reasons first.'], ['The statement’s useless', false, 'It answers a different question.']] }, practice: ['reports'] },
+			{ id: 'ratios', title: 'Financial ratios', about: 'Three quick checks that warn you early', parts: [
+				{ list: ['<b>Current ratio:</b> what you have and will soon get ÷ what’s due within a year. Under 1 is trouble. Around 1.5 to 2 is comfortable', '<b>Days to be paid:</b> what clients owe ÷ a year’s sales × 365', '<b>Profit margin:</b> profit ÷ sales. Compare it with your own past, and with businesses like yours'] },
+				{ explore: 'ratios', start: { cash: 12000, owed: 25000, soon: 20000 } },
+				{ text: 'A bank will work these out before it calls you back. Know them first.' },
+				{ text: 'For a one-person business, one more matters: <b>what you made for each day you worked</b>, unpaid days included. Divide your profit by all of them. Is it more than a job would pay?' },
+			], check: { ask: 'Sales are the same as last year. Clients now owe you twice as much. What’s happened?', choices: [['They’re paying more slowly', true, 'You’re lending them more, for longer. Find out who.'], ['You’re growing', false, 'Sales haven’t moved.'], ['It’s good news: you’re owed more', false, 'You’d rather have it in the bank.']] }, practice: ['ratios'] },
+			{ id: 'cca', title: 'Capital cost allowance', about: 'Writing off trucks, tools and computers', parts: [
+				{ text: 'Something that lasts for years can’t all be a cost on the day you buy it. For tax, it goes in a <b>class</b>, and each class has a yearly rate. You claim that share of <b>what’s left</b>, so it shrinks every year.' },
+				{ explore: 'cca', start: { cost: 30000, kind: '10', first: 'more' } },
+				{ list: ['<b>Class 8, 20%:</b> tools, furniture, a microscope', '<b>Class 10, 30%:</b> trucks and trailers', `<b>Class 10.1, 30%:</b> cars and SUVs that cost over ${dollars(CAR.most)} in ${YEAR}. Only that much counts`, '<b>Class 50, 55%:</b> computers', '<b>Class 12, 100%:</b> small tools under $500, and most software'] },
+				{ heading: 'The first year is special, and changing' },
+				{ text: 'For most things you start to use in 2027, the first year’s claim is <b>one and a half times</b> the usual rate. Ottawa has also proposed the <b>Productivity Mega Deduction</b>: all of it in the first year, for good, for things bought from September 15, 2026. It’s in Bill C-43, which <b>hadn’t become law as of late December 2026</b>.' },
+				{ list: ['It covers most tools and computers', 'It leaves out used pickups and cars, and ones <b>put together outside Canada</b>', 'If you aren’t incorporated, it <b>can’t create or add to a loss</b>'] },
+				{ text: 'You <b>don’t have to claim it all</b>. In a poor year, claim less and keep the rest for when your tax rate’s higher. And if you sell something for more than what’s left in its class, some of it comes back as income.' },
+			], check: { ask: 'You made only $15,000 this year, and expect $120,000 next year. Should you claim the most CCA you can?', choices: [['Claim less now, and more next year', true, 'You’d pay little tax this year anyway. The same dollar saves you far more next year.'], ['Always claim the most', false, 'It’s a choice each year. Save it for when it counts.'], ['Claim none, ever', false, 'Then you’re paying tax you don’t owe.']] }, practice: ['cca'], tool: 'cca' },
+			{ id: 'audit', title: 'If the CRA asks questions', about: 'Reviews, audits and how to disagree', parts: [
+				{ text: 'Most letters aren’t audits. They’re a computer asking to <b>see a receipt</b>. Answer on time, and that’s usually the end.' },
+				{ explore: 'set_audit', start: { which: 'A letter' } },
+				{ heading: 'What draws attention' },
+				{ list: ['Losses <b>year after year</b>', 'A vehicle that’s <b>100% business</b>, with no log', 'GST returns that <b>don’t match</b> the sales on your income tax', 'Costs that are large for your kind of business', 'Paying “contractors” who look like staff'] },
+				{ text: 'The CRA usually has <b>three years</b> from your notice of assessment to change it. With carelessness or fraud, there’s no limit.' },
+				{ text: 'Found a mistake of your own? Fix it before they do. There’s a <b>voluntary disclosures program</b> that can cut the penalties, but generally only if you come forward first.' },
+			], check: { ask: 'The CRA wants your kilometre log for last year. You didn’t keep one. What’s best?', choices: [['Say so, and rebuild it from invoices, calendar and repair bills', true, 'They may accept part of it. Label it as rebuilt, and start a real one today.'], ['Write one up, and say that it’s the original', false, 'That turns a lost deduction into a false record.'], ['Ignore the letter', false, 'Then they’ll take all of it away.']] }, practice: ['audit'] },
 		] },
-		{ title: 'Taxes', lessons: [
+		{ title: 'Sales tax', lessons: [
 			{ id: 'gst', title: 'GST and PST', about: 'Money that was never yours', parts: [
 				{ explore: 'gst', start: { step: 'send' } },
 				{ heading: 'When do you start?' },
@@ -138,6 +322,28 @@ const Lessons = (function () {
 				{ list: [`It’s for businesses with sales up to <b>${dollars(GST.most)}</b> a year, with GST in it`, 'Some can’t use it, such as <b>accountants, lawyers and financial advisers</b>', 'You have to <b>choose it</b> with the CRA, before you use it', 'What you keep counts as <b>income</b>'] },
 				{ text: 'It suits people who sell their time and buy little. If you’re about to buy a lot, do the sum first.' },
 			], check: { ask: 'Who does the quick method help most?', choices: [['A consultant with few costs', true, 'There’s little GST to claim back, so giving that up costs nothing.'], ['A shop that buys lots of stock', false, 'It would lose a lot of claims. Though resellers have their own lower rate.'], ['Someone under $30,000 who isn’t registered', false, 'They don’t charge GST at all.']] }, practice: ['quick'], tool: 'quick' },
+			{ id: 'hst', title: 'Clients in other provinces', about: 'The rate follows the client', parts: [
+				{ explore: 'hst', start: { where: 'on', amount: 5000 } },
+				{ text: 'For most services, look at the <b>client’s business address</b>, the one tied to the job. For goods, it’s where they’re delivered. For work on <b>land or a building</b>, it’s where the land is.' },
+				{ list: ['You charge it, and send it to the CRA, on the <b>same GST return</b>. No new account needed', 'Clients who are registered get it all back, so it doesn’t make you dearer', '<b>Quebec, BC and Manitoba</b> have their own taxes on top, with their own rules on who has to register', '<b>Outside Canada</b>, many services are zero-rated: you charge nothing, and still claim back your own GST. But not for work on land that’s here, such as a mineral property'] },
+				{ text: 'That last one catches people. An Australian company with a project at La Ronge may have to pay you GST. <b>Check before you bill it.</b>' },
+			], check: { ask: 'You write a desktop study in Regina for a company whose office is in Toronto. It isn’t about any one property. What do you charge?', choices: [['13% HST', true, 'It’s a service, and the client’s in Ontario.'], ['5% GST, as you did it in Regina', false, 'For most services, it’s where the client is.'], ['5% GST and 6% PST', false, 'PST is for what’s used in Saskatchewan.']] }, practice: ['hst'], tool: 'invoice' },
+			{ id: 'itc', title: 'Claiming GST on what you buy', about: 'Input tax credits, and where they stop', parts: [
+				{ text: 'Once you’re registered, you get back the GST on what you buy <b>for the business</b>. If it’s partly personal, only part comes back.' },
+				{ list: ['<b>Everyday costs:</b> claim the business share', '<b>Meals:</b> half, the same as for income tax', `<b>A vehicle:</b> GST on up to ${dollars(CAR.most)} for most cars. A sole proprietor who drives it partly for work usually claims it bit by bit, along with CCA. A corporation that uses it mostly for business can claim it up front`, '<b>Tools and computers:</b> all of it, if they’re used mostly for the business', '<b>Things you had when you registered:</b> you may be able to claim some GST on those too. Few people do'] },
+				{ heading: 'What the receipt has to show' },
+				{ list: ['<b>Under $100:</b> the seller, date and total', '<b>$100 to under $500:</b> also their GST number, and the tax', '<b>$500 or more:</b> also your name, the terms, and what it was'] },
+				{ text: 'A card slip isn’t enough. And a contractor who charges you GST without being registered has cost you 5% that you can’t get back. <b>Look up their number</b> on the CRA’s website.' },
+				{ text: 'You generally have <b>four years</b> to claim something you missed.' },
+			], check: { ask: 'You’re registered, and buy a $2,000 microscope used only for work, plus GST. What comes back?', choices: [['All $100', true, 'It’s for the business. Keep the invoice, with your name on it.'], ['$50', false, 'Half is for meals.'], ['Nothing until you sell it', false, 'You claim it on your next return.']] }, practice: ['itc'], tool: 'quick' },
+			{ id: 'pst', title: 'Saskatchewan’s PST', about: 'The one that surprises people in an audit', parts: [
+				{ text: 'PST isn’t like GST. It’s meant to be paid <b>once, by the last buyer</b>, and nobody claims it back. So the question is always: who’s the last buyer?' },
+				{ explore: 'set_pst', start: { which: 'You buy it online, with no PST' } },
+				{ list: ['If you sell taxable things or services, <b>register</b>, and charge 6%', 'If you don’t, you may still have to register as a <b>consumer</b>, to pay on what you bring in', 'Working for a company from outside the province? Goods they bring in can be taxed as well'] },
+				{ text: 'For geoscience, the line runs through the middle of the profession. <b>Exploring</b> for oil, gas, potash or minerals is left out. Some engineering and site-specific work isn’t. The Ministry of Finance will answer a question about your own work in writing. <b>Keep that letter forever.</b>' },
+			], check: { ask: 'You buy a $3,000 laptop from an Alberta shop that charges only GST, and use it in Regina. What do you owe?', choices: [['$180 of PST, which you send in yourself', true, '6% of $3,000. It’s called self-assessing.'], ['Nothing. You bought it in Alberta', false, 'It’s used here, so it’s taxed here.'], ['Nothing. You can claim it back', false, 'That’s GST.']] }, practice: ['pst'] },
+		] },
+		{ title: 'Income tax', lessons: [
 			{ id: 'tax', title: 'Income tax and CPP', about: 'How much to put away, and when it’s due', parts: [
 				{ text: 'Nobody takes tax off your cheques now. <b>Move it to another account the day you’re paid.</b>' },
 				{ explore: 'aside', start: { profit: 90000 } },
@@ -149,24 +355,84 @@ const Lessons = (function () {
 				{ text: 'The November 2026 federal budget proposed <b>one date for everyone, May 15</b>, to file and to pay. It would start with 2027 taxes, so in spring 2028. The $3,000 for instalments would go up to $7,500 from 2028. Neither was law as of December 2026.' },
 				{ text: 'The first year feels great, as there are no instalments. Then in the second spring you may pay <b>all of last year and part of this one</b> within weeks. Be ready for it.' },
 			], check: { ask: 'It’s your first year on your own. No one’s asked you for any tax by December. What’s going on?', choices: [['It’s all coming, on April 30', true, 'Be sure it’s sitting in that other account.'], ['You don’t owe any', false, 'You do. Nobody’s sent a reminder yet.'], ['They’ve forgotten you', false, 'They haven’t.']] }, practice: ['aside'], tool: 'aside' },
-			{ id: 'write', title: 'What you can write off', about: 'Costs of earning money, and only those', parts: [
+			{ id: 'write', title: 'Deductible expenses', about: 'Costs of earning money, and only those', parts: [
 				{ text: 'If you spent it <b>to earn business income</b>, and it’s reasonable, it comes off your profit. Pick one.' },
 				{ explore: 'write', start: { what: 'home' } },
 				{ heading: 'Big things' },
-				{ text: 'Trucks, computers and tools last for years, so you write off a <b>share each year</b>. It’s called capital cost allowance. Ottawa keeps changing how much you can take in the <b>first year</b>, and sometimes it’s all of it. Ask before you buy.' },
+				{ text: 'Trucks, computers and tools last for years, so you write off a <b>share each year</b>. It’s called capital cost allowance. You can take more in the <b>first year</b>, and Ottawa’s changing how much. See “Capital cost allowance”.' },
 				{ heading: 'Three habits' },
 				{ list: ['Keep the <b>receipt</b>, and note who and why', 'Claim the <b>business share</b>, and be able to show how you got it', 'Don’t buy things <b>for the tax</b>. Spending $100 to save $33 leaves you $67 poorer'] },
 			], check: { ask: 'You take a client for a $90 lunch. How much can you write off?', choices: [['$45', true, 'Half, for meals and entertainment.'], ['$90', false, 'Only half counts.'], ['Nothing', false, 'Half does, if it was for business.']] }, practice: ['write'], tool: 'share' },
-			{ id: 'truck', title: 'Your truck', about: 'A log, a share, and two ways to be paid for it', parts: [
+			{ id: 'truck', title: 'Vehicle expenses', about: 'A log, a share, and two ways to be paid for it', parts: [
 				{ text: 'For most field people, the truck’s the biggest cost. How you claim it depends on who you are.' },
 				{ list: [`<b>Sole proprietor:</b> add up fuel, insurance, repairs, plates, interest and its yearly write-off. Claim the <b>share you drove for work</b>`, `<b>Corporation, and the truck’s yours:</b> it can pay you a tax-free rate. For ${YEAR} it’s <b>${cents(CAR.first)} a km</b> for the first ${CAR.after.toLocaleString('en-CA')}, and <b>${cents(CAR.rest)}</b> after that`, '<b>Corporation, and the truck’s the company’s:</b> any personal driving is a taxed benefit. It’s often a worse deal than people expect'] },
 				{ heading: 'The log' },
 				{ text: '<b>Date, where, why, and kilometres.</b> Plus what the odometer said on January 1 and December 31. It’s the first thing they ask for, and the first thing people don’t have. After one full year, a three-month sample can do.' },
 				{ list: ['Driving from home to a job site <b>is</b> work, if home is where your business is based', 'Driving to the <b>same</b> client’s office each day may not be', `For many cars and SUVs, only the first <b>${dollars(CAR.most)}</b> or so of the price counts, for ones bought in ${YEAR}. Some trucks used nearly all for work are exempt`] },
 			], check: { ask: 'You drove 24,000 km, 15,000 for work. The truck cost $12,000 to run. As a sole proprietor, what do you claim?', choices: [['$7,500', true, '15 ÷ 24 is 62.5%.'], ['$12,000', false, 'Only the work share.'], ['$11,550', false, 'That’s 77¢ a km. The rate’s for allowances to employees, not for sole proprietors.']] }, practice: ['car'], tool: 'share' },
+			{ id: 'office', title: 'Home office, meals and travel', about: 'The costs that get checked the most', parts: [
+				{ heading: 'A home office' },
+				{ explore: 'office', start: { room: 12, home: 150, cost: 20000 } },
+				{ list: ['It has to be your <b>main place of work</b>, or a room used only for the business where you regularly meet clients', 'Count heat, power, water, insurance, repairs, property tax, and rent or mortgage <b>interest</b>. Not the mortgage principal', 'It <b>can’t create a loss</b>. What’s left over waits for next year', 'Think twice about claiming <b>CCA on the house</b>: it can cost you part of the tax-free gain when you sell', 'With a corporation, it’s different: it can pay you a fair <b>rent or repayment</b>. Ask your accountant which'] },
+				{ heading: 'On the road' },
+				{ explore: 'set_travel', start: { which: 'A meal on the road' } },
+			], check: { ask: 'You rent a home for $1,800 a month, and use a tenth of it as your main office. What can you claim for the rent, in a year?', choices: [['$2,160', true, 'A tenth of $21,600.'], ['$21,600', false, 'Only the office’s share.'], ['Nothing, unless you own it', false, 'Rent counts. It’s the principal on a mortgage that doesn’t.']] }, practice: ['office'], tool: 'share' },
+			{ id: 'instalments', title: 'Tax instalments', about: 'Three ways to pay, and which one never costs you', parts: [
+				{ text: `Once you’ve owed more than <b>${dollars(INSTALMENT)}</b> this year and in one of the last two, the CRA wants it in four pieces: March, June, September and December 15.` },
+				{ explore: 'instalments', start: { last: 24000, now: 16000 } },
+				{ heading: 'Your three choices' },
+				{ list: ['<b>Pay what their letter says.</b> No sums. No interest, even if you end up owing more', '<b>Base it on last year.</b> Good when this one’s about the same, or better', '<b>Base it on this year.</b> Good when income’s dropped. But if you guess low, you pay interest'] },
+				{ text: 'CPP on your own earnings goes in as well. A corporation has its own: monthly, or each quarter for many small ones, with <b>none in its first year</b>.' },
+				{ text: 'The November 2026 budget would raise the limit to $7,500, starting in 2028. It wasn’t law as of December 2026.' },
+			], check: { ask: 'You had a great year, then lost your main client in January. The CRA’s letter asks for $6,000 each time. Do you have to pay that?', choices: [['No. You can pay less, based on this year', true, 'If you’re right, there’s no interest. Be careful with the guess.'], ['Yes, it’s a bill', false, 'It’s a reminder, and one of three ways.'], ['No, just skip them', false, 'Then you’d pay interest on whatever you should have sent.']] }, practice: ['instalments'], tool: 'aside' },
+			{ id: 'overdue', title: 'Late filing and interest', about: 'The penalty that’s completely up to you', parts: [
+				{ text: 'There are two separate charges. One’s for <b>filing</b> late. The other’s for <b>paying</b> late. Only the first is a real punishment.' },
+				{ explore: 'overdue', start: { owed: 12000, months: 6, filed: 'no' } },
+				{ list: ['<b>Interest</b> is 7% a year in early 2027, worked out every day. It can change each quarter', 'You <b>can’t write it off</b>, so it costs more than a bank loan at 7%', '<b>GST and payroll</b> have their own penalties. Payroll’s are the harshest: up to 10% for being just over a week late', 'If something terrible happened, such as an illness or a fire, you can ask for <b>relief</b>'] },
+				{ text: 'So if you can’t pay: <b>file anyway</b>, pay what you can, and call them about the rest.' },
+			], check: { ask: 'You owe $10,000 and can’t pay. You file on time. A friend in the same spot files five months late. What’s the difference?', choices: [['Your friend owes about $1,000 more', true, '5%, and 1% for each of five months. The interest is nearly the same.'], ['None: you both owe interest', false, 'You do. Your friend also has a penalty.'], ['You’re worse off, as they know about you', false, 'They’d know about your friend soon enough.']] }, practice: ['overdue'], tool: 'late' },
+			{ id: 'losses', title: 'Business losses', about: 'How a bad year can lower the tax on a good one', parts: [
+				{ text: 'If you aren’t incorporated, a business loss comes off your <b>other income of the same year</b>. A year when you left a job can make good use of one.' },
+				{ explore: 'losses', start: { job: 60000, loss: 12000 } },
+				{ list: ['Still some left? It’s a <b>non-capital loss</b>. Carry it <b>back 3 years</b>, and get tax back, or <b>ahead 20</b>', 'Pick the year with the <b>highest rate</b>', 'A <b>corporation’s</b> loss stays in the corporation. It can be used against its own profits, back 3 or ahead 20'] },
+				{ heading: 'Is it a business at all?' },
+				{ text: 'The CRA can refuse losses if it looks like a hobby. You need to be <b>really trying to make a profit</b>, and to show it: a plan, a separate account, ads, hours.' },
+			], check: { ask: 'You earned $90,000 at a job last year. This year, on your own, you lose $20,000 and have no other income. What can you do with the loss?', choices: [['Carry it back to last year, and get tax back', true, 'It comes off income that was taxed at about 33%.'], ['Nothing. It’s gone', false, 'You can move it to other years.'], ['Only use it next year', false, 'You can do that as well. But the refund now may be worth more.']] }, practice: ['losses'] },
+		] },
+		{ title: 'Corporations and tax', lessons: [
+			{ id: 'corptax', title: 'How a corporation is taxed', about: 'Low rates, high rates, and why it’s taxed twice', parts: [
+				{ explore: 'layers', start: { profit: 200000 } },
+				{ text: `The low rate is for <b>active</b> profits of a Canadian-controlled private corporation, up to ${dollars(COMPANY.limit)}. Companies with the same owner <b>share</b> one limit.` },
+				{ heading: 'Then you’re taxed too' },
+				{ text: 'When profit’s paid out as a dividend, you’re taxed on it. To keep that fair, the dividend’s “grossed up” and you get a <b>credit</b> for tax the company paid. The aim is that earning it through a company or directly comes to <b>about the same</b>. It’s called integration.' },
+				{ heading: 'Its return' },
+				{ list: ['A <b>T2</b>, within six months of its year-end, even if it earned nothing', 'You can <b>choose the year-end</b>, within 53 weeks of starting. Pick a quiet month', 'The tax itself is due sooner: two months after, or three for many small ones', 'Its first year-end sets the pattern. Changing it later needs the CRA’s OK'] },
+			], check: { ask: 'You own two corporations, each making $400,000. How much gets the low rate?', choices: [[`${dollars(COMPANY.limit)} between them`, true, 'They’re associated, so they share it.'], ['All $800,000', false, 'Or everyone would own ten.'], ['None', false, 'They share one limit. They don’t lose it.']] }, practice: ['corptax'], tool: 'compare' },
+			{ id: 'keep', title: 'Retained earnings', about: 'Leaving money in the company, when there’s more than you need', parts: [
+				{ text: `Each $100 of profit left in has paid $10, not $33 or more. So you have <b>$90 to put to work</b>, and not $67. That’s the whole advantage. You’ll pay your own share when it comes out.` },
+				{ heading: 'What for?' },
+				{ list: ['A <b>cushion</b> for slow months', '<b>Equipment</b>', 'Taking it out in a <b>low year</b>: parental leave, a slump, going back to school, or retiring', 'Investing it, with care'] },
+				{ heading: 'The catches' },
+				{ list: ['<b>Investment income</b> inside a company is taxed at about <b>50%</b> at first. Some comes back when it pays you dividends', 'Over <b>$50,000 a year</b> of it starts to take away your low rate', 'It’s <b>in the business</b>. If the business is sued, so is your savings account. Some people use a second, <b>holding</b> company for this', 'Paying a <b>spouse or child</b> dividends to split income rarely works now. The rules are strict. Pay them a fair wage for real work'] },
+				{ text: 'Fill your own <b>TFSA and RRSP</b> first? For many people, yes. It depends on your numbers, so ask someone who can see them. How each one works is in the <a href="/guides/personal-finance/">Personal Finance Guide</a>.' },
+				{ text: `And if you ever sell the <b>shares</b> of a company that qualifies, a lifetime exemption can make a large gain tax-free: <b>${dollars(EXEMPT)}</b> for ${YEAR}. For a one-person consultancy there’s often nothing to sell. For a shop, it can matter a great deal.` },
+			], check: { ask: 'Why’s $50,000 left in a company not really a $50,000 nest egg?', choices: [['You’ll owe tax when you take it out', true, 'Think of part of it as already spoken for.'], ['It shrinks each year', false, 'Only by what you spend.'], ['The bank owns it', false, 'The company does.']] }, practice: ['keep'], tool: 'compare' },
+			{ id: 'passive', title: 'Investing inside a corporation', about: 'Why savings in a company are taxed so hard', parts: [
+				{ text: 'The low rate’s there to help companies <b>grow</b>, not to shelter savings. So interest, rent and gains inside one are taxed close to the top personal rate, whatever yours is.' },
+				{ explore: 'passive', start: { income: 20000 } },
+				{ list: ['Only <b>half</b> of a capital gain is taxed, the same as for you. The other half can be paid out to you <b>tax-free</b>, with the right form', 'Part of the high tax is <b>refunded</b> when the company pays taxable dividends', 'You still start with more to invest: about 90¢ of each dollar, against 55¢ to 75¢ in your own hands'] },
+				{ heading: 'So where should savings go?' },
+				{ text: 'For many owners: the <b>TFSA</b> first, then think about the <b>RRSP</b> (which needs salary), then inside the company. The order depends on your tax rate now and later. It’s worth an hour with an accountant once you’re leaving in more than $30,000 or so a year.' },
+			], check: { ask: 'Your company earns $4,000 of interest on its savings. About how much tax does it pay on that, at first?', choices: [['About $2,000', true, 'Around 51%. Some of it’s refunded later, when it pays you.'], ['$400', false, '10% is for profit from the business itself.'], ['None', false, 'It’s income.']] }, practice: ['passive'] },
+			{ id: 'holding', title: 'Holding companies', about: 'A company that owns your company', parts: [
+				{ explore: 'set_holding', start: { which: 'Safety' } },
+				{ text: 'Picture two boxes. The lower one does the work, signs contracts and can be sued. The upper one owns the lower, and holds the savings. Each year, <b>spare profit moves up</b>.' },
+				{ text: 'It’s easier to set up <b>at the start</b> than to add later, but it can be added, usually without tax. Don’t pay for one because it sounds clever. A year’s fees could buy a lot of insurance.' },
+				{ text: 'Moving money between them has traps: some big dividends between companies can be <b>taxed as a gain</b>. Have the accountant do it, and not a video.' },
+			], check: { ask: 'You’re a new consultant who spends all you make. Someone says you need a holding company. Do you?', choices: [['No. There’s nothing for it to hold', true, 'It protects savings. You don’t have any in there yet.'], ['Yes, everyone should', false, 'It’s a second set of yearly fees.'], ['Yes, to pay less tax', false, 'By itself, it doesn’t lower your tax.']] }, practice: ['holding'] },
 		] },
 		{ title: 'Paying yourself', lessons: [
-			{ id: 'pay', title: 'Salary, dividends, or a draw', about: 'How the money gets to you', parts: [
+			{ id: 'pay', title: 'Salary, dividends and draws', about: 'How the money gets to you', parts: [
 				{ text: 'As a <b>sole proprietor</b>, just take it. It’s a <b>draw</b>, and isn’t an expense. You’re taxed on the profit, whatever you take.' },
 				{ text: 'A <b>corporation’s</b> money isn’t yours until it pays you. There are two ways:' },
 				{ explore: 'pay', start: { profit: 120000 } },
@@ -176,17 +442,29 @@ const Lessons = (function () {
 				{ text: 'Money you take without calling it either is a <b>shareholder loan</b>. If it isn’t paid back by the end of the company’s next year, it’s usually taxed as your income. And the reverse is handy: money <b>you</b> put in, you can take back tax-free.' },
 				{ text: 'Owners with over 40% of the votes don’t pay into regular <b>EI</b>, and can’t collect it. Self-employed people can sign up for its special benefits, such as parental and sickness.' },
 			], check: { ask: 'You’re 30, and pay yourself only dividends for 20 years. What have you given up?', choices: [['20 years of CPP and RRSP room', true, 'Fine, if you really save the difference. Many mean to.'], ['Nothing', false, 'It’s easy to forget, as it doesn’t show until you’re 65.'], ['The low tax rate', false, 'That’s the company’s. You kept it.']] }, practice: ['pay'], tool: 'compare' },
-			{ id: 'keep', title: 'Leaving money in the company', about: 'What to do when there’s more than you need', parts: [
-				{ text: `Each $100 of profit left in has paid $10, not $33 or more. So you have <b>$90 to put to work</b>, and not $67. That’s the whole advantage. You’ll pay your own share when it comes out.` },
-				{ heading: 'What for?' },
-				{ list: ['A <b>cushion</b> for slow months', '<b>Equipment</b>', 'Taking it out in a <b>low year</b>: parental leave, a slump, going back to school, or retiring', 'Investing it, with care'] },
-				{ heading: 'The catches' },
-				{ list: ['<b>Investment income</b> inside a company is taxed at about <b>50%</b> at first. Some comes back when it pays you dividends', 'Over <b>$50,000 a year</b> of it starts to take away your low rate', 'It’s <b>in the business</b>. If the business is sued, so is your savings account. Some people use a second, <b>holding</b> company for this', 'Paying a <b>spouse or child</b> dividends to split income rarely works now. The rules are strict. Pay them a fair wage for real work'] },
-				{ text: 'Fill your own <b>TFSA and RRSP</b> first? For many people, yes. It depends on your numbers, so ask someone who can see them. How each one works is in the <a href="/guides/personal-finance/">Personal Finance Guide</a>.' },
-				{ text: 'And if you ever sell the <b>shares</b> of a company that qualifies, a lifetime exemption can make a large gain tax-free: <b>$1.25 million</b>, as of 2026. For a one-person consultancy there’s often nothing to sell. For a shop, it can matter a great deal.' },
-			], check: { ask: 'Why’s $50,000 left in a company not really a $50,000 nest egg?', choices: [['You’ll owe tax when you take it out', true, 'Think of part of it as already spoken for.'], ['It shrinks each year', false, 'Only by what you spend.'], ['The bank owns it', false, 'The company does.']] }, practice: ['keep'], tool: 'compare' },
+			{ id: 'mix', title: 'Choosing a mix of salary and dividends', about: 'What moves when you change it, and what doesn’t', parts: [
+				{ explore: 'mix', start: { profit: 140000, salary: 60000 } },
+				{ heading: 'Reasons for some salary' },
+				{ list: [`<b>RRSP room:</b> 18% of it`, `<b>CPP:</b> it’s at its most from a salary of about ${dollars(TAX.cpp.second)}`, 'A pay stub that a <b>mortgage lender</b> understands', 'Child care costs can only be claimed against <b>earned</b> income', 'If you might be called a <b>personal services business</b>, salary’s about the only thing that protects you'] },
+				{ heading: 'Reasons for dividends' },
+				{ list: ['No payroll to run each month', 'You can decide <b>after</b> the year ends', 'More in hand now. But only if you save what CPP would have cost'] },
+				{ text: 'Is CPP a good deal? For most people it’s a fair one: a pension for life that rises with prices, and covers you if you’re disabled. <b>Those who skip it for dividends should be buying their own version of both.</b>' },
+			], check: { ask: 'You want to buy a house next year. Your corporation has paid you only dividends so far. What might help?', choices: [['Start paying a salary now', true, 'Lenders like steady, documented income. Ask yours what they need to see.'], ['Take a big shareholder loan', false, 'That’s more debt, and maybe more tax.'], ['Pay yourself nothing', false, 'Then there’s no income to lend against.']] }, practice: ['mix'], tool: 'mix' },
+			{ id: 'loan', title: 'Shareholder loans', about: 'Borrowing from your own company, and lending to it', parts: [
+				{ text: 'Your books keep a running tally between you and the company. Put money in, or pay its bill with your own card, and <b>it owes you</b>. Take money out with no other name for it, and <b>you owe it</b>.' },
+				{ explore: 'borrowed', start: { took: 'jan', back: 'end' } },
+				{ list: ['What <b>it owes you</b> can come back any time, tax-free. So keep track of what you put in when you start', 'What <b>you owe it</b> is often cleared at year-end by declaring a salary or dividend', 'If you borrow at no interest, the interest you <b>didn’t</b> pay is a taxed benefit. The CRA’s rate is 3% in early 2027'] },
+				{ text: 'A few personal charges on the company card are normal. A balance that <b>grows every year</b> isn’t.' },
+			], check: { ask: 'When you started, you lent your company $15,000. It has the cash now. How should you take out $10,000?', choices: [['As a repayment of your loan. It’s tax-free', true, 'It’s your own money coming back.'], ['As a dividend', false, 'You’d pay tax on it for no reason.'], ['As a salary', false, 'The same, with CPP as well.']] }, practice: ['loan'] },
+			{ id: 'split', title: 'Paying family', about: 'What works, and what’s taxed at the top rate', parts: [
+				{ text: 'It used to be common to pay dividends to a spouse with little income. Since 2018, most of that is caught by the <b>tax on split income</b> (TOSI): the top rate, from the first dollar.' },
+				{ explore: 'set_split', start: { which: 'A spouse who works in it' } },
+				{ heading: 'Wages for real work' },
+				{ list: ['Bookkeeping, driving, cleaning and web work all count', 'Pay what you’d pay a <b>stranger</b>', 'Pay it <b>properly</b>: a bank transfer, a T4, and a note of the hours', 'A spouse then gets <b>their own</b> CPP and RRSP room'] },
+				{ text: 'If you’re married, one of the best kinds of splitting has nothing to do with the business: the higher earner puts money in a <b>spousal RRSP</b>.' },
+			], check: { ask: 'Your spouse does your books, about five hours a week. How do you pay them?', choices: [['A fair hourly wage, with records', true, 'It’s real work at a real price.'], ['$60,000 in dividends', false, 'Taxed at the top rate, at five hours a week.'], ['$60,000 in salary', false, 'It’s far more than the work is worth, so the CRA can refuse most of it.']] }, practice: ['split'] },
 		] },
-		{ title: 'Risk and contracts', lessons: [
+		{ title: 'Contracts', lessons: [
 			{ id: 'deal', title: 'Contracts', about: 'Ten things to settle before you start', parts: [
 				{ list: ['<b>Who</b>, by legal name. Is it you, or your company?', '<b>What</b> you’ll do, and what you <b>won’t</b>', '<b>When</b>', '<b>How much</b>, and what’s extra', '<b>When they pay</b>, and what happens if they don’t', '<b>Changes:</b> agreed in writing, with a price, before the work', '<b>Who owns</b> what you make. Keep your own tools and templates', '<b>Secrets</b>, on both sides', '<b>Who pays</b> if something goes wrong', '<b>How it ends</b>, and what you’re paid if it ends early'] },
 				{ heading: 'Read these three twice' },
@@ -194,37 +472,87 @@ const Lessons = (function () {
 				{ text: 'Big clients send their own contract, and say it can’t be changed. It often can. Ask politely about <b>one or two</b> points, and say why. Your insurer or broker can tell you which clauses they won’t stand behind.' },
 				{ text: 'For small jobs, a <b>one-page letter</b> will do. Or an email: “As we agreed: three days, $900 each plus GST and travel, due in 30 days. OK?” Their “OK” is worth a lot.' },
 			], check: { ask: 'The client phones: “While you’re there, could you also…?” What do you say?', choices: [['“Sure. I’ll email you the price, and start when you say yes”', true, 'Friendly, clear, and you’ll be paid for it.'], ['“Sure!”', false, 'You’ve just worked for free. And next time, too.'], ['“It’s not in the contract”', false, 'True. But you’d like the work.']] }, practice: ['deal'] },
+			{ id: 'form', title: 'How a contract is made', about: 'An offer, a yes, and sometimes just a thumbs-up', parts: [
+				{ text: 'A contract needs <b>an offer, a yes to that offer, and something given on both sides</b>. In most cases it doesn’t need paper, a signature or a lawyer. That’s why people end up in contracts by accident.' },
+				{ explore: 'case_form', start: { which: 'The thumbs-up case (Achter)' } },
+				{ list: ['A “yes, but” isn’t a yes. It’s a <b>new offer</b>', 'A handshake counts. It’s just hard to prove', 'If the written version says it’s the “entire agreement”, what they promised on the phone <b>is gone</b>', '<b>Starting work</b> on their terms can be a yes. So answer their contract before your first day'] },
+				{ text: 'You also have to be <b>honest</b> while you carry it out, and so do they. You don’t have to be generous.' },
+			], check: { ask: 'A client emails their contract. You don’t sign it, but you go to site and start. Then there’s a dispute. Whose terms likely apply?', choices: [['Theirs', true, 'You acted as if you’d agreed. Send your changes before you start.'], ['Yours', false, 'Did you ever send any?'], ['None. It isn’t signed', false, 'What you do can count as a yes.']] }, practice: ['form'], tool: 'cases' },
+			{ id: 'clauses', title: 'Indemnity and liability clauses', about: 'The paragraph that could cost you the house', parts: [
+				{ explore: 'set_clauses', start: { which: 'Fair indemnity' } },
+				{ heading: 'A way to ask' },
+				{ text: '“My insurance covers what I cause, up to $2 million. This clause goes past that, so it wouldn’t be covered. Could we say <b>‘to the extent caused by the contractor’s negligence’</b>, with a cap at my insurance limit?” It’s polite, true, and helps them too. A promise you can’t pay for is worth nothing to them.' },
+				{ heading: 'What the courts have said' },
+				{ explore: 'case_clauses', start: { which: 'Tercon v. British Columbia' } },
+				{ text: 'Limit who can rely on your work. A line such as “This report’s for the client’s use only, for this well” is short, and does a lot.' },
+			], check: { ask: 'The contract says you’ll cover “all losses, howsoever caused, including by the company’s own negligence”. What’s your first move?', choices: [['Send it to your broker, and ask for a change', true, 'Your policy likely won’t cover their mistakes. So it’d be you.'], ['Sign. Nobody enforces those', false, 'They do, when there’s a big enough loss.'], ['Cross it out, sign, and say nothing', false, 'Tell them. Otherwise you may not have a deal at all.']] }, practice: ['clauses'], tool: 'cases' },
+			{ id: 'owns', title: 'Who owns the work', about: 'Copyright, data and secrets', parts: [
+				{ explore: 'set_owns', start: { which: 'A report you wrote as a contractor' } },
+				{ list: ['A <b>non-disclosure agreement</b> should say what’s secret, for how long, and what isn’t: things already public, or that you knew before', 'Ask before you use a client’s <b>name or project</b> in your marketing', 'Using <b>AI tools</b> or free websites? Don’t paste in a client’s confidential data unless your agreement with them allows it', 'If you hold <b>people’s personal details</b>, privacy law applies. Collect little, lock it up, and delete it when you’re done'] },
+			], check: { ask: 'You leave a government job. Can you take the spreadsheet template you built there?', choices: [['Not without asking. It belongs to your employer', true, 'Build a new one. You know how, and it’ll be better.'], ['Yes, you made it', false, 'On their time, as part of the job.'], ['Yes, if you change the logo', false, 'It’s still theirs underneath.']] }, practice: ['owns'] },
+		] },
+		{ title: 'Risk and safety', lessons: [
 			{ id: 'insure', title: 'Insurance', about: 'Six kinds, and what each one won’t do', parts: [
 				{ explore: 'covers', start: { cover: 'errors' } },
 				{ heading: 'What clients ask for' },
 				{ text: 'Often <b>$2 million</b> or more of general liability, business auto, WCB, and errors and omissions if you give advice. They’ll want a <b>certificate</b> from your broker before you’re let in the gate.' },
 				{ list: ['Use a <b>broker</b> who knows your trade. Tell them exactly what you do, on what sites', '<b>Errors and omissions</b> usually works on “claims made”: it has to be in force when they <b>complain</b>, not just when you did the work. So don’t drop it the day you stop', 'Your <b>personal</b> car and house policies may not cover work. Tell them, or risk having nothing', 'APEGS members may have some basic coverage through their dues. <b>Check what it does and doesn’t cover</b> before leaning on it'] },
 			], check: { ask: 'You retire and cancel your errors and omissions policy. A year later, someone sues over an old report. Are you covered?', choices: [['Likely not', true, 'Ask about “tail” cover for the years after you stop.'], ['Yes, you had it when you did the work', false, 'That’s how some kinds work. Not usually this one.'], ['Yes, for ten years', false, 'Only if you bought it.']] }, practice: ['covers'], tool: 'terms' },
-			{ id: 'hurt', title: 'If you get hurt or sick', about: 'WCB, disability, and being your own sick leave', parts: [
+			{ id: 'hurt', title: 'Injury and disability coverage', about: 'WCB, disability, and being your own sick leave', parts: [
 				{ text: 'At a job, being hurt at work means a cheque. <b>On your own, it may not.</b>' },
 				{ list: ['<b>Sole proprietors and partners</b> aren’t covered by WCB Saskatchewan automatically. You buy <b>optional personal coverage</b>, and pick how much', '<b>Directors on their own payroll</b> stopped being covered automatically on <b>January 1, 2025</b>. They have to buy it as well', 'You’ll have to show what you <b>earned</b>, if you claim', 'A client will ask for a <b>letter of good standing</b>. If you aren’t registered, WCB may treat you as <b>their</b> worker, and bill them'] },
 				{ text: 'WCB covers <b>work</b> injuries. For everything else (a bad back, cancer, a skiing accident) you’d need <b>disability insurance</b>. It’s dear, and hard to get once you’re unwell. Get a quote while you’re healthy, and before you leave a job that has it.' },
 				{ heading: 'Leaving a job’s benefits' },
 				{ text: 'Health and dental plans often let you <b>switch to a personal one without a medical</b>, if you apply soon after you leave. Sixty days is common. Find out the date before your last day.' },
 			], check: { ask: 'You’re incorporated, on your own payroll, and never bought personal coverage. You’re hurt at work. Does WCB Saskatchewan pay?', choices: [['Likely not', true, 'Not since 2025. Directors have to choose it.'], ['Yes, you’re on a payroll', false, 'That was the old rule.'], ['Half', false, 'There’s no half.']] }, practice: ['hurt'] },
+			{ id: 'safety', title: 'Safety programs and contractor approval', about: 'What a client checks before you’re let on site', parts: [
+				{ text: 'Large clients won’t let you through the gate until you’re <b>approved</b>. It can take weeks. Start it before the job, and not the night before.' },
+				{ explore: 'set_safety', start: { which: 'Tickets' } },
+				{ heading: 'It’s also the law' },
+				{ text: 'On your own, you’re still responsible for your own safety, and for not hurting others. On a shared site, someone’s in charge of safety for everyone. Know who, and follow their rules. With staff, <b>you’re the employer</b>, and their training is on you.' },
+				{ text: 'Working alone at night is one of the big risks in the field. Have someone who expects your call, and knows <b>what to do if it doesn’t come</b>.' },
+				{ text: 'If the full package is too much for a first year, <b>work under a consulting firm</b> that’s already approved. Ask what share they keep.' },
+			], check: { ask: 'A client wants you on site in five days, and uses a contractor database that you aren’t in. What’s realistic?', choices: [['Ask if you can work under an approved firm for now', true, 'Approval often takes longer than five days.'], ['Sign up tonight. It’s instant', false, 'They review what you upload.'], ['Go anyway', false, 'You’d be turned back at the gate, or worse, let in with no cover.']] }, practice: ['safety'] },
+			{ id: 'fraud', title: 'Fraud and cybersecurity', about: 'Small businesses are easier targets than big ones', parts: [
+				{ explore: 'set_fraud', start: { which: 'New banking details' } },
+				{ heading: 'An hour that’s well spent' },
+				{ list: ['<b>Two-step sign-in</b> on your email, bank and CRA accounts. Email first: whoever has it can reset the rest', 'A <b>password manager</b>, and a different password everywhere', '<b>Backups</b> in two places, one of them not connected. Try restoring a file from it', 'Updates on. Old phones and laptops locked or wiped', 'A rule: <b>any change to who gets paid is checked by phone</b>'] },
+				{ text: 'If it happens: call your <b>bank</b> right away, then the police and the <b>Canadian Anti-Fraud Centre</b>. The first few hours are when money can sometimes be stopped. And tell clients, if their information was taken. The law may require it.' },
+			], check: { ask: 'A supplier you’ve used for years emails new banking details with this month’s real invoice. What do you do?', choices: [['Phone them on the number you’ve always used', true, 'Their email may have been broken into. The invoice can be real, and the account a thief’s.'], ['Reply, and ask if it’s real', false, 'The thief will answer you.'], ['Pay. The invoice is right', false, 'That’s what makes the trick work.']] }, practice: ['fraud'] },
 		] },
-		{ title: 'Growth and exit', lessons: [
-			{ id: 'find', title: 'Finding work', about: 'An hour a week, for as long as you’re in business', parts: [
-				{ text: 'Most of it comes from <b>people who already know you</b>. So make it easy for them.' },
-				{ list: ['Tell them, <b>plainly</b>, what you do now: “I’m a well-site geologist in southeast Saskatchewan. I’m free from March”', '<b>Do good work</b>, and finish it when you said', 'Ask at the end: “Who else should I talk to?”', 'Go where they are: association lunches, core conferences, and trade shows', 'A <b>simple site</b>: who you are, what you do, and how to reach you', '<b>Work under someone bigger</b> to start. They take a share, and find the jobs'] },
-				{ heading: 'Quoting' },
-				{ list: ['Ask what they’re <b>trying to get done</b>, before you talk price', 'Give <b>two or three choices</b>: small, middle and full', 'Say what’s <b>not</b> in it', 'Follow up in a week. Silence isn’t no'] },
-				{ text: 'And <b>turn down</b> bad ones. A client who fights over the quote will fight over the bill.' },
-			], check: { ask: 'They like you, but your price is too high for them. What’s a good answer?', choices: [['“What could we leave out?”', true, 'The price goes down, and so does the work.'], ['“OK, 30% off”', false, 'Then what was the first price?'], ['“That’s your problem”', false, 'You’d like to be asked again.']] }, practice: ['find'] },
-			{ id: 'staff', title: 'Hiring help', about: 'Employee or contractor, and what they really cost', parts: [
+		{ title: 'Employees', lessons: [
+			{ id: 'staff', title: 'Employees and contractors', about: 'Which one you’re hiring, and what comes with each', parts: [
 				{ text: 'The same test the CRA uses on you, you now have to use on <b>them</b>. Your hours, your tools, your say? They’re an <b>employee</b>, whatever you both call it.' },
 				{ heading: 'With an employee, you' },
 				{ list: ['Open a <b>payroll account</b>, and take off tax, CPP and EI', 'Pay <b>your share</b>: the same CPP again, and 1.4 times their EI', 'Cover them with <b>WCB</b>', 'Follow Saskatchewan’s rules on <b>minimum pay, overtime, holidays and notice</b>. Holiday pay here starts at three weeks’ worth', 'Send it all in by the <b>15th of the next month</b>, and give them a T4 in February'] },
-				{ text: 'So $25 an hour costs you about <b>$28 to $31</b>, before tools and training.' },
+				{ text: 'So $25 an hour costs you about <b>$28 to $31</b>, before tools and training. “What an employee costs” has the sum.' },
 				{ heading: 'With a contractor' },
 				{ list: ['Get a <b>contract</b>, and an invoice', 'Get a <b>WCB letter of good standing</b> before, and a <b>clearance</b> before you pay', 'Ask for proof of <b>insurance</b>'] },
 				{ text: 'Payroll money you’ve taken off belongs to them and the government. Never borrow it. Directors can end up owing it <b>themselves</b>.' },
 			], check: { ask: 'Your nephew works for you all summer. He says to just pay him cash. What’s wrong with it?', choices: [['He’s an employee: there’s tax, CPP, EI and WCB', true, 'And if he’s hurt, you’ll wish you’d done it right.'], ['Nothing. He’s family', false, 'It makes no difference here.'], ['Cash is illegal', false, 'Cash is fine. Hiding it isn’t.']] }, practice: ['staff'] },
+			{ id: 'payroll', title: 'What an employee costs', about: 'The wage, and everything on top', parts: [
+				{ explore: 'payroll', start: { hour: 28, hours: 40 } },
+				{ list: [`<b>CPP:</b> you match theirs: 5.75% of pay between ${dollars(TAX.cpp.free)} and ${dollars(TAX.cpp.top)}, and 4% of the next bit`, `<b>EI:</b> 1.4 times theirs: about 2.3%, on up to ${dollars(TAX.ei.top)}`, '<b>Vacation:</b> three weeks’ worth, about 5.8%', `<b>WCB:</b> depends on the work. The average’s $${Rules.WCB.average} for each $100 of pay, on up to ${dollars(Rules.WCB.top)} each`, '<b>Public holidays</b>, tools, training, a phone, and time that you can’t bill'] },
+				{ heading: 'What do they have to bring in?' },
+				{ text: 'If you bill them out, a common target is <b>two to three times their wage</b>. It covers what’s above, the weeks with no work, your time looking after them, and a profit.' },
+				{ text: 'You send in what you took off, and your share, by the <b>15th of the next month</b>. Late payroll brings the fastest penalties the CRA has.' },
+			], check: { ask: 'You pay someone $30 an hour, and bill them out at $36. Is that a good business?', choices: [['No. You’re likely losing money', true, 'CPP, EI, vacation and WCB alone take it to about $34.50. Then come slow days.'], ['Yes, $6 an hour is profit', false, 'It’s nearly gone before you’ve bought a hard hat.'], ['Yes, if they work long hours', false, 'After 40 hours in a week, you’d pay them $45.']] }, practice: ['payroll'], tool: 'payroll' },
+			{ id: 'labour', title: 'Employment standards', about: 'The least you can do, by Saskatchewan law', parts: [
+				{ text: 'You can always offer more. You <b>can’t agree to less</b>, even if they’d be happy with it.' },
+				{ explore: 'set_labour', start: { which: 'Minimum wage' } },
+				{ heading: 'Hiring well' },
+				{ list: ['Write down <b>the job</b> first: tasks, hours, pay, and what good work looks like', 'Give them a real <b>try-out</b>, and pay them for it', 'Phone two people they’ve worked for', 'Don’t ask about family plans, age, faith or health. <b>Human rights law</b> covers interviews', 'Put it in a <b>letter</b>: pay, hours, start date, and what happens if it ends'] },
+				{ text: 'Some industries and jobs have special rules, and a few workplaces, such as banks and airlines, follow federal ones. Check the province’s page for yours.' },
+			], check: { ask: 'Your employee is on salary, and worked 50 hours last week. Do you owe overtime?', choices: [['Very likely', true, 'Being on salary isn’t an exemption. Real managers and some professionals are.'], ['No, that’s what a salary’s for', false, 'It’s one of the most common mistakes small employers make.'], ['Only if they ask', false, 'You owe it either way.']] }, practice: ['labour'] },
+			{ id: 'letgo', title: 'Ending employment', about: 'Notice, and doing it decently', parts: [
+				{ explore: 'notice', start: { years: 4, week: 1200 } },
+				{ list: ['You can end a job <b>without a reason</b>, with proper notice or pay. You can’t end it for a <b>wrong</b> one, such as illness, pregnancy or a complaint', 'Firing with <b>no notice</b> needs serious misconduct. The bar’s high, so get advice first', 'Give the <b>last pay within 14 days</b>, and a record of employment', 'They owe you <b>two weeks</b> when they quit, once they’ve been there 13 weeks'] },
+				{ heading: 'How to do it' },
+				{ text: 'In person, in private, and in ten minutes. Say it in the first sentence, and have the letter ready. Don’t argue, and don’t list every fault. <b>Be kind.</b> The people who stay are watching, and it’s a small industry.' },
+				{ text: 'If it’s about their work, they should have heard it <b>before</b>, clearly and in writing, with time to fix it.' },
+			], check: { ask: 'Someone’s worked for you for 12 years. You give the minimum: eight weeks. Are you safe?', choices: [['Not always. A court could award many months', true, 'The law’s minimum is a floor. A clear written contract can set more certain terms.'], ['Yes, that’s the law', false, 'It’s one law. Judges look at age, years and the job as well.'], ['You didn’t need to give any', false, 'After 13 weeks, you do.']] }, practice: ['letgo'] },
+		] },
+		{ title: 'Financing', lessons: [
 			{ id: 'borrow', title: 'Borrowing', about: 'What banks look at, and what to use for what', parts: [
 				{ list: ['<b>Line of credit:</b> for gaps. Borrow, pay back, and borrow again', '<b>Term loan:</b> for things that last, like a truck. Match the loan to how long it’ll run', '<b>Lease:</b> less up front, more in the end', '<b>Credit card:</b> for a month. Not for a year'] },
 				{ heading: 'What they ask' },
@@ -233,7 +561,30 @@ const Lessons = (function () {
 				{ text: 'Others to try: a <b>credit union</b>, <b>BDC</b> (the federal bank for business), <b>Futurpreneur</b> if you’re under 40, and <b>Women Entrepreneurs Saskatchewan</b>. <b>Square One</b> gives free start-up help. Programs change, so check what’s open.' },
 				{ text: 'If you’ll need a <b>mortgage</b> soon, get it <b>before</b> you quit. Lenders often want two years of self-employed income.' },
 			], check: { ask: 'You need $4,000 to cover fuel until a client pays next month. What fits best?', choices: [['A line of credit', true, 'It’s made for short gaps.'], ['A five-year loan', false, 'You’d be paying for this month’s fuel in 2031.'], ['Your RRSP', false, 'You’d pay tax to take it out, and lose the room.']] }, practice: [], tool: 'cash' },
-			{ id: 'year', title: 'The year, date by date', about: 'What’s due, and when', parts: [
+			{ id: 'finance', title: 'Loan payments and leasing', about: 'What it costs each month, and in the end', parts: [
+				{ explore: 'loan', start: { amount: 40000, rate: 8, years: 5 } },
+				{ text: 'Early payments are mostly <b>interest</b>. So paying extra at the start saves far more than at the end. Ask if it’s allowed, and if there’s a fee.' },
+				{ heading: 'Lease or buy?' },
+				{ list: ['<b>A lease</b> costs less up front, and the payments are written off as you go. You may never own it, and there are limits on kilometres and wear', '<b>Buying</b> usually costs less over the years, if you’ll keep it. You write off CCA and interest', 'Compare the <b>whole cost</b>: every payment, plus what you’d pay to keep it at the end', 'Watch for a big last payment. It’s what makes the monthly one look small'] },
+				{ text: 'And <b>match the length to the life</b>. Don’t take seven years to pay for a truck that’ll last five in the oil patch.' },
+			], check: { ask: 'One dealer offers $650 a month, and another offers $590. Which is cheaper?', choices: [['You can’t tell yet', true, 'How many months? What’s left at the end? What’s the rate?'], ['$590', false, 'It could run for two more years.'], ['$650, as it’s paid off sooner', false, 'Maybe. You’d need to know.']] }, practice: ['finance'], tool: 'loan' },
+			{ id: 'payback', title: 'Deciding on a big purchase', about: 'Will it pay for itself before it wears out?', parts: [
+				{ explore: 'payback', start: { cost: 18000, saves: 5000, years: 6 } },
+				{ text: '<b>Payback</b> is the cost ÷ what it brings in or saves each year. It’s quick, and good for ruling things out. But money later is worth less than money now, so the second sum <b>marks down</b> each later year. It’s called net present value.' },
+				{ heading: 'Before you buy' },
+				{ list: ['How many days a year will you <b>really</b> use it? Renting for 20 days may beat owning', 'What will it need: insurance, repairs, storage, training?', 'What can you sell it for?', 'Is it for the <b>work</b>, or because it’s nice to have? Both are allowed. Be honest about which'] },
+				{ text: 'A tax write-off is a discount, and not a reason. At a 33% rate, a $60,000 truck still costs you about $40,000.' },
+			], check: { ask: 'A gas detector costs $15,000 to buy, or $120 a day to rent. You’d use it 40 days a year, and it lasts five years. What’s better?', choices: [['Buying, if you’re sure of the 40 days', true, 'Renting is $4,800 a year, or $24,000 over five. At 20 days a year, renting would win.'], ['Renting, always', false, 'Not at this much use.'], ['Whichever has the bigger write-off', false, 'Work out the cost first.']] }, practice: ['payback'] },
+			{ id: 'funding', title: 'Lenders, grants and tax credits', about: 'Where the money is, and what each one wants', parts: [
+				{ explore: 'set_funding', start: { which: 'A bank or credit union' } },
+				{ text: 'A consultant needs little: a laptop, some gear, and three months of living. <b>A line of credit you never use</b> is the ideal loan.' },
+				{ heading: 'Money from investors' },
+				{ text: 'Friends, family or others can buy shares in a corporation. Then they own part of it for good, and there are <b>securities laws</b> about who you can sell to and what you have to tell them. Write a simple loan agreement instead, if all you need is a loan. <b>Never take what they can’t afford to lose.</b>' },
+				{ text: 'How exploration companies raise money is in the <a href="/guides/mining-finance/">Mining Finance Guide</a>.' },
+			], check: { ask: 'A company phones: it’ll get you a $50,000 government grant for $1,500 up front. What’s this?', choices: [['Likely a scam', true, 'Real programs are free to apply for, and nobody can promise you one.'], ['A good deal', false, 'You’d lose $1,500.'], ['How grants work', false, 'You apply yourself, or pay a writer for their time.']] }, practice: ['funding'] },
+		] },
+		{ title: 'The year, and moving on', lessons: [
+			{ id: 'year', title: 'The tax calendar', about: 'What’s due, and when', parts: [
 				{ heading: 'Everyone on their own' },
 				{ list: ['<b>April 30:</b> pay last year’s income tax. And GST, if you file once a year', '<b>June 15:</b> file your return, and that GST', '<b>March, June, September and December 15:</b> instalments', '<b>December 31:</b> your year ends. APEGS dues, too'] },
 				{ heading: 'With a corporation, add' },
@@ -242,7 +593,22 @@ const Lessons = (function () {
 				{ list: ['<b>The 15th of each month:</b> payroll', '<b>End of February:</b> T4s, and WCB’s payroll statement'] },
 				{ text: 'If a date’s on a weekend or holiday, it usually moves to the next business day. The <b>Deadlines</b> tool makes a list for you. Put it in your calendar with a reminder two weeks ahead.' },
 			], check: { ask: 'Your corporation did nothing at all this year. What does it have to file?', choices: [['A T2 and its annual return, all the same', true, 'Even a quiet company has homework.'], ['Nothing', false, 'It exists, so it files.'], ['Only GST', false, 'That too, if it’s registered.']] }, practice: ['due'], tool: 'dates' },
-			{ id: 'end', title: 'When it’s not working', about: 'Early signs, and closing down properly', parts: [
+			{ id: 'worth', title: 'What a business is worth', about: 'Profit without you, times a number', parts: [
+				{ explore: 'worth', start: { made: 180000, wage: 110000, times: 2.5 } },
+				{ text: 'Most small businesses are priced at <b>so many times their yearly profit</b>, after paying someone a fair wage to run it. Two to four times is common for small ones, and less when it all depends on the owner. The number’s higher when profit is steady and the business runs by itself.' },
+				{ heading: 'What raises it' },
+				{ list: ['Contracts that <b>keep going</b> after a sale', 'Many clients, none too large', 'Staff who’ll stay, and <b>written-down ways</b> of doing things', 'Clean books, three years of them'] },
+				{ text: 'The floor is what its <b>things</b> would sell for: trucks, tools and receivables, less its debts.' },
+				{ text: 'Is yours only worth its laptop? Then it’s a good <b>job</b>. Pay yourself well, and put your savings somewhere else.' },
+			], check: { ask: 'A one-person consultancy makes $130,000 a year. Hiring someone as good would cost $125,000. What’s it worth?', choices: [['Very little beyond its tools', true, 'Take out a fair wage, and there’s $5,000 a year left.'], ['About $400,000', false, 'That’s three times a figure that’s mostly your wage.'], ['$130,000', false, 'A buyer would still have to do the work.']] }, practice: ['worth'], tool: 'worth' },
+			{ id: 'sell', title: 'Selling or passing it on', about: 'Two years of getting ready, then three months of lawyers', parts: [
+				{ explore: 'set_sell', start: { which: 'Two years before' } },
+				{ heading: 'The tax-free gain' },
+				{ text: `If the shares of your corporation <b>qualify</b>, you can make up to <b>${dollars(EXEMPT)}</b> in gains (for ${YEAR}) in your lifetime without income tax. Roughly, it has to be a Canadian private company, nearly all of it used in the business when you sell, and held by you for two years.` },
+				{ list: ['Only <b>shares</b> count. A sole proprietor sells assets, and pays tax on the gain', 'A big gain can still bring on the <b>minimum tax</b> for a while', 'The November 2026 budget proposed a <b>second</b> exemption, up to $15 million on new shares of growing companies. Consulting and professional firms are left out. It wasn’t law as of December 2026'] },
+				{ text: 'Selling to your <b>children or staff</b>? There are special rules that help with both. Talk about it years ahead. And have a <b>will</b> that says what happens to the shares.' },
+			], check: { ask: 'You want to sell in three months. Half of what your company owns is stocks and cash. What’s the problem?', choices: [['The shares may not qualify for the tax-free gain', true, 'It has to be nearly all active business. Moving it out takes time and planning.'], ['None. More cash is better', false, 'Not for this.'], ['Buyers hate cash', false, 'They’d take it. It’s your tax that suffers.']] }, practice: ['sell'], tool: 'worth' },
+			{ id: 'end', title: 'Winding down', about: 'Early signs, and closing properly', parts: [
 				{ heading: 'Early signs' },
 				{ list: ['You’re using <b>GST or payroll</b> money to pay bills', 'You <b>don’t want to open</b> the mail', 'You’re paying one card with <b>another</b>', 'You’re busy, and there’s <b>never any money</b>. Your price is too low'] },
 				{ heading: 'What to do' },
@@ -251,6 +617,18 @@ const Lessons = (function () {
 				{ list: ['<b>Sole proprietor:</b> file a last return with the business in it, close the GST account, and cancel the name', '<b>Corporation:</b> pay its debts, take out what’s left, file final returns, close its CRA accounts, and <b>dissolve</b> it at the registry', 'Keep the <b>records</b> for six more years', 'Ask about <b>insurance</b> for old work'] },
 				{ text: 'Going back to a job isn’t failing. You can also leave a corporation <b>asleep</b> for a while. But it still files every year, and that costs money. Decide on purpose.' },
 			], check: { ask: 'You can’t pay the tax you’ll owe on April 30. What’s the worst thing to do?', choices: [['Not file, and hope', true, 'Then there’s a penalty on top of the interest, and they still come.'], ['File, and call them', false, 'That’s the best thing to do.'], ['Pay part of it', false, 'It helps. Interest is only on what’s left.']] }, practice: ['wrong'] },
+			{ id: 'failing', title: 'Insolvency and bankruptcy', about: 'What happens when the debts are too big', parts: [
+				{ text: '<b>Insolvent</b> means that you can’t pay your debts as they come due. <b>Bankrupt</b> is a legal step you may take because of it. There’s a lot of room between them.' },
+				{ explore: 'set_failing', start: { which: 'Talk to them' } },
+				{ list: ['Don’t pay <b>family</b> back first, or move things into a spouse’s name. A trustee can undo it', 'Don’t cash in your <b>RRSP</b> to pay business debts before you’ve asked. Much of it’s protected', 'Keep taking off and <b>sending in payroll and GST</b>, whatever else you stop paying'] },
+				{ text: 'Only a <b>licensed insolvency trustee</b> can file these. The first visit is usually free, and going early gives you more choices. Many good business owners have been through it.' },
+				{ text: 'If money worries are keeping you up at night, tell someone you trust. You can also call or text <b>211</b> to find help near you.' },
+			], check: { ask: 'Your corporation can’t pay its bills. Which should you be most careful not to fall behind on?', choices: [['Payroll deductions and GST', true, 'You can owe those yourself, as a director.'], ['The phone company', false, 'It’ll cut you off. It can’t come after you, unless you guaranteed it.'], ['The office lease', false, 'It matters, more so if you guaranteed it. The tax money comes first.']] }, practice: ['failing'] },
+			{ id: 'lessons', title: 'Lessons from well-known businesses', about: 'Seven big names, and what they teach a small one', parts: [
+				{ text: 'Big failures are easier to study than small ones, because everything was written down. The reasons are the same: <b>growing too fast, too much debt, bad numbers, and not wanting to change</b>.' },
+				{ explore: 'case_lessons', start: { which: 'Saskatchewan Wheat Pool' } },
+				{ text: 'None of these ran out of ideas. Most ran out of <b>cash</b>, or time.' },
+			], check: { ask: 'What did Target do in Canada that a small business does just as easily?', choices: [['Grew before the first one worked', true, 'Get one truck, one crew or one shop running well before you add a second.'], ['Sold things too cheaply', false, 'Shoppers found prices higher than they’d hoped.'], ['Never opened', false, 'It opened 133 stores.']] }, practice: ['lessons'], tool: 'cases' },
 		] },
 	];
 	const LIST = PARTS.flatMap(({ lessons }) => lessons);

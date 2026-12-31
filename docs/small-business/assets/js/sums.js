@@ -8,6 +8,15 @@
 //   gst        the GST to send in, the usual way and by the quick method
 //   cashflow   what's in the bank after each month
 //   breakEven, late, share, dates
+//   mix        a corporation that pays some salary, and the rest in dividends
+//   passive    how much of the small business limit is left, after a company's investment income
+//   cca        writing something off, year by year. first is how much of the first year's claim counts: 'half', 'full', 'more' or 'all'
+//   overdue    the CRA's penalty and interest, for a return and payment that are both so many months late
+//   loan       a loan's monthly payment, and what it costs in all        payback   a purchase that saves or earns money
+//   staff      what an employee really costs in a year                  notice    weeks owed when a job ends
+//   early      what a discount for paying early is worth, as a yearly rate
+//   sellMore   how much more you have to sell after a price cut (or less, after a rise)
+//   runway, ratios, worth, seasons
 const Sums = (function () {
 	const { TAX, COMPANY, GST } = Rules, { climb, pension, personal } = Taxes, clamp = (value, low, high) => Math.min(high, Math.max(low, value));
 	// Finds x where f(x) is target. f has to rise
@@ -53,5 +62,27 @@ const Sums = (function () {
 		if (staff) { add(1, 15, 'Send in payroll deductions. Then the 15th of every month'); if (!isCompany) add(2, 28, 'Send out T4 slips for last year'); add(2, 28, 'Send WCB your payroll for last year'); }
 		return list.sort((a, b) => a[0] - b[0] || a[1] - b[1]);
 	}
-	return { climb, solve, pension, personal, sole, withJob, companyTax, matching, company, hired, day, gst, starts, cashflow, breakEven, late, share, dates, MONTHS };
+	function mix({ profit, extra = 0, salary = 0 }) {
+		const at = Math.max(0, profit - extra), most = solve(pay => pay + matching(pay), at, at + 1) ?? 0, pay = Math.min(salary, most), company = matching(pay), corporate = companyTax(at - pay - company), dividends = Math.max(0, at - pay - company - corporate), one = personal({ salary: pay, dividends });
+		return { pay, dividends, corporate, tax: one.tax + corporate, cpp: one.cpp + company, left: one.left, room: pay * 0.18 };
+	}
+	const passive = income => { const { free, each } = Rules.PASSIVE; return Math.max(0, COMPANY.limit - Math.max(0, income - free) * each); };
+	const TIMES = { half: 0.5, full: 1, more: 1.5 };
+	function cca({ cost, rate, first = 'more', years = 6 }) { let left = cost; return Array.from({ length: years }, (_, i) => { const claim = i ? left * rate : first === 'all' ? cost : Math.min(cost, cost * rate * TIMES[first]); left -= claim; return { year: i + 1, claim, left }; }); }
+	const interest = (owed, months) => owed * ((1 + Rules.OVERDUE.rate / 365) ** (months * 365 / 12) - 1);  // compounded daily
+	function overdue({ owed, months }) { const { first, month, months: most } = Rules.OVERDUE, penalty = months > 0 ? owed * (first + month * Math.min(most, Math.floor(months))) : 0, more = interest(owed + penalty, months); return { penalty, interest: more, total: owed + penalty + more }; }
+	function loan({ amount, rate, years, last = 0 }) { const many = Math.round(years * 12), each = rate / 1200, payment = each ? (amount - last * (1 + each) ** -many) * each / (1 - (1 + each) ** -many) : (amount - last) / many; let left = amount; const list = Array.from({ length: many }, () => { const interest = left * each; left -= payment - interest; return { interest, left }; }); return { payment, many, paid: payment * many + last, interest: payment * many + last - amount, list }; }
+	function payback({ cost, saves, years, rate = 0, last = 0 }) { let now = -cost; for (let i = 1; i <= years; i++) now += (saves + (i === years ? last : 0)) / (1 + rate / 100) ** i; return { years: saves > 0 ? cost / saves : null, now }; }
+	function staff({ pay, wcb = Rules.WCB.average, extra = 0, holiday = true }) { const { ei } = TAX, off = holiday ? pay * Rules.HOLIDAY : 0, all = pay + off, cpp = matching(all), eiShare = Math.min(all, ei.top) * ei.rate * 1.4, board = Math.min(all, Rules.WCB.top) * wcb / 100; return { off, cpp, ei: eiShare, wcb: board, extra, total: all + cpp + eiShare + board + extra }; }
+	const notice = years => Rules.NOTICE.find(([most]) => years <= most)[1];
+	const early = ({ discount, within, due }) => discount / (100 - discount) * 365 / (due - within) * 100;
+	// margin and change are shares: 0.3, and -0.1 for a tenth off. Null if nothing's left on each one
+	const sellMore = (margin, change) => margin + change > 1e-9 ? margin / (margin + change) - 1 : null;
+	const runway = ({ saved, spend, other = 0 }) => spend > other ? saved / (spend - other) : null;
+	const ratios = ({ cash, owed, soon, sales, profit }) => ({ current: soon ? (cash + owed) / soon : null, days: sales ? owed / sales * 365 : 0, margin: sales ? profit / sales : 0 });
+	const worth = ({ profit, wage = 0, low, high, things = 0 }) => { const real = profit - wage; return { real, low: Math.max(things, real * low), high: Math.max(things, real * high) }; };
+	// A year of field work: what share of days in each month are busy, for a business that slows in spring break-up
+	const SEASONS = { steady: Array(12).fill(1), field: [1.3, 1.3, 0.9, 0.2, 0.4, 0.9, 1.1, 1.2, 1.2, 1.2, 1.2, 1.1] };
+	function seasons({ days, rate, costs, wait = 1, kind = 'field', start = 0 }) { const shape = SEASONS[kind], all = shape.reduce((a, b) => a + b, 0), billed = shape.map(part => days * part / all * rate); return cashflow(start, MONTHS.map((name, i) => ({ name, into: i >= wait ? billed[i - wait] : 0, out: costs }))); }
+	return { mix, passive, cca, interest, overdue, loan, payback, staff, notice, early, sellMore, runway, ratios, worth, seasons, climb, solve, pension, personal, sole, withJob, companyTax, matching, company, hired, day, gst, starts, cashflow, breakEven, late, share, dates, MONTHS };
 })();
