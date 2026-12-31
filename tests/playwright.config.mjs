@@ -24,6 +24,6 @@ export default defineConfig({
 		...(process.env.CI ? [{ name: 'iphone', testMatch: 'web-development.spec.mjs', grep: /on a phone/, use: { baseURL: `${ADDRESS}web-development/`, browserName: 'webkit', hasTouch: true, launchOptions: {} } }] : [])],
 	webServer: [
 		{ command: `node ${SITE}/tests/kit/serve.mjs`, url: ADDRESS, reuseExistingServer: !process.env.CI, env: { SITE: `${SITE}/docs`, TOOL: '../docs', SLUG, PORT: '8174' } },
-		{ command: `node ${SITE}/tests/kit/fakesheet.cjs ${SITE}/docs/projects/assets/js/2026-12-25-2/sheet-script.gs`, url: 'http://localhost:8171/dump', reuseExistingServer: !process.env.CI },  // a stand-in for Google Sheets
+		{ command: `node ${SITE}/tests/kit/fakesheet.cjs ${SITE}/docs/projects/assets/js/2026-12-30/sheet-script.gs`, url: 'http://localhost:8171/dump', reuseExistingServer: !process.env.CI },  // a stand-in for Google Sheets
 	],
 });

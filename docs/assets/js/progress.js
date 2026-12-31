@@ -65,8 +65,8 @@ const GuideProgress = (function () {
 			<li><b>Get your connection link.</b> Back in your Sheet, open the <b>Connect</b> tab and paste that address into the yellow box. Your <b>connection link</b> appears below it.</li>
 			<li><b>Connect the guides.</b> Click the link, then <b>Connect</b>. In a moment it says <b>Connected</b>, and two tabs appear in your Sheet: <b>Guide lessons</b> and <b>Guide practice</b>.</li>
 		</ol>
-		<p><b>On your other devices</b>, open the Sheet there (the Google Sheets app works), go to the <b>Connect</b> tab and tap the link. Once is enough for every guide in that browser.</p>
-		<p><b>If you added a guide to an iPhone’s Home Screen</b>, it keeps its own separate copy, so connect it there too. Copy the link instead of tapping it, open the guide from the Home Screen, paste the link into <b>Script address</b> in Settings, and tap <b>Save</b>. Do that once for each guide you’ve added.</p>
+		<p><b>On your other devices</b>, you only need the link. In Settings on a device that’s connected, tap <b>Copy connection link</b>, send it to the other device, and open it there. The same link is in the Sheet’s <b>Connect</b> tab. Once is enough for every guide in that browser.</p>
+		<p><b>If you added a guide to an iPhone’s Home Screen</b>, it keeps its own separate copy, so connect it there too. Copy the link instead of tapping it, open the guide from the Home Screen, paste the link into <b>Connection link</b> in Settings, and tap <b>Connect</b>. Do that once for each guide you’ve added.</p>
 		<p><b>What’s synced:</b> lessons done and practice scores. Scores from all your devices are added together. What you type in the tools, and which lesson is open, stay on each device.</p>
 		<p><b>To mark a lesson not done,</b> tap the tick beside it in the list of lessons. It changes on your other devices too. Deleting its row in the Sheet doesn’t work: the next device to sync puts it back.</p>
 		<p><b>Keep the link and the Sheet to yourself.</b> The link has your key in it, and so does the Connect tab. Anyone with either can read and change what’s in the Sheet.</p>
