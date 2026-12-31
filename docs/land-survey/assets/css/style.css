@@ -1,0 +1,14 @@
+/* The tool's own colours. look.js swaps in the site's when you come from raiwet.ca. The drawings' colours are in learn-parts.css. */
+@layer tool {  /* after the shared layers, before states (see tool.css) */
+
+:where(html) { --brand: #566317; }
+@media (prefers-color-scheme: dark) { :where(html) { --brand: #cdda83; } }
+
+/* Land, and who was given it. Pale enough for dark words, by day and by night */
+.land { fill: #f3ead0; } .homestead { fill: #f3ead0; } .railway { fill: #e9c3b0; } .bay { fill: #b9cfe6; } .school { fill: #cfe0a4; } .road { fill: #b9b09c; } .water { fill: #a9d3ea; } .lot { fill: #e6d3ec; } .first { fill: #e9c3b0; } .theory { fill: #dcd6c8; }
+.cell-edge { stroke: #5a5142; stroke-width: 0.8; } .cell-heavy { fill: none; stroke: #3a332a; stroke-width: 1.8; } .cell-picked { fill: none; stroke: #b3261e; stroke-width: 3; }
+.meridian { fill: none; stroke: #b3261e; stroke-width: 2; } .base-line { fill: none; stroke: #3a332a; stroke-width: 1.1; } .correction { fill: none; stroke: #1c6ea4; stroke-width: 1.6; stroke-dasharray: 5 3; } .province-edge { stroke: #3a332a; stroke-width: 1.4; }
+.figure .on-land { fill: var(--ink); stroke: rgb(255 255 255 / 70%); stroke-width: 3; paint-order: stroke; }  /* words over the drawings, which stay pale at night */
+.code-box { fill: var(--pill-bg); } .code-picked { fill: var(--brand); }
+
+}

@@ -1,0 +1,163 @@
+// What's looked up and flipped through. Nothing here touches the page.
+//   SETS    id: { label, items: [[name, words, [three steps]]] }, which become set_<id> in explorers.js
+//   TALES   id: { label, items: [[name, from, to, words]] }, in years. to is null for a moment. They become tale_<id>
+//   TERMS   the glossary, in GROUPS
+const Facts = (function () {
+	const SETS = {
+		names: { label: 'Abbreviation', items: [
+			['DLS', 'The Dominion Land Survey: the whole system', ['The method and the grid it made', 'Covers most of the Prairies', '“Dominion” because Canada’s government did it']],
+			['LSD', 'Legal subdivision: the smallest usual piece', ['One-sixteenth of a section', 'About 40 acres, or 400 m a side', 'One small piece of the DLS']],
+			['LLD', 'Legal land description: how a piece is written', ['Such as NW-12-017-20W2', 'Used on titles, permits and licences', 'Sometimes just called “the legal”']],
+			['TWP and RGE', 'Township and range', ['How far north', 'How far west', 'Together, one square about 6 miles across']],
+			['W2M', 'West of the Second Meridian', ['Also written W2 or W2nd', 'The M is only for “meridian”', 'Without it, the rest fits several places']],
+			['UWI', 'Unique well identifier', ['A well’s 16 characters', 'Built around an LSD', 'Says where the bottom of the hole is, not the top']],
+			['PLSS', 'Public Land Survey System: the American one', ['Older, from 1785', 'Townships of 36 sections too', 'Numbered differently']],
+		] },
+		uses: { label: 'Where', items: [
+			['Oil and gas wells', 'In every licence and well name', ['The licence says where on the ground', 'The UWI says where at the bottom', 'Both use LSDs']],
+			['Mineral claims', 'Built from LSDs, even in the north', ['Picked on a map, not staked', 'Each is a group of whole parcels', 'So a claim’s edge follows the grid']],
+			['Land titles', 'The basis for nearly all rural ownership', ['A quarter is the usual farm parcel', 'Smaller pieces are cut out by a plan', 'Each also gets a parcel number']],
+			['Assessment reports', 'Old drill holes and showings', ['Holes are often given by LSD', 'Good to about 200 m at best', 'Look for a sketch or a tie to a post']],
+			['Water wells', 'Drillers’ records are filed by land location', ['Usually by quarter or LSD', 'Often worked out from the farmer’s own title', 'Check against a map']],
+			['Rural addresses', 'Road numbers come from the grid', ['Range roads and township roads', 'The number says how far west and north', 'Used by 911 and couriers']],
+			['Farming', 'How fields are named', ['“The northeast of 14”', 'Neighbours leave out the township', 'Everyone nearby knows which']],
+		] },
+		writing: { label: 'Style', items: [
+			['04-12-017-20W2', 'With dashes and zeros: LSD, section, township, range, meridian', ['Small to big', 'Zeros keep columns lined up', 'Common in oil and gas']],
+			['NW 12-17-20 W2', 'A quarter in place of the LSD', ['Letters mean a quarter', 'A number means an LSD', 'Common on farms and titles']],
+			['12-17-20 W2', 'A whole section', ['Three numbers, so there’s no LSD', 'The first is the section', '640 acres']],
+			['LSD 4, Sec. 12, Twp. 17, Rge. 20, W2M', 'Spelled out, as in older reports', ['The safest to read', 'Same order', 'Nothing to guess']],
+			['Twp. 17, Rge. 20, W2', 'A whole township', ['No section at all', 'Used for maps and big permits', 'About 36 square miles']],
+			['4-12-17-20', 'No meridian', ['It could be in four or more places', 'Work it out from the rest of the report', 'Then write it in']],
+		] },
+		uwi: { label: 'Part', items: [
+			['1', 'Survey system', ['1 is the DLS', '2 is BC’s map-sheet grid', '4 is latitude and longitude']],
+			['00', 'Location exception', ['00 is the first well there', '02 is the second, and 01 isn’t used', 'Letters can say which part of the LSD']],
+			['04-12-017-20W2', 'Land location', ['Of the bottom of the hole', 'For a horizontal well, that can be over a mile from the top', 'Always with zeros']],
+			['00 at the end', 'Event sequence', ['0 is the first hole and completion', '2 is the next, and 1 isn’t used', 'A new leg or zone gets a new one']],
+		] },
+		systems: { label: 'System', items: [
+			['First, 1871 to 1879', 'Wide roads around every section', ['Road allowances of 1½ chains (30 m)', 'All four sides of each section', 'Southern Manitoba and parts of southeast Saskatchewan']],
+			['Second, 1880', 'A single year', ['Section lines run true north', 'Meant to make quarters closer to equal', 'Only small parts of Saskatchewan']],
+			['Third, from 1881', 'The one nearly everywhere', ['Roads of 1 chain (20 m)', 'North-south every mile, east-west every two', 'Leaves more land to farm']],
+			['Fourth and fifth', 'British Columbia only', ['For railway land in the valleys', 'Mountains made whole townships impractical', 'Rarely met']],
+		] },
+		wobbles: { label: 'Cause', items: [
+			['Longitude', 'Each initial meridian is some way from where it was meant to be', ['It was found by timing stars', 'Being off by one second of time is 300 m here', 'Today’s coordinates put them roughly 50 to 450 m off']],
+			['Chains', 'Steel stretches, sags and wears', ['Pulled over grass, hills and sloughs', 'A link’s wear at every joint adds up', 'A mile could be several metres out']],
+			['Compass and sun', 'Lines that weren’t quite straight', ['Directions came from the sun and stars', 'Clouds could hide them for days', 'So a line could drift, then be corrected']],
+			['Lakes and hills', 'Places that couldn’t be chained across', ['Measured by triangles, or around the shore', 'Each step adds a little error', 'Some lines were never run']],
+			['Haste', 'Thousands of townships in a few years', ['Crews were paid by the mile', 'Some contracts were done badly', 'Bad ones were surveyed again']],
+		] },
+		tools: { label: 'Tool', items: [
+			['Gunter’s chain', '66 feet, in 100 links', ['80 chains make a mile', '10 square chains make an acre', 'Two chainmen carried it, end over end']],
+			['Transit', 'A small telescope that turns on marked circles', ['For running straight lines', 'And for turning exact right angles', 'Sighted on the Pole Star for true north']],
+			['Axe', 'In the parkland and bush', ['A line of sight had to be cut', 'Cut lines can still be seen in places', 'Slower than chaining by far']],
+			['Clock and telegraph', 'For longitude', ['Compare star times in two places at the same moment', 'The telegraph carried the signal', '1° is 4 minutes of time']],
+			['Shovel', 'For pits and mounds', ['Four pits around a mound', 'Easier to find than a post', 'Many outlasted the wood']],
+			['Field notebook', 'The real product', ['Every distance and turn', 'Soil, water, timber, trails and buildings', 'Kept in archives, and still used']],
+		] },
+		marks: { label: 'Marker', items: [
+			['Wooden post', 'Squared, with numbers cut in its faces', ['The numbers say which section and township', 'Most rotted or burned', 'A stain in the soil can still show where it was']],
+			['Iron post', 'Longer lasting, for corners that matter', ['Stamped with its section, township and range', 'Rusts to a hole in the shape of the post', 'Found with a metal detector']],
+			['Mound and pits', 'Earth piled up, with square pits around it', ['How many and which way says what kind of corner', 'Ploughed out in most fields', 'Still seen in pasture']],
+			['Bearing tree', 'A marked tree, with its direction and distance', ['Used in bush', 'Points to a corner that’s gone', 'Written in the field notes']],
+			['Witness post', 'Set to the side, where the corner can’t be marked', ['In a slough or on a road', 'Not the corner itself', 'Its notes say how far to go']],
+		] },
+		people: { label: 'Person', items: [
+			['John Stoughton Dennis', 'Designed it', ['His 1869 plan had 800-acre sections', 'Redone at 640 acres by 1871', 'First Surveyor General']],
+			['Lindsay Russell', 'Ran the Special Survey', ['Started in 1874', 'Fixed the meridians and base lines first', 'So that thousands of crews could tie in']],
+			['William F. King', 'Its astronomer', ['On the Special Survey as a young man', 'Later Canada’s chief astronomer', 'Founded the Dominion Observatory']],
+			['Édouard Deville', 'Made it exact', ['Surveyor General from 1885 to 1924', 'Wrote strict manuals, and tested surveyors', 'Mapped the Rockies from photographs']],
+			['Chainmen, axemen and cooks', 'Did most of the walking', ['Often about ten to a crew', 'Local First Nations and Métis men guided and worked on many', 'Mostly left out of the official story']],
+		] },
+		others: { label: 'System', items: [
+			['Latitude and longitude', 'Angles on the earth. Anywhere, to any precision', ['Used by every phone and GPS', 'Needs a datum to be exact', 'A degree east to west isn’t a fixed distance']],
+			['UTM', 'Metres east and north in a zone', ['Easy to measure with', 'Most mapping and drilling', 'Needs a zone and a datum']],
+			['NTS sheets', 'Names for map sheets, such as 72I/7', ['A sheet, not a point', 'Good for “which map?”', 'Follows latitude and longitude']],
+			['BC’s petroleum grid', 'Splits NTS sheets into units, such as a-20-B/94-H-9', ['Used for wells in most of BC', 'Wells start with 2 in a UWI', 'Not surveyed on the ground']],
+			['River lots', 'Strips running back from a river', ['Older than the DLS', 'Numbered by parish or settlement', 'No sections or LSDs in them']],
+			['Lot, block and plan', 'In towns, and for small pieces', ['Block 5, Lot 12, Plan 77R01234', 'Drawn on a registered plan', 'Replaces the quarter it’s cut from']],
+			['Lots and concessions', 'Ontario and parts of the east', ['Many different sizes', 'Named by township, not numbered', 'Older, from the 1780s on']],
+		] },
+		american: { label: 'Difference', items: [
+			['Section 1', 'In the northeast corner, not the southeast', ['They count west along the top first', 'Section 6 is in the northwest', 'Section 36 is in the southeast']],
+			['Road allowances', 'None set aside', ['American roads are cut from the farms', 'Canada left extra land for roads', 'So a Canadian township is slightly larger']],
+			['LSDs', 'No numbers for them', ['They’d say “the SW ¼ of the NW ¼”', 'The same 40 acres', 'Read it from right to left']],
+			['Where they count from', 'Over 30 separate starting points', ['Townships go north or south, and ranges east or west', 'Canada counts north from the 49th parallel', 'And almost always west']],
+		] },
+		lost: { label: 'Mistake', items: [
+			['Section and LSD swapped', '12-04 for 04-12', ['Both are valid if both are 16 or less', 'It moves the point up to several miles', 'Check against the map']],
+			['Wrong meridian', 'W3 for W2', ['Moves it about 280 km', 'Usually typed from habit', 'Obvious on a map']],
+			['American numbering', 'Section 1 in the northeast', ['From a U.S. template or map', 'Flips the township top to bottom', 'Section 6 is the giveaway']],
+			['Middle taken for the spot', 'Coordinates made from an LSD', ['They’re the middle of a 400 m square', 'Real holes aren’t in the middle', 'A column of tidy spacing shows it']],
+			['Surface for bottom', 'The UWI of a horizontal well', ['It says where the bottom is', 'The rig was elsewhere', 'Use the surface location to drive there']],
+		] },
+		world: { label: 'Grid', items: [
+			['Rome', 'Squares of about 710 m, from over 2,000 years ago', ['Called centuriation', 'For army veterans and settlers', 'Still seen in Italy and Tunisia']],
+			['Japan', 'The jōri system: squares of about 650 m', ['From about the 600s', 'Divided for rice fields', 'Still seen around Nara']],
+			['United States', 'Six-mile townships from 1785', ['Covers most states west of Ohio', 'Canada’s model', 'Over 30 starting points']],
+			['Australia', 'Counties, parishes and hundreds', ['Shapes often follow rivers and hills', 'Smaller lots inside', 'No single grid']],
+		] },
+	};
+
+	const TALES = {
+		making: { label: 'How the survey was made', items: [
+			['River lots at Red River', 1813, null, 'Peter Fidler surveyed lots for settlers along the river, at what’s now Winnipeg. Métis families laid out many more by custom.'],
+			['Dennis plans squares', 1869, null, 'He proposed townships of 64 sections, 800 acres each. Work began before Canada owned the land.'],
+			['The crew is stopped', 1869.8, null, 'On October 11, Métis led by Louis Riel stopped a crew on André Nault’s land.'],
+			['The design is changed', 1871, null, 'Sections became 640 acres, to match the American ones that settlers already knew. The first surveyors’ manual came out.'],
+			['The Special Survey', 1874, 1880, 'Lindsay Russell’s crews carried meridians and base lines west, with great care, ahead of everyone else.'],
+			['The third system', 1881, null, 'Road allowances were narrowed to 66 feet, and dropped from every second east-west line.'],
+			['The rush', 1881, 1883, 'As the railway came, crews surveyed more land in a few seasons than in all the years before.'],
+			['Handed to the provinces', 1930, null, 'Manitoba, Saskatchewan and Alberta got control of their public land and resources. Surveying became the provinces’ job.'],
+			['On computers', 2001, null, 'Saskatchewan moved its titles and survey plans online. Mineral claims followed in 2012.'],
+		] },
+		metis: { label: 'River lots and the survey', items: [
+			['Red River', 1869, 1870, 'The Resistance led to the Manitoba Act, which promised to protect river lots, and land for Métis children. Much of it was delayed or lost.'],
+			['Moving west', 1870, 1880, 'Many families went to the South Saskatchewan River, and laid out river lots at St. Laurent, Batoche and St. Louis.'],
+			['Some lots, some squares', 1878, 1884, 'A few places were surveyed as river lots. Most were surveyed as square sections, across people’s farms. Petitions mostly went unanswered.'],
+			['Resistance', 1885, null, 'Fighting began in March, and ended at Batoche in May. Louis Riel was hanged in Regina in November.'],
+			['Scrip', 1885, 1908, 'Métis people were offered scrip: a paper worth land or money. Buyers and banks got much of it, for far less than it was worth.'],
+			['Lots redrawn', 1889, null, 'Some of the land near Batoche was surveyed again as river lots. They’re still on the map.'],
+		] },
+	};
+
+	const GROUPS = ['Pieces', 'Lines', 'Wells, claims and titles', 'History'];
+	const TERMS = [
+		['Pieces', 'Township', 'A square about 6 miles across, with 36 sections. Also a row of them, counted north', 'So “township 17” can mean a row or one square'],
+		['Pieces', 'Range', 'A column of townships, counted west from a meridian', 'It starts again at 1 at each meridian'],
+		['Pieces', 'Section', 'About one mile by one mile: 640 acres, or 259 hectares', 'There are 36 in a township'],
+		['Pieces', 'Quarter section', 'A quarter of a section: 160 acres, or about 65 hectares', 'Named by its corner: NE, NW, SE or SW'],
+		['Pieces', 'Legal subdivision (LSD)', 'One of 16 parts of a section: 40 acres, or about 16 hectares', 'About 400 m a side'],
+		['Pieces', 'Half section', 'Two quarters side by side: 320 acres', 'Such as N½ 12: both northern quarters'],
+		['Pieces', 'Fractional section', 'One that’s cut short, by a lake, a reserve, a border or a meridian', 'Its plan gives its real area'],
+		['Pieces', 'Parcel', 'Any piece of land with its own title', 'It can be a quarter, a lot, or an odd shape'],
+		['Pieces', 'River lot', 'A long, narrow strip running back from a river', 'Older than the townships around it'],
+		['Lines', 'Initial meridian', 'A north-south line that ranges are counted from', 'There are seven, plus a few short ones'],
+		['Lines', 'Base line', 'An east-west line that townships are measured from, every four townships', 'The first is the 49th parallel'],
+		['Lines', 'Correction line', 'An east-west line halfway between base lines, where the grid jogs', 'The first is between townships 2 and 3'],
+		['Lines', 'Convergence', 'Lines of longitude getting closer toward the pole', 'It’s why a grid of true squares can’t fit'],
+		['Lines', 'Jog', 'The sideways step at a correction line', 'It grows with every range west of a meridian'],
+		['Lines', 'Road allowance', 'A strip left between sections for a road', 'Public land, whether or not a road was built'],
+		['Lines', 'Blind line', 'A section line with no road allowance', 'Three in each township of the third system'],
+		['Lines', 'Theoretical', 'Worked out, and never surveyed on the ground', 'Most of Saskatchewan’s north'],
+		['Lines', 'Monument', 'What marks a corner: a post, mound, pit or pin', 'Where it is counts for more than where it should be'],
+		['Lines', 'Chain', '66 feet, or 20.1168 m', 'Also the steel chain itself, with 100 links'],
+		['Wells, claims and titles', 'UWI', 'Unique well identifier: 16 characters, built around a land location', 'It’s for the bottom of the hole'],
+		['Wells, claims and titles', 'Location exception', 'Two characters that tell apart wells in the same LSD', '00, then 02, 03 and on'],
+		['Wells, claims and titles', 'CWI', 'A newer well number, such as SK0004217, that says nothing about where it is', 'So it never has to change'],
+		['Wells, claims and titles', 'MARS', 'Saskatchewan’s online registry for mineral claims', 'Since December 2012'],
+		['Wells, claims and titles', 'ISC', 'Information Services Corporation, which runs Saskatchewan’s land titles and survey plans', 'Its map search is public'],
+		['Wells, claims and titles', 'Surface and mineral rights', 'Who owns the top, and who owns what’s below. Often they’re different', 'Both use the same quarter'],
+		['Wells, claims and titles', 'Metes and bounds', 'Describing land by walking its edge: directions and distances', 'For pieces that don’t fit the grid'],
+		['History', 'Dominion', 'An old word for Canada, as a country within the British Empire', 'Dominion land was federal land'],
+		['History', 'Rupert’s Land', 'Everything that drains to Hudson Bay, claimed by the Hudson’s Bay Company', 'Handed to Canada in 1870. The people living there weren’t asked'],
+		['History', 'Homestead', 'A quarter section for a $10 fee, if you lived on it and farmed it', 'Under the Dominion Lands Act of 1872'],
+		['History', 'Scrip', 'A paper given to Métis people, worth land or money', 'Meant to end their claim to the land. Most of it ended up with buyers'],
+		['History', 'Special Survey', 'The careful survey of meridians and base lines, from 1874', 'The frame that everything else hangs on'],
+		['History', 'Surveyor General', 'The official in charge of Dominion land surveys', 'Canada still has one'],
+		['History', 'Treaty Land Entitlement', 'Agreements to provide reserve land that treaties promised and governments never gave', 'Saskatchewan’s main one was signed in 1992'],
+	].map(([group, name, means, note]) => ({ group, name, means, note }));
+	return { SETS, TALES, GROUPS, TERMS };
+})();

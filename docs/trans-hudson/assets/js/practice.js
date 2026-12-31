@@ -18,7 +18,7 @@ const Practice = (function () {
 	const warming = random => { const one = anyOf(random, ROCKS), right = Hudson.each(one.heat, one.squeeze), km = Hudson.depth(one.squeeze); return { ask: `Rock reached ${one.heat} °C, about ${whole(km)} km down. If the surface was 10 °C, how fast did it warm with depth?`, choices: numbers(random, right, [[right * 2, 'Twice too much. Divide the temperature by the depth'], [right / 2, 'Half of it'], [km / one.heat * 1000, 'That’s upside down: temperature ÷ depth']], value => `${whole(value)} °C a km`), worked: `(${one.heat} − 10) ÷ ${whole(km)} is about ${whole(right)}. It’s from this: ${one.name}. ${dotted(one.words)}`, after: { pt: { picked: one.name } } }; };
 	const oreWhere = random => { const { item, ...made } = which(random, ORES, { ask: one => `Which deposit is this? ${dotted(one.metal)} ${dotted(one.how)}`, why: one => `${one.metal}, in ${one.where}: ${small(dotted(one.how))}`, worked: one => `${one.name}, ${one.where}. ${dotted(one.state)}` }); return made; };
 
-	const KINDS = [
+	const LIST = [
 		bank('basics', 'The basics', 'what', [
 			['Which two large continents met in the Trans-Hudson?', 'The Hearne and the Superior', [['The Rae and the Slave', 'They met earlier, about 1,970 million years ago'], ['The Superior and Amazonia', 'That was probably the Grenville'], ['North America and Africa', 'That was about 300 million years ago']], 'The small Sask Craton was caught between.'],
 			['What’s the Reindeer Zone?', 'The inside of the belt: arcs, sea floor and mud', [['The Hearne’s folded edge', 'That’s the Wollaston, which isn’t in it'], ['The Superior’s edge', 'That’s Thompson'], ['The whole orogen', 'It’s only the middle']], 'Most of it was new crust, made in the ocean.'],
@@ -131,5 +131,7 @@ const Practice = (function () {
 			['What’s inherited zircon?', 'An old grain carried in younger magma', [['Zircon passed down in a family', 'Only in a jewellery box'], ['Zircon in sand', 'That’s detrital'], ['A rim grown later', 'That’s metamorphic']], 'It’s older than the granite it’s in.'],
 		]),
 	];
+	// Every reason and answer ends as a sentence
+	const stop = text => /[.?!]$/.test(text) || !text ? text : `${text}.`, KINDS = LIST.map(kind => ({ ...kind, make: random => { const made = kind.make(random); return { ...made, choices: made.choices.map(choice => ({ ...choice, why: stop(choice.why) })), worked: stop(made.worked) }; } }));
 	return { KINDS, find: id => KINDS.find(kind => kind.id === id) };
 })();

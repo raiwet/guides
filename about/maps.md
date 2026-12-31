@@ -14,7 +14,7 @@ Live at **[raiwet.ca/guides/maps](https://raiwet.ca/guides/maps/)**.
 | --- | --- |
 | `docs/maps/index.html` | The page, and the Guide |
 | `docs/maps/assets/css/style.css` | This guide's own colours |
-| `docs/maps/assets/js/place.js` | The sums: UTM, distance, map sheets, townships, area, lining up scans, slope and shade, filling in between, and classes |
+| `docs/maps/assets/js/place.js` | The sums, which the Land Survey Guide loads too: UTM, distance, map sheets, townships, area, lining up scans, slope and shade, filling in between, and classes |
 | `docs/maps/assets/js/magnet.js` | The World Magnetic Model for 2025 to 2030, and what it says about any place |
 | `docs/maps/assets/js/atlas.js` | Datums, projections, codes, file types, free data, satellites, checks and words |
 | `docs/maps/assets/js/figures.js` | The drawings |

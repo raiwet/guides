@@ -1,0 +1,29 @@
+{
+	"id": "/guides/land-survey/",
+	"name": "Land Survey Guide",
+	"short_name": "Land Survey",
+	"description": "How the Prairies were divided into townships, sections and LSDs, and how to read a land location: the Dominion Land Survey, its history, its jogs and errors, well numbers, claims, and other systems.",
+	"start_url": "/guides/land-survey/",
+	"scope": "/guides/land-survey/",
+	"display": "standalone",
+	"background_color": "#ffffff",
+	"theme_color": "#566317",
+	"icons": [
+		{
+			"src": "assets/png/icon.png",
+			"sizes": "192x192",
+			"type": "image/png"
+		},
+		{
+			"src": "assets/png/icon-512.png",
+			"sizes": "512x512",
+			"type": "image/png"
+		},
+		{
+			"src": "assets/png/icon-maskable.png",
+			"sizes": "512x512",
+			"type": "image/png",
+			"purpose": "maskable"
+		}
+	]
+}

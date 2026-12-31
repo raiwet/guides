@@ -36,7 +36,7 @@ const Practice = (function () {
 	const way = random => { const one = anyOf(random, EDGES), find = id => Tectonics.find(Tectonics.PLATES, id), kinds = { 'Off Vancouver Island': 'sinking', 'Haida Gwaii': 'sliding', 'San Andreas Fault': 'sliding', Iceland: 'parting', 'Middle of the Atlantic': 'parting', Nepal: 'colliding', 'Northern Chile': 'sinking', 'East Pacific Rise': 'parting', 'Red Sea': 'parting', 'East African Rift': 'parting', 'Japan Trench': 'sinking', 'South Island, New Zealand': 'sliding' }, NAMES = { sinking: ['Sea floor sinks under the other plate', 'There’s no trench there'], sliding: ['Mostly, they slide past each other', 'That needs a large strike-slip fault at the edge'], parting: ['They move apart', 'There’s no ridge or rift between them there'], colliding: ['Two continents press together', 'They don’t both have thick continental crust there'] };
 		return { ask: `What do the ${find(one.moves).name} and ${find(one.against).name} plates do at this place: ${one.name}?`, choices: Problems.words(random, NAMES[kinds[one.name]][0], Object.entries(NAMES).filter(([id]) => id !== kinds[one.name]).map(([, pair]) => pair)), worked: one.what }; };
 
-	const KINDS = [
+	const LIST = [
 		bank('plates', 'Plates and their forces', 'plates', [
 			['What’s a plate made of?', 'Crust, and the cold top of the mantle', [['Crust alone', 'The stiff mantle below moves with it'], ['Crust floating on magma', 'The mantle below is solid, though it flows'], ['The whole mantle', 'Only the cold top part of it']], 'Together they’re the lithosphere.'],
 			['Which is the largest force on a plate?', 'The pull of its own sinking edge', [['The push of magma at ridges', 'Magma rises to fill a gap. It doesn’t force it open'], ['The Earth’s spin', 'It’s far too weak to matter'], ['Tides', 'They’re tiny, and they go back and forth']], 'Plates with long trenches are the fastest.'],
@@ -216,5 +216,7 @@ const Practice = (function () {
 			['What’s a craton?', 'Old, stable continent with a thick, cold root', [['A crater', 'That’s from an impact or a volcano'], ['Any continent', 'Young belts don’t count'], ['Only the exposed part', 'That’s the shield']], 'Most haven’t been deformed for over a billion years.'],
 		]),
 	];
+	// Every reason and answer ends as a sentence
+	const stop = text => /[.?!]$/.test(text) || !text ? text : `${text}.`, KINDS = LIST.map(kind => ({ ...kind, make: random => { const made = kind.make(random); return { ...made, choices: made.choices.map(choice => ({ ...choice, why: stop(choice.why) })), worked: stop(made.worked) }; } }));
 	return { KINDS, find: id => KINDS.find(kind => kind.id === id) };
 })();
