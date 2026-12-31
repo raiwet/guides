@@ -44,6 +44,7 @@ const guides = [
 	{ name: "Sequence Stratigraphy", folder: "sequence-stratigraphy", group: "earth", text: "Sequence stratigraphy from first principles to working use: systems tracts, surfaces, valleys, reefs, salt, dating and correlation, with the Viking, Mannville and Bakken." },
 	{ name: "Structure", folder: "structure", group: "earth", text: "Structural geology from scratch, and tools you can use: stereonets, core with or without orientation, faults, folds and stress." },
 	{ name: "Tectonics", folder: "tectonics", group: "earth", text: "Plate tectonics and mountain building from first principles to working use: the Wilson cycle, supercontinents, how mountains rise and wear down, and the orogens of Canada and the world." },
+	{ name: "Trans-Hudson", folder: "trans-hudson", group: "earth", text: "How an ocean closed and built mountains across Saskatchewan, 1.8 billion years ago: the domains, step by step, the collision, what’s left underneath, and the gold, copper and nickel." },
 	{ name: "Well-Site", folder: "well-site", group: "earth", text: "The well-site geologist’s job, from the prognosis to the final report: safety, mud, lag, samples, shows, gas, tops, tests, and steering a horizontal well. With tools for the shift." },
 
 	// Math and science

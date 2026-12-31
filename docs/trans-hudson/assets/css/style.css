@@ -1,0 +1,14 @@
+/* The tool's own colours. look.js swaps in the site's when you come from raiwet.ca. The drawings' colours are in learn-parts.css. */
+@layer tool {  /* after the shared layers, before states (see tool.css) */
+
+:where(html) { --brand: #7a4a1e; }
+@media (prefers-color-scheme: dark) { :where(html) { --brand: #ecb882; } }
+
+/* Continents, arcs and sea floor. Pale enough for dark words, by day and by night. Each piece keeps one colour everywhere */
+.hearne { fill: #f3cf9b; } .rae { fill: #b3cde6; } .superior { fill: #d5b6d9; } .sask { fill: #e8b0c6; } .arc { fill: #b5d6a4; } .basin { fill: #d9e2a6; } .stitch { fill: #f5cdbd; } .other { fill: #d3cfda; } .margin { fill: #f4eab0; } .sandstone { fill: #f3dfa9; } .shelf { fill: #e4dfd2; }
+.sea { fill: #bfe0f2; } .sea-floor { fill: #8fae9b; } .deep-plate { fill: #cfc9bd; } .soft { fill: #efb08c; } .melt { fill: #e2571e; } .melt-line { stroke: #e2571e; } .orogen { fill: #cfe3bd; }
+.cut-edge { stroke: #3a332a; stroke-width: 1; } .thin-edge { stroke: #3a332a; stroke-width: 0.6; } .fault { fill: none; stroke: #3a332a; stroke-width: 1.8; } .main-fault { fill: none; stroke: #b3261e; stroke-width: 2.4; } .push { stroke: #3a332a; } .border { fill: none; stroke: #3a332a; stroke-width: 1.2; stroke-dasharray: 5 3; }
+.is-under { opacity: 0.5; } .cut-picked { fill: none; stroke: #b3261e; stroke-width: 3; }
+.figure .on-cut { stroke: rgb(255 255 255 / 65%); stroke-width: 3; paint-order: stroke; }  /* words over the drawings, which stay pale at night */
+
+}

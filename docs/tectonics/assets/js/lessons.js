@@ -343,7 +343,7 @@ const Lessons = (function () {
 				{ text: 'About 1,800 million years ago, a mountain belt crossed what’s now Saskatchewan. It ran from the Dakotas, through Flin Flon and La Ronge, and across Hudson Bay to Baffin Island and Quebec. It may have been as large as the Himalayas.' },
 				{ explore: 'tale_sask', start: { which: 'Collision' } },
 				{ text: 'It’s a full Wilson cycle: a rift, a quiet margin, an ocean, arcs, a batholith, a collision and erosion. Three old continents met in it: the <b>Hearne</b> to the northwest, the <b>Superior</b> to the southeast, and the small <b>Sask</b> craton between, now almost entirely hidden.' },
-				{ text: 'About 20 to 25 km has worn off since. For what each domain is, see <a href="/geology/domains/">Geologic Domains</a>.' },
+				{ text: 'About 20 to 25 km has worn off since. The <a href="/guides/trans-hudson/">Trans-Hudson Guide</a> goes through it step by step. For what each domain is, see <a href="/geology/domains/">Geologic Domains</a>.' },
 			], check: { ask: 'Which of Saskatchewan’s rocks were on the quiet edge of the Hearne craton?', choices: [['The Wollaston Domain’s quartzite and graphite gneiss', true, 'Beach sand and black mud, later heated and folded.'], ['The Flin Flon Domain’s lavas', false, 'They formed in arcs, out in the ocean.'], ['The Athabasca sandstone', false, 'It came after the mountains had worn down.']] }, practice: ['saskatchewan'], tool: 'cases' },
 			{ id: 'casessask', title: 'Saskatchewan places', about: 'Where to see each step', parts: [
 				{ text: 'Every stage has a place you could visit, though some need a float plane. Under the south, it’s only seen in drill core and on magnetic maps.' },
