@@ -16,8 +16,20 @@
 //   last       how long savings last                    nest     how much it takes
 //   estate     who gets what with no will, in Saskatchewan
 //   rent       renting or buying, after some years
+//   offer      what a job's worth, and for each hour          smooth   an even pay from uneven months, and the buffer it takes
+//   effective  a rate, with its compounding counted           leasing  a lease beside a loan, for the same car
+//   swap       a debt moved to a lower rate                   gift     the tax credit for a donation
+//   split      a pension split with a spouse                  bond     the price of $100 of bond when rates change
+//   drip       all at once, or over 12 months                 options  stock options, and the tax on them
+//   penalty    leaving a mortgage early                       rental   a rental property's first year
+//   sold       what's left from selling a home                cover    how much life insurance
+//   eiPay, eiBack   EI a week, and what a high earner repays  severed  a lump sum's tax, held back and really owed
+//   notice     the least notice, in weeks                     leave    EI for a new baby, both ways
+//   earned     a rough CPP from years worked                  free     years until savings could cover you
+//   run        savings through a list of returns              rrif     what has to come out, year by year
+//   final      tax the year someone dies
 const Sums = (function () {
-	const { TAX, ROOM, HOME, PENSION, SPOUSE, PROBATE, YEAR } = Rules, { personal } = Taxes, clamp = (value, low, high) => Math.min(high, Math.max(low, value));
+	const { TAX, ROOM, HOME, WORK, PENSION, SPOUSE, PROBATE, YEAR, LEAVE, RRIF, CREDITS, NOTICE } = Rules, { personal } = Taxes, clamp = (value, low, high) => Math.min(high, Math.max(low, value));
 	const monthly = rate => (1 + rate / 100) ** (1 / 12) - 1;  // a yearly return, as a month's
 
 	function take(salary, off = 0) { const one = personal({ salary, off, ei: true }), next = personal({ salary: salary + 100, off, ei: true }); return { ...one, salary, saved: off, left: one.left - off, next: (salary + 100 - next.left - (salary - one.left)) / 100, tax100: (next.tax - one.tax) / 100 }; }
@@ -76,5 +88,39 @@ const Sums = (function () {
 	const probate = worth => Math.ceil(worth / 1000) * PROBATE;
 	// What you'd have after some years: the home less what's owed and the cost to sell, or the savings from renting
 	function rent({ price, down, rate, years, month, keep = 0.02, up, earn, rise = 2.5, sell = 0.05 }) { const one = buy({ price, down }), loan = mortgage({ owe: one.owe, rate, years: 25 }); let invest = one.cash, home = price, owe = one.owe, rents = month, side = 0; for (let year = 1; year <= years; year++) { const own = loan.base * 12 + home * keep, gap = own - rents * 12; for (let i = 0; i < 12; i++) { invest = invest * (1 + monthly(earn)) + Math.max(0, gap) / 12; side = side * (1 + monthly(earn)) + Math.max(0, -gap) / 12; } home *= 1 + up / 100; rents *= 1 + rise / 100; owe = loan.list[year]?.left ?? 0; } return { own: home * (1 - sell) - owe + side, rent: invest, home, owe, each: loan.base, first: loan.base + price * keep / 12 }; }
-	return { monthly, take, refund, extra, grow, real, needed, payment, payoff, card, debts, mortgage, least, buy, afford, shelter, deposit, outRate, room, fees, cpp, oas, evens, total, last, nest, estate, probate, rent, TAX };
+
+	// Two weeks are taken off for public holidays
+	function offer({ pay, match = 0, benefits = 0, costs = 0, hours = 40, weeks = 3 }) { const total = pay * (1 + match / 100) + benefits - costs, worked = hours * (50 - weeks); return { left: take(pay).left, total, worked, hour: total / worked }; }
+	const smooth = ({ good, slow, many }) => { const even = (good * (12 - many) + slow * many) / 12; return { even, buffer: many * (even - slow) }; };
+	const effective = (rate, times) => ((1 + rate / 100 / times) ** times - 1) * 100;
+	const owing = ({ owe, rate, each, months }) => { const step = rate / 1200, up = (1 + step) ** months; return step ? owe * up - each * (up - 1) / step : owe - each * months; };
+	// The loan runs six years, and the car's worth the same either way
+	function leasing({ price, left, rate, months }) { const step = rate / 1200, loan = payment({ owe: price, rate, months: 72 }), lease = step ? (price - left * (1 + step) ** -months) * step / (1 - (1 + step) ** -months) : (price - left) / months, after = Math.max(0, owing({ owe: price, rate, each: loan, months: Math.min(72, months) })); return { lease, loan, after, leased: lease * months, bought: loan * Math.min(72, months) + after - left }; }
+	function swap({ owe, from, to, each, fee = 0 }) { const old = payoff({ owe, rate: from, each }), now = payoff({ owe: owe * (1 + fee / 100), rate: to, each }); return { old, now, saves: old && now ? old.paid - now.paid : null }; }
+	const gift = amount => { const first = Math.min(CREDITS.small, amount), rest = amount - first; return first * (CREDITS.federal[0] + CREDITS.local[0]) + rest * (CREDITS.federal[1] + CREDITS.local[1]); };
+	// mine is all of your income, with the pension in it. Up to half the pension can move
+	function split({ mine, pension, theirs }) { const both = move => personal({ other: mine - move }).tax + personal({ other: theirs + move }).tax, before = both(0); let moved = 0, after = before; for (let i = 1; i <= 100; i++) { const move = pension / 2 * i / 100, tax = both(move); if (tax < after - 0.005) { after = tax; moved = move; } } return { before, after, moved, saves: before - after }; }
+	const bond = ({ coupon, rate, years }) => { const step = rate / 100; return step ? coupon * (1 - (1 + step) ** -years) / step + 100 * (1 + step) ** -years : 100 + coupon * years; };
+	// The price moves evenly over the year. change is in %
+	function drip({ have, change }) { const at = month => 1 + change / 100 * month / 12; let units = 0; for (let i = 0; i < 12; i++) units += have / 12 / at(i); return { once: have * at(12), slowly: units * at(12) }; }
+	function options({ pay, many, strike, price }) { const gain = Math.max(0, price - strike) * many, tax = extra(pay, gain / 2); return { gain, tax, left: gain - tax, cost: strike * many }; }
+	function penalty({ owe, rate, now, months, fixed = true }) { const three = owe * rate / 400, gap = Math.max(0, owe * (rate - now) / 1200 * months); return { three, gap, pays: fixed ? Math.max(three, gap) : three }; }
+	// empty is the share of the year with no tenant, in %. costs are a year: tax, insurance and repairs
+	function rental({ price, down, rate, month, costs, empty = 5, years = 25 }) { const loan = mortgage({ owe: price - down, rate, years }), into = month * 12 * (1 - empty / 100), run = into - costs, paid = loan.base * 12, interest = paid - ((price - down) - (loan.list[1]?.left ?? 0)); return { into, run, paid, left: run - paid, interest, profit: run - interest, cap: run / price * 100 }; }
+	const sold = ({ price, owe, share, lawyer = 1500 }) => { const fee = price * share / 100, gst = fee * 0.05; return { fee, gst, lawyer, left: price - owe - fee - gst - lawyer }; };
+	const cover = ({ debts, gap, years, kids = 0, have = 0, last: funeral = 20000 }) => { const need = debts + gap * years + kids + funeral; return { need, short: Math.max(0, need - have) }; };
+	const eiPay = (pay, share = WORK.share) => Math.min(pay, TAX.ei.top) / 52 * share, eiBack = (income, got) => LEAVE.share * Math.min(got, Math.max(0, income - LEAVE.back));
+	const severed = ({ pay, lump }) => { const held = lump * (lump <= 5000 ? 0.1 : lump <= 15000 ? 0.2 : 0.3), tax = extra(pay, lump); return { held, tax, left: lump - tax, more: tax - held }; };
+	const notice = years => NOTICE.find(([from]) => years > from || (from === 0.25 && years >= from))?.[1] ?? 0;
+	// One parent who gave birth, taking all they can
+	function leave(pay) { const full = eiPay(pay), low = eiPay(pay, LEAVE.extended), short = LEAVE.mother + LEAVE.one, long = LEAVE.mother + LEAVE.longOne; return { full, low, short, long, standard: full * short, extended: full * LEAVE.mother + low * LEAVE.longOne }; }
+	const earned = ({ years, share }) => PENSION.cpp.most * Math.min(1, years / 39) * Math.min(1, share / 100);
+	// save is the share of take-home pay that's saved, and rate is after inflation. The target's 25 times what's spent
+	const free = ({ save, rate, start = 0 }) => { const put = save / 100, goal = 25 * (1 - put), step = rate / 100; if (start >= goal) return 0; return step ? Math.log((goal * step + put) / (start * step + put)) / Math.log(1 + step) : (goal - start) / put; };
+	const run = ({ have, spend, list }) => { const all = [have]; let left = have; for (const rate of list) { left = Math.max(0, (left - spend) * (1 + rate / 100)); all.push(left); } return all; };
+	const RETURNS = [-18, -9, 4, 14, 11, -3, 8, 12, 6, 9, 5, 7, 13, 2, 10, 6, 8, 11, 15, 18];  // made up: a bad start and a good end, or the reverse
+	const rrifShare = age => age >= 95 ? RRIF[95] : age >= 71 ? RRIF[Math.floor(age)] : 100 / (90 - age);
+	function rrif({ have, age, rate, until = 95 }) { const list = []; let left = have; for (let at = age; at <= until; at++) { const out = left * rrifShare(at) / 100; list.push({ age: at, have: left, share: rrifShare(at), out }); left = (left - out) * (1 + rate / 100); } return list; }
+	const final = ({ income, rrsp = 0, gain = 0 }) => personal({ other: income + rrsp, gains: gain }).tax - personal({ other: income }).tax;
+	return { monthly, take, refund, extra, grow, real, needed, payment, payoff, card, debts, mortgage, least, buy, afford, shelter, deposit, outRate, room, fees, cpp, oas, evens, total, last, nest, estate, probate, rent, offer, smooth, effective, owing, leasing, swap, gift, split, bond, drip, options, penalty, rental, sold, cover, eiPay, eiBack, severed, notice, leave, earned, free, run, RETURNS, rrifShare, rrif, final, TAX };
 })();

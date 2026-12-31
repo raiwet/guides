@@ -7,6 +7,12 @@
 //   PENSION    CPP and OAS
 //   RATES      interest rates, and what planners assume that investments earn
 //   SAFE       what's guaranteed if a bank fails
+//   LEAVE      EI for a new baby, illness and caring for someone, and what high earners pay back
+//   RRIF       the least that has to come out each year, from age 71, in %. Before that, it's 1 ÷ (90 − your age)
+//   RENTING    Saskatchewan's rules on deposits and rent increases
+//   PLATES     what's on a basic Saskatchewan licence plate
+//   ABLE       the RDSP, and the Canada Disability Benefit
+//   CREDITS    what a gift to charity earns, and where medical bills start to count
 //   LOANS      kinds of borrowing: { id, name, rate, note, watch }. rate is typical, for December 2026
 //   COVERS     kinds of insurance
 //   DATES      the year, as [month, day, what]
@@ -23,6 +29,10 @@ const Rules = (function () {
 	const RATES = { bank: 2.75, prime: 4.95, shares: 6.3, bonds: 3.2, short: 2.4, inflation: 2.1, fees: { index: 0.29, active: 1.28 } };
 	const SAFE = { cdic: 100000, broker: 1000000, nsf: 10 }, QUICK = { each: 14, days: 62, legal: 0.35 };
 	const KIDS = { young: 8157, older: 6883, grocery: 679 }, FRAUD = { lost: 704, invest: 351, phone: '1-888-495-8501' }, PROBATE = 7, SPOUSE = 200000, DEBTS = 250000;
+	const LEAVE = { extended: 0.33, low: 449, mother: 15, one: 35, both: 40, longOne: 61, longBoth: 69, sick: 26, back: 88500, share: 0.3 };
+	const RRIF = { 71: 5.28, 72: 5.4, 73: 5.53, 74: 5.67, 75: 5.82, 76: 5.98, 77: 6.17, 78: 6.36, 79: 6.58, 80: 6.82, 81: 7.08, 82: 7.38, 83: 7.71, 84: 8.08, 85: 8.51, 86: 8.99, 87: 9.55, 88: 10.21, 89: 10.99, 90: 11.92, 91: 13.06, 92: 14.49, 93: 16.34, 94: 18.79, 95: 20 };
+	const RENTING = { deposit: 1, first: 0.5, back: 7, plain: { notice: 12, start: 18, every: 12 }, member: { notice: 6, start: 12, every: 6 } }, PLATES = { others: 200000, first: 700 };
+	const ABLE = { grant: 3500, life: 70000, bond: 1000, bonds: 20000, month: 204.2 }, CREDITS = { small: 200, federal: [0.14, 0.29], local: [0.105, 0.145], medical: 2891 }, NOTICE = [[10, 8], [5, 6], [3, 4], [1, 2], [0.25, 1]];
 
 	const LOANS = [
 		{ id: 'mortgage', name: 'Mortgage', rate: 4.8, note: 'The house backs it, so it’s cheap', watch: 'It’s long. Small differences in the rate add up to a lot' },
@@ -64,7 +74,7 @@ const Rules = (function () {
 		['GIC', 'Saving', 'A deposit locked in for a set time, at a set rate', 'Guaranteed investment certificate. You usually can’t get at it early.'],
 		['High-interest savings account', 'Saving', 'A savings account that pays a decent rate, often at an online bank', 'Watch for a “special” rate that ends after a few months.'],
 		['CDIC', 'Saving', 'The federal agency that pays you back if a bank fails', 'Up to $100,000 in each category, at each bank. It doesn’t cover shares or funds.'],
-		['Principal', 'Borrowing', 'The amount you borrowed, not counting interest', 'Early on, very little of a mortgage payment goes to it.'],
+		['Principal', 'Borrowing', 'The amount you borrowed, not counting interest', 'Early on, less than half of a mortgage payment goes to it.'],
 		['Annual percentage rate', 'Borrowing', 'The yearly cost of a loan with its fees counted in', 'APR for short. It’s the number to compare loans by.'],
 		['Prime rate', 'Borrowing', 'The rate banks set other rates from', 'It moves with the Bank of Canada. “Prime plus 1” means one percent above it.'],
 		['Secured loan', 'Borrowing', 'A loan backed by something the lender can take', 'A house or a car. It’s cheaper, because the lender’s risk is less.'],
@@ -123,7 +133,41 @@ const Rules = (function () {
 		['Beneficiary', 'Work and later', 'Who gets something when you die', 'The name on an RRSP or insurance policy goes straight there, whatever your will says.'],
 		['Power of attorney', 'Work and later', 'A paper that lets someone handle your money while you’re alive', 'You have to sign it while you’re well.'],
 		['Probate', 'Work and later', 'A court’s okay that a will is real', 'In Saskatchewan it costs $7 for each $1,000.'],
+		['Total compensation', 'Pay and budgets', 'Everything a job is worth: pay, pension, benefits and time off', 'A match of 5% is a raise of 5% that isn’t in the salary.'],
+		['Effective annual rate', 'Saving', 'What a rate really comes to in a year, once compounding’s counted', '12% a year, charged monthly, is really 12.68%.'],
+		['GIC ladder', 'Saving', 'Several GICs that come due a year apart', 'Some of your money’s always about to be free.'],
+		['Cashable GIC', 'Saving', 'A GIC you can break early', 'It pays less, for the freedom.'],
+		['HELOC', 'Borrowing', 'A line of credit backed by your home', 'Home equity line of credit. Miss enough payments, and the house is at risk.'],
+		['Consolidation', 'Borrowing', 'Swapping several debts for one, at a lower rate', 'It only helps if the old cards stay empty.'],
+		['Residual value', 'Borrowing', 'What a leased car’s expected to be worth when the lease ends', 'It’s also what you’d pay to keep it.'],
+		['Limitation period', 'Borrowing', 'How long someone has to sue you', 'Two years for most debts in Saskatchewan. A payment, or admitting it in writing, starts it again.'],
+		['Net income', 'Taxes', 'Income after deductions like an RRSP deposit. It’s line 23600', 'Most benefits are worked out from it.'],
+		['Notice of objection', 'Taxes', 'A formal way to say the CRA’s wrong', 'You usually have 90 days, or a year from when the return was due, whichever’s later.'],
+		['Spousal RRSP', 'Accounts', 'An RRSP you put money in, and your spouse owns', 'You get the deduction now. They pay the tax later.'],
+		['Pension income splitting', 'Taxes', 'Moving up to half of a pension onto your spouse’s return', 'It’s only on paper. No money has to move.'],
+		['Disability tax credit', 'Taxes', 'A credit for people with a severe, long-lasting impairment', 'It opens the door to the RDSP and other help, so it’s worth having even if you owe no tax.'],
+		['Volatility', 'Investing', 'How much something’s value jumps around', 'It isn’t the same as losing money, unless you have to sell.'],
+		['Dollar-cost averaging', 'Investing', 'Putting money in a little at a time, on a schedule', 'It’s what everyone with a payday deposit already does.'],
+		['Yield', 'Investing', 'What an investment pays each year, as a share of its price', 'When a bond’s price falls, its yield goes up.'],
+		['Fund Facts', 'Investing', 'A short sheet every fund has to give you before you buy', 'Fees, risk and what it holds, in a few pages. ETFs have one too.'],
+		['Stock option', 'Investing', 'The right to buy shares at a set price', 'A common part of pay at exploration companies. It’s worth nothing if the price stays below that.'],
+		['Interest rate differential', 'Homes', 'A mortgage penalty based on how far rates have fallen', 'IRD for short. It’s how a penalty gets to five figures.'],
+		['Portable mortgage', 'Homes', 'One you can take with you to the next house', 'It can save you the penalty. There’s a deadline, often 30 to 120 days.'],
+		['Condition', 'Homes', 'Something that has to happen before an offer’s final', 'Financing and an inspection are the usual two.'],
+		['Property assessment', 'Homes', 'The value your city taxes a home on', 'It isn’t the same as what it would sell for. You can appeal it.'],
+		['Deductible', 'Insurance', 'The part of a claim you pay yourself', 'A higher one makes the policy cheaper.'],
+		['Premium', 'Insurance', 'What you pay for insurance', 'Paying by the year is often cheaper than by the month.'],
+		['Liability cover', 'Insurance', 'Insurance for harm you cause to someone else', 'It’s the part that can save your house.'],
+		['Replacement cost', 'Insurance', 'A claim that pays for a new one', 'The other kind, actual cash value, takes off for age.'],
+		['Own occupation', 'Insurance', 'Disability cover that pays if you can’t do your own job', 'Many plans switch to “any occupation” after two years.'],
+		['Elimination period', 'Insurance', 'The wait before disability insurance starts to pay', 'Often 90 or 120 days. It’s what an emergency fund’s for.'],
+		['Exclusion', 'Insurance', 'Something a policy won’t pay for', 'Read this page before any other.'],
+		['Commuted value', 'Work and later', 'What a promised pension is worth as one lump sum today', 'It goes up when interest rates fall.'],
+		['Bridge benefit', 'Work and later', 'Extra pension paid until 65, when CPP’s expected to take over', 'Your pension drops when it ends. That’s planned.'],
+		['Annuity', 'Work and later', 'Income for life, bought with a lump sum', 'You can’t outlive it, and you can’t get the lump sum back.'],
+		['Deemed disposition', 'Work and later', 'Being taxed as if you’d sold everything the day you died', 'It’s how Canada taxes estates. There’s no inheritance tax as such.'],
+		['Clearance certificate', 'Work and later', 'The CRA’s okay to pay out an estate', 'Without one, an executor can owe the tax personally.'],
 	].map(([name, group, means, note]) => ({ id: name.toLowerCase().replace(/[^a-z]+/g, '-'), name, group, means, note }));
 	const find = (list, id) => list.find(one => one.id === id);
-	return { YEAR, CHECKED, TAX, ROOM, HOME, WORK, PENSION, RATES, SAFE, QUICK, KIDS, FRAUD, PROBATE, SPOUSE, DEBTS, LOANS, COVERS, DATES, TERMS, find };
+	return { YEAR, CHECKED, TAX, ROOM, HOME, WORK, PENSION, RATES, SAFE, QUICK, KIDS, FRAUD, PROBATE, SPOUSE, DEBTS, LEAVE, RRIF, RENTING, PLATES, ABLE, CREDITS, NOTICE, LOANS, COVERS, DATES, TERMS, find };
 })();

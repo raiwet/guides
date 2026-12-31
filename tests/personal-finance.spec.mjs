@@ -3,9 +3,9 @@ import { test, expect } from './.site/tests/kit/common.mjs';
 import { load, guideTests, tool, type, pick } from './.site/tests/kit/guide.mjs';
 
 const DOCS = '../docs/personal-finance';
-const made = await load(['../../../assets/js/dollars', '../../../assets/js/taxes', 'rules', 'sums', 'figures', 'practice', 'explorers', 'lessons'], 'Dollars, Taxes, Rules, Sums, Figures, Practice, Explorers, Lessons', DOCS), { Rules, Sums, Taxes } = made;
-const TOOLS = ['pay', 'budget', 'grow', 'debt', 'debts', 'mortgage', 'home', 'shelter', 'room', 'fees', 'cpp', 'last', 'terms'];
-guideTests({ name: 'Personal Finance Guide', docs: DOCS, made, tools: TOOLS, examples: TOOLS.filter(name => name !== 'terms') });
+const made = await load(['../../../assets/js/dollars', '../../../assets/js/taxes', 'rules', 'sums', 'facts', 'figures', 'questions', 'practice', 'explorers', 'lessons'], 'Dollars, Taxes, Rules, Sums, Facts, Figures, Practice, Explorers, Lessons', DOCS), { Rules, Sums, Facts, Taxes, Lessons, Practice, Explorers } = made;
+const TOOLS = ['pay', 'offer', 'budget', 'worth', 'grow', 'debt', 'debts', 'lease', 'mortgage', 'home', 'penalty', 'rental', 'shelter', 'room', 'fees', 'options', 'life', 'ei', 'severance', 'early', 'cpp', 'last', 'rrif', 'cases', 'terms'];
+guideTests({ name: 'Personal Finance Guide', docs: DOCS, made, tools: TOOLS, examples: TOOLS.filter(name => !['cases', 'terms'].includes(name)) });
 
 // When the rates change each January, these change with them
 test('take-home pay, by hand', () => {
@@ -74,4 +74,74 @@ test('the tools answer', async ({ page }) => {
 	await tool(page, 'room'); await type(page, { 'room-year': '1990', 'room-put': '20000', 'room-out': '5000' }); await expect(answer).toContainText('$101,500 of room'); await type(page, { 'room-put': '200000' }); await expect(answer).toContainText('Over by');
 	await tool(page, 'cpp'); await type(page, { 'cpp-full': '1000', 'cpp-until': '90' }); await expect(answer).toContainText('ahead after 73'); await expect(answer).toContainText('$640');
 	await tool(page, 'last'); await type(page, { 'last-spend': '30000', 'last-have': '300000', 'last-rate': '0' }); await expect(answer).toContainText('About 10 years'); await type(page, { 'last-pension': '40000' }); await expect(answer).toContainText('pensions cover it');
+});
+
+test('jobs, uneven pay, rates and cars, by hand', () => {
+	// $90,000, 5% matched and $3,000 of benefits: $97,500, over 40 × 47 hours
+	const job = Sums.offer({ pay: 90000, match: 5, benefits: 3000 }); expect(job.total).toBeCloseTo(97500, 6); expect(job.hour).toBeCloseTo(97500 / 1880, 9);
+	expect(Sums.smooth({ good: 10000, slow: 1000, many: 4 })).toEqual({ even: 7000, buffer: 24000 }); expect(Sums.effective(12, 12)).toBeCloseTo(12.6825, 4); expect(Sums.effective(21, 1)).toBeCloseTo(21, 9); expect(Sums.effective(5, 2)).toBeCloseTo(5.0625, 9);
+	// With no interest, a lease is just the drop in value
+	expect(Sums.leasing({ price: 40000, left: 22000, rate: 0, months: 36 }).lease).toBeCloseTo(500, 9); const car = Sums.leasing({ price: 45000, left: 25000, rate: 6.5, months: 48 }), step = 0.065 / 12; let owe = 45000; for (let i = 0; i < 48; i++) owe = owe * (1 + step) - car.lease; expect(owe).toBeCloseTo(25000, 4);
+	let loan = 45000; for (let i = 0; i < 48; i++) loan = loan * (1 + step) - car.loan; expect(car.after).toBeCloseTo(loan, 4);
+	const swap = Sums.swap({ owe: 12000, from: 21, to: 10, each: 450 }); expect(swap.saves).toBeCloseTo(swap.old.interest - swap.now.interest, 6); expect(swap.saves).toBeGreaterThan(0); expect(Sums.swap({ owe: 30000, from: 21, to: 10, each: 300 }).old).toBe(null);
+});
+
+test('gifts, splitting a pension, options and the last return', () => {
+	// The first $200 at 14% + 10.5%, and the rest at 29% + 14.5%
+	expect(Sums.gift(200)).toBeCloseTo(49, 9); expect(Sums.gift(1000)).toBeCloseTo(49 + 800 * 0.435, 9); expect(Sums.gift(100)).toBeCloseTo(24.5, 9);
+	const two = Sums.split({ mine: 90000, pension: 60000, theirs: 15000 }); expect(two.moved).toBeLessThanOrEqual(30000); expect(two.saves).toBeGreaterThan(1000); expect(Sums.split({ mine: 50000, pension: 30000, theirs: 50000 }).saves).toBeCloseTo(0, 6);
+	// $20,000 of gain, half of it taxed at 33%
+	const some = Sums.options({ pay: 90000, many: 20000, strike: 0.5, price: 1.5 }); expect(some.gain).toBeCloseTo(20000, 6); expect(some.tax).toBeCloseTo(3300, 4); expect(some.cost).toBe(10000); expect(Sums.options({ pay: 90000, many: 20000, strike: 2, price: 1 }).gain).toBe(0);
+	expect(Sums.final({ income: 50000 })).toBeCloseTo(0, 9); expect(Sums.final({ income: 50000, gain: 100000 })).toBeCloseTo(Sums.final({ income: 50000, rrsp: 50000 }), 6); expect(Sums.final({ income: 50000, rrsp: 300000 }) / 300000).toBeGreaterThan(0.38);
+});
+
+test('bonds, swings and going in slowly', () => {
+	expect(Sums.bond({ coupon: 4, rate: 4, years: 12 })).toBeCloseTo(100, 9); expect(Sums.bond({ coupon: 3, rate: 5, years: 20 })).toBeCloseTo(75.0756, 3); expect(Sums.bond({ coupon: 5, rate: 0, years: 2 })).toBe(110);
+	expect(Sums.drip({ have: 12000, change: 0 })).toEqual({ once: 12000, slowly: 12000 }); const up = Sums.drip({ have: 12000, change: 20 }), down = Sums.drip({ have: 12000, change: -20 }); expect(up.once).toBeCloseTo(14400, 9); expect(up.slowly).toBeLessThan(up.once); expect(down.slowly).toBeGreaterThan(down.once);
+	// The same 20 returns, in both orders: alike with nothing coming out, and far apart with it
+	const back = [...Sums.RETURNS].reverse(), [a, b] = [Sums.RETURNS, back].map(list => Sums.run({ have: 1000, spend: 0, list }).at(-1)); expect(a).toBeCloseTo(b, 6); expect(Sums.run({ have: 600000, spend: 35000, list: Sums.RETURNS }).at(-1)).toBeLessThan(Sums.run({ have: 600000, spend: 35000, list: back }).at(-1) / 3);
+});
+
+test('leaving a mortgage, renting it out, and selling', () => {
+	const one = Sums.penalty({ owe: 300000, rate: 5.5, now: 4, months: 24 }); expect(one.three).toBeCloseTo(4125, 9); expect(one.gap).toBeCloseTo(9000, 9); expect(one.pays).toBeCloseTo(9000, 9); expect(Sums.penalty({ owe: 300000, rate: 5.5, now: 4, months: 24, fixed: false }).pays).toBeCloseTo(4125, 9); expect(Sums.penalty({ owe: 300000, rate: 4, now: 5, months: 24 }).pays).toBeCloseTo(3000, 9);
+	const home = Sums.rental({ price: 300000, down: 60000, rate: 5, month: 2000, costs: 8000 }), loan = Sums.mortgage({ owe: 240000, rate: 5, years: 25 }); expect(home.into).toBeCloseTo(22800, 9); expect(home.paid).toBeCloseTo(loan.base * 12, 6); expect(home.paid - home.interest).toBeCloseTo(240000 - loan.list[1].left, 6); expect(home.left).toBeCloseTo(22800 - 8000 - home.paid, 6);
+	expect(Sums.sold({ price: 400000, owe: 250000, share: 4 }).left).toBeCloseTo(400000 - 250000 - 16000 - 800 - 1500, 6); expect(Sums.cover({ debts: 200000, gap: 30000, years: 10, kids: 40000, have: 100000 })).toEqual({ need: 560000, short: 460000 });
+});
+
+// EI's weekly amounts are the published ones for 2027, and change each January
+test('EI, severance, leave and CPP', () => {
+	expect(Math.round(Sums.eiPay(100000))).toBe(749); expect(Math.round(Sums.eiPay(100000, 0.33))).toBe(449); expect(Sums.eiPay(52000)).toBeCloseTo(550, 9); expect(Sums.eiBack(98500, 14000)).toBeCloseTo(3000, 9); expect(Sums.eiBack(150000, 14000)).toBeCloseTo(4200, 9); expect(Sums.eiBack(80000, 14000)).toBe(0); expect(Rules.LEAVE.back).toBeCloseTo(Taxes.TAX.ei.top * 1.25, 6);
+	expect([0.1, 0.5, 1, 1.5, 3, 4, 5, 9, 10, 12].map(Sums.notice)).toEqual([0, 1, 1, 2, 2, 4, 4, 6, 6, 8]); const lump = Sums.severed({ pay: 80000, lump: 40000 }); expect(lump.held).toBe(12000); expect(lump.tax).toBeCloseTo(13200, 0); expect(Sums.severed({ pay: 80000, lump: 5000 }).held).toBe(500);
+	const baby = Sums.leave(52000); expect(baby.standard).toBeCloseTo(550 * 50, 6); expect(baby.extended).toBeCloseTo(550 * 15 + 330 * 61, 6); expect(Sums.earned({ years: 39, share: 100 })).toBe(Rules.PENSION.cpp.most); expect(Sums.earned({ years: 45, share: 50 })).toBe(Rules.PENSION.cpp.most / 2);
+});
+
+test('retiring early, and the RRIF table', () => {
+	// Saving half: the goal's 25 × 0.5, and it grows by 5% a year
+	const long = Sums.free({ save: 50, rate: 5 }); expect(0.5 * (1.05 ** long - 1) / 0.05).toBeCloseTo(12.5, 6); expect(Sums.free({ save: 20, rate: 0 })).toBeCloseTo(100, 9); expect(Sums.free({ save: 50, rate: 5, start: 20 })).toBe(0);
+	expect(Sums.rrifShare(65)).toBeCloseTo(4, 9); expect(Sums.rrifShare(70)).toBeCloseTo(5, 9); expect([71, 80, 90, 94, 95, 99].map(Sums.rrifShare)).toEqual([5.28, 6.82, 11.92, 18.79, 20, 20]); for (let age = 65; age < 96; age++) expect(Sums.rrifShare(age + 1), String(age)).toBeGreaterThanOrEqual(Sums.rrifShare(age));
+	const [first, next] = Sums.rrif({ have: 100000, age: 72, rate: 5 }); expect(first.out).toBeCloseTo(5400, 6); expect(next.have).toBeCloseTo(94600 * 1.05, 6);
+});
+
+test('every lesson has practice, and every set and case is used', () => {
+	const used = JSON.stringify(Lessons.LIST.map(({ parts }) => parts.map(({ explore }) => explore))); expect(Lessons.LIST.length).toBe(92);
+	for (const { id, practice } of Lessons.LIST) expect(practice.length, id).toBeGreaterThan(0); for (const id of Object.keys(Explorers)) expect(used, id).toContain(`"${id}"`);
+	for (const { items } of Object.values(Facts.SETS)) for (const [name, words, steps] of items) expect([name, words, steps.length].every(Boolean) && steps.length === 3, name).toBe(true);
+	for (const { name } of Practice.KINDS) expect(name.length, name).toBeLessThanOrEqual(25); expect(new Set(Practice.KINDS.map(({ name }) => name)).size).toBe(Practice.KINDS.length); expect(new Set(Practice.KINDS.map(({ id }) => id)).size).toBe(Practice.KINDS.length);
+	const titles = Lessons.LIST.map(({ title }) => title), told = JSON.stringify(Lessons.LIST); for (const [, name] of told.matchAll(/(?:See|lesson) “([^”]+)”/g)) expect(titles).toContain(name);
+	expect(new Set(Rules.TERMS.map(({ id }) => id)).size).toBe(Rules.TERMS.length);
+});
+
+test('the newer tools answer', async ({ page }) => {
+	const answer = page.locator('#tool-answer'); await page.goto('./');
+	await tool(page, 'worth'); await type(page, { 'worth-cash': '5,000', 'worth-loans': '$12,000' }); await expect(answer).toContainText('−$7,000'); await expect(answer).toContainText('Below zero is common');
+	await tool(page, 'offer'); await type(page, { 'offer-pay1': '92000', 'offer-pay2': '88000', 'offer-match2': '7' }); await expect(answer).toContainText('The second, by $2,160');
+	await tool(page, 'lease'); await type(page, { 'lease-price': '20000', 'lease-left': '25000' }); await expect(answer).toContainText('worth less at the end');
+	await tool(page, 'penalty'); await type(page, { 'penalty-owe': '300000', 'penalty-rate': '5.5', 'penalty-months': '24', 'penalty-now': '4', 'penalty-new': '4' }); await expect(answer).toContainText('$9,000'); await pick(page, 'penalty-kind', 'variable'); await expect(answer).toContainText('About $4,125'); await expect(answer).toContainText('$4,875 more than the penalty');
+	await tool(page, 'life'); await type(page, { 'life-debts': '200000', 'life-gap': '30000', 'life-years': '10', 'life-have': '100000' }); await expect(answer).toContainText('About $425,000');
+	await tool(page, 'ei'); await type(page, { 'ei-pay': '52000', 'ei-weeks': '10' }); await expect(answer).toContainText('$550 a week'); await type(page, { 'ei-other': '120000' }); await expect(answer).toContainText('30¢ of each dollar');
+	await tool(page, 'severance'); await type(page, { 'severance-years': '8', 'severance-pay': '52000', 'severance-lump': '4000' }); await expect(answer).toContainText('At least 6 weeks: $6,000'); await expect(answer).toContainText('below it');
+	await tool(page, 'options'); await type(page, { 'options-many': '1000', 'options-strike': '2', 'options-price': '1' }); await expect(answer).toContainText('Worth nothing today');
+	await tool(page, 'early'); await type(page, { 'early-pay': '60000', 'early-spend': '60000' }); await expect(answer).toContainText('Not at this rate'); await type(page, { 'early-spend': '30000', 'early-rate': '5' }); await expect(answer).toContainText('About 17 years');
+	await tool(page, 'rrif'); await type(page, { 'rrif-have': '100000', 'rrif-age': '72' }); await expect(answer).toContainText('$5,400 this year'); await type(page, { 'rrif-age': '100' }); await expect(answer).toContainText('$20,000 this year');
+	await tool(page, 'cases'); await type(page, { 'cases-find': 'crypto' }); await expect(answer).toContainText('Quadriga'); await type(page, { 'cases-find': 'zzz' }); await expect(answer).toContainText('Nothing here');
 });

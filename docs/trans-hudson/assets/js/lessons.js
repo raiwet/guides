@@ -333,7 +333,5 @@ const Lessons = (function () {
 		] },
 	];
 	const LIST = PARTS.flatMap(({ lessons }) => lessons);
-	// The right answer is written first above. This moves it, so it isn't always first on the page
-	LIST.forEach(({ check }, i) => { const [right, ...others] = check.choices; others.splice([1, 2, 0, 2, 1, 0, 1][i % 7], 0, right); check.choices = others; });
 	return { PARTS, LIST, find: id => LIST.find(lesson => lesson.id === id) };
 })();

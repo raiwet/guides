@@ -2,10 +2,10 @@
 //   id, title, about     about is the line under its name in the list
 //   parts                what's in it, top to bottom: { text }, { heading }, { list } or
 //                        { explore, start }: something to play with, from explorers.js
-//   check                a question at the end: ask, and choices as [text, isRight, why]
+//   check                a question at the end: ask, and choices as [text, isRight, why], the right one first (learn.js moves it)
 //   practice, tool       the kinds of problem, and the tool, that go with it
 const Lessons = (function () {
-	const { YEAR, TAX, ROOM, HOME, WORK, PENSION, RATES, SAFE, QUICK, KIDS, FRAUD, PROBATE, DEBTS } = Rules, dollars = value => `$${value.toLocaleString('en-CA')}`, percent = value => `${Number((value * 100).toPrecision(4))}%`;
+	const { YEAR, TAX, ROOM, HOME, WORK, PENSION, RATES, SAFE, QUICK, KIDS, FRAUD, PROBATE, DEBTS, LEAVE, RENTING, PLATES, ABLE, CREDITS } = Rules, dollars = value => `$${value.toLocaleString('en-CA')}`, percent = value => `${Number((value * 100).toPrecision(4))}%`;
 	const PARTS = [
 		{ title: 'Income and budgeting', lessons: [
 			{ id: 'pay', title: 'Reading your pay stub', about: 'Why $80,000 doesn’t feel like $80,000', parts: [
@@ -15,33 +15,61 @@ const Lessons = (function () {
 				{ text: 'Your stub may also show a <b>pension</b>, <b>union dues</b> or <b>benefits</b>. They come off too, and you get something for each.' },
 				{ text: 'CPP and EI stop once you’ve paid the most for the year. If your pay goes up a little in the fall, that’s why. It drops back in January.' },
 			], check: { ask: 'You’re comparing two job offers. Which number matters most for paying the rent?', choices: [['Net pay', true, 'It’s what you can spend. Then look at the pension and benefits, which are worth real money too.'], ['Gross pay', false, 'You never see all of it.'], ['The hourly rate', false, 'It’s a start, but the hours and what comes off matter too.']] }, practice: ['terms', 'pay'], tool: 'pay' },
-			{ id: 'budget', title: 'A budget you’ll really use', about: 'Look first, then decide', parts: [
+			{ id: 'offer', title: 'Comparing job offers', about: 'The salary is only part of it', parts: [
+				{ text: 'Two offers can have the same salary and be worth very different amounts. Add up the rest before you choose. It’s called <b>total compensation</b>.' },
+				{ explore: 'offer', start: { pay: 90000, match: 5, benefits: 3000, hours: 40 } },
+				{ list: ['<b>Pension or RRSP match:</b> 7% matched is a 7% raise that isn’t in the salary', '<b>Benefits:</b> $2,000 to $6,000 a year, more with a family', '<b>Time:</b> vacation, unpaid overtime, travel, and days away from home', '<b>Bonus:</b> ask what was really paid in each of the last three years', '<b>Costs:</b> parking, a second vehicle, moving'] },
+				{ heading: 'Asking for more' },
+				{ text: 'The best time’s <b>after they’ve offered and before you’ve said yes</b>. Name a number and one reason. If the salary’s fixed, ask about vacation, a signing bonus, dues or a start date. A polite question very rarely loses an offer.' },
+				{ text: 'If one’s a contract and the other’s a job, a day rate has to cover your own pension, benefits and slow weeks. The <a href="/guides/small-business/">Small Business Guide</a> works that out.' },
+			], check: { ask: 'Job A pays $92,000 with no pension. Job B pays $88,000, and matches 7%. Everything else is the same. Which pays more?', choices: [['Job B', true, '7% of $88,000 is $6,160, so it’s worth about $94,000.'], ['Job A', false, 'Its salary’s higher, and that’s all it has.'], ['They’re the same', false, 'B is ahead by about $2,000 a year.']] }, practice: ['offer'], tool: 'offer' },
+			{ id: 'budget', title: 'Building a budget', about: 'Look first, then decide', parts: [
 				{ text: 'A budget isn’t a diet. It’s deciding where money goes <b>before</b> it’s gone.' },
 				{ list: ['<b>Look back.</b> Open your bank’s app, and add up the last two months. Don’t judge it. Just look', '<b>Sort it into three:</b> must pay, want, and saving', '<b>Change one thing.</b> Start with a bill you pay every month. You fix it once, and it stays fixed', '<b>Move savings out on payday</b>, by itself. What’s left is yours to spend without guilt'] },
 				{ explore: 'budget', start: { pay: 4800, fixed: 3200, fun: 1100 } },
 				{ text: 'You may hear <b>50/30/20</b>: half for needs, 30% for wants, 20% for saving. It’s a handy check, and not a law. When rent is high, needs can be 65% through no fault of yours.' },
 				{ text: 'If your pay jumps around, budget on a <b>normal low month</b>. Let the good months fill a buffer for the slow ones.' },
 			], check: { ask: 'You’ve tried three budgeting apps, and quit each one. What’s most likely to work?', choices: [['Savings that move out by themselves on payday', true, 'It takes no willpower and no tracking.'], ['A fourth app, with more categories', false, 'If tracking’s the part you hate, more of it won’t help.'], ['Giving up on saving', false, 'You don’t need to track every coffee to save.']] }, practice: ['budget'], tool: 'budget' },
-			{ id: 'yearly', title: 'Bills that shouldn’t surprise you', about: 'Winter tires aren’t an emergency', parts: [
+			{ id: 'yearly', title: 'Irregular bills and sinking funds', about: 'Winter tires aren’t an emergency', parts: [
 				{ text: 'Budgets break on things that don’t come every month: plates, property tax, tires, the dentist, December. You know they’re coming. You just don’t know the day.' },
 				{ list: ['<b>List them.</b> Look through a whole year of statements', '<b>Add them up</b>, and divide by 12', '<b>Move that much</b> each month into a separate savings account', 'When one shows up, pay it <b>from there</b>'] },
 				{ text: 'It’s sometimes called a <b>sinking fund</b>. $3,600 a year of these is $300 a month. If that’s not in your budget, your budget’s off by $300 a month.' },
 			], check: { ask: 'Your car needs $900 of tires every four years. What belongs in your monthly budget?', choices: [['About $19', true, '$900 over 48 months.'], ['Nothing until it happens', false, 'Then it’s $900, all at once.'], ['$225', false, 'That’s for each year. Divide it by 12 as well.']] }, practice: ['yearly'] },
-			{ id: 'worth', title: 'What are you worth?', about: 'One number, once a year', parts: [
+			{ id: 'uneven', title: 'Budgeting on uneven income', about: 'Contracts, seasons and commissions', parts: [
+				{ text: 'If you’re paid by the job or the season, the trouble isn’t how much you make. It’s <b>when</b>. The fix is to turn uneven income into an even pay.' },
+				{ explore: 'uneven', start: { good: 11000, slow: 2000, many: 4 } },
+				{ list: ['<b>1.</b> Everything you earn lands in a <b>holding account</b>', '<b>2.</b> Move the <b>tax</b> out first. If nobody holds it back for you, about a quarter to a third', '<b>3.</b> Pay yourself the <b>same amount</b> every month', '<b>4.</b> Leave the rest there for the slow months'] },
+				{ text: 'Set your pay from a <b>poor year</b>, not your best. Raise it once the buffer’s full, and not when one good month comes in.' },
+				{ text: 'Keep big fixed payments small. A truck loan that’s easy in February is still due in breakup.' },
+			], check: { ask: 'You bill $18,000 in one month, after two slow ones. What’s the steady thing to do?', choices: [['Set aside the tax, pay yourself the usual, and leave the rest', true, 'That’s what pays you in the next slow month.'], ['Catch up on everything you put off', false, 'Some of it, maybe. But a third of it isn’t yours, and the next slow month is coming.'], ['Put it all on the mortgage', false, 'Then you can’t get at it when work stops.']] }, practice: ['uneven'], tool: 'budget' },
+			{ id: 'costs', title: 'Lowering fixed costs', about: 'An afternoon that pays all year', parts: [
+				{ text: 'Cutting a habit takes willpower every day. Cutting a <b>bill</b> takes one phone call. So start with the ones that repeat.' },
+				{ explore: 'costs', start: { cut: 120, long: 10, rate: 5 } },
+				{ list: ['<b>Phone and internet:</b> look up what new customers pay, then ask for it. Ask for the “loyalty” or “retention” team', '<b>Insurance:</b> get three quotes, through a broker. Raise the deductible if you can cover it', '<b>Subscriptions:</b> go through one bank statement with a pen', '<b>Bank fees:</b> move to a free account', '<b>Groceries:</b> compare the price for each 100 g. It’s on the shelf tag. Then waste less: a good part of what people buy is thrown out'] },
+				{ text: 'Then <b>move the savings out the same day</b>. If you don’t, they turn into something else, and you’ll never know what.' },
+			], check: { ask: 'You cut your phone bill by $40 a month. A year later you have nothing to show for it. What happened?', choices: [['You never moved the $40 anywhere', true, 'It got spent a few dollars at a time. Send it to savings on the day the bill drops.'], ['$40 is too small to matter', false, 'It’s $480 a year, after tax.'], ['The phone company took it back', false, 'Check your bill. But most likely it was just spent.']] }, practice: ['costs'], tool: 'budget' },
+			{ id: 'habits', title: 'Behavioural biases', about: 'Why we don’t do what we know', parts: [
+				{ text: 'Most money mistakes aren’t about math. They come from <b>biases</b>: shortcuts that every mind takes. You can’t switch them off, but you can set things up so they don’t matter.' },
+				{ explore: 'set_habits', start: { which: 'Present bias' } },
+				{ text: 'The strongest fix is to <b>decide once, ahead of time</b>, and let it happen by itself. Here it is, tested on real workers:' },
+				{ explore: 'case_habits', start: { which: 'Save More Tomorrow' } },
+				{ list: ['For anything over $100, <b>wait two days</b>', 'Take your card out of the websites you shop on', 'Write down your rule for a market crash <b>now</b>, while it’s calm'] },
+			], check: { ask: 'You won’t sell a share that’s down 60%, “because then I’d lose money”. Which bias is that?', choices: [['Loss aversion', true, 'You’ve already lost it. The question’s whether you’d buy it today.'], ['Anchoring', false, 'Close: the price you paid is stuck in your head. But it’s the pain of losing that stops you.'], ['Present bias', false, 'That’s about now against later.']] }, practice: ['habits'] },
+			{ id: 'worth', title: 'Net worth', about: 'One number, once a year', parts: [
 				{ text: 'Add up what you <b>own</b>. Take off what you <b>owe</b>. That’s your <b>net worth</b>.' },
 				{ list: ['<b>Own:</b> savings, investments, pension, your home, your car at what it’d really sell for', '<b>Owe:</b> mortgage, car loan, student loan, cards'] },
 				{ text: 'After school it’s often <b>below zero</b>. That’s normal. What counts is which way it’s moving.' },
 				{ text: 'Pay isn’t the same thing. Someone earning $150,000 and spending $155,000 is getting poorer. Someone on $55,000 who saves $5,000 isn’t.' },
 				{ text: 'Work it out <b>once a year</b>, on the same day. More often than that just shows you the stock market’s mood.' },
 			], check: { ask: 'You pay $1,000 off your credit card from savings. What happens to your net worth?', choices: [['Nothing, today', true, 'You own $1,000 less, and owe $1,000 less. But you’ve stopped paying 21% on it.'], ['It drops by $1,000', false, 'What you owe dropped as well.'], ['It rises by $1,000', false, 'The money came from somewhere you own.']] }, practice: ['worth'] },
-			{ id: 'order', title: 'What to do first', about: 'A sensible order, when everything seems urgent', parts: [
+			{ id: 'order', title: 'Financial priorities', about: 'A sensible order, when everything seems urgent', parts: [
 				{ text: 'You can’t do everything at once. Most planners would put it in about this order:' },
 				{ list: ['<b>1. Keep the lights on.</b> Pay what has to be paid', '<b>2. Put away $1,000 or so</b>, for small emergencies', '<b>3. Take the match</b>, if your employer adds to a pension or RRSP. It doubles your money on day one', '<b>4. Clear the expensive debt:</b> anything over about 8%', '<b>5. Fill the emergency fund:</b> three to six months', '<b>6. Save and invest</b> for the things you want, in a TFSA, FHSA or RRSP', '<b>7. Then extra on the mortgage</b>, or whatever you’d like'] },
 				{ text: 'It isn’t a rule. A shaky job can move the emergency fund up. But if you’re paying 21% on a card, almost nothing you could invest in will beat paying it off.' },
 			], check: { ask: 'You’re paying 21% on a card, and putting $200 a month into a TFSA. What would most planners say?', choices: [['Send the $200 to the card until it’s gone', true, 'It’s like earning 21%, with no risk and no tax.'], ['Keep going. Saving’s a good habit', false, 'It is. This is saving, too: it’s just a better place for it.'], ['Stop both', false, 'The card won’t go away.']] }, practice: ['order'] },
 		] },
-		{ title: 'Saving', lessons: [
-			{ id: 'rainy', title: 'Money for a bad day', about: 'How much, and where to keep it', parts: [
+		{ title: 'Saving and banking', lessons: [
+			{ id: 'rainy', title: 'Emergency funds', about: 'How much, and where to keep it', parts: [
 				{ text: 'An <b>emergency fund</b> is what stops a bad week from turning into a bad year. It’s for a lost job, a dead furnace, or a flight to a sick parent.' },
 				{ explore: 'rainy', start: { need: 3000, have: 4000, each: 300 } },
 				{ list: ['<b>Three months</b> of must-pay bills, if you have steady work or two earners', '<b>Six or more</b>, if you’re self-employed, work in something that booms and busts, or you’re the only one earning'] },
@@ -52,23 +80,46 @@ const Lessons = (function () {
 				{ heading: 'What if it fails?' },
 				{ list: [`<b>Banks:</b> CDIC covers <b>${dollars(SAFE.cdic)}</b> in each category at each bank. A TFSA, an RRSP and an ordinary account are separate categories. In November 2026, Ottawa proposed raising it to $250,000`, '<b>Saskatchewan credit unions:</b> every dollar’s guaranteed, with no limit. A few have moved to federal law, and have CDIC instead', '<b>Not covered:</b> shares, funds and crypto. Nobody promises you won’t lose money on those'] },
 				{ text: `If a payment bounces, a bank can charge <b>$${SAFE.nsf} at most</b>, since March 2026. It used to be about $48.` },
+				{ heading: 'When it’s happened here' },
+				{ explore: 'case_bank', start: { which: 'Principal Group' } },
 			], check: { ask: 'You sold your house, and have $400,000 to park for two months. What’s the simplest way to have it all guaranteed?', choices: [['A Saskatchewan credit union', true, 'There’s no limit, if it’s one that’s under provincial law.'], ['One big bank', false, `CDIC covers ${dollars(SAFE.cdic)} of it.`], ['A share fund', false, 'It isn’t guaranteed at all.']] }, practice: ['bank'] },
-			{ id: 'grow', title: 'Interest on interest', about: 'Why time beats almost everything', parts: [
+			{ id: 'ways', title: 'Payment methods and protection', about: 'Which ones can be undone', parts: [
+				{ text: 'Before you choose how to pay, ask one thing: <b>if this goes wrong, can I get it back?</b>' },
+				{ explore: 'set_ways', start: { which: 'E-transfer' } },
+				{ text: 'That’s why scammers ask for e-transfers, wires, crypto and gift cards. None of them can be undone.' },
+				{ heading: 'Spending outside Canada' },
+				{ text: 'Most cards add <b>2.5%</b> to anything in another currency. A few don’t. If a shop abroad asks whether to charge you in Canadian dollars, <b>say no</b>: their rate’s worse than your card’s.' },
+			], check: { ask: 'You’re paying a $1,500 deposit to a company you’ve never used. Which is safest?', choices: [['Credit card', true, 'If they vanish, you can ask for a chargeback.'], ['E-transfer', false, 'Once it’s accepted, it’s gone.'], ['Cash, with a receipt', false, 'A receipt from a company that’s gone won’t help much.']] }, practice: ['ways'] },
+			{ id: 'grow', title: 'Compound interest', about: 'Why time beats almost everything', parts: [
 				{ text: 'You put in $1,000, and earn 5%. Now you have $1,050. Next year you earn 5% on <b>$1,050</b>. That’s <b>compound interest</b>, and it starts slowly.' },
 				{ explore: 'grow', start: { start: 0, each: 300, rate: 6, long: 30 } },
 				{ text: 'Drag the years. For the first ten, it’s nearly all your own money. By thirty, it’s mostly growth.' },
 				{ text: '<b>A shortcut:</b> divide 72 by the rate, to get the years it takes to double. At 6%, that’s 12 years.' },
 				{ text: 'Real investments don’t go up evenly. This is the long-run average, drawn as a smooth line.' },
 			], check: { ask: 'Ana saves $200 a month from 25 to 35, then stops. Ben saves $200 a month from 35 to 65. At 7%, who has more at 65?', choices: [['It’s close, though Ben put in three times as much', true, 'Ana’s ten years, with thirty more to grow, come out a little ahead of his thirty.'], ['Ben, by a mile', false, 'He put in $72,000 to her $24,000, and it barely shows.'], ['Neither has any', false, 'They both have a good pile.']] }, practice: ['grow', 'double'], tool: 'grow' },
-			{ id: 'real', title: 'What inflation takes', about: 'A dollar that sits still shrinks', parts: [
+			{ id: 'rates', title: 'Nominal and effective rates', about: 'Why 21% is really 23%', parts: [
+				{ text: 'The rate they quote is the <b>nominal</b> rate. If interest is added more than once a year, it earns interest too, so the real yearly cost is higher. That’s the <b>effective</b> rate.' },
+				{ explore: 'rates', start: { rate: 21, times: '365' } },
+				{ list: ['<b>Credit cards</b> add it daily', '<b>Fixed mortgages</b> in Canada: twice a year, by law', '<b>Savings accounts:</b> counted daily, paid monthly', '<b>GICs:</b> often once a year, so 3.5% really is 3.5%'] },
+				{ text: 'To compare two rates, turn both into effective ones first. For a loan, use the <b>APR</b>, since it adds in the fees too.' },
+			], check: { ask: 'Two loans both say 12%. One adds interest monthly, and the other once a year. Which costs more?', choices: [['The monthly one', true, 'It comes to 12.68% a year.'], ['The yearly one', false, 'It’s exactly 12%.'], ['They’re the same', false, 'Only the quoted rate is.']] }, practice: ['rates'] },
+			{ id: 'real', title: 'Inflation and real returns', about: 'A dollar that sits still shrinks', parts: [
 				{ text: `Prices creep up. The Bank of Canada aims for <b>2% a year</b>. At that speed, a dollar buys about a third less after 20 years.` },
 				{ explore: 'real', start: { have: 20000, up: 2.5, earn: 1, long: 15 } },
 				{ text: 'What matters is your <b>real return</b>: what you earned, less inflation. An account at 1% with inflation at 2.5% feels safe, and loses 1.5% a year.' },
 				{ text: 'So cash is right for <b>soon</b>, and wrong for <b>someday</b>. When you plan for years ahead, think in today’s dollars.' },
 			], check: { ask: 'Your savings earned 3%, and prices rose 3%. How much better off are you?', choices: [['Not at all', true, 'And if you paid tax on the interest, a little worse.'], ['3%', false, 'That’s before prices are counted.'], ['6%', false, 'They work against each other.']] }, practice: ['real'], tool: 'grow' },
+			{ id: 'gics', title: 'GICs and GIC ladders', about: 'Good rates, without locking it all up', parts: [
+				{ text: 'A longer GIC usually pays more, but it ties up your money. A <b>ladder</b> gets you most of both: split it up, and have one piece come due each year.' },
+				{ explore: 'gics', start: { have: 25000, year: 1 } },
+				{ text: 'You also never have to guess where rates are going. If they rise, a piece is about to renew. If they fall, most of your money’s still at the old rate.' },
+				{ heading: 'Kinds of GIC' },
+				{ explore: 'set_gics', start: { which: 'Non-redeemable' } },
+				{ list: ['Look past your own bank. Smaller ones and credit unions often pay half a percent more, with the same guarantee', '<b>Put the end date in your calendar.</b> Many renew by themselves at a poor rate, and you have about 10 days to stop it', 'Interest is taxed every year, even on a five-year GIC that hasn’t paid you yet. Inside a TFSA, it isn’t'] },
+			], check: { ask: 'You have a five-year ladder, and rates jump this year. What happens?', choices: [['The piece that comes due goes in at the new rate', true, 'And another next year. You catch up a fifth at a time.'], ['You lose money on the rest', false, 'They still pay what they promised.'], ['Nothing until all five are done', false, 'One comes due every year. That’s the idea.']] }, practice: ['gics'] },
 		] },
-		{ title: 'Debt', lessons: [
-			{ id: 'borrow', title: 'What borrowing costs', about: 'From 0% to 365%', parts: [
+		{ title: 'Borrowing and credit', lessons: [
+			{ id: 'borrow', title: 'Types of borrowing', about: 'From 0% to 365%', parts: [
 				{ text: 'Interest is rent on money. The riskier you look to a lender, the more rent they charge.' },
 				{ explore: 'borrow', start: { kind: 'card', owe: 3000 } },
 				{ text: `These are rough, for late 2026, when the big banks’ prime rate was ${RATES.prime}%. Compare loans by their <b>APR</b>, which counts the fees too.` },
@@ -82,34 +133,71 @@ const Lessons = (function () {
 				{ text: 'The <b>minimum payment</b> gets smaller as your balance does. That’s what makes it so slow. Pick a fixed amount, and keep paying it.' },
 				{ list: ['Set up <b>automatic payment of the full balance</b>', 'If you can’t, stop using that card until it’s clear. New purchases get charged interest right away', 'Ask for a <b>low-rate card</b>. Many banks have one at about 13%', 'Points are worth about 1 or 2%. They never make up for 21%'] },
 			], check: { ask: 'You owe $1,000, and pay $990 on time. What are you charged interest on?', choices: [['Usually everything you bought, from the day you bought it', true, 'The free days only count if you pay all of it.'], ['Only the $10', false, 'It seems fair. It’s not how most cards work.'], ['Nothing', false, 'It wasn’t paid in full.']] }, practice: ['card'], tool: 'debt' },
-			{ id: 'plan', title: 'Getting out of debt', about: 'Two good orders, and which costs less', parts: [
+			{ id: 'score', title: 'Credit scores and reports', about: 'What’s in it, and what isn’t', parts: [
+				{ text: 'It’s a number from <b>300 to 900</b> that guesses how likely you are to pay on time. Above about 660 is fine. Above 760, you’ll get the best rates.' },
+				{ list: ['<b>Paying on time:</b> about a third of it', '<b>How much of your limits you’re using:</b> nearly another third. Under 30% is good', '<b>How long</b> you’ve had credit', '<b>New applications</b>, and the mix of what you have'] },
+				{ text: '<b>Not in it:</b> your pay, your savings, your age, or whether you’ve looked at it yourself.' },
+				{ list: ['Get your <b>free reports</b> from Equifax and TransUnion once a year. Look for accounts that aren’t yours', 'Fix mistakes yourself, for free. Anyone who wants $500 to “repair” your credit is selling you nothing', 'You <b>don’t</b> need to carry a balance to build credit. That’s a myth, and it costs 21%'] },
+			], check: { ask: 'You’ve never borrowed a cent. What’s your score likely to be?', choices: [['Missing or thin: there’s nothing to go on', true, 'One card for one small bill, paid off by itself each month, starts to fix that.'], ['Perfect', false, 'They can’t tell careful from unknown.'], ['Terrible', false, 'It’s just empty.']] }, practice: ['score'] },
+			{ id: 'lines', title: 'Lines of credit and HELOCs', about: 'Cheap, handy, and easy to never pay back', parts: [
+				{ text: 'With a <b>line of credit</b>, you borrow what you want, up to a limit, and pay it back when you like. You only have to pay the interest. That’s what makes it dangerous.' },
+				{ explore: 'lines', start: { owe: 30000, rate: 6, long: 8 } },
+				{ text: 'A <b>HELOC</b> is one that’s backed by your home. The rate’s often prime plus half a percent. With your mortgage, you can borrow up to <b>80%</b> of the home’s value, and no more than 65% as the revolving kind.' },
+				{ list: ['The rate <b>moves</b> with prime', 'The bank can lower your limit, or ask for it all back', 'If you can’t pay, it’s the <b>house</b> that’s at stake'] },
+				{ text: '<b>A simple rule:</b> the day you use it, set up a fixed payment that clears it before whatever you bought wears out. A roof, maybe. A holiday, no.' },
+			], check: { ask: 'You move $20,000 of card debt to a HELOC. What have you traded?', choices: [['A high rate, for a claim on your home', true, 'It’s far cheaper. But a card company can’t easily take your house.'], ['Nothing. It’s simply better', false, 'It’s cheaper, and it’s now secured by your home.'], ['Your credit score', false, 'It may even go up.']] }, practice: ['lines'], tool: 'debt' },
+			{ id: 'student', title: 'Student loans', about: 'Two parts, with two sets of rules', parts: [
+				{ text: 'A government student loan here has two parts, and you make one payment for both. The <b>federal</b> part has had no interest since April 2023. The <b>Saskatchewan</b> part does: at prime, or at a fixed rate of prime plus 2.5%.' },
+				{ explore: 'student', start: { fed: 18000, local: 10000, long: 9 } },
+				{ list: ['Your first payment’s due in the <b>seventh month</b> after you finish. Interest on the provincial part is already adding up', 'Pay extra on the <b>provincial</b> part first', 'A <b>bank’s</b> student line of credit is an ordinary loan. None of this applies to it'] },
+				{ heading: 'If you can’t manage it' },
+				{ text: 'The <b>Repayment Assistance Plan</b> lowers your payment to no more than <b>10%</b> of family income, or to nothing if you don’t make much. You apply, and then apply again every six months. After enough years on it, what’s left is paid for you.' },
+			], check: { ask: 'You have $500 extra. Your federal loan’s $12,000, and the provincial one’s $6,000. Where does it go?', choices: [['The provincial part', true, 'It’s the only one charging interest.'], ['The federal part, since it’s bigger', false, 'It costs you nothing to keep.'], ['Half each', false, 'Half of it would save you no interest.']] }, practice: ['student'], tool: 'debt' },
+		] },
+		{ title: 'Cars', lessons: [
+			{ id: 'car', title: 'Car loans', about: 'Look at the price, not the payment', parts: [
+				{ text: 'Salespeople ask what monthly payment you want. It’s a trap: <b>any</b> car fits your payment, if the loan’s long enough.' },
+				{ explore: 'car', start: { price: 45000, rate: 7.5, long: 7 } },
+				{ text: 'A new car loses something like a fifth of its value in the first year. On a long loan, you owe more than it’s worth for years. If you trade it in then, what you still owe gets added to the next one.' },
+				{ list: ['Agree on the <b>price</b> first. Talk about payments after', 'Get a loan offer from your <b>bank or credit union</b> before you go', 'Two or three years old, with someone else’s first-year drop already paid, is often the sweet spot', 'Buying privately? Check for a <b>lien</b>: a loan the last owner didn’t finish. It follows the car', 'Count <b>all of it</b>: insurance, fuel, tires, repairs. One 2026 estimate put the average at about $1,370 a month in all'] },
+			], check: { ask: 'The payment’s too high, so the dealer drops it by $120 a month. What should you ask?', choices: [['How long is the loan now?', true, 'They’ve likely stretched it, and it costs you more in all.'], ['Where do I sign?', false, 'Not yet.'], ['Can I get it in blue?', false, 'Check the length first.']] }, practice: ['loan'], tool: 'debt' },
+			{ id: 'lease', title: 'Leasing or buying a car', about: 'What you’re really paying for', parts: [
+				{ text: 'When you <b>lease</b>, you pay for the part of the car you use up, plus interest on all of it. At the end you give it back, or buy it for the <b>residual value</b> set on day one.' },
+				{ explore: 'lease', start: { price: 45000, left: 55, rate: 6.5, long: 4 } },
+				{ list: ['<b>Kilometres:</b> often 16,000 to 24,000 a year. Beyond that, 10 to 20¢ each', '<b>Damage:</b> gravel chips and dents get billed at the end', '<b>Getting out early</b> can cost nearly all the payments that are left', '<b>Tax:</b> you pay GST and PST on each payment, and not on the whole price'] },
+				{ text: 'Leasing suits someone who’d always have a new car anyway, and drives little. <b>The cheapest car is one that’s paid off</b>, and driven for years after.' },
+				{ text: 'If the market price at the end is higher than the residual, buy it for the residual. You can sell it the same week.' },
+			], check: { ask: 'You drive 35,000 km a year, a lot of it on gravel. What’s the biggest problem with a lease?', choices: [['Charges for distance and wear', true, '15,000 km over, at 15¢, is $2,250 a year.'], ['The monthly payment', false, 'It would be lower than a loan’s.'], ['Finding insurance', false, 'You’d need good cover, but you can get it.']] }, practice: ['lease'], tool: 'lease' },
+		] },
+		{ title: 'Getting out of debt', lessons: [
+			{ id: 'plan', title: 'Debt repayment strategies', about: 'Two good orders, and which costs less', parts: [
 				{ text: 'Pay the <b>minimum on everything</b>. Then put every spare dollar on <b>one</b>. When it’s gone, roll its whole payment onto the next.' },
 				{ list: ['<b>Highest rate first</b> costs the least. Some call it the avalanche', '<b>Smallest first</b> gives you a win sooner. Some call it the snowball'] },
 				{ explore: 'plan', start: { order: 'rate', spend: 750 } },
 				{ text: 'The gap’s often smaller than you’d think. <b>The best one is the one you’ll finish.</b>' },
 				{ text: 'You can also swap expensive debt for cheaper, with a bank loan or a 0% offer. It helps a lot if the card <b>stays empty</b> afterward. If it doesn’t, you’ll owe both.' },
 			], check: { ask: 'You clear your first card. It was taking $250 a month. What now?', choices: [['Add the $250 to the next debt’s payment', true, 'You’re already used to living without it. Each one goes faster than the last.'], ['Enjoy the extra $250', false, 'Maybe one dinner. Then keep it rolling.'], ['Get a new card', false, 'Not yet.']] }, practice: ['plan'], tool: 'debts' },
-			{ id: 'score', title: 'Your credit score', about: 'What’s in it, and what isn’t', parts: [
-				{ text: 'It’s a number from <b>300 to 900</b> that guesses how likely you are to pay on time. Above about 660 is fine. Above 760, you’ll get the best rates.' },
-				{ list: ['<b>Paying on time:</b> about a third of it', '<b>How much of your limits you’re using:</b> nearly another third. Under 30% is good', '<b>How long</b> you’ve had credit', '<b>New applications</b>, and the mix of what you have'] },
-				{ text: '<b>Not in it:</b> your pay, your savings, your age, or whether you’ve looked at it yourself.' },
-				{ list: ['Get your <b>free reports</b> from Equifax and TransUnion once a year. Look for accounts that aren’t yours', 'Fix mistakes yourself, for free. Anyone who wants $500 to “repair” your credit is selling you nothing', 'You <b>don’t</b> need to carry a balance to build credit. That’s a myth, and it costs 21%'] },
-			], check: { ask: 'You’ve never borrowed a cent. What’s your score likely to be?', choices: [['Missing or thin: there’s nothing to go on', true, 'One card for one small bill, paid off by itself each month, starts to fix that.'], ['Perfect', false, 'They can’t tell careful from unknown.'], ['Terrible', false, 'It’s just empty.']] }, practice: ['score'] },
-			{ id: 'car', title: 'Cars', about: 'Look at the price, not the payment', parts: [
-				{ text: 'Salespeople ask what monthly payment you want. It’s a trap: <b>any</b> car fits your payment, if the loan’s long enough.' },
-				{ explore: 'car', start: { price: 45000, rate: 7.5, long: 7 } },
-				{ text: 'A new car loses something like a fifth of its value in the first year. On a long loan, you owe more than it’s worth for years. If you trade it in then, what you still owe gets added to the next one.' },
-				{ list: ['Agree on the <b>price</b> first. Talk about payments after', 'Get a loan offer from your <b>bank or credit union</b> before you go', 'Two or three years old, with someone else’s first-year drop already paid, is often the sweet spot', 'Count <b>all of it</b>: insurance, fuel, tires, repairs. One 2026 estimate put the average at about $1,370 a month in all'] },
-			], check: { ask: 'The payment’s too high, so the dealer drops it by $120 a month. What should you ask?', choices: [['How long is the loan now?', true, 'They’ve likely stretched it, and it costs you more in all.'], ['Where do I sign?', false, 'Not yet.'], ['Can I get it in blue?', false, 'Check the length first.']] }, practice: ['loan'], tool: 'debt' },
-			{ id: 'stuck', title: 'When you can’t pay', about: 'Help that’s free, and help that isn’t', parts: [
+			{ id: 'swap', title: 'Consolidating debt', about: 'When one loan beats four', parts: [
+				{ text: '<b>Consolidating</b> is taking one cheaper loan to pay off several dear ones. Done right, more of each payment goes to what you owe.' },
+				{ explore: 'swap', start: { owe: 12000, to: 10, fee: 0, each: 450 } },
+				{ list: ['<b>Keep paying what you paid before.</b> A lower payment over more years can cost more in all', '<b>Put the cards away.</b> Close one or two, and keep the oldest', 'On a <b>balance transfer</b>, divide what you owe by the months at 0%. If you can’t pay that much, look at the rate afterward', 'Watch for <b>insurance</b> added on without asking'] },
+				{ text: 'It does nothing about why the debt’s there. If spending’s above pay, fix that first, or in a year you’ll have the loan <b>and</b> full cards.' },
+			], check: { ask: 'A lender offers one $290 payment in place of four that come to $520. What do you need to ask?', choices: [['For how long, and what it costs in all', true, 'Lower payments usually mean more years.'], ['Nothing. It’s $230 less', false, 'Maybe for eight years.'], ['Whether you get to keep the cards', false, 'That’s the last thing you want.']] }, practice: ['swap'], tool: 'debt' },
+			{ id: 'stuck', title: 'Debt relief and insolvency', about: 'Help that’s free, and help that isn’t', parts: [
 				{ text: 'It happens to plenty of careful people. A job, a separation or an illness is enough. <b>The earlier you act, the more choices you have.</b>' },
 				{ list: ['<b>Pay in this order:</b> a roof, heat, food, and getting to work. Then the rest', '<b>Call before you miss one.</b> Ask for a lower rate, a skipped payment, or a longer loan', '<b>Non-profit credit counselling</b> is free or cheap. They can often get interest cut'] },
 				{ heading: 'If it’s past that' },
 				{ list: [`<b>Consumer proposal:</b> you pay back part of what you owe over up to five years, with no more interest, and keep what you own. It’s for debts up to ${dollars(DEBTS)}, not counting your mortgage`, '<b>Bankruptcy:</b> most debts are wiped out, and you may lose some of what you own. A first one often ends after nine months'] },
 				{ text: 'Only a <b>Licensed Insolvency Trustee</b> can do either one. The first talk is usually free, and stops you paying someone else to send you there. Once it’s filed, collectors have to stop calling.' },
 			], check: { ask: 'An ad says “the government program to cut your debt by 80%”, and wants $1,500 to start. What is it?', choices: [['Likely a middleman for something you can get directly', true, 'Go straight to a Licensed Insolvency Trustee. There’s no secret program.'], ['A new law', false, 'It’s the consumer proposal, dressed up.'], ['Worth it for 80%', false, 'Nobody can promise the number. Your creditors vote on it.']] }, practice: ['stuck'] },
+			{ id: 'collect', title: 'Debt collectors and your rights', about: 'What they can do, and what they can’t', parts: [
+				{ text: 'A collector’s job is to make you feel that you have no choices. You have several. These are the rules in Saskatchewan:' },
+				{ explore: 'set_collect', start: { which: 'They need a licence' } },
+				{ list: ['<b>Ask for it in writing:</b> who’s owed, how much, and from when', 'If it isn’t yours, <b>say so in writing</b>', 'You can offer to settle for less. Get the deal <b>on paper</b> before you send a cent', 'Never let them take payments straight from your account'] },
+				{ text: 'If they sue, <b>don’t ignore the papers</b>. If you do nothing, they win without having to prove a thing. Then they can ask to take part of your pay.' },
+			], check: { ask: 'A collector calls about a debt you last paid on five years ago. Why be careful before sending $20 “to show good faith”?', choices: [['It could start the time limit over', true, 'They may be past the point of suing you. Even a small payment can reset that.'], ['$20 is too little to help', false, 'It’s worse than that: it can hurt.'], ['It’s against the law to pay', false, 'You can pay. Just know what it changes.']] }, practice: ['collect'] },
 		] },
-		{ title: 'Taxes and registered accounts', lessons: [
+		{ title: 'Taxes', lessons: [
 			{ id: 'tax', title: 'How tax brackets work', about: 'No, a raise won’t cost you money', parts: [
 				{ text: `Canada taxes income in <b>slices</b>. In ${YEAR}, federal tax is 14% on the first ${dollars(TAX.federal[1][0])}, 20.5% on the next slice, and so on up. Saskatchewan adds 10.5%, 12.5% or 14.5% the same way.` },
 				{ explore: 'tax', start: { income: 60000, more: 5000 } },
@@ -117,7 +205,14 @@ const Lessons = (function () {
 				{ text: 'Moving “into a higher bracket” only changes the tax on the part above the line. And the first bit of income isn’t taxed at all: about $16,900 federally, and $21,400 in Saskatchewan.' },
 				{ text: 'Use your marginal rate when you’re deciding something: overtime, an RRSP deposit, or a side job.' },
 			], check: { ask: 'Your coworker turns down overtime because “it’ll push me into the next bracket”. What are they missing?', choices: [['Only the overtime above the line is taxed at the higher rate', true, 'They’d still take home most of it.'], ['Nothing', false, 'It’s one of the most common mistakes about tax.'], ['Overtime isn’t taxed', false, 'It’s taxed like any other pay. Your employer may just take off extra that day.']] }, practice: ['tax'], tool: 'pay' },
-			{ id: 'credits', title: 'Filing your taxes', about: 'Deductions, credits, and money you’d miss', parts: [
+			{ id: 'return', title: 'How a tax return works', about: 'Income, deductions, tax, credits, refund', parts: [
+				{ text: 'A return looks long, but it only does five sums, one after another:' },
+				{ list: ['<b>Total income</b> (line 15000): pay, interest, half of gains, EI, pensions', 'Less some deductions is <b>net income</b> (line 23600). Benefits go by this one', 'Less a few more is <b>taxable income</b> (line 26000)', 'Tax on that, <b>less your credits</b>', 'Less what’s <b>already been paid</b>. What’s left is a refund, or a bill'] },
+				{ explore: 'return', start: { income: 85000, rrsp: 5000, held: 17000 } },
+				{ text: 'Your slips do most of the work: <b>T4</b> for pay, <b>T5</b> for interest and dividends, <b>T3</b> for funds, <b>T4A</b> and <b>T4E</b> for pensions and EI. Tax software can fetch them from the CRA. Check that they’re all there: it’s your job, not theirs, if one’s missing.' },
+				{ text: '<b>Keep your papers for six years</b> after the end of the tax year. Receipts for a home’s renovations, or for shares, longer: until six years after you sell.' },
+			], check: { ask: 'Which number does the CRA use to work out your child benefit?', choices: [['Family net income', true, 'So an RRSP deposit doesn’t just cut tax. It can raise your benefits too.'], ['Total income', false, 'That’s before deductions.'], ['Your refund', false, 'It’s only what’s left at the end.']] }, practice: ['return'], tool: 'pay' },
+			{ id: 'credits', title: 'Filing, deductions and credits', about: 'What each is worth, and money you’d miss', parts: [
 				{ list: ['A <b>deduction</b> comes off your income. It’s worth your marginal rate: RRSP and FHSA deposits, child care, some moving costs', 'A <b>credit</b> comes off your tax. Most are worth the same to everyone: tuition, medical bills, gifts to charity', 'A <b>refundable</b> credit gets paid to you even if you owe nothing'] },
 				{ text: '<b>File every year, even with no income.</b> It’s how you get:' },
 				{ list: [`The <b>Canada Groceries and Essentials Benefit</b>, which took over from the GST credit in July 2026: up to ${dollars(KIDS.grocery)} for a single person`, `The <b>Canada Child Benefit</b>: up to ${dollars(KIDS.young)} for each child under 6, and ${dollars(KIDS.older)} up to 17`, 'RRSP room, and most provincial help'] },
@@ -127,6 +222,33 @@ const Lessons = (function () {
 				{ text: '<b>April 30</b> to file and pay. If you or your spouse has a business, you have until June 15 to file, but <b>tax is still due April 30</b>. The November 2026 budget proposed one date for everyone, <b>May 15</b>. It would start with 2027 taxes, so in spring 2028. It wasn’t law yet as of December 2026.' },
 				{ text: 'Simple returns are free with several kinds of certified software, and at community tax clinics.' },
 			], check: { ask: 'You can’t pay the tax you owe by April 30. What should you do?', choices: [['File on time anyway, then call the CRA about payments', true, 'Filing late adds a fine of 5% or more. Owing only adds interest.'], ['Wait until you have the money', false, 'The fine for filing late is on top of the interest.'], ['Leave out some income', false, 'They get a copy of your slips.']] }, practice: ['credits'] },
+			{ id: 'claims', title: 'Commonly missed claims', about: 'Medical bills, moving, dues and gifts', parts: [
+				{ text: 'Nobody at the CRA will tell you what you forgot. These are the ones most often missed:' },
+				{ explore: 'set_claims', start: { which: 'Medical bills' } },
+				{ text: `Only medical bills above a line count: 3% of net income, or about ${dollars(CREDITS.medical)} for 2026, whichever’s <b>less</b>.` },
+				{ heading: 'Gifts to charity' },
+				{ explore: 'gift', start: { amount: 600 } },
+				{ list: ['Gifts can be saved up for <b>five years</b>, and claimed together', 'Giving <b>shares</b> that have gone up skips the tax on the gain', 'The charity has to be registered. A GoFundMe isn’t'] },
+				{ text: 'Missed something in an earlier year? You can change a return up to <b>10 years</b> back, online, in a few minutes.' },
+			], check: { ask: 'You found $900 of old medical receipts from three years ago. Is it too late?', choices: [['No. You can change that year’s return', true, 'You can go back 10 years. If your bills that year were over the line, it’s worth it.'], ['Yes, after one year', false, 'That’s for some objections. Changes go back 10.'], ['Just add them to this year’s', false, 'They belong to the year you paid, or a 12-month stretch that ends in it.']] }, practice: ['claims'] },
+			{ id: 'families', title: 'Tax for couples and families', about: 'Two returns that work together', parts: [
+				{ text: 'In Canada you each file your own return, even if you’re married. But a couple can move some things around, and it can save thousands.' },
+				{ list: ['<b>The spousal amount:</b> if one of you earned little, the other claims a credit', '<b>Child care:</b> usually claimed by whoever earned less', '<b>Medical bills and gifts:</b> put them all on one return', '<b>A spousal RRSP:</b> the higher earner puts money in and gets the deduction. The other takes it out one day, at a lower rate. Wait three years after the last deposit', '<b>A TFSA for each:</b> you can give your spouse the money for theirs'] },
+				{ heading: 'Pension splitting' },
+				{ explore: 'families', start: { mine: 90000, pension: 60000, theirs: 20000 } },
+				{ text: 'RRIF income can be split from <b>65</b>. A pension from work can be split sooner.' },
+				{ text: 'What you <b>can’t</b> do is give your spouse money to invest in an ordinary account so that they’re taxed on it. The CRA adds that income back to you. It’s called <b>attribution</b>.' },
+			], check: { ask: 'You earn $130,000, and your spouse earns $30,000. You’ll both retire on whatever’s in RRSPs. What does a spousal RRSP do?', choices: [['You get the deduction, and they’re taxed on it later', true, 'You save at 38.5% now, and it comes out in two smaller piles.'], ['It doubles your room', false, 'It uses your room. It only changes who owns it.'], ['It’s for paying your spouse’s bills', false, 'It’s an RRSP like any other, in their name.']] }, practice: ['families'], tool: 'pay' },
+			{ id: 'cra', title: 'CRA letters, reviews and disputes', about: 'What each one means, and your deadlines', parts: [
+				{ text: 'Most letters from the CRA are routine. The one mistake is leaving them unopened.' },
+				{ explore: 'set_cra', start: { which: 'Notice of assessment' } },
+				{ heading: 'If you owe and can’t pay' },
+				{ text: 'File on time anyway. Then call and offer a monthly amount. Interest is counted daily, at about 7%, and the CRA can take money from your pay or bank account without going to court. It rarely does that to people who answer.' },
+				{ heading: 'If you made a mistake' },
+				{ list: ['A small one: change the return online', 'Years of missing income: look up the <b>Voluntary Disclosures Program</b>, and talk to a tax lawyer before the CRA calls you', 'Something out of your hands, like an illness or a fire: ask for <b>taxpayer relief</b>, up to 10 years back'] },
+			], check: { ask: 'The CRA writes to ask for your child care receipts. What’s most likely going on?', choices: [['A routine check. Send them by the date', true, 'Many thousands of people get one. If you don’t answer, the claim’s taken away.'], ['You’re being audited for fraud', false, 'It’s a review of one line.'], ['It’s a scam', false, 'It could be. Sign in to your CRA account: a real letter will be there.']] }, practice: ['cra'] },
+		] },
+		{ title: 'Registered accounts', lessons: [
 			{ id: 'tfsa', title: 'The TFSA', about: 'A bad name for a great account', parts: [
 				{ text: 'It isn’t only a savings account. It’s a <b>box</b>. You can put cash, GICs, funds or shares in it, and <b>nothing inside is ever taxed</b>, even when you take it out.' },
 				{ list: [`You get new room each year once you’re 18: <b>${dollars(ROOM.tfsa[YEAR])} in ${YEAR}</b>`, 'What you don’t use <b>carries forward</b> forever', 'What you take out comes back as room <b>the next January 1</b>', 'It doesn’t count as income, so it can’t cut your benefits'] },
@@ -134,6 +256,8 @@ const Lessons = (function () {
 				{ heading: 'The two mistakes' },
 				{ list: ['<b>Putting money back the same year</b> you took it out, without other room. It costs 1% a month', '<b>Leaving it in cash</b> for 20 years. If it’s for later, the point of the box is to let it grow'] },
 				{ text: 'Your own number’s on the CRA’s website, but it can be months behind. Keep your own list as well.' },
+				{ heading: 'Can it be taxed?' },
+				{ explore: 'case_tfsa', start: { which: 'The TFSA trader' } },
 			], check: { ask: 'You put $7,000 in a TFSA, and it grows to $11,000. You take out all of it. What room comes back next January?', choices: [['$11,000, plus the new year’s', true, 'You get back what you took out, growth and all.'], ['$7,000', false, 'It’s what came out, and not what went in.'], ['None', false, 'It always comes back, the next January.']] }, practice: ['room'], tool: 'room' },
 			{ id: 'rrsp', title: 'The RRSP', about: 'Tax later, in place of tax now', parts: [
 				{ text: 'Money you put in <b>comes off your income</b>. It grows with no tax. When you take it out, all of it counts as income, and you pay then.' },
@@ -145,21 +269,29 @@ const Lessons = (function () {
 			{ id: 'which', title: 'TFSA or RRSP?', about: 'It comes down to two tax rates', parts: [
 				{ text: 'One takes the tax now. The other takes it later. So ask: <b>will my rate be higher now, or then?</b>' },
 				{ explore: 'which', start: { now: 33, later: 25 } },
-				{ list: ['<b>Earning under about $60,000,</b> or expecting to earn much more: usually the TFSA', '<b>Earning a lot now,</b> and expecting less later: usually the RRSP, with the refund saved too', '<b>Low income when you’re old:</b> the TFSA. RRSP money can cut the Guaranteed Income Supplement', '<b>Might need it soon:</b> the TFSA', '<b>Buying a first home:</b> neither, at first. See the next one'] },
+				{ list: ['<b>Earning under about $60,000,</b> or expecting to earn much more: usually the TFSA', '<b>Earning a lot now,</b> and expecting less later: usually the RRSP, with the refund saved too', '<b>Low income when you’re old:</b> the TFSA. RRSP money can cut the Guaranteed Income Supplement', '<b>Might need it soon:</b> the TFSA', '<b>Buying a first home:</b> neither, at first. See “The FHSA”'] },
 				{ text: 'If your employer matches an RRSP, that beats all of this. And if you can’t decide, either one is far better than neither.' },
 			], check: { ask: 'You’re in the best-paid year of your life, and next year you’ll earn much less. What’s a good use of this year?', choices: [['A big RRSP deposit', true, 'You save tax at this year’s high rate, and can even take some out in a low year.'], ['Wait until next year', false, 'The deduction would be worth less then.'], ['Only the TFSA', false, 'It’s good. It just does nothing about this year’s tax.']] }, practice: ['which'], tool: 'shelter' },
-			{ id: 'fhsa', title: 'The first home account', about: 'The best of both, if you qualify', parts: [
+			{ id: 'fhsa', title: 'The FHSA', about: 'For a first home: the best of both', parts: [
 				{ text: 'The <b>FHSA</b> gives you a deduction going in, like an RRSP, <b>and</b> no tax coming out, like a TFSA, if it’s for a first home.' },
 				{ list: [`<b>${dollars(ROOM.fhsa.year)} a year</b>, and ${dollars(ROOM.fhsa.life)} for life`, `Room <b>only starts when you open one</b>. You can carry forward up to ${dollars(ROOM.fhsa.year)}`, 'It has to be in by <b>December 31</b> to count for the year', `You have ${ROOM.fhsa.years} years to use it. If you never buy, move it to your RRSP with no tax`] },
 				{ text: '“First” is looser than it sounds. You qualify if you haven’t lived in a home that you or your spouse owned, <b>this year or in the four before it</b>.' },
 				{ text: 'You can use it <b>together with</b> the RRSP’s Home Buyers’ Plan. For a couple buying together, that’s two of each.' },
 			], check: { ask: 'You might buy in five years, and have nothing to put in right now. Is it worth opening one?', choices: [['Yes: it starts your room building', true, 'Open it with nothing in it this year, and you could put in $16,000 next year.'], ['No, wait until you have money', false, 'Then the room only starts then.'], ['No, you’d have to buy', false, 'You don’t. It can move to your RRSP.']] }, practice: ['fhsa'], tool: 'shelter' },
-			{ id: 'kids', title: 'Saving for a child', about: 'Free money, if you know to ask', parts: [
+			{ id: 'kids', title: 'The RESP', about: 'Saving for a child, with free money on top', parts: [
 				{ text: `Put money in an <b>RESP</b>, and Ottawa adds <b>20%</b>: up to $${ROOM.resp.year} a year on your first ${dollars(ROOM.resp.first)}, and ${dollars(ROOM.resp.life)} for each child in all.` },
 				{ explore: 'kids', start: { put: 200, from: 0, rate: 5 } },
-				{ list: ['Missed some years? You can <b>catch up one at a time</b>, so $5,000 can earn $1,000 of grant', 'It’s for <b>trades, college and university</b>', 'If they don’t go, you get your own money back, and the grants go back to Ottawa', '<b>Low income?</b> The Canada Learning Bond adds up to $2,000, even if you put in nothing', 'If a child has a <b>disability</b>, look into an RDSP. Its grants can be up to three times what goes in'] },
+				{ list: ['Missed some years? You can <b>catch up one at a time</b>, so $5,000 can earn $1,000 of grant', 'It’s for <b>trades, college and university</b>', 'If they don’t go, you get your own money back, and the grants go back to Ottawa', '<b>Low income?</b> The Canada Learning Bond adds up to $2,000, even if you put in nothing', 'If a child has a <b>disability</b>, look into an RDSP: it has a lesson of its own'] },
 				{ text: 'Skip any plan with big sign-up fees, or where you must pay every month or lose out. A bank, credit union or online broker can open one for free.' },
 			], check: { ask: 'You can only manage $50 a month. Is an RESP worth it?', choices: [['Yes: you’d get $120 a year on top', true, 'Nothing else gives you a sure 20%.'], ['No, you need $2,500 a year', false, 'That’s only what gets the most grant.'], ['No, it’s only for university', false, 'It covers trades and college as well.']] }, practice: ['kids'] },
+			{ id: 'rdsp', title: 'Disability credit and the RDSP', about: 'Help that many people don’t know they qualify for', parts: [
+				{ text: 'The <b>disability tax credit</b> is for a severe impairment that’s lasted, or will last, at least a year. It isn’t only for wheelchairs: it can cover diabetes, autism, some mental illness, and trouble hearing, walking or remembering. A doctor fills in the form (<b>T2201</b>).' },
+				{ text: 'It can be claimed up to <b>10 years back</b>, and handed to family who support you. Skip any company that wants a share of the refund. You can do it yourself.' },
+				{ heading: 'It opens the RDSP' },
+				{ explore: 'rdsp', start: { put: 1500, income: 'low' } },
+				{ list: [`Grants up to <b>${dollars(ABLE.grant)} a year</b> and ${dollars(ABLE.life)} for life, and bonds up to ${dollars(ABLE.bonds)}, until the year you turn 49`, 'Grants missed in the last 10 years can be caught up', 'It’s for the <b>long term</b>. Take money out within 10 years of a grant, and some grants go back', 'It doesn’t count against most provincial disability help'] },
+				{ text: `The <b>Canada Disability Benefit</b> is separate: up to about <b>$${Math.round(ABLE.month)} a month</b>, from 18 to 64, for people with the credit and a low income. You have to apply.` },
+			], check: { ask: 'Someone with a disability has a low income and owes no tax. Is the disability tax credit worth applying for?', choices: [['Yes. It opens the RDSP and the monthly benefit', true, 'The credit itself may do nothing for them. What it unlocks can be worth tens of thousands.'], ['No. It’s only for people who owe tax', false, 'The credit is. The doors it opens aren’t.'], ['Only if they use a wheelchair', false, 'It covers many things you can’t see.']] }, practice: ['rdsp'] },
 		] },
 		{ title: 'Investing basics', lessons: [
 			{ id: 'invest', title: 'Shares, bonds and cash', about: 'Three things, and what each is for', parts: [
@@ -168,19 +300,27 @@ const Lessons = (function () {
 				{ text: 'So match the money to <b>when you’ll need it</b>:' },
 				{ list: ['<b>Under two years:</b> cash', '<b>Two to five:</b> cash, GICs, some bonds', '<b>More than five or ten:</b> shares start to make sense, if you can watch them fall and leave them alone'] },
 			], check: { ask: 'Your cousin says his crypto coin is “basically a savings account that pays 12%”. What’s the best answer?', choices: [['Nothing that pays that much is like a savings account', true, 'A high promised return means high risk, or a lie. Usually it’s one that he hasn’t noticed.'], ['Ask how to sign up', false, 'Ask who guarantees it first. Nobody does.'], ['Put in just the emergency fund', false, 'That’s the last money to risk.']] }, practice: ['invest'] },
-			{ id: 'risk', title: 'How much can you stand?', about: 'Be honest about the bad years', parts: [
+			{ id: 'risk', title: 'Risk tolerance', about: 'Be honest about the bad years', parts: [
 				{ text: 'Shares have dropped by <b>a third or more</b> several times in living memory. In 2008 and 2009, Canada’s market fell by about half. In early 2020, it lost over a third in about a month. It came back both times. It took months in one case, and years in the other.' },
 				{ explore: 'risk', start: { share: 70, fall: 35, have: 100000 } },
 				{ text: 'People lose the most by <b>selling at the bottom</b>, and buying back after it’s gone up. So the best mix is the one you’d really hold on to.' },
 				{ list: ['Hold <b>fewer shares</b> if a drop would make you sell', 'Hold <b>more</b> if you won’t need it for decades', 'Don’t look every day. Once a quarter is plenty'] },
+				{ explore: 'case_risk', start: { which: 'The Great Recession' } },
 			], check: { ask: 'Your savings fall 25% in two months. You’ll need them in 20 years. What’s usually the best thing to do?', choices: [['Nothing, or keep adding', true, 'It’s the hardest thing, and it’s usually right. What you add now buys more.'], ['Sell, and wait until it’s safe', false, 'By the time it feels safe, it’s usually gone back up.'], ['Bet it all on whatever dropped most', false, 'Some of those never come back.']] }, practice: ['drop'] },
-			{ id: 'fees', title: 'What fees do', about: 'The one thing you can control', parts: [
-				{ text: 'Every fund takes a cut each year, called the <b>MER</b>. You never get a bill. It comes out of the fund a little each day, in good years and bad.' },
-				{ explore: 'fees', start: { each: 500, high: 2, long: 30 } },
-				{ text: `At the end of 2025, index funds in Canada cost about <b>${RATES.fees.index}%</b> on average, and funds where someone picks the shares about <b>${RATES.fees.active}%</b>. Ones sold through a branch, with advice built in, are often about 2%.` },
-				{ text: 'You can’t control the market. You can control this. <b>Ask: “What do I pay each year, in dollars, for all of it?”</b> They have to be able to tell you.' },
-			], check: { ask: 'A 2% fee doesn’t sound like much. If your fund makes 6% before fees, how much of your growth is it?', choices: [['A third', true, '2 out of 6. And it’s more than that after inflation.'], ['2%', false, 'It’s 2% of everything you have, each year, and not of the growth.'], ['Almost none', false, 'It’s 2 of the 6.']] }, practice: ['fees'], tool: 'fees' },
-			{ id: 'spread', title: 'Spreading it out', about: 'Owning everything, and picking nothing', parts: [
+			{ id: 'average', title: 'Average and compound returns', about: 'Up 50%, then down 50%', parts: [
+				{ text: 'If something goes up 50% and then down 50%, the average is zero. But you’re not back where you started.' },
+				{ explore: 'average', start: { up: 50, down: 50 } },
+				{ text: 'That’s because the drop is a share of a <b>bigger</b> number. What you really earn each year is the <b>compound return</b>. It’s always the same as the average, or lower. The bumpier the ride, the lower it is.' },
+				{ list: ['Down 10% needs up <b>11%</b> to get back', 'Down 30% needs <b>43%</b>', 'Down 50% needs <b>100%</b>', 'Down 90% needs <b>900%</b>'] },
+				{ text: 'So when an ad gives an “average annual return”, ask if it’s compound. And be wary of funds that promise two or three times the market’s <b>daily</b> move: over months, the swings eat them.' },
+			], check: { ask: 'Fund A made 10% and 10%. Fund B made 40%, then lost 20%. Both average 10%. Which has more?', choices: [['Fund A', true, 'A is up 21%. B is up 12%.'], ['Fund B', false, '1.40 × 0.80 is only 1.12.'], ['They’re equal', false, 'Only the simple average is.']] }, practice: ['average'] },
+			{ id: 'bonds', title: 'How bonds work', about: 'When rates rise, prices fall', parts: [
+				{ text: 'A <b>bond</b> is a loan you can sell. It pays a set amount each year, and gives back $100 for each $100 at the end. In between, its price moves.' },
+				{ explore: 'bonds', start: { coupon: 3, rate: 5, long: 10 } },
+				{ text: 'That’s what happened in <b>2022</b>. Rates shot up, and Canadian bond funds lost about 12%: their worst year in decades. Shares fell as well. The upside’s that bonds have paid more since.' },
+				{ list: ['<b>Short</b> bonds barely move. <b>Long</b> ones can move as much as shares', '<b>Government</b> bonds are the safest. A company’s pays more, because it might fail', 'A <b>GIC</b> is like a bond you can’t sell. You never see its price move, and that suits a lot of people'] },
+			], check: { ask: 'You own a 20-year bond that pays 3%. New ones start paying 5%. What’s yours worth?', choices: [['Less than you paid', true, 'Nobody pays full price for 3% when they can get 5%. It drops by about a quarter.'], ['More', false, 'That’s when rates fall.'], ['The same. It’s guaranteed', false, 'What you get at the end is. The price until then isn’t.']] }, practice: ['bonds'] },
+			{ id: 'spread', title: 'Diversification', about: 'Owning everything, and picking nothing', parts: [
 				{ text: 'Nobody knows which company will do well. So own <b>all of them</b>. An <b>index fund</b> holds a whole market, and an <b>ETF</b> is a common way to buy one.' },
 				{ text: 'Most funds that try to beat the market end up behind it over 10 or 20 years, after their fees. It’s not that the managers aren’t smart. They’re trading against each other.' },
 				{ heading: 'Don’t bet twice on the same thing' },
@@ -188,30 +328,89 @@ const Lessons = (function () {
 				{ heading: 'What a simple start looks like' },
 				{ list: ['One fund that holds shares from around the world, and bonds too if you want it calmer', 'Money added <b>by itself</b> every payday', 'Left alone, for years'] },
 				{ text: 'Some people pick their own shares for fun. Keep that to money you could lose. How markets and trading work is in the <a href="/guides/markets/">Stocks, Trading and Markets Guide</a>.' },
+				{ heading: 'Two shares that everyone owned' },
+				{ explore: 'case_spread', start: { which: 'Nortel' } },
 			], check: { ask: 'You own eight different funds, all full of big American companies. How spread out are you?', choices: [['Not very', true, 'They likely hold many of the same names.'], ['Very. That’s eight funds', false, 'Look inside them.'], ['Too spread out', false, 'You have a lot of funds, and not much variety.']] }, practice: ['spread'] },
-			{ id: 'gains', title: 'Tax on what you make', about: 'Which kinds of growth cost less', parts: [
+			{ id: 'fees', title: 'Investment fees', about: 'The one thing you can control', parts: [
+				{ text: 'Every fund takes a cut each year, called the <b>MER</b>. You never get a bill. It comes out of the fund a little each day, in good years and bad.' },
+				{ explore: 'fees', start: { each: 500, high: 2, long: 30 } },
+				{ text: `At the end of 2025, index funds in Canada cost about <b>${RATES.fees.index}%</b> on average, and funds where someone picks the shares about <b>${RATES.fees.active}%</b>. Ones sold through a branch, with advice built in, are often about 2%.` },
+				{ text: 'You can’t control the market. You can control this. <b>Ask: “What do I pay each year, in dollars, for all of it?”</b> They have to be able to tell you.' },
+				{ explore: 'case_fees', start: { which: 'A million-dollar bet' } },
+			], check: { ask: 'A 2% fee doesn’t sound like much. If your fund makes 6% before fees, how much of your growth is it?', choices: [['A third', true, '2 out of 6. And it’s more than that after inflation.'], ['2%', false, 'It’s 2% of everything you have, each year, and not of the growth.'], ['Almost none', false, 'It’s 2 of the 6.']] }, practice: ['fees'], tool: 'fees' },
+			{ id: 'funds', title: 'Reading a fund’s fact sheet', about: 'Two pages that tell you nearly everything', parts: [
+				{ text: 'By law, every fund and ETF has a short plain sheet: <b>Fund Facts</b> or <b>ETF Facts</b>. You should get it before you buy. Look for five things:' },
+				{ explore: 'set_funds', start: { which: 'What it costs' } },
+				{ text: 'A fund that holds everything and costs 0.2% has a dull sheet. That’s a good sign. If you can’t tell what it does after two pages, <b>that’s your answer</b>.' },
+				{ text: 'Be careful with names. “Guaranteed” usually costs extra. “Enhanced” often means it borrows. “Monthly income” may just be giving you your own money back.' },
+			], check: { ask: 'A fund made 34% last year, and it’s in big letters. What should you look at next?', choices: [['Its other years, its fee and its worst stretch', true, 'One year’s mostly luck, and it’s why the ad exists.'], ['How to buy it', false, 'You’d be buying last year.'], ['Its logo', false, 'It’s surely very nice.']] }, practice: ['funds'], tool: 'fees' },
+			{ id: 'open', title: 'Opening an investment account', about: 'From nothing to invested, in five steps', parts: [
+				{ text: 'The first time feels harder than it is. It takes about half an hour online, with your SIN, some ID and your bank’s details.' },
+				{ explore: 'set_open', start: { which: '1. Pick the account' } },
+				{ text: 'They’ll ask about your <b>income, goals and how you’d feel about losses</b>. Answer honestly. It decides what they’ll let you buy, or put you in.' },
+				{ list: ['<b>A robo-adviser</b> does steps 4 and 5 for you, for about half a percent a year', '<b>An all-in-one ETF</b> holds shares and bonds from around the world in one, and rebalances itself', '<b>Moving an account?</b> Ask the <b>new</b> one to bring it over. Never take RRSP or TFSA money out to move it yourself'] },
+			], check: { ask: 'You moved $10,000 into a TFSA at a broker two years ago. It’s still $10,000. What’s likely?', choices: [['It’s sitting there in cash', true, 'Putting money in and investing it are two steps. It’s a very common slip.'], ['The market was flat', false, 'Not to the dollar.'], ['Fees took the growth', false, 'They’d never match it that exactly.']] }, practice: ['open'] },
+			{ id: 'lump', title: 'Lump sum or gradual investing', about: 'Math on one side, nerves on the other', parts: [
+				{ text: 'You’ve sold a house, or been left some money. Do you invest it all today, or a bit at a time? Doing it in steps is called <b>dollar-cost averaging</b>.' },
+				{ explore: 'lump', start: { have: 60000, change: 15 } },
+				{ text: 'So the math favours <b>all at once</b>, because markets rise more often than they fall. But if you’d panic after a bad first month and sell, going slowly is the better plan <b>for you</b>.' },
+				{ list: ['Pick the dates <b>now</b>: say, a sixth on the first of each month. Then don’t think about it', 'Don’t take more than about a year', 'Waiting for “a better time” isn’t a plan. People have waited for years'] },
+				{ text: 'If you’re putting in part of each paycheque, you’re already doing this. There’s nothing to decide.' },
+			], check: { ask: 'What’s the best reason to spread a big deposit over six months?', choices: [['You’d be more likely to stick with it', true, 'A plan you keep beats a better one you drop.'], ['It makes more money on average', false, 'It usually makes a bit less.'], ['It’s safer in the end', false, 'After six months, you own exactly the same thing.']] }, practice: ['lump'], tool: 'grow' },
+			{ id: 'balance', title: 'Rebalancing', about: 'Buy what fell, sell what rose', parts: [
+				{ text: 'You pick a mix: say, 70% shares and 30% bonds. A good year for shares changes it without you doing a thing. <b>Rebalancing</b> puts it back.' },
+				{ explore: 'balance', start: { want: 70, up: 25 } },
+				{ text: 'The point isn’t to make more. It’s to <b>keep the risk you chose</b>. After ten good years with no rebalancing, a 60% mix can be over 80%, just in time for a crash.' },
+				{ list: ['Once a year is enough, or when you’re more than <b>5 points</b> off', 'First try sending <b>new deposits</b> to whatever’s behind. No selling needed', 'Do it <b>inside</b> a TFSA or RRSP, where selling isn’t taxed', 'An all-in-one fund does this for you'] },
+				{ text: 'Your mix should change with <b>your life</b>, and not with the news: fewer shares as the day you’ll need the money gets close.' },
+			], check: { ask: 'Shares fell 30%, and your mix is now 60/40 rather than 70/30. What does rebalancing tell you to do?', choices: [['Buy shares', true, 'It feels awful, and it’s the plan you made when you were calm.'], ['Sell shares until things settle', false, 'That’s the panic it’s meant to prevent.'], ['Change your target to 60/40', false, 'Only if your life has changed.']] }, practice: ['balance'] },
+			{ id: 'gains', title: 'Tax on investment income', about: 'Which kinds of growth cost less', parts: [
 				{ text: 'Inside a TFSA, RRSP or FHSA, none of this matters. In an <b>ordinary account</b>, it does:' },
 				{ list: ['<b>Interest:</b> all of it’s taxed, every year', '<b>Capital gains:</b> half is taxed, and only when you sell', '<b>Dividends</b> from big Canadian companies: they get a credit, so most people pay less than on interest', '<b>Foreign dividends:</b> taxed like interest'] },
 				{ explore: 'gains', start: { income: 80000, made: 5000 } },
 				{ text: 'Sell your <b>main home</b> for more than you paid, and there’s usually no tax at all. You do have to report it. A cottage or a rental is taxed.' },
 				{ text: 'If you sell something at a <b>loss</b>, it can cancel out gains, for the last three years or any year ahead.' },
 			], check: { ask: 'Your TFSA’s full. You have a GIC and a share fund, and one has to go in an ordinary account. Which is often better to have outside?', choices: [['The share fund', true, 'Its growth is taxed at half, and only when you sell. The GIC’s interest is taxed in full, every year.'], ['The GIC', false, 'It’s taxed the hardest of all.'], ['It makes no difference', false, 'It can be hundreds of dollars a year.']] }, practice: ['gains'] },
-			{ id: 'advice', title: 'Who’s giving you advice?', about: 'Ask how they get paid', parts: [
+			{ id: 'place', title: 'Choosing which account holds what', about: 'TFSA, RRSP or outside', parts: [
+				{ text: 'If everything fits in your TFSA and RRSP, skip this one. It only matters once they’re <b>full</b>, and something has to go in an ordinary account, where it’s taxed.' },
+				{ explore: 'set_place', start: { which: 'GICs and bonds' } },
+				{ text: 'Keep track of what you paid, called the <b>adjusted cost base</b>. You’ll need it when you sell. Reinvested dividends raise it. Money a fund hands back to you lowers it.' },
+				{ list: ['Sold at a loss? If you buy the same thing back <b>within 30 days</b>, you can’t claim it. That goes for your spouse and your TFSA too', 'Own more than <b>$100,000</b> of foreign shares outside registered accounts, at what you paid? There’s a form each year (T1135), and a stiff fine for forgetting'] },
+			], check: { ask: 'You sell a share at a $4,000 loss, then buy it back in your TFSA a week later. Can you claim the loss?', choices: [['No', true, 'It was within 30 days, and it’s gone into a TFSA, so it’s lost for good.'], ['Yes', false, 'Not when you buy it back that soon.'], ['Half of it', false, 'Half would be right, if you’d waited.']] }, practice: ['place'], tool: 'shelter' },
+			{ id: 'options', title: 'Shares and options from work', about: 'What they’re worth, and how they’re taxed', parts: [
+				{ text: 'Exploration and tech companies often pay part of your wage in <b>options</b>: the right to buy shares later, at today’s price. If the shares rise, you gain. If they don’t, you’ve lost nothing but the pay you gave up for them.' },
+				{ explore: 'options', start: { many: 50000, strike: 0.4, price: 1.2 } },
+				{ list: ['<b>Vesting:</b> when they’re yours. Often a third each year', '<b>Expiry:</b> often five years. And if you <b>leave the job</b>, you may have only 90 days', '<b>Tax:</b> the gain’s taxed as pay in the year you use them, though usually only half of it counts. For a private Canadian company, it waits until you sell'] },
+				{ text: '<b>The trap:</b> use them, keep the shares, and watch them fall. You still owe tax on the gain you had that day. Many people sell at least enough to cover it.' },
+				{ heading: 'Share purchase plans' },
+				{ text: 'If they add 50¢ or a dollar to each one you put in, take it. Then <b>sell as soon as you’re allowed</b>, unless you’d buy the shares anyway. Your pay already depends on that company.' },
+			], check: { ask: 'You use options at a $30,000 gain and hold the shares. By December they’ve fallen to nothing. What do you owe tax on?', choices: [['The gain on the day you used them', true, 'About half of the $30,000 is added to your pay. The loss after that doesn’t cancel it.'], ['Nothing. You lost it all', false, 'It’s cruel, but the tax was set that day.'], ['The $0 they’re worth now', false, 'It’s set when you use them, and not in December.']] }, practice: ['options'], tool: 'options' },
+			{ id: 'advice', title: 'Financial advice and how it’s paid', about: 'Ask who pays them', parts: [
 				{ text: 'Many people in Canada who give advice about investing are paid to <b>sell</b> something. They may still be helpful and kind. Just know which it is.' },
 				{ list: ['<b>At a branch:</b> no bill, and mostly the bank’s own funds. You pay through the MER', '<b>An adviser who runs it for you:</b> often about 1% a year of what you have', '<b>A robo-adviser:</b> a website that does it, for about half a percent', '<b>A planner by the hour or project:</b> nothing to sell you. Often $150 to $300 an hour', '<b>Yourself</b>, through an online broker: cheapest, if you’ll leave it alone'] },
 				{ heading: 'Four questions' },
 				{ list: ['How do you get paid, and how much is it, in dollars?', 'Do you have to put my interests first, by law?', 'What are you <b>not</b> able to offer me?', 'What licence do you have? Look for <b>CFP</b> for planning, and check them at <b>aretheyregistered.ca</b>'] },
 			], check: { ask: 'An adviser says there’s no fee. What’s the likeliest truth?', choices: [['You pay through the products', true, 'Nobody works for free. Ask what the fund pays them.'], ['They’re volunteers', false, 'They have rent to pay.'], ['The government pays them', false, 'It doesn’t.']] }, practice: ['advice'], tool: 'fees' },
 		] },
-		{ title: 'Housing', lessons: [
-			{ id: 'rent', title: 'Rent or buy?', about: 'Compare what you’d never get back', parts: [
+		{ title: 'Renting and buying a home', lessons: [
+			{ id: 'renting', title: 'Renting in Saskatchewan', about: 'Deposits, increases and moving out', parts: [
+				{ explore: 'renting', start: { rent: 1400, who: 'plain' } },
+				{ heading: 'Moving in' },
+				{ list: ['<b>Film every room</b>, and email it to the landlord that day', 'Get <b>tenant insurance</b>. It’s often $20 to $40 a month, and covers you if you flood the place below', 'Get any promise in writing: parking, laundry, pets, repairs'] },
+				{ heading: 'Moving out' },
+				{ list: ['<b>Month to month:</b> give written notice at least a month ahead, no later than the day before rent’s due', '<b>A set term:</b> it ends when it says. The landlord has to tell you two months before if they’ll renew. If you want to stay, you have to say so in writing', `The landlord has <b>${RENTING.back} business days</b> to claim any of the deposit. If you don’t agree, you can dispute it within 60 days`] },
+				{ text: 'The <b>Office of Residential Tenancies</b> settles disputes, up to $30,000. It’s cheap, and it’s used to people without lawyers. Don’t hold back rent to make a point: after 15 days late, you can be told to leave.' },
+			], check: { ask: 'Your landlord isn’t in the association, and raises the rent with two months’ notice. You rent month to month. What’s the rule?', choices: [['They have to give 12 months’ notice', true, 'In writing, on the right form. Six months if they’re a member.'], ['Two months is fine', false, 'That’s the notice about renewing a set term.'], ['They can’t raise it at all', false, 'They can, by as much as they like. They have to wait.']] }, practice: ['renting'] },
+			{ id: 'rent', title: 'Renting or buying', about: 'Compare what you’d never get back', parts: [
 				{ text: '“Renting is throwing money away.” But owners throw money away too: <b>interest, property tax, insurance and repairs</b>. Only what comes off the mortgage is yours.' },
 				{ explore: 'rent', start: { price: 340000, month: 1900, up: 2.5, long: 7 } },
 				{ text: 'Move the years. It costs so much to buy and to sell that <b>short stays rarely pay</b>. Then move how fast homes go up. Everything hangs on it, and nobody knows it.' },
 				{ list: ['<b>Owning</b> makes you save, holds your payment steadier, and lets you paint the walls', '<b>Renting</b> lets you move for work, and someone else fixes the furnace'] },
 				{ text: 'If your work moves you around, that last one can be worth more than any of the numbers.' },
+				{ heading: 'Do homes always go up?' },
+				{ explore: 'case_rent', start: { which: 'Toronto’s last long slump' } },
 			], check: { ask: 'Which part of a $1,900 mortgage payment is like rent: gone for good?', choices: [['The interest', true, 'In the early years, that’s most of it.'], ['All of it', false, 'Some comes off what you owe, and that’s yours.'], ['None of it', false, 'Interest’s the bank’s, and not yours.']] }, practice: ['rent'] },
-			{ id: 'afford', title: 'How much house?', about: 'What a bank allows, and what’s comfortable', parts: [
+			{ id: 'afford', title: 'Affordability and the stress test', about: 'What a bank allows, and what’s comfortable', parts: [
 				{ text: `A lender adds up two things, out of your pay <b>before</b> tax. Housing can take about <b>${percent(HOME.housing)}</b>, and all your debts together <b>${percent(HOME.debts)}</b>. Then it checks that you could still pay if your rate were <b>2% higher</b>. That’s the <b>stress test</b>.` },
 				{ explore: 'afford', start: { income: 90000, down: 40000, owing: 400, rate: 4.75 } },
 				{ text: 'Move the other debts up, and watch the house shrink. A truck payment can cost you a bedroom.' },
@@ -226,20 +425,99 @@ const Lessons = (function () {
 				{ list: ['The <b>FHSA</b>, and up to $60,000 from an RRSP', `A federal tax credit worth <b>${dollars(HOME.credit)}</b>, and Saskatchewan’s, worth up to <b>${dollars(HOME.local)}</b>`, 'On a <b>newly built</b> home: a rebate of some PST, and for first-time buyers, of GST'] },
 				{ text: 'Always get an <b>inspection</b>. $500 or so is cheap next to a bad foundation, and Regina’s clay moves a lot of them.' },
 			], check: { ask: 'Who does mortgage insurance pay if you lose your job and can’t keep up?', choices: [['The bank', true, 'You pay for it, and it covers them. You could still lose the house, and owe the insurer.'], ['You', false, 'That’s disability or job-loss insurance. It’s separate.'], ['Your family', false, 'That’s life insurance.']] }, practice: ['down'], tool: 'home' },
+			{ id: 'search', title: 'Buying a home, step by step', about: 'From pre-approval to keys', parts: [
+				{ text: 'It usually takes two to four months. Each step has a point where you can still walk away. Know where the last one is.' },
+				{ explore: 'set_search', start: { which: '3. Offer' } },
+				{ text: 'Once you’ve <b>removed the conditions</b>, you have to go through with it. If you back out then, you lose the deposit, and can be sued for the difference if it sells for less.' },
+				{ list: ['<b>Don’t fall for one house.</b> Decide your top price before you see it, and write it down', 'A <b>pre-listing inspection</b> from the seller is a start. Get your own', 'Ask for a year of <b>utility bills</b>', 'In a <b>condo</b>, read the reserve fund study and the last two years of minutes. An empty fund means a bill is coming'] },
+			], check: { ask: 'You’re told you’ll only win if you skip the financing condition. What are you risking?', choices: [['Your deposit, and more, if the bank says no', true, 'A pre-approval isn’t a promise. The bank still has to like the house.'], ['Nothing. You’re pre-approved', false, 'They can still turn down the property, or its price.'], ['A slightly higher rate', false, 'It’s much more than that.']] }, practice: ['search'], tool: 'home' },
 			{ id: 'mortgage', title: 'How a mortgage works', about: 'Terms, rates, and getting out early', parts: [
 				{ text: 'Two lengths get mixed up. The <b>amortization</b> is how long until it’s paid off: 25 years, or 30 for first-time buyers and new homes. The <b>term</b> is how long your rate lasts: often five. Then you renew, at whatever rates are.' },
 				{ explore: 'mortgage', start: { owe: 320000, rate: 4.75, long: 25, extra: 0 } },
 				{ list: ['<b>Fixed rate:</b> it doesn’t change until the term’s up. You sleep better', '<b>Variable rate:</b> moves with prime. It’s often been cheaper over time, and hurt badly in 2022 and 2023', '<b>Open or closed:</b> nearly all are closed. You can usually pay 10 to 20% extra a year, and no more'] },
-				{ text: '<b>Before you sign, ask how the penalty works.</b> Leaving a fixed one early, to sell or move, can cost many thousands. Ask too if you can take it with you.' },
+				{ text: '<b>Before you sign, ask how the penalty works.</b> Leaving a fixed one early, to sell or move, can cost many thousands. “Renewing, breaking and refinancing” shows how.' },
 				{ text: 'When you renew, the first offer isn’t the best one. Start shopping <b>four months</b> ahead. At renewal you can switch for free.' },
 			], check: { ask: 'You add $200 a month to a $320,000 mortgage at 4.75%. What’s the main thing you gain?', choices: [['Years off the end, and tens of thousands in interest', true, 'Every extra dollar comes straight off what you owe.'], ['A lower payment next month', false, 'The payment stays the same. The end comes sooner.'], ['A better credit score', false, 'It hardly matters for that.']] }, practice: ['mortgage'], tool: 'mortgage' },
 		] },
-		{ title: 'Insurance, retirement and estates', lessons: [
-			{ id: 'insure', title: 'What to insure', about: 'Big things you couldn’t replace', parts: [
+		{ title: 'Owning and selling', lessons: [
+			{ id: 'owning', title: 'Costs of owning a home', about: 'What’s left to pay after the mortgage', parts: [
+				{ explore: 'owning', start: { price: 340000, tax: 325, share: 1 } },
+				{ text: 'A common rule is to set aside <b>1% of the home’s value a year</b> for upkeep, and 2% if it’s old. Put it in its own account.' },
+				{ list: ['<b>Roof:</b> 15 to 25 years. $10,000 to $20,000', '<b>Furnace:</b> 15 to 20 years. $5,000 to $8,000', '<b>Water heater:</b> 8 to 12 years. $1,500 to $2,500', '<b>Windows:</b> 20 to 30 years', '<b>Sewer line:</b> old ones in Regina can need replacing. It’s five figures'] },
+				{ text: 'Those are rough, for the Prairies in 2026. Find out how old each one is, and you can see most of the surprises coming.' },
+				{ text: '<b>Property tax</b> goes by the assessed value, which is redone every four years in Saskatchewan. If yours looks high next to houses like it, you can appeal. The window’s short: often 30 to 60 days after the notice.' },
+			], check: { ask: 'Your $300,000 house has a 19-year-old roof and a new furnace. What’s the sensible thing to do?', choices: [['Start a roof fund now', true, 'It’s due within a few years, and you know roughly what it’ll cost.'], ['Wait until it leaks', false, 'Then you’d pay for the ceiling as well.'], ['Claim it on insurance', false, 'Wear isn’t covered. Insurance is for sudden things.']] }, practice: ['owning'], tool: 'budget' },
+			{ id: 'renew', title: 'Renewing, breaking and refinancing', about: 'How the penalty’s worked out', parts: [
+				{ heading: 'Renewing' },
+				{ text: 'When the term’s up, you can go anywhere, with no penalty. Since November 2024 you don’t even need to pass the stress test again, if you’re moving the same amount over the same years. <b>So shop.</b> The letter in the mail is an opening offer.' },
+				{ heading: 'Breaking it early' },
+				{ explore: 'renew', start: { owe: 300000, rate: 5.5, now: 4, months: 30 } },
+				{ text: 'Big banks often work out the difference from their <b>posted</b> rates, which are higher than anyone pays. That can double the penalty. Ask for the exact number in writing, and ask smaller lenders how theirs works before you sign.' },
+				{ list: ['Moving? Ask if it’s <b>portable</b>', 'Use your yearly <b>prepayment</b> first. It shrinks what the penalty’s counted on', 'Wait a few months, and it may fall by thousands'] },
+				{ heading: 'Refinancing' },
+				{ text: 'That’s a new, bigger mortgage to get cash out, up to 80% of the home’s value. It’s cheap money, paid back over decades. Ask what it’s for.' },
+				{ explore: 'case_renew', start: { which: 'Mortgages at 21%' } },
+			], check: { ask: 'When’s the penalty on a fixed mortgage likely to be largest?', choices: [['Rates have dropped a lot, and there’s years to go', true, 'They charge for what they’ll lose by lending it out again at less.'], ['Rates have gone up', false, 'Then it’s only three months’ interest.'], ['The last month of the term', false, 'There’s almost nothing left to charge for.']] }, practice: ['renew'], tool: 'penalty' },
+			{ id: 'rental', title: 'Rental property', about: 'A small business with a furnace', parts: [
+				{ text: 'People look at rent and the mortgage, and think the gap is profit. There’s more in between.' },
+				{ explore: 'rental', start: { price: 300000, month: 2000, costs: 7500, rate: 5 } },
+				{ text: 'The costs to run it are property tax, insurance and repairs.' },
+				{ list: ['You need <b>20% down</b> if you won’t live there', 'Count on a month empty every couple of years, and one bad tenant every so often', 'Rent’s <b>taxed as income</b>. Interest, property tax, insurance and repairs come off. Paying down the mortgage doesn’t', 'When you sell, half the gain is taxed. Sell within <b>a year</b>, and usually all of it is, as business income'] },
+				{ text: 'Its real return comes from three places: cash each month, the loan shrinking, and the price going up. The last one’s a guess. <b>If it only works when prices rise, you’re betting.</b>' },
+				{ text: 'Renting out part of your own home is easier to start with. Check the city’s rules on suites, and tell your insurer.' },
+			], check: { ask: 'Rent is $2,000 and the mortgage is $1,650. A friend says you’ll make $350 a month. What’s missing?', choices: [['Tax, insurance, repairs, empty months and income tax', true, 'Those easily take $600 or more. You’d likely be paying in.'], ['Nothing. $2,000 less $1,650', false, 'Who’s paying the property tax?'], ['The down payment', false, 'That matters too. But it isn’t a monthly cost.']] }, practice: ['rental'], tool: 'rental' },
+			{ id: 'sell', title: 'Selling a home', about: 'What you’ll walk away with', parts: [
+				{ explore: 'sell', start: { price: 340000, owe: 230000, share: 4 } },
+				{ text: 'Sellers usually pay the commission for both agents. It’s often a higher rate on the first $100,000 and a lower one after. <b>It’s always open to bargaining</b>, and there are flat-fee services too.' },
+				{ list: ['Fix what’s cheap and shows: paint, taps, light bulbs, the yard. Big renovations rarely pay for themselves', 'Say what you know is wrong. Hiding a wet basement can bring a lawsuit years later', 'Line up <b>dates</b>. If you own both for a while, ask about bridge financing', 'Try to sell first if you couldn’t carry two mortgages'] },
+				{ heading: 'Tax' },
+				{ text: 'If it was your <b>main home</b> the whole time, there’s no tax on the gain. You still have to report the sale. If you rented it out, or it was a cottage, part may be taxed. And if you owned it for under a year, all of the profit can be taxed as income, unless something like a job move, a birth or a separation made you sell.' },
+			], check: { ask: 'You buy a house, fix it up, and sell it nine months later for $40,000 more. You lived in it. Is it tax-free?', choices: [['Likely not', true, 'Under a year, it’s treated as business income, with a few exceptions for life events.'], ['Yes, it was your home', false, 'That used to be arguable. Since 2023 there’s a one-year rule.'], ['Only half is taxed', false, 'That’s for ordinary gains. This is worse.']] }, practice: ['sell'], tool: 'penalty' },
+		] },
+		{ title: 'Insurance', lessons: [
+			{ id: 'insure', title: 'Insurance priorities', about: 'Big things you couldn’t replace', parts: [
 				{ text: 'Insurance is for what would <b>ruin</b> you, and not for what would annoy you. On average you pay in more than you get back. You’re buying sleep.' },
 				{ explore: 'insure', start: { kind: 'disability' } },
 				{ list: ['<b>Raise the deductible</b> if you have an emergency fund. It cuts the price every year', '<b>Skip</b> extended warranties, phone plans, and balance insurance on cards', '<b>Tell the truth</b> on the form. A small lie can cancel the whole thing when you need it', '<b>Shop around</b> every couple of years. Being loyal rarely pays'] },
 			], check: { ask: 'You have $200 a month for insurance, a spouse, two kids and a mortgage. What comes first?', choices: [['Term life and disability', true, 'Those are what would sink the family.'], ['A warranty on the appliances', false, 'You could replace a fridge.'], ['Whole life, as an investment', false, 'It’s many times the price for the same cover, so people end up with too little.']] }, practice: ['insure'] },
+			{ id: 'life', title: 'Life insurance', about: 'How much, for how long, and what kind', parts: [
+				{ text: 'It’s for people who’d be <b>short of money</b> without you. If nobody would, you likely don’t need any.' },
+				{ explore: 'life', start: { debts: 250000, gap: 30000, long: 15, have: 100000 } },
+				{ list: ['<b>Term:</b> covers you for 10, 20 or 30 years, then stops. For most families, this is it', '<b>Whole life or universal:</b> lasts for life, with savings built in. It costs perhaps 8 to 15 times as much for the same cover. It suits a few people with large estates, and is sold to many more'] },
+				{ text: 'Cover <b>at work</b> is handy, but it’s often only one or two years’ pay, and it ends when the job does. If you’re about to leave, buy your own first, while you’re healthy.' },
+				{ text: 'The bank’s <b>mortgage insurance</b> pays the bank, shrinks as you pay down the loan, and often costs more. Your own policy pays your family, and they choose.' },
+				{ text: 'What it pays isn’t taxed. Name a person, and it skips probate too.' },
+			], check: { ask: 'You’re single with no kids, renting, with $15,000 saved. An adviser suggests $500,000 of whole life. What’s missing?', choices: [['Someone who’d need the money', true, 'You’d get far more from disability insurance: you’re the one who depends on your pay.'], ['A bigger policy', false, 'For whom?'], ['Nothing. Everyone needs it', false, 'It’s for people others depend on.']] }, practice: ['life'], tool: 'life' },
+			{ id: 'disable', title: 'Disability insurance', about: 'Your pay is your biggest asset', parts: [
+				{ text: 'If you make $80,000 a year and have 25 years to go, you’re a <b>$2 million</b> machine. People insure a $30,000 truck, and forget the driver.' },
+				{ explore: 'set_disable', start: { which: 'What counts as disabled' } },
+				{ list: ['<b>Hurt at work?</b> That’s WCB, and not this. If you incorporate, you may have to sign up yourself', '<b>CPP disability</b> is only for something severe and long-lasting. The average is about $1,200 a month', 'Injuries aren’t the main cause of long claims. <b>Mental illness, cancer and bad backs</b> are'] },
+				{ text: 'If you’re going out on your own, <b>apply before you quit</b>. Insurers want proof of income, and a new contractor doesn’t have any yet.' },
+			], check: { ask: 'A geologist hurts her back and can’t do field work, but could work at a desk. Her plan switched to “any occupation” last month. What may happen?', choices: [['Her payments could stop', true, 'She can do a job she’s suited to, even if it isn’t hers.'], ['Nothing. She can’t do her job', false, 'That was the test before the switch.'], ['They’d go up', false, 'It only gets harder to qualify.']] }, practice: ['disable'] },
+			{ id: 'health', title: 'Health and dental after a job', about: 'Six ways to replace a work plan', parts: [
+				{ text: 'Your health card covers doctors and hospitals. It doesn’t cover most drugs, dentists, glasses, physio or ambulances. When a job ends, that part’s yours to sort out.' },
+				{ explore: 'set_health', start: { which: 'A follow-on plan' } },
+				{ heading: 'Before your last day' },
+				{ list: ['Ask HR for the <b>exact date</b> cover ends. It may be the day you leave, or the end of that month', 'See the dentist and eye doctor, and <b>refill prescriptions</b> for as long as they’ll allow', 'Send in claims. There’s often a cut-off of 30 to 90 days', 'Already have a plan of your own as well? <b>Look at what it leaves out</b>. It may have been the second payer until now'] },
+				{ text: 'To compare plans, add up a <b>normal year</b> and a <b>bad year</b>. A plan that costs $1,800 to get back $1,500 of cleanings and glasses isn’t much of a deal. One that covers a $25,000 drug is.' },
+			], check: { ask: 'You take a daily medicine, and you’re leaving a job with a drug plan. Which do you look into first?', choices: [['The insurer’s follow-on plan with no health questions', true, 'A new plan could leave out what you already have. This one can’t ask, if you’re in time.'], ['The cheapest plan online', false, 'It may not cover that medicine at all.'], ['Wait and see if you need one', false, 'The clock’s already running: often 60 or 90 days.']] }, practice: ['health'] },
+			{ id: 'property', title: 'Home and tenant insurance', about: 'What the words in the policy mean', parts: [
+				{ explore: 'set_property', start: { which: 'Replacement cost' } },
+				{ heading: 'Choosing a deductible' },
+				{ explore: 'deductible', start: { save: 150, more: 1000 } },
+				{ text: 'Don’t claim for small things. A claim can raise your price for years, so many people pay for anything under a couple of thousand themselves.' },
+				{ heading: 'When it went wrong' },
+				{ explore: 'case_property', start: { which: 'High River' } },
+				{ list: ['<b>Film every room</b>, with drawers open. Keep it online', 'Tell them if you <b>renovate, rent out a room, or run a business</b> at home', 'If you’re turned down, ask for the reason in writing. Then the company’s ombudsperson, then the General Insurance OmbudService, which is free'] },
+			], check: { ask: 'Your sewer backs up in a storm and ruins the basement. Is it covered?', choices: [['Only if you added sewer backup', true, 'It’s usually an extra. Overland flooding is another one.'], ['Yes, water’s always covered', false, 'Only some kinds are.'], ['No, never', false, 'You can buy it. Many people haven’t.']] }, practice: ['property'] },
+			{ id: 'auto', title: 'Car insurance in Saskatchewan', about: 'What your plates cover, and what they don’t', parts: [
+				{ text: 'In Saskatchewan, basic insurance comes <b>with your plates</b>, from SGI. Whether you should add to it is the real question.' },
+				{ explore: 'set_auto', start: { which: 'What’s on the plate' } },
+				{ text: `<b>Look at the ${dollars(PLATES.others)}.</b> If you badly hurt someone in Alberta or the US, a court could award millions. You’d owe the rest yourself. Going from there to $2 million often costs less than a tank of gas a month.` },
+				{ list: ['Your record earns a discount of up to 25% on plates. Tickets and crashes you caused cost extra', 'An old car worth $3,000 doesn’t need extra damage cover. It still needs liability', 'A <b>car loan</b>? If it’s written off, you’re paid what it’s worth, and not what you owe'] },
+			], check: { ask: 'Your old car’s worth $2,500. Which part of a package policy is still worth paying for?', choices: [['More liability', true, 'It’s about what you might do to others, so your car’s value doesn’t matter.'], ['A lower deductible', false, 'There’s hardly anything to claim.'], ['Replacement cost', false, 'That’s for a new car.']] }, practice: ['auto'] },
+		] },
+		{ title: 'Leaving work', lessons: [
 			{ id: 'job', title: 'Leaving a job', about: 'What to sort out before your last day', parts: [
 				{ heading: 'Before you give notice' },
 				{ list: ['<b>Pension:</b> are you vested? What are your choices, and by when? Some can’t be undone', '<b>Benefits:</b> when do they stop? Fill prescriptions, and see the dentist and the eye doctor first', '<b>Your own health plan:</b> many insurers skip the health questions if you apply within 60 or 90 days', '<b>Money you’re owed:</b> vacation, banked time, expenses, a bonus that needs you there on a certain day', '<b>Your contract:</b> limits on where you can work next, or what you can say'] },
@@ -249,29 +527,127 @@ const Lessons = (function () {
 				{ list: [`It pays <b>${percent(WORK.share)}</b> of your pay, up to <b>$${WORK.week} a week</b> in ${YEAR}, for ${WORK.weeks} weeks`, `You need ${WORK.hours} hours of work in the last year, depending on where you live`, '<b>If you quit without a good reason</b>, by EI’s rules, you usually get nothing', `For claims that start by ${WORK.until}, there’s no waiting week, and severance doesn’t hold it up`] },
 				{ text: 'If you’re <b>let go</b>, don’t sign on the day. A lawyer’s hour often pays for itself. And if you’re going out on your own, the <a href="/guides/small-business/">Small Business Guide</a> picks up from here.' },
 			], check: { ask: 'You’re leaving for a new job in a month. What has a clock on it that people miss?', choices: [['Keeping health cover with no questions asked', true, 'After 60 or 90 days, you may be turned down for what you already have.'], ['Your TFSA', false, 'It doesn’t know where you work.'], ['CPP', false, 'It follows you from job to job.']] }, practice: ['job'] },
+			{ id: 'plans', title: 'Kinds of workplace pension', about: 'A promise, or an account', parts: [
+				{ list: ['<b>Defined benefit:</b> they promise an amount for life, from your pay and years. The risk’s theirs', '<b>Defined contribution:</b> you both put money in, and it’s worth whatever it grows to. The risk’s yours', '<b>Group RRSP:</b> like the second, with fewer rules. It usually isn’t locked in', '<b>Target benefit:</b> in between. They aim for an amount, and can cut it'] },
+				{ explore: 'plans', start: { pay: 80000, long: 25, rate: 2 } },
+				{ text: 'Most Saskatchewan government staff are in <b>PEPP</b>, which is the second kind. The employer’s share’s yours from the first day, and the money’s locked in for retirement.' },
+				{ heading: 'With an account, three things are up to you' },
+				{ list: ['<b>Put in enough</b> to get the whole match', '<b>Pick the fund.</b> If you didn’t, you’re likely in one that gets calmer as you age. That’s a fair choice', '<b>Look at it</b> once a year, with your other savings, as one pile'] },
+				{ heading: 'Can a promise be broken?' },
+				{ explore: 'case_plans', start: { which: 'Sears Canada' } },
+			], check: { ask: 'Markets fall 30% the year before you retire. Whose pension shrinks?', choices: [['The defined contribution one', true, 'It’s an account, and it’s worth what’s in it. That’s why many plans get calmer near the end.'], ['The defined benefit one', false, 'The employer has to make up the difference.'], ['Neither', false, 'One of them is just a pile of investments.']] }, practice: ['plans'], tool: 'last' },
+			{ id: 'transfer', title: 'Your pension when you leave', about: 'A choice you often can’t undo', parts: [
+				{ text: 'When you leave a job with a pension, a package comes in the mail with a form and a deadline. <b>Don’t sign it that week.</b>' },
+				{ explore: 'set_transfer', start: { which: 'Leave it there' } },
+				{ heading: 'If it’s a promised pension' },
+				{ text: 'They may offer its <b>commuted value</b>: one lump sum for all those future payments. It can look huge. Ask: could you turn that much money into the same income, for life, on your own? Usually only if you die early, or invest very well.' },
+				{ heading: 'If it’s an account, like PEPP' },
+				{ text: 'There’s less at stake. You can leave it there, and start an income from it as early as <b>50</b>. Or you can move it to a LIRA, or to another plan that has an agreement. Compare the <b>fees</b>: big plans are often far cheaper than a branch. A small balance can sometimes be taken out.' },
+				{ text: 'Be wary of anyone who gets paid when you move it. Someone who charges by the hour can check the numbers for a few hundred dollars.' },
+			], check: { ask: 'You’re offered $310,000 now, or $1,450 a month for life from 65. What do you most need to know?', choices: [['What it would cost to buy that income yourself', true, 'Then your health, your other income, and if it goes up with prices.'], ['What $310,000 would buy today', false, 'It’s locked in. It isn’t for a boat.'], ['What your coworkers took', false, 'They have other lives, and maybe other mistakes.']] }, practice: ['transfer'], tool: 'last' },
+			{ id: 'severance', title: 'Losing a job and severance', about: 'What you’re owed, and what you can ask for', parts: [
+				{ text: 'There are two amounts. The law sets a <b>minimum</b>. Courts often award much more, called <b>reasonable notice</b>, based on your age, years, job, and how hard it’ll be to find another.' },
+				{ list: ['<b>Saskatchewan’s minimum:</b> 1 week after 13 weeks of work, 2 after a year, 4 after three, 6 after five, and 8 after ten', '<b>Reasonable notice:</b> for a long-serving person in a senior job, sometimes around a month for each year', 'A <b>contract</b> can limit it to the minimum, if it’s worded properly. Many aren’t'] },
+				{ explore: 'severance', start: { pay: 90000, lump: 40000 } },
+				{ list: ['<b>Don’t sign on the day.</b> You usually have a week or more. If they push, that tells you something', 'Pay for an hour with an <b>employment lawyer</b>', 'Ask for <b>benefits</b> to continue, a letter of reference, and money for retraining', 'If you have <b>RRSP room</b>, some can go straight in with no tax held back', 'Fired “for cause” gets nothing, but it’s hard to prove. Poor results alone often aren’t enough'] },
+				{ explore: 'case_severance', start: { which: 'Matthews v. Ocean Nutrition' } },
+			], check: { ask: 'You’re let go after 12 years, at 54, and offered eight weeks’ pay if you sign today. What’s likely true?', choices: [['It’s the legal minimum, and a court might give far more', true, 'Eight weeks is what they had to pay anyway. An hour’s advice is well worth it.'], ['It’s generous', false, 'It’s the least the law allows.'], ['It’s gone tomorrow', false, 'They owe you the minimum whether you sign or not.']] }, practice: ['severance'], tool: 'severance' },
+			{ id: 'ei', title: 'Employment Insurance', about: 'Who gets it, how much, and what it does to your tax', parts: [
+				{ explore: 'ei', start: { pay: 80000, long: 20, other: 40000 } },
+				{ list: [`<b>Regular:</b> for ${WORK.weeks} weeks, if you lost your job through no fault of your own and you’re looking for work`, `<b>Sickness:</b> up to ${LEAVE.sick} weeks, with a medical note`, '<b>Caring for someone</b> who’s gravely ill or hurt: 15 to 35 weeks'] },
+				{ heading: 'If you quit' },
+				{ text: 'You usually get nothing, unless it was the <b>only reasonable choice</b>: harassment, unsafe work, a big pay cut, or following a spouse who moved. If a contract simply ends, that isn’t quitting.' },
+				{ list: ['<b>Apply right away</b>, even before you have your record of employment. Wait more than four weeks, and you can lose some', 'Report every two weeks, and <b>say what you earned</b>. You lose 50¢ of EI for each dollar, up to a point', 'Turned down? You have <b>30 days</b> to ask for another look', 'Self-employed? You’re not covered, except for special benefits, if you signed up a year ahead'] },
+			], check: { ask: 'You leave a government job on purpose to start contracting. Can you collect EI while you look for clients?', choices: [['Almost surely not', true, 'You chose to leave. Plan your savings as if there’s none.'], ['Yes, you paid in for years', false, 'It’s insurance for losing a job, and not a savings account.'], ['Yes, for half as long', false, 'It’s all or nothing.']] }, practice: ['ei'], tool: 'ei' },
+			{ id: 'leave', title: 'Maternity and parental leave', about: 'Two lengths, and about the same money', parts: [
+				{ explore: 'leave', start: { pay: 75000 } },
+				{ list: [`<b>Maternity:</b> ${LEAVE.mother} weeks, for whoever gave birth`, `<b>Parental, standard:</b> up to ${LEAVE.both} weeks between you, and ${LEAVE.one} for one`, `<b>Parental, extended:</b> up to ${LEAVE.longBoth} weeks between you, and ${LEAVE.longOne} for one, at ${percent(LEAVE.extended)} of pay`, 'The extra weeks are there <b>only if you share</b>. If the second parent takes none, they’re gone'] },
+				{ text: 'Your <b>employer</b> may top it up. Ask how long you’d have to stay afterward, or pay it back.' },
+				{ heading: 'Before the baby' },
+				{ list: ['Practise living on the lower income for three months, and save the difference', 'Add the baby to your health plan <b>within 31 days</b>', 'Apply for the child benefit when you register the birth. It’s one form', 'EI is taxed, and too little is often held back. Put some aside', 'Make a will'] },
+			], check: { ask: 'You pick the extended option, then go back to work after 12 months. How did that go?', choices: [['You got less than you could have', true, 'You were paid at the lower rate, and never collected the later weeks.'], ['The same either way', false, 'Only if you take the whole time.'], ['They pay you the difference', false, 'You can’t switch once it’s begun.']] }, practice: ['leave'] },
+		] },
+		{ title: 'Retirement', lessons: [
 			{ id: 'pension', title: 'CPP and OAS', about: 'What you’ll get, and when to start', parts: [
-				{ list: [`<b>CPP</b> comes from what you paid in at work. In 2026, the most for someone starting at 65 was about ${dollars(PENSION.cpp.most)} a month. The average was about <b>$${PENSION.cpp.usual}</b>`, `<b>OAS</b> comes from living in Canada. After ${PENSION.oas.years} years here as an adult, it’s about $${PENSION.oas.most} a month in early ${YEAR}. You need at least ${PENSION.oas.least}`, '<b>GIS</b> is extra for people with little else'] },
+				{ list: [`<b>CPP</b> comes from what you paid in at work. In 2026, the most for someone starting at 65 was about ${dollars(PENSION.cpp.most)} a month. The average was about <b>$${PENSION.cpp.usual}</b>`, `<b>OAS</b> comes from living in Canada. After ${PENSION.oas.years} years here as an adult, it’s about $${PENSION.oas.most} a month in early ${YEAR}. You need at least ${PENSION.oas.least}`, '<b>GIS</b> is extra for people with little else. It’s taken back quickly as other income rises, but TFSA money doesn’t count'] },
 				{ explore: 'cpp', start: { full: 900, age: 65, until: 85 } },
 				{ list: ['Start CPP at <b>60</b>, and it’s 36% less for life. Wait until <b>70</b>, and it’s 42% more', 'OAS starts at 65. Waiting until 70 adds 36%', `If your income’s over <b>${dollars(PENSION.oas.back)}</b> in ${YEAR}, you pay back some OAS: 15¢ of each dollar above that`] },
 				{ text: 'Waiting suits you if you’re healthy and have other money. Starting early makes sense if you need it, or don’t expect a long life. <b>Your own estimate’s on My Service Canada Account.</b>' },
 			], check: { ask: 'Why do planners often call waiting for CPP “insurance”?', choices: [['It pays the most if you live a very long time', true, 'That’s when savings run out, and a bigger cheque for life matters most.'], ['It pays out if you die', false, 'It’s the other way around: that’s when waiting costs you.'], ['You have to buy it', false, 'You’ve already paid in.']] }, practice: ['cpp'], tool: 'cpp' },
-			{ id: 'enough', title: 'How much is enough?', about: 'A rough target, and its limits', parts: [
+			{ id: 'earned', title: 'How CPP is worked out', about: 'Years, pay, and what’s left out', parts: [
+				{ text: 'CPP looks at how much you paid in, compared with the most you could have, over your working life.' },
+				{ explore: 'earned', start: { long: 30, share: 85 } },
+				{ list: ['Your lowest <b>17%</b> of months are dropped: about eight years', 'Years at home with a child <b>under seven</b> can be left out too. You have to ask', 'The plan’s been getting bigger <b>since 2019</b>, so younger people will get more', 'After a split, credits built up together can be shared. Couples over 60 can share pensions, to save tax'] },
+				{ heading: 'If you stop work early' },
+				{ text: 'Retire at 55 and start CPP at 65, and those ten years count as <b>zeros</b>, apart from what’s dropped. The estimate on the government’s website assumes that you keep earning. Allow for that.' },
+				{ heading: 'If you die' },
+				{ text: 'Your spouse may get a survivor’s pension, and there’s a one-time <b>$2,500</b>. It can be $5,000 if there’s no spouse and you’d never collected. Someone who already has a full CPP gets little or nothing more.' },
+				{ text: 'If you’re self-employed, you pay both halves. If you pay yourself only dividends, you pay nothing, and earn nothing.' },
+			], check: { ask: 'You’ll stop work at 58. Your online estimate says $1,150 a month at 65. What should you assume?', choices: [['It’ll be lower', true, 'It expects seven more years of pay that won’t happen.'], ['Exactly that', false, 'Only if you worked until 65.'], ['Higher, since you’ll wait', false, 'Waiting past 65 raises it. Not working before then lowers it.']] }, practice: ['earned'], tool: 'cpp' },
+			{ id: 'enough', title: 'Retirement savings targets', about: 'A rough number, and its limits', parts: [
 				{ text: 'Start with <b>what you’d spend</b>, and not what you earn. Work costs stop. So does saving, and with luck the mortgage. Take off your pensions. Savings have to cover the rest.' },
 				{ explore: 'last', start: { have: 600000, spend: 25000, rate: 3 } },
 				{ text: 'The best-known rule: have about <b>25 times</b> what you’ll take out in the first year. That’s the same as taking out <b>4%</b>. It was worked out from American history, for about 30 years. If you retire at 50, use less.' },
 				{ list: ['A bad market in the <b>first few years</b> does the most harm. Keep a few years of spending somewhere calm', 'Being able to <b>spend less</b> in a bad year helps more than any formula', 'Even a little part-time work changes the sums a lot'] },
 				{ text: 'If this looks impossible: CPP and OAS together already replace much of a modest income. Every bit past that is yours.' },
 			], check: { ask: 'You’ll spend $45,000 a year, and pensions will bring in $25,000. About how much in savings is the rule of thumb?', choices: [['$500,000', true, 'Savings have to cover $20,000 a year. Times 25.'], ['$1,125,000', false, 'You’ve forgotten the pensions.'], ['$1 million, like everyone says', false, 'It depends on what you spend, and what else you have.']] }, practice: ['enough'], tool: 'last' },
-			{ id: 'together', title: 'Money with someone else', about: 'Couples, co-signing, and splitting up', parts: [
+			{ id: 'early', title: 'Savings rate and early retirement', about: 'The share matters more than the pay', parts: [
+				{ text: 'How long until you could stop working? Your salary hardly matters. What matters is <b>how much of it you keep</b>.' },
+				{ explore: 'early', start: { save: 20, rate: 4 } },
+				{ text: 'You don’t have to retire to use this. Enough to cover <b>five years</b> lets you turn down a bad job. Enough to cover the <b>basics</b> lets you work part-time, or at something you like better. Every bit buys some freedom.' },
+				{ heading: 'If you do stop early' },
+				{ list: ['25 times what you spend was worked out for <b>30 years</b>. For 40 or 50, use 28 to 33', 'CPP will be smaller, and you’ll pay for your own health plan', 'You need money you can <b>reach</b>: a LIRA is locked until about 55', 'Low-income years are a good time to take some out of an RRSP'] },
+			], check: { ask: 'Two people save 40% of their pay. One takes home $50,000 and the other $110,000. Who gets there first?', choices: [['About the same time', true, 'The bigger earner also spends more, so needs a bigger pile.'], ['The one with $110,000', false, 'They save more, and they have more to replace.'], ['The one with $50,000', false, 'Pensions might help them a bit sooner. The savings part’s the same.']] }, practice: ['early'], tool: 'early' },
+			{ id: 'start', title: 'Order of returns', about: 'Why the first few years matter most', parts: [
+				{ text: 'While you’re <b>saving</b>, a crash is a sale. Once you’re <b>spending</b>, it isn’t: you have to sell shares while they’re down, and those shares never recover.' },
+				{ explore: 'start', start: { spend: 35000 } },
+				{ text: 'Planners call it <b>sequence risk</b>. It’s worst from about five years before you stop work to ten years after.' },
+				{ heading: 'What helps' },
+				{ list: ['<b>Two or three years</b> of spending in cash and GICs, so you don’t have to sell in a bad year', '<b>Fewer shares</b> right around the day you stop', '<b>Spend a bit less</b> after a bad year. Skipping a raise helps a lot', '<b>More income for life:</b> waiting for CPP and OAS, or an annuity', 'A little <b>part-time work</b> in the first years'] },
+				{ explore: 'case_start', start: { which: 'Japan’s lost decades' } },
+			], check: { ask: 'Two people retire with the same savings and get the same average return over 20 years. One runs out. How?', choices: [['The bad years came first', true, 'They were selling at low prices, with nothing left to grow back.'], ['A math mistake', false, 'It’s real. The order matters when you’re taking money out.'], ['They paid more tax', false, 'It could add to it. But order alone can do this.']] }, practice: ['start'], tool: 'last' },
+			{ id: 'rrif', title: 'RRIFs and minimum withdrawals', about: 'When the RRSP has to start paying out', parts: [
+				{ text: `By the end of the year you turn <b>${ROOM.rrsp.until}</b>, an RRSP has to become a RRIF (or an annuity). From the next year, you have to take some out. The share goes up as you age.` },
+				{ explore: 'rrif', start: { have: 400000, age: 72, rate: 4 } },
+				{ list: ['You can use your <b>younger spouse’s</b> age, to take out less', 'You can turn <b>part</b> of it into a RRIF at 65, to split income and use the $2,000 pension credit', 'No tax’s held back on the minimum, so <b>save some for April</b>', 'It counts as income, so it can cost you some OAS'] },
+				{ text: 'Forced withdrawals don’t force you to <b>spend</b>. And don’t fear taking more than the minimum: many people live too carefully, and leave a large tax bill in the year they die.' },
+				{ text: 'Ottawa has proposed letting people keep an RRSP for life. It isn’t law as of December 2026.' },
+			], check: { ask: 'You’re 74, and don’t need your RRIF money. What do you have to do?', choices: [['Take out the minimum, pay tax, and save it elsewhere', true, 'A TFSA’s a good place, if you have room.'], ['Nothing, if you don’t need it', false, 'The minimum isn’t optional.'], ['Move it back to an RRSP', false, 'You’re past the age for that.']] }, practice: ['rrif'], tool: 'rrif' },
+			{ id: 'draw', title: 'Which savings to spend first', about: 'Ordinary, RRSP or TFSA', parts: [
+				{ text: 'With several accounts, the order you empty them changes your tax by a lot. There’s no single right answer, but there’s a goal: <b>keep your taxable income level</b> from year to year, and avoid big spikes.' },
+				{ explore: 'set_draw', start: { which: 'RRSP or RRIF' } },
+				{ heading: 'An example' },
+				{ text: `You stop work at 62 with an RRSP and a TFSA. If you live on the TFSA until 71, you’ll pay almost no tax. Then CPP, OAS and a big RRIF all land at once, taxed high, and OAS is taken back above ${dollars(PENSION.oas.back)}. If you’d drawn the RRSP down from 62, and waited until 70 for CPP, you’d likely have paid less in all.` },
+				{ list: ['<b>Low income?</b> Do the reverse. RRSP money can cut the Guaranteed Income Supplement by 50¢ on the dollar. Use the RRSP up before 65', '<b>A couple?</b> Even out both your incomes', 'A planner who’s paid by the hour can run this for you. It’s one of the times it’s worth it'] },
+			], check: { ask: 'You’re 63, retired, with no pensions yet and a large RRSP. Why might you take money out before you have to?', choices: [['Your tax rate’s low now, and will be higher later', true, 'You’re filling up the cheap brackets while they’re empty.'], ['RRSPs stop growing at 63', false, 'They grow as long as they’re invested.'], ['To get more GIS', false, 'If your RRSP is large, GIS likely isn’t for you.']] }, practice: ['draw'], tool: 'rrif' },
+		] },
+		{ title: 'Family and estates', lessons: [
+			{ id: 'together', title: 'Couples and shared finances', about: 'Sharing, and co-signing', parts: [
 				{ text: 'There’s no one right way to share. There’s only one wrong way: <b>never talking about it</b>.' },
 				{ explore: 'together', start: { one: 5500, two: 3000, bills: 4000 } },
 				{ heading: 'In Saskatchewan' },
-				{ list: ['After <b>two years</b> living together, the law treats you much like a married couple if you split up. What you each gained is generally shared', 'The <b>family home</b> gets special treatment, even if one of you owned it first', 'You can agree on something else, in writing, with <b>a lawyer each</b>'] },
+				{ list: ['After <b>two years</b> living together, the law treats you much like a married couple if you split up. The lesson “Separation and money” has what’s shared', 'The <b>family home</b> gets special treatment, even if one of you owned it first', 'You can agree on something else, in writing, with <b>a lawyer each</b>'] },
 				{ heading: 'Co-signing' },
 				{ text: 'If you co-sign a loan, you owe <b>all of it</b> when the other person doesn’t pay. Only do it if you could pay it yourself, and still have them at Christmas.' },
 				{ text: 'And if someone <b>controls</b> your money, takes your pay, or makes you ask for groceries, that’s a kind of abuse. In Saskatchewan, 211 can point you to help, by phone or text.' },
+				{ explore: 'case_together', start: { which: 'Kerr v. Baranow' } },
 			], check: { ask: 'You’ve lived together for four years in the house you bought before you met. You split up. Is the house simply yours?', choices: [['Not simply. The law may give your partner a share', true, 'The family home is treated differently from other things. Talk to a lawyer early.'], ['Yes, it’s in your name', false, 'After two years together, that doesn’t settle it.'], ['No, you lose it', false, 'It’s usually about its value, and not who gets the keys.']] }, practice: ['together'] },
-			{ id: 'will', title: 'Wills, and who decides', about: 'It’s for the people you leave', parts: [
+			{ id: 'split', title: 'Separation and money', about: 'First steps, and what gets shared', parts: [
+				{ text: 'It’s one of the hardest things there is, and you may have to make big decisions while you feel awful. Take the few that can’t wait, and leave the rest.' },
+				{ explore: 'set_split', start: { which: 'Write down the date' } },
+				{ heading: 'What’s shared, in Saskatchewan' },
+				{ list: ['What you each <b>gained while together</b> is generally split in half, pensions and RRSPs included', 'What you brought in is usually yours, but the <b>family home</b> is different', 'An RRSP can move between you <b>with no tax</b>, under a written agreement. Don’t cash it in', 'Compare things <b>after tax</b>: $100,000 of RRSP isn’t worth $100,000 of TFSA'] },
+				{ text: 'You each need <b>your own lawyer</b>. A mediator is often cheaper than a fight. The province has free help for families, and Legal Aid if your income’s low.' },
+				{ explore: 'case_split', start: { which: 'Rick v. Brandsema' } },
+			], check: { ask: 'You’re offered the $90,000 TFSA, and your ex keeps the $90,000 RRSP. Is it even?', choices: [['No. You’d be ahead', true, 'They’ll owe tax on every dollar of the RRSP when it comes out.'], ['Yes, $90,000 each', false, 'One’s been taxed, and one hasn’t.'], ['No. They’d be ahead', false, 'It’s the other way around.']] }, practice: ['split'] },
+			{ id: 'parents', title: 'Helping aging parents', about: 'Talk early, and write things down', parts: [
+				{ explore: 'set_parents', start: { which: 'Start early' } },
+				{ text: 'The aim’s to help while <b>they still decide</b>. An odd choice isn’t the same as not being able to choose.' },
+				{ heading: 'A joint account, and a fight' },
+				{ explore: 'case_parents', start: { which: 'Pecore v. Pecore' } },
+				{ list: ['Set up <b>direct deposit</b> and automatic bills', 'Ask the bank for a <b>trusted contact</b> on their investments', 'Check they get <b>GIS</b>, and Saskatchewan’s income plan for seniors. Many who qualify don’t apply', 'If you give up work to help, look up EI’s caregiving benefits'] },
+			], check: { ask: 'Your mother wants help with her bills, and trusts you. What usually works better than adding your name to her account?', choices: [['A power of attorney', true, 'You can pay her bills, and it stays clearly her money.'], ['Moving her money into your account', false, 'Then your debts can reach it, and your brothers and sisters will wonder.'], ['Her sharing her PIN', false, 'It can cost her the bank’s protection.']] }, practice: ['parents'] },
+			{ id: 'will', title: 'Wills and powers of attorney', about: 'It’s for the people you leave', parts: [
 				{ text: 'If you die without a will, the <b>law</b> picks who gets what. It may not be who you’d pick.' },
 				{ explore: 'will', start: { worth: 500000, spouse: 'yes', kids: 'more' } },
 				{ heading: 'Three papers' },
@@ -279,17 +655,50 @@ const Lessons = (function () {
 				{ heading: 'And one thing people forget' },
 				{ text: 'The <b>name on your RRSP, TFSA, pension and life insurance</b> goes ahead of your will. If it’s still your ex, your ex very likely gets it. Check them all once a year.' },
 				{ text: `Probate, a court’s okay on the will, costs <b>$${PROBATE} for each $1,000</b> here. A lawyer’s will is often a few hundred dollars. A handwritten one can count too, if it’s all in your writing and signed, but unclear ones start fights.` },
+				{ explore: 'case_will', start: { which: 'Moore v. Sweet' } },
 			], check: { ask: 'You’re 30, with a partner and a baby. Why bother with a will now?', choices: [['To say who’d raise the baby, and look after the money', true, 'Without one, a court and the province have to work it out.'], ['You don’t need one until you’re old', false, 'It’s most needed when children are small.'], ['To save tax', false, 'It can help a little. It isn’t the reason.']] }, practice: ['will'] },
-			{ id: 'scams', title: 'Scams', about: 'They rush you, and ask for quiet', parts: [
+			{ id: 'death', title: 'Tax when someone dies', about: 'No inheritance tax, but a last big return', parts: [
+				{ text: 'Canada has no inheritance tax. What it has is a <b>final tax return</b>. The person’s taxed as if they’d sold everything the day they died, and cashed in their RRSP or RRIF.' },
+				{ explore: 'death', start: { income: 50000, rrsp: 300000, gain: 0 } },
+				{ list: ['<b>To a spouse:</b> it can all roll over, with no tax until the second person dies', '<b>RRSP to a dependent child or grandchild:</b> some special rules can help', '<b>TFSA:</b> name your spouse as <b>successor holder</b>, and it simply becomes theirs', '<b>Life insurance</b> isn’t taxed'] },
+				{ text: 'If you <b>receive</b> an inheritance, you usually owe nothing. You only pay tax on what it earns after that.' },
+				{ heading: 'A trap' },
+				{ text: 'Name one child on a $300,000 RRIF, and leave the house to the other. The RRIF goes out whole. But the <b>tax on it comes out of the estate</b>: that is, from the house. It’s a common way to start a feud.' },
+			], check: { ask: 'Your aunt leaves you $50,000 in cash. How much tax do you pay on it?', choices: [['None', true, 'Her estate paid any tax first. You’ll pay on what it earns from here.'], ['Half of it', false, 'There’s no inheritance tax in Canada.'], ['It’s added to your income', false, 'It isn’t income. Interest you earn on it will be.']] }, practice: ['death'] },
+			{ id: 'executor', title: 'Being an executor', about: 'A year of paperwork, in five steps', parts: [
+				{ text: 'If someone asks you, <b>you can say no</b>. It often takes a year or more. If you do say yes, ask now where the will and the list of accounts are.' },
+				{ explore: 'set_executor', start: { which: '1. The first week' } },
+				{ list: ['Keep the estate’s money in <b>its own account</b>. Never mix it with yours', 'Write everything down, with dates', 'You can <b>pay for help</b> out of the estate: a lawyer, an accountant, a cleaner', 'If you already dealt with the estate, it’s hard to back out. Decide before you start'] },
+				{ text: 'Go slowly. You’re grieving too, and very little of it’s urgent. <b>If a relative’s pushing for money early, blame the clearance certificate.</b>' },
+			], check: { ask: 'Your brother wants his share now. The final tax return isn’t done. What’s the danger in paying him?', choices: [['If tax is owed later, you could have to pay it', true, 'That’s what the clearance certificate protects you from.'], ['He’d spend it', false, 'It’s his. But you’re the one at risk.'], ['There isn’t any, it’s his', false, 'Debts and tax come first, by law.']] }, practice: ['executor'] },
+		] },
+		{ title: 'Fraud and staying on track', lessons: [
+			{ id: 'scams', title: 'Fraud and scams', about: 'They rush you, and ask for quiet', parts: [
 				{ text: `Canadians reported losing <b>$${FRAUD.lost} million</b> to fraud in 2025. Half of it was fake investments. Fewer than one in ten people report it, so the real number’s far bigger. <b>Smart people get caught.</b>` },
 				{ heading: 'What they have in common' },
 				{ list: ['It’s <b>urgent</b>', 'It’s a <b>secret</b>: don’t tell your family, or the bank', 'You pay in a way that <b>can’t be undone</b>: e-transfer, wire, crypto, gift cards, or cash to a courier', 'It started with <b>them</b> reaching you'] },
+				{ heading: 'The usual kinds' },
+				{ explore: 'set_scams', start: { which: 'Fake investment' } },
 				{ heading: 'So have a rule' },
 				{ list: ['<b>Hang up, and call back</b> on a number you find yourself', '<b>Tell one person</b> before you send money', 'Never let anyone <b>control your screen</b>, or read them a code', 'Pick a <b>family code word</b>. A voice can be copied from a few seconds of video'] },
 				{ heading: 'If it’s happened' },
 				{ text: `Call your <b>bank</b> right now, then the police, then the Canadian Anti-Fraud Centre at <b>${FRAUD.phone}</b>. Change your passwords. Watch out for people offering to get it back for a fee: it’s often the same ones.` },
 			], check: { ask: 'The caller knows your name, your address, and the last four digits of your card. Does that prove it’s the bank?', choices: [['No', true, 'All of that gets stolen and sold. Hang up, and call the number on your card.'], ['Yes', false, 'It’s how they get you to trust them.'], ['Yes, if they’re polite', false, 'They’re very polite.']] }, practice: ['scams'] },
-			{ id: 'year', title: 'A year of money', about: 'Eight dates, and one good afternoon', parts: [
+			{ id: 'identity', title: 'Identity theft', about: 'How to make it harder, and what to do', parts: [
+				{ heading: 'Before' },
+				{ list: ['A <b>password manager</b>, with a different password everywhere. Your <b>email</b> matters most, since it can reset the rest', '<b>Two-step sign-in</b> on email, bank and the CRA. An app’s better than a text', 'Keep your <b>SIN</b> to your employer, bank and the CRA. A landlord or store can ask, and you can say no', 'Alerts for every purchase. You’ll know in a minute'] },
+				{ heading: 'After' },
+				{ explore: 'set_identity', start: { which: 'Lock what they have' } },
+				{ text: 'You’re almost never on the hook for a loan someone took in your name, but proving it takes time. <b>Keep a file:</b> who you called, when, and what they said.' },
+			], check: { ask: 'Which one account should you protect the most?', choices: [['Your main email', true, 'Whoever has it can reset nearly every other password you have.'], ['Your bank', false, 'Second. It can often be reset by email.'], ['Your streaming account', false, 'They’d only ruin your recommendations.']] }, practice: ['identity'] },
+			{ id: 'cases', title: 'Notable financial events', about: 'What went wrong, and what each one teaches', parts: [
+				{ text: 'Most of the ideas in this guide were learned the hard way, by real people. Here are the ones about fraud. The rest are in the lessons they go with, and all of them are under Tools.' },
+				{ explore: 'case_scams', start: { which: 'Earl Jones' } },
+				{ text: 'Look for what repeats:' },
+				{ list: ['<b>Trust came from people</b>, and not from proof: a friend, a church, a famous name', '<b>Returns were too smooth</b>, or too good', '<b>Too much was in one place</b>: one company, one city, one adviser', '<b>“It’s always been fine”</b> was the last thing people said'] },
+				{ text: 'You don’t have to be smarter than everyone. Spread your money out, keep what’s guaranteed under its limit, and check who’s registered. Then almost none of these could have ruined you.' },
+			], check: { ask: 'What would have helped the most people in these stories?', choices: [['Not having everything in one place', true, 'It works even when you’re fooled, and anyone can be.'], ['Being smarter', false, 'Doctors, pension funds and banks were all caught.'], ['Reading the news every day', false, 'By the time it’s in the news, it’s over.']] }, practice: ['cases'], tool: 'cases' },
+			{ id: 'year', title: 'A yearly financial calendar', about: 'Eight dates, and one good afternoon', parts: [
 				{ list: Rules.DATES.map(([month, day, what]) => `<b>${['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][month - 1]} ${day}:</b> ${what}`) },
 				{ heading: 'One afternoon a year' },
 				{ list: ['Work out your <b>net worth</b>', 'Get your <b>credit reports</b>', 'Check the <b>names</b> on your accounts and insurance', 'Call about your <b>phone, internet and insurance</b>', 'Raise your automatic savings by <b>a little</b>, even $25'] },

@@ -47,5 +47,3 @@ test('the tools answer', async ({ page }) => {
 	await tool(page, 'depth'); await type(page, { 'depth-heat': 735, 'depth-squeeze': 25 }); await expect(answer).toContainText('About 91 km down'); await expect(answer).toContainText('sinking plate');
 	await tool(page, 'ores'); await type(page, { 'ores-find': 'gold' }); await expect(answer).toContainText('Homestake');
 });
-
-test('the right answer in a lesson isn’t always in the same place', () => { for (const at of [0, 1, 2]) expect(Lessons.LIST.filter(({ check }) => check.choices[at][1]).length, String(at)).toBeGreaterThan(10); });

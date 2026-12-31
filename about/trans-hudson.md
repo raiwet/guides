@@ -68,7 +68,7 @@ Lessons done, scores and what you type are kept on the device (localStorage, `tr
 ## When changing it
 
 - **It's about this one belt.** How oceans and mountains work in general is in the Tectonics Guide. Each domain in full is in Geologic Domains. Ore in full is in Deposit and Mineral Systems. Link to them.
-- **In a lesson's question, write the right answer first.** The end of `lessons.js` moves it, so it isn't always first on the page.
+- **In a lesson's question, write the right answer first.** The shared `learn.js` moves it, so it isn't always first on the page.
 - **A step** is one entry in `STEPS` and one drawing in `figures.js` with the same id. Steps have to follow on with no gap. A test checks.
 - **A domain** needs the same id as in Geologic Domains, since the tool links to it.
 - **A set or a history** has to be used in a lesson. A test checks that too.
