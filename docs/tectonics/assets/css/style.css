@@ -1,0 +1,15 @@
+/* The tool's own colours. look.js swaps in the site's when you come from raiwet.ca. The drawings' colours are in learn-parts.css, and the rocks' in the guides' rocks.css. */
+@layer tool {  /* after the shared layers, before states (see tool.css) */
+
+:where(html) { --brand: #2f6b4f; }
+@media (prefers-color-scheme: dark) { :where(html) { --brand: #8fd6b1; } }
+
+/* Continents, sea floor and mantle, cut open. Pale enough for dark words, by day and by night */
+.land { fill: #ecd3b4; } .land-two { fill: #d9c0dc; } .old-land { fill: #e5b9bd; } .sea-floor { fill: #9fb58f; } .deep-plate { fill: #cfc9bd; } .soft { fill: #efb08c; } .sea { fill: #bfe0f2; }
+.margin { fill: #f2e6a6; } .debris { fill: #c9b27c; } .arc { fill: #c6a3a0; } .pluton { fill: #f6cfc4; } .melt { fill: #e2571e; } .melt-line { stroke: #e2571e; } .slice { fill: #4f7a5a; }
+.cut-edge { stroke: #3a332a; stroke-width: 1; } .fault { fill: none; stroke: #3a332a; stroke-width: 1.8; } .push { stroke: #3a332a; } .old-top { fill: none; stroke: #3a332a; stroke-width: 1.2; stroke-dasharray: 4 4; }
+.cut-picked { fill: none; stroke: var(--second); stroke-width: 3.4; }
+.globe { fill: #dfeaf0; stroke: #3a332a; stroke-width: 1.4; } .globe-line { fill: none; stroke: #7d8f99; stroke-width: 1; } .globe-line-picked { fill: none; stroke: #b3261e; stroke-width: 2.6; } .globe-push { stroke: #b3261e; } .pole { fill: #b3261e; }
+.figure .on-cut { stroke: rgb(255 255 255 / 60%); stroke-width: 3; paint-order: stroke; }  /* words over the drawings, which stay pale at night */
+
+}

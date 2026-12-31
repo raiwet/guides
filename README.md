@@ -58,6 +58,7 @@ Live at **[raiwet.ca/guides](https://raiwet.ca/guides/)**, served by GitHub Page
 | [Statistics Guide](https://raiwet.ca/guides/statistics/) | [about/statistics.md](about/statistics.md) |
 | [Stocks, Trading and Markets Guide](https://raiwet.ca/guides/markets/) | [about/markets.md](about/markets.md) |
 | [Structure Guide](https://raiwet.ca/guides/structure/) | [about/structure.md](about/structure.md) |
+| [Tectonics Guide](https://raiwet.ca/guides/tectonics/) | [about/tectonics.md](about/tectonics.md) |
 | [Weather and Climate Guide](https://raiwet.ca/guides/weather/) | [about/weather.md](about/weather.md) |
 | [Web Development Guide](https://raiwet.ca/guides/web-development/) | [about/web-development.md](about/web-development.md) |
 | [Well-Site Guide](https://raiwet.ca/guides/well-site/) | [about/well-site.md](about/well-site.md) |
@@ -90,7 +91,7 @@ Found a mistake? Fix it in the guide, and note it in its `about` file.
 | `docs/assets/js/taxes.js` | Income tax, CPP and EI for one person in Saskatchewan. Its rates change every January. Shared by the Personal Finance and Small Business Guides |
 | `docs/assets/js/heat.js` | How a dyke or sill cools, and heats what’s beside it. Shared by the Igneous and Metamorphic Guides |
 | `docs/assets/js/time.js`, `docs/assets/css/time.css` | The time chart: every age, its colours, and its drawings. Shared by the Geology, Geologic Time, Fossils and Dinosaurs Guides, and Mineral Systems uses its ages. When the world’s chart changes, change it here |
-| `docs/assets/js/cases.js` | Real places that teach something: turns a guide’s list of them into drawings, problems and the Notable places tool. Shared by the Deposit, Geochemistry, Geophysics, Igneous, Metamorphic, Mineralogy, Sedimentary and Structure Guides, whose lists are in their own `places.js` |
+| `docs/assets/js/cases.js` | Real places that teach something: turns a guide’s list of them into drawings, problems and the Notable places tool. Shared by the Deposit, Geochemistry, Geophysics, Igneous, Metamorphic, Mineralogy, Sedimentary, Structure and Tectonics Guides, whose lists are in their own `places.js` |
 | `docs/assets/js/years.js` | Years BCE and CE, old and new calendars, radiocarbon, and timelines. Shared by the Ancient Civilizations and History Guides |
 | `docs/<guide>/` | One guide: its page, styles, scripts and icons. The folder's name is its address |
 | `about/<guide>.md` | What each of its files is for, and where its facts and numbers come from |
