@@ -1,0 +1,17 @@
+/* The tool's own colours. look.js swaps in the site's when you come from raiwet.ca. The drawings' colours are in learn-parts.css. */
+@layer tool {  /* after the shared layers, before states (see tool.css) */
+
+:where(html) { --brand: #7a5410; }
+@media (prefers-color-scheme: dark) { :where(html) { --brand: #ecc878; } }
+
+/* Rock, water and land. Pale enough for dark words, by day and by night */
+.sky { fill: #eaf1f4; } .land { fill: #e9e0c2; } .rock { fill: #d5d1cb; } .water { fill: #a9d3ea; } .ore { fill: #e5a87c; } .wall { fill: #b3a692; } .built { fill: #a9c3a4; } .ice { fill: #f4fafc; } .paper { fill: #f6f1e2; }
+.sandstone { fill: #ecd795; } .siltstone { fill: #dccbaa; } .mudstone { fill: #b9bdb7; } .limestone { fill: #b4d0e2; } .salt { fill: #f0cfd8; } .till { fill: #d6b98f; } .base { fill: #d3a59b; } .oil { fill: #3c332b; } .gap { fill: rgb(246 241 226 / 75%); }
+.edge { stroke: #5a5142; stroke-width: 0.9; } .heavy { fill: none; stroke: #3a332a; stroke-width: 2; } .mark { stroke: #3a332a; } .way { fill: none; stroke: #b3261e; stroke-width: 2.6; } .dashes { fill: none; stroke: #1c5f8f; stroke-width: 1.6; stroke-dasharray: 5 3; }
+.border { fill: none; stroke: #6f675a; stroke-width: 1; stroke-dasharray: 4 3; } .rim { fill: none; stroke: #3a332a; stroke-width: 1.6; } .reef { fill: #b3261e; stroke: #fff; } .pin { fill: #3a332a; }
+.figure .on-land { fill: var(--ink); stroke: rgb(255 255 255 / 70%); stroke-width: 3; paint-order: stroke; }  /* words over the drawings, which stay pale at night */
+.figure .light { fill: #fff; font-weight: 700; }
+#tool-fields div:has(> .well-name) { display: grid; gap: 12px; } .well-name { margin: 14px 0 -6px; font-weight: 700; }
+.flip-row { display: flex; gap: 6px; } .flip-row input { flex: 1; min-width: 0; } .flip-row .flip { flex: none; width: 46px; padding: 0; font-size: 20px; }
+
+}

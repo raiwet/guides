@@ -424,6 +424,7 @@ const Lessons = (function () {
 				{ heading: 'What makes a good marker' },
 				{ list: ['<b>It’s wide:</b> the same in every well for tens of kilometres', '<b>It’s sharp:</b> a jump on the gamma, and not a slow drift', '<b>It’s one of a kind:</b> a colour, a mineral, or a very hot gamma', 'It formed <b>all at once</b>. Ash beds and flooding shales are best. River sands are the worst'] },
 				{ text: 'Every layer under Saskatchewan, with where to find it, is in <a href="/geology/stratigraphy/saskatchewan/">Stratigraphy</a>. Matching by flooding surfaces is in the <a href="/guides/sequence-stratigraphy/">Sequence Stratigraphy Guide</a>.' },
+				{ text: 'The <a href="/guides/western-basin/">Western Canada Sedimentary Basin Guide</a> lines up layers’ names across borders, and tells the story behind them.' },
 			], check: { ask: 'Which one makes the best marker over a whole region?', choices: [['A thin ash bed with a gamma spike', true, 'It fell everywhere, at one time.'], ['A thick river sand', false, 'It may be gone at the next well.'], ['A change in drilling rate', false, 'That could be the bit, or the driller.']] }, practice: ['basins'] },
 		] },
 		{ title: 'Core, tests and total depth', lessons: [

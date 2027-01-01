@@ -694,6 +694,7 @@ const Lessons = (function () {
 				{ text: 'Canada made <b>311 million m³</b> of crude oil and similar liquids in 2025, a record. About two-thirds came from the oil sands.' },
 				{ explore: 'world', start: { what: 'canada' } },
 				{ text: 'Off Newfoundland, Hibernia and its neighbours are in a rift from when the Atlantic opened. In the Arctic, a lot was found in the 1970s, and most is still there, for want of a way to ship it.' },
+				{ text: 'The <a href="/guides/western-basin/">Western Canada Sedimentary Basin Guide</a> covers the whole basin: how it formed, its layers and gaps, and its heat and water.' },
 			], check: { ask: 'You move from the Foothills to Fort McMurray along one bed. What happens to its oil?', choices: [['It gets shallower, cooler and heavier', true, 'Toward the edge, microbes got to it.'], ['It gets lighter', false, 'The reverse.'], ['It doesn’t change', false, 'It goes from gas to bitumen.']] }, practice: ['alberta'] },
 			{ id: 'canpools', title: 'Notable Canadian fields', about: 'From Oil Springs to the Montney', parts: [
 				{ explore: 'cases_canpools', start: { which: 'Pembina' } },

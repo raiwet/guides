@@ -700,6 +700,7 @@ const Lessons = (function () {
 				{ text: 'Most long-lived places have been several kinds, one on top of another. Western Canada began as a <b>rift margin</b>, had a wide shallow sea on it for 350 million years, and then became a <b>foreland</b> when the Rockies loaded it.' },
 				{ text: 'Under southern Saskatchewan is part of the <b>Williston Basin</b>, a gentle bowl about 4.9 km deep in North Dakota. It has sunk slowly for 500 million years, far from any plate edge. Nobody is certain why.' },
 				{ text: 'The <b>Athabasca Basin</b> is similar: broad, saucer-shaped, in the middle of a continent.' },
+				{ text: 'Western Canada has a guide of its own: the <a href="/guides/western-basin/">Western Canada Sedimentary Basin Guide</a>.' },
 			], check: { ask: 'Which kind of basin forms beside a growing mountain belt, as its weight bends the plate?', choices: [['Foreland', true, 'Deepest next to the mountains, thinning away.'], ['Rift', false, 'That’s made by stretching.'], ['Passive margin', false, 'That’s a cooling edge, far from mountains.']] }, practice: ['basins'], tool: 'backstrip' },
 			{ id: 'subsidence', title: 'Burial and subsidence curves', about: 'How fast the floor went down', parts: [
 				{ text: 'Plot depth against age for a well, and you get its <b>burial history</b>. Correct for squeezing and for the weight of the sediment, and what’s left is what the plate did by itself: <b>tectonic subsidence</b>. That’s <b>backstripping</b>.' },

@@ -1,0 +1,29 @@
+{
+	"id": "/guides/western-basin/",
+	"name": "Western Canada Sedimentary Basin Guide",
+	"short_name": "Basin",
+	"description": "How the rock under the prairies got there: warm seas, reefs and salt, then mud and sand from the Rockies. Its floor, layers, gaps, heat and water, and the oil, potash, helium and lithium in it, across borders.",
+	"start_url": "/guides/western-basin/",
+	"scope": "/guides/western-basin/",
+	"display": "standalone",
+	"background_color": "#ffffff",
+	"theme_color": "#7a5410",
+	"icons": [
+		{
+			"src": "assets/png/icon.png",
+			"sizes": "192x192",
+			"type": "image/png"
+		},
+		{
+			"src": "assets/png/icon-512.png",
+			"sizes": "512x512",
+			"type": "image/png"
+		},
+		{
+			"src": "assets/png/icon-maskable.png",
+			"sizes": "512x512",
+			"type": "image/png",
+			"purpose": "maskable"
+		}
+	]
+}
