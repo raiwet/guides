@@ -6,4 +6,6 @@
 
 .ground { fill: color-mix(in srgb, var(--text) 7%, var(--bg)); }
 .ore-body { fill: color-mix(in srgb, var(--brand) 45%, var(--bg)); stroke: var(--brand); stroke-width: 1.4; }
+.target-line { fill: none; stroke: var(--brand); stroke-width: 6; stroke-linecap: round; }
+.outline { fill: none; }
 }

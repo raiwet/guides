@@ -7,65 +7,136 @@
 const Lessons = (function () {
 	const PARTS = [
 		{ title: 'Targets', lessons: [
-			{ id: 'what', title: 'A target’s a prediction', about: 'Say what, where and why, or don’t drill', parts: [
-				{ text: 'Drilling is the dearest question you can ask a rock. So ask a good one.' },
+			{ id: 'what', title: 'What makes a target', about: 'Say what, where and why, before you drill', parts: [
+				{ text: 'Drilling’s the most expensive test in exploration. So it should be a test of something.' },
 				{ text: 'A <b>target</b> isn’t a place on a map. It’s a <b>prediction</b>: what’s down there, how deep, which way it leans, and why you think so. “The north block” isn’t a target. “The fault should be mineralized where it bends, 150 m down, dipping steeply east” is.' },
 				{ heading: 'Write three sentences' },
 				{ list: ['<b>I think</b> … is there, <b>because</b> …', '<b>If I’m right,</b> the hole will show … at about … m', '<b>If I’m wrong,</b> it’ll show …'] },
 				{ text: 'If you can’t write the third one, no result could ever change your mind. Then it isn’t a test.' },
 				{ text: 'Most holes find nothing. That’s normal. A <b>good</b> miss tells you why, and saves you the next one. A bad miss only costs money.' },
 			], check: { ask: 'A hole’s planned, and nobody can say what result would prove the idea wrong. What’s the matter?', choices: [['It isn’t testing anything', true, 'You’d learn little, whatever came up.'], ['Nothing. Drill it', false, 'You’ll be arguing about it for a year.'], ['It’s too short', false, 'Length won’t fix a missing question.']] }, practice: ['terms', 'target'], tool: 'terms' },
-			{ id: 'system', title: 'Four things have to go right', about: 'Source, pathway, trap, and still there', parts: [
+			{ id: 'system', title: 'Mineral systems', about: 'Source, pathway, trap and preservation', parts: [
 				{ text: 'Every deposit needed a whole chain of things. Geologists call it a <b>mineral system</b>. Miss one link, and there’s no ore.' },
 				{ explore: 'need', start: { one: 'trap' } },
-				{ text: 'Use it at different sizes. <b>Source and pathway</b> pick your region. <b>Traps</b> pick your target. <b>Still there</b> can wipe out both.' },
-				{ text: 'The <a href="/guides/deposit/">Deposit Guide</a> has the chain for each kind of deposit, and what to look for. The <a href="/guides/mineral-systems/">Mineral Systems Guide</a> goes much further, for choosing the region itself.' },
+				{ text: 'Use it at different sizes. <b>Source and pathway</b> pick your region. <b>Traps</b> pick your target. <b>Preservation</b> can undo all of it.' },
+				{ text: 'The <a href="/guides/deposit/">Deposit Guide</a> has the chain for each kind of deposit, and what to look for. The <a href="/guides/mineral-systems/">Mineral Systems Guide</a> goes much further, for choosing the region itself, and the <a href="/guides/prospectivity/">Mineral Prospectivity Mapping Guide</a> shows how to map the best parts of it.' },
 			], check: { ask: 'You’re on a good belt, with a big fault. Which question picks where to put the hole?', choices: [['Where’s the trap?', true, 'It’s the smallest of the four, and the one you can aim at.'], ['Where’s the source?', false, 'It picks the belt. You’re there.'], ['How old is it?', false, 'Good to know. It won’t place a hole.']] }, practice: ['need'] },
-			{ id: 'evidence', title: 'What the clues really say', about: 'And how each one fools you', parts: [
+			{ id: 'shapes', title: 'Target size and shape', about: 'Each kind of deposit asks for a different hole', parts: [
+				{ text: 'Before you aim, know the <b>size and shape</b> of what you’re aiming at. A hole that’s perfect for a porphyry would be a waste on a vein.' },
+				{ explore: 'set_shapes', start: { which: 'Gold in quartz veins' } },
+				{ heading: 'Turn the model into numbers' },
+				{ list: ['<b>How long, wide and thick</b> is a typical one, and a good one?', '<b>Which way</b> does it usually lie, next to the layers and faults around it?', '<b>How big is the altered rock</b> around it?', '<b>How deep</b> could one be, and still be worth mining?'] },
+				{ text: 'Those four give you the hole’s direction, its spacing, and when to stop. There’s a lesson for each of these types near the end, and the <a href="/guides/deposit/">Deposit Guide</a> covers how they form.' },
+			], check: { ask: 'You’re after unconformity uranium. What’s the hardest part of hitting it?', choices: [['The ore’s very narrow', true, 'Often tens of metres. Two holes 50 m apart can miss it on both sides.'], ['It’s always very deep', false, 'It can be near surface, or 500 m down and more.'], ['It can’t be seen in core', false, 'A scintillometer makes it hard to overlook.']] }, practice: ['shapes'], tool: 'grid' },
+			{ id: 'evidence', title: 'Weighing the evidence', about: 'What each clue says, and how it misleads', parts: [
 				{ text: 'No survey sees gold. Each one sees something that <b>sometimes</b> goes with it.' },
 				{ explore: 'evidence', start: { kind: 'em' } },
 				{ heading: 'Adding them up' },
 				{ list: ['Clues count most when they’re <b>different in kind</b>. Two EM surveys agreeing is one clue. EM and boron in the clay is two', 'Ask what <b>else</b> would look like this, and how common that is here', 'A clue that’s <b>missing</b> is a clue, too. If the model needs alteration and there’s none, say so', 'Plot them all at <b>one scale</b>, on one map and one section. Good targets show up as things that line up'] },
 				{ text: 'How each survey works is in the <a href="/guides/geophysics/">Geophysics Guide</a>. Soils, till and pathfinders are in the <a href="/guides/geochemistry/">Geochemistry Guide</a>.' },
-			], check: { ask: 'Which pair makes the best case?', choices: [['A conductor, with arsenic and nickel in the holes above it', true, 'Two different kinds of clue, saying one thing.'], ['Two conductors', false, 'That’s two of the same clue. Both could be graphite.'], ['A strong conductor and a strong wish', false, 'Watch out for that one.']] }, practice: ['evidence'] },
-			{ id: 'old', title: 'Someone was here first', about: 'The cheapest metres are already drilled', parts: [
+			], check: { ask: 'Which pair makes the best case?', choices: [['A conductor, with arsenic and nickel in the holes above it', true, 'Two different kinds of clue, saying one thing.'], ['Two conductors', false, 'That’s two of the same clue. Both could be graphite.'], ['A conductor, and a deposit 40 km away on the same belt', false, 'The deposit says the region’s good. It says nothing about this conductor.']] }, practice: ['evidence'] },
+			{ id: 'halo', title: 'Footprints and vectors', about: 'Aim for the halo, then follow it in', parts: [
+				{ text: 'Ore’s small. The rock it changed on its way is much bigger. That bigger part is the <b>footprint</b>, or <b>halo</b>: clay, colour, sulphides and pathfinder elements.' },
+				{ explore: 'halo', start: { gap: 200, ore: 50, halo: 200 } },
+				{ text: 'So early holes don’t have to hit ore. They have to hit the <b>halo</b>, and tell you which way to go. Something that changes steadily toward ore is a <b>vector</b>.' },
+				{ list: ['Use things that <b>grade</b>, such as clay type, a metal ratio or vein density, and not only yes or no', 'You need <b>three holes</b> to point in a direction. Two only make a line', 'Plot each vector on the same section. Believe it when <b>two different ones agree</b>', 'Sample the altered rock as well as the ore. Without that, a near miss looks the same as a far one'] },
+				{ text: 'Which elements and minerals to follow is in the <a href="/guides/geochemistry/">Geochemistry Guide</a>.' },
+			], check: { ask: 'Your first hole has no ore, but strong clay alteration at 210 m. What’s it worth?', choices: [['A lot. You’re inside the footprint', true, 'Now find out which way it gets stronger.'], ['Nothing, as there’s no ore', false, 'You’ve cut the search area down enormously.'], ['It proves there’s ore nearby', false, 'Fluids without metal make clay as well. It’s a good sign, and not proof.']] }, practice: ['halo'], tool: 'grid' },
+			{ id: 'geophys', title: 'Drilling a geophysical target', about: 'What to aim at in a plate, a blob or a bump', parts: [
+				{ text: 'A survey measures at surface, and a computer draws something that would explain it. <b>You’re drilling the drawing.</b> So find out how it was made.' },
+				{ explore: 'set_geophys', start: { which: 'An EM plate' } },
+				{ heading: 'Ask the geophysicist' },
+				{ list: ['What’s the <b>best-known</b> thing about it: the top, the centre, or the dip?', 'How far could it be <b>moved</b> and still fit?', 'What would you expect to <b>see in the core</b>?', 'If we drill and don’t see that, <b>what then</b>?'] },
+				{ text: 'The last one matters most. Something made that reading. A hole that doesn’t explain it hasn’t finished the job. How each survey works is in the <a href="/guides/geophysics/">Geophysics Guide</a>.' },
+			], check: { ask: 'Two EM plates fit the readings equally well: one dips 50°, and the other 75°. What makes the best first hole?', choices: [['One that cuts both', true, 'Near the top edge, they’re in nearly the same place.'], ['One aimed deep on the 75° one', false, 'If it’s 50°, you’d miss.'], ['None, until there’s one answer', false, 'There may never be. A good hole doesn’t need it.']] }, practice: ['geophys'], tool: 'landing' },
+			{ id: 'rival', title: 'Competing explanations', about: 'The best hole is the one that settles it', parts: [
+				{ text: 'If you’ve only one idea, everything you see will fit it. So write down <b>two or three</b> that would all explain what you have. T. C. Chamberlin argued for this in 1890, and it’s still good advice.' },
+				{ text: 'Then look for the hole where they <b>disagree</b>. If every idea predicts the same core, the hole can’t help you choose.' },
+				{ explore: 'rival', start: { before: 40, see: 80, other: 20 } },
+				{ heading: 'A small table does it' },
+				{ list: ['<b>Down the side:</b> each explanation', '<b>Across the top:</b> each hole you could drill', '<b>In the boxes:</b> what you’d expect to see', 'Pick the hole whose column has the <b>most different answers</b>'] },
+				{ text: 'A conductor might be sulphide, graphite, or wet clay in a fault. A hole through its middle tells all three apart. A hole beside it might not.' },
+			], check: { ask: 'Ideas A and B both say you’ll hit altered rock at 150 m. Is a hole to 150 m a good test between them?', choices: [['No. They predict the same thing', true, 'Look for a place, or a depth, where they’d differ.'], ['Yes, if it hits', false, 'You’d still not know which was right.'], ['Yes, as it’s cheap', false, 'Cheap, and it settles nothing.']] }, practice: ['rival'], tool: 'weigh' },
+			{ id: 'old', title: 'Previous work', about: 'The cheapest metres are already drilled', parts: [
 				{ text: 'Before you spend a dollar, read everything. In Saskatchewan, companies hand in reports of their work to keep their claims. Most of it’s <b>free online</b>: assessment files, drill logs, airborne surveys and maps. The province’s core library in La Ronge holds old core, and there’s one in Regina for the south.' },
 				{ heading: 'For each old hole, ask' },
 				{ list: ['<b>Where is it really?</b> Find the casing. Old maps can be off by 100 m', 'Was it <b>surveyed</b>, or drawn as a straight line?', 'Did it <b>reach</b> the target? Many stopped short', 'Did it go <b>across</b> the rock, or along it?', 'What was it <b>assayed for</b>? In 1970, often only copper', 'Does the <b>core</b> still exist?'] },
 				{ text: 'A lot of discoveries were made beside old holes that “tested” the target and didn’t. And if you still want to drill it after all that, you’ll know why <b>they</b> stopped, and what you’d do differently.' },
 			], check: { ask: 'A target has an old hole marked “no significant values”. What’s that worth?', choices: [['It depends where it went, and what they assayed for', true, 'Look it up before you believe it.'], ['The target’s dead', false, 'Maybe. That line doesn’t prove it.'], ['Nothing', false, 'It’s free rock description, at least.']] }, practice: ['old'], tool: 'ready' },
+			{ id: 'ground', title: 'Work to do before drilling', about: 'Cheaper questions come first', parts: [
+				{ text: 'A hole might cost $200,000. A week of two geologists and some samples costs a small part of that. So before each target gets a hole, ask: <b>what’s the cheapest thing that could kill it, or move the collar?</b>' },
+				{ explore: 'set_ground', start: { which: 'Walk it' } },
+				{ text: 'These also do something a hole can’t. They tell you about the <b>whole</b> target, where a hole tells you about a line 5 cm wide.' },
+				{ text: 'There’s a limit, though. Some targets have been surveyed for ten years by people who didn’t want to find out. When the next survey couldn’t change your mind, <b>drill</b>. The lesson on whether a survey is worth it puts numbers on that.' },
+			], check: { ask: 'Bedrock’s 2 m down over your vein target. What should you do before drilling?', choices: [['Trench it', true, 'You’d see its dip and width, and aim the first hole properly.'], ['Nothing. Drill', false, 'You’d pay far more to learn the dip.'], ['Another airborne survey', false, 'You need to see the rock, and it’s right there.']] }, practice: ['ground'], tool: 'survey' },
 		] },
 		{ title: 'Risk and ranking', lessons: [
-			{ id: 'chance', title: 'What are the chances?', about: 'Multiply, and be honest', parts: [
+			{ id: 'chance', title: 'Chance of success', about: 'Multiply the links, and be honest', parts: [
 				{ text: 'Put a number on each link in the chain. Then <b>multiply</b>. It’s humbling.' },
 				{ explore: 'chain', start: { source: 80, path: 70, trap: 40, kept: 80 } },
 				{ text: 'The numbers are guesses. They still help, because they show <b>which guess matters most</b>. If one link is much weaker than the rest, find a cheaper way than drilling to test it.' },
 				{ text: 'People are bad at this, and nearly always too hopeful. So have several people guess <b>on their own</b>, then compare. Keep the numbers, and look back a year later. How often did your “50%” come true?' },
 			], check: { ask: 'Four links, each 70% likely. What’s the chance of the lot?', choices: [['24%', true, '0.7 × 0.7 × 0.7 × 0.7. Four good chances make one poor one.'], ['70%', false, 'Only if there were one.'], ['280%', false, 'Multiply them. Don’t add.']] }, practice: ['chain'], tool: 'chain' },
-			{ id: 'odds', title: 'One shot, or many?', about: 'Why explorers need more than one target', parts: [
+			{ id: 'odds', title: 'Testing several targets', about: 'Why explorers need more than one', parts: [
 				{ explore: 'odds', start: { chance: 10, many: 6 } },
 				{ text: 'At one in ten each, ten targets don’t make it certain. They make it 65%. That’s why good explorers <b>test many and drop them fast</b>.' },
-				{ list: ['Spend <b>less on each</b> until one earns more', 'Give each a <b>fair test</b>. Half-testing ten is worse than testing five', 'Don’t fall in love. The next target’s waiting for this one’s money'] },
-				{ text: 'If all your targets rest on the <b>same idea</b>, they aren’t separate tries. If the idea’s wrong, they all fail together.' },
+				{ list: ['Spend <b>less on each</b> until one earns more', 'Give each a <b>fair test</b>. Half-testing ten is worse than testing five', 'Don’t get attached. The next target needs this one’s money'] },
+				{ text: 'If all your targets rest on the <b>same idea</b>, they aren’t separate tries. If the idea’s wrong, they all fail together. The next lesson puts a number on it.' },
 			], check: { ask: 'You’ve ten targets at 10% each, and all depend on the same fault having carried gold. Is it a 65% chance?', choices: [['No. If the fault’s barren, they all fail', true, 'It’s closer to one bet than to ten.'], ['Yes', false, 'Only if they’re independent.'], ['It’s 100%', false, 'It never gets there.']] }, practice: ['odds'], tool: 'chain' },
-			{ id: 'worth', title: 'Is it worth the hole?', about: 'Chance, prize and cost', parts: [
+			{ id: 'portfolio', title: 'A portfolio of targets', about: 'Shared risks, and spending across them', parts: [
+				{ text: 'Ten targets aren’t ten chances if they all need the <b>same idea</b> to be right. That part of the risk is <b>shared</b>, and drilling more of them doesn’t get rid of it.' },
+				{ explore: 'shared', start: { idea: 50, each: 20, many: 8 } },
+				{ text: 'However many you drill, you can’t beat the chance that the idea’s right. So:' },
+				{ list: ['<b>Test the shared part first,</b> with whichever target shows it best', 'If it holds, every other target gets better. If not, you’ve saved their holes', 'Keep <b>one or two that rest on something else</b>', 'Spread between safe and small, and risky and large'] },
+				{ text: 'Then there’s the money. The best set isn’t always the top of the list, as two cheap good ones can beat one dear one. The tool tries every mix.' },
+			], check: { ask: 'The idea has a 40% chance of being right. You have 30 targets that depend on it. What’s the best chance of a find you can hope for?', choices: [['40%', true, 'If the idea’s wrong, all 30 fail.'], ['Nearly 100%', false, 'That would need them to be separate.'], ['About 12 finds', false, 'It’s all or nothing on the idea. You could get none.']] }, practice: ['portfolio'], tool: 'portfolio' },
+			{ id: 'worth', title: 'Expected value', about: 'Chance, prize and cost', parts: [
 				{ text: 'A long shot can be a good bet, and a sure thing can be a bad one. It depends on the prize.' },
 				{ explore: 'worth', start: { chance: 10, prize: 50, cost: 1.6 } },
 				{ text: 'The number to remember is the <b>break-even chance: cost ÷ prize</b>. You don’t have to know your real odds exactly. You only have to know if they’re <b>better than that</b>.' },
 				{ text: 'It’s an average, though. You won’t get an average: you’ll get a hit or a miss. If one miss would end the company, the average doesn’t help you. Keep enough to try again.' },
 			], check: { ask: 'A test costs $1 million, and the prize is $40 million. You think it’s 1 in 20. Do it?', choices: [['Yes, if you can afford to lose', true, 'It breaks even at 1 in 40, and you’re at twice that.'], ['No, you’ll probably lose', false, 'You will, 19 times in 20. It’s still a good bet.'], ['Only if it’s over 50%', false, 'You’d never drill anything.']] }, practice: ['worth'], tool: 'worth' },
-			{ id: 'rank', title: 'Putting them in order', about: 'Scores, weights and arguments', parts: [
+			{ id: 'survey', title: 'The value of a survey', about: 'Should you find out more before drilling?', parts: [
+				{ text: 'Information has a price, and it has a value. <b>It’s only worth something if it could change what you do.</b>' },
+				{ explore: 'survey', start: { chance: 10, seen: 80, fooled: 20 } },
+				{ text: 'Two things make a survey good: it says yes when ore’s there, and it <b>says no when it isn’t</b>. People ask about the first, and forget the second. A survey that lights up over every graphite bed isn’t telling you much.' },
+				{ heading: 'When not to bother' },
+				{ list: ['You’d drill <b>whatever it says</b>', 'You’d <b>not</b> drill, whatever it says', 'It costs nearly as much as the hole', 'It would take a season, and the money or the claim runs out first'] },
+			], check: { ask: 'Your boss will drill the target whether the survey’s good or bad. What’s the survey worth?', choices: [['Nothing, for that decision', true, 'It could still help you aim, which is a different reason to do it.'], ['Its price', false, 'Price and value are different things.'], ['More, as it backs up the boss', false, 'That’s decoration.']] }, practice: ['survey'], tool: 'survey' },
+			{ id: 'stages', title: 'Drilling in stages', about: 'Small bets first, and a decision between them', parts: [
+				{ text: 'Don’t promise $3 million to an idea. Promise $100,000, with a question. If the answer’s good, promise more. Each pause is called a <b>stage gate</b>.' },
+				{ explore: 'stages', start: { one: 30, two: 30, three: 40 } },
+				{ text: 'The chance of success is the same either way. What changes is <b>how much you’ve spent when it fails</b>, and it usually fails.' },
+				{ heading: 'At each gate, have ready' },
+				{ list: ['The <b>question</b> this stage was meant to answer', 'What result means <b>go</b>, and what means <b>stop</b>, written before', 'What the next stage costs, if it’s go', 'The <b>next best target</b>, which the money goes to if it’s stop'] },
+				{ text: 'A gate that’s never closed isn’t a gate. If every target passes, they’re being cheered through.' },
+			], check: { ask: 'Why put the cheapest and most doubtful test first?', choices: [['If it fails, you’ve spent the least', true, 'Cheap, and likely to fail, is the perfect first step.'], ['It’s the easiest', false, 'That’s a side benefit. It’s about the money saved.'], ['It raises the chance of success', false, 'The chance is the same in any order. The cost isn’t.']] }, practice: ['stages'], tool: 'stages' },
+			{ id: 'rank', title: 'Ranking targets', about: 'Scores, weights and ties', parts: [
 				{ text: 'With a page of targets, score each on a few things, such as <b>chance</b>, <b>size</b> and <b>ease</b>. Then decide what matters most.' },
 				{ explore: 'rank', start: { mind: 'even' } },
 				{ text: 'The same scores, and a different winner. So <b>agree on the weights first</b>, before anyone knows who it helps.' },
 				{ list: ['Keep it to <b>three to five</b> things', 'Score <b>alone</b>, then talk about where you differ', 'A gap of less than about a point is a <b>tie</b>', 'If your gut hates the answer, find out <b>what the scores left out</b>'] },
 				{ text: 'You can also score a map, square by square, by computer. It’s good at big areas, and it can only find more of what it’s been shown.' },
 			], check: { ask: 'The scoring puts a target first that everyone thinks is poor. What do you do?', choices: [['Find out what’s missing from the scores', true, 'Either the scores or the hunch is wrong. Both are worth knowing.'], ['Drill it. The numbers decide', false, 'They’re your numbers. They can be wrong.'], ['Change its scores until it drops', false, 'Then why keep score?']] }, practice: ['rank'], tool: 'rank' },
-			{ id: 'kill', title: 'Knowing when to quit', about: 'What each miss should do to your mind', parts: [
+			{ id: 'calib', title: 'Calibrating your estimates', about: 'How good are your guesses?', parts: [
+				{ text: 'You’re going to guess chances for your whole career. You can find out if you’re any good at it, and <b>hardly anyone does</b>.' },
+				{ text: 'Write each one down before drilling: “60% that we hit graphite between 200 and 230 m.” Afterwards, write yes or no. Out of all your 60% guesses, about <b>six in ten</b> should come true.' },
+				{ explore: 'brier', start: { said: 80, came: 50 } },
+				{ text: 'The score’s called the <b>Brier score</b>: how far off you were, squared, on average. Zero’s perfect. If you always say 50%, you get 0.25.' },
+				{ list: ['Guess about <b>ordinary things</b>, such as depths, rocks and recovery. Then you’ll have dozens in a season, and not two', 'If you’re usually too sure, <b>pull your numbers toward the average</b>', 'Weather forecasters are very good at this. It’s because they’re told the answer <b>every day</b>'] },
+			], check: { ask: 'Of the 20 things you called 90% sure, 12 came true. What do you learn?', choices: [['You’re too sure of yourself', true, 'Your 90% is really 60%. Adjust the next ones.'], ['You were unlucky', false, 'With 20 of them, luck doesn’t explain that.'], ['Nothing. They were guesses', false, 'Guesses with a record are the most useful kind.']] }, practice: ['calib'], tool: 'calib' },
+			{ id: 'bias', title: 'Biases in targeting', about: 'Six ways that good geologists fool themselves', parts: [
+				{ text: 'Nobody’s immune to these, and knowing about them doesn’t help much. <b>Habits</b> do. Each one here has one.' },
+				{ explore: 'set_bias', start: { which: 'Anchoring' } },
+				{ heading: 'A meeting that works' },
+				{ list: ['Everyone scores <b>on paper</b>, before anyone talks', 'The <b>most junior</b> person speaks first', 'Someone’s given the job of saying why it <b>won’t</b> work', 'Imagine that it’s next year and the hole missed. <b>Why did it?</b> Write down the reasons, then deal with the top two'] },
+				{ text: 'That last one’s called a <b>premortem</b>. People who’d never criticize a plan will happily explain a failure.' },
+			], check: { ask: 'What’s the best moment to ask people what could be wrong with a target?', choices: [['Before the hole, by pretending it already missed', true, 'It gives everyone permission to say it.'], ['After it misses', false, 'You’ll get lots of answers, and all too late.'], ['Never. It’s bad for morale', false, 'Missing is worse for morale.']] }, practice: ['bias'], tool: 'calib' },
+			{ id: 'kill', title: 'Stopping rules', about: 'How much each miss should change your mind', parts: [
 				{ explore: 'miss', start: { chance: 40, seen: 60, many: 1 } },
 				{ text: 'How much a miss should move you depends on <b>how good the test was</b>. A hole that would surely have hit it says a lot. One that could easily have gone by says nearly nothing.' },
 				{ heading: 'Decide before you drill' },
-				{ text: 'Write it down, and have someone else hold it: “If holes 1 to 3 show no alteration, we’re done.” After the results, everybody’s a lawyer.' },
+				{ text: 'Write it down, and have someone else hold it: “If holes 1 to 3 show no alteration, we’re done.” After the results, it’s easy to talk yourself into one more.' },
 				{ text: 'The money already spent is <b>gone either way</b>. The only question is: with what I know today, would I start here?' },
 			], check: { ask: 'Three well-aimed holes missed. The boss says, “One more, a bit deeper.” What’s a fair reply?', choices: [['“What did we say would make us stop?”', true, 'That’s why you wrote it down.'], ['“Sure”', false, 'There’s always one more.'], ['“Two more”', false, 'Then two more after that.']] }, practice: ['miss'], tool: 'miss' },
 		] },
@@ -74,64 +145,134 @@ const Lessons = (function () {
 				{ list: ['<b>Azimuth:</b> which way it points, from 0 to 360°, clockwise from north', '<b>Dip:</b> how steeply down. Straight down is 90, and many write it as −90', '<b>Length:</b> along the hole. It’s not the depth'] },
 				{ text: 'So “<b>270/−55, 300 m</b>” points west, goes down at 55°, and is 300 m long. Its end is 246 m below the ground, and 172 m to the west.' },
 				{ heading: 'Three classic mistakes' },
-				{ list: ['<b>True or magnetic north?</b> In northern Saskatchewan the difference can be several degrees, and it changes each year. Look it up, and write which one on everything', '<b>Grid north</b> is a third one. UTM lines aren’t quite true north', '<b>Backwards.</b> 090 is not 270. It’s been done. Draw an arrow on the pad'] },
+				{ list: ['<b>The wrong north.</b> True, grid and magnetic north are all different. Write which one on everything. The next lesson explains them', '<b>A plus or a minus.</b> Some software wants −55, and some wants 55. Get it wrong, and the hole goes up', '<b>Backwards.</b> 090 is not 270. It’s been done. Draw an arrow on the pad'] },
 				{ text: 'Where the hole cuts the target is the <b>pierce point</b>. That’s what you’re really placing. The collar’s only how you get there.' },
 			], check: { ask: 'A hole goes 60° down for 200 m. How deep is its end below ground?', choices: [['About 173 m', true, '200 × sine of 60°.'], ['200 m', false, 'That’s along the hole.'], ['100 m', false, 'That’s how far it goes sideways.']] }, practice: ['words'], tool: 'aim' },
-			{ id: 'angle', title: 'Cut it square', about: 'Why a long intercept can be a bad sign', parts: [
+			{ id: 'norths', title: 'True, grid and magnetic north', about: 'Three norths, and which one’s on your plan', parts: [
+				{ text: 'The azimuth on your plan, the one on your map’s grid, and the one on a compass can all be different numbers for <b>the same direction</b>.' },
+				{ list: ['<b>True north</b> points at the pole. Gyros find this one', '<b>Grid north</b> is straight up your UTM map. Software nearly always uses it', '<b>Magnetic north</b> is where a compass points. It moves every year'] },
+				{ explore: 'norths', start: { plan: 300, east: 8, grid: 1 } },
+				{ text: 'True and grid north differ by up to about 2.5° at the edges of a UTM zone in Saskatchewan. That’s 17 m over a 400 m hole. Compass and true differ by several degrees more.' },
+				{ list: ['Pick <b>one</b> for the whole project, usually grid', 'Write it in the <b>name of the column</b>: “azimuth, grid”', 'Ask what the <b>survey tool</b> gives, and what it’s been told to correct for. Correcting twice is as bad as never'] },
+				{ text: 'The tools that work these out for a place are in the <a href="/guides/utm-geodesy/">UTM and Geodesy Guide</a> and the <a href="/guides/maps/">Maps and GIS Guide</a>.' },
+			], check: { ask: 'Declination is 8° east. Your plan says 300° true. What should the compass read?', choices: [['292°', true, 'Compass = true − east declination.'], ['308°', false, 'Going from a compass to true, you add. This is the other way.'], ['300°', false, 'You’d be 8° off. That’s 56 m over 400 m.']] }, practice: ['norths'] },
+			{ id: 'angle', title: 'Angle of intersection', about: 'Why a long intercept can be a bad sign', parts: [
 				{ text: 'Cut a loaf straight across, and you see how thick it is. Cut it on a slant, and the slice is longer. The bread hasn’t changed.' },
 				{ explore: 'angle', start: { alpha: 60 } },
 				{ list: ['<b>60 to 90°:</b> what you want', '<b>30 to 60°:</b> fine, if you have to', '<b>Under 30°:</b> think again. A small error in dip makes a huge difference, and you may never get out of the zone'] },
 				{ text: 'The best direction is <b>square to the zone</b>. You often can’t have it, as most rigs don’t drill much flatter than 45° from surface. So get as close as you can. The <a href="/guides/structure/">Structure Guide</a> has more on angles in core.' },
 			], check: { ask: 'A hole cuts a vein at 10° to the core, over 23 m. About how thick is the vein?', choices: [['4 m', true, '23 × sine of 10°.'], ['23 m', false, 'That’s the walk along it.'], ['12 m', false, 'It’s much worse than half.']] }, practice: ['angle'], tool: 'aim' },
-			{ id: 'aim', title: 'On a section', about: 'Draw it to scale, or don’t trust it', parts: [
+			{ id: 'aim', title: 'Planning on a cross-section', about: 'Draw it to scale, and try some holes', parts: [
 				{ text: 'Draw a slice through the ground, <b>square to the strike</b>, with the <b>same scale up and down as across</b>. Put in the topography, the overburden, the old holes and the target. Then try holes.' },
 				{ explore: 'aim', start: { vein: 70, dip: 50, out: 100 } },
 				{ text: 'Move the collar back, and you hit deeper. Steepen the hole, and you hit deeper at a <b>poorer angle</b>.' },
 				{ text: 'For a first hole, aim <b>below the weathered zone</b> and not much deeper: 50 to 150 m down is common. You’ll learn the same rock for less money, and be able to see it.' },
 			], check: { ask: 'A stretched section, twice as tall as it is wide, shows your hole cutting the vein nicely at 80°. Do you trust it?', choices: [['No. Stretching changes every angle', true, 'Redraw it true to scale.'], ['Yes', false, 'It might really be 50°.'], ['Yes, if it’s from software', false, 'Software stretches things happily.']] }, practice: ['aim'], tool: 'aim' },
-			{ id: 'side', title: 'Which side do you stand on?', about: 'The mistake that loses deposits', parts: [
+			{ id: 'slope', title: 'Drilling from a slope', about: 'What a hill does to the hole', parts: [
+				{ text: 'Most diagrams have flat ground. Most ground doesn’t. A pad that’s higher than the outcrop makes a longer hole, and one that’s lower makes a shorter one.' },
+				{ explore: 'slope', start: { slope: 15, dip: 50, out: 100 } },
+				{ list: ['Draw the <b>real ground</b> on every section, from a height model or a survey', 'Use the <b>height of the pad</b>, after it’s been levelled. Cutting a pad can change it by metres', 'A <b>downhill</b> pad can save metres, if you can get a rig there', 'Outcrop on a slope isn’t right above the vein at depth. Follow the <b>dip</b>, and not the hill'] },
+				{ text: 'GPS heights are its weakest number, and a handheld can be 10 m out. Take the height from a good elevation model instead. Then check it against the nearest surveyed collar.' },
+			], check: { ask: 'The pad ends up 12 m higher than planned. You keep the same azimuth and dip. What happens?', choices: [['The hole passes above the planned point, and cuts the vein higher up', true, 'Move the collar or change the dip to get back to it.'], ['Nothing changes', false, 'The whole hole moved up 12 m.'], ['It cuts the vein deeper', false, 'It started higher, and every point on it is higher as well.']] }, practice: ['slope'], tool: 'aim' },
+			{ id: 'side', title: 'Choosing the drilling direction', about: 'Drill against the dip', parts: [
 				{ text: 'If a vein dips east, <b>stand to the east, and drill west</b>. You’re on the side it leans toward, so your hole goes across it.' },
 				{ text: 'From the wrong side, the hole and the vein go down together, like two people on the same stairs. They might never meet. Or worse, they do, and you drill <b>down the vein</b> for 60 m and tell everyone it’s 60 m thick.' },
 				{ heading: 'What if you’ve got the dip wrong?' },
 				{ explore: 'wrong', start: { really: 70 } },
 				{ text: 'So always ask: <b>if the dip’s 15 or 20° off, will I still hit it?</b> If it’s a real unknown, spend the money on two holes from opposite sides.' },
 			], check: { ask: 'Your hole ran 70 m in ore, at 8° to the core. What do you do next?', choices: [['Drill it from the other side', true, 'To find out how thick it really is.'], ['Put out a news release', false, 'Not without saying that the true width’s about 10 m.'], ['Drill beside it, the same way', false, 'You’d get another long walk down the vein.']] }, practice: ['side'], tool: 'aim' },
-			{ id: 'back', title: 'Work back to the collar', about: 'Start from the target, and go up', parts: [
+			{ id: 'oblique', title: 'Holes oblique to strike', about: 'When you can’t drill straight across', parts: [
+				{ text: 'The best hole goes <b>square to the strike</b>. A lake, a cliff, or a pad you’ve already built can stop you. How much does it matter?' },
+				{ explore: 'oblique', start: { off: 30, vein: 75, dip: 50 } },
+				{ text: 'The first <b>20 to 30°</b> costs very little. After that it goes quickly.' },
+				{ list: ['The section through the hole shows the target’s <b>apparent dip</b>, which is always flatter than the real one. Plot it as it looks there, and not at its true dip', 'The hole also <b>travels along</b> the target, so it pierces somewhere off to the side. Work out where', 'With several holes at different angles, plot them on a <b>plan</b> or in 3D. Sections will mislead you'] },
+				{ text: 'The <a href="/guides/structure/">Structure Guide</a> explains apparent dip, with a tool for it.' },
+			], check: { ask: 'A pad’s ready, but it would mean drilling 25° off square. The perfect pad costs $40,000 more. What’s reasonable?', choices: [['Use the ready pad', true, '25° off changes the cut by very little. Plot where it pierces.'], ['Pay for the perfect one', false, 'You’d pay $40,000 for a few degrees of core angle.'], ['Don’t drill', false, 'It’s a perfectly good hole.']] }, practice: ['oblique'], tool: 'aim' },
+			{ id: 'back', title: 'Working back to the collar', about: 'Start from the target, and go up', parts: [
 				{ text: 'Don’t pick a pad and see what it hits. Pick the <b>pierce point</b>, pick the angle, and work out where the collar has to be.' },
 				{ text: '<b>How far back = depth of the target ÷ tangent of the dip.</b>' },
 				{ list: ['At 45°, as far back as it’s deep', 'At 60°, a bit over half as far', 'Straight down, right on top'] },
-				{ text: 'Then go and <b>stand there</b>. It’s in a pond. It always is. Slide along the strike or change the dip a little, and check the section again.' },
-				{ text: 'If hills matter, use the real height of the ground at the collar. A pad 20 m higher makes the hole over 20 m longer. The Aim tool does all of this in 3D, with bending, too.' },
+				{ text: 'Then go and <b>stand there</b>. It’s often in a pond. Slide along the strike or change the dip a little, and check the section again.' },
+				{ text: 'If hills matter, use the real height of the ground at the collar. A pad 20 m higher makes the hole over 20 m longer. The Hole planner tool does all of this in 3D, with bending, too.' },
 			], check: { ask: 'The perfect pad’s in a swamp. What’s the best fix?', choices: [['Move the collar, and work out a new azimuth and dip to the same pierce point', true, 'The target stays. The pad’s only a way in.'], ['Keep the azimuth and dip, and move 40 m', false, 'Then the hole moves 40 m as well, off the target.'], ['Move the target', false, 'It won’t.']] }, practice: ['collar'], tool: 'aim' },
-			{ id: 'deep', title: 'How deep, and when to stop', about: 'The last metres are the cheapest', parts: [
+			{ id: 'deep', title: 'Planned depth', about: 'How far past the target, and when to stop', parts: [
 				{ text: 'Plan to go <b>20 to 30% past</b> where you expect the target. Three reasons:' },
 				{ list: ['The dip’s never what you think', 'Holes flatten, so they arrive late', 'You need to see what’s on the <b>far side</b>'] },
 				{ text: 'The rig’s here, the pad’s built, and the camp’s running. Another 30 m costs a fraction of coming back. So the worst hole of all is one that <b>stopped 10 m short</b>.' },
 				{ heading: 'Write the rules first' },
 				{ list: ['<b>Extend if:</b> it ends in alteration, sulphides, a fault zone, or ore', '<b>Stop if:</b> it’s 50 m into plain rock beyond the target', '<b>Never past … m</b> without a phone call', '<b>Who decides</b> at night?'] },
-			], check: { ask: 'The hole’s at its planned end, and still in clay alteration. The driller’s ready to pull out. What do you say?', choices: [['“Keep going”', true, 'You haven’t seen the other side of it.'], ['“Pull it”', false, 'And come back next year, for the price of a car.'], ['“Let me email the office”', false, 'The rig’s waiting. That’s why you agree on it ahead.']] }, practice: ['deep'], tool: 'ready' },
-			{ id: 'drift', title: 'Holes don’t go straight', about: 'Flattening, swinging, and using it', parts: [
+			], check: { ask: 'The hole’s at its planned end, and still in clay alteration. The driller’s ready to pull out. What do you say?', choices: [['“Keep going”', true, 'You haven’t seen the other side of it.'], ['“Pull it”', false, 'You’d pay for it all again next year.'], ['“Let me email the office”', false, 'The rig’s waiting. That’s why you agree on it ahead.']] }, practice: ['deep'], tool: 'ready' },
+			{ id: 'three', title: 'Strike and dip from three holes', about: 'Three pierce points make a plane', parts: [
+				{ text: 'Once three holes have cut the same thing, you don’t have to guess how it lies. <b>Three points make a plane.</b>' },
+				{ text: 'You need where each hole <b>really</b> cut it: east, north and height, from surveys. Then the sums give the strike and dip, and where the next hole should meet it.' },
+				{ explore: 'three', start: { a: 200, b: 150, c: 150 } },
+				{ heading: 'Before you trust it' },
+				{ list: ['Is it the <b>same layer</b> in all three? This is where it goes wrong', 'Are they <b>spread out</b>? Three holes nearly in a line can’t fix the dip across it', 'Check it against a <b>core angle</b>. If oriented core says 70° and the points say 40°, two of them aren’t the same vein', 'A fourth hole is the test. If it comes in <b>where the plane says</b>, believe it'] },
+			], check: { ask: 'The plane from three holes says the vein will be at 180 m in hole 4. It’s at 240 m. What’s likely?', choices: [['One of the four isn’t the same vein, or it’s folded or faulted', true, 'Go back to the core and find out which.'], ['The sums are wrong', false, 'Check them. But three points always make a perfect plane, even a false one.'], ['The driller measured badly', false, 'Not by 60 m.']] }, practice: ['three'], tool: 'plane' },
+			{ id: 'implied', title: 'What an early or late hit means', about: 'Reading the dip from one hole', parts: [
+				{ text: 'You know where the vein comes to surface, and the hole just cut it. That’s two points on a section, so it’s enough to work out the <b>dip</b>.' },
+				{ explore: 'implied', start: { long: 110 } },
+				{ list: ['<b>Early:</b> the vein’s flatter than you thought, so it came up to meet the hole', '<b>Late:</b> it’s steeper, or your hole flattened', '<b>Not at all:</b> it’s steeper still, dips away, was moved, or isn’t there'] },
+				{ text: 'Do this <b>the same day</b>, and before you move the rig. The next hole’s collar depends on it, and moving a stake is free.' },
+				{ text: 'It’s only a straight line between two points. Most veins bend. So treat it as the average dip down to there, and not as the dip below it.' },
+			], check: { ask: 'The vein was expected at 140 m, and came in at 105 m. What do you change for the next hole, under this one?', choices: [['Plan it for a flatter vein', true, 'Flatter means it runs farther toward you at depth.'], ['Nothing', false, 'You’d cut it in the wrong place again.'], ['Plan it for a steeper vein', false, 'A steeper one would have come in late.']] }, practice: ['implied'], tool: 'dipfrom' },
+			{ id: 'drift', title: 'Hole deviation', about: 'Why holes bend, and how to allow for it', parts: [
 				{ explore: 'drift', start: { long: 400, lift: 2, walk: 2 } },
 				{ heading: 'What bends them' },
 				{ list: ['<b>Layers.</b> A hole tends to turn until it cuts them more squarely. If it meets them at a very low angle, it slides along instead', '<b>Flattening:</b> common in angled holes', '<b>Swinging,</b> most often clockwise, as that’s how the rods turn', 'Hard pushing, worn gear and thin rods. HQ stays straighter than NQ, and NQ straighter than BQ', 'A bad <b>start</b>. 2° off at the collar is common, and it’s 3.5 m in every 100'] },
 				{ heading: 'What to do' },
 				{ list: ['Look at the <b>surveys of nearby holes</b>. If they all flatten 2° in 100 m, yours will too', 'Then <b>aim off</b>: start steeper, and a little to the left', 'Survey at 15 to 30 m to catch a bad start, then every 30 m or so', 'Plot it <b>as you go</b>, while you can still do something', 'Near magnetite, pyrrhotite or steel, magnetic tools lie. Use a <b>gyro</b>'] },
 			], check: { ask: 'All five holes here flatten about 3° in every 100 m. How should you plan the sixth?', choices: [['Start it steeper than the straight line to the target', true, 'It’ll flatten into place.'], ['Start it flatter', false, 'It’ll end up even flatter, and go over the top.'], ['The same as the others, and hope', false, 'Five out of five isn’t luck.']] }, practice: ['drift'], tool: 'aim' },
+			{ id: 'landing', title: 'How close a hole will land', about: 'Errors add up with depth', parts: [
+				{ text: 'You aim at a point. The hole lands in a <b>cloud</b> around it. How big the cloud is tells you how small a target you can hope to hit.' },
+				{ explore: 'landing', start: { long: 400, off: 2, size: 40 } },
+				{ heading: 'Where it comes from' },
+				{ list: ['<b>The collar:</b> centimetres with a proper GPS, 3 to 5 m with a handheld', '<b>Lining up:</b> a degree or two with a compass and pickets, and a fraction of one with a gyro', '<b>The survey tool:</b> half a degree to a few degrees, and the error grows all the way down', '<b>Bending</b> you didn’t expect'] },
+				{ text: 'These don’t simply add. They combine like the sides of a triangle, so <b>the biggest one rules</b>. Fixing a 4 m collar error does nothing for you if the azimuth’s 3° off.' },
+				{ text: 'The <b>target</b> isn’t exact, either. If a geophysical model could be 25 m out, a perfect hole still misses sometimes. Put that in as well.' },
+			], check: { ask: 'Your azimuth could be off by 2°, and your collar by 1 m. The hole’s 500 m. Which do you fix first?', choices: [['The azimuth', true, '2° is up to 17 m. The collar’s 1 m hardly counts.'], ['The collar', false, 'You’d never see the difference.'], ['Both equally', false, 'The bigger one decides nearly everything.']] }, practice: ['landing'], tool: 'landing' },
+			{ id: 'lineup', title: 'Lining up the rig', about: 'The last chance to get it right for free', parts: [
+				{ text: 'A 2° mistake costs nothing to fix before drilling, and a whole new hole afterwards. So be there for this, <b>every time</b>.' },
+				{ heading: 'With pickets' },
+				{ list: ['Put a stake at the <b>collar</b>, one well <b>ahead</b>, and one well <b>behind</b>, 20 m or more each way', 'Set them out by GPS coordinates or a survey, and not with a compass beside the rig', 'When the rig’s in place, sight along the rods to both', 'Paint the numbers on the front stake: hole, azimuth, dip, length'] },
+				{ heading: 'With a gyro aligner' },
+				{ list: ['It sits on the rods and finds <b>true north</b> by itself. Turn that into grid if your plan’s in grid', 'It’s quick and good to a fraction of a degree, and it works beside steel', 'Still look along the rods afterwards. <b>Does it point where you expect?</b>'] },
+				{ heading: 'Then check' },
+				{ list: ['The <b>dip</b> on the rods, with your own inclinometer, in two places', 'Again after the <b>casing’s</b> in, as rigs settle and shift', 'A survey shot as soon as there’s enough rock below the casing', '<b>Photos</b> of both readings, with the hole number'] },
+			], check: { ask: 'Why shouldn’t you check the azimuth with a compass held against the rods?', choices: [['The rig’s steel pulls the needle', true, 'It can be tens of degrees out. Stand well back, or use a gyro.'], ['It’s dangerous', false, 'It can be. But it’d be wrong even with the rig off.'], ['It gives true north', false, 'It gives magnetic north, badly.']] }, practice: ['lineup'], tool: 'landing' },
 		] },
 		{ title: 'Drill patterns', lessons: [
-			{ id: 'first', title: 'The first few holes', about: 'One, two, scissors or a fence', parts: [
+			{ id: 'purposes', title: 'What a hole is for', about: 'Seven jobs, and seven different plans', parts: [
+				{ text: 'Not every hole’s looking for ore. Each job has its own best place, direction and size. One hole can sometimes do <b>two</b>, if you plan it that way from the start.' },
+				{ explore: 'set_purposes', start: { which: 'Testing a target' } },
+				{ text: 'So before you seal a hole, ask around. The engineer might want a pressure test, and the hydrogeologist a place to measure water. It costs hours now, or a new hole later.' },
+				{ text: 'And say which kind it was when you report it. A <b>metallurgical</b> hole drilled down the middle of the best ore looks wonderful, and says nothing new about size.' },
+			], check: { ask: 'An engineer needs to know if a pit wall will hold. Can they use your exploration holes?', choices: [['Partly. Most go through the ore, and not the walls', true, 'They’ll need some of their own, in the rock that stays behind.'], ['Yes, all of them', false, 'Different rock, different direction, and often not oriented.'], ['No, never', false, 'RQD and fracture logs from yours are a good start.']] }, practice: ['purposes'] },
+			{ id: 'first', title: 'Laying out the first holes', about: 'One, two, scissors or a fence', parts: [
 				{ explore: 'layout', start: { way: 'under' } },
 				{ text: 'Which one depends on <b>what you don’t know</b>. Sure of the dip? One hole. Unsure? Scissors. Sure of nothing but the rough place? A fence.' },
 				{ text: '<b>Drill in order, and look at each before the next.</b> Holes laid out in an office all at once can’t learn from each other. Permit twice the pads you need, so that you’re free to change your mind.' },
 				{ text: 'Do the <b>most telling</b> hole first, not the most exciting one. If hole 1 can kill the idea, it can save the price of the other five.' },
 			], check: { ask: 'You need to show that there’s nothing under a planned mill site. Which layout?', choices: [['A fence, or a few of them', true, 'It’s the only one that leaves no gaps.'], ['One deep hole', false, 'It says nothing about 50 m to the side.'], ['Scissors', false, 'They test one thing from two sides.']] }, practice: ['layout'], tool: 'ready' },
-			{ id: 'grid', title: 'Will the grid catch it?', about: 'Spacing against size', parts: [
+			{ id: 'fence', title: 'Designing a fence', about: 'How many holes leave no gap?', parts: [
+				{ text: 'In a fence, each hole has to start in the <b>same layer</b> that the last one ended in. Then every layer’s been seen by at least one.' },
+				{ explore: 'fence', start: { layers: 75, dip: 50, long: 150 } },
+				{ list: ['<b>Drill against the dip.</b> Each hole crosses more layers, so you need fewer', 'Loose cover wastes the top of every hole. With thick cover, <b>fewer and longer</b> wins', 'With thin cover, <b>more and shorter</b> is often cheaper a metre, if moving is quick', 'Add <b>10 to 20% overlap</b>. Seeing the same layer twice also shows you which way it goes'] },
+				{ text: 'The price of a fence is easy to see. What it buys is that you can say, “there’s nothing else between here and there,” and mean it.' },
+			], check: { ask: 'Cover’s 40 m thick. Which is better for a fence: 60 m holes, or 200 m holes?', choices: [['200 m', true, 'A 60 m angled hole would barely reach rock.'], ['60 m', false, 'You’d drill almost nothing but sand.'], ['They’re the same', false, 'Each hole pays for the cover again.']] }, practice: ['fence'], tool: 'fence' },
+			{ id: 'grid', title: 'Grid spacing and detection', about: 'How small a target could slip through?', parts: [
 				{ text: 'If you don’t know where it is, you drill a pattern. How close is close enough?' },
 				{ explore: 'grid', start: { gap: 100, long: 150, wide: 40 } },
 				{ list: ['For a round target smaller than the spacing: <b>its area ÷ one square of the grid</b>', 'Long, thin ones are easier to catch than round ones of the same area, if they’re longer than the spacing', 'If you know which way it <b>runs</b>, put lines <b>across</b> it. Lines closer than its length, and holes on each line closer than its width'] },
 				{ text: 'So first decide: <b>how small a thing would you be sorry to miss?</b> Then pick the spacing. And say it afterwards: “something 50 m across would have been missed two times in three.”' },
 			], check: { ask: 'Ore bodies here are about 300 m long and 15 m wide, and run north to south. Which pattern?', choices: [['East–west lines, 200 m apart, with holes close together on each', true, 'Each line’s sure to cross it, if holes leave no gaps.'], ['A 200 m square grid', false, 'Most holes would fall on either side of it.'], ['One north–south line', false, 'It could run right beside it the whole way.']] }, practice: ['grid'], tool: 'grid' },
-			{ id: 'step', title: 'You’ve hit something. Now what?', about: 'Step-outs and infill', parts: [
+			{ id: 'lines', title: 'Line spacing for long targets', about: 'How far apart can the lines be?', parts: [
+				{ text: 'Veins and conductors are long and thin. So you drill (or survey) in <b>lines across</b> them. If holes on each line leave no gaps, only one thing matters: does a line cross it at all?' },
+				{ explore: 'lines', start: { gap: 200, long: 150, turn: 70 } },
+				{ text: 'When you don’t know which way it runs, the chance is <b>about 0.64 × its length ÷ the spacing</b>, for one that’s shorter than the spacing. It’s the same sum as dropping a needle on floorboards, which the Comte de Buffon worked out in the 1700s.' },
+				{ list: ['Lines <b>parallel</b> to the target can miss it completely', 'Lines <b>closer than its length</b>, and square to it, always cross it', 'Halving the line spacing doubles the cost. On a grid, halving both ways costs four times as much'] },
+			], check: { ask: 'Shoots here are 100 m long, and run north. You drill east–west lines 100 m apart. What gets missed?', choices: [['Only shorter ones', true, 'Any that are 100 m or more will cross a line.'], ['About half of them', false, 'That would be lines 200 m apart.'], ['Nearly all', false, 'You’re going square across them.']] }, practice: ['lines'], tool: 'lines' },
+			{ id: 'step', title: 'Step-out and infill drilling', about: 'How big is it, and how sure are we?', parts: [
 				{ text: 'There are two questions, and they need different holes.' },
 				{ list: ['<b>How big is it?</b> Step <b>out</b>, past the edge', '<b>How sure are we?</b> Drill <b>in between</b>'] },
 				{ text: '<b>Size first.</b> A small deposit known perfectly is still small.' },
@@ -146,7 +287,39 @@ const Lessons = (function () {
 				{ text: 'Ore in a vein usually sits in <b>shoots</b>: long, thin, and tilted. If you only drill under your best hole, you slip off the side of it.' },
 				{ list: ['Draw contours by hand. You’ll see it before the software does', 'Does the tilt match something? <b>Where two structures cross</b>, or a fold’s axis', 'The next hole goes <b>down the plunge</b>', 'Then one on each side, to find how wide it is'] },
 			], check: { ask: 'Good hits run down and to the north. Straight below them’s poor. Where next?', choices: [['Farther down, and farther north', true, 'Follow the plunge.'], ['Straight below the best one', false, 'You’ve seen that. It’s poor.'], ['South, for balance', false, 'Rocks don’t do balance.']] }, practice: ['long'] },
-			{ id: 'wedge', title: 'Deep targets', about: 'Mother holes, wedges and steering', parts: [
+			{ id: 'plunge', title: 'Aiming down a plunge', about: 'Where the shoot will be, farther down', parts: [
+				{ text: 'A shoot is like a pencil, lying in the vein at an angle. It has a <b>trend</b>, which is the way it points, and a <b>plunge</b>, which is how steeply it goes down.' },
+				{ explore: 'plunge', start: { plunge: 50, down: 100 } },
+				{ text: '<b>How far across = how far down ÷ tangent of the plunge.</b> At 45°, they’re equal. At 30°, going 100 m deeper moves the shoot 173 m sideways. Drill straight under your best hole, and you’d be nowhere near it.' },
+				{ list: ['Get the plunge from the <b>long section</b>, from lines in oriented core, or from where two structures meet', 'Small folds and stretched minerals often plunge the <b>same way</b> as the ore', 'Then place the next hole <b>on the line</b>, and its two neighbours on either side'] },
+				{ text: 'Being 10° wrong on the plunge matters more, the farther you step. So step 50 to 100 m, correct it, and step again. Why shoots form is in the <a href="/guides/structure/">Structure Guide</a>.' },
+			], check: { ask: 'A shoot plunges 45° to the north. You’re going 80 m deeper. Where should the pierce point be?', choices: [['80 m farther north', true, 'At 45°, across and down are the same.'], ['Right under the last one', false, 'It’d be 80 m behind the shoot.'], ['160 m farther north', false, 'That’s for a plunge of about 27°.']] }, practice: ['plunge'], tool: 'project' },
+			{ id: 'fan', title: 'Several holes from one pad', about: 'Fans, and even spacing at depth', parts: [
+				{ text: 'Moving a rig costs time, and a new pad costs trees. So drill two, three or four holes from each pad, in a <b>fan</b>.' },
+				{ explore: 'fan', start: { out: 120, gap: 50, many: 3 } },
+				{ text: 'For even spacing <b>on the vein</b>, the angles between holes aren’t even. They bunch up as you go deeper. Work them out from the pierce points, as the tool does.' },
+				{ list: ['The <b>deeper</b> holes cut at poorer angles. When it drops under about 30°, move the pad back', 'They all share one <b>collar error</b>. Survey it well', 'Fans can go <b>sideways</b> too, for pierce points along strike', 'Most rigs can’t go much flatter than 45° from surface. Ask yours'] },
+			], check: { ask: 'Three holes from one pad dip 45, 55 and 65°. Are their pierce points evenly spaced on a steep vein?', choices: [['No. They get farther apart as they go down', true, 'Even angles make uneven spacing. Start from the vein, and work back.'], ['Yes, as they’re 10° apart', false, 'Equal angles reach farther and farther apart.'], ['They’re all in one place', false, 'Only the collar is.']] }, practice: ['fan'], tool: 'fan' },
+			{ id: 'missing', title: 'When a step-out misses', about: 'Seven reasons, and how to tell them apart', parts: [
+				{ text: 'The last hole was good. This one’s barren. Before anybody says “it’s closed off”, find out <b>which kind</b> of miss it was. Only one of these is the end.' },
+				{ explore: 'set_missing', start: { which: 'The hole went astray' } },
+				{ text: 'Go through them in order. The first three take an hour with the core and the survey, and they’re the most common.' },
+				{ text: 'The core usually knows. Is the <b>structure</b> there? The <b>alteration</b>? If it’s all there but the grade, you’re in the right place in the vein, and the wrong place along it.' },
+			], check: { ask: 'The step-out has the fault and strong alteration, and no gold. What’s most likely?', choices: [['You’re in the structure, and off the shoot', true, 'Look at the long section. Which way does the good part go?'], ['The vein’s finished', false, 'Then there’d be little alteration.'], ['The hole missed the structure', false, 'You’ve just described it.']] }, practice: ['missing'], tool: 'dipfrom' },
+			{ id: 'spacing', title: 'Drill spacing for a resource', about: 'From a discovery to something you can count', parts: [
+				{ text: 'Once it’s big enough to matter, the question changes to: <b>how close must holes be before somebody will sign for it?</b> There’s no rule with a number in it. A qualified person decides, and has to say why.' },
+				{ list: ['<b>Even deposits need fewer.</b> Potash holes can be kilometres apart, with seismic between. Porphyries are often drilled at 50 to 100 m', '<b>Patchy ones need more.</b> Vein gold often goes to 25 m and closer, and still surprises people', 'The <b>variogram</b> says how far a sample can speak for the rock around it', 'If you halve the spacing and the <b>answer doesn’t change</b>, you were close enough'] },
+				{ heading: 'So try it on a small part' },
+				{ text: 'Drill one patch very closely, perhaps a cross of holes 10 m apart. Then pretend you only had every second hole, or every fourth. How wrong would you have been? It’s cheaper than finding out over the whole deposit.' },
+				{ text: 'Variograms, classes and who signs are in the <a href="/guides/resource-estimation/">Resource Estimation Guide</a>.' },
+			], check: { ask: 'Someone says, “Indicated means 50 m spacing.” Is that so?', choices: [['No. It depends on how even the deposit is', true, '50 m could be plenty for a porphyry, and hopeless for a nuggety vein.'], ['Yes, in Canada', false, 'The definitions talk about confidence, and give no distance.'], ['Yes, for gold', false, 'Least of all for gold.']] }, practice: ['spacing'], tool: 'grid' },
+			{ id: 'twins', title: 'Twin holes', about: 'Drilling beside an old hole to check it', parts: [
+				{ text: 'You’ve inherited old holes, with great assays and no core. Can you use them? A <b>twin</b> is a new hole, drilled a few metres from an old one, to find out.' },
+				{ list: ['<b>Within 5 m</b> or so, along the whole length. Survey both, as they can drift apart', 'Twin a <b>range</b>: good, middling and poor. Only twinning the best ones will make the old data look bad', 'Compare <b>whole zones</b>, and not sample by sample', 'A handful of twins won’t prove it, but they can show something badly wrong'] },
+				{ text: 'With coarse gold, two holes 2 m apart can differ by ten times, and both be right. So a mismatch in one pair doesn’t mean that the old hole lied. <b>Look for a pattern</b>: are the old ones always higher?' },
+				{ text: 'Why would they be? Smearing in RC or percussion holes, lost core, picking the best samples, or a different lab method. Comparing the numbers properly is in the <a href="/guides/qaqc/">QA/QC Guide</a>.' },
+			], check: { ask: 'You twin only the three richest old holes. All three come back lower. Were the old assays wrong?', choices: [['You can’t tell. The highest ones nearly always come back lower', true, 'They were picked for being high, partly by luck. Twin some poor ones, too.'], ['Yes, clearly', false, 'You’d expect that even with perfect assays.'], ['No, the new ones are wrong', false, 'They’re likely fine.']] }, practice: ['twins'] },
+			{ id: 'wedge', title: 'Deep targets and branch holes', about: 'Mother holes, wedges and steering', parts: [
 				{ text: 'If the target’s 700 m down, every hole from surface pays for the same first 600 m again. So drill it <b>once</b>.' },
 				{ list: ['<b>Mother hole:</b> one good, straight, well-surveyed hole', '<b>Wedge:</b> a steel ramp set in it, which kicks a <b>branch</b> off to the side. A degree or two each', '<b>Directional drilling:</b> a motor or steering tool turns the hole on purpose. It costs more a metre, and can save whole holes'] },
 				{ text: 'Say the target’s at 700 m, and branches leave at 450 m. Four holes from surface are 2,800 m. A mother hole and three branches are about <b>1,450 m</b>. Even at a higher price a metre, that’s a lot of money.' },
@@ -154,48 +327,107 @@ const Lessons = (function () {
 			], check: { ask: 'When does branching pay off?', choices: [['When the shared top part is long, and the targets are close together', true, 'You only drill the expensive bit once.'], ['Always', false, 'For a 150 m hole, start a new one.'], ['When the targets are far apart', false, 'Branches can’t reach far.']] }, practice: ['wedge'] },
 		] },
 		{ title: 'Drill methods', lessons: [
-			{ id: 'rig', title: 'Core or chips?', about: 'Four drills, and what each one brings up', parts: [
+			{ id: 'rig', title: 'Choosing a drilling method', about: 'Four drills, and what each one brings up', parts: [
 				{ explore: 'rig', start: { rig: 'core' } },
 				{ text: 'You can mix them. RC to 100 m, then core below it. Air core to map under sand, then core on what it finds.' },
 				{ text: 'In northern Saskatchewan, nearly all of it’s <b>diamond core</b>: hard rock, wet ground, and rigs that can be taken apart and flown.' },
 			], check: { ask: 'Why not do your first hole in RC, as it’s cheaper?', choices: [['The first hole’s for understanding, and chips hide structure', true, 'Once you know the rock, chips may be fine.'], ['RC’s never any good', false, 'It’s great for the right job.'], ['It’s slower', false, 'It’s much faster.']] }, practice: ['rig'] },
-			{ id: 'size', title: 'How fat should the core be?', about: 'BQ, NQ, HQ, PQ', parts: [
+			{ id: 'size', title: 'Choosing a core size', about: 'BQ, NQ, HQ and PQ', parts: [
 				{ explore: 'size', start: { size: 'NQ' } },
 				{ heading: 'Ask for, before the rig leaves the shop' },
 				{ list: ['<b>Oriented core.</b> A small cost a run, and you get real strikes and dips. For a new target, it’s nearly always worth it', 'A <b>survey tool</b>, and a gyro if the rock’s magnetic', '<b>Triple tube</b> for broken ground, so soft ore isn’t washed away', 'Casing <b>left in</b>, with a cap, if you’ll want to go back down: for borehole EM, or to go deeper', 'Spare rods, and enough bits for the rock you have'] },
 			], check: { ask: 'Ore here’s soft clay with uranium in it, and recovery’s been poor. What helps most?', choices: [['Bigger core and a triple tube', true, 'You’re trying to get the soft part up in one piece.'], ['BQ, as it’s faster', false, 'You’d lose even more.'], ['Drilling faster', false, 'Slow down there.']] }, practice: ['size'] },
+			{ id: 'access', title: 'Moving and placing the rig', about: 'Roads, skids, helicopters and ice', parts: [
+				{ text: 'The cheapest hole in the wrong season is the dearest one. <b>How you’ll get there</b> decides the rig, the time of year, and about half of the cost.' },
+				{ explore: 'set_access', start: { which: 'A helicopter' } },
+				{ heading: 'Group your holes' },
+				{ text: 'Each move can take from a few hours to two days. So plan holes in clusters, and the <b>order</b> around them: shortest moves, with the hole that could change the plan <b>early</b>.' },
+				{ text: 'Those two pull against each other. If hole 1 could kill the whole target, pay for the longer move.' },
+			], check: { ask: 'With a helicopter rig, why put three holes on each pad?', choices: [['Each move takes hours of flying', true, 'And each new pad has to be cleared and put back.'], ['It’s safer', false, 'A little. It’s mainly time and money.'], ['Helicopters can’t land anywhere else', false, 'They can. You’d pay for it.']] }, practice: ['access'], tool: 'schedule' },
+			{ id: 'ice', title: 'Water supply and drilling on ice', about: 'What the drill needs, and what the lake needs', parts: [
+				{ text: 'A core drill uses water all day to cool the bit and lift cuttings, often <b>tens of litres a minute</b>. No water, no drilling.' },
+				{ list: ['<b>Where from,</b> how far, and how high above the lake? Long hoses freeze in winter and lose pressure uphill', 'In Saskatchewan, you need a <b>right to use it</b>, from the Water Security Agency', 'The pump’s intake is <b>screened</b>, to keep fish out', '<b>Recycling</b> the water uses much less, and it’s expected on ice'] },
+				{ heading: 'On a frozen lake' },
+				{ text: 'Plenty of targets are under lakes, and ice is the easiest way to reach them. Saskatchewan’s guidelines add rules to match:' },
+				{ list: ['Only where the water’s <b>over 2 m deep</b>, counting the ice, unless it’s approved. Shallow water is where fish spawn', 'Nothing goes into the lake or onto the ice. Cuttings go to land', 'The <b>upper 30 m of bedrock</b> is grouted when you’re done, or all of it if it’s less', 'Timbers, screws and rubbish come off before it thaws'] },
+				{ text: '<b>How thick the ice must be isn’t a rule of thumb.</b> It depends on the weight, how long it sits there, and the kind of ice. Somebody qualified designs it, and it’s measured daily. Don’t work it out from a guide, this one included.' },
+			], check: { ask: 'Who says that the ice will hold the rig?', choices: [['Someone qualified, with measurements each day', true, 'A rig that sits there is harder on ice than one driving over it.'], ['The geologist, with an auger and a chart', false, 'Measuring helps. The design isn’t yours to make.'], ['Whoever drove over it last', false, 'Ice that carries a truck moving may not hold a rig standing.']] }, practice: ['ice'] },
+			{ id: 'contract', title: 'Drilling contracts', about: 'Who pays when it goes slowly', parts: [
+				{ text: 'The price by the metre is what people compare. The rest of the contract is where the money goes.' },
+				{ explore: 'set_contract', start: { which: 'Price by the metre' } },
+				{ heading: 'Comparing two quotes' },
+				{ text: 'Work out the <b>whole program</b> under each, with the same holes, the same moves, and the same bad luck. A driller who’s $30 a metre cheaper can cost more, once there are hourly charges.' },
+				{ list: ['Get <b>two or three</b> quotes, for the same written scope', 'Ask who you’ll get. <b>The crew matters more</b> than the company', 'Call the last geologist they worked for', 'Tell them what’s known about the ground. Hiding bad rock only moves the argument to later'] },
+			], check: { ask: 'Driller A wants $180 a metre and $700 an hour. B wants $210 and $400. Your ground’s badly broken. Who’s likely cheaper?', choices: [['B', true, 'Broken ground means many hours. Run both through the whole program.'], ['A, by $30 a metre', false, 'Only if it goes smoothly, and you’ve said it won’t.'], ['They’re the same', false, 'Work it out.']] }, practice: ['contract'], tool: 'bids' },
+			{ id: 'schedule', title: 'How long the program takes', about: 'Metres a day, moves and weather', parts: [
+				{ text: 'Winter ends whether or not you’ve finished. So add it up before you promise anything.' },
+				{ explore: 'schedule', start: { metres: 3000, rate: 50, holes: 12 } },
+				{ list: ['<b>Metres a day</b> for each rig, with both shifts: 40 to 100 is usual in good rock. Ask for their figures from nearby', '<b>Moves:</b> half a day to two days each. Many short holes means many moves', '<b>Weather and breakdowns:</b> allow 10 to 25%', '<b>Setting up and leaving:</b> several days at each end'] },
+				{ text: 'Then work out which holes you’d <b>drop</b> if you lose ten days, and put those last. If the road closes on March 20, the hole on the far side of the lake isn’t last.' },
+				{ text: 'A second rig saves days, and costs another mobilization. It also brings up core twice as fast. Can your crew log it?' },
+			], check: { ask: 'You need 60 days, and the ice is good for 50. What’s the best plan?', choices: [['Put the ice holes first, and the land ones at the end', true, 'Then running late costs you the holes you can still reach.'], ['Drill in the order of the numbers', false, 'The numbers don’t know about ice.'], ['Ask them to drill faster', false, 'That’s how core gets ground up.']] }, practice: ['schedule'], tool: 'schedule' },
+			{ id: 'downhole', title: 'Planning surveys down the hole', about: 'What to measure before it’s sealed', parts: [
+				{ text: 'An open hole’s worth a lot, and it’s open for days. Decide what goes down it <b>before</b> you drill, as it changes the size, the casing and the cost.' },
+				{ list: ['<b>Direction:</b> every 30 m or so as you go, then a full gyro survey at the end. Always', '<b>Gamma</b> for uranium and potash. It gives a grade when core’s lost', '<b>EM</b> for conductors, off to the side or past the end', '<b>Televiewer:</b> pictures of the wall, with the direction of every crack', '<b>Resistivity, IP and density,</b> to find out what your rock looks like to the next survey'] },
+				{ heading: 'To make it possible' },
+				{ list: ['Leave the hole <b>open</b>, with plastic pipe in it if it might cave', 'NQ or bigger. Some probes don’t fit in BQ', 'Steel rods and casing block EM and televiewers. Plastic doesn’t', 'Book the crew early, and do <b>several holes</b> in one trip'] },
+				{ text: 'What each probe shows is in the <a href="/guides/geophysics/">Geophysics Guide</a>. In Saskatchewan, ground and borehole surveys have counted for the drilling rebate since 2025.' },
+			], check: { ask: 'You want borehole EM later, in a hole that’s caving. What should you leave in it?', choices: [['Plastic pipe', true, 'It holds the hole open, and EM sees through it.'], ['The steel rods', false, 'They’re the best conductor around. You’d see nothing else.'], ['Nothing', false, 'It’d be closed by the time they come.']] }, practice: ['downhole'] },
 		] },
 		{ title: 'Permits, budget and logistics', lessons: [
-			{ id: 'permits', title: 'Permits', about: 'Saskatchewan’s, and how long they take', parts: [
+			{ id: 'permits', title: 'Permits in Saskatchewan', about: 'What you need, and how long it takes', parts: [
 				{ text: 'A claim gives you the <b>minerals</b>. To touch the ground, you need permits. On Crown land in the north, most come from the <b>Ministry of Environment</b>.' },
 				{ explore: 'permit', start: { one: 'work' } },
 				{ heading: 'Rules worth knowing by heart' },
-				{ list: ['Drill and fuel <b>100 m from water</b>, unless you’re approved for less', 'A normal pad’s no more than about <b>20 by 20 m</b>', 'Cuttings and mud stay in a sump or low spot, and out of water', 'A hole that <b>flows</b> has to be reported within 30 days, and sealed', 'One that cuts <b>strong uranium</b> gets grouted through the ore, and 10 m each side', 'When you’re done: cut the casing at or below ground, clean up, and take photos'] },
-				{ text: 'These are from the province’s Mineral Exploration Guidelines. The posted copy’s from 2012, so <b>check with the ministry</b> for what’s changed. Work in the <b>south</b> is different: private land, crops, and rules for deep holes into the layers that hold oil, gas and potash.' },
+				{ list: ['Drill and fuel <b>100 m from water</b>, unless you’re approved for less', 'A normal pad’s no more than about <b>20 by 20 m</b>', 'Cuttings and mud stay in a sump or low spot, and out of water', 'A hole that <b>flows</b> has to be reported within 30 days, and sealed', 'One that cuts <b>strong uranium</b> (over 1% for more than a metre, and over 5 when you multiply the two) gets grouted through the ore, and 10 m each side', 'When you’re done: cut the casing at or below ground, clean up, and take photos'] },
+				{ text: 'These are from the province’s Mineral Exploration Guidelines. The newest copy’s from <b>2016</b>, so <b>check with the ministry</b> for what’s changed. Work in the <b>south</b> is different: private land, crops, and rules for deep holes into the layers that hold oil, gas and potash.' },
 			], check: { ask: 'What’s most likely to hold up a winter drill program?', choices: [['Starting on permits too late', true, 'Drillers can be found in weeks. Permits and good talks take months.'], ['Cold', false, 'That’s what you want.'], ['Core boxes', false, 'Order early, and they’re fine.']] }, practice: ['permit'], tool: 'ready' },
-			{ id: 'people', title: 'Talk to people first', about: 'Engagement, and the duty to consult', parts: [
+			{ id: 'provinces', title: 'Permits across Canada', about: 'The same idea, under different names', parts: [
+				{ text: 'Minerals belong to the provinces and territories, so each has its own system. The questions are always alike: <b>how much will you disturb, who lives there, and how will you put it back?</b>' },
+				{ explore: 'set_provinces', start: { which: 'British Columbia' } },
+				{ heading: 'In a new place, find out' },
+				{ list: ['What you can do with <b>no permit</b>. Mapping and hand sampling usually need none', 'What makes a program jump to the <b>next class</b>: weight of the drill, metres of trail, number of pads', 'Who has to be <b>told first</b>, and how long they get', 'How long it <b>really</b> takes. Ask someone who did it last year, as the official number starts when the form’s complete'] },
+				{ text: 'These were true in <b>December 2026</b>, and they change often. Read the rule itself before you plan around it.' },
+			], check: { ask: 'You’ve worked only in Saskatchewan, and get a program in Quebec. What comes before the permit application?', choices: [['Telling nearby municipalities and Indigenous communities, and answering their questions', true, 'The report on that goes in with it.'], ['Nothing. A claim’s enough there', false, 'That was so before May 2024.'], ['A Saskatchewan permit', false, 'It means nothing there.']] }, practice: ['provinces'] },
+			{ id: 'people', title: 'Engagement and consultation', about: 'Yours, and the government’s', parts: [
 				{ text: 'Someone hunts, traps, fishes and prays on the land you’re about to drill. Go and meet them <b>while the plan can still change</b>.' },
 				{ text: 'There are two separate things:' },
 				{ list: ['<b>The duty to consult</b> is the <b>government’s</b>. When your permit could affect Aboriginal or Treaty rights, it has to consult First Nations and Métis communities before it decides. Under Saskatchewan’s policy, in effect since 2024, leaders get <b>up to 30 days</b> to respond to a notice', '<b>Engagement</b> is <b>yours</b>. It’s showing up, listening, and changing what you can'] },
-				{ list: ['Ask who to talk to, and how they like to do it. Don’t assume', 'Bring a map, and plain words. What, where, when, how loud, how many people', 'Offer <b>work</b>: line cutting, camp, core cutting, monitoring', 'Keep a record: who, when, what they said, and <b>what you did about it</b>', 'Go back afterwards, and tell them what you found. Hardly anyone does'] },
+				{ list: ['Ask who to talk to, and how they like to do it. Don’t assume', 'Bring a map, and plain words. What, where, when, how loud, how many people', 'Offer <b>work</b>: line cutting, camp, core cutting, monitoring', 'Keep a record: who, when, what they said, and <b>what you did about it</b>', 'Go back afterwards, and tell them what you found. It’s often forgotten, and always remembered'] },
 				{ text: 'The <a href="/guides/indigenous-history/">Indigenous History Guide</a> explains the treaties and rights behind this.' },
 			], check: { ask: 'The permit’s in hand. Is engagement finished?', choices: [['No. It lasts as long as you’re on the land', true, 'And it’s the reason you’ll be welcome next year.'], ['Yes', false, 'The form’s finished.'], ['Yes, unless someone complains', false, 'By then it’s late.']] }, practice: ['people'] },
-			{ id: 'season', title: 'Picking the season', about: 'Ice, mud, birds and caribou', parts: [
-				{ list: ['<b>Winter,</b> January to March: swamps and lakes freeze, and trucks can go nearly anywhere. Short days, frozen pumps', '<b>Breakup,</b> April and May: go home', '<b>Summer:</b> good for outcrop and helicopter work. Bugs, fire bans, and birds nesting', '<b>Fall:</b> cool, dry, and short'] },
+			{ id: 'land', title: 'Disturbing less ground', about: 'Pads, trails, and putting it back', parts: [
+				{ text: 'Most of what a program clears isn’t pads. It’s <b>trails</b>.' },
+				{ explore: 'land', start: { pads: 10, trail: 6000, wide: 5 } },
+				{ list: ['<b>Use what’s there:</b> old trails, cut lines, burns and cut blocks', '<b>More holes on each pad</b>, and pads in clearings', 'Put a <b>bend</b> in a trail where it meets a shore or a road. It hides it, and keeps people and wolves from using it', 'Winter trails over snow leave the roots and soil alone', 'Keep topsoil <b>in its own pile</b>. It’s what grows back'] },
+				{ heading: 'Why caribou people care about trails' },
+				{ text: 'A straight, open line lets wolves travel fast and see far. So in caribou country, how many kilometres of line you make can matter more than hectares. Blocking them with logs and rough ground when you leave is part of the job.' },
+				{ text: 'And take photos of each pad <b>before, during and after</b>, from the same spot. It’s the cheapest proof there is.' },
+			], check: { ask: 'You want to cut a program’s clearing in half. Where do you look first?', choices: [['The trails', true, '6 km of 5 m trail is 3 hectares. Ten pads are under half of one.'], ['Smaller pads', false, 'It helps a little. They’re a small part.'], ['Fewer core boxes', false, 'Those take up very little.']] }, practice: ['land'], tool: 'land' },
+			{ id: 'season', title: 'Seasons and timing', about: 'Ice, mud, birds and caribou', parts: [
+				{ list: ['<b>Winter,</b> January to March: swamps and lakes freeze, and trucks can go nearly anywhere. Short days, frozen pumps', '<b>Breakup,</b> April and May: too soft for trucks, and too thin for ice. Most work stops', '<b>Summer:</b> good for outcrop and helicopter work. Bugs, fire bans, and birds nesting', '<b>Fall:</b> cool, dry, and short'] },
 				{ heading: 'Work backwards from a January start' },
 				{ list: ['<b>Spring before:</b> targets picked, first talks with communities', '<b>Summer:</b> walk every pad. Ground surveys. Apply for permits', '<b>Early fall:</b> sign the driller', '<b>December:</b> cut trails, freeze in the road', '<b>January:</b> drill'] },
 				{ heading: 'Caribou' },
 				{ text: 'In the <b>Boreal Plain</b>, Saskatchewan has new guidelines for exploring in woodland caribou habitat. The sensitive time is <b>April 1 to July 31</b>. They’re being phased in, and after <b>May 31, 2027</b> programs will be expected to meet them. Check if you’re in one of the areas before you pick your dates.' },
 			], check: { ask: 'It’s November, there’s money, and no permits. The target’s on a lake. What’s honest advice?', choices: [['Aim for next winter, and do the groundwork now', true, 'Or find a target on dry ground for the summer.'], ['Rush it for January', false, 'You’d be rushing the communities, too.'], ['Drill first, and permit later', false, 'That ends careers.']] }, practice: ['season'] },
-			{ id: 'cost', title: 'What it’ll really cost', about: 'The driller’s price is half of it', parts: [
+			{ id: 'cost', title: 'All-in cost', about: 'The driller’s price is about half of it', parts: [
 				{ explore: 'cost', start: { metres: 2500, drilling: 220, other: 250, fixed: 150000 } },
 				{ text: 'For a feel: helicopter programs in northern Saskatchewan have been reported at about <b>$430 a metre</b> all-in (a big one, in 2022) and about <b>$700</b> (a small one planned for 2026). By road, it can be far less.' },
 				{ heading: 'What gets forgotten' },
 				{ list: ['Standby, when weather stops the helicopter', 'Drilling mud, lost rods, and moves between pads', 'Assays, <b>and the checks</b> on them', 'Pads, trails, and putting it all back', 'You: days before and after, not only on site'] },
 				{ text: 'Keep <b>10 to 20% spare</b>. If it goes well, you’ll want it for hole 7.' },
-				{ text: '<b>Money back:</b> Saskatchewan’s Targeted Mineral Exploration Incentive has paid <b>25% of drilling costs</b>, up to $150,000 a year for a company, or $50,000 for uranium. It was renewed for 2026–27. You apply first. How companies raise the rest is in the <a href="/guides/mining-finance/">Mining Finance Guide</a>.' },
+				{ text: '<b>Money back:</b> Saskatchewan’s Targeted Mineral Exploration Incentive pays back <b>25% of drilling costs</b>, up to $150,000 a year for a company, or $50,000 for uranium. Since 2025, it’s also covered logging, and ground and borehole geophysics. It was renewed for 2026–27, with $3.5 million for everyone. How companies raise the rest is in the <a href="/guides/mining-finance/">Mining Finance Guide</a>.' },
 			], check: { ask: 'The driller quotes $200 a metre for 1,000 m, by helicopter. Is $200,000 the budget?', choices: [['Not close. It could be double or triple', true, 'Helicopter, camp, people, assays, and getting there.'], ['Yes', false, 'That’s one line of it.'], ['Yes, plus 5%', false, 'You’d be out of money by the second hole.']] }, practice: ['cost'], tool: 'budget' },
-			{ id: 'keep', title: 'Keeping the claim alive', about: 'How much work, and by when', parts: [
+			{ id: 'assays', title: 'Budgeting for assays', about: 'Samples, checks, and waiting for the lab', parts: [
+				{ text: 'Assays get forgotten until the bill comes, or until the results don’t. Plan both the <b>money</b> and the <b>time</b>.' },
+				{ explore: 'assays', start: { metres: 800, each: 1, price: 70 } },
+				{ list: ['<b>Checks</b> (standards, blanks and duplicates) add 10 to 15% or more', 'So do <b>freight</b> and sample prep. Ask if the price includes crushing', 'Over-limit samples get run again by another method, at another price', 'If you sample only what looks good, you save money, and you’ll <b>never know</b> what was in the rest'] },
+				{ heading: 'Time' },
+				{ text: 'In a busy season a lab can take <b>weeks to months</b>. If the next hole depends on the result, you’ll be drilling blind. So pay for a rush on the few that matter, use a handheld analyzer or a scintillometer as a guide, or plan holes that don’t need to wait.' },
+				{ text: 'How many checks, and how to read them, is in the <a href="/guides/qaqc/">QA/QC Guide</a>.' },
+			], check: { ask: 'Assays take six weeks, and the program lasts five. How should you choose holes?', choices: [['By what you can see and measure in the core', true, 'Alteration, structure and handheld readings. Plan for it from the start.'], ['Wait for the lab', false, 'The rig would be standing for the whole program.'], ['At random', false, 'The core’s telling you plenty.']] }, practice: ['assays'], tool: 'assays' },
+			{ id: 'keep', title: 'Keeping a claim', about: 'How much work, and by when', parts: [
 				{ text: 'A claim lasts a year at a time. To keep it, you do <b>assessment work</b>, and report it. In Saskatchewan, each year:' },
 				{ list: ['<b>First year:</b> nothing', '<b>Years 2 to 10:</b> <b>$15 a hectare</b>, and at least $240 a claim', '<b>Year 11 on:</b> <b>$25 a hectare</b>, and at least $400'] },
 				{ text: 'File it within <b>90 days</b> of the year’s end, or pay the shortfall. Miss both, and the claim <b>lapses without a letter to warn you</b>. Someone may be waiting for it.' },
@@ -203,8 +435,15 @@ const Lessons = (function () {
 				{ text: 'It’s a reason to think hard about how much ground you hold. 20,000 hectares at $25 is <b>half a million dollars a year</b>. Drop what you don’t believe in.' },
 				{ text: 'What counts, what goes in the report, and sharing the cost across claims are in the <a href="/guides/reporting/">Reporting Guide</a>.' },
 			], check: { ask: 'A 1,000 hectare claim’s in its sixth year. How much work does it need this year?', choices: [['$15,000', true, '$15 × 1,000.'], ['$25,000', false, 'That starts in year 11.'], ['$90,000', false, 'It’s for one year, not six.']] }, practice: ['claim'], tool: 'claim' },
-			{ id: 'sheet', title: 'One page for each hole', about: 'So nobody has to guess', parts: [
-				{ text: 'Before the rig moves, each hole gets a sheet. If you were hit by a bus, someone could still drill it.' },
+			{ id: 'proposal', title: 'Writing a drill proposal', about: 'Two pages that get a program approved', parts: [
+				{ text: 'Somebody has to say yes, and they’ve got five of these on the desk. They’ll look at the <b>figure</b>, the <b>cost</b> and the <b>first paragraph</b>.' },
+				{ heading: 'What goes in, in this order' },
+				{ list: ['<b>The ask:</b> “Six holes, 1,800 m, $900,000, January to March”', '<b>The idea,</b> in two or three sentences a banker could follow', '<b>One map and one section,</b> true to scale, with the holes on them', '<b>The evidence,</b> and what’s already been tried', '<b>What could be wrong.</b> Say it before they do', '<b>Each hole:</b> what it tests, and what it changes', '<b>Go or stop</b> after hole 2 and hole 4', '<b>Cost, schedule and permits,</b> with what’s already in hand'] },
+				{ text: 'The risky part is the one people leave out. Put it in. A reader who finds the problem alone will wonder what else you didn’t say. One who reads your answer to it will trust the rest.' },
+				{ text: 'More on writing for someone who’s busy is in the <a href="/guides/reporting/">Reporting Guide</a>.' },
+			], check: { ask: 'An old hole nearby found nothing. Do you mention it in the proposal?', choices: [['Yes, and why it doesn’t rule out your target', true, 'They’ll find it. Better that it comes with your answer.'], ['No, it’ll sink the idea', false, 'Leaving it out will sink it faster.'], ['Only if they ask', false, 'By then they’ve stopped trusting you.']] }, practice: ['proposal'], tool: 'budget' },
+			{ id: 'sheet', title: 'The drill hole plan', about: 'One page for each hole', parts: [
+				{ text: 'Before the rig moves, each hole gets a sheet. Someone who’s never seen the project should be able to drill it from that page.' },
 				{ list: ['<b>Name:</b> project, year, number. DP-27-001. Never use a number twice, even for a restart', '<b>Collar:</b> easting, northing, height, and <b>which datum</b>. NAD27 and NAD83 are over 200 m apart here', '<b>Azimuth</b> (true!), <b>dip</b>, <b>planned length</b>, core size', '<b>Why:</b> the one sentence', '<b>What to expect:</b> rocks and depths, down the hole', '<b>Extend or stop</b> rules, and who decides', '<b>Surveys:</b> how often, and with what', '<b>Hazards:</b> water pressure, gas, radioactivity, bad ground', 'A <b>section and a map</b>, on the back'] },
 				{ text: 'Datums, zones and compasses are in the <a href="/guides/maps/">Maps and GIS Guide</a>.' },
 				{ text: 'Give one to the driller. Tell the crew <b>what you’re looking for</b>, too. They see every metre before you do.' },
@@ -218,15 +457,111 @@ const Lessons = (function () {
 				{ text: 'Keep a <b>live section</b>: draw the rock on it each day. If what you see and what you predicted drift apart, you’ll know by day two and not at the end.' },
 				{ text: 'And safety comes before geology. The driller can stop the job at any time, and so can you.' },
 			], check: { ask: 'At 60 m, the survey says you’re 6° off in azimuth. The target’s at 350 m. What do you do?', choices: [['Stop and restart it', true, 'You’d miss by about 35 m. 60 m is a cheap mistake. 400 m isn’t.'], ['Carry on, and hope', false, 'It won’t come back by itself.'], ['Write it down for the report', false, 'Do that as well. After you’ve fixed it.']] }, practice: ['call'], tool: 'aim' },
-			{ id: 'after', title: 'The hole’s done', about: 'Hits, misses, and what each one’s for', parts: [
+			{ id: 'track', title: 'Tracking a program', about: 'Will the money and the winter last?', parts: [
+				{ text: 'Every evening, four numbers: <b>metres</b> drilled, <b>days</b> gone, <b>money</b> spent, and <b>targets</b> tested. From the first three, you can see where it’ll end.' },
+				{ explore: 'track', start: { done: 900, gone: 20, spent: 500 } },
+				{ list: ['Ask for the driller’s <b>daily sheets</b>, and check the hours the same day. Nobody remembers in April', 'Invoices come late. Count what you’ve <b>used</b>, and not only what you’ve paid', 'The first week’s always slow. Don’t panic, and don’t plan on it getting twice as fast', 'If it’s running over, cut the <b>least useful hole</b> now, and not the last one on the list'] },
+				{ text: 'Then ask the fourth one. 2,000 m drilled and no target properly tested isn’t a program that’s going well.' },
+			], check: { ask: 'You’ve used half the money, and drilled a third of the metres. When do you tell the boss?', choices: [['Today, with a plan', true, 'While there’s still money to choose with.'], ['When it runs out', false, 'Then there’s nothing left to decide.'], ['After it speeds up', false, 'It might not.']] }, practice: ['track'], tool: 'track' },
+			{ id: 'after', title: 'After the hole', about: 'Hits, misses, and what each one’s for', parts: [
 				{ text: 'Go back to your three sentences. What did you predict, and what came up?' },
 				{ explore: 'after', start: { came: 'why' } },
 				{ text: 'How to log the core is in the <a href="/guides/core-logging/">Drilling and Core Logging Guide</a>.' },
 				{ heading: 'After every hole, on one page' },
 				{ list: ['Where it really went', 'What was as you thought, and what wasn’t', 'What it did to your <b>odds</b>', 'What you’d drill next, and why'] },
 				{ text: 'If a miss has you saying “we need to go deeper” every single time, look at that. It might be true once.' },
-				{ text: 'Then <b>write it up</b>, even if you’re walking away. Label the core, stack it, and record where it is. Somebody will read your report in 30 years, hoping you were honest about it. With luck, they’ll find what you missed, 40 m away.' },
+				{ text: 'Then <b>write it up</b>, even if you’re walking away. Label the core, stack it, and record where it is. Somebody will read your report in 30 years, hoping you were honest about it. It may be what leads them to what you missed.' },
 			], check: { ask: 'A hole explained the anomaly: barren pyrite. What should happen to the other nine anomalies that look like it?', choices: [['They drop down the list, together', true, 'One hole taught you about ten targets. That’s good value.'], ['Nothing. Each is separate', false, 'They share one explanation now.'], ['Drill them all, to be sure', false, 'You’d pay ten times for one lesson.']] }, practice: ['next'], tool: 'miss' },
+			{ id: 'offhole', title: 'Off-hole targets', about: 'What’s beside the hole you just drilled', parts: [
+				{ text: 'A hole tests a line about as wide as your hand. Borehole EM listens <b>tens of metres to every side</b>, and sometimes over 100. So one hole can test a much bigger piece of ground.' },
+				{ explore: 'offhole', start: { reach: 50 } },
+				{ heading: 'What it can tell you' },
+				{ list: ['<b>In the hole:</b> the conductor you cut is the one you were after', '<b>Off the side:</b> it’s over there, about this far, in this direction', '<b>Past the end:</b> keep going', '<b>Nothing at all:</b> no conductor near. You can go home sure'] },
+				{ text: 'The Aguas Teñidas East deposit in Spain was found this way, in 1985. The first hole went past the right depth and hit nothing. A survey down it showed where to look.' },
+				{ text: 'It only finds things that <b>conduct</b>. Gold in quartz and most zinc won’t show. There, use alteration and pathfinders to tell which side you’re on.' },
+			], check: { ask: 'A hole misses a strong conductor. Which is the cheapest next step?', choices: [['Borehole EM in the same hole', true, 'A day or two, and it can point to it.'], ['A new hole 50 m north', false, 'Why north? You’d be guessing.'], ['Flying the survey again', false, 'It’d show the same conductor.']] }, practice: ['offhole'] },
+			{ id: 'review', title: 'Reviewing the program', about: 'Five questions, while you still remember', parts: [
+				{ text: 'Do this within a few weeks, before everyone goes off to the next job. It’s one meeting, and it’s what makes the next program better.' },
+				{ explore: 'set_review', start: { which: 'Did we test it?' } },
+				{ text: 'Judge the <b>decision</b>, and not only the result. A good bet can lose, and a poor one can win. If you only praise hits, you’ll teach people to be lucky.' },
+				{ heading: 'If you’re walking away' },
+				{ text: 'Say so plainly, and write down <b>what would bring you back</b>: a price, a new method, a neighbour’s discovery. Ground gets dropped and found again, over and over. Somebody reads the last report before they start, and with a good one they won’t drill your holes again.' },
+			], check: { ask: 'A well-planned hole on a 1 in 5 chance missed. Was it a mistake?', choices: [['No. Four in five were always going to', true, 'If it was worth it at 1 in 5, it was a good decision.'], ['Yes, it missed', false, 'Then nearly every hole ever drilled was one.'], ['Only if it was expensive', false, 'The cost was part of the decision, and known ahead.']] }, practice: ['review'], tool: 'calib' },
+		] },
+		{ title: 'Targeting by deposit type', lessons: [
+			{ id: 'gold', title: 'Gold in veins and shear zones', about: 'Thin, steep, and richest in the shoots', parts: [
+				{ text: 'The vein’s easy to hit and hard to judge. It’s thin, steep and uneven, and most of the gold’s in a few <b>shoots</b>.' },
+				{ list: ['<b>Direction:</b> square across the structure. If veins run <b>two ways</b>, as flat ones between steep ones do, a hole that’s perfect for one will run along the other', '<b>First holes:</b> short, 50 to 100 m under surface, in lines 50 to 100 m apart along it', '<b>Then:</b> a long section, as soon as you have six pierce points', '<b>Near miss:</b> iron carbonate, pale mica, pyrite and arsenic, with a little gold'] },
+				{ heading: 'Watch for' },
+				{ list: ['<b>Coarse gold.</b> A barren assay might be a small sample. Use HQ, and bigger assays', '<b>Bends and rock changes</b> along the structure. Shoots often start there', 'Stopping when the quartz ends. The wall rock can carry it'] },
+				{ text: 'In the La Ronge and Glennie domains, gold’s often where a shear zone meets a small intrusion, or a stiffer rock. Aim at the meeting place.' },
+			], check: { ask: 'The steep shear dips east, and its gold’s in flat veins that run off it. Which hole finds the flat ones best?', choices: [['A steep one', true, 'Flat veins need steep holes. An angled one at 50° is a compromise for both.'], ['A flat one, square to the shear', false, 'It’s fine for the shear, and runs nearly along the flat veins.'], ['It doesn’t matter', false, 'It’s the difference between 5 veins and none.']] }, practice: ['gold'], tool: 'fan' },
+			{ id: 'vms', title: 'Volcanogenic massive sulphide', about: 'Follow the layer, and listen in every hole', parts: [
+				{ text: 'These formed on an old sea floor, so they all lie along <b>one layer</b>. Find the layer, and you’ve cut the problem from a volume to a surface.' },
+				{ list: ['<b>Direction:</b> square across the layers, from the upper side toward the lower', '<b>First holes:</b> at the conductor, through its upper middle', '<b>Keep going</b> 50 m and more into the rock underneath. The pipe of chlorite and sericite below a lens is a bigger target than the lens', '<b>Borehole EM</b> in every hole. One lens usually has neighbours'] },
+				{ heading: 'Near misses' },
+				{ list: ['Thin chert, iron formation or sulphide in the right layer: the same horizon, farther from the vent', 'Chlorite or sericite schist with no sulphide: you may be under one', 'Graphite: it explains the conductor. Move on, or test the layer next to it'] },
+				{ text: 'Around Flin Flon and Hanson Lake, the rocks have been folded and stretched. Lenses become <b>long rods</b>, so the plunge matters as much as the dip. Flat younger rock hides the best of what’s left, as at McIlvenna Bay.' },
+			], check: { ask: 'A hole cuts strong chlorite alteration, then ends in it. No sulphide. What does it suggest?', choices: [['You may be in the pipe below a lens', true, 'Work out which way was up, and look along the layer above it.'], ['There’s no deposit', false, 'It’s one of the best signs there is.'], ['You drilled too slowly', false, 'That doesn’t make chlorite.']] }, practice: ['vms'], tool: 'aim' },
+			{ id: 'uranium', title: 'Unconformity uranium', about: 'Small, rich, and under sandstone', parts: [
+				{ text: 'The ore might be 30 m wide and a few hundred metres long, under anything from nothing to 700 m of sandstone. It sits <b>on</b> the unconformity, or <b>below</b> it in a fault.' },
+				{ list: ['<b>Target:</b> where a graphitic fault meets the unconformity. Look for a step in the unconformity itself', '<b>First holes:</b> steep through the sandstone, a few across the trend, 25 to 50 m apart at the unconformity', '<b>Go well below.</b> 50 to 100 m into basement, as some deposits are only down there', '<b>Gamma</b> every hole, and sample the sandstone on the way down'] },
+				{ heading: 'Near misses' },
+				{ list: ['Bleached, clay-rich or broken <b>sandstone</b> high above: something’s underneath, perhaps a little to one side', 'Boron, and uranium or its leads, rising toward the bottom of the sandstone', 'A graphitic fault with clay, and <b>no</b> uranium: you’re on the right road. Move along it'] },
+				{ text: 'A step of 25 m across the trend can turn nothing into 20%. At Hurricane, the first hole to hit was drilled beneath an old one that had only altered sandstone. How the whole system works is in the <a href="/guides/mineral-systems/">Mineral Systems Guide</a>.' },
+			], check: { ask: 'The sandstone’s strongly altered, and the unconformity below it is barren. What do you try next?', choices: [['Another hole across the trend, 25 to 50 m away', true, 'The alteration leans and spreads. The ore may be just to one side.'], ['Give up on it', false, 'Altered sandstone is the best sign you could have.'], ['A hole 1 km along', false, 'Later. First find what altered this one.']] }, practice: ['uranium'], tool: 'landing' },
+			{ id: 'porphyry', title: 'Porphyry copper', about: 'Hard to miss, and hard to find the good part', parts: [
+				{ text: 'It’s huge and low in grade. So the first holes aren’t asking “is it there?” They’re asking “<b>where in the system am I?</b>”' },
+				{ list: ['<b>Shells of alteration:</b> potassium feldspar and biotite in the middle, then sericite, then chlorite and epidote outside', '<b>First holes:</b> 300 to 600 m long, a few hundred metres apart. Short ones only test the top', '<b>Vectors:</b> more quartz veins, more chalcopyrite than pyrite, and hotter minerals', '<b>Angle:</b> often steep veins, so angled holes beat vertical ones, whatever the textbook picture shows'] },
+				{ heading: 'Watch for' },
+				{ list: ['The <b>pyrite halo</b>. It gives the strongest IP response, and it’s around the copper, and not in it', 'A <b>leached cap</b>, with the copper washed out of the top', '<b>Later intrusions</b> with no metal, cutting the middle out', 'Half a system, where a fault’s taken the rest'] },
+				{ text: 'The big ones are in British Columbia, Arizona, Chile and Mongolia, and not in Saskatchewan. But it’s the best place to learn to <b>read where you are</b> from alteration alone.' },
+			], check: { ask: 'The strongest IP anomaly is a ring. Where do you put the first hole?', choices: [['Toward the middle of the ring', true, 'The ring’s likely pyrite, around a copper-rich centre.'], ['On the strongest part of the ring', false, 'You’d get a fine hole in pyrite.'], ['Outside it', false, 'It’d be farther from the centre still.']] }, practice: ['porphyry'], tool: 'grid' },
+			{ id: 'kimberlite', title: 'Kimberlite', about: 'One hole to find it, and hundreds of tonnes to value it', parts: [
+				{ text: 'A pipe’s a small round target from above. If you’re over it, a <b>single vertical hole</b> finds it. So this is mostly about having many cheap targets, and drilling them quickly.' },
+				{ list: ['<b>Target:</b> a round magnetic or EM anomaly, where indicator minerals in the till begin', '<b>First hole:</b> in the middle, straight down. Lake-covered ones need ice', '<b>Second:</b> angled, from outside, to find the wall', '<b>Then:</b> log every phase. Each eruption can carry different diamonds'] },
+				{ heading: 'Three rounds of sampling' },
+				{ list: ['<b>Small core samples</b> dissolved for tiny diamonds: are there any, and is it worth going on?', '<b>Large-diameter drilling,</b> for tens to hundreds of tonnes: how many carats in a tonne?', '<b>Bulk samples,</b> often thousands of tonnes: what are they worth a carat?'] },
+				{ text: 'At Fort à la Corne, magnetic surveys found dozens under about 100 m of cover. Finding them was quick. Deciding whether they’d pay has taken over thirty years.' },
+			], check: { ask: 'A core hole cuts 80 m of kimberlite, and the lab finds no diamonds in 20 kg. Is it barren?', choices: [['It’s too small a sample to say', true, 'Even rich ore has only a carat or so in a tonne. You’d look at the tiny ones, and the minerals, first.'], ['Yes', false, 'You’d be lucky to see one in 20 kg of a mine’s ore.'], ['No, it’s rich', false, 'Nothing says so, either.']] }, practice: ['kimberlite'] },
+			{ id: 'nickel', title: 'Magmatic nickel and copper', about: 'The bottom of the intrusion, and every conductor', parts: [
+				{ text: 'Heavy sulphide melt sinks and pools. So the target’s the <b>lower contact</b> of a magnesium-rich intrusion, in dips and hollows, or in the narrow <b>feeder</b> that it came up.' },
+				{ list: ['<b>First holes:</b> at the strongest, longest-lasting EM conductor near the base', '<b>Always cross the lower contact,</b> and carry on 30 m or so', '<b>Borehole EM</b> each time. It’s a better match here than anywhere', '<b>Near miss:</b> scattered sulphide, getting thicker downward, with good nickel in it'] },
+				{ heading: 'Watch for' },
+				{ list: ['<b>Poor sulphide.</b> Work out the nickel in the sulphide itself, and not in the rock. If it’s low, more of it won’t help', '<b>Graphite and iron sulphide</b> in the rocks around make conductors, too', 'Folding can turn “the bottom” on its side, or upside down. Which way was up when it cooled?'] },
+				{ text: 'Voisey’s Bay, Nova and Raglan were all small targets, and very good ones. In Saskatchewan, people look around the old Rottenstone mine and in the Peter Lake domain. The sum for nickel in sulphide is in the <a href="/guides/geochemistry/">Geochemistry Guide</a>.' },
+			], check: { ask: 'The hole stops in the middle of the intrusion, with a few percent sulphide that’s increasing. What’s wrong?', choices: [['It never reached the bottom contact', true, 'That’s where the heavy part would be. Extend it.'], ['Nothing. It’s a good hole', false, 'It stopped just before the answer.'], ['It should have been shorter', false, 'The other way around.']] }, practice: ['nickel'], tool: 'aim' },
+			{ id: 'pegmatite', title: 'Lithium pegmatites', about: 'See it, trench it, then go under it', parts: [
+				{ text: 'Pegmatite’s white, hard and stands up out of the ground. Where there’s rock to walk on, the first work is <b>boots and a hammer</b>. Most surveys don’t see them well.' },
+				{ list: ['<b>Direction:</b> dykes can lie at any angle, and flat ones are common. Measure them before you aim', '<b>First holes:</b> short, under the best outcrop, 50 to 100 m apart', '<b>Then</b> down dip. Dykes swell and pinch, and come in stacks, so go on past the first one', '<b>Sample the wall rock.</b> Lithium leaks into it, and makes a wider target'] },
+				{ heading: 'Watch for' },
+				{ list: ['<b>Which mineral?</b> Spodumene’s what most plants want. Lithium micas are harder to sell', '<b>Zones.</b> One part of a dyke can be rich, and the rest just feldspar and quartz', 'Plain pegmatites. Most have <b>no lithium at all</b>. Use the potassium and rubidium in the feldspar to tell if you’re getting warmer'] },
+				{ text: 'Saskatchewan has lithium-bearing pegmatite near Hanson Lake. Old maps show many more dykes that nobody ever assayed for it.' },
+			], check: { ask: 'A dyke 20 m wide at surface dips 20°. Where should the first hole go?', choices: [['Steeply, from the side it dips toward', true, 'It’s nearly flat. A steep hole crosses it squarely.'], ['At 45°, from the other side', false, 'You’d start below it, and never meet it.'], ['It doesn’t matter, as it’s wide', false, '20 m across the ground, at 20°, is only about 7 m thick.']] }, practice: ['pegmatite'], tool: 'aim' },
+			{ id: 'layers', title: 'Potash, brine and other flat beds', about: 'The bed’s there. Is it good here?', parts: [
+				{ text: 'In the south, most targets are <b>flat layers</b> that you could draw on a map already. The risk isn’t missing it. It’s drilling where it’s thin, leached or wet.' },
+				{ list: ['<b>Holes:</b> vertical, and kilometres apart, with <b>3D seismic</b> between', '<b>Potash:</b> cored through the mining zone, with salt-saturated mud, so that it doesn’t dissolve', '<b>Lithium brine and helium:</b> old oil wells first. Many can be re-entered and tested for far less than a new one costs', '<b>Every hole is a hazard later.</b> A poorly sealed one can let water into a potash mine'] },
+				{ heading: 'What ruins it' },
+				{ list: ['<b>Collapse,</b> where salt below dissolved and the layers fell in. Seismic shows it', '<b>Washouts</b> and channels that cut into the bed', '<b>Clay seams and carnallite,</b> which change how it’s mined'] },
+				{ text: 'These holes follow <b>oil and gas rules</b>, and not mineral exploration ones. The <a href="/guides/well-site/">Well-Site Guide</a> and the <a href="/guides/petroleum-geology/">Petroleum Geology Guide</a> take it from here.' },
+			], check: { ask: 'Why not drill potash on a tight grid, as you would for gold?', choices: [['The bed’s very even, and each hole through it is a future leak', true, 'So few holes, sealed well, and seismic in between.'], ['It’s too deep for drilling', false, 'It’s about a kilometre down, which is easy for an oil rig.'], ['Potash can’t be cored', false, 'It can, in salty mud.']] }, practice: ['layers'] },
+		] },
+		{ title: 'Real programs', lessons: [
+			{ id: 'sask', title: 'Programs in Saskatchewan', about: 'Six finds, and how each got its first hole', parts: [
+				{ explore: 'cases_sask', start: { which: 'Hurricane, hole LE18-01A' } },
+				{ text: 'Look at how many began with <b>somebody else’s work</b>: an old hole, an old report, a boulder map. The province keeps nearly all of it, and it’s free to read.' },
+				{ text: 'McArthur River, Cigar Lake, Arrow and McIlvenna Bay are in the <a href="/guides/core-logging/">Drilling and Core Logging Guide</a>, from the logger’s side.' },
+			], check: { ask: 'What did Gryphon and Hurricane have in common?', choices: [['Both followed up an old hole with weak signs', true, 'One went down dip, and the other underneath.'], ['Both were the first hole on the property', false, 'Each had decades of work before it.'], ['Both were at surface', false, 'They’re hundreds of metres down.']] }, practice: ['cases-sask'], tool: 'cases' },
+			{ id: 'canada', title: 'Programs across Canada', about: 'Old core, old mines, and boulders', parts: [
+				{ explore: 'cases_canada', start: { which: 'LP Fault, Dixie' } },
+				{ text: 'Two of these were in Red Lake, one of the best-known gold camps in the world. Both were in places that people <b>had decided weren’t worth drilling</b>.' },
+				{ text: 'When you hear “that’s the wrong rock”, or “the mine’s finished”, ask how they know, and when it was last tested.' },
+			], check: { ask: 'At Dixie, 171 old holes hadn’t found the main zone. Why not?', choices: [['People had seen the pale rock, and hadn’t assayed it', true, 'It didn’t look like Red Lake gold. Some holes had also gone astray.'], ['It was too deep', false, 'Some of it starts at the bedrock surface.'], ['There were too few holes', false, '171 is a lot.']] }, practice: ['cases-canada'], tool: 'cases' },
+			{ id: 'world', title: 'Programs around the world', about: 'A missing half, a conductor to the side, and a last chance', parts: [
+				{ explore: 'cases_world', start: { which: 'Kalamazoo' } },
+				{ text: 'Kalamazoo and Resolution were found by <b>reading alteration</b>, under rock that showed nothing. Nova and Ernest Henry came from <b>stacking surveys</b> under cover. Aguas Teñidas East came from <b>not giving up on a miss</b>.' },
+				{ text: 'Be a bit careful with stories like these. Nobody writes up the thousands of programs that were just as clever and found nothing. That’s called <b>survivorship bias</b>. Copy the reasoning, and not the luck.' },
+			], check: { ask: 'A famous find came from “one last hole”. Should you always drill one more?', choices: [['No. You don’t hear about all the last holes that missed', true, 'Decide from the odds you have now, and not from a good story.'], ['Yes, it works', false, 'It worked for the ones you’ve heard of.'], ['Only at the end of winter', false, 'The calendar isn’t evidence.']] }, practice: ['cases-world'], tool: 'cases' },
 		] },
 	];
 	const LIST = PARTS.flatMap(({ lessons }) => lessons);

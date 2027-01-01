@@ -8,7 +8,7 @@ const Plans = (function () {
 		{ id: 'source', name: 'Source', ask: 'Where could the metal, and the fluid or melt that carried it, come from?', look: 'The right rocks, of the right age, within reach' },
 		{ id: 'path', name: 'Pathway', ask: 'How did it get here?', look: 'Big faults, unconformities, the plumbing under a volcano' },
 		{ id: 'trap', name: 'Trap', ask: 'Why did it stop here, and not go by?', look: 'Bends, crossings, graphite, iron, limestone, a seal above' },
-		{ id: 'kept', name: 'Still there', ask: 'Has it been eroded away, or cut off by a fault?', look: 'How deep it formed, against how much has been worn off' },
+		{ id: 'kept', name: 'Preservation', ask: 'Has it been eroded away, or cut off by a fault?', look: 'How deep it formed, against how much has been worn off' },
 	];
 	const EVIDENCE = [
 		{ id: 'core', name: 'A good old hole', says: 'The metal’s really there, at one spot', fools: 'It could be the only good metre in the place' },
@@ -116,6 +116,28 @@ const Plans = (function () {
 		['assessment', 'Assessment work', 'Money and rules', 'The work you have to do each year to keep a claim', 'In Saskatchewan: nothing the first year, $15 a hectare to year 10, and then $25.'],
 		['engage', 'Engagement', 'Money and rules', 'Talking with First Nations and Métis communities about your plans', 'Yours to start early. The duty to consult is the government’s, and separate.'],
 		['flow', 'Reclamation', 'Money and rules', 'Putting the ground back the way it was', 'Plan it, cost it, and photograph it before and after.'],
+		['halo', 'Footprint or halo', 'Targeting', 'The rock around a deposit that was changed along with it', 'Much bigger than the ore, so you’re far more likely to hit it first.'],
+		['rival', 'Working hypotheses', 'Targeting', 'Two or more explanations kept alive until something rules one out', 'Look for the hole where they’d give different answers.'],
+		['brier', 'Brier score', 'Targeting', 'How far off your stated chances were, squared, on average', 'Zero’s perfect. Always saying 50% gets 0.25.'],
+		['premortem', 'Premortem', 'Targeting', 'Imagining that the hole already missed, and saying why', 'It gets people to speak up while it’s still cheap.'],
+		['apparent', 'Apparent dip', 'Aiming', 'How steep something looks on a section that isn’t square to it', 'Always flatter than the true dip.'],
+		['gridnorth', 'Grid north', 'Aiming', 'Straight up on a UTM map', 'In Saskatchewan, it’s within about 2.5° of true north.'],
+		['declination', 'Declination', 'Aiming', 'The angle between true and magnetic north', 'True = compass + east declination. It changes every year.'],
+		['plunge', 'Plunge', 'Aiming', 'How steeply a line goes down, such as a shoot', 'Planes dip. Lines plunge.'],
+		['shoot', 'Shoot', 'Aiming', 'The rich part of a vein or zone, long and usually tilted', 'Most of the metal’s in it, so the next hole should follow it.'],
+		['aligner', 'Gyro aligner', 'Aiming', 'A tool on the rods that finds true north and the dip by itself', 'It works beside steel, where a compass can’t.'],
+		['fan', 'Fan', 'Layout', 'Several holes from one pad, at different dips or directions', 'Work out the angles from the pierce points, and not the other way.'],
+		['twin', 'Twin hole', 'Layout', 'A new hole drilled a few metres from an old one, to check it', 'Twin some poor ones as well as the good ones.'],
+		['open', 'Open', 'Layout', 'Nobody’s found the edge in that direction yet', '“Open at depth” means that the drilling stopped, and not that the ore goes on.'],
+		['met', 'Metallurgical hole', 'Layout', 'A hole drilled for a big sample, to test how the metal comes out', 'Usually large core, and the whole of it goes to the lab.'],
+		['geotech', 'Geotechnical hole', 'Layout', 'A hole drilled to see if the walls or ground will stand', 'Through the walls, oriented, and logged right away.'],
+		['offhole', 'Off-hole conductor', 'The rig', 'One that borehole EM hears beside the hole', 'It tells you which way to go next.'],
+		['televiewer', 'Televiewer', 'The rig', 'A probe that makes a picture of the wall of the hole', 'It gives the direction of every crack, without oriented core.'],
+		['skid', 'Skid rig', 'The rig', 'A drill on runners, pulled by a bulldozer', 'The usual kind for winter work in the north.'],
+		['standby', 'Standby', 'Money and rules', 'Being paid to wait', 'Agree ahead who pays, for which kind of waiting.'],
+		['gate', 'Stage gate', 'Money and rules', 'A planned stop, where you decide to go on or not', 'Write down what counts as “go” before you get there.'],
+		['voi', 'Value of information', 'Money and rules', 'How much better off you’d be for knowing something before you decide', 'Zero, if it couldn’t change what you do.'],
+		['bulk', 'Bulk sample', 'Money and rules', 'Tonnes of rock, mined to check a grade that holes can’t settle', 'For coarse gold and diamonds.'],
 	].map(([id, name, group, means, note]) => ({ id, name, group, means, note }));
 	return { CHECKED, CLAIM, REBATE, NEEDS, EVIDENCE, LAYOUTS, RIGS, SIZES, PERMITS, CALLS, OUTCOMES, READY, TERMS, find: (list, id) => list.find(one => one.id === id) };
 })();

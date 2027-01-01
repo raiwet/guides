@@ -2,17 +2,18 @@
 <!--
 	Drill Planning and Targeting Guide: raiwet.ca/guides/drill-planning/
 	Learn how to pick an exploration target and plan the holes that test it: what makes a target, the
-	chances, ranking, aiming on a section, bending, first layouts, grids, step-outs, rigs, permits, costs,
-	decisions at the drill, and what to do next. Practise it, and do the sums.
+	chances, ranking, surveys and stages, aiming on a section, bending, fences, grids, fans, step-outs, rigs,
+	contracts, permits, costs, decisions at the drill, each kind of deposit, and real programs. Practise it,
+	and do the sums.
 
 	Everything happens on your device. Nothing is sent unless you connect a Google Sheet, and the
 	Content-Security-Policy below only lets the page reach that. Lessons done, scores and what's typed
 	in are kept on this device. Lessons done and scores go to the Sheet, and nothing that's typed
 	(progress.js).
 
-	The facts, Saskatchewan's rules and the words are in plans.js, the sums in aim.js, the drawings in
-	figures.js, the lessons in lessons.js (and what you play with in them in explorers.js), the problems in
-	practice.js, and the tools in app.js. Planes and lines (geometry.js) are shared with the Structure Guide.
+	Saskatchewan's rules and the glossary are in plans.js, more sets of facts in facts.js, real programs in
+	places.js, the sums in aim.js, the drawings in figures.js, the lessons in lessons.js (and what you play
+	with in them in explorers.js), the problems in practice.js and questions.js, and the tools in app.js. Planes and lines (geometry.js) are shared with the Structure Guide.
 	The lessons, practice and tabs are the shared learn.js and learn-parts.js.
 -->
 <html lang="en">
@@ -21,14 +22,14 @@
 		<meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; worker-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; form-action 'none'; base-uri 'none'">
 		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 		<title>Drill Planning and Targeting Guide</title>
-		<meta name="description" content="Where the next hole goes, and why: chances, ranking, aiming, bending, spacing, rigs, permits, costs, and what to do after a hit or a miss. With tools for the sums.">
+		<meta name="description" content="Choosing exploration targets and planning the holes that test them, from nothing: chances, aiming, patterns, permits, budgets, deposit types and real programs.">
 		<!-- How the link looks when shared (Teams, Outlook, Messages, LinkedIn…) -->
 		<meta property="og:type" content="website">
 		<meta property="og:site_name" content="Michael Raiwet">
 		<meta property="og:locale" content="en_CA">
 		<meta property="og:url" content="https://raiwet.ca/guides/drill-planning/">
 		<meta property="og:title" content="Drill Planning and Targeting Guide">
-		<meta property="og:description" content="Where the next hole goes, and why: chances, ranking, aiming, bending, spacing, rigs, permits, costs, and what to do after a hit or a miss. With tools for the sums.">
+		<meta property="og:description" content="Choosing exploration targets and planning the holes that test them, from nothing: chances, aiming, patterns, permits, budgets, deposit types and real programs.">
 		<meta property="og:image" content="https://raiwet.ca/guides/drill-planning/assets/png/share.png">
 		<meta property="og:image:width" content="1200">
 		<meta property="og:image:height" content="630">
@@ -103,7 +104,7 @@
 						<p>How deposits form is in the <a href="/guides/deposit/">Deposit Guide</a>. Turning hits into tonnes is in the <a href="/guides/resource-estimation/">Resource Estimation Guide</a>.</p>
 					</section>
 					<section class="part">
-						<h3>Words you’ll see everywhere</h3>
+						<h3>Terms used throughout</h3>
 						<ul>
 						<li><b>Azimuth:</b> the direction a hole points, clockwise from north</li>
 						<li><b>Dip:</b> how steeply it goes down. −60 and 60 mean the same here</li>
@@ -118,23 +119,30 @@
 						<ul>
 						<li><b>Hole planner</b> bends the hole by a steady amount, and treats the target as one flat sheet. Real rock is messier. Check it on your own section, and survey the hole</li>
 						<li><b>Chances</b> are your guesses, multiplied. They show what your guesses add up to</li>
-						<li><b>Costs</b> are only as good as your quotes</li>
+						<li><b>Costs and dates</b> are only as good as your quotes, and how well you know the ground</li>
+						<li><b>Landing accuracy</b> combines the errors you give it. The target’s own position is often the biggest one</li>
+						<li><b>Nothing here says that ice is safe.</b> Somebody qualified has to</li>
 						<li>Check every collar in the field, with the right datum, before a rig moves</li>
 						</ul>
 					</section>
 					<section class="part">
 						<h3>Rules change</h3>
-						<p>The rules here are Saskatchewan’s, as of December 2026. The province’s exploration guidelines on its website are from 2012, so ask the Ministry of Environment what’s changed before you plan around them.</p>
+						<p>The rules here are Saskatchewan’s, as of December 2026, with a short look at the rest of Canada. The province’s newest exploration guidelines are from 2016, so ask the Ministry of Environment what’s changed before you plan around them.</p>
 					</section>
 					<section class="part">
 						<h3>Where it comes from</h3>
 						<ul>
-						<li><b>Permits and drilling rules:</b> Mineral Exploration Guidelines for Saskatchewan</li>
+						<li><b>Permits and drilling rules:</b> Mineral Exploration Guidelines for Saskatchewan, 2016</li>
 						<li><b>Claims:</b> The Mineral Tenure Registry Regulations</li>
+						<li><b>The drilling rebate:</b> the province’s Targeted Mineral Exploration Incentive page</li>
+						<li><b>Permits elsewhere:</b> the governments of British Columbia, Ontario and Quebec</li>
+						<li><b>Real programs:</b> company news releases, and mining news</li>
 						<li><b>Caribou:</b> the province’s guidelines for the Boreal Plain, November 2025</li>
 						<li><b>Consultation:</b> First Nation and Métis Consultation Policy Framework</li>
 						<li><b>Chances and systems:</b> Kreuzer and others, 2008</li>
-						<li><b>Grids:</b> tested against Singer and Wickman’s kind of sums, 1969</li>
+						<li><b>Grids:</b> tested against Singer and Wickman’s kind of sums, 1969. <b>Lines:</b> Buffon’s needle</li>
+						<li><b>Scoring forecasts:</b> Brier, 1950. <b>Working hypotheses:</b> Chamberlin, 1890</li>
+						<li><b>Much of the rest,</b> such as how each kind of deposit gets drilled, is general knowledge</li>
 						</ul>
 					</section>
 					<section class="part">
@@ -150,7 +158,11 @@
 		<script src="../assets/js/amounts.js"></script>  <!-- shared by the guides -->
 		<script src="assets/js/aim.js"></script>
 		<script src="assets/js/plans.js"></script>
+		<script src="assets/js/facts.js"></script>
+		<script src="../assets/js/cases.js"></script>  <!-- real places, shared by the guides -->
+		<script src="assets/js/places.js"></script>
 		<script src="assets/js/figures.js"></script>
+		<script src="assets/js/questions.js"></script>
 		<script src="assets/js/practice.js"></script>
 		<script src="assets/js/explorers.js"></script>
 		<script src="assets/js/lessons.js"></script>
