@@ -1,0 +1,29 @@
+{
+	"id": "/guides/utm-geodesy/",
+	"name": "UTM and Geodesy Guide",
+	"short_name": "UTM",
+	"description": "What UTM is, how it was made, and how to read and use it: zones, eastings, scale and grid north. Then what’s underneath: the shape of the earth, NAD27, NAD83 and WGS84, heights, and how other grids compare.",
+	"start_url": "/guides/utm-geodesy/",
+	"scope": "/guides/utm-geodesy/",
+	"display": "standalone",
+	"background_color": "#ffffff",
+	"theme_color": "#1d5f7a",
+	"icons": [
+		{
+			"src": "assets/png/icon.png",
+			"sizes": "192x192",
+			"type": "image/png"
+		},
+		{
+			"src": "assets/png/icon-512.png",
+			"sizes": "512x512",
+			"type": "image/png"
+		},
+		{
+			"src": "assets/png/icon-maskable.png",
+			"sizes": "512x512",
+			"type": "image/png",
+			"purpose": "maskable"
+		}
+	]
+}

@@ -64,6 +64,6 @@ Lessons done, scores and what you type are kept on the device (localStorage, `la
 
 ## When changing it
 
-- **UTM, datums and geodesy get a guide of their own** later, so this only compares them. Converting is the Coordinate Converter's job: link to it.
+- **UTM, datums and geodesy have a guide of their own** (`about/utm-geodesy.md`), so this only compares them. Converting is the Coordinate Converter's job: link to it.
 - **Follow `about/indigenous-history.md`** for the lessons on treaties, reserves and the Métis.
 - **A set or a history** has to be used in a lesson. A test checks. `uwi` is used by the `well` explorer.

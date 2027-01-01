@@ -1,0 +1,14 @@
+/* The tool's own colours. look.js swaps in the site's when you come from raiwet.ca. The drawings' colours are in learn-parts.css. */
+@layer tool {  /* after the shared layers, before states (see tool.css) */
+
+:where(html) { --brand: #1d5f7a; }
+@media (prefers-color-scheme: dark) { :where(html) { --brand: #8fd0ea; } }
+
+/* Zones, earth and sky. Pale enough for dark words, by day and by night */
+.zone-a { fill: #cfe3ee; } .zone-b { fill: #f3ead0; } .zone-c { fill: #dfe9c6; } .zone-picked { fill: #f2c9a8; } .earth { fill: #dfe9c6; } .ground { fill: #e3d3b4; } .sea { fill: #b9d9ea; } .paper { fill: #f6f1e2; } .sun { fill: #f0c95a; }
+.edge { stroke: #5a5142; stroke-width: 0.8; } .heavy { fill: none; stroke: #3a332a; stroke-width: 1.8; } .picked-edge { fill: none; stroke: #b3261e; stroke-width: 2.6; } .dashes { fill: none; stroke: #1c5f8f; stroke-width: 1.6; stroke-dasharray: 5 3; } .ray { fill: none; stroke: #c08a1e; stroke-width: 1.6; }
+.mark-a { stroke: #1d5f7a; } .mark-b { stroke: #b3541e; } .mark-c { stroke: #6b4fa8; }  /* arrows on a pale drawing, which stays pale at night */
+.figure .on-land { fill: var(--ink); stroke: rgb(255 255 255 / 70%); stroke-width: 3; paint-order: stroke; }  /* words over the drawings, which stay pale at night */
+.code-box { fill: var(--pill-bg); } .code-picked { fill: var(--brand); }
+
+}

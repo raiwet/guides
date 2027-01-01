@@ -60,6 +60,7 @@ const Lessons = (function () {
 				{ heading: 'Two buttons that people mix up' },
 				{ list: ['<b>Set</b> (or define, or assign): tells the software what the numbers <b>already are</b>. Nothing’s changed', '<b>Convert</b> (or reproject, or export as): works out <b>new numbers</b> for the same place'] },
 				{ text: 'If a layer’s in the wrong place, its label is wrong, so <b>set</b> it. If it’s in the right place, and you need it in another system, <b>convert</b> it. Do the wrong one, and you’ll wreck the file quietly.' },
+				{ text: 'The <a href="/guides/utm-geodesy/">UTM and Geodesy Guide</a> goes much deeper on this.' },
 			], check: { ask: 'A 1978 report’s holes all plot 220 m too far south. What do you do?', choices: [['Set the file to NAD27, then convert it', true, 'Its label was wrong. The numbers are fine.'], ['Drag them all north', false, 'It’d be close, and nobody would know why.'], ['Convert it to NAD27', false, 'You’d be moving numbers that are already in it.']] }, practice: ['datum', 'datums'], tool: 'guess' },
 			{ id: 'height', title: 'How high is it?', about: 'Above what?', parts: [
 				{ explore: 'height', start: { kind: 'ball' } },
@@ -78,6 +79,7 @@ const Lessons = (function () {
 				{ explore: 'zone', start: { lon: -104.5 } },
 				{ list: ['<b>Easting:</b> 6 digits. 500,000 is the middle of the zone', '<b>Northing:</b> 7 digits here. Metres from the equator', '<b>Zone:</b> 12, 13 or 14 in Saskatchewan. The numbers mean nothing without it'] },
 				{ text: 'If your project crosses into the next zone, <b>pick one and stay in it</b>. It’s fine for a hundred kilometres or so past the edge.' },
+				{ text: 'The <a href="/guides/utm-geodesy/">UTM and Geodesy Guide</a> goes much deeper on this.' },
 			], check: { ask: 'Two holes: 526,100 E 5,588,000 N, and 526,400 E 5,588,400 N. How far apart?', choices: [['500 m', true, '300 and 400 make 500.'], ['700 m', false, 'That’s around the corner.'], ['400 m', false, 'That’s only the north part.']] }, practice: ['zone', 'utm'], tool: 'utm' },
 			{ id: 'codes', title: 'Codes for all of it', about: 'Four digits, and no more guessing', parts: [
 				{ text: '“NAD83 UTM 13” sounds clear. But which NAD83? So every system has a number, called an <b>EPSG code</b>. (It’s named for the European oil surveyors who started the list.)' },
