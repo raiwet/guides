@@ -22,6 +22,7 @@ const Lessons = (function () {
 				{ text: 'This shape is often called the <b>Lassonde curve</b>, after Pierre Lassonde, who helped start the royalty company Franco-Nevada. It’s how a <b>success</b> tends to go. Most companies never get past the second dot.' },
 				{ list: ['<b>Discovery</b> is all hope, so the price flies', 'Then come <b>years of studies and permits</b>. It’s the most important work, and the market gets bored', 'It climbs again when it’s <b>being built</b>, as the end’s in sight'] },
 				{ text: 'The quiet stretch in the middle has a grim name: the <b>orphan period</b>. It’s when good projects run out of money, and when patient buyers go shopping.' },
+				{ text: 'The <a href="/guides/mining-development/">Mining Development Guide</a> covers what happens at each stage.' },
 			], check: { ask: 'A company has a good resource, and is part way through its feasibility study. Its price has halved in two years. What’s likely?', choices: [['It’s normal for that stage', true, 'There’s little exciting news, and a lot of spending.'], ['The deposit must be bad', false, 'It might be. But this happens to good ones too.'], ['It’s about to close', false, 'Not from this alone. Check its cash.']] }, practice: ['stages'], tool: 'ways' },
 			{ id: 'who', title: 'Who’s who', about: 'Ten people around the table, and what each one wants', parts: [
 				{ explore: 'cast', start: { who: 'dealer' } },

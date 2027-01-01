@@ -296,6 +296,7 @@ const Lessons = (function () {
 				{ text: 'A closure plan’s written <b>before</b> a mine opens, and the company has to put up money for it. That’s because of what happened before there were rules. In northern Saskatchewan, uranium mines like <b>Gunnar</b> and <b>Lorado</b> shut in the 1960s, and were simply left. The public’s still paying to clean them up.' },
 				{ text: 'Saskatchewan also has a program that takes over closed sites, once they’re shown to be stable, along with money to look after them. Few places in the world do.' },
 				{ text: 'The cheapest way to reclaim is <b>as you go</b>. Save the topsoil. Shape each piece when you’re done with it, while the machines are there.' },
+				{ text: 'The <a href="/guides/mining-development/">Mining Development Guide</a> covers closing a mine in detail.' },
 			], check: { ask: 'Why does the government want money before a mine starts?', choices: [['The company may be gone by the time it’s needed', true, 'It’s happened over and over.'], ['To make a profit', false, 'It gives it back as the work’s done.'], ['To slow it down', false, 'It might. It isn’t why.']] }, practice: ['closing'] },
 			{ id: 'assess', title: 'Getting a yes', about: 'Environmental assessment in Saskatchewan', parts: [
 				{ text: 'Big projects have to be studied before they’re approved. In Saskatchewan, it comes down to one question: is it a <b>“development”</b>? There are six ways it can be.' },

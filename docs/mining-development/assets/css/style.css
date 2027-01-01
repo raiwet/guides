@@ -1,0 +1,12 @@
+/* The tool's own colours. look.js swaps in the site's when you come from raiwet.ca. The drawings' colours are in learn-parts.css. */
+@layer tool {  /* after the shared layers, before states (see tool.css) */
+
+:where(html) { --brand: #1f6650; }
+@media (prefers-color-scheme: dark) { :where(html) { --brand: #8fd8bd; } }
+
+/* Ground, water and what's built. Pale enough for dark words, by day and by night */
+.sky { fill: #e6eff3; } .soil { fill: #d9c39a; } .rock { fill: #cfcac2; } .ore { fill: #e0a070; } .water { fill: #a9d3ea; } .mud { fill: #c9b8a4; } .wall { fill: #a79a86; } .green { fill: #cfe0a4; } .built { fill: #b6c3cf; } .clay { fill: #c98f6e; } .ice { fill: #cfe9f2; } .paper { fill: #f6f1e2; }
+.edge { stroke: #5a5142; stroke-width: 0.9; } .heavy { fill: none; stroke: #3a332a; stroke-width: 2; }   .mark { stroke: #3a332a; } .way { fill: none; stroke: #b3261e; stroke-width: 2.6; } .dashes { fill: none; stroke: #1c5f8f; stroke-width: 1.6; stroke-dasharray: 5 3; }
+.figure .on-land { fill: var(--ink); stroke: rgb(255 255 255 / 70%); stroke-width: 3; paint-order: stroke; }  /* words over the drawings, which stay pale at night */
+
+}

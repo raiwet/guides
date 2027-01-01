@@ -44,6 +44,7 @@ Live at **[raiwet.ca/guides](https://raiwet.ca/guides/)**, served by GitHub Page
 | [Mineral Prospectivity Mapping Guide](https://raiwet.ca/guides/prospectivity/) | [about/prospectivity.md](about/prospectivity.md) |
 | [Mineral Systems Guide](https://raiwet.ca/guides/mineral-systems/) | [about/mineral-systems.md](about/mineral-systems.md) |
 | [Mineralogy Guide](https://raiwet.ca/guides/mineralogy/) | [about/mineralogy.md](about/mineralogy.md) |
+| [Mining Development Guide](https://raiwet.ca/guides/mining-development/) | [about/mining-development.md](about/mining-development.md) |
 | [Mining Finance Guide](https://raiwet.ca/guides/mining-finance/) | [about/mining-finance.md](about/mining-finance.md) |
 | [Personal Finance Guide](https://raiwet.ca/guides/personal-finance/) | [about/personal-finance.md](about/personal-finance.md) |
 | [Petroleum Geology Guide](https://raiwet.ca/guides/petroleum-geology/) | [about/petroleum-geology.md](about/petroleum-geology.md) |
@@ -94,7 +95,7 @@ Found a mistake? Fix it in the guide, and note it in its `about` file.
 | `docs/assets/js/taxes.js` | Income tax, CPP and EI for one person in Saskatchewan. Its rates change every January. Shared by the Personal Finance and Small Business Guides |
 | `docs/assets/js/heat.js` | How a dyke or sill cools, and heats what’s beside it. Shared by the Igneous and Metamorphic Guides |
 | `docs/assets/js/time.js`, `docs/assets/css/time.css` | The time chart: every age, its colours, and its drawings. Shared by the Geology, Geologic Time, Fossils and Dinosaurs Guides, and Mineral Systems uses its ages. When the world’s chart changes, change it here |
-| `docs/assets/js/cases.js` | Real places that teach something: turns a guide’s list of them into drawings, problems and the Notable places tool. Shared by the Deposit, Geochemistry, Geophysics, Igneous, Metamorphic, Mineralogy, Sedimentary, Structure, Tectonics, Trans-Hudson, Land Survey and UTM and Geodesy Guides, whose lists are in their own `places.js` |
+| `docs/assets/js/cases.js` | Real places that teach something: turns a guide’s list of them into drawings, problems and the Notable places tool. Shared by the Deposit, Geochemistry, Geophysics, Igneous, Metamorphic, Mineralogy, Sedimentary, Structure, Tectonics, Trans-Hudson, Land Survey, UTM and Geodesy and Mining Development Guides, whose lists are in their own `places.js` |
 | `docs/assets/js/years.js` | Years BCE and CE, old and new calendars, radiocarbon, and timelines. Shared by the Ancient Civilizations and History Guides |
 | `docs/<guide>/` | One guide: its page, styles, scripts and icons. The folder's name is its address |
 | `about/<guide>.md` | What each of its files is for, and where its facts and numbers come from |

@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<!--
+	Mining Development Guide: raiwet.ca/guides/mining-development/
+	Learn a mine's whole life: before exploration, discovery, studies, assessment and approvals, the
+	decision to build, construction, running it, closing it, and looking after it. Practise it, and work
+	out timelines, odds, cost ranges, tailings, covers and care funds.
+
+	Everything happens on your device. Nothing is sent unless you connect a Google Sheet, and the
+	Content-Security-Policy below only lets the page reach that. Lessons done, scores and what's typed
+	in are kept on this device. Lessons done and scores go to the Sheet, and nothing that's typed
+	(progress.js).
+
+	The sums are in sums.js. The stages, and what's looked up, are in facts.js, and real projects in
+	places.js. The drawings are in figures.js, the lessons in lessons.js (and what you play with in them
+	in explorers.js), the problems in practice.js, and the tools in app.js. The lessons, practice and
+	tabs are the shared learn.js and learn-parts.js.
+-->
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; worker-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; form-action 'none'; base-uri 'none'">
+		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+		<title>Mining Development Guide</title>
+		<meta name="description" content="A mine’s whole life, from choosing the ground to long after it closes: exploration, studies, environmental assessment, agreements, construction, tailings, reclamation and long-term care, in Saskatchewan and beyond.">
+		<!-- How the link looks when shared (Teams, Outlook, Messages, LinkedIn…) -->
+		<meta property="og:type" content="website">
+		<meta property="og:site_name" content="Michael Raiwet">
+		<meta property="og:locale" content="en_CA">
+		<meta property="og:url" content="https://raiwet.ca/guides/mining-development/">
+		<meta property="og:title" content="Mining Development Guide">
+		<meta property="og:description" content="A mine’s whole life, from choosing the ground to long after it closes: exploration, studies, environmental assessment, agreements, construction, tailings, reclamation and long-term care, in Saskatchewan and beyond.">
+		<meta property="og:image" content="https://raiwet.ca/guides/mining-development/assets/png/share.png">
+		<meta property="og:image:width" content="1200">
+		<meta property="og:image:height" content="630">
+		<meta property="og:image:alt" content="Mining Development Guide icon">
+		<meta name="twitter:card" content="summary_large_image">
+
+		<link rel="icon" type="image/png" sizes="192x192" href="assets/png/icon.png">  <!-- home screens need a PNG -->
+		<link rel="icon" type="image/svg+xml" href="assets/svg/icon.svg">
+		<link rel="apple-touch-icon" href="assets/png/icon.png">
+		<link rel="manifest" href="manifest.webmanifest">  <!-- installable as an app -->
+		<meta name="theme-color" content="#1f6650">
+		<link rel="stylesheet" href="/projects/assets/css/2026-12-30/scroll.css">
+		<link rel="stylesheet" href="/projects/assets/css/2026-12-30/tool.css">
+		<link rel="stylesheet" href="/projects/assets/css/2026-12-30/popup.css">
+		<link rel="stylesheet" href="/projects/assets/css/2026-12-23/learn.css">  <!-- lessons, practice and tools -->
+		<link rel="stylesheet" href="/projects/assets/css/2026-12-23/learn-parts.css">  <!-- their drawings -->
+		<script defer src="/projects/assets/js/2026-12-30/popup.js"></script>  <!-- the Guide pop-up -->
+		<link rel="stylesheet" href="assets/css/style.css">
+		<script src="/projects/assets/js/2026-12-30/store.js"></script>  <!-- a second copy of what's saved on this device -->
+		<script src="/projects/assets/js/2026-12-30/look.js"></script>  <!-- the site's look, when opened from raiwet.ca -->
+		<script src="/projects/assets/js/2026-12-30/remember.js" data-remember="view"></script>  <!-- after a refresh: the same tab, and the same place on the page -->
+		<script src="/projects/assets/js/2026-12-30/pin.js" defer></script>  <!-- the tabs stay at the top while scrolling -->
+		<script src="/projects/assets/js/2026-12-30/copy.js" defer></script>  <!-- copy buttons in Settings -->
+		<script src="/projects/assets/js/2026-12-30/guide.js" defer></script>  <!-- the Guide: contents on the left, topics on the right -->
+		<script src="/projects/assets/js/2026-12-30/install.js" defer></script>  <!-- works offline, and can be installed -->
+	</head>
+	<body>
+		<nav class="nav" id="site-nav" data-logo></nav>
+
+		<main class="tool">
+			<img class="logo" src="assets/svg/icon.svg" alt="">
+			<h1>Mining Development Guide</h1>
+
+			<div class="pin">
+				<div class="choices views" id="tabs" role="radiogroup" aria-label="View">
+					<label><input type="radio" name="view" value="learn" checked><span>Learn</span></label>
+					<label><input type="radio" name="view" value="practice"><span>Practice</span></label>
+					<label><input type="radio" name="view" value="tools"><span>Tools</span></label>
+				</div>
+			</div>
+
+			<div id="view-learn">
+				<div id="lesson-list"></div>
+				<div id="lesson" hidden></div>
+			</div>
+
+			<div id="view-practice" hidden>
+				<label for="practice-kind">What to practise</label>
+				<select id="practice-kind"></select>
+				<div id="problem"></div>
+			</div>
+
+			<div id="view-tools" hidden>
+				<label for="tool-names">Tool</label>
+				<select id="tool-names"></select>
+				<p id="tool-about"></p>
+				<div id="tool-body">
+					<div id="tool-fields"></div>
+					<div id="tool-answer" aria-live="polite"></div>
+				</div>
+			</div>
+
+			<div class="foot">
+				<button type="button" id="open-guide"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg><span>Guide</span></button>
+			</div>
+			<dialog id="guide" aria-labelledby="guide-title">
+				<div class="dialog-head"><h2 id="guide-title">Guide</h2><button type="button" data-close>Done</button></div>
+				<div class="dialog-body">
+					<section class="part">
+						<h3>How to use this</h3>
+						<p><b>Learn</b> follows a mine from the first idea to long after it’s closed. <b>Practice</b> makes a new problem every time, and tells you what a wrong answer likely mixed up. <b>Tools</b> works out timelines, odds, costs and waste.</p>
+						<p>Each section stands by itself, so you can start with the stage you’re working on. <b>Overview</b> shows how they fit together.</p>
+						<p>Other guides go deeper: <a href="/guides/drill-planning/">Drill Planning and Targeting</a>, <a href="/guides/resource-estimation/">Resource Estimation</a>, <a href="/guides/mining-finance/">Mining Finance</a>, <a href="/guides/reporting/">Reporting</a>, <a href="/guides/environmental-science/">Environmental Science</a> and <a href="/guides/commodity/">Commodity</a>.</p>
+					</section>
+					<section class="part">
+						<h3>Terms to know first</h3>
+						<ul>
+						<li><b>Resource</b> and <b>reserve:</b> what might be mined, and what’s been shown to be worth mining</li>
+						<li><b>PEA, PFS and FS:</b> the three studies, each more exact than the last</li>
+						<li><b>Environmental assessment:</b> how a government decides if a project can go ahead</li>
+						<li><b>Tailings:</b> ground rock and water, left after the metal’s taken out</li>
+						<li><b>Reclamation:</b> making the land useful again</li>
+						</ul>
+					</section>
+					<section class="part">
+						<h3>How far to trust it</h3>
+						<ul>
+						<li><b>It isn’t legal, financial or engineering advice.</b></li>
+						<li><b>Rules change.</b> They’re a summary for Saskatchewan as of the end of 2026. Ask the ministry about a real project.</li>
+						<li><b>Typical times, costs and odds</b> are ranges from common practice. Real ones fall outside them often.</li>
+						<li><b>The accuracy of each kind of study</b> differs between companies. Go by what the study says.</li>
+						<li><b>The example costs in the tools</b> are only to show how they work.</li>
+						<li><b>Rook I, McIlvenna Bay and Jansen</b> were changing when this was written, on 2027-01-01.</li>
+						<li><b>It hasn’t been checked</b> by a mining engineer, a regulator, or anyone from the communities it mentions.</li>
+						</ul>
+					</section>
+					<section class="part">
+						<h3>Where it comes from</h3>
+						<ul>
+						<li><b>Saskatchewan’s rules:</b> the Mineral Industry Environmental Protection Regulations, 1996, the province’s guide to advanced exploration, and its consultation policy</li>
+						<li><b>Long-term care:</b> the Institutional Control Program’s yearly report</li>
+						<li><b>Federal limits:</b> the Physical Activities Regulations, as of September 2026</li>
+						<li><b>Time to production:</b> S&amp;P Global Market Intelligence, 2024 to 2026</li>
+						<li><b>Cost overruns:</b> McKinsey, and Export Development Canada</li>
+						<li><b>Projects:</b> the Canadian Nuclear Safety Commission, NexGen, Foran, Eldorado Gold, BHP and Orano</li>
+						<li><b>Gunnar:</b> the Government of Saskatchewan, the Saskatchewan Research Council and the CBC</li>
+						</ul>
+					</section>
+					<section class="part">
+						<h3>Privacy</h3>
+						<p>Everything happens on your device. The lessons you’ve done, your scores and what you type are kept on this device.</p>
+						<p>If you connect your own Google Sheet or a file in Settings, the lessons you’ve done and your practice scores go there too. What you type or paste never does.</p>
+					</section>
+				</div>
+			</dialog>
+		</main>
+		<script src="/projects/assets/js/2026-12-23/learn-parts.js"></script>  <!-- what the drawings, problems and tools share with other guides -->
+		<script src="../assets/js/cases.js"></script>  <!-- places that teach something, shared by the guides -->
+		<script src="assets/js/places.js"></script>  <!-- this guide's projects and mines -->
+		<script src="assets/js/sums.js"></script>  <!-- odds, time, money, tailings, covers and lakes -->
+		<script src="assets/js/facts.js"></script>  <!-- the stages, what's looked up, histories, and the glossary -->
+		<script src="assets/js/figures.js"></script>
+		<script src="assets/js/practice.js"></script>
+		<script src="assets/js/explorers.js"></script>
+		<script src="assets/js/lessons.js"></script>
+		<script src="/projects/assets/js/2026-12-30/sync.js"></script>  <!-- saving to a Google Sheet, or a file -->
+		<script src="/projects/assets/js/2026-12-30/tracker.js"></script>  <!-- messages, and connecting the Sheet -->
+		<script src="../assets/js/progress.js"></script>  <!-- progress on every device: Settings, and what's synced. Shared by the guides -->
+		<script src="/projects/assets/js/2026-12-23/learn.js"></script>  <!-- the lessons, practice and tabs, shared with the other guides -->
+		<script src="assets/js/app.js"></script>
+	</body>
+</html>
