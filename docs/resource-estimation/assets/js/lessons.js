@@ -106,7 +106,7 @@ const Lessons = (function () {
 				{ explore: 'set_setup', start: { which: 'Height' } },
 				{ heading: 'A first hour well spent' },
 				{ list: ['Load the collars and the ground surface. Is every collar <b>on the ground</b>?', 'Load a known thing: a road, a shaft, a lake shore', 'Load the traces. Do they all point the way the geologists remember?', 'Set the model’s edges: far enough out to hold any pit, and no farther', 'Decide the <b>smallest thing</b> the model has to show. A 1 m vein and a 2 km pit need different ones'] },
-				{ text: 'The <a href="/guides/utm-geodesy/">UTM and Geodesy Guide</a> has datums and heights, with tools to change between them.' },
+				{ text: 'The <a href="/guides/geodesy/">Geodesy Guide</a> has datums and heights, and the <a href="/guides/utm/">UTM Guide</a> has the grid, with tools for both.' },
 			], check: { ask: 'All the collars float about 30 m above the ground surface, by nearly the same amount. What’s most likely?', choices: [['Two kinds of height are mixed', true, 'Height above the ellipsoid, and height above sea level.'], ['The ground’s been mined', false, 'It wouldn’t be even everywhere.'], ['The surveyor was careless', false, 'Careless errors scatter. This is steady.']] }, practice: ['grids'] },
 			{ id: 'explicit', title: 'Explicit modelling', about: 'Draw it on sections, and join them up', parts: [
 				{ text: 'The older way, and still a good one. On each section, a geologist <b>draws an outline</b> around the ore. Then the outlines are joined with triangles into a <b>solid</b>, often called a wireframe.' },
