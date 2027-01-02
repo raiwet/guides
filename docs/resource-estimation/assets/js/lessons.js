@@ -7,7 +7,7 @@
 const Lessons = (function () {
 	const PARTS = [
 		{ title: 'Overview', lessons: [
-			{ id: 'what', title: 'Counting what you can’t see', about: 'Tonnes, grade, and how sure you are', parts: [
+			{ id: 'what', title: 'What is resource estimation?', about: 'Tonnes, grade, and how sure you are', parts: [
 				{ text: 'You’ve drilled a deposit. How much is there? You can’t dig it all up to find out. So you <b>work out the rock between the holes</b> from the rock in them. That’s resource estimation.' },
 				{ explore: 'share', start: { gap: 50 } },
 				{ text: 'Every estimate has three parts:' },
@@ -16,14 +16,14 @@ const Lessons = (function () {
 				{ text: 'It’s part geology and part arithmetic. <b>The geology matters more.</b> The best sums in the world can’t rescue the wrong shape.' },
 				{ text: 'This guide starts from nothing. It uses a made-up gold deposit whose real grades are known everywhere, so you can see how far off each step takes you. With a real one, you never get to look.' },
 			], check: { ask: 'A slab of ore holds 10 million tonnes at 2 g/t. About how many ounces?', choices: [['640,000', true, '20 million grams ÷ 31.1.'], ['20 million', false, 'That’s grams.'], ['64,000', false, 'A place out. Check the zeros.']] }, practice: ['terms', 'tonnes', 'metal'], tool: 'size' },
-			{ id: 'classes', title: 'Inferred, indicated, measured', about: 'And how a resource turns into a reserve', parts: [
+			{ id: 'classes', title: 'Inferred, indicated and measured', about: 'And how a resource turns into a reserve', parts: [
 				{ text: 'A <b>resource</b> is rock with a reasonable chance of being mined at a profit some day. It comes in three kinds, by <b>how sure you are</b>.' },
 				{ explore: 'classes', start: { kind: 'inferred' } },
 				{ text: 'A <b>reserve</b> is the part that a study has shown <b>is</b> worth mining. It takes at least a pre-feasibility study, and it already has the extra rock and the lost ore worked in.' },
 				{ list: ['Indicated → <b>probable</b> reserve', 'Measured → <b>proven</b> reserve, or probable if something else is unsure', 'Inferred → <b>nothing</b>, until it’s drilled more'] },
 				{ text: 'So “resource” is mostly about rock. “Reserve” is about rock <b>and</b> money, permits and people.' },
 			], check: { ask: 'Which of these could a feasibility study put in its mine plan?', choices: [['Indicated', true, 'And measured. Not inferred.'], ['Inferred', false, 'It’s too uncertain for that.'], ['An exploration target', false, 'It isn’t even a resource.']] }, practice: ['classes'], tool: 'terms' },
-			{ id: 'rules', title: 'Rules, and who signs', about: 'NI 43-101, CIM, and the qualified person', parts: [
+			{ id: 'rules', title: 'Reporting rules and the qualified person', about: 'NI 43-101, CIM, and who signs', parts: [
 				{ text: 'In Canada, two documents matter most. They do different jobs.' },
 				{ list: ['<b>NI 43-101</b> is securities law. It says what a company may tell the public, and who has to stand behind it', '<b>The CIM Definition Standards</b> say what the words mean. The law points to them', 'CIM also has <b>best practice guidelines</b>, from 2019, on how to do the work'] },
 				{ heading: 'The qualified person' },
@@ -33,14 +33,21 @@ const Lessons = (function () {
 				{ text: 'Other countries have their own: <b>JORC</b> in Australia, <b>SAMREC</b> in South Africa, <b>S-K 1300</b> in the United States. The categories mean nearly the same thing in all of them.' },
 				{ text: 'When you need a technical report, by when, and what goes in it is in the <a href="/guides/reporting/">Reporting Guide</a>.' },
 			], check: { ask: 'What does NI 43-101 mostly control?', choices: [['What companies say, and who signs it', true, 'It’s about telling the public the truth.'], ['Which kriging to use', false, 'It never tells you how to do the sums.'], ['Where you can drill', false, 'That’s permits and mining law.']] }, practice: ['rules'], tool: 'terms' },
-			{ id: 'steps', title: 'The whole job, in order', about: 'From core boxes to a number', parts: [
+			{ id: 'steps', title: 'Steps in an estimate', about: 'From core boxes to a number', parts: [
 				{ explore: 'steps', start: { step: 'data' } },
 				{ text: 'You’ll go around more than once. A strange block sends you back to a shape, and a strange shape sends you back to the core.' },
 				{ text: '<b>Write down every choice,</b> and why. Someone should be able to follow it and get the same answer, even if they’d have chosen differently.' },
 			], check: { ask: 'Where do the biggest mistakes come from?', choices: [['Data and geology', true, 'They come first, so everything rests on them.'], ['The kriging', false, 'It gets the attention. It seldom does the damage.'], ['Rounding', false, 'It’s the least of your worries.']] }, practice: [], tool: 'review' },
+			{ id: 'origins', title: 'Origins of geostatistics', about: 'From polygons to kriging to implicit models', parts: [
+				{ text: 'For a long time, each drill hole simply spoke for the ground around it. Then miners kept noticing the same thing: <b>blocks picked for being rich came out poorer</b>. This subject grew out of asking why.' },
+				{ explore: 'set_origins', start: { which: 'Danie Krige, 1951' } },
+				{ heading: 'Why rich blocks disappoint' },
+				{ text: 'Pick the best-looking blocks, and you pick two kinds: ones that are rich, and ones that <b>only looked</b> rich because a sample got lucky. The lucky ones fall back. It’s the same reason a sports star’s best season is rarely followed by a better one.' },
+				{ text: 'Krige’s fix was to pull each estimate toward the average. Kriging still does that, and it works out <b>how hard to pull</b>.' },
+			], check: { ask: 'You mine only the 20 blocks with the highest estimates, made from one sample each. What should you expect?', choices: [['Less than the estimates said', true, 'Some of them only looked good because of a lucky sample.'], ['Just what they said', false, 'That only happens if the estimates already allow for luck.'], ['More than they said', false, 'The ones left behind may do better than expected. Not these.']] }, practice: ['origins'] },
 		] },
 		{ title: 'Data quality', lessons: [
-			{ id: 'data', title: 'Is it where you think?', about: 'Collars, surveys and a clean database', parts: [
+			{ id: 'data', title: 'Drill hole data and location', about: 'Collars, surveys and a clean database', parts: [
 				{ text: 'A perfect assay in the wrong place is a wrong assay. Three tables put each sample in space:' },
 				{ list: ['<b>Collars:</b> where each hole starts, and how long it is', '<b>Surveys:</b> which way it points, all the way down', '<b>Assays:</b> from, to, and the grade'] },
 				{ explore: 'drift', start: { deep: 400, off: 4 } },
@@ -48,7 +55,7 @@ const Lessons = (function () {
 				{ list: ['Do collars <b>sit on the ground surface</b>?', 'Overlaps, gaps, repeats, and samples past the end of the hole', 'A sudden <b>bend</b> between two surveys: often a typing mistake, or magnetic rock fooling the compass', 'Magnetic north or true north? It’s the oldest trap there is', 'What do <b>blanks, −1 and “less than 0.01”</b> mean? Decide, and write it down', 'Compare a sample of the database, say one row in twenty, with the <b>lab’s own certificates</b>'] },
 				{ text: 'Then <b>look at it in 3D</b>. Most trouble jumps out in five minutes.' },
 			], check: { ask: 'A hole’s survey shows 85° at 100 m, 58° at 130 m and 84° at 160 m. What happened?', choices: [['The middle reading’s wrong', true, 'Rods can’t bend 27° and back in 60 m.'], ['The hole curved', false, 'Not like that. It would have broken.'], ['It hit ore', false, 'Magnetic ore can fool a compass. The hole still didn’t bend.']] }, practice: ['place'] },
-			{ id: 'quality', title: 'Are the assays any good?', about: 'Checks, twins, lost core and old holes', parts: [
+			{ id: 'quality', title: 'Assay quality', about: 'Checks, twins, lost core and old holes', parts: [
 				{ list: ['<b>Blanks</b> catch dirt carried from one sample to the next', '<b>Standards</b> catch a lab that reads high or low', '<b>Duplicates</b> show how well a result repeats'] },
 				{ text: 'The <a href="/guides/qaqc/">QA/QC Guide</a> covers all of it. For an estimate, what matters most is <b>bias</b>: always high, or always low. Scatter averages out. <b>Bias goes straight to the ounces.</b>' },
 				{ heading: 'Lost core' },
@@ -58,7 +65,23 @@ const Lessons = (function () {
 				{ heading: 'Different kinds of drilling' },
 				{ text: 'Core, RC and blast holes don’t sample the same way. Wet RC can smear gold down the hole. Compare them where they overlap before you mix them.' },
 			], check: { ask: 'Which hurts an estimate more?', choices: [['Every assay 5% too high', true, 'It never averages out. You’ll report 5% too much metal.'], ['Assays that jump 20% either way', false, 'Over hundreds of samples, that mostly cancels.'], ['A few lost samples', false, 'Annoying, and small.']] }, practice: ['quality'] },
-			{ id: 'density', title: 'Density, the forgotten half', about: 'Half of every ounce comes from it', parts: [
+			{ id: 'compare', title: 'Comparing data sets', about: 'Can old and new, or core and RC, be mixed?', parts: [
+				{ text: 'Most deposits have been drilled by several companies, with different drills and labs. Before you pour it all into one estimate, <b>test whether the sets agree</b>.' },
+				{ text: 'A <b>Q–Q plot</b> does it well. Sort both lists from lowest to highest, and plot the lowest against the lowest, the middle against the middle, and so on. The samples don’t have to be pairs, or even the same number.' },
+				{ explore: 'sidebyside', start: { kind: 'same' } },
+				{ heading: 'Make it a fair fight' },
+				{ list: ['Compare them <b>in the same ground</b>. Old holes in the rich middle will beat new holes at the edges, and prove nothing', 'Use the <b>same length</b> of composite', '<b>Pair them</b> too, if you can: each old composite with the nearest new one, within 10 m or so', 'Look at <b>twins</b> as whole intervals. With nuggety gold, single metres never match'] },
+				{ text: 'If one set’s biased, you can leave it out, use it for shapes only, or correct it. Correcting is the last choice, and it has to be <b>written down and shown</b>.' },
+			], check: { ask: 'On a Q–Q plot of core against RC, the line follows the diagonal and then bends down toward core above 5 g/t. What does it say?', choices: [['One of them handles high grades differently', true, 'Find out which. Smearing, lost fines and small samples can all do it.'], ['They agree', false, 'Only up to 5 g/t, and the metal’s in the part above.'], ['There aren’t enough pairs', false, 'A Q–Q plot doesn’t use pairs.']] }, practice: ['compare'], tool: 'compare' },
+			{ id: 'gaps', title: 'Missing and low assays', about: 'Blank isn’t zero, and zero isn’t blank', parts: [
+				{ text: 'Every database has stretches with no assay. Why they’re blank decides what to do with them.' },
+				{ explore: 'missing', start: { way: 'skip' } },
+				{ list: ['<b>Not sampled, since it looked barren:</b> call it zero, or a very low grade', '<b>Lost core:</b> really missing. Leave it blank, and note how much there is', '<b>Results not back yet:</b> blank, and the hole waits', '<b>Below detection:</b> a small number, often half the limit'] },
+				{ heading: 'When half the limit matters' },
+				{ text: 'If the limit’s 0.005 g/t, nobody cares. If an old lab’s limit was 0.3 g/t, and your cut-off’s 0.4, <b>half the limit is a made-up grade</b> that could fill thousands of blocks. Look up what each lab’s limits were.' },
+				{ text: 'The top of a limit can hurt, too. “Over 10 g/t” with no rerun hides your best ore at exactly 10.' },
+			], check: { ask: 'A geologist left 30 m of fresh granite unsampled between two veins. How should it go into the estimate?', choices: [['As zero, or close to it', true, 'It was seen, and judged barren. Leaving it blank would let vein grades fill it.'], ['Blank', false, 'Then the veins’ grades spread right across it.'], ['As the average of the two veins', false, 'That makes 30 m of ore out of granite.']] }, practice: ['gaps'], tool: 'composite' },
+			{ id: 'density', title: 'Bulk density', about: 'Half of every ounce comes from it', parts: [
 				{ text: 'Metal = volume × <b>density</b> × grade. People take thousands of assays, and thirty densities. Yet an error in either counts the same.' },
 				{ explore: 'density', start: { heavy: 30, holes: 0 } },
 				{ heading: 'Measuring it' },
@@ -67,26 +90,161 @@ const Lessons = (function () {
 				{ text: 'In heavy ore, grade and density go up together. Then the rich metres also weigh more, so average <b>grade × density</b>, not grade alone.' },
 			], check: { ask: 'Core with open holes is weighed in water without sealing. What goes wrong?', choices: [['It reads too dense', true, 'Water fills the holes, so you never count them.'], ['It reads too light', false, 'The other way: the holes vanish.'], ['Nothing', false, 'Your tonnes will be too high.']] }, practice: ['density'], tool: 'size' },
 		] },
-		{ title: 'Geological modelling', lessons: [
-			{ id: 'model', title: 'Joining the holes', about: 'The same hits, three different deposits', parts: [
+		{ title: 'Building 3D models', lessons: [
+			{ id: 'model', title: 'Interpreting drill holes', about: 'The same hits, three different deposits', parts: [
 				{ text: 'Here are five hits in three holes. How do they join?' },
 				{ explore: 'joins', start: { way: 'flat' } },
 				{ text: 'The drill data fits all three. <b>What picks one is geology:</b> bedding angles in the core, faults on the map, what the ore likes to sit in.' },
 				{ heading: 'Two ways to draw it' },
 				{ list: ['<b>Explicit:</b> you draw an outline on each section, and join them up. Slow, and every line is a decision', '<b>Implicit:</b> software fits surfaces by rules you give it. Fast, and easy to update when a new hole comes in'] },
-				{ text: 'Implicit models look smooth and convincing. <b>Left alone, they make blobs.</b> Give them the structure, and check each section with your own eyes.' },
+				{ text: 'Both are good, and each has lessons of its own coming up. Implicit models look smooth and convincing. <b>Left alone, they make blobs.</b>' },
 				{ heading: 'Things to be stern about' },
 				{ list: ['Barren holes. The shape goes <b>around</b> them', 'How far past the last hole it goes. Half the spacing is common', 'A minimum thickness you could really mine', 'Draw a <b>second</b> version that also fits. How different are the tonnes? That’s how unsure you are'] },
-			], check: { ask: 'Two shapes fit all the holes, and one has 40% more tonnes. What should you do?', choices: [['Find out what the geology says, and tell people about the other', true, 'And drill where the two disagree.'], ['Use the bigger one', false, 'That’s hope.'], ['Use the average', false, 'That shape isn’t either of them.']] }, practice: ['shape'] },
-			{ id: 'domain', title: 'Domains', about: 'Keep apart what doesn’t belong together', parts: [
+			], check: { ask: 'Two shapes fit all the holes, and one has 40% more tonnes. What should you do?', choices: [['Find out what the geology says, and tell people about the other', true, 'And drill where the two disagree.'], ['Use the bigger one', false, 'That’s hope.'], ['Use the average', false, 'That shape isn’t either of them.']] }, practice: ['shape'], tool: 'sections' },
+			{ id: 'grids', title: 'Coordinates and topography', about: 'Settle these before you draw anything', parts: [
+				{ text: 'A 3D model puts data from many people in one place. If their grids differ, it’ll be wrong in a way that <b>looks fine</b>.' },
+				{ explore: 'set_setup', start: { which: 'Height' } },
+				{ heading: 'A first hour well spent' },
+				{ list: ['Load the collars and the ground surface. Is every collar <b>on the ground</b>?', 'Load a known thing: a road, a shaft, a lake shore', 'Load the traces. Do they all point the way the geologists remember?', 'Set the model’s edges: far enough out to hold any pit, and no farther', 'Decide the <b>smallest thing</b> the model has to show. A 1 m vein and a 2 km pit need different ones'] },
+				{ text: 'The <a href="/guides/utm-geodesy/">UTM and Geodesy Guide</a> has datums and heights, with tools to change between them.' },
+			], check: { ask: 'All the collars float about 30 m above the ground surface, by nearly the same amount. What’s most likely?', choices: [['Two kinds of height are mixed', true, 'Height above the ellipsoid, and height above sea level.'], ['The ground’s been mined', false, 'It wouldn’t be even everywhere.'], ['The surveyor was careless', false, 'Careless errors scatter. This is steady.']] }, practice: ['grids'] },
+			{ id: 'explicit', title: 'Explicit modelling', about: 'Draw it on sections, and join them up', parts: [
+				{ text: 'The older way, and still a good one. On each section, a geologist <b>draws an outline</b> around the ore. Then the outlines are joined with triangles into a <b>solid</b>, often called a wireframe.' },
+				{ explore: 'volumes', start: { gap: '100', ends: 'no' } },
+				{ heading: 'How to do it well' },
+				{ list: ['<b>Snap</b> each line to the contact in the hole, in 3D. Holes wander off the section, and lines drawn flat miss them', 'Carry the <b>same unit</b> from section to section, and give it one name', 'Draw in plan, too. A shape that’s smooth on sections can zigzag in plan', 'Where one body splits in two, decide <b>where</b>, and say why'] },
+				{ text: 'You can check the volume with a calculator. Average the areas of two sections, times the distance between them, and add them all up. When one area’s much smaller than the other, the average is a little too big, so use the <b>cone</b> rule. The tool does both.' },
+			], check: { ask: 'Two sections 50 m apart have 400 m² and 600 m² of ore. About how much is between them?', choices: [['25,000 m³', true, 'The average is 500 m², times 50 m.'], ['50,000 m³', false, 'You added the areas. Average them.'], ['12,000 m³', false, 'That would be a cone running out to nothing.']] }, practice: ['explicit'], tool: 'sections' },
+			{ id: 'mesh', title: 'Valid wireframes', about: 'Closed, facing out, and not crossing itself', parts: [
+				{ text: 'A wireframe is only a list of corners, and of triangles that join them. For a program to know <b>what’s inside</b>, the triangles have to follow some rules.' },
+				{ explore: 'meshes', start: { state: 'hole' } },
+				{ heading: 'The rules' },
+				{ list: ['<b>Closed:</b> every edge is shared by exactly two triangles', '<b>Facing out:</b> all of them face the same way', '<b>Not crossing itself:</b> no triangle cuts through another', '<b>No slivers:</b> triangles with almost no area make trouble when shapes are combined', '<b>No overlap</b> with the next solid, or the same rock gets counted twice'] },
+				{ text: 'A surface, like topography or a fault, is <b>open</b> on purpose. It has an edge all around. It just mustn’t have holes in the middle.' },
+				{ text: 'Shapes are built up by cutting: take the vein, cut it with the fault, and take away the dyke. Each cut makes new small triangles, so <b>check again at the end</b>. The Wireframe check tool reads OBJ and STL files.' },
+			], check: { ask: 'A solid’s volume comes out negative. What’s wrong?', choices: [['It’s inside out', true, 'All its triangles face inward. Flip them.'], ['It’s below sea level', false, 'Depth doesn’t change a volume’s sign.'], ['It has too many triangles', false, 'That only makes it slow.']] }, practice: ['mesh'], tool: 'mesh' },
+			{ id: 'implicit', title: 'Implicit modelling', about: 'A surface from a formula, not a pen', parts: [
+				{ text: 'Here’s the idea. Give every point down a hole a number: <b>how far it is from the nearest contact</b>. Plus if it’s inside the ore, and minus if it’s outside. Then fit one smooth formula through all of them. Wherever the formula equals <b>zero</b>, that’s the surface.' },
+				{ explore: 'blobs', start: { many: '3', real: 'no' } },
+				{ text: 'That’s a real one, worked out on your device. The formula’s usually a <b>radial basis function</b>: one small piece for every data point, all added together. It’s close kin to kriging.' },
+				{ heading: 'What it’s good at' },
+				{ list: ['<b>Fast.</b> A new hole goes in, and the model’s rebuilt in minutes', '<b>Repeatable.</b> Same data and settings, same shape', 'It works in full 3D, so holes at odd angles are no trouble'] },
+				{ heading: 'What it can’t do' },
+				{ text: 'It knows distance. It doesn’t know geology. Left alone, it makes <b>round shapes around holes</b>, since round is the simplest thing that fits. The next lesson teaches it some geology.' },
+			], check: { ask: 'In an implicit model, what’s the surface?', choices: [['Where the formula equals zero', true, 'Halfway between “inside” and “outside”.'], ['A line someone drew', false, 'That’s explicit modelling.'], ['The highest grade', false, 'It can be made from grades, and then it’s one chosen value.']] }, practice: ['implicit'], tool: 'surface' },
+			{ id: 'trend', title: 'Structural trends', about: 'Telling the model which way rocks run', parts: [
+				{ text: 'The same three holes as before. Now give the formula a <b>direction</b>, and say how much farther things carry on along it than across it.' },
+				{ explore: 'steer', start: { turn: 22, ratio: 5 } },
+				{ text: 'Try a wrong direction. It still fits every hole. That’s the danger: <b>the holes can’t tell you</b>, and the software won’t.' },
+				{ heading: 'Where the direction comes from' },
+				{ list: ['<b>Oriented core,</b> and bedding or vein angles', '<b>Outcrop and mapping,</b> on surface and underground', 'The shape of a <b>nearby contact</b> or fault that you know better', 'Lines and discs you draw, to hold a surface where you’re sure of it'] },
+				{ text: 'A <b>global</b> trend is one direction for everything. A <b>structural</b> trend bends, following a surface such as a fold or a shear. Use the second wherever rocks curve.' },
+				{ text: 'How much to stretch? Start at 3 to 5 times, and look. Very high values make long thin fins that stab out past the last hole.' },
+			], check: { ask: 'An implicit model makes round blobs around each hole. What does it need first?', choices: [['A trend, taken from structure', true, 'It doesn’t know which way the rock runs until you say so.'], ['A finer mesh', false, 'You’d get smoother blobs.'], ['A lower cut-off', false, 'You’d get bigger blobs.']] }, practice: ['trend'], tool: 'surface' },
+			{ id: 'surfaces', title: 'Contacts and stratigraphy', about: 'Modelling layers that can’t cross', parts: [
+				{ text: 'Layered rocks are modelled as <b>surfaces</b>: the top of this, the base of that. Then the rock between two surfaces is a unit.' },
+				{ explore: 'crossing', start: { way: 'alone', deep: '2' } },
+				{ heading: 'Rules that hold layers together' },
+				{ list: ['<b>Order:</b> say which is older. The program then never lets them swap', 'Model the surface with the <b>most data</b>, and hang the others from it by thickness', 'An <b>unconformity</b> cuts everything below it. A surface laid down on top of one <b>laps onto</b> it', 'A hole that stops early still tells you something: the base is <b>deeper than this</b>'] },
+				{ text: 'In the Athabasca Basin, the sub-Athabasca unconformity is the surface to get right, since ore sits on it. In southern Saskatchewan, it’s the top of the Prairie Evaporite, and where the salt’s been dissolved.' },
+				{ text: 'To test a surface, hide each hole in turn, and see how far off the surface would have been. The Surface from holes tool does that. The <a href="/guides/sequence-stratigraphy/">Sequence Stratigraphy Guide</a> has how layers pinch, lap and cut.' },
+			], check: { ask: 'The modelled base of a coal seam comes out above its top in one place. What happened?', choices: [['The two were modelled separately, with different holes', true, 'Model the thickness instead, and it can’t happen.'], ['The seam’s overturned', false, 'Possible in the mountains. On the plains, suspect the model.'], ['The seam’s missing there', false, 'It might be. Then the thickness should go to zero, and not below it.']] }, practice: ['surfaces'], tool: 'surface' },
+			{ id: 'faults', title: 'Modelling faults', about: 'Build these first. They cut everything else', parts: [
+				{ text: 'A fault breaks the rock into <b>blocks</b>. What’s on one side may have nothing to do with what’s on the other, so joining across it makes rock that was never there.' },
+				{ explore: 'faulted', start: { drop: 30, way: 'none' } },
+				{ heading: 'In order' },
+				{ list: ['<b>Gather</b> every sign of it: broken core, gouge, mapped lines, a step in a marker bed', '<b>Draw the fault surfaces first,</b> and decide which fault cuts which', 'Let them cut the model into <b>fault blocks</b>', 'Model each block’s contacts from <b>its own holes</b>', 'Then ask: does the movement make sense, <b>for every layer</b>?'] },
+				{ text: 'That last one’s the best test. A fault that drops one bed 30 m should drop the next one about 30 m, too. If one bed moves 30 and the other 5, something’s joined wrongly.' },
+				{ text: 'Some faults stop the ore. Some <b>feed</b> it, and the grade’s best beside them. Ask which came first. The <a href="/guides/structure/">Structure Guide</a> has slip, heave and throw.' },
+			], check: { ask: 'Across a fault, a marker bed drops 40 m, and the ore just under it drops 10 m in your model. What do you think?', choices: [['The ore’s probably joined wrongly', true, 'Rock that’s cut by the same fault moves together, unless the ore came during or after it.'], ['That’s normal', false, 'Both were there, and both should have moved.'], ['The marker’s wrong', false, 'It could be. But it’s usually the easiest thing to recognize.']] }, practice: ['faults'], tool: 'fault' },
+			{ id: 'folds', title: 'Modelling folds', about: 'Every bedding angle is a clue between holes', parts: [
+				{ text: 'A contact in a hole is one point. A contact <b>with its dip</b> is a point and a direction, which is worth several more holes in folded rock.' },
+				{ explore: 'folded', start: { many: '4', dips: 'no' } },
+				{ list: ['Find the <b>fold axis</b> first, from a stereonet of bedding. It tells you which way the shape carries on', 'Work on sections cut <b>square to the axis</b>. There, folds show their true shape', 'Use <b>younging</b>: which way’s up in the bed? It tells you if a limb’s overturned', 'Small folds in the core often have the <b>same shape and lean</b> as the big one', 'Ore often thickens in the <b>hinge</b>, and thins on the limbs'] },
+				{ text: 'Then make a <b>form surface</b>, one well-known layer that shows the folds, and use it as the structural trend for all the rest. The <a href="/guides/structure/">Structure Guide</a> has stereonets and fold axes.' },
+			], check: { ask: 'Two holes hit the same bed at the same depth, 100 m apart. Is it flat?', choices: [['Only if the bedding in the core says so', true, 'It could be a fold, going down and back up between them.'], ['Yes', false, 'Two points always make a line. That doesn’t make the rock one.'], ['No', false, 'It may well be. Check the angles.']] }, practice: ['folds'] },
+			{ id: 'veins', title: 'Modelling veins', about: 'Two walls, and what to do where it isn’t', parts: [
+				{ text: 'A vein’s a sheet with two sides: the <b>hanging wall</b> above it, and the <b>footwall</b> below. Model both as surfaces, and the vein’s what’s between them. It keeps the thickness honest.' },
+				{ explore: 'pinch', start: { way: 'ignore' } },
+				{ heading: 'The decisions' },
+				{ list: ['<b>Which interval is this vein</b> in each hole? With five veins close together, that’s most of the work. Use angle, texture, minerals and sequence', '<b>Holes that missed it.</b> Pinch it out, or carry it through at the grade that’s there', '<b>A least thickness,</b> so it can be mined: added at this stage, or later, and never both', '<b>Which vein cuts which</b> where they meet', 'Use <b>true</b> thickness, and not the length in core'] },
+				{ text: 'Picking only high-grade intervals, and joining those, is a trap called <b>cherry-picking</b>. The vein was there in the low holes, too.' },
+			], check: { ask: 'A hole crosses the vein’s position and finds a barren fault zone. What should the model do?', choices: [['Include it, with its real low grade or no vein', true, 'It’s as much a fact as the good holes are.'], ['Leave the hole out', false, 'Then the model says there’s ore right where someone proved there isn’t.'], ['Use the average of its neighbours', false, 'You have a real answer there. Use it.']] }, practice: ['veins'], tool: 'width' },
+			{ id: 'intrusions', title: 'Intrusions and overprints', about: 'Who cut whom decides what’s left', parts: [
+				{ text: 'Every model has a <b>history</b>, and the order matters. The younger thing wins: it cuts out, or covers, whatever was there.' },
+				{ explore: 'cutting', start: { order: 'young', thick: 20 } },
+				{ heading: 'Finding the order' },
+				{ list: ['<b>Cross-cutting:</b> does the vein carry on through the dyke, or stop at it?', '<b>Chilled edges:</b> a dyke is finer at its edge, because it went into cooler rock', '<b>Pieces:</b> a chunk of ore inside the dyke means the ore was there first', '<b>Alteration:</b> if the dyke’s altered too, it was there before the fluid'] },
+				{ text: 'Write the order down as a list, and give it to the software. A usual one: folds, then intrusions, then ore, then late faults and dykes, then weathering, then till.' },
+				{ text: 'Small barren dykes that can’t be modelled one by one still take up room. Measure <b>what share of the ore they are</b>, and take that off.' },
+			], check: { ask: 'A barren dyke contains broken pieces of ore. What came first?', choices: [['The ore', true, 'You can’t pick up pieces of something that isn’t there yet. So the dyke cuts it out.'], ['The dyke', false, 'Then the ore would cut the dyke.'], ['They came together', false, 'The pieces were already solid.']] }, practice: ['intrusions'] },
+			{ id: 'gradeshell', title: 'Grade shells', about: 'Wrapping a number instead of a rock', parts: [
+				{ text: 'Sometimes the ore has no edge you can see. Then people draw a surface at a grade, say 0.3 g/t, and call it a <b>grade shell</b>. It’s quick, and it’s easy to fool yourself with.' },
+				{ explore: 'shells', start: { cut: 0.4 } },
+				{ heading: 'If you have to' },
+				{ list: ['Use a <b>low</b> value, near where waste really starts, and not your cut-off', 'Pick it from the <b>data</b>: where the log-probability plot bends', 'Give it a <b>structural trend</b>, like any other shape', 'Show that the volume doesn’t jump when you <b>move the number a little</b>', 'Keep the low samples that fall inside. They’re part of it'] },
+				{ heading: 'Why not use the cut-off?' },
+				{ text: 'Because then nothing poor gets in, and the estimate inside can’t come out below it. You’ll report high grade, and the mill will get the poor rock that was there all along. That’s <b>conditional bias</b>, built in by hand.' },
+			], check: { ask: 'Which grade shell would you trust most?', choices: [['One at 0.2 g/t, where the log-probability plot bends', true, 'The number came from the rock.'], ['One at the cut-off', false, 'The number came from the gold price.'], ['One at the average grade', false, 'Half the ore would be outside it.']] }, practice: ['gradeshell'], tool: 'probability' },
+		] },
+		{ title: 'Checking 3D models', lessons: [
+			{ id: 'extend', title: 'Extending past the data', about: 'How far is too far?', parts: [
+				{ text: 'Ore doesn’t stop at your last hole. It also doesn’t promise to go on. How far you carry the shape can change the tonnes more than anything else in the job.' },
+				{ explore: 'past', start: { far: 30, taper: 'flat' } },
+				{ heading: 'Common habits' },
+				{ list: ['<b>Half the hole spacing</b> past the last good hole', '<b>Halfway</b> to a barren hole, if there is one', 'Less if it’s <b>getting thinner</b> or poorer that way, and never past a fault you know about', 'Anything farther out is <b>inferred</b> at best, and often only a target'] },
+				{ text: 'Implicit software carries on by itself until something stops it. Look at the model <b>with the holes turned on</b>, and ask what’s holding up each corner. Put in a boundary where the data ends.' },
+				{ text: 'In map view this grows fast. Take a square 200 m a side. Add 50 m all around, and it’s <b>2¼ times</b> the area.' },
+			], check: { ask: 'A drilled area is 200 m by 200 m. The model adds 50 m on every side. How much of the total area has no holes?', choices: [['Over half', true, '300 × 300 is 90,000. Take off 40,000, and 50,000 is left: 56%.'], ['A quarter', false, '50 is a quarter of 200. But it’s on both sides, in both directions.'], ['About a tenth', false, 'Work out both areas, and take one from the other.']] }, practice: ['extend'] },
+			{ id: 'versions', title: 'Alternative interpretations', about: 'The biggest doubt isn’t in the kriging', parts: [
+				{ text: 'Four people could model the same holes and get four shapes. The spread between them is a <b>real measure of how unsure you are</b>, and it’s usually bigger than anything kriging reports.' },
+				{ explore: 'rivals', start: { many: '3' } },
+				{ heading: 'How to use it' },
+				{ list: ['Build a <b>cautious</b> one and a <b>generous</b> one, and not only a favourite. All three have to fit every hole', 'Compare <b>where</b> they differ, and not only the totals', '<b>Drill there.</b> A hole where the models disagree teaches you the most', 'Say it in the report: “a tighter interpretation would have 20% fewer tonnes”'] },
+				{ text: 'If the versions are far apart, the ground isn’t <b>indicated</b>, however close the holes are. Indicated means the geology’s known well enough to assume it carries on.' },
+				{ text: 'Phoenix, in Red Lake, had plenty of holes and careful sums. The way they were joined was wrong, and a mine closed. There’s more in Estimates across Canada, near the end.' },
+			], check: { ask: 'Two models that fit every hole have tonnes of 5 and 8 million. What’s the best next hole?', choices: [['Where one says ore and the other says waste', true, 'Either answer rules one of them out.'], ['In the middle, where both say ore', false, 'You’ll get a nice hit, and learn nothing.'], ['Far from both', false, 'That tests something else.']] }, practice: ['versions'] },
+			{ id: 'modelcheck', title: 'Checking a geological model', about: 'Seven tests before any grades go in', parts: [
+				{ text: 'People test block grades carefully, and accept shapes on sight. Do it the other way around. <b>An error in the shape goes into everything after it.</b>' },
+				{ explore: 'set_modelchecks', start: { which: 'Flagging back' } },
+				{ heading: 'Signs of trouble' },
+				{ list: ['<b>Bullseyes:</b> round lumps, each around one hole', '<b>Fins and spikes,</b> reaching out past the data', 'Ore that’s <b>thickest where there are no holes</b>', 'A contact that <b>steps sharply</b> between two sections: often a fault nobody modelled', 'Tiny loose pieces, each from a single sample. Delete them, or explain them'] },
+				{ text: 'Then do it again after each change. It gets quick.' },
+			], check: { ask: 'The modelled vein is 2 m thick in all its holes, and 9 m thick between two of them. What is it?', choices: [['A bulge the software made', true, 'Nothing measured says 9 m. Find out what let it swell.'], ['A rich shoot', false, 'It might be worth a hole. It isn’t worth tonnes yet.'], ['Normal', false, 'Between two 2 m holes, 2 m is the best guess.']] }, practice: ['modelcheck'], tool: 'mesh' },
+			{ id: 'update', title: 'Updating the model', about: 'Each new hole is a test. Keep the score', parts: [
+				{ text: 'Before a hole’s drilled, the model already has an opinion about it. So <b>write down what it predicts</b>: depth to each contact, and thickness. Then compare.' },
+				{ explore: 'hole', start: { x: 200, hit: 'hit' } },
+				{ list: ['<b>Keep a table:</b> hole, predicted, found. After 20 holes, you know how good your model is', 'If misses <b>lean one way</b>, like always deeper, it’s a dip or survey problem', 'If they’re random and big, the holes are too far apart for this rock', '<b>Don’t patch</b> the shape around each surprise. Ask what it means for the whole idea'] },
+				{ heading: 'Versions' },
+				{ text: 'Give each model a <b>date</b>, and a list of the holes in it. Freeze the one used for a resource, with its data, and never change it. Someone will ask about it in five years.' },
+				{ text: 'Then say what changed. “Ten new holes, and the west fault moved 15 m” is worth more than “updated model”.' },
+			], check: { ask: 'The last eight holes each hit the contact 5 to 8 m deeper than predicted. What is it?', choices: [['Something steady, like the wrong dip', true, 'Random error would be too shallow half the time.'], ['Bad luck', false, 'Eight times in a row, the same way?'], ['Close enough', false, 'It’s telling you something. Fix it before the next eight.']] }, practice: ['update'], tool: 'surface' },
+			{ id: 'software', title: 'Modelling software and files', about: 'What to ask for, and what to hand over', parts: [
+				{ text: 'The names change, and the ideas don’t. <b>Leapfrog</b> is known for implicit modelling. <b>Vulcan, Datamine, Surpac</b> and <b>Micromine</b> do everything from drill holes to mine plans. <b>GOCAD</b> and <b>SKUA</b> came from oil and gas. <b>GemPy</b> is free, and runs in Python.' },
+				{ explore: 'set_formats', start: { which: 'OMF' } },
+				{ heading: 'Handing it over' },
+				{ list: ['A <b>readme</b>: grid, datum, units, date, and who to call', 'The <b>holes</b> that went into it', 'Each solid and surface, in a format anyone can open', 'The <b>settings</b>: trends, stretch, resolution, what was snapped', 'A list of what you <b>weren’t sure of</b>'] },
+				{ text: 'If a model can only be opened in a program you’ve stopped paying for, you’ve lost it. Keep a plain copy, every time.' },
+			], check: { ask: 'A consultant sends a beautiful 3D PDF of your deposit. What else do you need?', choices: [['The shapes, the holes and the settings, as files', true, 'You paid for a model. A picture can’t be tested or updated.'], ['A bigger screen', false, 'It would look nice, and you still couldn’t use it.'], ['Nothing', false, 'You’ll be back to zero when the next hole comes in.']] }, practice: ['software'] },
+		] },
+		{ title: 'Domains', lessons: [
+			{ id: 'domain', title: 'Estimation domains', about: 'Keep apart what doesn’t belong together', parts: [
 				{ text: 'A <b>domain</b> is a body of rock whose grades belong together. Estimate each from its own samples. Watch what happens when you don’t. (kt is thousands of tonnes, in a slice of the deposit 1 m thick.)' },
 				{ explore: 'walls', start: { walls: 'no', cut: 0.6 } },
 				{ heading: 'What makes a good one?' },
 				{ list: ['<b>A geological reason:</b> a rock type, a vein set, an alteration, a fault block', 'Grades that look like <b>one family</b>, with a single hump', 'The same <b>direction</b> all through it', '<b>Enough samples</b> to say something'] },
 				{ heading: 'Hard or soft edges' },
-				{ text: 'Average the grade by distance from the edge, on both sides. A <b>cliff</b> calls for a hard edge, which no sample crosses. A <b>slope</b> calls for a soft one, where samples a few metres over the line may help.' },
+				{ text: 'Average the grade by distance from the edge, on both sides. A <b>cliff</b> calls for a hard edge, which no sample crosses. A <b>slope</b> calls for a soft one, where samples a few metres over the line may help. That’s the next lesson.' },
 				{ text: 'Be careful with shapes drawn around a <b>grade</b> alone. If you wrap a line around everything over 0.5 g/t, the inside will look rich, because you chose it that way.' },
-			], check: { ask: 'Why not put everything over the cut-off into a shape, and estimate that?', choices: [['You’d leave out low samples that sit in the middle of the ore', true, 'So the model comes out too rich, and the miners find the poor rock.'], ['It takes too long', false, 'It’s quick. That’s the temptation.'], ['It’s against the law', false, 'It isn’t. It’s just a trap.']] }, practice: ['domains'] },
+			], check: { ask: 'Why not put everything over the cut-off into a shape, and estimate that?', choices: [['You’d leave out low samples that sit in the middle of the ore', true, 'So the model comes out too rich, and the miners find the poor rock.'], ['It takes too long', false, 'It’s quick. That’s the temptation.'], ['It’s against the law', false, 'It isn’t. It’s just a trap.']] }, practice: ['domains'], tool: 'contact' },
+			{ id: 'contact', title: 'Contact analysis', about: 'Hard edge or soft edge? Measure it', parts: [
+				{ text: 'The last lesson said to average grades by distance from the edge. Here’s what you see, and what to do about it.' },
+				{ explore: 'edges', start: { kind: 'hard' } },
+				{ heading: 'How' },
+				{ list: ['For every composite, work out the <b>distance to the contact</b>: minus outside, and plus inside', 'Average the grades in steps of a metre or two', 'Plot both sides, with <b>how many samples</b> are in each step', 'Do it for each contact. The hanging wall can be sharp, and the footwall fuzzy'] },
+				{ text: 'With a <b>soft</b> edge, say how far in metres a block may reach across. “Soft” with no limit is the same as no domain at all.' },
+				{ text: 'Watch out for a cliff that <b>you</b> made. If the domain was drawn at 0.5 g/t, there’ll always be a jump at 0.5. Only edges drawn from geology can be tested this way.' },
+			], check: { ask: 'Grade falls gently from 3 to 0.5 g/t over 12 m across a contact. What fits best?', choices: [['A soft boundary, with a limit of several metres', true, 'Samples just over the line really do say something about this side.'], ['A hard boundary', false, 'You’d make a cliff where the rock has a slope.'], ['No boundary', false, 'Farther out, the two sides are still different.']] }, practice: ['contact'], tool: 'contact' },
 		] },
 		{ title: 'Sample preparation', lessons: [
 			{ id: 'composite', title: 'Compositing', about: 'Make them all the same length', parts: [
@@ -95,14 +253,20 @@ const Lessons = (function () {
 				{ list: ['Pick a length <b>at least as long as most samples</b>, so you don’t chop them up. That only makes copies', 'It should fit how you’ll mine: 2 m in a narrow vein, or the height of a bench', '<b>Stop at domain edges.</b> Don’t mix vein and wall', 'Decide what to do with the short <b>leftover</b> at the end: join it on, spread it out, or drop it'] },
 				{ text: 'Longer composites are smoother. The average stays, and the extremes shrink.' },
 			], check: { ask: 'Most samples are 1.5 m. Someone composites to 0.5 m “to get more data”. What do they get?', choices: [['Three copies of each sample', true, 'It looks like more data, and it isn’t.'], ['More detail', false, 'The lab only saw 1.5 m.'], ['A better variogram', false, 'A falsely good one: copies side by side are always alike.']] }, practice: ['join'], tool: 'composite' },
-			{ id: 'tails', title: 'Look at the grades', about: 'Long tails, and one number for trouble', parts: [
+			{ id: 'tails', title: 'Grade distributions', about: 'Long tails, and one number for trouble', parts: [
 				{ text: 'Before any estimating, look. Here are 120 gold assays.' },
 				{ explore: 'tail', start: { scale: 'plain' } },
 				{ text: 'The <b>coefficient of variation</b> (CV) sums up how wild they are: spread ÷ average.' },
 				{ list: ['<b>Under 1:</b> well behaved. Iron, potash, many porphyries', '<b>1 to 2:</b> care needed. Many gold deposits', '<b>Over 2:</b> trouble. Mixed rock types, or a few wild samples'] },
 				{ text: 'A histogram with <b>two humps</b> usually means two kinds of rock. Go back and split them. The <a href="/guides/statistics/">Statistics Guide</a> has more on spread and long tails.' },
-			], check: { ask: 'CV is 2.8, and the histogram has two humps. What first?', choices: [['Look for two domains', true, 'Splitting them often fixes the CV by itself.'], ['Cap everything at 5', false, 'You’d be cutting real ore out of the rich one.'], ['Start kriging', false, 'It’ll mix them, and be wrong for both.']] }, practice: ['tails'], tool: 'cap' },
-			{ id: 'cap', title: 'Capping the wild ones', about: 'One sample can invent a mine', parts: [
+			], check: { ask: 'CV is 2.8, and the histogram has two humps. What first?', choices: [['Look for two domains', true, 'Splitting them often fixes the CV by itself.'], ['Cap everything at 5', false, 'You’d be cutting real ore out of the rich one.'], ['Start kriging', false, 'It’ll mix them, and be wrong for both.']] }, practice: ['tails'], tool: 'probability' },
+			{ id: 'probability', title: 'Log-probability plots', about: 'How to see two families in one list', parts: [
+				{ text: 'A histogram hides its tails. A <b>log-probability plot</b> stretches them out. The paper’s ruled so that a lognormal spread makes a <b>straight line</b>. So anything that isn’t straight is telling you something.' },
+				{ explore: 'logprob', start: { kind: 'two' } },
+				{ list: ['<b>Straight:</b> one family', '<b>A bend or a steep step:</b> two families mixed. The step sits between them', '<b>Breaking up at the top:</b> a few samples that don’t belong. It’s a place to think about a cap', '<b>A flat stretch at the bottom:</b> samples below detection, all given the same number'] },
+				{ text: 'A step isn’t proof of two rock types. Colour the samples by what was logged, and see whether <b>the rock explains it</b>. If it does, you’ve found your domains.' },
+			], check: { ask: 'The plot is straight to 98%, and then the last few points scatter far above the line. What next?', choices: [['Find out where those samples are', true, 'Together, they’re a zone. Scattered, they may need a cap.'], ['Delete them', false, 'They’re real assays. A cap keeps them and limits them.'], ['Split the domain at the median', false, 'The main part’s one straight family.']] }, practice: ['probability'], tool: 'probability' },
+			{ id: 'cap', title: 'Capping high grades', about: 'One sample can invent a mine', parts: [
 				{ text: 'The same 120 samples. One runs <b>64 g/t</b>. If it’s left alone, it’ll paint every block near it with gold.' },
 				{ explore: 'cap', start: { cap: 20 } },
 				{ heading: 'Picking a cap' },
@@ -110,7 +274,7 @@ const Lessons = (function () {
 				{ text: 'Another way is to let them count, but only <b>nearby</b>. Past 20 or 30 m, treat them as capped.' },
 				{ text: 'There’s no right answer. Losing 5 to 15% of the metal is common. If it’s 40%, the deposit rests on a few lucky bags, and people should be told. <b>Always report it both ways.</b>' },
 			], check: { ask: 'What does a cap do to the sample that’s over it?', choices: [['Counts it as the cap', true, '64 becomes 20. It’s still a good sample.'], ['Deletes it', false, 'Then you’d lose good news as well as bad.'], ['Splits it among its neighbours', false, 'That’s what happens without a cap.']] }, practice: ['caps'], tool: 'cap' },
-			{ id: 'cluster', title: 'Crowded holes', about: 'Why a plain average is nearly always too high', parts: [
+			{ id: 'cluster', title: 'Declustering', about: 'Why a plain average is nearly always too high', parts: [
 				{ explore: 'crowded', start: { count: 'all' } },
 				{ text: 'Nobody drills evenly. After a good hole, the next three go beside it. So rich ground gets <b>more than its share of samples</b>.' },
 				{ text: '<b>Declustering</b> fixes it. Lay squares over the map, and give each square one vote, shared among its holes. Pick squares about the size of your <b>widest regular spacing</b>.' },
@@ -126,7 +290,7 @@ const Lessons = (function () {
 				{ list: ['<b>Nugget:</b> where it starts. How different are twins?', '<b>Sill:</b> where it goes flat', '<b>Range:</b> how far away that is'] },
 				{ text: 'With real holes, the dots jump around. Pairs down a hole are close and plentiful, so <b>read the nugget from those</b>. Between holes, be glad of anything that climbs.' },
 			], check: { ask: 'What does the range tell you?', choices: [['How far a sample still says something about its surroundings', true, 'So it’s also a hint about how far apart holes can be.'], ['How deep the ore goes', false, 'It’s about samples, not the size of the deposit.'], ['The highest grade', false, 'It’s a distance.']] }, practice: ['vario'], tool: 'variogram' },
-			{ id: 'fit', title: 'Fitting a curve to it', about: 'Three numbers and a shape', parts: [
+			{ id: 'fit', title: 'Variogram models', about: 'Three numbers and a shape', parts: [
 				{ text: 'Kriging can’t use dots. It needs a smooth curve, and one of a few kinds that keep the sums honest. The usual one is <b>spherical</b>: it climbs, bends, and goes flat.' },
 				{ explore: 'model', start: { nugget: 0.3, range: 80 } },
 				{ text: 'Fit it <b>by eye, near the start</b>. The first few dots matter most, as most of the weight in an estimate comes from close samples.' },
@@ -134,23 +298,55 @@ const Lessons = (function () {
 				{ list: ['<b>Under 25%:</b> smooth. Iron, coal, potash', '<b>25 to 50%:</b> usual for a lot of gold and copper', '<b>Over 50%:</b> grades jump about. You’ll need many samples for each block, and local grades will be rough'] },
 				{ text: 'If the variogram’s a mess, try <b>logs</b> of the grades, or capped ones, to find the ranges. And look again at your domains: mixed rock makes a mess of it.' },
 			], check: { ask: 'The nugget is 80% of the sill. What will an estimate look like?', choices: [['Nearly flat: each block close to the local average', true, 'One sample tells you little, so kriging leans on many.'], ['Sharp and detailed', false, 'That takes a low nugget.'], ['Very high', false, 'It isn’t about high or low.']] }, practice: ['model'], tool: 'variogram' },
-			{ id: 'ways', title: 'Longer one way than another', about: 'Direction, and why it’s geology', parts: [
+			{ id: 'ways', title: 'Anisotropy', about: 'Longer one way than another', parts: [
 				{ text: 'In the made-up deposit, samples stay alike for 130 m along the layer, and about 40 m across it. That’s <b>anisotropy</b>, a long word for “it depends which way you look”.' },
 				{ list: ['Along <b>strike</b>', 'Down <b>dip</b>', 'Sometimes a <b>plunge</b>: a rich shoot running at an angle inside the vein', '<b>Across</b> it: always the shortest'] },
 				{ text: 'So the search around a block isn’t a ball. It’s a <b>flattened egg</b>, lying along the ore.' },
-				{ text: 'Start from the geology, and use the variogram to measure it. If the two disagree, find out why before you go on. In folded rock, the egg has to <b>turn as the bed turns</b>. The <a href="/guides/structure/">Structure Guide</a> covers strike, dip and plunge.' },
+				{ text: 'Start from the geology, and use the variogram to measure it. If the two disagree, find out why before you go on. In folded rock, the egg has to <b>turn as the bed turns</b>, which has its own lesson later. The <a href="/guides/structure/">Structure Guide</a> covers strike, dip and plunge.' },
 				{ text: 'It also tells you how to drill: <b>closer together in the short direction</b>.' },
 			], check: { ask: 'The egg’s pointed the wrong way in a steep vein. What happens?', choices: [['Ore spreads into the walls, and gaps open up along the vein', true, 'It’s one of the easiest mistakes to see in a section. So look.'], ['Nothing much', false, 'It can ruin the whole model.'], ['It runs slower', false, 'You wouldn’t notice. That’s the trouble.']] }, practice: ['ways'], tool: 'krige' },
+			{ id: 'directions', title: 'Finding directions', about: 'Turn, look, and turn again', parts: [
+				{ text: 'You know the ore’s longer one way. Which way, to the nearest ten degrees? <b>Make a variogram in each direction</b>, and see which climbs slowest.' },
+				{ explore: 'looking', start: { turn: 0 } },
+				{ heading: 'In three dimensions' },
+				{ list: ['<b>In the plane of the ore:</b> turn through it, and find the longest. That’s the <b>major</b> axis, often a plunge', '<b>Square to that, still in the plane:</b> the <b>semi-major</b>', '<b>Across the plane:</b> the <b>minor</b>, and usually read down the holes'] },
+				{ text: 'The three are always square to each other. Start from the plane you already know from the geology, and you only have to search one turn, and not three.' },
+				{ heading: 'Pairs to use' },
+				{ text: 'Holes are never exactly in line, so allow some <b>tolerance</b>: 20 or 30° each way, and a limit on how wide it gets. Too tight, and there are no pairs. Too loose, and every direction looks the same.' },
+				{ text: 'And <b>write the rotation down in words</b>: “long way plunges 30° toward 060”. Every program numbers its angles differently, and that’s where good variograms go to die.' },
+			], check: { ask: 'Variograms in the plane of a vein have ranges of 90 m at 30° and 35 m at 120°. What’s the major axis?', choices: [['30°', true, 'The longest. 120° is square to it, as it should be.'], ['120°', false, 'That’s the shortest in the plane.'], ['75°', false, 'Halfway between is neither.']] }, practice: ['directions'], tool: 'variogram' },
+			{ id: 'nested', title: 'Nested structures', about: 'A short range inside a long one', parts: [
+				{ text: 'Real variograms often climb fast, bend, and then climb slowly. That’s <b>two structures added together</b>: one for single veins, say, and one for the whole zone.' },
+				{ explore: 'stacked', start: { near: 40, nugget: 20 } },
+				{ text: 'So a model might read: nugget 0.2, plus 0.4 at 20 m, plus 0.4 at 140 m. They add up to the sill of 1.' },
+				{ heading: 'Why it matters' },
+				{ list: ['People quote the <b>longest</b> range, since it sounds best', 'But what counts at your hole spacing is <b>how much is already gone</b>', 'A handy test: find the distance where it reaches <b>80% of the sill</b>. Judge your hole spacing by that', 'Short-range structure decides how well you can pick ore from waste day to day'] },
+			], check: { ask: 'A variogram has nugget 30%, then 50% more by 15 m, and the last 20% by 200 m. Holes are 50 m apart. What can they tell you?', choices: [['Only the broad average', true, 'At 50 m, over 80% of the difference is already there.'], ['Plenty. The range is 200 m', false, 'Only a fifth of the spread reaches that far.'], ['Nothing at all', false, 'They still give a good average over a big area.']] }, practice: ['nested'], tool: 'variogram' },
+			{ id: 'transform', title: 'Transforming grades', about: 'Logs, normal scores and indicators', parts: [
+				{ text: 'Long tails wreck variograms, because each difference gets <b>squared</b>. One pair with 60 g/t in it can outweigh a hundred ordinary ones. So people change the numbers first, find the pattern, and change back.' },
+				{ explore: 'reshape', start: { as: 'raw' } },
+				{ list: ['<b>Logs:</b> simple, and good for reading ranges', '<b>Normal scores:</b> replace each grade by its place on a bell curve. Simulation needs it', '<b>Indicators:</b> 1 if it’s over some grade, and 0 if not. Outliers can’t shout any more', '<b>Pairwise relative:</b> divides each difference by the pair’s average. Not a transform of the grades, and a calm variogram'] },
+				{ text: 'The <b>ranges</b> carry over well. The <b>nugget</b> doesn’t: it usually looks smaller in logs than it really is. So take the ranges from the calm one, and set the nugget with care.' },
+				{ text: 'Be careful kriging logs and turning them back. The simple way gives something close to the median, and not the average, so it comes out <b>too low</b>. The proper correction’s touchy.' },
+			], check: { ask: 'You krige the logs of gold grades, and simply undo the log at the end. What’s the trouble?', choices: [['It gives too low an average', true, 'The average of logs isn’t the log of the average.'], ['It gives negative grades', false, 'Undoing a log never does.'], ['There isn’t one', false, 'With a long tail, it can be far too low.']] }, practice: ['transform'], tool: 'probability' },
 		] },
 		{ title: 'Block modelling', lessons: [
-			{ id: 'blocks', title: 'Cutting it into blocks', about: 'How big should they be?', parts: [
+			{ id: 'blocks', title: 'Block size', about: 'How small is too small?', parts: [
 				{ text: 'Now fill the shape with boxes. Each gets a grade, a density, a rock type and a class. That’s a <b>block model</b>.' },
 				{ list: ['<b>Too small:</b> neighbours get nearly the same grade, and it looks far more detailed than it is', '<b>Too big:</b> ore and waste end up in one box', 'A common start is <b>a third to a half of the hole spacing</b>, and the height of a bench'] },
 				{ text: 'With holes 50 m apart, 15 to 25 m blocks are honest. 5 m ones are decoration.' },
-				{ text: 'Thin ore needs help at the edges. <b>Sub-blocks</b> split the boxes there, so the tonnes follow the shape, while the grade still comes from the big box.' },
+				{ text: 'Thin ore needs help at the edges. <b>Sub-blocks</b> split the boxes there, and the next lesson shows how.' },
 				{ text: 'Check the first thing you can: does the <b>volume of the blocks</b> match the volume of the shape? Within a percent or so is right.' },
 			], check: { ask: 'Your boss asks for 2 m blocks from holes 60 m apart, “for accuracy”. What do you say?', choices: [['It’ll look accurate, and won’t be', true, 'You can’t learn anything new by slicing thinner.'], ['Good idea', false, 'It’s a common one, and a bad one.'], ['The computer can’t do it', false, 'It can. That’s why people do.']] }, practice: ['blocks'] },
-			{ id: 'simple', title: 'Simple ways to fill them', about: 'Nearest sample, and inverse distance', parts: [
+			{ id: 'subblocks', title: 'Sub-blocks', about: 'Small boxes at the edges, and only there', parts: [
+				{ text: 'Square blocks can’t follow a slanted vein. <b>Sub-blocks</b> split the ones at the edge, so the tonnes fit the shape.' },
+				{ explore: 'corners', start: { cell: '20' } },
+				{ heading: 'Three ways to do it' },
+				{ list: ['<b>Sub-blocks:</b> edge blocks are split into small ones, down to a limit', '<b>Percent:</b> keep the big block, and write what share of it is ore. Simple, and it loses where in the block the ore is', '<b>Turned model:</b> line the whole model up with the ore, so there’s less to split'] },
+				{ text: 'The <b>grade still comes from the parent block</b>, and each sub-block inside it gets the same one. Kriging every little box by itself would be 1 m detail from 50 m holes.' },
+				{ text: 'For mining, they’ll often <b>regularize</b> it: back to one block size, with ore and waste mixed as a shovel would. Grade drops, and it’s closer to what they’ll get.' },
+			], check: { ask: 'Parent blocks are 20 m, and sub-blocks 2 m. Where should a sub-block’s grade come from?', choices: [['Its 20 m parent', true, 'The small size is only for the shape.'], ['Its own kriging', false, 'You’d get a false picture of detail.'], ['The nearest sample', false, 'That’s polygons, in tiny pieces.']] }, practice: ['subblocks'] },
+			{ id: 'simple', title: 'Nearest neighbour and inverse distance', about: 'The simple ways to fill blocks', parts: [
 				{ text: '<b>Polygons:</b> each block takes the grade of the <b>nearest</b> sample. It’s crude, but it keeps every high and low, so it’s a handy check.' },
 				{ text: '<b>Inverse distance:</b> average the nearby ones, and let near ones count for more. With “squared”, a sample twice as far away counts a quarter as much.' },
 				{ explore: 'fill', start: { way: 'polygon', gap: '50', cut: 0.8 } },
@@ -164,31 +360,90 @@ const Lessons = (function () {
 				{ list: ['<b>Crowded samples share</b> their weight', 'A near sample <b>screens</b> the one behind it', 'It gives a <b>kriging variance</b>: how unsure it is, going by the layout'] },
 				{ text: 'What it can’t do is tell you if you’re wrong about the geology. And that variance <b>never looks at the grades</b>. A block between two holes at 1 and 1 gets the same as one between 0 and 90.' },
 				{ heading: 'Names you’ll meet' },
-				{ list: ['<b>Ordinary:</b> the usual. It works out the local average as it goes', '<b>Simple:</b> you tell it the average', '<b>Indicator:</b> for wild grades, one cut-off at a time', '<b>Co-kriging:</b> lets a well-sampled metal help a poorly sampled one'] },
+				{ list: ['<b>Ordinary:</b> the usual. It works out the local average as it goes. The next lesson does one by hand', '<b>Simple:</b> you tell it the average', '<b>Indicator:</b> for wild grades, one cut-off at a time', '<b>Co-kriging:</b> lets a well-sampled metal help a poorly sampled one'] },
 			], check: { ask: 'Move no holes, but double every assay. What happens to kriging’s weights?', choices: [['Nothing', true, 'They depend on the layout and the variogram.'], ['They double', false, 'They always add up to 1.'], ['High ones get more', false, 'It doesn’t look at the grades.']] }, practice: ['krige'], tool: 'krige' },
-			{ id: 'search', title: 'Which samples to use', about: 'The settings nobody mentions', parts: [
+			{ id: 'handkrige', title: 'Kriging by hand', about: 'Two samples, one block, and a pencil', parts: [
+				{ text: 'With two samples, kriging’s small enough to do on paper. Do it once, and it’ll never be a mystery again.' },
+				{ text: 'You need three readings off the variogram: sample A to the block, sample B to the block, and <b>A to B</b>. That third one is what makes it kriging.' },
+				{ text: 'Weight of A = (<b>A to B</b> + <b>B to block</b> − <b>A to block</b>) ÷ (2 × A to B). B gets the rest.' },
+				{ explore: 'byhand', start: { near: 10, nugget: 0 } },
+				{ text: 'A is at 1 g/t, B is at 5 g/t, and they’re on opposite sides of the block. Move A closer, and watch its weight grow. Then raise the nugget, and watch both go back to a half.' },
+				{ heading: 'With more samples' },
+				{ text: 'It’s the same idea, with a grid of readings between <b>every pair</b> of samples. The computer solves for all the weights at once. They always add up to 1, and that rule is what makes it <b>ordinary</b> kriging.' },
+			], check: { ask: 'Both samples are the same distance from the block. What does ordinary kriging give each?', choices: [['A half', true, 'Put equal numbers in the formula, and the top is just A to B.'], ['More to the richer one', false, 'It never looks at the grades.'], ['It depends on the nugget', false, 'The nugget’s the same for both, so it cancels.']] }, practice: ['handkrige'], tool: 'krige' },
+			{ id: 'search', title: 'Search neighbourhoods', about: 'Which samples to use, and how far to look', parts: [
 				{ text: 'For each block, you decide how far to look, and how many samples to take. These dull settings can matter <b>more than the method</b>.' },
 				{ list: ['<b>How far:</b> about the range, stretched the same way', '<b>At least how many:</b> so no block hangs on one sample', '<b>At most how many:</b> 12 to 24 is common. More gives a smoother model', '<b>No more than a few from one hole,</b> so that at least two or three holes have a say', '<b>Passes:</b> a tight search first, then a wider one for blocks still empty'] },
 				{ text: 'Blocks filled only on the last, widest pass are guesses. That’s a good hint for their class.' },
-				{ text: 'How do you choose? Try some, and <b>check each against the samples</b>. The next two lessons show how.' },
+				{ text: 'How do you choose? Try some, and <b>check each against the samples</b>. The next lesson has two numbers that help.' },
 			], check: { ask: 'You go from 8 samples at most to 40. What happens to the model?', choices: [['It gets smoother', true, 'Each block becomes an average of a big area.'], ['It gets sharper', false, 'More averaging means less sharp.'], ['It gets richer', false, 'The average should hardly move.']] }, practice: ['search'], tool: 'krige' },
-			{ id: 'smooth', title: 'The model’s too smooth', about: 'It always is. Does it matter?', parts: [
+			{ id: 'neighbour', title: 'Kriging neighbourhood analysis', about: 'How many samples is enough?', parts: [
+				{ text: 'Instead of guessing the search settings, you can test them. Take a few typical blocks, change one setting at a time, and watch two numbers.' },
+				{ list: ['<b>Slope of regression:</b> if blocks are estimated at 3 g/t, will they average 3? A slope of 1 says yes. At 0.6, rich-looking blocks will disappoint', '<b>Kriging efficiency:</b> how much better this is than just using the average. Near 100% is good. Below zero, you’d have been better off with the average'] },
+				{ explore: 'enough', start: { many: '4', nugget: '0.5' } },
+				{ text: 'The line climbs and then flattens. Pick a number of samples <b>near where it flattens</b>. Also look at the weights: lots of negative ones means you’ve gone too far.' },
+				{ heading: 'Don’t lean on it too hard' },
+				{ text: 'Both numbers come <b>only from the layout and the variogram</b>. Neither has seen a grade, or your geology. Some well-known practitioners argue that slope is badly overused, for picking block sizes and even for resource classes.' },
+				{ text: 'And there’s a trade. More samples give a slope near 1 and a <b>smoother</b> model. If you care about tonnes above a cut-off, that can hurt. So check the result with a swath plot and a grade–tonnage curve.' },
+			], check: { ask: 'The slope of regression is 0.55. What does it warn of?', choices: [['Blocks that look rich will, on average, be poorer', true, 'That’s conditional bias. Use more samples, or bigger blocks.'], ['The grade’s 45% too high everywhere', false, 'The average can be perfect. It’s the highs and lows that are off.'], ['The variogram’s wrong', false, 'It can’t tell you that. It takes the variogram as given.']] }, practice: ['neighbour'], tool: 'krige' },
+			{ id: 'localdirections', title: 'Locally varying directions', about: 'When one egg doesn’t fit', parts: [
+				{ text: 'The search is a flattened egg that lies along the ore. In a fold, or a vein that waves, <b>no single direction’s right</b>.' },
+				{ explore: 'turning', start: { way: 'one' } },
+				{ list: ['<b>Split it</b> into straight pieces, each with its own direction. Simple, and it leaves seams', '<b>Dynamic anisotropy:</b> each block takes its direction from the nearest piece of a surface', '<b>Unfolding:</b> flatten the layer by sums, estimate it as a flat sheet, and fold it back'] },
+				{ text: 'The directions come from your <b>geological model</b>, usually the hanging wall and footwall. So a lumpy wireframe gives eggs that point everywhere. Smooth a copy of it for this.' },
+				{ text: 'To check, draw the eggs on a section, over the ore. It takes a minute, and most mistakes are plain to see.' },
+			], check: { ask: 'Where do the directions for dynamic anisotropy usually come from?', choices: [['The model’s surfaces', true, 'So the surfaces have to be good, and not too lumpy.'], ['The assays', false, 'They’re too noisy to give a direction at every block.'], ['The drill holes’ direction', false, 'Holes cross the ore. They don’t run along it.']] }, practice: ['localdirections'] },
+			{ id: 'indicator', title: 'Indicator kriging', about: 'Estimate the odds, and then the grade', parts: [
+				{ text: 'When grades are wild, a weighted average can be one rich sample in disguise. Indicator kriging asks a calmer question: <b>what’s the chance this spot is over 1 g/t?</b>' },
+				{ explore: 'chances', start: { cut: '1' } },
+				{ text: 'With several cut-offs, it’s <b>multiple indicator kriging</b> (MIK). Each cut-off gets its own variogram, because rich rock usually carries on for a shorter distance than poor rock.' },
+				{ heading: 'Good for' },
+				{ list: ['Mixed rock that you can’t split into domains', 'Gold with a CV over 2', 'The <b>chance of a rock type</b>, and not only a grade'] },
+				{ heading: 'Watch for' },
+				{ list: ['<b>Crossed odds:</b> a higher chance of being over 2 than over 1. It can’t be, so it gets patched', 'The <b>top class:</b> what average do you give everything over the last cut-off? It holds a lot of the metal, and it’s your choice', 'It needs plenty of samples'] },
+			], check: { ask: 'A block has a 60% chance of being over 1 g/t, and a 20% chance of being over 3. What’s the chance it’s between them?', choices: [['40%', true, '60 less 20.'], ['80%', false, 'Don’t add them. Everything over 3 is also over 1.'], ['12%', false, 'You multiplied. They aren’t separate events.']] }, practice: ['indicator'] },
+			{ id: 'several', title: 'More than one metal', about: 'Keeping copper, zinc and sulphur in step', parts: [
+				{ text: 'Estimate each metal by itself, and the results can quarrel: a block with more copper than its sulphur could hold, or oxides that add up to 104%.' },
+				{ explore: 'set_several', start: { which: 'Each one alone' } },
+				{ list: ['Plot them against each other first. <b>Which ones move together?</b>', 'Plot them again in the <b>blocks</b>. Does the same pattern show?', 'Keep the <b>same samples</b> for each metal in a block. That alone fixes most quarrels', 'Density belongs on this list. It’s one more thing that moves with sulphides'] },
+				{ text: 'And don’t krige an <b>equivalent grade</b>. Estimate each metal, and work out the equivalent at the end. Otherwise it’s out of date as soon as prices change.' },
+			], check: { ask: 'Copper was assayed in every hole, and molybdenum in one of three. They move together. What could help?', choices: [['Co-kriging, so copper guides the molybdenum', true, 'This is just where it pays off.'], ['Leaving molybdenum out', false, 'It may be a good part of the value.'], ['Filling the gaps with zero', false, 'It wasn’t assayed. That isn’t the same as absent.']] }, practice: ['several'], tool: 'krige' },
+		] },
+		{ title: 'Validation and uncertainty', lessons: [
+			{ id: 'smooth', title: 'Smoothing and change of support', about: 'Every model’s too smooth. Does it matter?', parts: [
 				{ text: 'Here’s something you can’t do with a real deposit: look at the truth.' },
 				{ explore: 'real', start: { gap: '50', see: 'guess' } },
 				{ text: 'Averages can’t be as extreme as what they’re made from. So estimated blocks crowd toward the middle. <b>Above a cut-off, that gives you the wrong tonnes and grade</b>, even when the average is perfect.' },
 				{ heading: 'Real blocks are smooth, too' },
 				{ text: 'But a real 10 m block <b>also</b> varies less than a core sample. So the goal isn’t to be as rough as the samples. It’s to be as rough as real blocks.' },
 				{ explore: 'support', start: { size: 10, nugget: 0.2 } },
-				{ text: 'How a grade varies depends on the size of what you’re measuring. It’s called <b>support</b>, and working out the difference is <b>change of support</b>. If smoothing’s a big worry, people use uniform conditioning, or <b>simulation</b>: many rough versions, each as likely as the next.' },
+				{ text: 'How a grade varies depends on the size of what you’re measuring. It’s called <b>support</b>, and working out the difference is <b>change of support</b>. If smoothing’s a big worry, people use uniform conditioning, or <b>simulation</b>, which has its own lesson: many rough versions, each as likely as the next.' },
 			], check: { ask: 'Which is closest to the real average grade of a deposit: rough or smooth estimates?', choices: [['Both are about the same', true, 'Smoothing changes the spread, not the average. The trouble starts at a cut-off.'], ['Rough', false, 'It varies more, around the same middle.'], ['Smooth', false, 'It varies less, around the same middle.']] }, practice: ['smooth'], tool: 'curve' },
-			{ id: 'check', title: 'Does it match?', about: 'Six checks before you believe it', parts: [
+			{ id: 'simulate', title: 'Conditional simulation', about: 'Twenty answers instead of one', parts: [
+				{ text: 'Kriging gives the best single guess for each block, and a picture that’s <b>too smooth</b>. Simulation gives up on a best guess. It makes many versions, each <b>as rough as real rock</b>, and each passing through every sample.' },
+				{ explore: 'many', start: { one: 'krige' } },
+				{ heading: 'What it’s for' },
+				{ list: ['<b>How sure?</b> Mine all 20 on paper. If a year’s ounces run from 90 to 115, that’s your range', '<b>Changing block size</b> properly, by averaging small points into big blocks', '<b>Ore and waste:</b> what will you lose by mixing them up?', '<b>Drill spacing:</b> pretend to drill it at 25 and 50 m, and compare'] },
+				{ heading: 'What it isn’t' },
+				{ text: 'No version is “the” deposit. Don’t pick the prettiest. And all of them share your <b>one geological model</b>, so the range is too narrow unless you also vary the shapes.' },
+				{ text: 'The average of many versions comes back to the kriged answer. So simulation doesn’t find more metal. It tells you <b>how it might be spread out</b>.' },
+			], check: { ask: 'In 20 versions, a year’s production is over 100,000 ounces in 15 of them. What can you say?', choices: [['About a 75% chance, if the geology’s right', true, '15 out of 20, and the shapes were the same in all of them.'], ['It’ll be over 100,000', false, 'A quarter of the versions say no.'], ['Nothing, they’re made up', false, 'Each one honours the samples and the variogram.']] }, practice: ['simulate'], tool: 'spacing' },
+			{ id: 'cross', title: 'Cross-validation', about: 'Hide a sample, and see if you’d have guessed it', parts: [
+				{ text: 'You can’t check a block against the truth. But you can <b>hide a sample</b>, estimate its spot from the others, and compare. Do that for every sample.' },
+				{ explore: 'hide', start: { way: 'krige', what: 'one' } },
+				{ heading: 'What to read' },
+				{ list: ['<b>Average error:</b> should be near zero', '<b>Typical error:</b> smaller is better. Use it to compare two settings', '<b>The slope:</b> do high guesses turn out high?', '<b>A map of the misses:</b> if they’re all too low in one corner, that corner’s a different domain'] },
+				{ heading: 'Its blind spots' },
+				{ text: 'Hide one sample, and its neighbour up the same hole gives it away. <b>Hide the whole hole.</b> And it tests points, where you’ll be estimating blocks. So use it to throw out bad settings, and not to prove good ones.' },
+			], check: { ask: 'One setting gives a typical error of 0.62 g/t, and another 0.61. What do you do?', choices: [['Treat them as equal, and choose on other grounds', true, 'A gap that small means nothing.'], ['Use the 0.61 one. It’s better', false, 'Move one hole, and they’d swap.'], ['Average the two', false, 'There’s nothing to gain from it.']] }, practice: ['cross'], tool: 'cross' },
+			{ id: 'check', title: 'Model validation', about: 'Six checks before you believe it', parts: [
 				{ explore: 'checks', start: { check: 'look' } },
 				{ text: 'The swath plot is the one you’ll see in every report. Slice the deposit, and compare.' },
 				{ explore: 'swath', start: { model: 'good' } },
 				{ text: 'None of these can prove a model right. They only catch it being wrong. If one fails, go back. <b>Don’t adjust the answer until it passes</b> without knowing why it failed.' },
-			], check: { ask: 'With no cut-off, a model is 2% below the declustered average. What do you do?', choices: [['Carry on to the next check', true, 'That’s close. A few percent either way is normal.'], ['Raise every block by 2%', false, 'Never “fix” it like that.'], ['Start again', false, 'It’s fine.']] }, practice: ['valid'] },
+			], check: { ask: 'With no cut-off, a model is 2% below the declustered average. What do you do?', choices: [['Carry on to the next check', true, 'That’s close. A few percent either way is normal.'], ['Raise every block by 2%', false, 'Never “fix” it like that.'], ['Start again', false, 'It’s fine.']] }, practice: ['valid'], tool: 'swath' },
 		] },
-		{ title: 'Cut-off and classification', lessons: [
+		{ title: 'Cut-off and mining shapes', lessons: [
 			{ id: 'cutoff', title: 'The cut-off grade', about: 'Where rock turns into ore', parts: [
 				{ text: 'The cut-off is where a tonne <b>just pays for itself</b>.' },
 				{ text: '<b>Cut-off = cost of a tonne ÷ what one gram (or 1%) brings the mine.</b>' },
@@ -198,7 +453,7 @@ const Lessons = (function () {
 				{ text: 'Take off what the smelter or refiner keeps, and any <b>royalty</b>. Weathered and fresh rock often have different recoveries, so they get different cut-offs.' },
 				{ text: 'Price should be a <b>long-term</b> one, not today’s. Say what you used. It’s the biggest lever in the whole thing.' },
 			], check: { ask: 'The gold price doubles, and nothing else changes. What happens to the cut-off?', choices: [['It halves', true, 'Each gram pays for twice as much.'], ['It doubles', false, 'Dearer gold lets poorer rock in.'], ['Nothing', false, 'It comes straight from the price.']] }, practice: ['cutoff'], tool: 'cutoff' },
-			{ id: 'prospects', title: 'Could you really mine it?', about: 'Pit shells, stopes and reasonable prospects', parts: [
+			{ id: 'prospects', title: 'Reasonable prospects', about: 'Pit shells, stopes, and could you really mine it?', parts: [
 				{ text: 'Being above the cut-off isn’t enough. A rich block 500 m down with nothing around it will stay there forever. To be a resource, rock needs <b>reasonable prospects</b> of being mined.' },
 				{ explore: 'pit', start: { price: 2500 } },
 				{ list: ['<b>Open pit:</b> software finds the pit that makes the most money. What’s inside counts', '<b>Underground:</b> it finds <b>stope shapes</b>, rooms big enough to mine. Poor rock inside a room comes along, and has to be counted'] },
@@ -206,14 +461,31 @@ const Lessons = (function () {
 				{ text: 'Reports show the resource at several cut-offs. Often they’re all taken from <b>one pit</b>. But a lower cut-off means a higher price, and so a different pit. In a CIM Journal study from 2026, doing it the lazy way <b>more than doubled</b> the gold in an open pit, and added up to 35% underground.' },
 				{ text: 'Then think past the rock. A town on top, a lake, a park, or a mineral nobody can process: any of those can be enough to say no.' },
 			], check: { ask: 'What does a pit shell do to a resource?', choices: [['Leaves out ore that wouldn’t pay to dig down to', true, 'So the number gets smaller, and more honest.'], ['Adds the waste to it', false, 'Waste’s counted apart, as the strip ratio.'], ['Makes it a reserve', false, 'That takes a study, and all the other factors.']] }, practice: ['prospects'], tool: 'cutoff' },
-			{ id: 'curve', title: 'Grade and tonnage', about: 'One curve that shows how fragile it is', parts: [
+			{ id: 'stopes', title: 'Stope shapes', about: 'Underground, you mine rooms and not blocks', parts: [
+				{ text: 'For an open pit, a shell shows what could be mined. Underground, it’s done with <b>stope shapes</b>: rooms of a size you could really dig, each mined whole or not at all.' },
+				{ explore: 'rooms', start: { size: '20', cut: 1 } },
+				{ heading: 'What goes in' },
+				{ list: ['<b>Least width,</b> and the height between levels', 'How <b>steep</b> the walls can be, and how long a room can stand open', 'A skin of wall rock that will fall in (<b>dilution</b>)', 'The <b>cut-off</b>, with mining costs in it', 'Pillars that have to stay'] },
+				{ text: 'A room can be over the cut-off with <b>poor rock inside it</b>. That rock counts. In CIM’s guidelines, a resource inside stopes includes everything in them, because all of it gets mined.' },
+				{ text: 'Then look at where they are. Three rooms 200 m from the rest might each pay, and never pay for the <b>tunnel</b> to reach them.' },
+			], check: { ask: 'A stope averages 4 g/t, over a cut-off of 3. A third of it is 1 g/t rock. What do you report?', choices: [['The whole stope at 4 g/t', true, 'The poor third comes out with the rest.'], ['Only the good two-thirds', false, 'Nobody can leave the middle of a room behind.'], ['None of it', false, 'On average, it pays.']] }, practice: ['stopes'], tool: 'cutoff' },
+			{ id: 'depletion', title: 'Depletion and old workings', about: 'Take out what’s gone, and what’s out of reach', parts: [
+				{ text: 'At a mine, the resource shrinks every day. And at an old mine, somebody took the best of it before you were born.' },
+				{ explore: 'gone', start: { mined: 20, stuck: 15 } },
+				{ heading: 'Old workings' },
+				{ list: ['<b>Plans are often incomplete.</b> The last month before closing was seldom drawn', 'Check them with holes that hit <b>voids</b>, and with a laser scan where you can get in', 'Put a <b>buffer</b> around them, several metres or more, for what isn’t on the plan', 'Compare the <b>tonnes milled</b>, from old records, with the volume of the workings. If more was milled, some’s missing from the plans', 'Is the hole empty, filled with waste, or caved?'] },
+				{ text: 'What’s left beside an old stope may be <b>good grade that can’t be mined safely</b>. If nobody has a way to get it, it has no reasonable prospects, and it comes out of the resource. The word for that is <b>sterilized</b>.' },
+			], check: { ask: 'Old plans show 300,000 m³ of stopes in rock at 2.8 t/m³. Mill records say 1.1 million tonnes. What do you think?', choices: [['Some workings aren’t on the plans', true, '300,000 × 2.8 is 840,000. About 260,000 tonnes came from somewhere.'], ['The density’s too high', false, 'It would have to be 3.7. Check, but look for missing stopes first.'], ['It balances', false, 'Multiply it out.']] }, practice: ['depletion'], tool: 'size' },
+			{ id: 'curve', title: 'Grade–tonnage curves', about: 'One curve that shows how fragile it is', parts: [
 				{ text: 'Every deposit is many deposits, one for each cut-off. Move it, and watch.' },
 				{ explore: 'curve', start: { cut: 0.5, cv: 1.2 } },
 				{ list: ['Cut-off <b>up:</b> tonnes down, grade up, metal down', 'Cut-off <b>down:</b> tonnes up, grade down, metal up'] },
 				{ text: 'Look at how <b>steep</b> it is around your cut-off. If a small rise wipes out half the tonnes, a small drop in price will, too.' },
 				{ text: 'It’s also a check on any table you’re shown. Metal can <b>never</b> go up as the cut-off goes up.' },
 			], check: { ask: 'A table shows 900,000 ounces above 0.5 g/t, and 950,000 above 0.8. What do you think?', choices: [['Something’s wrong', true, 'You can’t get more gold by leaving rock out.'], ['The deposit’s high grade', false, 'It still can’t happen.'], ['That’s normal', false, 'Grade goes up. Metal can’t.']] }, practice: ['curve'], tool: 'curve' },
-			{ id: 'confidence', title: 'Putting it in classes', about: 'The step with the most judgement', parts: [
+		] },
+		{ title: 'Classification and reporting', lessons: [
+			{ id: 'confidence', title: 'Resource classification', about: 'The step with the most judgement', parts: [
 				{ explore: 'sure', start: { gap: '50', rule: 'blocks' } },
 				{ text: 'Computers like to do it block by block. You get <b>spotted dog</b>. Use the numbers as a guide, then draw solid zones by hand.' },
 				{ heading: 'What to weigh' },
@@ -222,7 +494,15 @@ const Lessons = (function () {
 				{ heading: 'A yardstick' },
 				{ text: 'Many people use this one: nine times out of ten, the estimate should be within <b>15% for a quarter-year of mining</b> to be measured, and within <b>15% for a full year</b> to be indicated. It isn’t in any rule. The Drill spacing tool tries it for you.' },
 			], check: { ask: 'Holes are close together, but nobody’s measured density. Can it be measured?', choices: [['No', true, 'Tonnes have to be known within close limits as well.'], ['Yes. Spacing’s what counts', false, 'It’s one thing of five.'], ['Yes, if you assume 2.7', false, 'An assumption isn’t a measurement.']] }, practice: ['sure'], tool: 'spacing' },
-			{ id: 'report', title: 'Saying it', about: 'A table, its footnotes, and what to admit', parts: [
+			{ id: 'spacingstudy', title: 'Drill spacing studies', about: 'How close is close enough?', parts: [
+				{ text: 'The dearest question in the business: 50 m holes, or 25? Halving the spacing takes <b>four times as many</b>. A spacing study works out what you’d get for it.' },
+				{ explore: 'study', start: { cv: 0.8, range: 120 } },
+				{ heading: 'Ways to do one' },
+				{ list: ['<b>Kriging variance</b> of a month’s, quarter’s or year’s mining, on pretend grids. Quick. It’s what this one does', '<b>Simulation:</b> make a fine version, drill it at each spacing, and estimate it each time', '<b>Test area:</b> drill one patch really tightly, and then hide holes. The best of the three, and the dearest'] },
+				{ text: 'All of them assume the <b>shape is known</b>. In a vein that splits and wanders, you’ll need closer holes than any of these say, just to follow it.' },
+				{ text: 'And match the yardstick to the mine. 15% on a quarter means something at 20,000 tonnes a day. At 300 tonnes a day, a quarter’s mining is a very small piece of rock. The <a href="/guides/drill-planning/">Drill Planning Guide</a> covers what each grid costs.' },
+			], check: { ask: 'You go from holes every 60 m to every 30 m, on a square grid. How many more holes?', choices: [['Four times as many', true, 'Twice as many each way.'], ['Twice as many', false, 'That’s in one direction only.'], ['Half as many', false, 'Closer means more.']] }, practice: ['spacingstudy'], tool: 'spacing' },
+			{ id: 'report', title: 'Resource statements', about: 'A table, its footnotes, and what to admit', parts: [
 				{ text: 'The table’s short: category, tonnes, grade, metal. <b>The footnotes are where the truth is.</b>' },
 				{ list: ['The <b>date</b> it’s good to, and who signed', '<b>Cut-off</b>, with the price, recovery and costs behind it', 'The <b>pit or stopes</b> that hold it in', 'Caps, density, and the method, in a line', 'If resources <b>include</b> reserves or not', 'That resources that aren’t reserves <b>haven’t been shown to be worth mining</b>'] },
 				{ heading: 'Round it' },
@@ -230,8 +510,6 @@ const Lessons = (function () {
 				{ heading: 'Say what could go wrong' },
 				{ text: 'For <b>this</b> project. “Prices may fall” is true of every mine on earth. “A third of the tonnes rest on two holes” is worth reading. When Canada’s regulators looked at 86 reports in 2020, <b>over 40%</b> didn’t do this well.' },
 			], check: { ask: 'Which is the best way to state an inferred resource?', choices: [['8 million tonnes at 1.2 g/t, for about 300,000 ounces', true, 'It’s as exact as you can be.'], ['8,214,530 tonnes at 1.183 g/t', false, 'Nobody knows that.'], ['A big, exciting deposit', false, 'It needs numbers, and it needs less excitement.']] }, practice: ['report'], tool: 'size' },
-		] },
-		{ title: 'Reconciliation and review', lessons: [
 			{ id: 'reserve', title: 'From resource to reserve', about: 'Eight more questions, and some mud', parts: [
 				{ text: 'To become a reserve, a resource has to get past the <b>modifying factors</b>.' },
 				{ explore: 'factors', start: { one: '0' } },
@@ -240,30 +518,137 @@ const Lessons = (function () {
 				{ explore: 'waste', start: { extra: 20, lost: 5 } },
 				{ text: 'So reserves often have <b>less grade</b> than the resource they came from, and that’s a sign of honest work.' },
 			], check: { ask: 'A vein’s 1 m thick at 10 g/t. The narrowest stope is 1.5 m, and the walls are barren. What reaches the mill?', choices: [['6.7 g/t', true, '10 ÷ 1.5.'], ['10 g/t', false, 'The walls come, too.'], ['5 g/t', false, 'That would be a 2 m stope.']] }, practice: ['dilute'], tool: 'match' },
-			{ id: 'match', title: 'What the mill says', about: 'The only real test', parts: [
+		] },
+		{ title: 'Reconciliation and review', lessons: [
+			{ id: 'match', title: 'Reconciliation', about: 'What the mill says: the only real test', parts: [
 				{ text: 'Once there’s a mine, you find out. <b>Reconciliation</b> sets the model beside what was dug and milled: tonnes, grade and metal.' },
 				{ list: ['<b>More tonnes, less grade, same metal:</b> extra waste’s coming along', '<b>Fewer tonnes, more grade, same metal:</b> the model’s too smooth', '<b>Less grade, less metal:</b> high grades weren’t capped enough, or shapes are too generous', '<b>Fewer tonnes, same grade:</b> density, or the shape’s too big'] },
 				{ text: 'Look at <b>months and quarters</b>, not days. Stockpiles, scales that drift, and samples taken at the mill all have errors of their own.' },
 				{ text: 'Then use it. A model that’s been checked against two years of mining is worth more than any amount of clever sums.' },
 			], check: { ask: 'The mill gets 110% of the tonnes at 91% of the grade. What about the metal?', choices: [['It’s about right', true, '1.10 × 0.91 = 1.00.'], ['It’s 9% short', false, 'Only the grade is.'], ['It’s 10% over', false, 'Only the tonnes are.']] }, practice: ['match'], tool: 'match' },
-			{ id: 'other', title: 'It’s not all gold', about: 'Veins, uranium, potash and brine', parts: [
-				{ list: ['<b>Narrow veins:</b> estimate <b>grade × thickness</b>, and thickness, on a flat sheet. Divide at the end. A minimum mining width goes on first', '<b>Uranium:</b> in the Athabasca Basin, grades run from nothing to tens of percent, and rich ore’s much heavier. Weight by <b>density as well as length</b>. Probes in the hole give an equivalent grade (eU₃O₈), checked against core', '<b>Potash:</b> beds run for hundreds of kilometres, with hardly any nugget. What matters is thickness, clay, carnallite, and <b>where the salt has collapsed</b>. Seismic finds that. Holes are few, as each one could let water in', '<b>Porphyry copper:</b> huge and even. The work is in rock types and in what can be recovered', '<b>Diamonds:</b> stones per tonne, their size, and their price. It takes bulk samples of hundreds of tonnes', '<b>Lithium brine:</b> it’s a liquid. You need how much will <b>drain out</b>, and it moves when someone pumps'] },
-				{ text: 'With two metals or more, people use an <b>equivalent grade</b>. Check that recoveries are in it, and not only prices. The <a href="/guides/commodity/">Commodity Guide</a> has a tool for that.' },
-				{ text: 'The <a href="/guides/deposit/">Deposit Guide</a> has how each kind forms, which is where its shape comes from.' },
-			], check: { ask: 'A potash hole hits perfect ore. The next hole’s 2 km away. Is that too far?', choices: [['Not always, with seismic between them', true, 'The beds are very even. What you’re watching for is collapses.'], ['Yes, it should be 25 m', false, 'That’s for wild grades. Here, it would wreck the mine.'], ['Yes, for any mineral', false, 'It depends how far the rock stays the same.']] }, practice: ['kinds'] },
-			{ id: 'read', title: 'Judging someone else’s', about: 'Ten questions to ask of any report', parts: [
+			{ id: 'threefactors', title: 'The three factors', about: 'F1, F2 and F3: where did the ounces go?', parts: [
+				{ text: 'When the mill falls short, whose fault is it? Mines compare <b>three</b> numbers, so they can tell a bad model from bad digging.' },
+				{ explore: 'three', start: { where: 'model' } },
+				{ list: ['<b>F1</b> = grade control ÷ long-term model. Tests the <b>resource</b>', '<b>F2</b> = mill ÷ grade control. Tests the <b>mining</b>', '<b>F3</b> = F1 × F2. The <b>whole chain</b>, and what investors should ask for'] },
+				{ text: 'Do it for <b>tonnes, grade and metal</b> apart. Tonnes up 10% and grade down 10% can look like nothing’s wrong, if you only watch metal.' },
+				{ text: 'One bad month means little. Plot them as a <b>running 12 months</b>, with lines at 0.9 and 1.1. Three quarters in a row outside the lines, and it’s time to look at the model.' },
+				{ text: 'These names are common, and they aren’t law. Some mines put stockpiles in F2, and some don’t. <b>Ask for the definitions.</b>' },
+			], check: { ask: 'F1 is 1.02 and F2 is 0.88. Where’s the trouble?', choices: [['In the mining', true, 'The model held up. The ore was lost or diluted after that.'], ['In the resource model', false, 'F1 tests that, and it’s fine.'], ['Nowhere', false, 'F3 is 0.90. A tenth of the metal’s gone missing.']] }, practice: ['threefactors'], tool: 'match' },
+			{ id: 'change', title: 'Comparing two estimates', about: 'What changed: the rock, or the rules?', parts: [
+				{ text: 'The resource went up by a million ounces. Good news? It depends where they came from. So break it into steps.' },
+				{ explore: 'bridge', start: { tonnes: 40, grade: -20 } },
+				{ heading: 'A waterfall chart' },
+				{ text: 'Companies show this as a row of steps, from the old number to the new one. Change <b>one thing at a time</b>, and write down what each does:' },
+				{ list: ['<b>Mining:</b> what’s been taken out', '<b>New drilling</b>', '<b>New shapes</b> on the same holes', '<b>New caps, density or method</b>', '<b>Price, cost and recovery:</b> a different cut-off, and a different pit'] },
+				{ text: 'The first three are about the rock. The last one isn’t. <b>A rise that’s all from price</b> can go away the same way it came.' },
+				{ text: 'Watch for things moving between <b>classes</b>, too. Inferred can fall because it was upgraded, which is good, or because it was wrong, which isn’t.' },
+			], check: { ask: 'Tonnes up 50%, grade down 25%, and no new drilling. What’s the best guess?', choices: [['A lower cut-off, from a higher price', true, 'It lets in more rock, and poorer rock.'], ['A discovery', false, 'With no new holes?'], ['A better lab', false, 'New assays could move the grade. They wouldn’t add half the tonnes.']] }, practice: ['change'], tool: 'change' },
+			{ id: 'read', title: 'Reviewing an estimate', about: 'What to ask of any report', parts: [
 				{ text: 'You don’t need software to test an estimate. You need the report, a calculator, and some nerve.' },
 				{ list: ['<b>Work out the metal</b> from the tonnes and grade. Does it match?', '<b>Work out the cut-off</b> from the price and costs. Does it match?', 'What share is <b>inferred</b>?', 'What price did they use, and what do <b>others</b> use?', 'How much metal did the <b>cap</b> take out?', 'What’s the hole spacing, and <b>what’s the range</b>?', 'Look at three sections. Would <b>you</b> have joined those holes?', 'What changed since the last estimate, and was it <b>rock or price</b>?'] },
 				{ text: 'In their 2020 look at 86 reports, Canada’s regulators found that most did the geology well. The weak spots were <b>cut-offs, pits and stopes, checking old data, and risks</b>. Twelve percent had to be filed again.' },
 				{ text: 'Being unsure isn’t bad. <b>Not saying so is.</b> For what the company does with the number, see the <a href="/guides/mining-finance/">Mining Finance Guide</a>.' },
 			], check: { ask: 'You find a report that openly says 30% of the ounces depend on one interpretation. How does that make you feel about it?', choices: [['Better. They looked, and they told you', true, 'Every estimate has a weak spot. Now you know where to drill.'], ['Worse. Avoid it', false, 'The others have weak spots, too. They just didn’t say.'], ['No different', false, 'It’s one of the most useful lines in there.']] }, practice: ['review'], tool: 'review' },
-			{ id: 'you', title: 'If you log the core', about: 'How to make someone’s model better', parts: [
+			{ id: 'you', title: 'Logging for the model', about: 'How to make someone’s model better', parts: [
 				{ text: 'You may never krige a block. But everything in the model comes from what you write down. The <a href="/guides/core-logging/">Drilling and Core Logging Guide</a> goes through all of it.' },
 				{ list: ['<b>Break samples at contacts.</b> Don’t mix vein and wall', '<b>Measure angles</b> of bedding, veins and contacts, over and over', 'Sample <b>past the ore</b> on both sides', '<b>Recovery and density</b>, every run, even in waste', 'Use <b>one name</b> for one rock, all season, all loggers', 'Say <b>why</b> the ore stops: a fault, a contact, or it just fades?', 'Photograph it, wet and dry'] },
 				{ heading: 'Going further' },
-				{ list: ['Sit with whoever builds the model. Ask them what’s missing from the logs', '<b>Free tools:</b> GeostatsPy and PyKrige in Python, and SGeMS. On the paid side, Leapfrog, Datamine, Vulcan, Surpac and Micromine are common', '<b>Isaaks and Srivastava’s</b> “An Introduction to Applied Geostatistics” is still the kindest book on it', 'CIM’s <b>best practice guidelines</b> are free, and easier to read than you’d think'] },
+				{ list: ['Sit with whoever builds the model. Ask them what’s missing from the logs', '<b>Free tools:</b> GeostatsPy, PyKrige and GemPy in Python, and SGeMS', '<b>Isaaks and Srivastava’s</b> “An Introduction to Applied Geostatistics” is still the kindest book on it', 'CIM’s <b>best practice guidelines</b> are free, and easier to read than you’d think'] },
 				{ text: 'Then try it: take one deposit’s public data, and estimate it by hand on graph paper. You’ll never read a resource table the same way.' },
 			], check: { ask: 'You’ve time to do only one more thing on this hole. Which helps the model most?', choices: [['Measure how the vein sits in the core', true, 'It says which way to join the holes. Nothing else can.'], ['Write a longer rock description', false, 'It’s good. It won’t change the shape.'], ['Guess the grade', false, 'The lab’s on it.']] }, practice: ['log'] },
+		] },
+		{ title: 'By deposit type', lessons: [
+			{ id: 'other', title: 'Estimation by deposit type', about: 'What changes, and what stays the same', parts: [
+				{ list: ['<b>Narrow veins:</b> estimate <b>grade × thickness</b>, and thickness, on a flat sheet. Divide at the end. A minimum mining width goes on first', '<b>Uranium:</b> in the Athabasca Basin, grades run from nothing to tens of percent, and rich ore’s much heavier. Weight by <b>density as well as length</b>. Probes in the hole give an equivalent grade (eU₃O₈), checked against core', '<b>Potash:</b> beds run for hundreds of kilometres, with hardly any nugget. What matters is thickness, clay, carnallite, and <b>where the salt has collapsed</b>. Seismic finds that. Holes are few, as each one could let water in', '<b>Porphyry copper:</b> huge and even. The work is in rock types and in what can be recovered', '<b>Diamonds:</b> stones per tonne, their size, and their price. It takes bulk samples of hundreds of tonnes', '<b>Lithium brine:</b> it’s a liquid. You need how much will <b>drain out</b>, and it moves when someone pumps'] },
+				{ text: 'The next few lessons take these one at a time. What never changes: know the shape, weigh the rock, and check against what’s been mined.' },
+				{ text: 'With two metals or more, people use an <b>equivalent grade</b>. Check that recoveries are in it, and not only prices. The <a href="/guides/commodity/">Commodity Guide</a> has a tool for that.' },
+				{ text: 'The <a href="/guides/deposit/">Deposit Guide</a> has how each kind forms, which is where its shape comes from.' },
+			], check: { ask: 'A potash hole hits perfect ore. The next hole’s 2 km away. Is that too far?', choices: [['Not always, with seismic between them', true, 'The beds are very even. What you’re watching for is collapses.'], ['Yes, it should be 25 m', false, 'That’s for wild grades. Here, it would wreck the mine.'], ['Yes, for any mineral', false, 'It depends how far the rock stays the same.']] }, practice: ['kinds'] },
+			{ id: 'narrow', title: 'Narrow veins', about: 'Thickness, grade, and the width of a miner', parts: [
+				{ text: 'In a thin vein, grade alone means nothing. 50 g/t over 10 cm is less gold than 5 g/t over 2 m. So work with <b>grade × thickness</b>, also called an accumulation, or gram-metres.' },
+				{ explore: 'narrow', start: { thick: 0.6, grade: 15, least: 1.5 } },
+				{ heading: 'Estimating one' },
+				{ list: ['Turn each hit into <b>true thickness</b>, and into grade × thickness', 'Lay them on a flat sheet: a <b>long section</b>', 'Estimate <b>both</b> numbers across the sheet', 'Divide to get grade. Never average the grades alone'] },
+				{ text: 'Then widen it to what can be mined, using the <b>real wall grade</b>, which is often not zero.' },
+				{ text: 'The vein’s often easy to follow, and the gold’s hard to predict. So tonnes may be good enough for indicated, and grade not. Many narrow vein mines only reach measured with samples from <b>tunnels in the vein</b>.' },
+			], check: { ask: 'One hit is 0.5 m at 20 g/t, and another 2 m at 4 g/t. What’s the average grade of the vein there?', choices: [['7.2 g/t', true, '(10 + 8) ÷ 2.5.'], ['12 g/t', false, 'You averaged the grades. The thick one holds more rock.'], ['18 g/t', false, 'That’s the gram-metres added up. Divide by the metres.']] }, practice: ['narrow'], tool: 'width' },
+			{ id: 'uranium', title: 'Unconformity uranium', about: 'Ore so rich that it weighs more', parts: [
+				{ text: 'In the Athabasca Basin, one metre can hold 50% U₃O₈, and the next metre half a percent. And the rich metre can weigh <b>twice as much</b>. That changes how you average.' },
+				{ explore: 'heavy', start: { grade: 40, density: 4 } },
+				{ heading: 'How it’s done' },
+				{ list: ['Composite, and estimate, <b>grade × density</b> and <b>density</b>. Divide one by the other for the block’s grade', 'Where density wasn’t measured, work it out from the <b>assays</b>, with a curve made from core that was', 'Give the very high grade its own <b>hard domain</b>. Cigar Lake and Arrow both do', 'Limit how far the richest samples reach'] },
+				{ heading: 'Grades from a probe' },
+				{ text: 'Clay-altered ore crumbles, and core gets lost. So a <b>gamma probe</b> down the hole gives equivalent grade, written eU₃O₈. It has to be checked against core from the same ore, and it goes wrong where uranium has moved away from the radium that gives the signal.' },
+				{ text: 'At Cigar Lake, holes under 10 m apart count as measured, and 10 to 35 m as indicated. Compare that with 50 or 100 m in a big copper deposit.' },
+			], check: { ask: 'Why not just average the U₃O₈ grades by length?', choices: [['Rich rock’s heavier, so it holds more tonnes than its length says', true, 'By length alone, you come out too low.'], ['Uranium decays too fast', false, 'It takes billions of years.'], ['The assays aren’t good enough', false, 'They’re fine. The weight’s what is missing.']] }, practice: ['uranium'], tool: 'uranium' },
+			{ id: 'vms', title: 'Massive sulphides', about: 'Lenses, several metals and heavy rock', parts: [
+				{ text: 'Volcanogenic massive sulphide comes as <b>lenses</b> with sharp edges, and often a fuzzy copper zone underneath. So it’s several estimates in one.' },
+				{ list: ['<b>Massive sulphide:</b> hard edges, heavy, zinc-rich toward the top', '<b>Stringer or stockwork zone:</b> copper, soft edges, lighter', 'Each <b>lens</b> on its own. Most camps have several, and many are folded'] },
+				{ heading: 'Density from sulphides' },
+				{ text: 'It runs from about 2.8 to 4.8 t/m³. Measure a lot of it, and make a <b>formula from iron, copper, zinc, lead and barium</b> for everything else. Barite’s heavy, and easy to forget.' },
+				{ heading: 'One number for several metals' },
+				{ explore: 'equal', start: { zinc: 6, back: 45 } },
+				{ text: 'An equivalent grade needs <b>prices, recoveries and what the smelter pays</b>. Better still is a <b>net smelter return</b>, in dollars a tonne, worked out for each block. A cut-off in dollars then works for every mix.' },
+			], check: { ask: 'A copper equivalent counts zinc by its price only. Zinc recovery’s 40%. What’s wrong?', choices: [['The equivalent’s too high', true, 'Over half the zinc never gets sold.'], ['The equivalent’s too low', false, 'It counts metal that goes to the tailings.'], ['Nothing. Recovery’s the mill’s business', false, 'The number is meant to say what the rock’s worth.']] }, practice: ['vms'], tool: 'cutoff' },
+			{ id: 'porphyry', title: 'Porphyry deposits', about: 'Huge, even, and layered by weathering', parts: [
+				{ text: 'The grades are easy: low CV, long ranges, few surprises. What’s hard is <b>which part goes to which process</b>.' },
+				{ explore: 'set_zones', start: { which: 'Enriched blanket' } },
+				{ heading: 'Domains here' },
+				{ list: ['<b>Weathering zones,</b> since they decide the process', '<b>Intrusions,</b> in order of age. Late ones can be barren, and right in the middle', '<b>Alteration:</b> the potassic core is often the best', '<b>Breccias,</b> which can be much richer, or much poorer'] },
+				{ text: 'Model things besides copper: <b>hardness</b> for the mill, clay, arsenic, and how much acid it eats. This is called <b>geometallurgy</b>. In a low-grade deposit, a change in hardness can matter as much as a change in grade.' },
+				{ text: 'The tonnes are so big that a small error in <b>density or cut-off</b> is worth more than any amount of fine kriging.' },
+			], check: { ask: 'Two blocks both hold 0.5% copper. One’s oxide, and the other’s chalcopyrite. Are they worth the same?', choices: [['No. They need different processes', true, 'Different recoveries and costs, so different cut-offs.'], ['Yes. Copper’s copper', false, 'A flotation mill would lose most of the oxide.'], ['The oxide’s waste', false, 'It can be cheap to leach on a heap.']] }, practice: ['porphyry'] },
+			{ id: 'potash', title: 'Potash and bedded deposits', about: 'Few holes, and a lot of seismic', parts: [
+				{ text: 'Beds of potash run for hundreds of kilometres with the same thickness and grade. So <b>one hole can speak for kilometres</b>. Circles are drawn around each one.' },
+				{ explore: 'circles', start: { reach: 1.6, thick: 2.5 } },
+				{ heading: 'What could go wrong between holes' },
+				{ list: ['<b>Salt removed:</b> the bed was dissolved, and the roof fell in', '<b>Washouts</b> and barren zones, where potash was replaced by salt', '<b>Carnallite,</b> which is weak, and takes more water to process', '<b>Clay,</b> which hurts the mill'] },
+				{ text: '<b>3D seismic</b> finds the first two. It’s what turns a few holes into a resource. Every extra hole is a <b>possible leak</b>, so nobody drills more than they must.' },
+				{ text: 'In room-and-pillar mines, much of it has to stay as <b>pillars</b>. At Nutrien’s Saskatchewan mines, around a third comes out. So a huge resource makes a smaller reserve, and that’s normal.' },
+				{ text: 'Coal, phosphate, and iron formation are done in much the same way: model the <b>seams</b>, and then thickness and quality within each.' },
+			], check: { ask: 'Why not drill potash every 50 m to be sure?', choices: [['Each hole could let water into the mine', true, 'And the bed’s so even that you’d learn little.'], ['It’s against the law', false, 'It’s just unwise.'], ['Potash dissolves in the core box', false, 'It’s drilled with special brine, and it keeps.']] }, practice: ['potash'] },
+			{ id: 'brine', title: 'Lithium brines', about: 'A resource that flows', parts: [
+				{ text: 'The metal’s dissolved in water, in the pores of a rock. So there are three parts: <b>how much rock, how much will drain, and how strong the brine is</b>.' },
+				{ explore: 'drains', start: { pores: 15, part: 40, strength: 150 } },
+				{ heading: 'Porosity has two meanings' },
+				{ list: ['<b>Total porosity:</b> all the space', '<b>Specific yield:</b> what drains out by gravity. In a salt flat, it’s the one to use', 'In deep, confined rock like Saskatchewan’s <b>Duperow Formation</b>, brine comes out under pressure. People still argue about which measure suits it'] },
+				{ text: 'Then it <b>moves</b>. Pumping mixes strong brine with weak, and your neighbour’s wells pull on the same pool. So a reserve needs a <b>flow model</b>, like a groundwater study, and not only blocks.' },
+				{ text: 'Results are given as <b>lithium carbonate equivalent</b> (LCE): lithium × 5.32. CIM has draft guidelines for lithium brines out for comment, to replace its 2012 ones.' },
+				{ text: 'The <a href="/guides/hydrogeology/">Hydrogeology Guide</a> has porosity, specific yield and pumping.' },
+			], check: { ask: 'A brine resource uses total porosity of 20%, where specific yield is 6%. What’s the effect?', choices: [['It claims over three times what could drain', true, '20 ÷ 6.'], ['None. Porosity’s porosity', false, 'Most of that brine clings to the rock.'], ['It’s too low', false, 'It counts brine that can’t be pumped.']] }, practice: ['brine'], tool: 'brine' },
+			{ id: 'diamonds', title: 'Diamonds', about: 'Count them, weigh them, and price them', parts: [
+				{ text: 'Diamonds are so scarce that core hardly ever holds one of any size. A grade of <b>20 carats in 100 tonnes</b> is 4 grams in enough rock to fill a small garage. So the samples have to be enormous.' },
+				{ explore: 'stones', start: { grade: 20, worth: 200, bulk: 2000 } },
+				{ heading: 'In steps' },
+				{ list: ['<b>Core</b> gives the shape of the pipe, and its different phases. Each phase gets its own grade', '<b>Microdiamonds:</b> dissolve a few hundred kilos, and count the tiny ones. They hint at how many big ones there’ll be', '<b>Bulk samples,</b> by large-diameter drill, trench or shaft, give carats per 100 tonnes', '<b>A parcel for pricing:</b> thousands of carats, if you can, since a few big stones hold much of the value'] },
+				{ text: 'Grade depends on the <b>smallest stone you count</b>. A plant with a 1 mm screen gets more carats than one with 1.5 mm, and hardly any more money. So no grade means anything without its <b>bottom size</b>.' },
+				{ text: 'Price isn’t a market number, either. Each mine’s diamonds have their own average, and it’s the shakiest number in the report.' },
+			], check: { ask: 'A kimberlite runs 40 carats per 100 tonnes, at US$150 a carat. What’s a tonne worth?', choices: [['US$60', true, '0.4 carats × $150.'], ['US$6,000', false, 'That’s 100 tonnes.'], ['US$150', false, 'That’s one carat. A tonne holds less than half of one.']] }, practice: ['diamonds'] },
+			{ id: 'pegmatite', title: 'Lithium pegmatites', about: 'The right element, in the right mineral', parts: [
+				{ text: 'A pegmatite assay says how much <b>lithium</b> there is. It doesn’t say which mineral it’s in, and a plant is built for one of them.' },
+				{ explore: 'spod', start: { grade: 1.3, part: 60 } },
+				{ list: ['<b>Spodumene:</b> the one most plants are built for', '<b>Petalite:</b> usable, and it gives a weaker concentrate', '<b>Lepidolite</b> and other micas: a different process', '<b>In the wall rock:</b> lithium soaks into the rocks beside the dyke. It assays well, and no one can recover it'] },
+				{ heading: 'So' },
+				{ list: ['Model the <b>dyke walls</b> with hard edges. They’re sharp, and wall rock assays will mislead you', 'Map the <b>zones</b> inside: many dykes change from edge to core', 'Check with <b>X-ray diffraction</b>, along every dyke', 'Measure <b>iron</b>. It lowers the price of the concentrate'] },
+				{ text: 'The dykes themselves are like veins: stacked sheets that swell, pinch and split. Everything in the lesson on modelling veins holds here.' },
+			], check: { ask: 'The wall rock beside a dyke assays 0.5% Li₂O. Should it be in the resource?', choices: [['No, unless someone can show how to recover it', true, 'It’s usually in mica, and a spodumene plant would lose it.'], ['Yes, it’s over the cut-off', false, 'The cut-off assumes the lithium can be recovered.'], ['Yes, as inferred', false, 'Being less sure isn’t the trouble. It can’t be sold.']] }, practice: ['pegmatite'] },
+		] },
+		{ title: 'Real estimates', lessons: [
+			{ id: 'sask', title: 'Estimates in Saskatchewan', about: 'Uranium, metals, potash, diamonds and brine', parts: [
+				{ explore: 'cases_sask', start: { which: 'Cigar Lake' } },
+				{ text: 'One province, and six very different ways to count. Holes are <b>10 m</b> apart at Cigar Lake, and <b>kilometres</b> apart at Milestone. Both can be measured resources, since the question’s always how far the rock stays the same.' },
+				{ text: 'You can read these for yourself. The technical reports are on <b>SEDAR+</b>, free. Start with section 14, and have the sections and plans open beside it. What the province itself keeps on each deposit is in the Saskatchewan Mineral Deposit Index.' },
+			], check: { ask: 'Cigar Lake’s uranium came within 1% of its model over ten years, and one year was off by nearly 19%. What’s the lesson?', choices: [['A good model can be far off in the short term', true, 'Misses go both ways, and cancel over time.'], ['The model was bad', false, 'Within 1% over ten years is excellent.'], ['Only look at the best year', false, 'Look at all of them.']] }, practice: ['cases-sask'], tool: 'cases' },
+			{ id: 'canada', title: 'Estimates across Canada', about: 'Two mines that failed, and one that surprised', parts: [
+				{ explore: 'cases_canada', start: { which: 'Phoenix' } },
+				{ text: 'Phoenix and Madsen are both in Red Lake, both gold, and both built <b>before the shapes were tested</b> with close drilling or mining. Brucejack’s owners mined a 10,000-tonne sample first.' },
+				{ text: 'None of these came down to a mistake in the kriging. It was <b>how the holes were joined, where mining began, and whether the data was real</b>. Look there first.' },
+			], check: { ask: 'What was wrong with the first model at Phoenix?', choices: [['It joined gold that wasn’t connected', true, 'Mining showed many small pieces, where the model had continuous zones.'], ['The assays were faked', false, 'That was Bre-X. These were real.'], ['The gold price fell', false, 'It didn’t help. The ounces weren’t there, either.']] }, practice: ['cases-canada'], tool: 'cases' },
+			{ id: 'world', title: 'Estimates around the world', about: 'Where the method grew up, and where it’s tested', parts: [
+				{ explore: 'cases_world', start: { which: 'Witwatersrand' } },
+				{ text: 'The Witwatersrand gave Krige what nobody else had: <b>thousands of blocks that had been both estimated and mined</b>. Walker Lake gives students the same thing on paper. And this guide’s made-up deposit does it on your phone.' },
+				{ text: 'Sishen’s worth remembering whenever two models “agree”. They had the <b>same volume, in different places</b>. A mine plan cares about places.' },
+			], check: { ask: 'Two models have the same tonnes and grade. Are they the same?', choices: [['Not until you compare them block by block', true, 'They can put the ore in different places.'], ['Yes', false, 'So thought some at Sishen.'], ['Yes, if both were kriged', false, 'Kriging fills shapes. It doesn’t pick them.']] }, practice: ['cases-world'], tool: 'cases' },
 		] },
 	];
 	const LIST = PARTS.flatMap(({ lessons }) => lessons);

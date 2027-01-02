@@ -2,7 +2,7 @@
 	"id": "/guides/resource-estimation/",
 	"name": "Resource Estimation Guide",
 	"short_name": "Resources",
-	"description": "Resource estimation from scratch: from drill holes to tonnes and grade. Domains, compositing, capping, variograms, kriging, cut-offs, classification and reading someone else’s estimate.",
+	"description": "Resource estimation from scratch: from drill holes to tonnes and grade. 3D geological models, domains, variograms, kriging, simulation, cut-offs, classification, each kind of deposit, and reading someone else’s estimate.",
 	"start_url": "/guides/resource-estimation/",
 	"scope": "/guides/resource-estimation/",
 	"display": "standalone",

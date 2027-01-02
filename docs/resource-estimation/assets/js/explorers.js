@@ -1,6 +1,7 @@
 // The things to play with in the lessons: some sliders and choices, and what they draw and say.
 //   controls   { id, name, from, to, step, show } for a slider, or { id, name, options } to pick one
 //   show       takes their values, and gives back { figures, words }
+// More are in models.js (3D models, and most of the lessons added later), facts.js and places.js.
 // Nothing here touches the page. The deposit in them is made up, and lives in estimate.js.
 const Explorers = (function () {
 	const { CLASSES, WAYS, CHECKS, FACTORS, find } = Resources, { say, whole } = Draw, E = Estimate;
@@ -15,7 +16,11 @@ const Explorers = (function () {
 	// Holes on a map: an even grid, then extra ones where it was rich
 	const RICH = (x, y) => 0.45 + 2.6 * Math.exp(-(((x - 66) / 15) ** 2) - ((y - 38) / 13) ** 2), MAP = [...Array.from({ length: 24 }, (_, i) => [9 + i % 6 * 16.4, 8 + Math.floor(i / 6) * 17.6]), ...Array.from({ length: 22 }, (_, i) => [54 + i % 5 * 5.6, 27 + Math.floor(i / 5) * 5])].map(([x, y], i) => ({ x, y, grade: Number((RICH(x, y) * (1 + 0.3 * Math.sin(i * 7.3))).toFixed(2)) }));
 
+	// A set from facts.js, to flip through: set_<id>
+	const sets = Object.fromEntries(Object.entries(Facts.SETS).map(([id, { label, items }]) => [`set_${id}`, { controls: [{ id: 'which', name: label, options: items.map(([name]) => [name, name]) }], show({ which }) { const [name, words, steps] = items.find(([name]) => name === which); return { figures: [{ flow: { steps: steps.map((name, i) => ({ name, picked: i === steps.length - 1 })), join: ' ', label: name } }], words: `<b>${name}.</b> ${words}.` }; } }]));
+
 	return {
+		...sets, ...Places.explorers, ...Models,
 		share: { controls: [{ id: 'gap', name: 'Holes on a square grid, every', from: 10, to: 100, step: 5, show: metres }], show({ gap }) {
 			const core = Math.PI * 0.0318 ** 2, part = core / gap ** 2, one = Math.round(1 / part), across = Math.round(gap); return { figures: [{ bars: { rows: [{ name: 'Rock each hole stands for', value: gap * gap, note: `${whole(gap * gap)} m²` }, { name: 'Rock you really have (HQ core)', value: core, note: '0.0032 m²', look: 'fill-second' }], most: 10000 } }], words: `With holes ${metres(across)} apart, you’ve seen about <b>one part in ${say(one, 2)}</b>. The rest is worked out. That’s what this whole subject is for.` };
 		} },

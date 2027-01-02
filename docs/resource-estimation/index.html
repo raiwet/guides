@@ -1,18 +1,19 @@
 <!DOCTYPE html>
 <!--
 	Resource Estimation Guide: raiwet.ca/guides/resource-estimation/
-	Learn how drill holes turn into tonnes and grade: checking data, drawing the shape, compositing and
-	capping, variograms, kriging, checking the model, cut-offs, pits, classes, and judging someone else's
-	estimate. Practise it, and do the sums.
+	Learn how drill holes turn into tonnes and grade: checking data, 3D geological models, domains,
+	variograms, kriging, simulation, cut-offs, pits and stopes, classes, each kind of deposit, and judging
+	someone else's estimate. Practise it, and do the sums.
 
 	Everything happens on your device. Nothing is sent unless you connect a Google Sheet, and the
 	Content-Security-Policy below only lets the page reach that. Lessons done, scores and what's typed
 	in are kept on this device. Lessons done and scores go to the Sheet, and nothing that's typed
 	(progress.js).
 
-	The sums are in estimate.js, with a made-up gold deposit that the lessons drill and estimate. The facts,
-	rules and words are in resources.js, the drawings in figures.js, the lessons in lessons.js (and what you
-	play with in them in explorers.js), the problems in practice.js, and the tools in app.js. The lessons,
+	The sums are in estimate.js, with a made-up gold deposit that the lessons drill and estimate, and in
+	solid.js, for shapes. The rules and words are in resources.js, more facts in facts.js, real estimates in
+	places.js, the drawings in figures.js, the lessons in lessons.js (and what you play with in them in
+	explorers.js and models.js), the problems in practice.js and questions.js, and the tools in app.js. The lessons,
 	practice and tabs are the shared learn.js and learn-parts.js.
 -->
 <html lang="en">
@@ -21,14 +22,14 @@
 		<meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; worker-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; form-action 'none'; base-uri 'none'">
 		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 		<title>Resource Estimation Guide</title>
-		<meta name="description" content="From drill holes to tonnes and grade: domains, compositing, capping, variograms, kriging, cut-offs, classes, and judging someone else’s estimate. With tools for the sums.">
+		<meta name="description" content="From drill holes to tonnes and grade: 3D geological models, domains, variograms, kriging, simulation, cut-offs, classes, and every kind of deposit. With real estimates, and 27 tools.">
 		<!-- How the link looks when shared (Teams, Outlook, Messages, LinkedIn…) -->
 		<meta property="og:type" content="website">
 		<meta property="og:site_name" content="Michael Raiwet">
 		<meta property="og:locale" content="en_CA">
 		<meta property="og:url" content="https://raiwet.ca/guides/resource-estimation/">
 		<meta property="og:title" content="Resource Estimation Guide">
-		<meta property="og:description" content="From drill holes to tonnes and grade: domains, compositing, capping, variograms, kriging, cut-offs, classes, and judging someone else’s estimate. With tools for the sums.">
+		<meta property="og:description" content="From drill holes to tonnes and grade: 3D geological models, domains, variograms, kriging, simulation, cut-offs, classes, and every kind of deposit. With real estimates, and 27 tools.">
 		<meta property="og:image" content="https://raiwet.ca/guides/resource-estimation/assets/png/share.png">
 		<meta property="og:image:width" content="1200">
 		<meta property="og:image:height" content="630">
@@ -103,7 +104,7 @@
 						<p>Assay checks are in the <a href="/guides/geochemistry/">Geochemistry Guide</a>, and what a company does with the answer is in the <a href="/guides/mining-finance/">Mining Finance Guide</a>.</p>
 					</section>
 					<section class="part">
-						<h3>Words you’ll see everywhere</h3>
+						<h3>Terms used throughout</h3>
 						<ul>
 						<li><b>Grade:</b> how much metal is in a tonne. g/t is grams a tonne</li>
 						<li><b>Domain:</b> a body of rock whose grades belong together</li>
@@ -116,14 +117,17 @@
 						</ul>
 					</section>
 					<section class="part">
-						<h3>The made-up deposit</h3>
-						<p>The lessons drill and estimate a gold deposit that doesn’t exist. Its grades are known every 5 m, so you can see how far off each method is. With a real one, nobody ever gets to look.</p>
+						<h3>The made-up deposits</h3>
+						<p>The lessons drill and estimate a gold deposit that doesn’t exist. Its grades are known every 5 m, so you can see how far off each method is. The lessons on 3D models use a made-up dipping layer and a fold, for the same reason. With real ones, nobody ever gets to look.</p>
 					</section>
 					<section class="part">
 						<h3>How far to trust the tools</h3>
 						<ul>
 						<li>They’re for learning, and for checking someone’s arithmetic. They can’t make a resource: that takes 3D work, geology and a qualified person</li>
 						<li><b>Block estimate</b> does real ordinary kriging, on a flat map with one spherical variogram</li>
+						<li><b>Surface from holes</b> fits one smooth surface. It doesn’t know about faults</li>
+						<li><b>Wireframe check</b> finds holes and flipped triangles. It doesn’t look for ones that cut through each other</li>
+						<li><b>Fault offset</b> assumes vertical holes, and no sideways movement</li>
 						<li><b>Drill spacing</b> uses a common yardstick, not a rule</li>
 						<li><b>Grade-tonnage curve</b> assumes a lognormal spread</li>
 						</ul>
@@ -136,6 +140,8 @@
 						<li><b>What goes wrong in reports:</b> the Canadian Securities Administrators’ review, June 2020</li>
 						<li><b>The maths:</b> Isaaks and Srivastava, 1989, and it’s tested against the worked example in that book</li>
 						<li><b>When to cap:</b> Parrish, 1997</li>
+						<li><b>The real estimates:</b> company technical reports and news releases. Figures are rounded, and get replaced</li>
+						<li><b>Potash distances and recovery:</b> Nutrien’s filing for 2017</li>
 						<li><b>The drill spacing yardstick:</b> Parker and Dohm, 2014, and others</li>
 						</ul>
 					</section>
@@ -150,9 +156,15 @@
 		<script src="/projects/assets/js/2026-12-23/learn-parts.js"></script>  <!-- what the drawings, problems and tools share with other guides -->
 		<script src="../assets/js/amounts.js"></script>  <!-- shared by the guides -->
 		<script src="assets/js/estimate.js"></script>
+		<script src="assets/js/solid.js"></script>
 		<script src="assets/js/resources.js"></script>
+		<script src="assets/js/facts.js"></script>
+		<script src="../assets/js/cases.js"></script>  <!-- shared by the guides -->
+		<script src="assets/js/places.js"></script>
 		<script src="assets/js/figures.js"></script>
+		<script src="assets/js/questions.js"></script>
 		<script src="assets/js/practice.js"></script>
+		<script src="assets/js/models.js"></script>
 		<script src="assets/js/explorers.js"></script>
 		<script src="assets/js/lessons.js"></script>
 		<script src="/projects/assets/js/2026-12-30/sync.js"></script>  <!-- saving to a Google Sheet, or a file -->

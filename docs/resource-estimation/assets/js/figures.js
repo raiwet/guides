@@ -7,6 +7,10 @@
 //   plan     { points, weights, wide, tall }                       samples on a map, bigger where they count for more
 //   joins    { way }                                               three ways to join the same hits
 //   drift    { deep, off }                                         a hole that isn't where you think
+//   slice    { wide, deep, runs, shapes, holes, marks, label }     any section, in metres, with y going down. runs is from Solid.fill,
+//            shapes { points, look, closed }, holes { x, hits, name } or { points }, marks { x, y, name, side, look }
+//   relief   { cells, points, wide, tall }                 a surface from above, in five shades
+//   wire     { corners, faces, bad }                               a wireframe, seen from one corner. bad is the edges to point out
 const Figures = (function () {
 	const { svg, rect, text, line, dot, path, say, clamp, whole } = Draw, { MODEL } = Estimate;
 	const STEPS = [0.4, 0.8, 1.2, 2], SHADE = grade => 1 + STEPS.filter(step => grade >= step).length, CLASS = { measured: 5, indicated: 3, inferred: 2 };
@@ -55,5 +59,23 @@ const Figures = (function () {
 		const real = Math.sin(off * Math.PI / 180) * deep, most = 620, X = far => 60 + far / most * 250 * 1.6, Y = down => 24 + down / most * 200, bend = Array.from({ length: 21 }, (_, i) => i / 20 * deep);
 		return svg(340, 240, `A hole planned straight down that ends ${whole(real)} m to one side at ${whole(deep)} m`, rect(4, 24, 332, 208, 'ground') + line(4, 24, 336, 24, 'axis') + path(bend.map(at => [X(0), Y(at)]), 'series look-faint dashed') + path(bend.map(at => [X(Math.sin(off * Math.PI / 180) * at), Y(Math.cos(off * Math.PI / 180) * at)]), 'series look-second') + dot(X(0), Y(deep), 'spot fill-main', 6) + dot(X(real), Y(Math.cos(off * Math.PI / 180) * deep), 'spot fill-second', 6) + text(X(0) - 10, Y(deep) - 10, 'plan', 'strong at-end over') + text(X(real) + 12, Y(Math.cos(off * Math.PI / 180) * deep) - 6, 'really', 'strong at-start over'));
 	}
-	return { ...Draw.figures, section, core, heap, around, plan, joins, drift };
+
+	function slice({ wide, deep, runs = [], runLook = 'shade-2', shapes = [], holes = [], marks = [], label }) {
+		const scale = 332 / wide, X = x => 4 + clamp(x, 0, wide) * scale, Y = y => 20 + clamp(y, 0, deep) * scale;
+		return svg(340, 26 + deep * scale, label, rect(4, 20, 332, deep * scale, 'ground') + runs.map(({ x, y, wide: long, tall, look = runLook }) => rect(X(x), Y(y), long * scale + 0.4, tall * scale + 0.4, look)).join('') + shapes.map(({ points, look, closed = false }) => path(points.map(([x, y]) => [X(x), Y(y)]), look, closed)).join('') + line(4, 20, 336, 20, 'axis')
+			+ holes.map(({ x, hits = [], points, name = '', to = deep }) => (points ? path(points.map(([a, b]) => [X(a), Y(b)]), 'hole-line') : line(X(x), 14, X(x), Y(to), 'hole-line')) + hits.map(([a, b]) => rect(X(x) - 4.5, Y(a), 9, Math.max(2, (b - a) * scale), 'fill-second', 2)).join('') + (name ? text(clamp(X(x), 20, 320), 11, name, 'small') : '')).join('')
+			+ marks.map(({ x, y, name = '', side = 'right', look = 'fill-second', size = 5 }) => (size ? dot(X(x), Y(y), `spot ${look}`, size) : '') + (name ? text(X(x) + (side === 'left' ? -9 : side === 'over' ? 0 : 9), Y(y) + (side === 'over' ? -9 : 4), name, `strong over${side === 'over' ? '' : side === 'left' ? ' at-end' : ' at-start'}`) : '')).join(''));
+	}
+
+	// A surface from above, in a stronger colour where it's higher. The key gives where each shade starts. y goes up
+	function relief({ cells, points, wide, tall, label }) {
+		const scale = Math.min(332 / wide, 300 / tall), values = cells.map(({ value }) => value), low = Math.min(...values), high = Math.max(...values), X = x => 4 + x * scale, Y = y => 4 + (tall - y) * scale;
+		return svg(340, tall * scale + 36, label, cells.map(({ x, y, size, value }) => { const bottom = Math.min(Y(y), 4 + tall * scale), top = Math.max(4, Y(y + size)); return rect(X(x), top, size * scale + 0.5, bottom - top + 0.5, `shade-${high > low ? Math.min(5, 1 + Math.floor((value - low) / (high - low) * 5)) : 3}`); }).join('') + points.map(({ x, y, picked }) => dot(X(x), Y(y), `spot ${picked ? 'fill-second' : 'fill-third'}`, picked ? 8 : 5)).join('') + key(tall * scale + 14, Array.from({ length: 5 }, (_, i) => [`shade-${i + 1}`, say(low + (high - low) * i / 5, 3)])));
+	}
+
+	function wire({ corners, faces, bad = [], gap, label }) {
+		const turn = 0.6, tilt = 0.45, seen = corners.map(([x, y, z]) => { const a = x * Math.cos(turn) - y * Math.sin(turn), b = x * Math.sin(turn) + y * Math.cos(turn); return [a, -(z * Math.cos(tilt) + b * Math.sin(tilt)), b * Math.cos(tilt) - z * Math.sin(tilt)]; }), xs = seen.map(([x]) => x), ys = seen.map(([, y]) => y), scale = Math.min(300 / (Math.max(...xs) - Math.min(...xs)), 190 / (Math.max(...ys) - Math.min(...ys))), left = 170 - (Math.max(...xs) + Math.min(...xs)) / 2 * scale, top = 105 - (Math.max(...ys) + Math.min(...ys)) / 2 * scale, at = i => [left + seen[i][0] * scale, top + seen[i][1] * scale], far = face => face.reduce((all, i) => all + seen[i][2], 0);
+		return svg(340, 210, label, faces.map((face, i) => ({ face, i })).sort((a, b) => far(b.face) - far(a.face)).map(({ face, i }) => path(face.map(at), `face ${i === gap ? 'fill-second' : 'shade-2'}`, true)).join('') + bad.map(([a, b]) => path([at(a), at(b)], 'series look-second')).join(''));
+	}
+	return { ...Draw.figures, slice, relief, wire, section, core, heap, around, plan, joins, drift };
 })();
