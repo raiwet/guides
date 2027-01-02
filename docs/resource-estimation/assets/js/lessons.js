@@ -44,6 +44,7 @@ const Lessons = (function () {
 				{ heading: 'Why rich blocks disappoint' },
 				{ text: 'Pick the best-looking blocks, and you pick two kinds: ones that are rich, and ones that <b>only looked</b> rich because a sample got lucky. The lucky ones fall back. It’s the same reason a sports star’s best season is rarely followed by a better one.' },
 				{ text: 'Krige’s fix was to pull each estimate toward the average. Kriging still does that, and it works out <b>how hard to pull</b>.' },
+				{ text: 'For the method by itself, in any field, see the <a href="/guides/geostatistics/">Geostatistics Guide</a>.' },
 			], check: { ask: 'You mine only the 20 blocks with the highest estimates, made from one sample each. What should you expect?', choices: [['Less than the estimates said', true, 'Some of them only looked good because of a lucky sample.'], ['Just what they said', false, 'That only happens if the estimates already allow for luck.'], ['More than they said', false, 'The ones left behind may do better than expected. Not these.']] }, practice: ['origins'] },
 		] },
 		{ title: 'Data quality', lessons: [

@@ -1,0 +1,20 @@
+/* The tool's own colours. look.js swaps in the site's when you come from raiwet.ca. The drawings' colours are in learn-parts.css. */
+@layer tool {  /* after the shared layers, before states (see tool.css) */
+
+:where(html) { --brand: #1f6b52; }
+@media (prefers-color-scheme: dark) { :where(html) { --brand: #8fdcbd; } }
+
+/* Maps stay pale to dark, low to high, by day and by night */
+.shade-0 { fill: #f6f0d8; } .shade-1 { fill: #e9dca6; } .shade-2 { fill: #dcc07a; } .shade-3 { fill: #cd9a58; } .shade-4 { fill: #b4713f; } .shade-5 { fill: #8f4a30; } .shade-6 { fill: #5f2a22; }
+.kind-0 { fill: #ecd795; } .kind-1 { fill: #9fb7a8; } .kind-2 { fill: #6c7fa3; }
+.figure rect[class^='shade'], .figure rect[class^='kind'] { shape-rendering: crispEdges; }  /* no thin gaps between rows */
+.paper { fill: #f6f1e2; } .edge { stroke: #5a5142; stroke-width: 0.9; } .frame { fill: none; stroke: #5a5142; stroke-width: 1; } .heavy { fill: none; stroke: #3a332a; stroke-width: 2; } .join { fill: none; stroke: #b8ab90; stroke-width: 1.2; } .dashes { fill: none; stroke: #1c5f8f; stroke-width: 1.4; stroke-dasharray: 5 3; } .way { fill: none; stroke: #b3261e; stroke-width: 3; }
+.sample { fill: #16324a; stroke: #fff; stroke-width: 1.1; } .aim { fill: #b3261e; stroke: #fff; stroke-width: 1.6; } .block { fill: rgb(179 38 30 / 12%); stroke: #b3261e; stroke-width: 1.4; }
+.more { fill: #2f7f63; stroke: #fff; stroke-width: 1.2; } .less { fill: #b3261e; stroke: #fff; stroke-width: 1.2; } .arc { fill: none; stroke: #b3261e; stroke-width: 1.5; } .bead { fill: #16324a; } .river { fill: none; stroke: #5b9cc4; stroke-width: 4; stroke-linecap: round; } .river.big { stroke-width: 7; }
+.faded { fill-opacity: 0.6; }
+.figure .on-land { fill: var(--ink); stroke: rgb(255 255 255 / 70%); stroke-width: 3; paint-order: stroke; }  /* words over the drawings, which stay pale at night */
+.figure .bead-name { fill: #fff; font-weight: 700; font-size: 11px; }
+.flip-row { display: flex; gap: 6px; } .flip-row input { flex: 1; min-width: 0; } .flip-row .flip { flex: none; width: 46px; padding: 0; font-size: 20px; }
+#tool-fields textarea { min-height: 120px; }
+
+}

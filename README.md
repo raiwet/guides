@@ -64,6 +64,7 @@ Live at **[raiwet.ca/guides](https://raiwet.ca/guides/)**, served by GitHub Page
 | [Trans-Hudson Guide](https://raiwet.ca/guides/trans-hudson/) | [about/trans-hudson.md](about/trans-hudson.md) |
 | [Weather and Climate Guide](https://raiwet.ca/guides/weather/) | [about/weather.md](about/weather.md) |
 | [Web Development Guide](https://raiwet.ca/guides/web-development/) | [about/web-development.md](about/web-development.md) |
+| [Geostatistics Guide](https://raiwet.ca/guides/geostatistics/) | [about/geostatistics.md](about/geostatistics.md) |
 | [UTM Guide](https://raiwet.ca/guides/utm/) | [about/utm.md](about/utm.md) |
 | [Geodesy Guide](https://raiwet.ca/guides/geodesy/) | [about/geodesy.md](about/geodesy.md) |
 | [Well-Site Guide](https://raiwet.ca/guides/well-site/) | [about/well-site.md](about/well-site.md) |
@@ -97,7 +98,7 @@ Found a mistake? Fix it in the guide, and note it in its `about` file.
 | `docs/assets/js/taxes.js` | Income tax, CPP and EI for one person in Saskatchewan. Its rates change every January. Shared by the Personal Finance and Small Business Guides |
 | `docs/assets/js/heat.js` | How a dyke or sill cools, and heats what’s beside it. Shared by the Igneous and Metamorphic Guides |
 | `docs/assets/js/time.js`, `docs/assets/css/time.css` | The time chart: every age, its colours, and its drawings. Shared by the Geology, Geologic Time, Fossils and Dinosaurs Guides, and Mineral Systems and Western Canada Sedimentary Basin use its ages. When the world’s chart changes, change it here |
-| `docs/assets/js/cases.js` | Real places that teach something: turns a guide’s list of them into drawings, problems and the Notable places tool. Shared by the Deposit, Geochemistry, Geophysics, Igneous, Metamorphic, Mineralogy, Sedimentary, Structure, Tectonics, Trans-Hudson, Land Survey, UTM, Geodesy, Mining Development and Western Canada Sedimentary Basin Guides, whose lists are in their own `places.js` |
+| `docs/assets/js/cases.js` | Real places that teach something: turns a guide’s list of them into drawings, problems and the Notable places tool. Shared by the Deposit, Geochemistry, Geophysics, Igneous, Metamorphic, Mineralogy, Sedimentary, Structure, Tectonics, Trans-Hudson, Land Survey, UTM, Geodesy, Mining Development, Western Canada Sedimentary Basin and Geostatistics Guides, whose lists are in their own `places.js` |
 | `docs/assets/js/geodesy.js`, `canada.js`, `geodesy-figures.js`, `coordinate-tools.js` | UTM, datums and heights: the sums, Canada’s geoid and NAD27 shifts, the drawings and the tools. Shared by the UTM and Geodesy Guides |
 | `docs/assets/js/split.js` | For when one guide becomes two: brings over lessons done and scores, once. The UTM and Geodesy Guides use it. `docs/utm-geodesy/` is their old address, and points to both |
 | `docs/assets/js/years.js` | Years BCE and CE, old and new calendars, radiocarbon, and timelines. Shared by the Ancient Civilizations and History Guides |
