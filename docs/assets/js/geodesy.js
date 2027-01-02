@@ -142,5 +142,16 @@ const Geodesy = (function () {
 		if (!found.length) { const scale = Math.hypot(b.east - 500000, b.north) / Math.hypot(a.east - 500000, a.north); if (far < 15) add('The accuracy of a phone or handheld GPS', 'A few metres apart is normal for those.', 0.5); else if (Math.abs(scale - 1) > 0.0002 && Math.abs(scale - 1) < 0.0009 && far > 500) add('One may be scaled to the ground', 'The numbers are off by a steady proportion, as when a grid’s multiplied by a scale factor.', 0.9); }
 		return { e, n, far, found: found.sort((p, q) => p.miss - q.miss) };
 	}
-	return { RADIAN, ELLIPSOIDS, BANDS, shape, radii, degree, fromCentre, onto, off, middleOf, bandOf, zoneOf, plainZone, utm, unUtm, lettersOf, mgrs, unMgrs, cube, uncube, toITRF, moved, geoid, fromNAD27, toNAD27, lambert, webMercator, grids, factors, parts, read, mismatch };
+	// On a grid: the area inside some corners, in order (the shoelace formula), and a point from a bearing and distance
+	const area = corners => Math.abs(sum(corners.map((one, i) => { const next = corners[(i + 1) % corners.length], first = corners[0]; return (one.east - first.east) * (next.north - first.north) - (next.east - first.east) * (one.north - first.north); }))) / 2;
+	const travel = ({ east, north }, bearing, far) => ({ east: east + far * Math.sin(bearing * RADIAN), north: north + far * Math.cos(bearing * RADIAN) });
+
+	// Places to try, and EPSG codes
+	const CITIES = [['Regina', 50.4452, -104.6189], ['Saskatoon', 52.13, -106.67], ['La Ronge', 55.1, -105.28], ['Uranium City', 59.57, -108.61], ['Creighton', 54.756, -101.9], ['Estevan', 49.14, -102.99], ['Lloydminster', 53.28, -110.005], ['Vancouver', 49.28, -123.12], ['Calgary', 51.05, -114.07], ['Winnipeg', 49.9, -97.14], ['Toronto', 43.65, -79.38], ['Halifax', 44.65, -63.57], ['Whitehorse', 60.72, -135.05], ['Churchill', 58.77, -94.17]].map(([name, lat, lon]) => ({ name, lat, lon }));
+
+	// EPSG codes for a UTM zone north of the equator. CSRS codes follow no pattern, so they're listed
+	const CSRS = { 7: 3154, 8: 3155, 9: 3156, 10: 3157, 11: 2955, 12: 2956, 13: 2957, 14: 3158, 15: 3159, 16: 3160, 17: 2958, 18: 2959, 19: 2960, 20: 2961, 21: 2962, 22: 3761 };
+	const CODES = zone => [['WGS84', 32600 + zone], ...(zone >= 1 && zone <= 23 ? [['NAD83 (original)', 26900 + zone]] : []), ...(CSRS[zone] ? [['NAD83(CSRS)', CSRS[zone]]] : []), ...(zone >= 1 && zone <= 22 ? [['NAD27', 26700 + zone]] : [])];
+
+	return { RADIAN, ELLIPSOIDS, BANDS, shape, radii, degree, fromCentre, onto, off, middleOf, bandOf, zoneOf, plainZone, utm, unUtm, lettersOf, mgrs, unMgrs, cube, uncube, toITRF, moved, geoid, fromNAD27, toNAD27, lambert, webMercator, grids, factors, parts, read, mismatch, CITIES, CODES, area, travel };
 })();

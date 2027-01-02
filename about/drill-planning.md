@@ -68,5 +68,5 @@ Lessons done, scores and what you type are kept on the device (localStorage, `dr
 
 - **It's about choosing and placing holes.** Choosing a district is in Mineral Systems, and handling core is in Drilling and Core Logging.
 - **Its claim rates are also in the Reporting Guide.**
-- **Turning one kind of north into another** has tools in the UTM and Geodesy, and Maps and GIS, Guides. Link to those.
+- **Turning one kind of north into another** has tools in the UTM, and Maps and GIS, Guides. Link to those.
 - **Deposit lessons here are about drilling them.** How they form stays in the Deposit Guide.

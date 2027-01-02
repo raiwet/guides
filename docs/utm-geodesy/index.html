@@ -1,165 +1,23 @@
 <!DOCTYPE html>
-<!--
-	UTM and Geodesy Guide: raiwet.ca/guides/utm-geodesy/
-	Learn UTM: zones, central meridians, eastings and northings, scale, grid north, how it was made and
-	by whom. Then the shape of the earth, datums (NAD27, NAD83, WGS84), heights, and how UTM compares
-	with the land survey, MGRS and other grids. Practise it, and read, check and compare coordinates.
-
-	Everything happens on your device. Nothing is sent unless you connect a Google Sheet, and the
-	Content-Security-Policy below only lets the page reach that. Lessons done, scores and what's typed
-	in are kept on this device. Lessons done and scores go to the Sheet, and nothing that's typed
-	(progress.js).
-
-	The sums are in geodesy.js, with the geoid and NAD27 shifts for Canada in canada.js. Map sheets and
-	distances over the earth come from the Maps Guide's place.js. What's looked up is in facts.js, and
-	real places in places.js. The drawings are in figures.js, the lessons in lessons.js (and what you
-	play with in them in explorers.js), the problems in practice.js, and the tools in app.js. The
-	lessons, practice and tabs are the shared learn.js and learn-parts.js.
--->
+<!-- UTM and Geodesy was one guide until January 2027. It's two now, and this is what its old address shows. sw.js stays so that anyone who installed the old one gets this -->
 <html lang="en">
 	<head>
 		<meta charset="utf-8">
-		<meta http-equiv="Content-Security-Policy" content="default-src 'none'; manifest-src 'self'; worker-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; form-action 'none'; base-uri 'none'">
+		<meta http-equiv="Content-Security-Policy" content="default-src 'none'; worker-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; form-action 'none'; base-uri 'none'">
 		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-		<title>UTM and Geodesy Guide</title>
-		<meta name="description" content="What UTM is, how it was made, and how to read and use it: zones, eastings, scale and grid north. Then what’s underneath: the shape of the earth, NAD27, NAD83 and WGS84, heights, and how other grids compare.">
-		<!-- How the link looks when shared (Teams, Outlook, Messages, LinkedIn…) -->
-		<meta property="og:type" content="website">
-		<meta property="og:site_name" content="Michael Raiwet">
-		<meta property="og:locale" content="en_CA">
-		<meta property="og:url" content="https://raiwet.ca/guides/utm-geodesy/">
-		<meta property="og:title" content="UTM and Geodesy Guide">
-		<meta property="og:description" content="What UTM is, how it was made, and how to read and use it: zones, eastings, scale and grid north. Then what’s underneath: the shape of the earth, NAD27, NAD83 and WGS84, heights, and how other grids compare.">
-		<meta property="og:image" content="https://raiwet.ca/guides/utm-geodesy/assets/png/share.png">
-		<meta property="og:image:width" content="1200">
-		<meta property="og:image:height" content="630">
-		<meta property="og:image:alt" content="UTM and Geodesy Guide icon">
-		<meta name="twitter:card" content="summary_large_image">
-
-		<link rel="icon" type="image/png" sizes="192x192" href="assets/png/icon.png">  <!-- home screens need a PNG -->
-		<link rel="icon" type="image/svg+xml" href="assets/svg/icon.svg">
-		<link rel="apple-touch-icon" href="assets/png/icon.png">
-		<link rel="manifest" href="manifest.webmanifest">  <!-- installable as an app -->
-		<meta name="theme-color" content="#1d5f7a">
-		<link rel="stylesheet" href="/projects/assets/css/2026-12-30/scroll.css">
+		<meta name="robots" content="noindex">
+		<title>UTM and Geodesy are two guides now</title>
 		<link rel="stylesheet" href="/projects/assets/css/2026-12-30/tool.css">
-		<link rel="stylesheet" href="/projects/assets/css/2026-12-30/popup.css">
-		<link rel="stylesheet" href="/projects/assets/css/2026-12-23/learn.css">  <!-- lessons, practice and tools -->
-		<link rel="stylesheet" href="/projects/assets/css/2026-12-23/learn-parts.css">  <!-- their drawings -->
-		<script defer src="/projects/assets/js/2026-12-30/popup.js"></script>  <!-- the Guide pop-up -->
-		<link rel="stylesheet" href="assets/css/style.css">
-		<script src="/projects/assets/js/2026-12-30/store.js"></script>  <!-- a second copy of what's saved on this device -->
-		<script src="/projects/assets/js/2026-12-30/look.js"></script>  <!-- the site's look, when opened from raiwet.ca -->
-		<script src="/projects/assets/js/2026-12-30/remember.js" data-remember="view"></script>  <!-- after a refresh: the same tab, and the same place on the page -->
-		<script src="/projects/assets/js/2026-12-30/pin.js" defer></script>  <!-- the tabs stay at the top while scrolling -->
-		<script src="/projects/assets/js/2026-12-30/copy.js" defer></script>  <!-- copy buttons in Settings -->
-		<script src="/projects/assets/js/2026-12-30/guide.js" defer></script>  <!-- the Guide: contents on the left, topics on the right -->
-		<script src="/projects/assets/js/2026-12-30/install.js" defer></script>  <!-- works offline, and can be installed -->
+		<link rel="icon" type="image/svg+xml" href="../utm/assets/svg/icon.svg">
+		<script src="/projects/assets/js/2026-12-30/look.js"></script>
 	</head>
 	<body>
 		<nav class="nav" id="site-nav" data-logo></nav>
-
 		<main class="tool">
-			<img class="logo" src="assets/svg/icon.svg" alt="">
-			<h1>UTM and Geodesy Guide</h1>
-
-			<div class="pin">
-				<div class="choices views" id="tabs" role="radiogroup" aria-label="View">
-					<label><input type="radio" name="view" value="learn" checked><span>Learn</span></label>
-					<label><input type="radio" name="view" value="practice"><span>Practice</span></label>
-					<label><input type="radio" name="view" value="tools"><span>Tools</span></label>
-				</div>
-			</div>
-
-			<div id="view-learn">
-				<div id="lesson-list"></div>
-				<div id="lesson" hidden></div>
-			</div>
-
-			<div id="view-practice" hidden>
-				<label for="practice-kind">What to practise</label>
-				<select id="practice-kind"></select>
-				<div id="problem"></div>
-			</div>
-
-			<div id="view-tools" hidden>
-				<label for="tool-names">Tool</label>
-				<select id="tool-names"></select>
-				<p id="tool-about"></p>
-				<div id="tool-body">
-					<div id="tool-fields"></div>
-					<div id="tool-answer" aria-live="polite"></div>
-				</div>
-			</div>
-
-			<div class="foot">
-				<button type="button" id="open-guide"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg><span>Guide</span></button>
-			</div>
-			<dialog id="guide" aria-labelledby="guide-title">
-				<div class="dialog-head"><h2 id="guide-title">Guide</h2><button type="button" data-close>Done</button></div>
-				<div class="dialog-body">
-					<section class="part">
-						<h3>How to use this</h3>
-						<p><b>Learn</b> starts with what UTM is, and builds up from there. <b>Practice</b> makes a new problem every time, and tells you what a wrong answer likely mixed up. <b>Tools</b> reads coordinates, and does the sums.</p>
-						<p>To use UTM as soon as possible, do <b>Overview</b>, <b>The UTM grid</b> and <b>Using UTM</b>. To sort out old coordinates, do <b>Datums</b>. The rest is why it’s like that, and what else there is.</p>
-						<p>To convert a whole list, use the <a href="/coordinate-converter/">Coordinate Converter</a>. For compasses, GPS and mapping software, see the <a href="/guides/maps/">Maps and GIS Guide</a>. For townships and LSDs, see the <a href="/guides/land-survey/">Land Survey Guide</a>.</p>
-					</section>
-					<section class="part">
-						<h3>Terms to know first</h3>
-						<ul>
-						<li><b>UTM:</b> a grid in metres, in 60 strips around the world</li>
-						<li><b>Zone:</b> one of those strips. Most of Saskatchewan is in 13</li>
-						<li><b>Easting</b> and <b>northing:</b> how far across, and how far up</li>
-						<li><b>Datum:</b> which version of the earth a coordinate is measured on</li>
-						<li><b>NAD27</b> and <b>NAD83:</b> North America’s old datum, and its newer one</li>
-						</ul>
-					</section>
-					<section class="part">
-						<h3>How far to trust it</h3>
-						<ul>
-						<li><b>Never use it for staking, a boundary or a legal survey.</b></li>
-						<li><b>UTM, MGRS and the other grids</b> are exact to under a millimetre, in and near their own zones.</li>
-						<li><b>NAD27 shifts</b> come from a small copy of the official grid. They’re usually within a few metres, and can be 30 m off in some spots.</li>
-						<li><b>Geoid heights</b> are a small copy too. They’re usually within 0.4 m in Saskatchewan, and can be 3 m off in mountains.</li>
-						<li><b>“Compare two coordinates”</b> gives clues, and not proof.</li>
-						<li><b>Who was first with UTM</b> is still argued about.</li>
-						<li><b>The move to NATRF2022</b> was still a plan when this was written, at the start of 2027.</li>
-						<li><b>No surveyor or geodesist has gone over it yet.</b></li>
-						</ul>
-					</section>
-					<section class="part">
-						<h3>Where it comes from</h3>
-						<ul>
-						<li><b>NAD27 shifts and the geoid:</b> Natural Resources Canada’s NTv2 and CGG2013a grids. Contains information licensed under the Open Government Licence – Canada</li>
-						<li><b>NAD83 to ITRF:</b> Natural Resources Canada’s numbers, from the EPSG list</li>
-						<li><b>Canada’s datums, epochs, heights and history:</b> Natural Resources Canada, and Alberta’s Geodetic Control Unit</li>
-						<li><b>How UTM began:</b> Buchroithner and Pfahlbusch (2016), and American army papers collected by John Carnes at MapTools</li>
-						<li><b>NAD27 and NAD83:</b> the U.S. National Geodetic Survey</li>
-						</ul>
-					</section>
-					<section class="part">
-						<h3>Privacy</h3>
-						<p>Everything happens on your device. The lessons you’ve done, your scores and what you type are kept on this device.</p>
-						<p>If you connect your own Google Sheet or a file in Settings, the lessons you’ve done and your practice scores go there too. What you type or paste never does.</p>
-					</section>
-				</div>
-			</dialog>
+			<h1>This is two guides now</h1>
+			<p><a href="/guides/utm/">UTM Guide</a>: the grid, how to use it, how it came about, and other grids.</p>
+			<p><a href="/guides/geodesy/">Geodesy Guide</a>: the shape of the earth, gravity, datums, heights, and how it all moves.</p>
+			<p>Lessons you’d finished are still marked as done. If this was on your Home Screen, remove it and add the new ones.</p>
 		</main>
-		<script src="/projects/assets/js/2026-12-23/learn-parts.js"></script>  <!-- what the drawings, problems and tools share with other guides -->
-		<script src="../assets/js/cases.js"></script>  <!-- places that teach something, shared by the guides -->
-		<script src="assets/js/places.js"></script>  <!-- this guide's places -->
-		<script src="../maps/assets/js/place.js"></script>  <!-- map sheets, and distances over the earth, from the Maps Guide -->
-		<script src="assets/js/canada.js"></script>  <!-- the geoid and NAD27 shifts, across Canada -->
-		<script src="assets/js/geodesy.js"></script>  <!-- the sums, and reading a coordinate -->
-		<script src="assets/js/facts.js"></script>  <!-- what's looked up, histories, and the glossary -->
-		<script src="assets/js/figures.js"></script>
-		<script src="assets/js/practice.js"></script>
-		<script src="assets/js/explorers.js"></script>
-		<script src="assets/js/lessons.js"></script>
-		<script src="/projects/assets/js/2026-12-30/sync.js"></script>  <!-- saving to a Google Sheet, or a file -->
-		<script src="/projects/assets/js/2026-12-30/tracker.js"></script>  <!-- messages, and connecting the Sheet -->
-		<script src="../assets/js/progress.js"></script>  <!-- progress on every device: Settings, and what's synced. Shared by the guides -->
-		<script src="/projects/assets/js/2026-12-23/learn.js"></script>  <!-- the lessons, practice and tabs, shared with the other guides -->
-		<script src="assets/js/app.js"></script>
 	</body>
 </html>

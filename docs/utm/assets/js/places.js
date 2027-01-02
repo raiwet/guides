@@ -1,0 +1,15 @@
+// Real places that teach something, in Saskatchewan, Canada and the world. cases.js, shared by the guides, does the rest.
+//   lesson, name, region, where, what was there to see, what caused it or how it was found, what it teaches
+const Places = Cases([
+	['places', 'The Legislature, Regina', 'Saskatchewan', 'zone 13, in the south', 'A spot whose NAD27 and NAD83 northings differ by 223 m, though it moves only about 40 m on the ground', 'NAD27 and NAD83 use earths of different sizes, so the distance from the equator comes out differently', 'A datum shift in UTM isn’t the same as one in degrees'],
+	['places', 'The 108th meridian', 'Saskatchewan', 'west of Swift Current and Saskatoon', 'Eastings that jump from about 285,000 to about 715,000 when you cross one line', 'It’s the edge between zones 12 and 13', 'A zone is part of the coordinate'],
+	['places', 'Creighton and Flin Flon', 'Saskatchewan', 'on the Manitoba border', 'Claims and drill holes in zone 14, just past the edge of zone 13', 'The 102nd meridian passes a few kilometres to the west', 'Projects near an edge should pick one zone and say which'],
+	['places', 'Kindersley and Meadow Lake', 'Saskatchewan', 'in the west of the province', 'Coordinates in zone 12, when most of the province’s maps are in zone 13', 'They’re both west of 108°', 'Look up a longitude before you assume a zone'],
+	['places', 'The Athabasca’s older drill holes', 'Saskatchewan', 'the north', 'Collars from 1970s reports that plot a couple of hundred metres south of their drill pads', 'They were recorded in NAD27, and plotted as NAD83', 'The same step, over and over, is a datum and not bad surveying'],
+	['otherplaces', 'Yellowknife', 'Canada', 'Northwest Territories', 'A city in zone 11, about 20 km from the start of zone 12', 'The 114th meridian passes just to the east, over Great Slave Lake', 'A project map can need the next zone sooner than you’d think'],
+	['otherplaces', 'Calgary', 'Canada', 'Alberta', 'City plans with small eastings, some of them below zero', 'They’re in 3TM, counted from the 114th meridian, which runs through the city', 'Not every grid in metres is UTM'],
+	['otherplaces', 'Bergen', 'World', 'southwest Norway', 'A zone 32 that’s 9° wide, and a zone 31 that’s only 3°', 'It was widened so that the coast would stay in one zone', 'The zones have a few exceptions'],
+	['otherplaces', 'Hanover', 'World', 'Germany', 'A survey of one kingdom, from the 1820s on, with Gauss out in the field for years', 'He needed a way to put triangles on a flat map and keep every angle. It became the projection behind UTM', 'UTM’s maths is older than it looks'],
+	['otherplaces', 'The equator in Ecuador', 'World', 'north of Quito', 'Northings that jump from near 0 to near 10,000,000 when you cross a line', 'South of the equator, 10,000,000 is added so that none fall below zero', 'Say north or south, if anyone could be unsure'],
+	['otherplaces', 'Svalbard', 'World', 'islands north of Norway', 'Zones 31, 33, 35 and 37, each 9° or 12° wide, and no 32, 34 or 36', 'They were widened so that the islands fit in fewer zones', 'The zones have exceptions in the far north'],
+]);

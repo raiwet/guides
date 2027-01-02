@@ -154,7 +154,7 @@ const Lessons = (function () {
 				{ explore: 'norths', start: { plan: 300, east: 8, grid: 1 } },
 				{ text: 'True and grid north differ by up to about 2.5° at the edges of a UTM zone in Saskatchewan. That’s 17 m over a 400 m hole. Compass and true differ by several degrees more.' },
 				{ list: ['Pick <b>one</b> for the whole project, usually grid', 'Write it in the <b>name of the column</b>: “azimuth, grid”', 'Ask what the <b>survey tool</b> gives, and what it’s been told to correct for. Correcting twice is as bad as never'] },
-				{ text: 'The tools that work these out for a place are in the <a href="/guides/utm-geodesy/">UTM and Geodesy Guide</a> and the <a href="/guides/maps/">Maps and GIS Guide</a>.' },
+				{ text: 'The tools that work these out for a place are in the <a href="/guides/utm/">UTM Guide</a> and the <a href="/guides/maps/">Maps and GIS Guide</a>.' },
 			], check: { ask: 'Declination is 8° east. Your plan says 300° true. What should the compass read?', choices: [['292°', true, 'Compass = true − east declination.'], ['308°', false, 'Going from a compass to true, you add. This is the other way.'], ['300°', false, 'You’d be 8° off. That’s 56 m over 400 m.']] }, practice: ['norths'] },
 			{ id: 'angle', title: 'Angle of intersection', about: 'Why a long intercept can be a bad sign', parts: [
 				{ text: 'Cut a loaf straight across, and you see how thick it is. Cut it on a slant, and the slice is longer. The bread hasn’t changed.' },

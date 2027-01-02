@@ -11,7 +11,7 @@ const Lessons = (function () {
 				{ text: '<b>UTM</b> stands for <b>Universal Transverse Mercator</b>. It’s a way to say where something is in <b>metres</b>: so many east, and so many north.' },
 				{ text: 'Latitude and longitude are angles, so you can’t use a ruler or simple arithmetic with them. UTM flattens the earth one strip at a time. Inside a strip, you can treat the ground like graph paper.' },
 				{ explore: 'code', start: { part: '0' } },
-				{ text: 'That’s the Legislature in Regina. This guide goes through each part, why it’s like that, and who came up with it. Then it covers what’s underneath: the shape of the earth, and the datums that every coordinate depends on.' },
+				{ text: 'That’s the Legislature in Regina. This guide goes through each part, why it’s like that, and who came up with it. What’s underneath, the shape of the earth and the datums, has its own <a href="/guides/geodesy/">Geodesy Guide</a>.' },
 			], check: { ask: 'What’s the main advantage of UTM over latitude and longitude?', choices: [['It’s in metres, so distances are easy to work out', true, 'You subtract, and use Pythagoras.'], ['It’s more exact', false, 'Either can be as exact as you like, with enough digits.'], ['It needs no datum', false, 'It needs one just as much.']] }, practice: ['parts'], tool: 'read' },
 			{ id: 'reading', title: 'Reading a UTM coordinate', about: 'Zone, easting, northing and datum', parts: [
 				{ text: '<b>NAD83, zone 13U, 527365 E, 5586802 N</b> has everything you need.' },
@@ -24,18 +24,17 @@ const Lessons = (function () {
 				{ list: ['<b>No zone:</b> off by about 425 km, or any number of times that.', '<b>No datum:</b> off by about 220 m in Canada, if it’s NAD27. It looks fine on a map, so it’s the most dangerous one to leave out.', '<b>No hemisphere:</b> only matters if someone could think you’re south of the equator.', '<b>No band:</b> nothing lost.'] },
 				{ text: 'Put the zone and datum in every file, every table and every photo of a GPS screen.' },
 			], check: { ask: 'A report’s table of drill holes gives eastings and northings only. Which missing part is hardest to notice?', choices: [['The datum', true, 'The holes still plot on the property, about 220 m off.'], ['The zone', false, 'A wrong one puts them in another province.'], ['The band', false, 'It isn’t needed.']] }, practice: ['parts', 'errors'], tool: 'mismatch' },
+			{ id: 'under', title: 'The datum behind the grid', about: 'NAD27, NAD83 and WGS84, in short', parts: [
+				{ text: 'UTM is only the graph paper. A <b>datum</b> says which version of the earth it’s drawn on, and there have been several. Change it, and the same rock gets new numbers.' },
+				{ explore: 'set_datums', start: { which: 'NAD27' } },
+				{ text: 'In Canada, the same easting and northing in NAD27 and NAD83 are two spots <b>about 220 m apart</b>. So “UTM zone 13” is never the whole story.' },
+				{ text: 'Why there’s more than one, and how to work out which you have, is in the <a href="/guides/geodesy/">Geodesy Guide</a>, under <b>Datums</b>. To convert, use the <a href="/coordinate-converter/">Coordinate Converter</a>.' },
+			], check: { ask: 'A 1975 report lists claim posts in UTM, zone 13, with no datum. What’s the best guess?', choices: [['NAD27', true, 'NAD83 didn’t exist yet.'], ['NAD83', false, 'It came out in 1986.'], ['WGS84', false, 'That came with GPS, in the 1980s.']] }, practice: ['errors'], tool: 'mismatch' },
 			{ id: 'uses', title: 'Where UTM is used', about: 'Maps, drill holes, lidar and search and rescue', parts: [
 				{ explore: 'set_uses', start: { which: 'Exploration' } },
 				{ text: 'It’s best for an area that fits in one zone: a property, a map sheet, a city. For a whole province or country, other grids do better. Those come later in this guide.' },
 			], check: { ask: 'Which job suits UTM best?', choices: [['A soil grid on a 5 km claim', true, 'It’s small, and everything’s in metres.'], ['A map of all of Canada', false, 'That crosses 16 zones.'], ['A flight from Regina to London', false, 'It crosses many zones. Pilots use latitude and longitude.']] }, practice: ['systems'], tool: 'systems' },
-			{ id: 'geodesy', title: 'What geodesy is', about: 'The science underneath every map', parts: [
-				{ text: '<b>Geodesy</b> is the science of measuring the earth: its size, its shape, its gravity, and where things are on it. UTM is only the last step.' },
-				{ explore: 'set_surfaces', start: { which: 'The ground' } },
-				{ list: ['<b>The ground</b> is too bumpy to do sums on.', 'So we use a smooth <b>ellipsoid</b> for latitude and longitude.', 'We use the <b>geoid</b> for heights, since water follows it.', 'Then we flatten the ellipsoid to make a <b>map</b>.'] },
-				{ text: 'A <b>datum</b> says exactly where the ellipsoid sits. Most of the trouble people have with coordinates comes from that step.' },
-			], check: { ask: 'Latitude and longitude are measured on which surface?', choices: [['The ellipsoid', true, 'A smooth ball, slightly flattened.'], ['The ground', false, 'It’s too bumpy for a formula.'], ['The geoid', false, 'That’s for heights.']] }, practice: ['earth'], tool: 'terms' },
 		] },
-
 		{ title: 'The UTM grid', lessons: [
 			{ id: 'zones', title: 'Zones', about: '60 strips, each 6° wide', parts: [
 				{ explore: 'world', start: { zone: 13 } },
@@ -84,7 +83,7 @@ const Lessons = (function () {
 				{ list: ['<b>Mercator</b> wraps a cylinder around the <b>equator</b>. It’s nearly exact there, and far too big near the poles.', '<b>Transverse Mercator</b> turns the cylinder on its side, so it touches along a <b>meridian</b>. It’s nearly exact along that line, all the way from pole to pole.', '<b>UTM</b> does that 60 times, turning the cylinder 6° each time, and uses only a narrow strip of each.'] },
 				{ explore: 'stretch', start: { lat: 50 } },
 				{ text: 'The cylinder is a picture to help you think. Really it’s a formula, chosen so that <b>angles and small shapes stay true</b>. Maps like that are called <b>conformal</b>.' },
-			], check: { ask: 'Why is UTM made of narrow strips?', choices: [['Each map is only accurate close to its central meridian', true, 'So it uses a strip, then starts again.'], ['Old paper was narrow', false, 'It’s about distortion.'], ['To match time zones', false, 'Those are 15° wide, and follow borders.']] }, practice: ['scale', 'earth'], tool: 'grids' },
+			], check: { ask: 'Why is UTM made of narrow strips?', choices: [['Each map is only accurate close to its central meridian', true, 'So it uses a strip, then starts again.'], ['Old paper was narrow', false, 'It’s about distortion.'], ['To match time zones', false, 'Those are 15° wide, and follow borders.']] }, practice: ['scale'], tool: 'grids' },
 			{ id: 'secant', title: 'Scale factor and 0.9996', about: 'Spreading the error evenly', parts: [
 				{ text: 'If the cylinder just touched the central meridian, every distance off to the side would be too long, and worse toward the edges. So UTM shrinks the whole map slightly, to <b>0.9996</b> of its size at the centre.' },
 				{ explore: 'secant', start: { where: 'middle' } },
@@ -115,7 +114,6 @@ const Lessons = (function () {
 				{ explore: 'world', start: { zone: 32 } },
 			], check: { ask: 'What covers the North Pole?', choices: [['UPS, a polar grid', true, 'Universal Polar Stereographic.'], ['Zone 60', false, 'All 60 zones would come to a point there.'], ['Nothing', false, 'It has a grid of its own.']] }, practice: ['zones'], tool: 'zone' },
 		] },
-
 		{ title: 'Using UTM', lessons: [
 			{ id: 'onamap', title: 'Reading UTM from a topographic map', about: 'Right, then up', parts: [
 				{ text: 'On a 1:50,000 sheet, the grid’s lines are 1 km apart. Along the edges, two large digits number each line. The full number is at the corners.' },
@@ -135,6 +133,20 @@ const Lessons = (function () {
 				{ list: ['<b>Distance:</b> square both, add them, and take the square root.', '<b>Bearing:</b> the angle whose tangent is east over north. In a spreadsheet: =MOD(DEGREES(ATAN2(north, east)), 360).'] },
 				{ text: 'That bearing is from <b>grid north</b>. And it only works if both points are in the <b>same zone and datum</b>.' },
 			], check: { ask: 'Hole A is at 527,000 E, 5,586,000 N. Hole B is at 527,600 E, 5,585,200 N. How far apart are they?', choices: [['1,000 m', true, '600 and 800 make 1,000.'], ['1,400 m', false, 'That’s going around the corner.'], ['800 m', false, 'That’s only the north part.']] }, practice: ['distances'], tool: 'distance' },
+			{ id: 'project', title: 'A point from a bearing and distance', about: 'Where a line or a hole ends up', parts: [
+				{ text: 'You’re at a known point. Something’s 1,000 m away at 120°. What are its coordinates? Split the line into <b>east</b> and <b>north</b>, and add.' },
+				{ explore: 'ray', start: { bearing: 120, far: 1000 } },
+				{ list: ['<b>New easting</b> = old easting + distance × sin(bearing)', '<b>New northing</b> = old northing + distance × cos(bearing)'] },
+				{ text: 'Sine goes with <b>east</b> here, since bearings start at north and turn clockwise. In maths class, angles start at east, so it’s the other way around.' },
+				{ text: 'The bearing has to be from <b>grid</b> north. Near a zone’s edge, a true bearing used by mistake puts a point 1 km away off by about 40 m. For a drill hole, use the distance across the ground, and not the length of the hole.' },
+			], check: { ask: 'You go 500 m at 270°. What changes?', choices: [['Easting drops by 500', true, '270° is due west.'], ['Northing drops by 500', false, 'That’s 180°, south.'], ['Easting grows by 500', false, 'That’s 90°, east.']] }, practice: ['pointing'], tool: 'project' },
+			{ id: 'area', title: 'Area from corners', about: 'Hectares from a list of coordinates', parts: [
+				{ text: 'UTM makes areas easy. With each corner’s easting and northing, one sum gives the area of any shape with straight sides. It’s called the <b>shoelace formula</b>.' },
+				{ explore: 'patch', start: { stretch: 800, slant: 0 } },
+				{ list: ['Go around the corners <b>in order</b>.', 'For each side, multiply this easting by the next northing, and take away the next easting times this northing.', 'Add them all up, drop any minus sign, and halve it.', 'Divide by 10,000 for <b>hectares</b>.'] },
+				{ text: 'An area changes by the scale factor <b>twice</b>, once for each direction. At a central meridian, 100 hectares on the grid is really about 100.08. With Regina’s height, it’s 100.1. That’s nothing for a claim sketch, and something for a land title.' },
+				{ text: 'If the corners are out of order, the sides cross and the answer’s too small. Look at the drawing.' },
+			], check: { ask: 'A square claim is 500 m on each side. How many hectares?', choices: [['25', true, '500 × 500 is 250,000 m², and a hectare is 10,000.'], ['250', false, 'Check the zeros. A hectare is 100 m by 100 m.'], ['2.5', false, 'That’s about 158 m on a side.']] }, practice: ['areas'], tool: 'area' },
 			{ id: 'ground', title: 'Grid and ground distances', about: 'The combined factor', parts: [
 				{ text: 'A tape or a total station measures on the <b>ground</b>. Coordinates give <b>grid</b> distances. Two things make them differ.' },
 				{ list: ['<b>Scale factor:</b> the map’s own stretching, 0.9996 to about 1.0002 here.', '<b>Height factor:</b> the ground is above the ellipsoid, where everything’s slightly larger. Divide the earth’s radius by the radius plus your height. At 500 m it’s 0.99992.'] },
@@ -160,7 +172,7 @@ const Lessons = (function () {
 				{ list: ['<b>Position format:</b> UTM UPS.', '<b>Map datum:</b> match your map or project. NAD83, usually. NAD27 Canada, for an old sheet.', '<b>North reference:</b> true, grid or magnetic. Match your compass and your notes.', '<b>Units:</b> metres, for heights too.'] },
 				{ text: 'Before you start, stand somewhere you know, such as a survey marker or a clear road junction. Compare. If it’s about 220 m off to the north or south, it’s the datum.' },
 				{ text: 'On many handhelds, “NAD83” and “WGS84” give the same numbers. The maker has ignored the 1 to 2 m between them, which is less than the unit’s own error.' },
-			], check: { ask: 'Your GPS puts you about 220 m south of a junction on a new NAD83 map. What’s the likely cause?', choices: [['It’s set to NAD27', true, 'NAD27 northings here are about 220 m smaller.'], ['Weak signal', false, 'That gives a scatter, and usually under 20 m.'], ['The wrong zone', false, 'That would be hundreds of kilometres.']] }, practice: ['errors', 'shift'], tool: 'mismatch' },
+			], check: { ask: 'Your GPS puts you about 220 m south of a junction on a new NAD83 map. What’s the likely cause?', choices: [['It’s set to NAD27', true, 'NAD27 northings here are about 220 m smaller.'], ['Weak signal', false, 'That gives a scatter, and usually under 20 m.'], ['The wrong zone', false, 'That would be hundreds of kilometres.']] }, practice: ['errors'], tool: 'mismatch' },
 			{ id: 'writing', title: 'Writing coordinates down', about: 'So that someone can use them in 40 years', parts: [
 				{ text: 'For one point: <b>NAD83(CSRS), UTM zone 13N, 527365 E, 5586802 N, ±5 m, handheld GPS, 2027-01-01</b>.' },
 				{ heading: 'For a table' },
@@ -168,7 +180,6 @@ const Lessons = (function () {
 				{ text: 'The <a href="/guides/databases/">Databases Guide</a> has more on tables, and the <a href="/guides/reporting/">Reporting Guide</a> covers what assessment reports need.' },
 			], check: { ask: 'You convert a 1974 table from NAD27 to NAD83. What do you do with the old columns?', choices: [['Keep them, labelled NAD27', true, 'Then anyone can check or redo it.'], ['Delete them, so nobody gets confused', false, 'If the conversion was wrong, the original’s gone.'], ['Type over them', false, 'That’s how points get converted twice.']] }, practice: ['errors'], tool: 'mismatch' },
 		] },
-
 		{ title: 'How UTM came about', lessons: [
 			{ id: 'need', title: 'Why armies wanted a grid', about: 'Aiming at what you can’t see', parts: [
 				{ text: 'By the First World War, guns could hit targets far out of sight. To aim, you needed the distance and direction between two places on a map, quickly. In latitude and longitude, that’s hard arithmetic. On a square grid, it’s easy.' },
@@ -179,7 +190,7 @@ const Lessons = (function () {
 			{ id: 'story', title: 'From Mercator to UTM', about: 'Four hundred years, step by step', parts: [
 				{ explore: 'tale_utm', start: { which: 'Mercator’s map' } },
 				{ text: 'No one person invented UTM. The map itself is mostly Lambert’s, Gauss’s and Krüger’s. The strips, the 500,000 and the 6° came from German and Soviet surveyors. The American army put those together with 0.9996, and made one system for the world.' },
-			], check: { ask: 'Who published the formulas that made the projection practical, in 1912?', choices: [['Louis Krüger', true, 'It’s often called the Gauss–Krüger projection.'], ['Gerardus Mercator', false, 'He drew his map in 1569.'], ['The U.S. Army', false, 'They adopted UTM in 1947.']] }, practice: ['history', 'order'], tool: 'terms' },
+			], check: { ask: 'Who published the formulas that made the projection practical, in 1912?', choices: [['Louis Krüger', true, 'It’s often called the Gauss–Krüger projection.'], ['Gerardus Mercator', false, 'He drew his map in 1569.'], ['The U.S. Army', false, 'They adopted UTM in 1947.']] }, practice: ['history'], tool: 'terms' },
 			{ id: 'who', title: 'Who was first?', about: 'American tables and German photo maps', parts: [
 				{ text: 'American histories say the U.S. Army Corps of Engineers developed UTM in the 1940s. The army adopted it in <b>1947</b>, and the other services in <b>1949</b>.' },
 				{ text: 'In 2014, researchers in Germany’s military archive found photo maps of East Prussia and Estonia from about <b>1943 and 1944</b>. Each has “UTMREF” written on it, with a zone, a band and two letters, just as MGRS has today. They argue that the German military used it first, and that the Americans took over the lettering.' },
@@ -196,159 +207,9 @@ const Lessons = (function () {
 				{ text: 'Canada was a founding member of NATO, which took up UTM around 1951. The national topographic maps were partly the military’s work, so they carried the grid. Today’s 1:50,000 and 1:250,000 sheets are drawn <b>on</b> UTM, and the grid is printed over them in blue.' },
 				{ text: 'The early sheets used NAD27. From the late 1980s, new editions changed to NAD83. In that change, many sheets were printed with the <b>wrong letters</b> for their 100 km squares. Natural Resources Canada has a page with the corrections. The eastings and northings are fine.' },
 				{ text: 'For geologists, metres on the map were worth more than the letters. By the 1980s, most exploration reports gave UTM, often without saying which datum.' },
-				{ explore: 'set_people', start: { which: 'William F. King' } },
+				{ explore: 'tale_utm', start: { which: 'On Canada’s maps' } },
 			], check: { ask: 'What was wrong with many NAD83 map sheets?', choices: [['The two letters for the 100 km squares', true, 'The ordinary coordinates are right.'], ['The eastings', false, 'Those were fine.'], ['They were upside down', false, 'Only the letters were wrong.']] }, practice: ['history', 'mgrs'], tool: 'terms' },
 		] },
-
-		{ title: 'The shape of the earth', lessons: [
-			{ id: 'shadow', title: 'How big is the earth?', about: 'Measured with a shadow', parts: [
-				{ text: 'About 240 BCE, Eratosthenes ran the library at Alexandria, in Egypt. He’d heard that at noon on the longest day, the sun shone straight down a well in Syene, now Aswan. In Alexandria, it cast a shadow at about <b>7.2°</b>.' },
-				{ explore: 'shadow', start: { angle: 7.2, far: 800 } },
-				{ text: 'The sun’s rays are parallel. So the difference comes from the ground curving, and 7.2° is one-fiftieth of a circle. The earth must be 50 times as far around as the distance between the cities.' },
-				{ text: 'He got 250,000 <i>stadia</i>. Nobody’s sure how long his stadion was, so his answer was anywhere from nearly perfect to about 15% too large. The method is exactly right.' },
-			], check: { ask: 'Two towns are 555 km apart, north to south. At noon the sun is 5° higher in one. How far around is the earth?', choices: [['About 40,000 km', true, '5° is 1/72 of a circle, and 72 × 555 is 39,960.'], ['About 2,800 km', false, 'That’s 5 × 555.'], ['About 200,000 km', false, 'That’s 360 × 555.']] }, practice: ['round'], tool: 'degree' },
-			{ id: 'flattened', title: 'It isn’t quite round', about: 'Newton, Lapland and the Andes', parts: [
-				{ text: 'In 1687, Isaac Newton reasoned that a spinning earth should bulge at the equator. French measurements seemed to show the opposite, that it was longer from pole to pole.' },
-				{ text: 'So in the 1730s, France sent two expeditions to measure one degree of latitude: one to <b>Lapland</b>, near the Arctic Circle, and one to what’s now <b>Ecuador</b>. If the earth is flattened, it curves less near the poles, so a degree there should be longer. It was. Newton was right.' },
-				{ explore: 'flat', start: { times: '1' } },
-				{ text: 'The earth is <b>21 km</b> shorter from centre to pole than from centre to equator. That’s 1 part in 298. You’d never see it, but ignore it and a map of Canada is off by kilometres.' },
-			], check: { ask: 'Where is a degree of latitude longest?', choices: [['Near the poles', true, 'It curves less there: 111.7 km, against 110.6 at the equator.'], ['At the equator', false, 'That’s where a degree of longitude is longest.'], ['It’s the same everywhere', false, 'Only on a perfect ball.']] }, practice: ['earth'], tool: 'degree' },
-			{ id: 'ellipsoids', title: 'Ellipsoids', about: 'A flattened ball, and two numbers', parts: [
-				{ text: 'An <b>ellipsoid</b> is a ball flattened evenly. It takes two numbers: the radius at the equator, and how flat it is. (Older books say <b>spheroid</b>.)' },
-				{ explore: 'ellipsoids', start: { id: 'clarke' } },
-				{ text: 'Every country used to choose the one that fit its own land best. That’s why there are so many. Satellites gave us one that fits the whole earth, <b>GRS80</b>, in 1980.' },
-				{ text: 'WGS84’s ellipsoid was meant to be the same as GRS80’s. A rounding difference makes it 0.1 mm different at the poles. You can forget about that. The <b>datums</b> are different for other reasons.' },
-			], check: { ask: 'What two numbers describe an ellipsoid?', choices: [['Its radius at the equator, and its flattening', true, 'The rest can be worked out.'], ['Latitude and longitude', false, 'Those are places on it.'], ['Mass and volume', false, 'It’s only a shape.']] }, practice: ['earth'], tool: 'degree' },
-			{ id: 'twolatitudes', title: 'What latitude really measures', about: 'Straight out of the surface, and not from the centre', parts: [
-				{ text: 'On a perfect ball, a line straight up from the ground goes through the centre. On a flattened one, it misses. So there are two latitudes.' },
-				{ explore: 'latitudes', start: { lat: 50 } },
-				{ list: ['<b>Geodetic:</b> the angle of the line straight out of the ellipsoid. It’s the one on every map.', '<b>Geocentric:</b> the angle at the earth’s centre. Used in some physics and geophysics.'] },
-				{ text: 'They agree at the equator and the poles. At 45°, they’re 0.19° apart, which is 21 km on the ground. If someone’s own formula is about 20 km off, this is a likely reason.' },
-			], check: { ask: 'Which latitude does a GPS show?', choices: [['Geodetic', true, 'Like every map.'], ['Geocentric', false, 'It’s worked out inside, then converted.'], ['Magnetic', false, 'That’s a third thing, used for auroras.']] }, practice: ['earth'], tool: 'degree' },
-			{ id: 'degrees', title: 'How long is a degree?', about: '111 km north, and it depends, east', parts: [
-				{ explore: 'degree', start: { lat: 50 } },
-				{ text: 'A degree of <b>latitude</b> is about 111 km everywhere. A degree of <b>longitude</b> is 111 km at the equator, 71 km at Regina, 56 km at the 60th parallel, and nothing at the pole.' },
-				{ text: 'So you can’t use Pythagoras on degrees. At Regina, 0.01° north is 1,112 m, and 0.01° east is only 710 m. A “square” in degrees is a tall rectangle on the ground.' },
-				{ text: 'For a rough sum, multiply the longitude difference by 111 km and by the cosine of the latitude.' },
-			], check: { ask: 'At 60° north, about how long is a degree of longitude?', choices: [['56 km', true, 'The cosine of 60° is a half.'], ['111 km', false, 'That’s at the equator.'], ['67 km', false, 'That’s 111 × 60%. Use the cosine.']] }, practice: ['round', 'earth'], tool: 'degree' },
-			{ id: 'triangulation', title: 'Triangulation', about: 'One measured line, and a lot of angles', parts: [
-				{ text: 'Before satellites, measuring long distances over hills and rivers was slow and poor. Measuring <b>angles</b> was quick and very good. So surveyors measured one line, then did everything else with angles.' },
-				{ explore: 'chain', start: { step: 1 } },
-				{ text: 'Chains of triangles crossed whole continents. Stations went on hilltops, or on wooden towers in the bush. Lamps were sighted at night, when the air was steadier. Every so often a new baseline was measured, to check.' },
-				{ text: 'Small errors still built up along each chain. That’s why old datums are <b>stretched unevenly</b>, and why one simple shift can’t fix NAD27.' },
-			], check: { ask: 'In triangulation, what’s measured directly?', choices: [['One side, and all the angles', true, 'The other sides are worked out.'], ['Every side', false, 'That’s trilateration, which needed radio or lasers.'], ['Only angles', false, 'Without one length, you’d have the shape and not the size.']] }, practice: ['earth'], tool: 'cases' },
-			{ id: 'history', title: 'Measuring the earth over time', about: 'From wells to satellites', parts: [
-				{ explore: 'tale_size', start: { which: 'Eratosthenes' } },
-				{ explore: 'set_people', start: { which: 'Gladys West' } },
-			], check: { ask: 'What did satellites give geodesy that triangles couldn’t?', choices: [['The earth’s centre', true, 'Everything in orbit goes around it.'], ['Angles', false, 'Triangulation was very good at those.'], ['The first measure of its size', false, 'That’s over 2,000 years old.']] }, practice: ['order', 'earth'], tool: 'terms' },
-		] },
-
-		{ title: 'Datums', lessons: [
-			{ id: 'datum', title: 'What a datum is', about: 'An ellipsoid, and where it’s put', parts: [
-				{ text: 'An ellipsoid is only a shape. To give a place coordinates, you have to decide where that shape sits: where its centre is, and which way it’s turned. That’s a <b>datum</b>.' },
-				{ explore: 'set_datumkinds', start: { which: 'Local' } },
-				{ text: 'Move the ellipsoid, and the same rock gets a new latitude and longitude. The rock hasn’t moved. So two maps can both be right and disagree by 200 m.' },
-				{ text: 'People also say <b>reference frame</b>. It’s much the same thing, for the modern kind: a datum made real by stations with measured coordinates.' },
-			], check: { ask: 'You change a project from NAD27 to NAD83. What happened to the drill holes?', choices: [['Nothing. Only their numbers changed', true, 'They’re where they were drilled.'], ['They moved about 220 m', false, 'The steel’s in the same place.'], ['They moved about 1.5 m', false, 'Nothing moved.']] }, practice: ['datums'], tool: 'datum' },
-			{ id: 'nad27', title: 'NAD27', about: 'A continent hung from a ranch in Kansas', parts: [
-				{ text: 'The <b>North American Datum of 1927</b> uses Clarke’s ellipsoid from 1866. It’s pinned at one point: a bronze mark on <b>Meades Ranch</b>, in Kansas. Every other coordinate was worked out from there, triangle by triangle.' },
-				{ text: 'It fit North America well. But its centre is over 200 m from the earth’s real one. And the farther you went from Kansas, the more the errors built up, by several metres in parts of Canada.' },
-				{ text: 'You’ll meet it in anything from before about 1990: reports, claim maps, drill logs and older map sheets. Many don’t say so.' },
-				{ explore: 'datum', start: { place: 'Regina' } },
-			], check: { ask: 'A 1968 drill log gives UTM coordinates, with no datum. What should you assume?', choices: [['NAD27, until you can check', true, 'NAD83 didn’t exist until 1986.'], ['NAD83', false, 'It was 18 years away.'], ['WGS84', false, 'That came in the 1980s.']] }, practice: ['datums', 'shift'], tool: 'datum' },
-			{ id: 'nad83', title: 'NAD83', about: 'The same idea, centred on the earth', parts: [
-				{ text: 'By the 1970s, satellites had found the earth’s centre, and computers could work out a whole continent at once. The U.S., Canada and others redid everything: about 250,000 stations together. The result, in 1986, was the <b>North American Datum of 1983</b>.' },
-				{ list: ['It uses the <b>GRS80</b> ellipsoid.', 'It was meant to be centred on the earth. Better measurements later showed its centre is about <b>2 m</b> off.', 'It’s <b>fixed to the North American plate</b>, so coordinates here hardly change.'] },
-				{ text: 'That first version is now called <b>NAD83 (original)</b>. It was still built mostly from triangles, so it has errors of up to about a metre in places.' },
-			], check: { ask: 'What’s the biggest difference between NAD27 and NAD83?', choices: [['NAD83 is centred on the earth, or nearly, and NAD27 is pinned to a spot in Kansas', true, 'And they use different ellipsoids.'], ['NAD83 is in metres', false, 'Either can be in metres or degrees.'], ['NAD27 is only for the U.S.', false, 'Canada used it for about 60 years.']] }, practice: ['datums'], tool: 'datum' },
-			{ id: 'twoshifts', title: 'Why the shift is 220 m in UTM and 40 m in degrees', about: 'Different earths, different distances', parts: [
-				{ text: 'This confuses nearly everyone. In Regina, NAD27 and NAD83 are about <b>226 m</b> apart in UTM, but only about <b>40 m</b> apart in latitude and longitude. Both are right.' },
-				{ explore: 'twoways', start: { place: 'Regina' } },
-				{ list: ['<b>In degrees,</b> the shift is from moving the ellipsoid.', '<b>In UTM,</b> there’s more. A northing is the distance from the equator along the ellipsoid. Clarke’s is flatter, and a slightly different size. So the same latitude is about 220 m farther from the equator on GRS80.'] },
-				{ text: 'This is a handy clue. If old points are off by about 220 m north to south, they were plotted from <b>UTM</b>. If they’re off by only tens of metres, and mostly east to west, they were plotted from <b>degrees</b>.' },
-			], check: { ask: 'In Regina, some old points plot about 40 m too far east, and hardly off in the north. What likely happened?', choices: [['NAD27 latitudes and longitudes were read as NAD83', true, 'In degrees, the shift there is mostly west.'], ['NAD27 UTM was read as NAD83', false, 'That would be about 220 m off to the south.'], ['The wrong zone', false, 'That’s hundreds of kilometres.']] }, practice: ['shift'], tool: 'datum' },
-			{ id: 'wgs84', title: 'WGS84 and ITRF', about: 'What your phone uses', parts: [
-				{ text: '<b>WGS84</b> is the American military’s datum, made for GPS. <b>ITRF</b> is the scientific one, kept by an international group. They’ve been lined up to within a few centimetres, so for most purposes they’re the same.' },
-				{ text: 'NAD83 and WGS84 were meant to match, and in the 1980s nobody could tell them apart. Now we can. In Saskatchewan they differ by about <b>1.5 m</b>, and the gap is growing.' },
-				{ explore: 'drift', start: { place: 'Regina', year: 2025 } },
-				{ text: 'For a soil sample, it doesn’t matter. For lidar, property lines or a mine, it does. And be careful: much software treats them as the same, without telling you.' },
-			], check: { ask: 'Your drone’s picture sits about 1.5 m from the survey points everywhere. What’s likely?', choices: [['One’s in WGS84 and the other’s in NAD83', true, 'It’s the right size, and the same everywhere.'], ['One’s in NAD27', false, 'That’s tens to hundreds of metres.'], ['Bad satellites', false, 'That wouldn’t be the same everywhere.']] }, practice: ['modern', 'shift'], tool: 'datum' },
-			{ id: 'plates', title: 'The ground moves', about: 'Two centimetres a year, and why dates matter', parts: [
-				{ text: 'North America is moving. In Saskatchewan, it’s about <b>2 cm a year</b> to the west-southwest, compared with the rest of the world. In ten years, that’s 20 cm.' },
-				{ explore: 'drift', start: { place: 'Regina', year: 2050 } },
-				{ list: ['<b>ITRF and WGS84</b> don’t follow any plate. So a post’s coordinates change every year, and need a date: an <b>epoch</b>, such as 2020.0.', '<b>NAD83</b> turns with the plate, so a post’s coordinates stay put. But it drifts away from GPS.'] },
-				{ text: 'Neither is wrong. One is steady for a surveyor, and the other for a satellite. Australia moves 7 cm a year, and had to update its maps by 1.8 m so that phones would match.' },
-			], check: { ask: 'Why do ITRF coordinates need a date?', choices: [['The ground moves, so they change', true, 'About 2 cm a year here.'], ['The satellites get replaced', false, 'That doesn’t change where a post is.'], ['The ellipsoid grows', false, 'It’s a fixed shape.']] }, practice: ['modern'], tool: 'datum' },
-			{ id: 'csrs', title: 'NAD83(CSRS), versions and epochs', about: 'Canada’s improved NAD83', parts: [
-				{ text: 'In the 1990s, Canada measured NAD83 again with GPS, from a network of pillars set in rock. The result is <b>NAD83(CSRS)</b>, for the Canadian Spatial Reference System. It’s good to centimetres, and includes height.' },
-				{ text: 'It has <b>versions</b>, up to v8 in 2024, and provinces use different <b>epochs</b>:' },
-				{ list: ['<b>Saskatchewan,</b> Quebec and New Brunswick: 1997', '<b>Alberta, Manitoba,</b> Ontario and most others: 2010', '<b>BC’s mainland</b> and Yukon: 2002'] },
-				{ text: 'The difference between them is mostly in height, since the land’s still rising after the ice age. Sideways, it’s a centimetre or so on the Prairies.' },
-				{ text: 'For exploration, “NAD83” is usually enough to say. For survey work, give it all: <b>NAD83(CSRS) v7, epoch 2010.0</b>.' },
-			], check: { ask: 'What does CSRS add to NAD83?', choices: [['A much better measurement, by GPS', true, 'Centimetres, and not up to a metre.'], ['A new ellipsoid', false, 'It’s still GRS80.'], ['A new grid', false, 'UTM works on top of either.']] }, practice: ['modern'], tool: 'datum' },
-			{ id: 'natrf', title: 'What’s replacing NAD83', about: 'NATRF2022, and another shift', parts: [
-				{ text: 'The U.S. and Canada are replacing NAD83 with the <b>North American Terrestrial Reference Frame of 2022</b>, or <b>NATRF2022</b>. It’s centred properly on the earth, and turns with the plate.' },
-				{ list: ['As of late 2026, Canada’s federal government planned to start using it in <b>early 2027</b>.', '<b>Provinces decide for themselves,</b> and are expected to by about 2030.', 'Coordinates will change by about <b>1 to 2 m</b>. In Saskatchewan, it’s about 1.5 m.', '<b>Canada’s geoid</b> will be updated as well.'] },
-				{ text: 'So for some years there will be files in both. That’s like the change from NAD27, with one difference: 220 m is easy to see, and 1.5 m isn’t. Label everything.' },
-				{ explore: 'tale_canada', start: { which: 'NATRF2022' } },
-			], check: { ask: 'Why will the change to NATRF2022 be harder to catch than NAD27 to NAD83?', choices: [['It’s only 1 to 2 m, so mistakes won’t stand out', true, 'They’ll look like ordinary GPS error.'], ['It’s secret', false, 'It’s well published.'], ['It changes the zones', false, 'UTM works the same way on it.']] }, practice: ['modern'], tool: 'datum' },
-			{ id: 'converting', title: 'Converting between datums', about: 'Three numbers, seven numbers or a grid file', parts: [
-				{ explore: 'set_convert', start: { which: 'A grid file' } },
-				{ text: 'For NAD27 in Canada, use <b>NTv2</b>, the national grid file. Software may also offer a list of “NAD27 to WGS84” choices with numbers in brackets. Many of those are three-number shifts for another country, or for one region.' },
-				{ list: ['<b>QGIS</b> may ask which to use. Pick the one with the best accuracy for your area, and let it download the grid.', '<b>The <a href="/coordinate-converter/">Coordinate Converter</a></b> uses NTv2’s numbers, and takes lists.', '<b>Check one point you know,</b> every time.'] },
-				{ text: '<b>Setting</b> a file’s datum and <b>converting</b> it are different. Setting fixes a wrong label, and changes no numbers. Converting changes the numbers. First set it right, and then convert.' },
-			], check: { ask: 'A file’s numbers are NAD27, but it’s labelled NAD83. What do you do first?', choices: [['Set its label to NAD27', true, 'Then convert it to NAD83.'], ['Convert it to NAD83', false, 'The software thinks it’s NAD83 already, so nothing would change.'], ['Convert it to NAD27', false, 'That would shift numbers that are already in it.']] }, practice: ['datums', 'errors'], tool: 'mismatch' },
-			{ id: 'which', title: 'Working out an unlabelled datum', about: 'Dates, known points and the size of the gap', parts: [
-				{ list: ['<b>Date.</b> Before about 1988, it’s NAD27. From then to the late 1990s, it could be either.', '<b>The base map.</b> If points were read off an NTS sheet, look up that sheet’s datum.', '<b>Something you can see.</b> Plot a few holes, roads or shorelines on a satellite picture, both ways.', '<b>Overlap.</b> If a newer survey has any of the same points, subtract.'] },
-				{ heading: 'In Saskatchewan, newer minus older' },
-				{ list: ['About <b>+220 m north, and 15 to 70 m west:</b> NAD27 to NAD83, in UTM.', '<b>1 to 2 m:</b> NAD83 to WGS84.', '<b>Around 400 km east or west:</b> a zone.', '<b>Different for every point:</b> not a datum. Look for typing mistakes, or poor surveying.'] },
-				{ text: 'Write down how you decided. “Assumed NAD27: fits the 1971 road” is worth a lot to the next person.' },
-			], check: { ask: 'Six holes are resurveyed. New minus old is +223, +221, +224, +222, +223 and +12 m north. What’s going on?', choices: [['Five are in NAD27. The sixth is different, so check it', true, 'It may have been converted already, or mistyped.'], ['All are in NAD27, with one good survey', false, 'The datum shift doesn’t skip a hole.'], ['All are in NAD83', false, 'Then they’d be within metres.']] }, practice: ['shift', 'errors'], tool: 'mismatch' },
-			{ id: 'canada', title: 'Canada’s datums over time', about: 'From King Mountain to satellites', parts: [
-				{ explore: 'tale_canada', start: { which: 'First triangles' } },
-				{ explore: 'set_na', start: { which: 'NAD27' } },
-				{ text: 'The Prairies had been surveyed long before any of this. The Dominion Land Survey is tied to posts in the ground, and not to a datum. The <a href="/guides/land-survey/">Land Survey Guide</a> covers that.' },
-			], check: { ask: 'How was most of Canada’s north first tied to the south?', choices: [['Radio signals timed from aircraft', true, 'Shoran, from 1949 to 1957.'], ['Triangles across the tundra', false, 'It was too large and too hard to reach.'], ['Dog sleds and tapes', false, 'Distances were far too long.']] }, practice: ['order', 'datums'], tool: 'terms' },
-			{ id: 'others', title: 'Datums elsewhere', about: 'Europe, Britain, Japan and Australia', parts: [
-				{ explore: 'set_world', start: { which: 'ED50' } },
-				{ text: 'Work abroad brings its own. Most countries have an old local datum and a new one centred on the earth, just as we do. Gaps of 100 to 1,000 m are common.' },
-				{ text: 'The best-known example is at Greenwich. Stand on the brass line at the observatory, and GPS says you’re about 102 m west of zero.' },
-			], check: { ask: 'You’re given drill collars in South America, in “UTM 19S”. What should you ask?', choices: [['Which datum', true, 'Several old ones are still in use there, hundreds of metres from WGS84.'], ['Whether it’s in metres', false, 'UTM always is.'], ['Nothing', false, 'The zone isn’t enough.']] }, practice: ['datums'], tool: 'cases' },
-		] },
-
-		{ title: 'Heights', lessons: [
-			{ id: 'heights', title: 'Ellipsoid, geoid and ground', about: 'What h, H and N are', parts: [
-				{ text: '“Above sea level” sounds simple, until you’re 1,000 km from a sea. You need a surface that carries on under the land. There are two, and they’re tens of metres apart.' },
-				{ explore: 'heights', start: { place: 'Regina' } },
-				{ list: ['<b>h, ellipsoid height:</b> above the smooth ellipsoid. It’s what GPS measures.', '<b>H, orthometric height:</b> above the geoid. It’s “above sea level”, and it’s what maps show.', '<b>N, geoid height:</b> how far the geoid is above the ellipsoid. In Canada it’s nearly always below zero.'] },
-				{ text: '<b>h = H + N</b>, so <b>H = h − N</b>. In Regina, the ground is at 577 m and N is about −19, so GPS gives about 558.' },
-			], check: { ask: 'GPS gives h = 480 m, and N is −22 m. What’s the height above sea level?', choices: [['502 m', true, '480 − (−22). Taking away a number below zero adds.'], ['458 m', false, 'That adds N. It should be taken away.'], ['480 m', false, 'That’s from the ellipsoid.']] }, practice: ['heights'], tool: 'height' },
-			{ id: 'geoid', title: 'The geoid', about: 'A lumpy sea level, made by gravity', parts: [
-				{ text: 'Gravity isn’t the same everywhere. Dense rock pulls slightly harder, and water heaps up toward it. So even with no tides or wind, the sea would have broad rises and dips, up to about <b>100 m</b> high across the world.' },
-				{ text: 'The <b>geoid</b> is that surface, carried on under the continents. It’s the real meaning of level: a ball placed on it wouldn’t roll, and water wouldn’t flow.' },
-				{ explore: 'heights', start: { place: 'Churchill' } },
-				{ text: 'Canada’s lowest part is <b>Hudson Bay</b>, at about −48 m. Some of that is left from the weight of the ice sheet, which pushed rock aside that hasn’t all flowed back. The rest is from deep in the mantle.' },
-			], check: { ask: 'Why isn’t the geoid a smooth ellipsoid?', choices: [['Gravity varies, because the earth’s rock does', true, 'So “level” is slightly bumpy.'], ['Waves', false, 'It’s what the sea would be without them.'], ['Mountains stick up through it', false, 'It’s under them.']] }, practice: ['heights', 'vertical'], tool: 'height' },
-			{ id: 'vertical', title: 'Canada’s two height datums', about: 'CGVD28 and CGVD2013', parts: [
-				{ explore: 'set_vertical', start: { which: 'CGVD28' } },
-				{ text: '<b>CGVD28</b> took the sea as zero at five tide gauges, on both coasts. But the sea isn’t level: the Pacific side stands higher than the Atlantic. Forcing them both to zero tilted the whole country’s heights.' },
-				{ text: '<b>CGVD2013</b> is a geoid model instead. The change depends on where you are:' },
-				{ list: ['Halifax: 64 cm lower', 'Regina: about 33 cm lower', 'Edmonton: 4 cm lower', 'Calgary: about 12 cm higher'] },
-				{ text: 'Not everyone has moved, so for anything about floods, drainage or groundwater, <b>ask which one</b>. 33 cm can turn a slope around.' },
-			], check: { ask: 'Two wells in Regina were levelled years apart, one in each datum. Their water levels look 30 cm different. What should you suspect?', choices: [['The datums', true, 'They’re about 33 cm apart there.'], ['Water flowing between them', false, 'Maybe, but not until the heights agree.'], ['The tide', false, 'Not in Regina.']] }, practice: ['vertical'], tool: 'height' },
-			{ id: 'levelling', title: 'Levelling and GPS heights', about: 'Two ways to get a height', parts: [
-				{ list: ['<b>Levelling:</b> a level sight to a rod behind, then to one ahead. Take one reading from the other, move on, and repeat. Slow, and good to millimetres over short distances.', '<b>GPS:</b> gives h. Take away N from a geoid model. Quick, and good to a few centimetres with good equipment.', '<b>Handheld GPS:</b> off by 10 m or more in height, often two or three times worse than its position.', '<b>Lidar:</b> good to about 10 cm, over a whole landscape.'] },
-				{ text: 'For drill collars, it’s often better to take the height from <b>lidar</b> at a good GPS position than to trust the GPS’s own height.' },
-				{ text: 'A phone’s height may come from GPS, air pressure or a map. Apps don’t always say which, or whether they’ve used a geoid.' },
-			], check: { ask: 'All your GPS collar heights are about 20 m below the lidar. Why?', choices: [['They’re from the ellipsoid, with no geoid model', true, 'N is about −20 m there.'], ['The lidar’s wrong', false, 'It’s good to about 10 cm.'], ['The ground sank', false, 'Not by 20 m.']] }, practice: ['heights', 'vertical'], tool: 'height' },
-			{ id: 'rebound', title: 'Land that’s still rising', about: 'The ice sheet’s slow release', parts: [
-				{ text: 'The last ice sheet was about 3 km thick over Hudson Bay, and it pushed the crust down by hundreds of metres. The ice was gone by about 7,000 years ago, and the land is still coming back up. That’s <b>glacial rebound</b>.' },
-				{ list: ['<b>Churchill</b> rises about 1 cm a year.', '<b>Northern Saskatchewan</b> rises by a few millimetres a year.', '<b>South of the Great Lakes,</b> the land is slowly sinking.'] },
-				{ text: 'So heights have a date, just as positions do. It’s the main reason NAD83(CSRS) needs epochs at all. The <a href="/guides/geomorphology/">Geomorphology Guide</a> has more on old shorelines.' },
-				{ explore: 'cases_otherplaces', start: { which: 'Churchill' } },
-			], check: { ask: 'A harbour in Churchill was built 100 years ago. What’s happened to its depth?', choices: [['About a metre shallower', true, '1 cm a year, for 100 years. Rising seas take some of that back.'], ['About a metre deeper', false, 'The land’s rising, not sinking.'], ['Nothing', false, 'It’s one of the fastest-rising places on the continent.']] }, practice: ['vertical'], tool: 'cases' },
-		] },
-
 		{ title: 'Compared with other systems', lessons: [
 			{ id: 'latlon', title: 'UTM and latitude and longitude', about: 'Metres or degrees', parts: [
 				{ list: ['<b>Latitude and longitude:</b> one system for the whole world, with no zones. Good for sharing a place, flying, sailing and web maps.', '<b>UTM:</b> in metres. Good for measuring, planning and working within one area.'] },
@@ -399,7 +260,6 @@ const Lessons = (function () {
 				{ text: 'For all of Saskatchewan, many people stretch zone 13 over the whole province. At the west edge, lengths are about 0.1% too long. That’s fine for a picture, and not for a survey.' },
 			], check: { ask: 'You need the area of every forest fire in Canada. Which kind of map?', choices: [['An equal-area one, such as Albers', true, 'It keeps areas right everywhere.'], ['Web Mercator', false, 'Northern fires would be several times too large.'], ['UTM', false, 'They’re spread over 16 zones.']] }, practice: ['systems'], tool: 'systems' },
 		] },
-
 		{ title: 'Working with coordinates', lessons: [
 			{ id: 'epsg', title: 'EPSG codes', about: 'One number for the whole system', parts: [
 				{ text: 'An <b>EPSG code</b> is a number for one exact system: the datum, the projection and the units. Oil companies’ surveyors in Europe started the list, and now nearly all mapping software uses it.' },
@@ -414,6 +274,12 @@ const Lessons = (function () {
 				{ heading: 'Quick checks' },
 				{ list: ['Sort by easting, then by northing, and look at both ends.', 'Make a scatter plot. A stray point shows at once.', 'Count digits: =LEN(INT(easting)) should be 6, and 7 for northing.'] },
 			], check: { ask: 'You sort a list by northing, and one is 558,680. The rest are about 5,586,000. What happened?', choices: [['A digit was dropped', true, 'It has six digits, and not seven.'], ['It’s in the southern hemisphere', false, 'Those go up to 10,000,000.'], ['It’s in another zone', false, 'That changes northing by only some kilometres.']] }, practice: ['errors', 'distances'], tool: 'distance' },
+			{ id: 'setup', title: 'Setting up a project', about: 'Decisions to make once, and write down', parts: [
+				{ text: 'Most coordinate trouble starts in the first week of a project, when nobody decided. Settle these before the first sample.' },
+				{ list: ['<b>Zone:</b> one, even if the property crosses an edge.', '<b>Datum:</b> NAD83(CSRS) for most work in Canada, with its version if you need centimetres.', '<b>Heights:</b> which datum, such as CGVD2013. Mine and hydro sites may have their own.', '<b>North:</b> grid, in every azimuth column, or true. Say which in its name.', '<b>Digits:</b> whole metres for a handheld GPS. More suggests that you know more.'] },
+				{ text: 'Then put it where nobody can miss it: in the <b>column names</b>. “E_NAD83_Z13” can’t be separated from its datum. A note on another tab can.' },
+				{ text: 'When old data comes in, keep its original columns beside the converted ones. Someday, someone will wonder if it was converted twice.' },
+			], check: { ask: 'Which column name is best?', choices: [['N_NAD83_Z13', true, 'The datum and zone go wherever the numbers do.'], ['Northing', false, 'In which zone and datum?'], ['Y', false, 'It doesn’t even say that it’s a northing.']] }, practice: ['errors'], tool: 'mismatch' },
 			{ id: 'mistakes', title: 'Common mistakes', about: 'And how each one looks on a map', parts: [
 				{ explore: 'set_mistakes', start: { which: 'NAD27 plotted as NAD83' } },
 				{ text: 'The pattern matters more than the size. <b>All points off by the same amount</b> is a system problem: a datum, zone or setting. <b>One point off</b> is a typing mistake. <b>Every point off differently</b> is poor measuring, or an old map that was lined up badly.' },
@@ -421,10 +287,10 @@ const Lessons = (function () {
 			], check: { ask: 'All of a list plots in Asia, in the right shape. What’s missing?', choices: [['The minus sign on the longitudes', true, 'They’ve gone to the other side of the world.'], ['The datum', false, 'That’s metres, not continents.'], ['The elevation', false, 'That doesn’t move a point sideways.']] }, practice: ['errors'], tool: 'mismatch' },
 			{ id: 'places', title: 'Notable Saskatchewan places', about: 'Where you can see it here', parts: [
 				{ explore: 'cases_places', start: { which: 'The 108th meridian' } },
-			], check: { ask: 'Why does one benchmark in Regina have two heights?', choices: [['They’re in two height datums', true, 'CGVD28 and CGVD2013, 33 cm apart.'], ['It was moved', false, 'It’s one mark, in one place.'], ['One’s in feet', false, 'Both are in metres.']] }, practice: ['cases-places'], tool: 'cases' },
-			{ id: 'otherplaces', title: 'Notable places outside Saskatchewan', about: 'From King Mountain to Greenwich', parts: [
-				{ explore: 'cases_otherplaces', start: { which: 'Laufenburg Bridge' } },
-			], check: { ask: 'What went wrong at Laufenburg?', choices: [['A height correction was made the wrong way', true, 'So 27 cm became 54.'], ['Nobody knew the two countries’ heights differed', false, 'They knew, and allowed for it.'], ['The river rose', false, 'It was in the sums.']] }, practice: ['cases-otherplaces'], tool: 'cases' },
+			], check: { ask: 'What happens to eastings as you drive east across the 108th meridian?', choices: [['They drop from about 715,000 to about 285,000', true, 'You’ve left zone 12’s east edge for zone 13’s west edge.'], ['Nothing', false, 'They carry on only inside one zone.'], ['They go below zero', false, 'The 500,000 added stops that.']] }, practice: ['cases-places'], tool: 'cases' },
+			{ id: 'otherplaces', title: 'Notable places outside Saskatchewan', about: 'From Calgary to Svalbard', parts: [
+				{ explore: 'cases_otherplaces', start: { which: 'Hanover' } },
+			], check: { ask: 'You walk south across the equator. What does your northing do?', choices: [['Jumps from near 0 to near 10,000,000', true, 'The south has 10,000,000 added.'], ['Goes below zero', false, 'The number added is there to prevent that.'], ['Stays near 0', false, 'Only on the north side.']] }, practice: ['cases-otherplaces'], tool: 'cases' },
 			{ id: 'glossary', title: 'Terminology', about: 'Pairs that are easily confused', parts: [
 				{ list: ['<b>UTM</b> and <b>datum:</b> the grid, and the earth it’s drawn on. You need both.', '<b>Ellipsoid</b> and <b>datum:</b> a shape, and a shape put in place.', '<b>Ellipsoid</b> and <b>geoid:</b> smooth and made by a formula, or bumpy and made by gravity.', '<b>Zone</b> and <b>band:</b> which strip, and how far north in it.', '<b>Convergence</b> and <b>declination:</b> true north to grid north, and true north to magnetic north.', '<b>Scale</b> and <b>scale factor:</b> 1:50,000 is how much smaller the map is. 0.9996 is how much it’s stretched.', '<b>Set</b> and <b>convert:</b> fix the label, or change the numbers.', '<b>NAD83</b> and <b>WGS84:</b> about 1.5 m apart here, and growing.'] },
 				{ text: 'The rest are in the glossary, under Tools.' },

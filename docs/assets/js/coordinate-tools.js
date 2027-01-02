@@ -1,8 +1,11 @@
-(function () {
+// The tools that read, check and convert coordinates, shared by the UTM and Geodesy Guides.
+//   CoordinateTools(learn)   takes what learn.js gives back, and returns every tool. Each guide's app.js picks the ones it wants,
+//                            by ID. Some use the guide's own Facts (systems)
+// Load it after geodesy.js. Nothing here runs until a guide asks for it.
+function CoordinateTools(learn) {
 	const { say, whole } = Draw, G = Geodesy;
 
-	// The lessons, the problems and the tabs are the shared part of every guide: learn.js. ToolParts is in learn-parts.js
-	const learn = Learn({ key: 'utm-geodesy-guide' }), { el, start, number, box, result, problem } = learn;
+	const { el, number, box, result, problem } = learn;
 	const { typed, figure, pair, note, table, select, example, unread, UNREAD } = ToolParts(learn);
 	const dotted = text => /[.?!]$/.test(text) ? text : `${text}.`, along = metres => metres < 1000 ? `${say(metres, 4)} m` : `${say(metres / 1000, 4)} km`, sideways = (value, digits = 2) => Math.abs(value) < 0.005 ? 'none' : `${Math.abs(value).toFixed(digits)}° ${value < 0 ? 'west' : 'east'}`, west = value => `${say(Math.abs(value), 6)}° ${value < 0 ? 'west' : 'east'}`, turn = value => `${(((value % 360) + 360) % 360).toFixed(1)}°`;
 	const card = (title, under, ...lines) => el('div', { className: 'found-item' }, el('h3', { textContent: title }), el('p', { className: 'muted', textContent: under }), ...lines.filter(Boolean).map(textContent => el('p', { textContent })));
@@ -16,7 +19,7 @@
 	const inSask = ({ lat, lon }) => lat >= 49 && lat <= 60 && lon >= -110 && lon <= -101.36, inCanada = ({ lat, lon }) => G.geoid(lat, lon) !== null && lat > 41.5 && lon > -141.1;
 	const mapOf = one => inSask(one) ? figure({ province: { at: [one] } }) : one.lat > 42 && one.lat < 74 && one.lon > -144 && one.lon < -48 ? figure({ canada: { zone: one.zone, at: [one] } }) : figure({ world: { zone: one.zone } });
 
-	const TOOLS = {
+	return {
 		read: { name: 'Read a coordinate', about: 'Type it almost any way, and see it in UTM, MGRS and degrees, with what each part means.', fields: () => [box('read-spot', KINDS, SPOT, 'text'), select('read-datum', 'Its datum', ON), example('read', { 'read-spot': '13U 527365 5586802', 'read-datum': 'grs80' })],
 			answer() {
 				const ellipsoid = typed('read-datum', 'grs80'), { empty, wrong, one } = spot('read-spot', ellipsoid); if (empty) return problem(`Type a coordinate, such as ${SPOT}, 13U ER 27365 86802, or 50.4326, -104.6147.`); if (wrong) return problem(wrong); if (pole(one)) return problem(POLE);
@@ -105,16 +108,5 @@
 				const id = typed('systems-id', 'UTM'), [name, words, steps] = [...Facts.SETS.grids.items, ['MGRS', 'UTM, with letters for 100 km squares', ['Such as 13U ER 27364 86801', 'Fewer digits mean a larger square', 'Military, and search and rescue']], ['Land survey', 'Townships, sections and LSDs, marked with posts', ['Such as 04-12-017-20W2', 'An LSD is a square, about 400 m across', 'Titles, leases and licences on the Prairies']], ['Degrees', 'Angles, with no zones', ['Such as 50.4326, -104.6147', 'One system for the world', 'Sharing a place, flying and sailing']]].find(([each]) => each === id);
 				return [result(name === 'Land survey' ? 'Dominion Land Survey' : name === 'Degrees' ? 'Latitude and longitude' : name, dotted(words)), el('ul', {}, ...steps.map(textContent => el('li', { textContent }))), ...(id === 'UTM' ? [figure({ canada: { zone: 13 } })] : id === 'MGRS' ? [figure({ letters: { lat: 50.4326, lon: -104.6147 } })] : []), ...(id === 'Land survey' ? [link('There’s more in the ', '/guides/land-survey/', 'Land Survey Guide')] : [])];
 			} },
-
-		cases: Places.tool({ el, box, result, problem, typed, select }),
-
-		terms: { name: 'Glossary', about: 'Words and abbreviations used with coordinates, with a note on each.', fields: () => [box('terms-find', 'Look for', 'geoid, epoch, false easting…', 'search'), select('terms-group', 'Or pick a subject', [...Facts.GROUPS.map(name => [name, name]), ['all', 'All of them']])],
-			answer() {
-				const find = String(typed('terms-find')).trim().toLowerCase(), group = typed('terms-group') || Facts.GROUPS[0], has = one => one.name.toLowerCase().includes(find), all = Facts.TERMS.filter(one => find ? `${one.name} ${one.means} ${one.note}`.toLowerCase().includes(find) : group === 'all' || one.group === group).sort((a, b) => (find ? has(b) - has(a) : 0) || a.name.localeCompare(b.name));
-				if (!all.length) return problem('No term here matches that. Try part of it, or pick a subject.');
-				return [el('div', { className: 'candidates' }, ...all.map(({ name, means, note: more }) => card(name, dotted(means), dotted(more))))];
-			} },
 	};
-
-	start(TOOLS);
-})();
+}

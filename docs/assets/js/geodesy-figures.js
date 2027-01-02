@@ -16,7 +16,7 @@
 //   heights     { names }                   ground, geoid and ellipsoid
 //   shift       { e, n, from, to }          one place, in two datums
 //   letters     { lat, lon }                100 km squares and their letters
-const Figures = (function () {
+const GeodesyFigures = (function () {
 	const { clamp, path, line, text, rect, dot, svg, arrow, say, whole, figures } = Draw, G = Geodesy, on = (x, y, said, look = 'small') => text(x, y, said, `on-land ${look}`), range = (from, to, step = 1) => Array.from({ length: Math.floor((to - from) / step + 1e-9) + 1 }, (_, i) => from + i * step);
 	const SHADES = ['zone-a', 'zone-b', 'zone-c'];
 

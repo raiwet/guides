@@ -1,4 +1,4 @@
-"""Makes docs/utm-geodesy/assets/js/canada.js: how high the geoid is, and how far NAD27 is from NAD83, across Canada.
+"""Makes docs/assets/js/canada.js: how high the geoid is, and how far NAD27 is from NAD83, across Canada.
 
 From Natural Resources Canada's CGG2013a geoid and NTv2 grid (Open Government Licence - Canada), as GeoTIFFs from
 github.com/OSGeo/PROJ-data (ca_nrc). Needs pyproj and numpy. Run it as: python3 make-geodesy.py <folder with the two .tif files>
@@ -48,7 +48,7 @@ for name, box in {"Saskatchewan": (49, 60, -110, -101.5), "Southern Canada": (43
         if n is not None and a is not None and b is not None: moved.append(np.hypot((n - a) * 30.9, (e - b) * 30.9 * np.cos(np.radians(lat))))
     print(name, "geoid", np.percentile(off, [50, 95, 100]).round(2), "NAD27", np.percentile(moved, [50, 95, 100]).round(2))
 
-Path("../docs/utm-geodesy/assets/js/canada.js").write_text(f"""// The geoid and NAD27 across Canada, every degree. Made by tests/make-geodesy.py from Natural Resources Canada's CGG2013a and NTv2
+Path("../docs/assets/js/canada.js").write_text(f"""// The geoid and NAD27 across Canada, every degree. Made by tests/make-geodesy.py from Natural Resources Canada's CGG2013a and NTv2
 // grids: don't edit it by hand. Contains information licensed under the Open Government Licence - Canada.
 // Rows go north from south, and values go east from west. GEOID is tenths of a metre above the NAD83 ellipsoid. NORTH and EAST are
 // what to add to NAD27 to get NAD83, in hundredths of a second of latitude and longitude. Empty is off the grid.

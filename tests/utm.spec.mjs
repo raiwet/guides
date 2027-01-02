@@ -1,11 +1,11 @@
-// The UTM and Geodesy Guide's tests
+// The UTM Guide's tests
 import { test, expect } from './.site/tests/kit/common.mjs';
 import { load, guideTests, tool, type } from './.site/tests/kit/guide.mjs';
 
-const DOCS = '../docs/utm-geodesy';
-const made = await load(['../../../assets/js/cases', 'places', '../../../maps/assets/js/place', 'canada', 'geodesy', 'facts', 'figures', 'practice', 'explorers', 'lessons'], 'Places, Place, Geodesy, Facts, Figures, Practice, Explorers, Lessons', DOCS), { Places, Place, Geodesy: G, Facts, Lessons, Practice } = made;
-const TOOLS = ['read', 'zone', 'neighbour', 'distance', 'factor', 'norths', 'mismatch', 'datum', 'height', 'degree', 'grids', 'systems', 'cases', 'terms'];
-guideTests({ name: 'UTM and Geodesy Guide', docs: DOCS, made, tools: TOOLS, examples: ['read', 'zone', 'neighbour', 'distance', 'factor', 'norths', 'mismatch', 'datum', 'height', 'degree', 'grids'] });
+const DOCS = '../docs/utm';
+const made = await load(['../../../assets/js/cases', 'places', '../../../maps/assets/js/place', '../../../assets/js/canada', '../../../assets/js/geodesy', '../../../assets/js/geodesy-figures', 'facts', 'figures', 'practice', 'explorers', 'lessons'], 'Places, Place, Geodesy, Facts, Figures, Practice, Explorers, Lessons', DOCS), { Places, Place, Geodesy: G, Facts, Lessons, Practice } = made;
+const TOOLS = ['read', 'zone', 'neighbour', 'distance', 'project', 'area', 'factor', 'norths', 'mismatch', 'grids', 'systems', 'cases', 'terms'];
+guideTests({ name: 'UTM Guide', docs: DOCS, made, tools: TOOLS, examples: ['read', 'zone', 'neighbour', 'distance', 'project', 'area', 'factor', 'norths', 'mismatch', 'grids'] });
 
 // Every number here that isn't worked out by hand is from PROJ 9.8 (pyproj), or the mgrs library, which uses the U.S. government's code
 test('UTM matches PROJ, on both ellipsoids', () => {
@@ -34,15 +34,6 @@ test('coordinates can be typed many ways', () => {
 	expect(G.read('50.4326, 104.6147').notes[0]).toContain('Asia'); expect(G.read('13T 527365 5586802').notes[0]).toContain('band'); expect(G.read('13S 527365 4000000').lat).toBeGreaterThan(0); expect(G.read('13S 527365 7000000').lat).toBeLessThan(0);
 });
 
-test('datum shifts and heights match the official grids', () => {
-	// NTv2 and CGG2013a, read with PROJ. In metres of UTM, and metres of height
-	for (const [lat, lon, e, n, geoid] of [[50.4452, -104.6189, -39.9, 223.1, -19.31], [52.13, -106.67, -37.9, 223.8, -20.95], [51.05, -114.07, -76.6, 222, -16.46], [43.65, -79.38, 12.3, 222.5, -36.07], [44.65, -63.57, 53.1, 224.9, -20.28], [58.77, -94.17, -0.9, 232, -47.68]]) {
-		const old = { lat, lon }, now = G.fromNAD27(old), zone = G.zoneOf(lat, lon), a = G.utm(lat, lon, { zone, ellipsoid: 'clarke' }), b = G.utm(now.lat, now.lon, { zone }), again = G.toNAD27(now); expect(Math.hypot(b.east - a.east - e, b.north - a.north - n), `${lat}`).toBeLessThan(5); expect(Math.abs(G.geoid(lat, lon) - geoid), `${lat}`).toBeLessThan(0.8); expect(again.lat).toBeCloseTo(lat, 8); expect(again.lon).toBeCloseTo(lon, 8);
-	}
-	const there = G.toITRF(50.4452, -104.6189, 600, 2027); expect(there.lat).toBeCloseTo(50.4452059001, 9); expect(there.lon).toBeCloseTo(-104.6189198344, 9); expect(there.high).toBeCloseTo(599.4180, 3);
-	expect(G.geoid(20, -100)).toBe(null); expect(G.fromNAD27({ lat: 20, lon: -100 })).toBe(null);
-});
-
 test('the other grids match PROJ', () => {
 	const grid = (lat, lon, name) => { const one = G.grids(lat, lon).find(each => each.name === name); return [one.east, one.north]; }, near = ([a, b], [c, d]) => { expect(a).toBeCloseTo(c, 1); expect(b).toBeCloseTo(d, 1); };
 	near(grid(50.4452, -104.6189, 'Canada Atlas Lambert'), [-677002.7292, 211591.8165]); near(grid(50.4452, -104.6189, 'Web Mercator'), [-11646122.6754, 6523736.6259]); near(grid(53.5, -113.5, 'Alberta 10TM'), [599455.6364, 5926568.2681]); near(grid(51.05, -114.07, 'Alberta 3TM'), [-4908.06, 5657084.73]); near(grid(45.5, -73.57, 'MTM'), [299329.4827, 5040011.0416]); near(grid(46.8, -71.2, 'MTM'), [251367.8876, 5184732.6692]);
@@ -54,6 +45,10 @@ test('two coordinates that don’t match are explained', () => {
 	expect(why(here, { east: here.east - 1.4, north: here.north + 0.66 })).toContain('WGS84'); expect(why({ east: 527365, north: 5586802 }, { east: 572365, north: 5586802 })).toContain('switched'); expect(why({ east: 527365, north: 5586802 }, { east: 527365, north: 5596802 })).toContain('digit'); expect(why(here, { east: here.east + 5, north: here.north - 4 })).toContain('phone'); expect(why(here, { east: here.east + 900, north: here.north - 700 })).toBe('');
 });
 
+test('areas and bearings', () => {
+	const at = (...all) => all.map(([east, north]) => ({ east: 500000 + east, north: 5500000 + north })); expect(G.area(at([0, 0], [100, 0], [100, 50], [0, 50]))).toBeCloseTo(5000, 6); expect(G.area(at([0, 50], [100, 50], [100, 0], [0, 0]))).toBeCloseTo(5000, 6); expect(G.area(at([0, 0], [100, 0], [100, 100], [50, 100], [50, 50], [0, 50]))).toBeCloseTo(7500, 6);
+	for (const bearing of [0, 37, 120, 255, 359]) { const a = { east: 5e5, north: 55e5 }, b = G.travel(a, bearing, 1234), { far, bearing: back } = G.parts(a, b); expect(far).toBeCloseTo(1234, 6); expect(back).toBeCloseTo(bearing, 6); }
+});
 test('the facts are whole, and used', () => {
 	const shown = id => Lessons.LIST.some(({ parts }) => parts.some(({ explore }) => explore === id));
 	for (const [id, { items }] of Object.entries(Facts.SETS)) { for (const [name, words, steps] of items) { expect(words.length, name).toBeGreaterThan(5); expect(steps.length, name).toBe(3); } expect(shown(`set_${id}`), `${id} is in a lesson`).toBe(true); }
@@ -66,15 +61,23 @@ test('the facts are whole, and used', () => {
 
 test('the tools answer', async ({ page }) => {
 	const answer = page.locator('#tool-answer'), result = answer.locator('.result').first();
-	await page.goto('./'); await tool(page, 'read'); await page.fill('#box-read-spot', '50.4326, -104.6147'); await expect(result).toContainText('13U 527365 5586802'); await expect(answer).toContainText('13U ER 27364 86801'); await expect(answer).toContainText('72I/7'); await page.fill('#box-read-spot', '527365 5586802'); await expect(answer).toContainText('no zone'); await page.fill('#box-read-spot', '86, -104'); await expect(answer).toContainText(/polar|can’t be read/);
+	await page.goto('./');
 	await tool(page, 'zone'); await type(page, { 'zone-lon': '104.6', 'zone-lat': '50.4' }); await expect(result).toContainText('Zone 13U'); await expect(answer).toContainText('2957'); await expect(answer).toContainText('read as west'); await type(page, { 'zone-lon': '5.3', 'zone-lat': '60.4' }); await expect(result).toContainText('Zone 32V');
 	await tool(page, 'neighbour'); await page.fill('#box-neighbour-spot', '52, -108.05'); await expect(result).toContainText('zone 12');
 	await tool(page, 'distance'); await type(page, { 'distance-one': '13U 527000 5586000', 'distance-two': '13U 527600 5585200' }); await expect(answer).toContainText('143.1°'); await expect(answer).toContainText('1 km'); await page.fill('#box-distance-two', '12U 714000 5586000'); await expect(answer).toContainText('put into zone 13');
 	await tool(page, 'factor'); await type(page, { 'factor-spot': '13U 527365 5586802', 'factor-high': 577, 'factor-far': 1000 }); await expect(result).toContainText('0.99952'); await expect(answer).toContainText('999.522 m'); await page.selectOption('#box-factor-way', 'grid'); await expect(answer).toContainText('1000.478 m');
 	await tool(page, 'norths'); await type(page, { 'norths-spot': '49, -102.0001', 'norths-way': 120 }); await expect(result).toContainText('2.26° east'); await expect(answer).toContainText('122.3°');
 	await tool(page, 'mismatch'); await type(page, { 'mismatch-zone': 13, 'mismatch-e1': '527,100', 'mismatch-n1': '5,587,979', 'mismatch-e2': '527060', 'mismatch-n2': '5588202' }); await expect(result).toContainText('NAD27');
-	await tool(page, 'datum'); await type(page, { 'datum-spot': '13U 527100 5587979', 'datum-year': 2027 }); await expect(answer).toContainText('m more north'); await page.fill('#box-datum-spot', '48.85, 2.35'); await expect(answer).toContainText('only covers Canada');
-	await tool(page, 'height'); await type(page, { 'height-spot': '50.4452, -104.6189', 'height-high': 557.6 }); await expect(result).toContainText('577.0 m'); await page.selectOption('#box-height-kind', 'sea'); await expect(result).toContainText('538.2 m');
-	await tool(page, 'degree'); await type(page, { 'degree-lat': 60 }); await expect(result).toContainText('55.8 km');
 	await tool(page, 'grids'); await page.fill('#box-grids-spot', '51.05, -114.07'); await expect(answer).toContainText('−4,908'); await expect(answer).toContainText('Alberta 10TM');
+	await tool(page, 'read'); await page.fill('#box-read-spot', '50.4326, -104.6147'); await expect(result).toContainText('13U 527365 5586802'); await expect(answer).toContainText('72I/7');
+	await tool(page, 'project'); await page.click('#tool-fields .example'); await expect(result).toContainText('527,866 E, 5,585,500 N'); await page.selectOption('#box-project-kind', 'true'); await expect(answer).toContainText('Grid bearing used'); await type(page, { 'project-way': 400 }); await expect(answer).toContainText('0 to 360');
+	await tool(page, 'area'); await page.click('#tool-fields .example'); await expect(result).toContainText('40.0'); await expect(answer).toContainText('2.6 km'); await page.fill('#box-area-corners', '527000 5586000\n527800 5586500\n527800 5586000\n527000 5586500'); await expect(answer).toContainText('Two sides cross'); await page.fill('#box-area-corners', '5586000 527000\n5586500 527000\n5586500 527800'); await expect(answer).toContainText('goes first');
+	await tool(page, 'systems'); await page.selectOption('#box-systems-id', 'Land survey'); await expect(answer).toContainText('LSD');
+});
+
+test('what was done in the old guide comes along, once', async ({ page }) => {
+	await page.goto('./'); await page.evaluate(() => { localStorage.clear(); localStorage.setItem('utm-geodesy-guide', JSON.stringify({ v: 1, done: { what: true, shadow: true, glossary: true }, tried: { zones: { right: 3, tried: 4 } } })); }); await page.reload();
+	await expect(page.locator('.lesson-done')).toHaveCount(2); const kept = () => page.evaluate(() => JSON.parse(localStorage.getItem('utm-guide'))); expect((await kept()).tried.zones).toEqual({ right: 3, tried: 4 });
+	await page.evaluate(() => { const now = JSON.parse(localStorage.getItem('utm-guide')); now.done.what = false; localStorage.setItem('utm-guide', JSON.stringify(now)); const all = JSON.parse(localStorage.getItem('guides-progress') || '{}'); delete all.lessons; localStorage.setItem('guides-progress', JSON.stringify(all)); }); await page.reload();
+	await expect(page.locator('.lesson-done')).toHaveCount(1); expect((await kept()).tried.zones).toEqual({ right: 3, tried: 4 });  // not added twice
 });

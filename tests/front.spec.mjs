@@ -2,7 +2,7 @@
 import fs from 'node:fs';
 import { test, expect } from './.site/tests/kit/common.mjs';
 
-const FOLDERS = fs.readdirSync('../docs').filter(name => fs.existsSync(`../docs/${name}/index.html`)).sort();
+const FOLDERS = fs.readdirSync('../docs').filter(name => fs.existsSync(`../docs/${name}/manifest.webmanifest`)).sort();  // utm-geodesy is only a page that points to the two guides it became
 
 test('every guide is on the list, with its picture, and opens', async ({ page, request }) => {
 	await page.goto('./');
